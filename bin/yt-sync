@@ -19,6 +19,9 @@
 # Read-only against YouTube: it only reads your channel and writes to data/.
 # It never changes anything on YouTube; use yt-update for that.
 #
+# On WSL2, transcription runs on the GPU with transcribe-gpu instead of ffmpeg
+# and whisper-cli.
+#
 # Needs: bash, curl, jq, ffmpeg, whisper-cli (whisper-cpp), yt-dlp, and a
 # whisper model (YT_WHISPER_MODEL, default ~/whisper-work/models/ggml-base.en.bin).
 # Auth is shared with yt-update (see yt-lib.bash and the README).
@@ -160,8 +163,7 @@ transcribe_one() { # id
     head -c 300 "$work/ytdlp.err" >&2
     return 1
   fi
-  ffmpeg -loglevel error -y -i "$work"/audio.* -ar 16000 -ac 1 -c:a pcm_s16le "$work/audio.wav" </dev/null || return 1
-  whisper-cli ${YT_WHISPER_ARGS:-} -m "$model" -f "$work/audio.wav" -osrt -of "$work/t" </dev/null >/dev/null 2>&1 || return 1
+  whisper_srt "$id" "$work" t "$model" || return 1
   [[ -e $work/t.srt ]] || return 1   # an empty SRT just means no speech was recognized
   # Keep everything through the "## Transcription" heading, replace the rest.
   head=$(awk '{print} /^## Transcription/{exit}' "$data/YT$id.md")
@@ -172,10 +174,7 @@ transcribe_one() { # id
 
 cmd_transcribe() {
   need_manifest
-  for c in yt-dlp ffmpeg whisper-cli; do
-    command -v "$c" >/dev/null || { echo "$c is required" >&2; exit 1; }
-  done
-  [[ -f $model ]] || { echo "whisper model not found: $model (set YT_WHISPER_MODEL)" >&2; exit 1; }
+  whisper_check "$model" || exit 1
   local done_n=0 id rc
   while IFS= read -r id; do
     [[ -f $data/YT$id.md ]] || continue

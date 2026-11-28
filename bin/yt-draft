@@ -5,7 +5,8 @@
 #
 # Drafts stay in $YT_CACHE_DIR/drafts/<UID>/ (t.srt, suggestion.json), outside
 # the repo. Nothing is approved and nothing on YouTube changes; it uses no API
-# quota (yt-dlp + ffmpeg + whisper-cli + claude -p). Safe to re-run.
+# quota (yt-dlp + ffmpeg + whisper-cli + claude -p; on WSL2 transcribe-gpu
+# replaces ffmpeg and whisper-cli). Safe to re-run.
 
 set -uo pipefail
 
@@ -14,6 +15,9 @@ manifest=$cache/manifest.json
 model=${YT_WHISPER_MODEL:-$HOME/whisper-work/models/ggml-base.en.bin}
 ai=${YT_PUBLISH_MODEL:-sonnet}
 cookiefile=${YT_CONFIG_DIR:-$HOME/.config/videos}/cookies.txt
+
+# shellcheck source=yt-lib.bash
+source "$(dirname "${BASH_SOURCE[0]}")/yt-lib.bash"
 
 (( $# )) || { echo "usage: yt-draft <UID>..." >&2; exit 2; }
 [[ ${1:-} == -- ]] && shift
@@ -24,8 +28,7 @@ transcribe() { # id dir
   [[ -f $cookiefile ]] && cookies=(--cookies "$cookiefile")
   yt-dlp -q --no-warnings -f bestaudio ${cookies[@]+"${cookies[@]}"} -o "$d/audio.%(ext)s" \
     "https://www.youtube.com/watch?v=$id" </dev/null || return 1
-  ffmpeg -loglevel error -y -i "$d"/audio.* -ar 16000 -ac 1 -c:a pcm_s16le "$d/audio.wav" </dev/null || return 1
-  whisper-cli -m "$model" -f "$d/audio.wav" -osrt -of "$d/part" </dev/null >/dev/null 2>&1 || return 1
+  whisper_srt "$id" "$d" part "$model" || return 1
   mv "$d/part.srt" "$d/t.srt"
   rm -f "$d"/audio.*
 }

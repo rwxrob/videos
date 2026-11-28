@@ -84,6 +84,13 @@ One-time setup:
    uv pip install --python ~/whisper-work/venv/bin/python 'av<17'
    ```
 
+`bin/yt-sync` and `bin/yt-draft` call it automatically on WSL2, so they need no `ffmpeg` or `whisper-cli` there. They do need [yt-dlp](https://github.com/yt-dlp/yt-dlp) and a JavaScript runtime:
+
+```sh
+uv tool install 'yt-dlp[default,deno]'
+ln -s "$(uv tool dir)/yt-dlp/bin/deno" ~/.local/bin/deno
+```
+
 ### Updating YouTube from the command line
 
 `bin/yt-update <UID>` pushes the title and description (including chapters and hashtags) from `data/YT<UID>.md` to YouTube using the YouTube Data API. It is optional; everything else here works without it. It needs `bash`, `curl`, and [`jq`](https://jqlang.org) (`brew install jq`).

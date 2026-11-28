@@ -92,7 +92,7 @@ selected_ids() {
     | awk '!seen[$0]++'
 }
 
-_yt_lib_dir=$(dirname "${BASH_SOURCE[0]}")
+_yt_lib_dir=$(CDPATH= cd -- "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 
 # include_ids: IDs from include.txt (YT_INCLUDE_FILE overrides) that are in the
 # manifest, not live and not private, even if they are not public. The order of
@@ -102,6 +102,41 @@ include_ids() {
   [[ -f $f ]] || return 0
   grep -Fxf <(jq -r '.[] | select(.live == "none" and .privacy != "private") | .id' "$manifest") \
     <(sed 's/[[:space:]]*#.*//; s/[[:space:]]*$//' "$f" | awk 'NF') || true
+}
+
+is_wsl2() { grep -qs WSL2 /proc/sys/kernel/osrelease; }
+
+# whisper_check <model>: fail unless the local transcription tools are there.
+# WSL2 uses transcribe-gpu, which checks its own tools and model.
+whisper_check() {
+  command -v yt-dlp >/dev/null || { echo "yt-dlp is required" >&2; return 1; }
+  is_wsl2 && return 0
+  local c
+  for c in ffmpeg whisper-cli; do
+    command -v "$c" >/dev/null || { echo "$c is required" >&2; return 1; }
+  done
+  [[ -f $1 ]] || { echo "whisper model not found: $1 (set YT_WHISPER_MODEL)" >&2; return 1; }
+}
+
+# whisper_srt <id> <dir> <name> <model>: transcribe the downloaded <dir>/audio.*
+# into <dir>/<name>.srt. On WSL2 this runs on the GPU through transcribe-gpu
+# (<model> and YT_WHISPER_ARGS are then ignored; see its WHISPER_* variables).
+whisper_srt() {
+  local id=$1 dir=$2 name=$3 model=$4 audio job
+  if is_wsl2; then
+    audio=("$dir"/audio.*)
+    # The name is also used for temporary files on the Windows side, so it has
+    # to differ between videos that are processed at the same time.
+    job=job-$id-$$
+    mv "${audio[0]}" "$dir/$job.${audio[0]##*.}" || return 1
+    WHISPER_OUT_DIR=$dir "$_yt_lib_dir/transcribe-gpu" "$dir/$job.${audio[0]##*.}" </dev/null >"$dir/whisper.log" 2>&1 \
+      || { tail -3 "$dir/whisper.log" >&2; return 1; }
+    mv "$dir/$job.srt" "$dir/$name.srt" || return 1
+    rm -f "$dir/$job".* "$dir/whisper.log"
+    return 0
+  fi
+  ffmpeg -loglevel error -y -i "$dir"/audio.* -ar 16000 -ac 1 -c:a pcm_s16le "$dir/audio.wav" </dev/null || return 1
+  whisper-cli ${YT_WHISPER_ARGS:-} -m "$model" -f "$dir/audio.wav" -osrt -of "$dir/$name" </dev/null >/dev/null 2>&1
 }
 
 # norm_id accepts a bare video ID, or a data file name or path such as
