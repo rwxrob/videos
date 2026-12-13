@@ -1,0 +1,368 @@
+1
+00:00:00,000 --> 00:00:09,080
+okay let's talk about html from a high level perspective um html stands for the hypertext
+
+2
+00:00:09,080 --> 00:00:14,460
+markup language we're talking about hypertext before it's the hypertext is the is the really
+
+3
+00:00:14,460 --> 00:00:20,120
+ancient idea of like taking text and clicking on it having it linked to something else so that's
+
+4
+00:00:20,120 --> 00:00:26,140
+where html comes from the latest living standard was updated on 31st of may 2024 which would be
+
+5
+00:00:26,140 --> 00:00:31,600
+today yesterday and we're going to go to the we're going to go to the documentation the standard
+
+6
+00:00:31,600 --> 00:00:35,980
+uh specification did in a separate video about how to find that and why i use this instead of
+
+7
+00:00:35,980 --> 00:00:42,720
+everything else and we're going to interpret the spec here okay so the first thing is the html
+
+8
+00:00:42,720 --> 00:00:48,540
+syntax what is it about writing html documents you can read all this on your own uh writing an
+
+9
+00:00:48,540 --> 00:00:54,420
+html document i might need to zoom in on this actually do you guys need me to zoom in uh about
+
+10
+00:00:54,420 --> 00:01:02,680
+that a little bit better um so uh this this again so html syntax documents must see the following
+
+11
+00:01:02,680 --> 00:01:08,800
+parts a byte order mark this is a special ancient thing that you don't need to worry about any number
+
+12
+00:01:08,800 --> 00:01:13,640
+of comments in white space white space is just stuff you can't see that includes uh spaces and
+
+13
+00:01:13,640 --> 00:01:19,100
+tabs and thing a doc type and which we'll talk about any number of comments in white space and
+
+14
+00:01:19,100 --> 00:01:26,240
+document element in the form of html and then comments and then stuff inside of the html which
+
+15
+00:01:26,240 --> 00:01:32,940
+is part of the document okay so what i want to talk about today specifically though is the elements
+
+16
+00:01:32,940 --> 00:01:39,180
+so we've already we did another video already about this um uh which is right after this uh to
+
+17
+00:01:39,180 --> 00:01:44,520
+talk about here this breakdown so there's a doc type there's the html and there's an attribute
+
+18
+00:01:44,520 --> 00:01:50,420
+here, but let's talk about the actual little, they're called tokens, these little things here.
+
+19
+00:01:50,420 --> 00:01:56,340
+So the start tags, a start tag, start tags must have the following format. The first character
+
+20
+00:01:56,340 --> 00:02:01,700
+must be a less than sign, sometimes called an angle bracket. This is the Unicode for that.
+
+21
+00:02:01,700 --> 00:02:07,900
+And I mean, at this point, we're going to go ahead and talk about what Unicode is. Okay.
+
+22
+00:02:09,340 --> 00:02:10,740
+So Unicode.
+
+23
+00:02:10,740 --> 00:02:13,800
+What is Unicode?
+
+24
+00:02:13,800 --> 00:02:17,400
+Unicode is the specification that gave us emojis
+
+25
+00:02:17,400 --> 00:02:19,020
+and all kinds of cool things.
+
+26
+00:02:19,020 --> 00:02:22,880
+I mean, if you want to ask ChatGPT, we can do that.
+
+27
+00:02:22,880 --> 00:02:24,780
+What is Unicode?
+
+28
+00:02:24,780 --> 00:02:28,940
+And it's the universal encoding standard
+
+29
+00:02:28,940 --> 00:02:31,100
+that allows computers to represent and manipulate characters
+
+30
+00:02:31,100 --> 00:02:32,720
+from nearly all languages in the world,
+
+31
+00:02:32,720 --> 00:02:35,100
+including Klingon, by the way.
+
+32
+00:02:35,100 --> 00:02:37,260
+And unique numbers to each character.
+
+33
+00:02:38,380 --> 00:02:43,100
+yeah and it can be used to display text on the screen its purpose is to ensure that the digital
+
+34
+00:02:43,100 --> 00:02:48,460
+devices can display the same thing so the the idea of unicode is pretty simple unicode just says
+
+35
+00:02:48,460 --> 00:02:57,660
+use the same sort of thing um uh you know text to represent every possible thing that could be
+
+36
+00:02:57,660 --> 00:03:03,340
+displayed um i do feel like we need a separate video on that but that's going to get us for
+
+37
+00:03:03,340 --> 00:03:09,620
+enough for today. But when we go back to the specification standard, this means it's a Unicode
+
+38
+00:03:09,620 --> 00:03:13,020
+character. So that's what that's about. That's why I told you about that. I will make a separate
+
+39
+00:03:13,020 --> 00:03:17,600
+video on Unicode, and we'll dive into it. It's kind of cool. The next few characters are a start
+
+40
+00:03:17,600 --> 00:03:23,720
+tag. It must be the element's tag name. So we have this, and then we have the tag name. We go
+
+41
+00:03:23,720 --> 00:03:30,300
+back to our example. In this case, there's one, and then we have the tag name, HTML, right?
+
+42
+00:03:30,860 --> 00:03:35,060
+immediately you can see that this up here is something different, right? There's an exclamation
+
+43
+00:03:35,060 --> 00:03:40,400
+point there. That's because, and I talked about this in another video, this is an SGML. This is
+
+44
+00:03:40,400 --> 00:03:44,080
+technically not a part of HTML. It's a part of the HTML5 standard, but it says, hey, get ready,
+
+45
+00:03:44,080 --> 00:03:53,760
+an HTML document is coming. But there's the tag that has been mentioned. And then if there are
+
+46
+00:03:53,760 --> 00:03:58,780
+to be attributes in the next step, they must be first one or more ASCII white spaces. What is an
+
+47
+00:03:58,780 --> 00:04:04,120
+attributes. So I'm deliberately doing this. I'm not showing you the screen. Sorry. Here we go.
+
+48
+00:04:04,120 --> 00:04:10,140
+Let's do this again. So the first character is a star tag is a less than sign. The next few
+
+49
+00:04:10,140 --> 00:04:16,320
+characters, the star tag must be the elements tag name. Now, again, people, I encourage you to make
+
+50
+00:04:16,320 --> 00:04:20,700
+sure, please use the right terminology when you're talking about this stuff. It makes it so much
+
+51
+00:04:20,700 --> 00:04:25,740
+easier and I'm going to screw it up and I'm going to work my best to use the same terminology as
+
+52
+00:04:25,740 --> 00:04:34,240
+well so what is a tag for example people constantly call um i mean a tag people will say yeah use the
+
+53
+00:04:34,240 --> 00:04:42,540
+html tag right what they actually mean i'm almost positive is element um they mean element and not
+
+54
+00:04:42,540 --> 00:04:50,860
+tag okay so what is an element an element is the combination of potentially two tags or it might
+
+55
+00:04:50,860 --> 00:04:58,420
+be a void element where it only has one tag. So in this case, the tag begins and ends with a less
+
+56
+00:04:58,420 --> 00:05:04,220
+than sign. Their start tags must have the following format. They begin with less than sign and they
+
+57
+00:05:04,220 --> 00:05:11,380
+end with a greater than sign and they have a tag name and then one or more attributes as all this
+
+58
+00:05:11,380 --> 00:05:17,440
+stuff says that it's got, here we go, lang equals whatever, right? That is an attribute. An attribute
+
+59
+00:05:17,440 --> 00:05:25,360
+is a key value pair separated by an equal sign uh with i believe optional white space
+
+60
+00:05:25,360 --> 00:05:31,180
+um let's see the tag name mess and blah blah blah after the attributes or tag name there are no
+
+61
+00:05:31,180 --> 00:05:38,460
+attributes blah blah blah and if it's a void element that means uh then there may be a single
+
+62
+00:05:38,460 --> 00:05:44,680
+solidus character a slash uh on the foreign elements that means it's actually okay this is
+
+63
+00:05:44,680 --> 00:05:52,840
+not valid but but having a slash there for a void element like a break um is okay and it's a part
+
+64
+00:05:52,840 --> 00:05:59,400
+of the leftover standard um so having a br slash like that that is okay see how it's okay that's
+
+65
+00:05:59,400 --> 00:06:04,080
+because it's a void element that means it doesn't need it uh in previous specifications you had to
+
+66
+00:06:04,080 --> 00:06:11,160
+do that but you no longer need to do that as long as html5 knows that it is a void tag what is a
+
+67
+00:06:11,160 --> 00:06:21,240
+tag once again avoid tag is a tag that has no required closer closing tag so as an element so
+
+68
+00:06:21,240 --> 00:06:29,160
+here we go so we got body that's the start tag and we have a slash body which is the closing tag
+
+69
+00:06:29,160 --> 00:06:37,280
+or end tag as i said here let's use the right terminology um and so so there you go uh attributes
+
+70
+00:06:37,280 --> 00:06:52,340
+Attributes are key value pairs that are separated by an equal sign, and it's actually, the use of the quotes around the value is actually optional, but it's usually good practice to use that.
+
+71
+00:06:52,340 --> 00:06:56,480
+May be written in any mix of ASCII lore.
+
+72
+00:06:56,480 --> 00:07:00,180
+Attribute values are a mixture of text and character references.
+
+73
+00:07:00,180 --> 00:07:04,080
+Attributes can be specified in four ways.
+
+74
+00:07:04,880 --> 00:07:08,600
+So you can have an attribute that's by itself, right?
+
+75
+00:07:08,600 --> 00:07:10,540
+It does not have a value.
+
+76
+00:07:10,540 --> 00:07:16,080
+You can have an unquoted attribute value, which is like this, which we talked about.
+
+77
+00:07:16,080 --> 00:07:20,700
+Or you can have it have quoted.
+
+78
+00:07:20,700 --> 00:07:23,520
+And it can be single quoted or double quoted.
+
+79
+00:07:23,520 --> 00:07:33,440
+If single quotes and double quotes are effectively the same, last I checked, unless I remember.
+
+80
+00:07:34,880 --> 00:07:45,940
+So, so there you go. There are a number of predefined elements to do certain things.
+
+81
+00:07:45,940 --> 00:07:49,220
+And there's also special attributes. You can read more in the specification about that.
+
+82
+00:07:49,220 --> 00:08:04,500
+For our purposes, though, you know that a document, a web document is composed of elements and those elements can be either regular elements that have start and end tags.
+
+83
+00:08:04,500 --> 00:08:09,700
+or they can be void elements that just don't have an end tag
+
+84
+00:08:09,700 --> 00:08:11,640
+and have an optional slash at the end.
+
+85
+00:08:11,640 --> 00:08:13,440
+And that is it.
+
+86
+00:08:13,440 --> 00:08:17,740
+And then each of these elements can have one or more attributes,
+
+87
+00:08:17,740 --> 00:08:20,560
+which are key value pairs separated by an equal sign.
+
+88
+00:08:20,560 --> 00:08:24,040
+That is it.
+
+89
+00:08:24,040 --> 00:08:27,440
+That is the structure of all HTML documents in the world,
+
+90
+00:08:27,440 --> 00:08:31,180
+and they all comply to that specification.
+
+91
+00:08:32,140 --> 00:08:35,300
+Um, that gives you hopefully a good sense of what it's going to be like.
+
+92
+00:08:35,300 --> 00:08:40,740
+We're going to drill down into, uh, the different major elements next.
+

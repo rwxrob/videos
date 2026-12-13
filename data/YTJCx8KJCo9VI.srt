@@ -1,0 +1,340 @@
+1
+00:00:00,000 --> 00:00:06,720
+I can't believe this I had to show you right away as soon as I saw it so this
+
+2
+00:00:06,720 --> 00:00:14,940
+just came just just announced today if you go to any github repo right so I mean
+
+3
+00:00:14,940 --> 00:00:19,820
+even this one here right I'm gonna open my current repo and you're in a web
+
+4
+00:00:19,820 --> 00:00:24,480
+browser so if you'd like that kind of thing and you're in here and you just
+
+5
+00:00:24,480 --> 00:00:32,040
+type the letter or just type the dot and it will start up the web editor it's it's an ide it's
+
+6
+00:00:32,040 --> 00:00:36,460
+obviously vs code in the background vs code has been integrated i mean this is actually one of
+
+7
+00:00:36,460 --> 00:00:40,140
+the advantages of it being an electron app is they can run the whole thing inside of a web browser
+
+8
+00:00:40,140 --> 00:00:47,900
+that's been a thing for a while the fact that it's been built in and integrated with every single
+
+9
+00:00:47,900 --> 00:01:00,000
+git repo is pretty freaking amazing i mean that's this is this is a completely completely new world
+
+10
+00:01:00,000 --> 00:01:09,520
+in fact because you can automatically preview your github pages uh using you know github pages and
+
+11
+00:01:09,520 --> 00:01:18,700
+stuff like that this can be used for anything so for example if i go if i go to my my zettelkasten
+
+12
+00:01:18,700 --> 00:01:24,920
+repo which is rather large i was like oh it's gonna break on this right no look at this there's
+
+13
+00:01:24,920 --> 00:01:29,900
+all of my zettels by id remember we were talking about having a good ide for your different zettelkasten
+
+14
+00:01:29,900 --> 00:01:38,780
+right there you go uh i mean it's i imagine it's possible to even open a specific
+
+15
+00:01:38,780 --> 00:01:45,040
+one in here at some point that's going to i mean it's just the beginning and by the way i mean i'm
+
+16
+00:01:45,040 --> 00:01:50,600
+going to give microsoft credit for this microsoft did a phenomenal job inventing vs code i mean it
+
+17
+00:01:50,600 --> 00:01:56,980
+is a great product product uh most most of the world uses it as their ide um if they're using
+
+18
+00:01:56,980 --> 00:02:03,460
+graphic thing it's a great ide it is fantastic but i just i think it's really amazing that you
+
+19
+00:02:03,460 --> 00:02:10,340
+can just so easily uh just come in here and just pull anything up i mean particularly if you don't
+
+20
+00:02:10,340 --> 00:02:16,180
+want to learn vim first right so i'm thinking about i mean i obviously i think you should learn
+
+21
+00:02:16,180 --> 00:02:24,340
+a terminal first but but for people who just want to get started coding uh you just can come on here
+
+22
+00:02:24,340 --> 00:02:27,260
+and just start editing with VS Code and save it.
+
+23
+00:02:27,260 --> 00:02:31,960
+I knew that eventually this was going to happen,
+
+24
+00:02:31,960 --> 00:02:37,660
+and then it would be something of kind of a deflating moment for Replit.
+
+25
+00:02:37,660 --> 00:02:39,560
+I mean, I like Replit a lot.
+
+26
+00:02:39,560 --> 00:02:45,120
+And, you know, it's a nice sandbox.
+
+27
+00:02:45,120 --> 00:02:46,900
+It's got lots of languages here.
+
+28
+00:02:46,900 --> 00:02:49,680
+I mean, you can go click on it.
+
+29
+00:02:49,680 --> 00:02:51,200
+You can connect it to GitHub and all that.
+
+30
+00:02:51,200 --> 00:02:53,800
+But it was just a matter of time.
+
+31
+00:02:53,800 --> 00:02:58,720
+I mean, GitHub has had the ability to edit stuff for a long time.
+
+32
+00:02:58,720 --> 00:02:59,620
+So has GitLab.
+
+33
+00:02:59,620 --> 00:03:06,340
+But it was never really integrated in a way that felt natural.
+
+34
+00:03:06,340 --> 00:03:10,620
+It was always kind of wonky and had problems.
+
+35
+00:03:10,620 --> 00:03:12,660
+God, this even previews the markdown.
+
+36
+00:03:12,660 --> 00:03:13,860
+Holy cow.
+
+37
+00:03:13,860 --> 00:03:15,480
+You seeing this, people?
+
+38
+00:03:15,480 --> 00:03:19,720
+So this is like full-blown VS Code in your browser,
+
+39
+00:03:21,740 --> 00:03:31,660
+uh including markdown previewing you know as as we get ready to go forward and um start to to do
+
+40
+00:03:31,660 --> 00:03:40,100
+it's vs code it's 100 vs code look at that let me get rid of this one here uh the code server
+
+41
+00:03:40,100 --> 00:03:45,020
+code server project yeah there's been a few of them out there that have done this but this is
+
+42
+00:03:45,020 --> 00:03:47,280
+I mean this is spectacular so
+
+43
+00:03:47,280 --> 00:03:49,540
+the reasons I really
+
+44
+00:03:49,540 --> 00:03:51,340
+like this I've been talking about
+
+45
+00:03:51,340 --> 00:03:53,520
+you know Zettelkasten using GitHub for this
+
+46
+00:03:53,520 --> 00:03:55,580
+for a long time and I just
+
+47
+00:03:55,580 --> 00:03:57,420
+knew it was the right way to go and now
+
+48
+00:03:57,420 --> 00:03:59,340
+now I mean
+
+49
+00:03:59,340 --> 00:04:00,640
+anybody can contribute
+
+50
+00:04:00,640 --> 00:04:03,320
+what would be even better is if you made changes
+
+51
+00:04:03,320 --> 00:04:05,320
+and it submitted a PR request automatically
+
+52
+00:04:05,320 --> 00:04:06,980
+it's just a matter of time before that stuff
+
+53
+00:04:06,980 --> 00:04:08,940
+starts to happen but
+
+54
+00:04:08,940 --> 00:04:11,420
+I mean look let's do the preview on this
+
+55
+00:04:11,420 --> 00:04:12,540
+guy preview
+
+56
+00:04:12,540 --> 00:04:19,100
+preview let's do this um i mean there's just there's just it's just it's cool it's just
+
+57
+00:04:19,100 --> 00:04:24,220
+it's just really really really cool and hell you could even work on your resume here
+
+58
+00:04:24,220 --> 00:04:27,980
+i could go to slash tv
+
+59
+00:04:27,980 --> 00:04:32,900
+and now you know what's funny is that you can actually post videos too
+
+60
+00:04:32,900 --> 00:04:38,180
+and i've been wondering how big the videos are that you can start to post right
+
+61
+00:04:38,180 --> 00:04:43,400
+but what's gonna be funny i know people are gonna put they're gonna type dot on accident
+
+62
+00:04:43,400 --> 00:04:49,460
+they're gonna get annoyed by that because it automatically does it right uh this is all data
+
+63
+00:04:49,460 --> 00:04:54,600
+yaml files so that's not gonna i could probably go look at some of these i don't i don't even know
+
+64
+00:04:54,600 --> 00:04:59,440
+what that that's gonna be but i mean gosh i mean can you drag and drop files in here i imagine you
+
+65
+00:04:59,440 --> 00:05:05,660
+can i don't i don't that would be something to try next so this is it come on in here and have
+
+66
+00:05:05,660 --> 00:05:16,020
+fun with it uh give it a try and i i cannot see myself using much more than that i mean this is
+
+67
+00:05:16,020 --> 00:05:22,520
+great because i don't have to install vs code you know i mean if i i'm a terminal guy right but if
+
+68
+00:05:22,520 --> 00:05:29,060
+there was ever any reason that i would want to look at how things were rendered or or something
+
+69
+00:05:29,060 --> 00:05:36,820
+like that. You know, I could go use this for that. It does also have data.yaml. Oh, the mal. Look at
+
+70
+00:05:36,820 --> 00:05:42,700
+this. So yeah, so sometimes this is when VS Code is really nice. And it sounds crazy from a terminal
+
+71
+00:05:42,700 --> 00:05:49,200
+guy saying this, but there are a lot of times when you want this, right? Look at this. You want to be
+
+72
+00:05:49,200 --> 00:05:56,660
+able to just to like look through a large file much more quickly. I mean, I love my terminal and
+
+73
+00:05:56,660 --> 00:06:01,460
+and i'm i can easily navigate this thing but sometimes you kind of want an overall look of
+
+74
+00:06:01,460 --> 00:06:07,220
+the thing you know you just want to you want to see what's there right and and and that's that's
+
+75
+00:06:07,220 --> 00:06:10,980
+the way to do it that's one way you can go right through that and get it look at it really nice
+
+76
+00:06:10,980 --> 00:06:17,540
+sublime's had it for ages sublime invented it anger moves on a loose uh the sublime gets credit
+
+77
+00:06:17,540 --> 00:06:23,060
+for inventing the lightweight editor lightly graphic editor yeah they come 100 gets credit
+
+78
+00:06:23,060 --> 00:06:28,760
+it for that i mean that was the first one to do it notepad plus plus wasn't cutting it before that
+
+79
+00:06:28,760 --> 00:06:32,580
+and then sublime came out and did it and then everybody came on after that i mean i don't need
+
+80
+00:06:32,580 --> 00:06:39,320
+to rehash that story with you you know adam that happened and and then god what was the other one
+
+81
+00:06:39,320 --> 00:06:44,440
+then there's brackets from adobe and then there was vs code and vs code ruled the day uh because
+
+82
+00:06:44,440 --> 00:06:50,460
+it's a really good tool it's really really good and it's very consistent it just built on all the
+
+83
+00:06:50,460 --> 00:06:55,440
+successes of the other stuff so that's it that's it for this video so go have fun with that look
+
+84
+00:06:55,440 --> 00:07:00,560
+around at that let me know what you think in the comments or if you want to if you want to if you
+
+85
+00:07:00,560 --> 00:07:06,060
+want to answer that and have fun see ya
+

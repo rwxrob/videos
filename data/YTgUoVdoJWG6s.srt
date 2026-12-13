@@ -1,0 +1,744 @@
+1
+00:00:00,000 --> 00:00:05,580
+I'm going to make another video about this. I am so tired of this. I used an exclamation point
+
+2
+00:00:05,580 --> 00:00:14,940
+and a capitals on my title because I am so tired of seeing lame ass stack exchange answers that are
+
+3
+00:00:14,940 --> 00:00:21,660
+totally wrong. They're not only wrong, they're dangerous in ways that are so subtle. Most people
+
+4
+00:00:21,660 --> 00:00:27,100
+don't even know what's going on and I'm going to demystify that for you right now. So I'm not even,
+
+5
+00:00:27,100 --> 00:00:29,980
+I'm just going to jump right to it. I'm not even going to write it. Okay. So let's say you have a
+
+6
+00:00:29,980 --> 00:00:35,320
+file and the file has so we have a file called tempo and inside of the file is the three lines
+
+7
+00:00:35,320 --> 00:00:42,260
+something here right this is what you want to happen this is what you want to happen but this
+
+8
+00:00:42,260 --> 00:00:47,120
+could be bash or shell or z shell or fish or whatever every single shell does the same thing
+
+9
+00:00:47,120 --> 00:00:51,620
+now i put a declare here which is a bashism but you don't even need that i put that there somebody
+
+10
+00:00:51,620 --> 00:00:56,580
+said hey if i put a declare that that'll fix it nope so here's the wrong way we're going to get
+
+11
+00:00:56,580 --> 00:01:04,000
+to that in a second i want to talk about how to do this right the right way to send a file to a loop
+
+12
+00:01:04,000 --> 00:01:10,160
+or to anything is using the here operator with the less than sign that is the right way to do it and
+
+13
+00:01:10,160 --> 00:01:15,120
+by the way if you're in bash uh you can do all kinds of modifications on this you could make this
+
+14
+00:01:15,120 --> 00:01:24,280
+into uh if you're in bash you can make it into a string uh something here you know um and you can
+
+15
+00:01:24,280 --> 00:01:30,720
+you know, do that kind of thing. Uh, you know, we can do this one here. I don't even know if that'll
+
+16
+00:01:30,720 --> 00:01:36,460
+work. I don't know. Nope. Guess not. But, uh, or you can do a command if you want to end up a
+
+17
+00:01:36,460 --> 00:01:41,100
+command. So I'm giving you all the options here. You can put a command here. You could do a LS or
+
+18
+00:01:41,100 --> 00:01:46,280
+something, right? And that'll send LS, uh, into it. And then you get, you get the total count of
+
+19
+00:01:46,280 --> 00:01:50,840
+nine. Uh, those are, there's really, the last two that I did, those are kind of, I think they're
+
+20
+00:01:50,840 --> 00:01:54,900
+bash-isms, they may be a k-shell as well. They might not work in POSIX necessarily, but they're
+
+21
+00:01:54,900 --> 00:02:00,500
+definitely cool. But the one standard thing that's always been a thing is just piping a file into a
+
+22
+00:02:00,500 --> 00:02:06,600
+loop, into anything, right? And I think we figured the original out because the most common way to
+
+23
+00:02:06,600 --> 00:02:12,960
+edit, to show a file without actually opening it is cat. So I believe the history of this error,
+
+24
+00:02:12,960 --> 00:02:20,940
+this totally wrong thing that people are doing has been coming about uh because of other reasons
+
+25
+00:02:20,940 --> 00:02:25,360
+so um what i do here i do temp foo i think i meant what a temp was a temp bar
+
+26
+00:02:25,360 --> 00:02:32,340
+is a temp bar but yeah okay it's bar um so so we have been doing this since the dawn of time
+
+27
+00:02:32,340 --> 00:02:36,100
+somebody asked me well how do you see this concept of a file well counting a file like that even
+
+28
+00:02:36,100 --> 00:02:39,560
+it's not concatenating two files together that's pretty standard way to do it and i think the
+
+29
+00:02:39,560 --> 00:02:44,560
+reason for this error is because people do stuff like this you know they want to see uh you know
+
+30
+00:02:44,560 --> 00:02:51,040
+they I don't know they they they want to filter it or they want to you know I don't know awk
+
+31
+00:02:51,040 --> 00:02:55,680
+something I mean there's a million things that people like to do and as I've said before I awk
+
+32
+00:02:55,680 --> 00:03:00,600
+and set and tr and cut on the command line they kind of make sense because they're being added in
+
+33
+00:03:00,600 --> 00:03:05,320
+a pipeline chain and it's just convenient to do that uh and they're subshells and you don't really
+
+34
+00:03:05,320 --> 00:03:10,740
+care about performance. But when you start to put that into a shell script, then you've crossed the
+
+35
+00:03:10,740 --> 00:03:14,400
+line. Now you're doing it wrong because you didn't need that subshell, first of all. And then you're
+
+36
+00:03:14,400 --> 00:03:18,840
+also shadowing variables. So we're going to get to that, I promise. So if you do the awk like this,
+
+37
+00:03:18,840 --> 00:03:24,160
+you do awk print. This is a very popular thing to do. We have one thing in there, so it's not
+
+38
+00:03:24,160 --> 00:03:32,520
+really useful. But you could do print something and then that. So I mean, this is pretty common
+
+39
+00:03:32,520 --> 00:03:37,700
+you know transformation that's happening and i believe that's why this happened so people started
+
+40
+00:03:37,700 --> 00:03:43,380
+doing that so then they'll copy and paste that kind of syntax into their file and they'll do this
+
+41
+00:03:43,380 --> 00:03:51,340
+all right i'm going to uncomment this so you can see how bad it is uh whoops that's another filter
+
+42
+00:03:51,340 --> 00:03:58,880
+command so uh so we're going to uncomment that and now we have we've got cat temp bar same exact
+
+43
+00:03:58,880 --> 00:04:04,060
+thing. I'm going to save this and watch down here and watch what happens. The count should be three
+
+44
+00:04:04,060 --> 00:04:16,360
+and now the count is one as one. Why? Why? Why? Think about that long and hard and make sure you
+
+45
+00:04:16,360 --> 00:04:21,900
+understand why. Because when you're coding in shell, you are not coding in Python. You're not
+
+46
+00:04:21,900 --> 00:04:31,260
+coding and in you know whatever else you're coding shell scripts uh and the way is the data
+
+47
+00:04:31,260 --> 00:04:37,020
+not going in the right direction the data the the reason this is happening the short answer
+
+48
+00:04:37,020 --> 00:04:45,340
+is because everything after the bar is a sub process sometimes called a sub shell
+
+49
+00:04:45,340 --> 00:04:50,700
+and in order to understand this you have to look at your process tree
+
+50
+00:04:51,740 --> 00:05:00,140
+and kind of get a sense of how processes work right so a process that starts another process
+
+51
+00:05:00,140 --> 00:05:09,340
+gives over its variables and memory and and and and file uh open file descriptors all of it all
+
+52
+00:05:09,340 --> 00:05:14,860
+of its resources it hands them off it hands a copy somebody somebody said this is akin to
+
+53
+00:05:14,860 --> 00:05:19,740
+to functional programming. It passes by value, to get into the C kind of lingo,
+
+54
+00:05:19,740 --> 00:05:28,660
+all of its state to the child. And then the child has that state and can do the same things
+
+55
+00:05:28,660 --> 00:05:33,440
+with the state. That's why it doesn't fail. The reason this doesn't fail is because there is a
+
+56
+00:05:33,440 --> 00:05:38,920
+count in the while line. You can consider all of these lines right here to be a separate program.
+
+57
+00:05:39,880 --> 00:05:41,440
+They're a separate program, okay?
+
+58
+00:05:41,440 --> 00:05:44,160
+These lines from right here, down here,
+
+59
+00:05:44,160 --> 00:05:48,560
+that is a separate program inside a program, right?
+
+60
+00:05:48,560 --> 00:05:50,020
+It's another reason not to do it.
+
+61
+00:05:50,020 --> 00:05:52,080
+It's inefficient because it runs a separate process.
+
+62
+00:05:52,080 --> 00:05:56,520
+So that child process gets the environment.
+
+63
+00:05:56,520 --> 00:05:58,460
+Now, you know, there's a lot of people try,
+
+64
+00:05:58,460 --> 00:06:00,900
+people keep, I've had people try this, myself included.
+
+65
+00:06:00,900 --> 00:06:04,320
+They've tried to say, well, how can I change this,
+
+66
+00:06:04,320 --> 00:06:05,240
+the parent variable?
+
+67
+00:06:05,240 --> 00:06:07,340
+And the answer is you can't.
+
+68
+00:06:07,340 --> 00:06:09,680
+And the reason you can't is, think about it for a second.
+
+69
+00:06:09,880 --> 00:06:14,920
+think about a second think about if you wrote a program let's say oh i don't know maybe the maybe
+
+70
+00:06:14,920 --> 00:06:19,820
+the system d even let's not argue about system d right now but let's say let's say that the parent
+
+71
+00:06:19,820 --> 00:06:26,900
+program system d allowed child processes to change its running state
+
+72
+00:06:26,900 --> 00:06:35,540
+the world would collapse because of how insecure that is you would be changing all the variables
+
+73
+00:06:35,540 --> 00:06:41,520
+of the parent state you'd be changing the very and by the way if that ever does become a thing
+
+74
+00:06:41,520 --> 00:06:46,060
+that's allowed on accident or something run screaming and write a cbe because that is a
+
+75
+00:06:46,060 --> 00:06:51,580
+massive massive security flaw so what you might think is a bug in the shell and everything's
+
+76
+00:06:51,580 --> 00:06:55,580
+actually protecting you and what this is doing is so you can think of it as passed by value you can
+
+77
+00:06:55,580 --> 00:07:00,000
+think of it as as as functional programming in other words everything gets a new copy
+
+78
+00:07:00,000 --> 00:07:04,500
+we're never changing the thing that came in where we just get a copy and we can work with it but
+
+79
+00:07:04,500 --> 00:07:10,760
+that's the way to think of it when you're doing it this way. And so the reason this is so, so wrong
+
+80
+00:07:10,760 --> 00:07:16,960
+is because by making this while loop into a separate little program, you can't even tell
+
+81
+00:07:16,960 --> 00:07:21,640
+it's a program because it doesn't look like it. You're used to coding Python and JavaScript and
+
+82
+00:07:21,640 --> 00:07:25,400
+all this other stuff. You're used to it all being run by the same interpreter.
+
+83
+00:07:25,400 --> 00:07:31,520
+But that's not the case with shell. Every single command, it's really hard to distinguish between
+
+84
+00:07:31,520 --> 00:07:33,860
+when something becomes another program
+
+85
+00:07:33,860 --> 00:07:35,400
+that's running underneath the current program
+
+86
+00:07:35,400 --> 00:07:38,080
+or it's a keyword, you know,
+
+87
+00:07:38,080 --> 00:07:41,240
+and that can be confusing in shell, I admit.
+
+88
+00:07:41,240 --> 00:07:43,120
+Shell's been around for a while.
+
+89
+00:07:43,120 --> 00:07:47,400
+So the fix for this is to not make it a separate program.
+
+90
+00:07:47,400 --> 00:07:49,600
+By putting cat as the priority,
+
+91
+00:07:49,600 --> 00:07:51,180
+cat is the program that's running.
+
+92
+00:07:51,180 --> 00:07:52,640
+Cat is a sub-shell, by the way.
+
+93
+00:07:52,640 --> 00:07:56,340
+When you run cat, this bash program gets to this line,
+
+94
+00:07:56,340 --> 00:07:58,360
+and if I were to run this, if I were to actually do it,
+
+95
+00:07:58,360 --> 00:08:01,220
+you would see cat running as a sub-process, right?
+
+96
+00:08:01,520 --> 00:08:05,540
+And then have a sub-process of that would be this little while loop here.
+
+97
+00:08:05,540 --> 00:08:10,240
+And this while loop would be yet another sub-process because it's after the bar.
+
+98
+00:08:10,240 --> 00:08:13,180
+So it would run in its own sub-shell as well.
+
+99
+00:08:13,180 --> 00:08:16,340
+So that's like three sub-shells of depth.
+
+100
+00:08:16,340 --> 00:08:20,220
+And so by the time it gets here, this count works because it inherited the original one.
+
+101
+00:08:20,220 --> 00:08:25,700
+But by the time those programs all run and get done, you know, the parent program's like,
+
+102
+00:08:25,700 --> 00:08:28,960
+I don't know what you're talking about because my count is still the same.
+
+103
+00:08:30,420 --> 00:08:31,920
+And that's where you get the one.
+
+104
+00:08:31,920 --> 00:08:34,000
+That's why it comes back to one.
+
+105
+00:08:34,000 --> 00:08:37,140
+Because it has no sense of it.
+
+106
+00:08:37,140 --> 00:08:37,980
+It doesn't know what's up.
+
+107
+00:08:37,980 --> 00:08:42,760
+So again, the fix here is to remove that
+
+108
+00:08:42,760 --> 00:08:45,980
+and to make it all the same program.
+
+109
+00:08:45,980 --> 00:08:49,480
+And this is why I can emphatically and objectively
+
+110
+00:08:49,480 --> 00:08:53,800
+and truthfully say putting cat in front of a while loop
+
+111
+00:08:53,800 --> 00:08:56,400
+instead of feeding it this way is wrong.
+
+112
+00:08:57,120 --> 00:09:03,040
+it's wrong on so many levels and it's dangerous because people are going to write code. It's going
+
+113
+00:09:03,040 --> 00:09:08,420
+to look like it's correct. And it's not. In fact, if you want to be safe, I'm going to, I'm going to,
+
+114
+00:09:08,420 --> 00:09:11,260
+I'm going to show you one last way to save yourself. So you don't have to be afraid to
+
+115
+00:09:11,260 --> 00:09:15,140
+write shell scripts. This, when I show people stuff like this, they get really afraid of shell.
+
+116
+00:09:15,140 --> 00:09:18,540
+They're like, I don't want to use shell. I love shell. She bash is my favorite language.
+
+117
+00:09:18,540 --> 00:09:22,480
+But if you, if you do it right, so if you're really scared about that,
+
+118
+00:09:24,260 --> 00:09:31,820
+uh, shell shock, shell check. And shell check will tell you. There you go. In fact,
+
+119
+00:09:31,820 --> 00:09:36,880
+let's zoom in on it. There he says there shell check is your best friend. All right. Let me
+
+120
+00:09:36,880 --> 00:09:42,360
+clear and do that again. So shell check catches this problem for you right away. And you can read
+
+121
+00:09:42,360 --> 00:09:46,500
+all about it. You don't have to listen to me rent. You can go read the experts who wrote shell check,
+
+122
+00:09:46,500 --> 00:09:52,700
+which I think, I think of all the tools made in the last decade, if not two decades, shell check
+
+123
+00:09:52,700 --> 00:09:59,760
+is the most powerful utility for auditing
+
+124
+00:09:59,760 --> 00:10:00,580
+that I've ever seen.
+
+125
+00:10:00,580 --> 00:10:03,260
+And I personally believe that you should run
+
+126
+00:10:03,260 --> 00:10:06,100
+every single thing, no matter how simple it is,
+
+127
+00:10:06,100 --> 00:10:07,600
+through ShellCheck, and it will catch this.
+
+128
+00:10:07,600 --> 00:10:10,100
+If you run ShellCheck, so if you're afraid,
+
+129
+00:10:10,100 --> 00:10:11,940
+if you're afraid, you're like, oh my God,
+
+130
+00:10:11,940 --> 00:10:15,920
+which I've seen is WC-L, no harm, but it was just wrong.
+
+131
+00:10:15,920 --> 00:10:17,140
+Yeah, people do that.
+
+132
+00:10:17,140 --> 00:10:17,960
+They do all kinds of stuff like that.
+
+133
+00:10:17,960 --> 00:10:19,900
+Yeah, so here we go.
+
+134
+00:10:19,900 --> 00:10:20,980
+It says, it'll even tell you.
+
+135
+00:10:21,360 --> 00:10:25,280
+And by the way, if you click on these wiki links, these are really amazing.
+
+136
+00:10:25,280 --> 00:10:30,760
+You can go out here and you can get all of this explanation about how this thing isn't working or should work.
+
+137
+00:10:30,760 --> 00:10:33,400
+So here's the web one.
+
+138
+00:10:33,400 --> 00:10:36,480
+And it's got an entire, see companion, blah.
+
+139
+00:10:36,480 --> 00:10:42,180
+It's got an entire educated explanation of all the problems with it and why it works.
+
+140
+00:10:42,180 --> 00:10:44,140
+The people who made this are brilliant.
+
+141
+00:10:44,140 --> 00:10:46,440
+This is one of the projects that I actually pay money to.
+
+142
+00:10:46,440 --> 00:10:48,240
+I support because I think it's so amazing.
+
+143
+00:10:48,240 --> 00:10:49,420
+It's so amazing.
+
+144
+00:10:49,700 --> 00:10:54,820
+It's revolutionizing shell programming and it's opening the doors for people who have
+
+145
+00:10:54,820 --> 00:10:59,000
+been terrified of shell programming because it can be dangerous, particularly POSIX shell.
+
+146
+00:10:59,000 --> 00:11:01,040
+POSIX shell is dangerous.
+
+147
+00:11:01,040 --> 00:11:04,100
+It's completely unsafe, way more unsafe than bash.
+
+148
+00:11:04,100 --> 00:11:06,540
+People ask me why I do bash instead of zshell and POSIX.
+
+149
+00:11:06,540 --> 00:11:08,100
+I'm like, because it's safer.
+
+150
+00:11:08,100 --> 00:11:11,000
+That's the number one reason and more powerful.
+
+151
+00:11:11,000 --> 00:11:15,860
+So if you want to go read, you know, all about it, you can go read it there, but just stop
+
+152
+00:11:15,860 --> 00:11:16,660
+doing it, please.
+
+153
+00:11:16,660 --> 00:11:17,800
+Stop it.
+
+154
+00:11:18,020 --> 00:11:22,920
+And definitely don't argue on Stack Exchange that everybody should just do it because it's
+
+155
+00:11:22,920 --> 00:11:23,120
+not.
+
+156
+00:11:23,120 --> 00:11:23,760
+It's totally wrong.
+
+157
+00:11:23,760 --> 00:11:24,940
+It's wrong.
+
+158
+00:11:24,940 --> 00:11:29,460
+Have I said that enough times?
+
+159
+00:11:29,460 --> 00:11:31,100
+I think I probably have.
+
+160
+00:11:31,100 --> 00:11:32,040
+All right.
+
+161
+00:11:32,040 --> 00:11:34,780
+So that's all I have to say about that.
+
+162
+00:11:34,780 --> 00:11:38,240
+One last look at it as we go.
+
+163
+00:11:38,240 --> 00:11:40,280
+And then I'm going to think.
+
+164
+00:11:40,280 --> 00:11:41,440
+So this is the wrong version.
+
+165
+00:11:41,440 --> 00:11:44,500
+What are we doing?
+
+166
+00:11:44,500 --> 00:11:45,200
+Where's my while loop?
+
+167
+00:11:45,200 --> 00:11:45,840
+Did I kill it?
+
+168
+00:11:45,840 --> 00:11:46,780
+Oh, there it was.
+
+169
+00:11:47,720 --> 00:11:48,960
+Okay, here we go.
+
+170
+00:11:48,960 --> 00:11:49,940
+Oops, wrong one.
+
+171
+00:11:49,940 --> 00:11:52,840
+Oh, that's my other program.
+
+172
+00:11:52,840 --> 00:11:54,800
+I've killed myself.
+
+173
+00:11:54,800 --> 00:11:55,420
+Oh, well.
+
+174
+00:11:55,420 --> 00:11:57,780
+So anyway, that's it.
+
+175
+00:11:57,780 --> 00:11:58,700
+That's it.
+
+176
+00:11:58,700 --> 00:11:59,700
+Don't do that.
+
+177
+00:11:59,700 --> 00:12:00,620
+Do this.
+
+178
+00:12:00,620 --> 00:12:02,720
+I'm not leaving that way.
+
+179
+00:12:02,720 --> 00:12:03,180
+I refuse.
+
+180
+00:12:03,180 --> 00:12:06,240
+I'm going to put this in the show notes or something.
+
+181
+00:12:06,240 --> 00:12:08,620
+Actually, I can't because it's code.
+
+182
+00:12:08,620 --> 00:12:11,840
+So I'll put a link to a Zettelkasten link about this.
+
+183
+00:12:11,840 --> 00:12:14,060
+So you can recreate this.
+
+184
+00:12:14,060 --> 00:12:15,920
+But again, just run shell check.
+
+185
+00:12:15,920 --> 00:12:17,260
+Just run shell check.
+
+186
+00:12:17,560 --> 00:12:19,460
+you'll be happy. Bye.
+

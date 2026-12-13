@@ -1,0 +1,488 @@
+1
+00:00:00,400 --> 00:00:04,240
+All right. So again, I've been working on this JupyterHub Kubernetes thing. You can watch a
+
+2
+00:00:04,240 --> 00:00:09,240
+different playlist on all that stuff. And a friend of ours in the Twitch stream, LBGDN,
+
+3
+00:00:09,240 --> 00:00:13,960
+reminded me of some of the very basic things with Helm. And I'm just going to tell you right now,
+
+4
+00:00:13,960 --> 00:00:18,840
+I'm rarely, really, really, really new to Helm. And I've been complaining about it. You can read
+
+5
+00:00:18,840 --> 00:00:23,960
+in my Zuttlecast and my Zuttle's about me complaining about how bad Helm is. And one of
+
+6
+00:00:23,960 --> 00:00:29,060
+the things that has bothered me the most about Helm, it's a very basic thing, is figuring out
+
+7
+00:00:29,060 --> 00:00:32,560
+what ends up being the result of what you've been doing.
+
+8
+00:00:32,560 --> 00:00:36,880
+So there's so many individual YAML files
+
+9
+00:00:36,880 --> 00:00:38,320
+that are involved with Kubernetes.
+
+10
+00:00:38,320 --> 00:00:39,320
+It's already confusing enough.
+
+11
+00:00:39,320 --> 00:00:40,600
+And then you have the templates on top of that.
+
+12
+00:00:40,600 --> 00:00:43,180
+And then once you make changes to your Helm chart
+
+13
+00:00:43,180 --> 00:00:45,740
+and or to the base templates and everything,
+
+14
+00:00:45,740 --> 00:00:47,600
+you end up with this kind of scenario
+
+15
+00:00:47,600 --> 00:00:51,300
+where you don't really know what the artifacts are
+
+16
+00:00:51,300 --> 00:00:53,860
+before they get deployed into your Kubernetes space.
+
+17
+00:00:53,860 --> 00:00:55,380
+If you've been doing any of this at all
+
+18
+00:00:55,380 --> 00:00:57,520
+for any amount of time, you know what I'm talking about.
+
+19
+00:00:57,520 --> 00:00:58,380
+It gets really annoying.
+
+20
+00:00:58,600 --> 00:01:06,100
+And so today, I was taught about, I learned about Helm Get Manifest, which had an equivalent
+
+21
+00:01:06,100 --> 00:01:08,380
+in previous versions of Helm, Helm 2 versus 3.
+
+22
+00:01:08,380 --> 00:01:10,580
+You want Helm 3, by the way.
+
+23
+00:01:10,580 --> 00:01:13,780
+I wrote the migration, you dropped Tiller and a bunch of other things.
+
+24
+00:01:13,780 --> 00:01:15,600
+So you definitely want Helm 3, you don't have it.
+
+25
+00:01:15,600 --> 00:01:18,440
+But so here's the really awesome thing about it.
+
+26
+00:01:18,440 --> 00:01:23,340
+So I was able to, let me see if I can find it again.
+
+27
+00:01:23,340 --> 00:01:24,240
+I'm going to do another one.
+
+28
+00:01:24,240 --> 00:01:25,980
+So I've been working on this JupyterHub stuff.
+
+29
+00:01:26,620 --> 00:01:37,040
+k get um that k so helm helm uh get manifest is uh they get right yeah helm get manifest requires
+
+30
+00:01:37,040 --> 00:01:41,980
+an argument and then you need the name course of your of your your release and it's it's called
+
+31
+00:01:41,980 --> 00:01:46,120
+help so then look i mean look at this it has everything and the first time i was like reading
+
+32
+00:01:46,120 --> 00:01:51,340
+through this i'm like wait a second this is this is not helm chart yaml in fact at first i started
+
+33
+00:01:51,340 --> 00:01:56,540
+ripping on it because i was like i wish they would make the chart yaml at least separate and
+
+34
+00:01:56,540 --> 00:02:02,960
+distinguished from, you know, the actual resource YAML, which can be confusing. And if I saw API
+
+35
+00:02:02,960 --> 00:02:07,380
+version, I'm like, oh my God, because, you know, kind does that kind picked API version in sort of
+
+36
+00:02:07,380 --> 00:02:11,400
+its YAML configuration files, even though it's the same confusing word as is used by all the
+
+37
+00:02:11,400 --> 00:02:14,980
+Kubernetes reasons. They want it for consistency. I don't know why they just have it that way. So
+
+38
+00:02:14,980 --> 00:02:19,380
+I'm like itemizing through this thing, reading through it. I'm like, this is pretty damn cool
+
+39
+00:02:19,380 --> 00:02:24,640
+here. This has got, this has got all this stuff in it. Wait a minute. And I was like, jump back.
+
+40
+00:02:24,920 --> 00:02:29,000
+That's a, that's a quote from Footloose, by the way, jump back.
+
+41
+00:02:29,000 --> 00:02:31,920
+I need it.
+
+42
+00:02:31,920 --> 00:02:32,800
+Somebody give me a clip.
+
+43
+00:02:32,800 --> 00:02:35,360
+Somebody give me the jump back clip from, from Kevin Bacon.
+
+44
+00:02:35,360 --> 00:02:36,600
+I got to put that in my clips list.
+
+45
+00:02:36,600 --> 00:02:42,120
+So, so I'm, I'm reading through the YAML files here and I'm like, this is the actual
+
+46
+00:02:42,120 --> 00:02:45,600
+resource YAML definitions, uh, that I've been running in Minikube.
+
+47
+00:02:45,600 --> 00:02:46,520
+And so it's just pulling them down.
+
+48
+00:02:46,520 --> 00:02:49,960
+And I've been looking for this for a long time because I've already got JupyterHub deployed
+
+49
+00:02:49,960 --> 00:02:53,800
+to our dev cluster, but along the path, it would have been a lot nicer if I could have
+
+50
+00:02:53,800 --> 00:02:58,400
+like, you know, previewed what the YAML was going to be before. And there's dry run and everything
+
+51
+00:02:58,400 --> 00:03:02,420
+in Helm. So you can do that before you even apply it. But, you know, by putting it in Minicube or
+
+52
+00:03:02,420 --> 00:03:05,880
+something like that, or even after you get it all working, you know, like, please, please, please,
+
+53
+00:03:05,880 --> 00:03:12,860
+God, let me like take a snapshot of this so that I can know exactly what's ultimately going to end
+
+54
+00:03:12,860 --> 00:03:19,300
+up in my cluster, all these different pieces, these moving parts, so that I know when I've hit
+
+55
+00:03:19,300 --> 00:03:23,360
+that again, if I have to make a change later. Now, obviously, you can do that through, you know,
+
+56
+00:03:23,420 --> 00:03:26,800
+putting your YAML files and templates and everything into source management,
+
+57
+00:03:26,800 --> 00:03:30,740
+which you should do, or layering on your own overlays application of some kind
+
+58
+00:03:30,740 --> 00:03:32,740
+when you make template changes if you have to.
+
+59
+00:03:32,740 --> 00:03:34,300
+There's millions of ways of approaching that.
+
+60
+00:03:34,300 --> 00:03:39,180
+But one of the most calm you down kind of moments is that
+
+61
+00:03:39,180 --> 00:03:44,300
+I know exactly what the YAML is that's being deployed into my cluster.
+
+62
+00:03:44,300 --> 00:03:46,240
+I know exactly what it was.
+
+63
+00:03:46,240 --> 00:03:53,400
+So get manifest in Helm, it gives you the ability to take a snapshot in time
+
+64
+00:03:53,400 --> 00:03:58,480
+of everything that has been deployed using that Helm thing.
+
+65
+00:03:58,480 --> 00:04:00,220
+And here's another reason this is interesting.
+
+66
+00:04:00,220 --> 00:04:05,600
+So in my particular case, I had to deploy something that has an Arbok cluster role
+
+67
+00:04:05,600 --> 00:04:10,400
+and that was not included in the Helm chart or differently.
+
+68
+00:04:10,400 --> 00:04:14,520
+We haven't decided whether I have to do another new cluster role.
+
+69
+00:04:14,520 --> 00:04:16,160
+There's already a service account and everything in there.
+
+70
+00:04:16,160 --> 00:04:18,960
+So I have to figure out what's going on there.
+
+71
+00:04:18,960 --> 00:04:19,680
+Do I need a new one?
+
+72
+00:04:19,680 --> 00:04:20,620
+Can I use the existing one?
+
+73
+00:04:20,620 --> 00:04:21,000
+Blah, blah, blah.
+
+74
+00:04:21,360 --> 00:04:26,880
+but but knowing what i have and what the helm chart has actually done what what it what it ended up
+
+75
+00:04:26,880 --> 00:04:31,360
+doing after the whole thing is done has been run and it's in there what do i get and and that's
+
+76
+00:04:31,360 --> 00:04:36,160
+what get manifest does so that's really all i have to say learn get manifest there's actually
+
+77
+00:04:36,160 --> 00:04:39,680
+another little thing here i'll tell you about after we go through this so so this is all the
+
+78
+00:04:39,680 --> 00:04:43,200
+yaml i don't think there's any secrets in here i hope not i mean it's all local so it doesn't matter
+
+79
+00:04:43,200 --> 00:04:48,960
+but but um this is not work related it's just you know so we've got all these it shows me everything
+
+80
+00:04:48,960 --> 00:04:55,920
+here the egress lines uh you know the pods like everything so so if for no other reason than for
+
+81
+00:04:55,920 --> 00:05:01,520
+my education i can actually go through and see everything that was added by this helm chart
+
+82
+00:05:01,520 --> 00:05:06,000
+after the fact by running it in midi cube or whatever and then running and get manifest and
+
+83
+00:05:06,000 --> 00:05:12,000
+looking all this and if you actually want to see it in terms of not yaml files uh but if you wanted
+
+84
+00:05:12,000 --> 00:05:17,120
+these are resource yaml files not chart yaml value files but if you if you wanted to go back
+
+85
+00:05:17,120 --> 00:05:22,880
+in here and you wanted to see, oh God, that's gotta be a private key of some kind. Uh, values,
+
+86
+00:05:22,880 --> 00:05:27,480
+oh no, that's not, it's a, it is opaque. Yeah. I'm not going to, I mean, it's, it doesn't matter.
+
+87
+00:05:27,480 --> 00:05:33,440
+It's nothing, it's not public. So, but I still get freaked out by doing that. So, but, but here's
+
+88
+00:05:33,440 --> 00:05:39,240
+the thing. So my friend here on Twitch as well said, yeah, you can, you can pass this to kubectl
+
+89
+00:05:39,240 --> 00:05:46,240
+and, and do dash F, uh, get, you know, get dash F F, uh, dot. And then I'm sorry, dash, which reads
+
+90
+00:05:46,240 --> 00:05:53,200
+standard in and then you get everything so now you know you have you have all of your resources are
+
+91
+00:05:53,200 --> 00:05:57,120
+here so you can this is all the stuff you're used to seeing you know when you want to get summaries
+
+92
+00:05:57,120 --> 00:06:03,040
+about about your items and stuff so you can pass it all in you can even snapshot that and you could
+
+93
+00:06:03,040 --> 00:06:08,160
+take a moment in time view of everything that is on your system everything the helm chart did and
+
+94
+00:06:08,160 --> 00:06:14,800
+the whole point of helm is to bring together lots of you know disparate parts and pieces and custom
+
+95
+00:06:14,800 --> 00:06:19,800
+and standard and everything and put them all in one place. That's the benefit. That's the reason
+
+96
+00:06:19,800 --> 00:06:25,960
+Helm is now a part of the 2022 certification exam. You have to know about this stuff and be
+
+97
+00:06:25,960 --> 00:06:32,180
+able to interpret it. So being able to interpret this output is really important. It's really
+
+98
+00:06:32,180 --> 00:06:36,040
+important to be able to understand what all that stuff's doing. But if you can't even see it because
+
+99
+00:06:36,040 --> 00:06:42,400
+you didn't know about Helm Get Manifest, you'd be like I was before today. So maybe you can do
+
+100
+00:06:42,400 --> 00:06:46,880
+home get manifest and you know you can you can look at all these amazing things while i'm at it
+
+101
+00:06:46,880 --> 00:06:51,780
+one other little bonus uh this is something i did not know it's a minicube thing so i did a video on
+
+102
+00:06:51,780 --> 00:06:59,420
+this but if you do minicube uh if you do you do minicube service uh dash dash url and then you
+
+103
+00:06:59,420 --> 00:07:04,040
+give the name of your service you probably know those people are laughing at me look i'm new okay
+
+104
+00:07:04,040 --> 00:07:09,180
+uh and this stuff's complicated look at that it didn't find it it didn't do it for default
+
+105
+00:07:09,180 --> 00:07:13,480
+we're going to oh wait i forgot to put the namespace i forgot to put the namespace
+
+106
+00:07:13,480 --> 00:07:19,580
+i don't know if that's going to work we're going to try yeah there it goes so there's the there's
+
+107
+00:07:19,580 --> 00:07:25,300
+the url you have to open if you want to go get your go get your um go and you can actually do
+
+108
+00:07:25,300 --> 00:07:29,680
+that and just open a web browser here i that's kind of a bonus oh but you know that's the actual
+
+109
+00:07:29,680 --> 00:07:34,340
+url even though it's broken because i'm doing the single user spawn right now that's this but i'm
+
+110
+00:07:34,340 --> 00:07:39,080
+able to debug it and then clearing site dash data don't don't don't worry don't worry about that i
+
+111
+00:07:39,080 --> 00:07:45,260
+don't know why i even talked to you about that just remember get manifest so um get manifest is
+
+112
+00:07:45,260 --> 00:07:51,320
+your friend if i can i find my notes again i'm a mess i'm a total mess so yeah home get manifest
+
+113
+00:07:51,320 --> 00:08:03,840
+uh uh you can even pipe it uh pipe to uh uh get let's see k you know k get um dash f f and it'll
+
+114
+00:08:03,840 --> 00:08:18,080
+show you to see what you would see for each k get resource. Anyway, use that. Love it. You'll
+
+115
+00:08:18,080 --> 00:08:24,180
+have a good time. You'll be able to know what's happening. Now, the next step for me is to really
+
+116
+00:08:24,180 --> 00:08:29,240
+nail down the dry run in advance so that I can see what it's going to do to my cluster before it
+
+117
+00:08:29,240 --> 00:08:33,760
+does it, and Helm does have that. But the problem is that Helm is not the only thing involved. You're
+
+118
+00:08:33,760 --> 00:08:38,360
+going to have service accounts, close row bindings, and other ingress stuff in configurations that
+
+119
+00:08:38,360 --> 00:08:44,920
+might not fall within the Helm chart. So those aren't really within dry run. I like the idea of
+
+120
+00:08:44,920 --> 00:08:49,260
+being able to see everything that was changed by the chart so I can distinguish what was changed by
+
+121
+00:08:49,260 --> 00:08:54,360
+the chart from what was changed by me. Because there's going to be stuff in there that I'm going
+
+122
+00:08:54,360 --> 00:09:02,200
+to have to change to make it work. So take that, go play with it, have fun with it. Talk to you later.
+

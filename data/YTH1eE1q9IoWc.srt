@@ -1,0 +1,492 @@
+1
+00:00:00,000 --> 00:00:04,360
+And here's another quick video about the best way to learn POSIX shell.
+
+2
+00:00:04,360 --> 00:00:08,720
+And I'm glad somebody asked this because we've been talking about Bash today.
+
+3
+00:00:08,720 --> 00:00:13,040
+Again, I've been doing a lot of Bash, but, and my position has changed on this.
+
+4
+00:00:13,040 --> 00:00:13,980
+So I need a new video.
+
+5
+00:00:13,980 --> 00:00:19,600
+Once upon a time, I used to think you should learn POSIX first.
+
+6
+00:00:19,600 --> 00:00:30,900
+So, first of all, I no longer believe you should first run POSIX shell.
+
+7
+00:00:30,900 --> 00:00:40,440
+And the reason for this is for the following reasons.
+
+8
+00:00:40,440 --> 00:00:40,980
+How about that?
+
+9
+00:00:40,980 --> 00:00:46,480
+So, the first one is shell check exists.
+
+10
+00:00:46,480 --> 00:00:48,580
+Okay.
+
+11
+00:00:49,600 --> 00:00:59,940
+Number two, bash is the default, right, on all systems that matter.
+
+12
+00:00:59,940 --> 00:01:07,600
+Yes, I'm implying something about Mac by saying that.
+
+13
+00:01:07,600 --> 00:01:18,180
+So, I mean, you know, honestly, it's not actually, I mean, you know, that's not completely true.
+
+14
+00:01:19,600 --> 00:01:36,800
+on on most server linux systems uh and then uh when i need posix i can uh safeguard myself
+
+15
+00:01:36,800 --> 00:01:40,880
+and when it says when i need posix
+
+16
+00:01:40,880 --> 00:01:49,440
+i can check so um so where's the best way to learn it
+
+17
+00:01:49,600 --> 00:01:58,620
+there are a number of places to learn it one of them is the uh bash bible but this i don't i don't
+
+18
+00:01:58,620 --> 00:02:05,300
+i haven't read the whole thing i really really like damon's stuff uh dylan sorry dylan's stuff
+
+19
+00:02:05,300 --> 00:02:09,980
+and i i love his writing style and everything lean pub bash it looks like
+
+20
+00:02:09,980 --> 00:02:17,920
+this is a really good resource so far now i have not read a lot about that resource so don't judge
+
+21
+00:02:17,920 --> 00:02:25,540
+me on that um i might come back and hate it and if so i'll let you know why uh but if i remember
+
+22
+00:02:25,540 --> 00:02:40,040
+right he has one of these for uh for shell too uh if i remember right com is it shell
+
+23
+00:02:40,040 --> 00:02:48,620
+maybe not interested in this book the shell oh this is different this is by
+
+24
+00:02:48,620 --> 00:02:55,160
+oh that's interesting that's by tony riches didn't even know that book existed
+
+25
+00:02:55,160 --> 00:03:04,840
+i don't i don't even know if that's a book that i would read but anyway the the other one resource
+
+26
+00:03:04,840 --> 00:03:07,220
+i want to talk about because we only have six minutes left i'm going to give you all these
+
+27
+00:03:07,220 --> 00:03:14,260
+resources um a number of these resources actually are listed under under my old site
+
+28
+00:03:14,260 --> 00:03:21,000
+uh dot gg laying bash this is going to be around for a while but eventually it'll go away
+
+29
+00:03:21,000 --> 00:03:27,880
+if if you go there you can read more about my what i say to do with with bash but
+
+30
+00:03:27,880 --> 00:03:31,020
+rvxdgg links
+
+31
+00:03:31,020 --> 00:03:32,780
+I'm sorry laying a bash
+
+32
+00:03:32,780 --> 00:03:35,580
+that will tell you
+
+33
+00:03:35,580 --> 00:03:37,420
+about how to learn
+
+34
+00:03:37,420 --> 00:03:38,860
+bash and where to go it's actually got
+
+35
+00:03:38,860 --> 00:03:41,380
+kind of a survival guide there I don't remember
+
+36
+00:03:41,380 --> 00:03:43,340
+if I put sh here
+
+37
+00:03:43,340 --> 00:03:45,480
+nope did I do
+
+38
+00:03:45,480 --> 00:03:46,420
+did I do POSIX
+
+39
+00:03:46,420 --> 00:03:49,280
+nope how about POSIX
+
+40
+00:03:49,280 --> 00:03:52,540
+I don't know if I didn't okay
+
+41
+00:03:52,540 --> 00:03:55,380
+so the other resource that I was going to tell you about
+
+42
+00:03:55,380 --> 00:03:57,500
+though it's still a bash resource
+
+43
+00:03:57,500 --> 00:04:13,940
+is Learning the Linux Command Line by William Schatz.
+
+44
+00:04:13,940 --> 00:04:17,800
+I love this book, even though it's dated.
+
+45
+00:04:17,800 --> 00:04:20,300
+It's one of the only books that takes you all the way through,
+
+46
+00:04:20,300 --> 00:04:21,040
+but it's for Bash.
+
+47
+00:04:21,040 --> 00:04:22,120
+This isn't for POSIX, right?
+
+48
+00:04:22,120 --> 00:04:24,340
+there is a really great
+
+49
+00:04:24,340 --> 00:04:25,180
+POSIX
+
+50
+00:04:25,180 --> 00:04:27,600
+POSIX
+
+51
+00:04:27,600 --> 00:04:29,700
+Shills Scripting Bible
+
+52
+00:04:29,700 --> 00:04:32,100
+I'm going to try to find the other reference to this because I haven't seen it yet
+
+53
+00:04:32,100 --> 00:04:33,340
+and I heard it's a good one to go to
+
+54
+00:04:33,340 --> 00:04:35,740
+if anybody else out there in Twitch land
+
+55
+00:04:35,740 --> 00:04:37,920
+has a reference they want to recommend please let me know
+
+56
+00:04:37,920 --> 00:04:46,120
+yeah okay so let's do this
+
+57
+00:04:46,120 --> 00:04:49,660
+there it is
+
+58
+00:04:49,660 --> 00:04:51,680
+PureSHBible that's the one
+
+59
+00:04:51,680 --> 00:04:53,240
+let's go here
+
+60
+00:04:53,240 --> 00:04:56,160
+I wonder if he has a link to it
+
+61
+00:04:56,160 --> 00:04:59,940
+it's yeah but this is
+
+62
+00:04:59,940 --> 00:05:01,600
+yeah anyway
+
+63
+00:05:01,600 --> 00:05:04,140
+and there are a lot of idioms in here that are
+
+64
+00:05:04,140 --> 00:05:06,100
+really valuable like things that you wouldn't
+
+65
+00:05:06,100 --> 00:05:08,240
+know like matching substrings
+
+66
+00:05:08,240 --> 00:05:10,200
+inside of a string using the
+
+67
+00:05:10,200 --> 00:05:12,260
+case statement which is not intuitive at all
+
+68
+00:05:12,260 --> 00:05:14,180
+so those are all the kind
+
+69
+00:05:14,180 --> 00:05:16,260
+of thing that you might want to get
+
+70
+00:05:16,260 --> 00:05:17,260
+with shell
+
+71
+00:05:17,260 --> 00:05:20,240
+collection of purebatch
+
+72
+00:05:20,240 --> 00:05:28,200
+alternatives, Puristage Bible. Where is the link to the actual? I guess this must be it. I thought
+
+73
+00:05:28,200 --> 00:05:33,360
+maybe there was something else here. I guess not. So we're going to go ahead and put that copy in
+
+74
+00:05:33,360 --> 00:05:40,480
+there. So that's another one. What else we got? We've got three minutes left. There is a huge
+
+75
+00:05:40,480 --> 00:05:47,860
+positive shill like wiki out there that usually pops up in results when you look for it.
+
+76
+00:05:50,240 --> 00:05:54,740
+yeah, the bash guide. That's a good one too. I hadn't heard that one.
+
+77
+00:05:54,740 --> 00:06:02,460
+Confident link address. So, you know, the problem is, is like, should you use learn bash or should
+
+78
+00:06:02,460 --> 00:06:06,860
+you learn shell, posit shell? One of the hardest things about that is distinguishing between the
+
+79
+00:06:06,860 --> 00:06:15,100
+two. And that's where shell check is your absolute bestest friend. Seriously, just write code and
+
+80
+00:06:15,100 --> 00:06:19,260
+look it up online and then look it up and shell check. And one of the things too, when you're
+
+81
+00:06:19,260 --> 00:06:28,240
+doing this stuff uh just i'm going to just put this uh as a public service there psa uh you do
+
+82
+00:06:28,240 --> 00:06:29,960
+not need
+
+83
+00:06:29,960 --> 00:06:32,600
+sed
+
+84
+00:06:32,600 --> 00:06:33,840
+and
+
+85
+00:06:33,840 --> 00:06:35,740
+awk and
+
+86
+00:06:35,740 --> 00:06:36,880
+tr
+
+87
+00:06:36,880 --> 00:06:40,320
+as much as you think.
+
+88
+00:06:40,320 --> 00:06:43,560
+You know why?
+
+89
+00:06:43,560 --> 00:06:45,720
+Because why?
+
+90
+00:06:45,720 --> 00:06:50,140
+Because why?
+
+91
+00:06:50,140 --> 00:06:52,300
+Because even
+
+92
+00:06:52,300 --> 00:06:54,280
+POSIX shell has
+
+93
+00:06:54,280 --> 00:06:55,360
+parameter expansion.
+
+94
+00:06:55,360 --> 00:06:57,980
+True.
+
+95
+00:06:58,240 --> 00:07:04,640
+i didn't find that out until last year i had allowed myself to do parameter expansion in bass
+
+96
+00:07:04,640 --> 00:07:13,840
+bash and and pearl's awesome too i love pearl uh so where's my shell check reference oh i have one
+
+97
+00:07:13,840 --> 00:07:22,080
+minute left shell check you gots to have shell check you cannot code without shell check people
+
+98
+00:07:23,200 --> 00:07:28,800
+don't even try it it's so good and the wiki is good too what i might recommend is that you
+
+99
+00:07:28,800 --> 00:07:36,480
+actually go read the wiki uh it's so well done i mean it's just so well done it's just amazing
+
+100
+00:07:36,480 --> 00:07:41,600
+it's it's done in haskell too so which means it's just got kick-ass parsing it's really fast and
+
+101
+00:07:41,600 --> 00:07:46,880
+everything it's just so so amazing so make sure you go check out shell check i think i think writing
+
+102
+00:07:46,880 --> 00:07:52,400
+code that you want and giving yourself sort of you know challenges and then checking with shell
+
+103
+00:07:52,400 --> 00:07:57,440
+check is hands down the best way to learn. If you've never learned how to code at all, then
+
+104
+00:07:57,440 --> 00:08:03,840
+that might be a little bit tougher to do. There's the boost out there. I don't know what day of the
+
+105
+00:08:03,840 --> 00:08:11,280
+boost it is, but the 2021 boost, we have four or five days where we just do POSIX shell scripting.
+
+106
+00:08:11,280 --> 00:08:18,080
+That's it. We do nothing more than POSIX shell. And I'm going to redo that section of the boost
+
+107
+00:08:18,080 --> 00:08:25,300
+over the next year to be just Bash. I'm only going to teach Bash from now on. I'm not going to teach
+
+108
+00:08:25,300 --> 00:08:30,100
+POSIX at all, because I think it's more important for people to learn Bash because of all its power
+
+109
+00:08:30,100 --> 00:08:34,480
+and for the purpose of learning a shell language in the first place. If you're being forced to
+
+110
+00:08:34,480 --> 00:08:41,280
+write a POSIX shell script, there's usually a good reason, and that's usually not that common.
+
+111
+00:08:42,620 --> 00:08:55,500
+usually you are being forced to do bash, to do POSIX, not the norm. Okay. So if you're being
+
+112
+00:08:55,500 --> 00:08:59,660
+told like I was at IBM that thou shalt write code that's going to run on AIX and Solaris and
+
+113
+00:08:59,660 --> 00:09:05,260
+everything else, then learn to write POSIX and learn ShellTrack. Otherwise, learn bash,
+
+114
+00:09:05,260 --> 00:09:09,420
+just learn bash. It's so much more powerful and safer. I know this is going to sound crazy with
+
+115
+00:09:10,700 --> 00:09:16,860
+shell chalk and everything else that is in Bash's history, but it is easier to write safe code in
+
+116
+00:09:16,860 --> 00:09:23,040
+Bash than it is in POSIX shell. It's much, much safer. So learn Bash first is the reason I'm going
+
+117
+00:09:23,040 --> 00:09:27,960
+to teach Bash first from now on. And if you want to, you know, stay tuned for those videos, we'll
+
+118
+00:09:27,960 --> 00:09:32,040
+put that into a series at some point. When I say put it into a series, I don't mean playlist. It'll
+
+119
+00:09:32,040 --> 00:09:38,120
+probably be like a Zettelcast and readme.md file that you just click on and it'll take you to all
+
+120
+00:09:38,120 --> 00:09:41,960
+the videos that put together all of the shell stuff. But over time, this video will probably
+
+121
+00:09:41,960 --> 00:09:48,020
+become a part of that series as well. I think bash is one of the most important, if not the
+
+122
+00:09:48,020 --> 00:09:52,240
+most important language people should learn. And that is a very, very unpopular opinion.
+
+123
+00:09:52,240 --> 00:09:54,060
+But I don't care.
+

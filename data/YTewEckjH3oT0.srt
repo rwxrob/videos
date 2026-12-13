@@ -1,0 +1,424 @@
+1
+00:00:00,000 --> 00:00:06,740
+Okay. Oh, I made the mistake of reading YouTube comments. Don't ever do that. It's a horrible
+
+2
+00:00:06,740 --> 00:00:15,500
+idea. Stick with me here. Okay. So the web, we talked about the web already. And I'm going to
+
+3
+00:00:15,500 --> 00:00:21,760
+talk about one of the topics that people fight about the most when it comes to web technology.
+
+4
+00:00:21,760 --> 00:00:29,100
+In fact, I would go so far as to say that almost all of the fights that happen about
+
+5
+00:00:29,100 --> 00:00:35,320
+web-related technologies and approaches to the web come down to a basic difference of opinion
+
+6
+00:00:35,320 --> 00:00:42,760
+and a different base usage for the web. So hear me out. The web started out, as I did in another
+
+7
+00:00:42,760 --> 00:00:47,060
+very long video about the history of the web. You can watch it if you want. Go look at that.
+
+8
+00:00:47,060 --> 00:00:54,700
+The web started out as a way to share email. Bottom line, put a whole bunch of email on a server,
+
+9
+00:00:55,440 --> 00:01:03,220
+There's first some clickable links in there with pictures of CERN collisions and stuff like that.
+
+10
+00:01:03,220 --> 00:01:06,360
+And you get the World Wide Web that was invented at CERN by Tim Berners-Lee.
+
+11
+00:01:06,360 --> 00:01:11,200
+It was basically a place to put documents and it was a website.
+
+12
+00:01:11,200 --> 00:01:15,620
+Website is a collection of documents that have pictures potentially and hyperlinks.
+
+13
+00:01:15,620 --> 00:01:17,340
+You can click on there and go between the documents.
+
+14
+00:01:17,340 --> 00:01:19,300
+That is the web.
+
+15
+00:01:19,300 --> 00:01:22,640
+That is the fundamental use of the World Wide Web.
+
+16
+00:01:23,220 --> 00:01:43,380
+And one of my biggest complaints is that the modern web in 2024 has become so much more than that that we've kind of lost track of the fact that the original intent of the World Wide Web was to share static documentation that changed on occasion, but it didn't depend on some real-time interaction.
+
+17
+00:01:43,380 --> 00:01:52,380
+It was like, give me the resources, give me the picture, give me the text, and then show it to me, and maybe I can even cache it and keep it locally, right, so I have a copy on my phone or something.
+
+18
+00:01:52,840 --> 00:01:57,320
+that was the original intent of the world wide web it solved a big big problem how do we share
+
+19
+00:01:57,320 --> 00:02:02,200
+documents without spamming everybody in email and it worked and it still works to this day
+
+20
+00:02:02,200 --> 00:02:07,880
+and if you go um hear about tim bernersley's complaints about the web today his primary
+
+21
+00:02:07,880 --> 00:02:14,440
+complaint is that the web has lost its way it just doesn't know about that base usage of the web so
+
+22
+00:02:14,440 --> 00:02:22,520
+what other ways are is the web being used today and and how is this creating um you know division
+
+23
+00:02:22,520 --> 00:02:29,400
+among web developers as well as just absolute confusion and unusability in the web so so the
+
+24
+00:02:29,400 --> 00:02:36,120
+very first usage of the web and i think it should still be the primary usage is for document exchange
+
+25
+00:02:36,120 --> 00:02:40,680
+that means you take a document and i mean a document with sections articles and everything
+
+26
+00:02:40,680 --> 00:02:46,600
+and we'll get into that in another video when we talk about html markdown exchanging documents rich
+
+27
+00:02:46,600 --> 00:02:53,560
+media documents documents that may have a picture or something in there but for the most part they're
+
+28
+00:02:53,560 --> 00:02:58,520
+the kind of documents that could be printed into a book and you could use the book instead right
+
+29
+00:02:58,520 --> 00:03:04,040
+that's the fundamental use of the web now that kind of grew right the first time somebody wanted
+
+30
+00:03:04,040 --> 00:03:10,360
+an interactive graph right then that document kind of changed because that interactive graph
+
+31
+00:03:10,360 --> 00:03:15,480
+where you can change the numbers on the graph and stuff started turning it wasn't a document anymore
+
+32
+00:03:15,480 --> 00:03:20,760
+at that point right because even though there might be a way to print it you know being able
+
+33
+00:03:20,760 --> 00:03:26,040
+to interact with the graph and change the numbers or drag and drop now that's no longer a document
+
+34
+00:03:26,040 --> 00:03:32,280
+now it's kind of an application right and this is the beginning of the biggest division in the
+
+35
+00:03:32,280 --> 00:03:37,960
+entire internet when it comes to the world wide web is that you have people that are making apps
+
+36
+00:03:37,960 --> 00:03:43,480
+and you have people that are making documents and you have people that are mixing the two up
+
+37
+00:03:44,120 --> 00:03:53,960
+and um and so that becomes a really bad problem because now you have content you know that could
+
+38
+00:03:53,960 --> 00:03:58,120
+otherwise be consumed like documents and i remember i don't know if this is still true but
+
+39
+00:03:58,120 --> 00:04:03,000
+at one point i won't say the language but there was one particular language that had a documentation
+
+40
+00:04:03,000 --> 00:04:10,200
+site that could not be viewed without javascript support and when we get when we get down later on
+
+41
+00:04:10,200 --> 00:04:14,760
+when we start talking about the terminal we're going to talk about using um research tools from
+
+42
+00:04:14,760 --> 00:04:19,080
+the terminal such as links and w3m and how to do text-based browsing people think why would i ever
+
+43
+00:04:19,080 --> 00:04:23,480
+do that the main reason to do that is because i can i can find things in a fraction of the time
+
+44
+00:04:23,480 --> 00:04:29,000
+we're talking 1 30th or 1 100th of the time that it takes somebody to do with a graphic-based web
+
+45
+00:04:29,000 --> 00:04:33,560
+browser and i'll show you how to do that because you want to be able to get that research as fast
+
+46
+00:04:33,560 --> 00:04:38,040
+as possible in the world which had gpt still being able to search the worldwide web from the command
+
+47
+00:04:38,040 --> 00:04:44,460
+online is extremely valuable. But when your language or your site or your blog decides to
+
+48
+00:04:44,460 --> 00:04:50,540
+create a JavaScript dependency for what is otherwise an article and a document, just so
+
+49
+00:04:50,540 --> 00:04:55,720
+that it can be rendered properly, you've now stopped that from being used. Not only that,
+
+50
+00:04:55,720 --> 00:04:59,520
+you probably violated a number of things that allow it to be viewed by those who are blind
+
+51
+00:04:59,520 --> 00:05:05,320
+or deaf. And we will talk about that a little bit later, perhaps in a video about all the people,
+
+52
+00:05:05,500 --> 00:05:13,280
+including Pizza Hut, who was sued and lost by the blind community and others because their site
+
+53
+00:05:13,280 --> 00:05:19,040
+was an app and it didn't need to be an app. Okay. So we have the document web and we have the,
+
+54
+00:05:19,040 --> 00:05:24,160
+what I call the app web. This is just as populated by div soup, which we'll talk about when we get
+
+55
+00:05:24,160 --> 00:05:33,200
+into HTML, but it's mostly, it's turned the web worldwide web into a framework for distributing
+
+56
+00:05:33,200 --> 00:05:39,120
+web applications. And I think that's fine. The problem is, as I said already, is the mixing of
+
+57
+00:05:39,120 --> 00:05:45,720
+the document web with the app web. When you mix those two together, you get something that neither
+
+58
+00:05:45,720 --> 00:05:52,320
+is a very good web app, nor can it be used as a document, right? And so the plea that I will put
+
+59
+00:05:52,320 --> 00:06:01,000
+right now in this video is don't mix the two. When possible, separate out your documentation
+
+60
+00:06:01,000 --> 00:06:06,960
+from, thank you for the happy, happy, separate out your documentation from your apps. Okay.
+
+61
+00:06:06,960 --> 00:06:12,560
+Because, because if you have, if you have, you can have your interactive, awesome app thing. It's
+
+62
+00:06:12,560 --> 00:06:16,580
+one of the reasons that I like view so much because view is very modular. You can have an
+
+63
+00:06:16,580 --> 00:06:20,720
+interactive element of your document and it doesn't kill the rest of your document. It still
+
+64
+00:06:20,720 --> 00:06:25,440
+displays and can, you know, your view source is readable and all of that. Okay. So you have the
+
+65
+00:06:25,440 --> 00:06:31,540
+document web and you have the app web, right? And there's still, I think there's, there's two other
+
+66
+00:06:31,540 --> 00:06:38,320
+forms of web that are emerging. Um, there's the streaming web, uh, or the rich media web.
+
+67
+00:06:38,320 --> 00:06:45,200
+And that includes, uh, I mean, people forget this, but you know, uh, Netflix, Disney, um,
+
+68
+00:06:45,200 --> 00:06:50,140
+you know, Amazon prime. I mean, when you go to use Amazon prime, you don't even realize you're
+
+69
+00:06:50,140 --> 00:06:55,700
+using the web anymore but that is all web tech right so we have what i would call the streaming
+
+70
+00:06:55,700 --> 00:07:01,620
+web uh or you know the content delivery web stream but i call it the streaming web the streaming web
+
+71
+00:07:01,620 --> 00:07:06,320
+is largely this what you're watching right now you're watching multimedia videos it's basically
+
+72
+00:07:06,320 --> 00:07:12,820
+the broadcast web um streaming broadcast whatever you want to call it it is web tech i know it's
+
+73
+00:07:12,820 --> 00:07:18,360
+hard to believe but you are now participating in web technology but you almost change your
+
+74
+00:07:18,360 --> 00:07:23,920
+your brain mode when you go to consume that kind of web, right? You're like, no, I'm using, it's
+
+75
+00:07:23,920 --> 00:07:28,200
+like my, my replacement for, you know, the radio or the TV. It's, it's the streaming web. It's the,
+
+76
+00:07:28,200 --> 00:07:35,440
+it's the broadcasting web. And I, I still feel like, um, that that is a part of a part of the
+
+77
+00:07:35,440 --> 00:07:41,580
+web. Um, uh, hyper, yeah. Hypermedia goes back to the sixties. Absolutely. Um, but Berners-Lee
+
+78
+00:07:41,580 --> 00:07:44,840
+didn't invent it. He just applied that technique. That's a good clarification. Thank you, Ronnie.
+
+79
+00:07:45,180 --> 00:08:15,160
+So, so we have those three types, right? Now I believe that there's a third type of web and this, you could call, I used to call it the conversational web. Um, but I would call it the AI web and the, the AI web is just the web being used as an excuse to convey AI information and, um, whether it be auto-generated. Um, I mean, it kind of overlaps with the application web, but I, I feel like it's the web as a transport medium.
+
+80
+00:08:15,180 --> 00:08:23,660
+for AI. And, and it's, it's basically our method of querying, uh, AI. So more and more of the big,
+
+81
+00:08:23,660 --> 00:08:27,720
+like the chat GPTs and the Gemini's and the Googles and all that, these, these things are
+
+82
+00:08:27,720 --> 00:08:32,840
+coming about and we are talking to them and they are answering us. So there's kind of like this
+
+83
+00:08:32,840 --> 00:08:40,760
+AI web, which is its own thing, in my opinion. Um, you know, it's being totally backed by AI
+
+84
+00:08:40,760 --> 00:08:48,640
+engines, and the method of, you know, the method that it communicates with us is sort of based on
+
+85
+00:08:48,640 --> 00:08:53,980
+some of the app web and other things like that, but it's fundamentally about the interacting with
+
+86
+00:08:53,980 --> 00:09:00,880
+AI. And that, we're going to see AI hit all the other areas, but you could also call this,
+
+87
+00:09:00,880 --> 00:09:05,060
+this is the AI web, I would have called conversational web before, or the search web,
+
+88
+00:09:05,060 --> 00:09:13,540
+right um that is its own beast right it's its own beast being able to query and get data out of the
+
+89
+00:09:13,540 --> 00:09:19,740
+web and get it back that that is you know it's yes it's an app it's not really a document right
+
+90
+00:09:19,740 --> 00:09:24,740
+it's formatted into documents but it's it's largely about provide the web itself is providing
+
+91
+00:09:24,740 --> 00:09:31,680
+the front end to data query uh and in this in this day and age that that data querying is ai web so
+
+92
+00:09:31,680 --> 00:09:34,900
+So that would be the fourth major category for the web that I would put.
+
+93
+00:09:34,900 --> 00:09:42,100
+So the four categories for me are the document web, the original web, the app web, which
+
+94
+00:09:42,100 --> 00:09:49,740
+is the web as a transport medium for applications, the streaming web or the broadcast web that
+
+95
+00:09:49,740 --> 00:09:56,520
+includes radio and video like this, and the query web or the AI web, which is I'm getting
+
+96
+00:09:56,520 --> 00:09:58,920
+data and I want data back, whatever that is.
+
+97
+00:09:59,180 --> 00:10:03,180
+usually there's going to be an ai or there's some large amount of data query involved there
+
+98
+00:10:03,180 --> 00:10:08,860
+those are the four types of web and as we go into web development you know when the reason
+
+99
+00:10:08,860 --> 00:10:14,220
+i have to clarify what the different uses of the web are the primary uses and and when we because
+
+100
+00:10:14,220 --> 00:10:17,420
+when we talk about web development people are always like what are you talking about making
+
+101
+00:10:17,420 --> 00:10:23,660
+a basic website that does that mean i have to know how to do x or y i'm like no that we're
+
+102
+00:10:23,660 --> 00:10:28,780
+just talking about making a document so so that i have to say we're not going to be making apps
+
+103
+00:10:28,780 --> 00:10:32,460
+like what do you mean we're not learning javascript i can't make a website without javascript you
+
+104
+00:10:32,460 --> 00:10:37,580
+absolutely can you can make a web document without it right and that is the fundamental
+
+105
+00:10:37,580 --> 00:10:43,420
+reason for this video uh proceed to leave your negative comments below if you disagree
+
+106
+00:10:43,420 --> 00:10:48,940
+i'm having a bad day okay talk to you later
+

@@ -1,0 +1,272 @@
+1
+00:00:00,000 --> 00:00:06,120
+working on my uh jupyter hub cluster and it's actually kind of fun i encourage you to come on
+
+2
+00:00:06,120 --> 00:00:11,380
+in and watch this is see how these errors here i got so this is jupyter hub you've got it set up
+
+3
+00:00:11,380 --> 00:00:14,860
+i'm running a mini cube just has some stuff for work that i'm deploying to our you know
+
+4
+00:00:14,860 --> 00:00:20,280
+developer bible getting ready to demo it and i didn't want to have all these ugly errors in my
+
+5
+00:00:20,280 --> 00:00:28,660
+personally configured uh uh console and this is a long story um you can click on terminal when you
+
+6
+00:00:28,660 --> 00:00:34,980
+go when you uh when you this is vim says you gotta know jupiter hub right so jupiter hub jupiter
+
+7
+00:00:34,980 --> 00:00:40,480
+just runs like a lightweight jupiter hub image there's like eight of them and none of them have
+
+8
+00:00:40,480 --> 00:00:46,360
+a full version of vim none of them have any editor they don't have ping or anything they but they i
+
+9
+00:00:46,360 --> 00:00:53,660
+mean the only editor they have has been tiny which is basically vi basically and uh and i i mean i
+
+10
+00:00:53,660 --> 00:00:57,180
+always knew that but it's been a while since i tried to use my vim rc with the plain old thing
+
+11
+00:00:57,180 --> 00:01:00,860
+I usually have conditionals in there to detect whether the plugin support is there or not.
+
+12
+00:01:00,860 --> 00:01:05,880
+And those if statements in your VimRC can get verbose, but you need them there if you
+
+13
+00:01:05,880 --> 00:01:09,800
+want a VimRC that's going to work everywhere, like even worth plain old VI, right?
+
+14
+00:01:09,800 --> 00:01:13,360
+That has an XRC and you can use the same file and copy to XRC or whatever.
+
+15
+00:01:13,360 --> 00:01:15,780
+A lot of people will have a separate XRC and then they'll have a VimRC.
+
+16
+00:01:15,780 --> 00:01:19,360
+But suffice it to say, if you're going to have a VimRC and you're going to use Vim
+
+17
+00:01:19,360 --> 00:01:25,460
+everywhere, including Vim Tiny, which I want to do, then you need to get around these problems.
+
+18
+00:01:25,460 --> 00:01:26,620
+So this is how I fired up the terminal.
+
+19
+00:01:26,620 --> 00:01:32,360
+I click right here, and you get this really awesome thing, which is, just to give you some sense of this,
+
+20
+00:01:32,360 --> 00:01:37,700
+I actually, this is all getting saved in my PVC, my, you know, inside of a thing.
+
+21
+00:01:37,700 --> 00:01:45,620
+So I just went, this common thing to do, I went into my, this is a repo, right?
+
+22
+00:01:45,620 --> 00:01:50,160
+I just pulled this public repo down from my container so I can just configure my container instantly.
+
+23
+00:01:50,160 --> 00:01:51,600
+It's a really common method to do that.
+
+24
+00:01:51,600 --> 00:01:54,860
+There's like three or four ways of customizing your thing really quickly.
+
+25
+00:01:54,860 --> 00:01:55,820
+You can just copy the files over.
+
+26
+00:01:55,820 --> 00:01:57,340
+But one of the fastest, if you have access to Git,
+
+27
+00:01:57,340 --> 00:01:59,780
+is just Git clone the thing down and then run setup
+
+28
+00:01:59,780 --> 00:02:01,960
+and then have kind of a universal subscript
+
+29
+00:02:01,960 --> 00:02:03,860
+that just assimilates everything where it belongs.
+
+30
+00:02:03,860 --> 00:02:06,680
+And after doing that, that was when, pause.
+
+31
+00:02:06,680 --> 00:02:11,540
+After doing that, I went to go just edit my BashRC file
+
+32
+00:02:11,540 --> 00:02:13,480
+and I noticed all of these errors.
+
+33
+00:02:13,480 --> 00:02:15,640
+And I was like, what is up?
+
+34
+00:02:15,640 --> 00:02:19,280
+I wrote some, these are all functions that I wrote and stuff.
+
+35
+00:02:19,280 --> 00:02:20,560
+My wife is so noisy.
+
+36
+00:02:21,440 --> 00:02:27,200
+And then I did ProTidy, I wrote this to detect bash, to just do something.
+
+37
+00:02:27,200 --> 00:02:30,080
+So these are all things that I had relatively recently and I didn't catch it.
+
+38
+00:02:30,080 --> 00:02:33,520
+I was like, what the heck? It's just VI improve 8.1. Why is it giving me all these problems?
+
+39
+00:02:33,520 --> 00:02:36,640
+So I did a little research. It actually took me about an hour, which is why I'm making this video
+
+40
+00:02:36,640 --> 00:02:40,880
+because I want to save you time. And then I went in and I customized it. So now when I do the same
+
+41
+00:02:40,880 --> 00:02:46,160
+thing, I don't get any of those errors. I can just do, you know, bash for C here and you can't
+
+42
+00:02:46,160 --> 00:02:50,000
+see it. I know it's really tiny. And it just opens up, right? So one of the biggest things
+
+43
+00:02:50,000 --> 00:02:54,000
+that vimtiny doesn't support a syntax highlighting. It is a lot of things. It's pretty much just BI,
+
+44
+00:02:54,000 --> 00:02:58,800
+as I said. So, I went in and added a bunch of things. So, these are all now saved in my current
+
+45
+00:02:58,800 --> 00:03:05,920
+vim rcm adopt files. You can find that in any number of places. But one of the ways of doing
+
+46
+00:03:05,920 --> 00:03:11,760
+that, let me show you, is I'm just going to give you the main thing. And this took a considerable
+
+47
+00:03:11,760 --> 00:03:20,320
+amount of research to figure this hack out. Check for the eval feature it's called and you can do
+
+48
+00:03:20,320 --> 00:03:24,880
+help feature list to get all the features that are enabled and you can check for if you if you
+
+49
+00:03:24,880 --> 00:03:28,000
+want to know whether you have vimtine or not checking for eval is a very generic way to do it.
+
+50
+00:03:28,000 --> 00:03:32,240
+You can also check for syntax highlighting right you can check I did actually below
+
+51
+00:03:32,240 --> 00:03:37,760
+there's another one here where I did if has syntax right that made sense in this particular case
+
+52
+00:03:38,480 --> 00:03:42,880
+because, you know, if I even have the feature compiled into the executable, if you don't,
+
+53
+00:03:42,880 --> 00:03:49,200
+it'll throw an error. And so that's one way to do it. The plugin options, I'll show you really
+
+54
+00:03:49,200 --> 00:03:54,320
+quick. So you can detect if this is a really cool option for detecting if you have plugin support
+
+55
+00:03:54,320 --> 00:03:58,560
+by looking for the file. If you don't have the file, then just don't do any of the plugin stuff.
+
+56
+00:03:58,560 --> 00:04:04,400
+It's really great because that makes a very complex, you know, multiple plugin VimRC usable
+
+57
+00:04:04,400 --> 00:04:09,260
+anywhere by adding that's another little key trick. But this video is primarily about the
+
+58
+00:04:09,260 --> 00:04:16,200
+if eval, because that took a long time to find for me. And so, you know, it skips over.
+
+59
+00:04:16,200 --> 00:04:25,780
+I personally decided to do, to always add, no matter what line it is on, I've decided,
+
+60
+00:04:25,780 --> 00:04:31,320
+I didn't indent here, it didn't make sense. I probably should, but I added this little comment,
+
+61
+00:04:31,460 --> 00:04:35,220
+vimtinydetection. Anytime I use if eval, I'm going to put that there because that's going to
+
+62
+00:04:35,220 --> 00:04:38,580
+confuse the crap out of somebody who doesn't know better. They're going to say, why are you
+
+63
+00:04:38,580 --> 00:04:43,240
+checking if it has eval? You're testing something else, right? And so I put that little comment line
+
+64
+00:04:43,240 --> 00:04:48,020
+there to kind of make sense for the random person who's reading through my vimrc to know what's up
+
+65
+00:04:48,020 --> 00:04:52,200
+so they can know why it's doing that. But now when I open up my vimrc, I get no errors,
+
+66
+00:04:52,200 --> 00:04:56,280
+and that's the end result. So hopefully that tip has helped you a little bit, and you can
+
+67
+00:04:56,280 --> 00:05:01,920
+make those changes. You can always, of course, go see the history on my vmrc file and my .files
+
+68
+00:05:01,920 --> 00:05:06,360
+if you want to see the exact lines that changed. If you want some more details, thanks a lot.
+

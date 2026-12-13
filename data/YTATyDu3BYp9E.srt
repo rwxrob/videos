@@ -1,0 +1,268 @@
+1
+00:00:00,000 --> 00:00:05,080
+right now. So I was doing this earlier. I just noticed a comment on that, and I can actually
+
+2
+00:00:05,080 --> 00:00:09,520
+cause this test to fail, and just by updating this file, it'll rerun the test case only once.
+
+3
+00:00:09,520 --> 00:00:15,000
+It doesn't loop, and people have been asking how I'm doing that using vi-vim. It's actually a pretty
+
+4
+00:00:15,000 --> 00:00:19,920
+simple combination of scripts, which I'll just quickly go through. So these are all in my .files.
+
+5
+00:00:19,920 --> 00:00:26,960
+My .files are accessible from rdbxrob.live, which links you to gitlab.rdbxrob, and here's
+
+6
+00:00:26,960 --> 00:00:32,460
+my .files. I recently just rebased the whole thing. And you can click on that and you can go
+
+7
+00:00:32,460 --> 00:00:40,300
+specifically into scripts directory and you can see where they all are here. I mean, some of them
+
+8
+00:00:40,300 --> 00:00:47,780
+are better than others, but this is just kind of organic. But yeah, gott is right here. And I'm
+
+9
+00:00:47,780 --> 00:00:51,420
+going to show you in the terminal here so you can read it better. It's not very much to it, actually.
+
+10
+00:00:51,420 --> 00:00:54,940
+So I'm actually just going to call it up.
+
+11
+00:00:54,940 --> 00:00:57,100
+VIC is a way for me to be open VI.
+
+12
+00:00:57,100 --> 00:00:59,080
+I'll just show you.
+
+13
+00:00:59,080 --> 00:01:01,120
+So VIC, what is it?
+
+14
+00:01:01,120 --> 00:01:02,420
+It's a command that...
+
+15
+00:01:02,420 --> 00:01:04,340
+What is VIC?
+
+16
+00:01:04,340 --> 00:01:06,840
+VIC is a command that opens up a fun command.
+
+17
+00:01:06,840 --> 00:01:08,940
+It's like super easy to do it that way.
+
+18
+00:01:08,940 --> 00:01:09,660
+I don't have to go look there.
+
+19
+00:01:09,660 --> 00:01:11,500
+So VIC, GOTT.
+
+20
+00:01:11,500 --> 00:01:15,780
+And this actually is designed to be run from a Tmux pane.
+
+21
+00:01:15,780 --> 00:01:18,740
+It runs a GOT tool, which is just go test.
+
+22
+00:01:18,740 --> 00:01:19,700
+And I'll show you that in a second.
+
+23
+00:01:19,700 --> 00:01:25,220
+and then it runs another program called onChange, and onChange will just run whatever this command
+
+24
+00:01:25,220 --> 00:01:30,020
+is with these commands, if anything in the current directory or any subdirectory changes. Let me show
+
+25
+00:01:30,020 --> 00:01:37,140
+you those. The got is actually super easy. It's just run and go test. That's it, and it's just
+
+26
+00:01:37,140 --> 00:01:42,580
+fast to write. I didn't do it as an alias or as an exported function from bash because I wanted to
+
+27
+00:01:42,580 --> 00:01:47,300
+be able to share scripts with people at some point, and it's minimal overhead. Once upon a
+
+28
+00:01:47,300 --> 00:01:51,140
+time i was really anal about about making everything exported functions it was one of
+
+29
+00:01:51,140 --> 00:01:55,700
+the reasons i don't like z shell um over bash which you can't do you can't export functions
+
+30
+00:01:55,700 --> 00:02:00,980
+in z shell the end also can't do bash completion tab completion in z shell another reason not to use
+
+31
+00:02:00,980 --> 00:02:08,020
+it but um so let's do this let's do what the other one was on change see on this is where the magic
+
+32
+00:02:08,020 --> 00:02:22,280
+you can probably guess what this is. This is using a find, which I love. I really love me
+
+33
+00:02:22,280 --> 00:02:28,200
+some find. So here's, it's like, you know, one script does another one, right? So the Unix way,
+
+34
+00:02:28,200 --> 00:02:35,440
+right? So here it is. OnChange calls has changed, which is where the magic is. And when that on
+
+35
+00:02:35,440 --> 00:02:40,680
+it detects that something's changed, if any of the files has changed, then it goes in and calls
+
+36
+00:02:40,680 --> 00:02:46,440
+whatever its arguments are. And in this case, it's just all true to on change, blah, and it just
+
+37
+00:02:46,440 --> 00:02:50,860
+sleeps for five seconds, and then it calls on change. So this doesn't invoke any overhead at
+
+38
+00:02:50,860 --> 00:02:55,400
+all. This is just mostly sleeping in this loop before it does a scan to see if something's
+
+39
+00:02:55,400 --> 00:03:00,320
+changed every half a second. And how does that code work? This is where the find is. It's in
+
+40
+00:03:00,320 --> 00:03:08,960
+has changed, if I remember right. Yep, here we go. So you had a gun. It's like a shell. It's like
+
+41
+00:03:08,960 --> 00:03:13,380
+Matryoshka doll in Russia, right? So it has changed. It has changed calls. I usually do
+
+42
+00:03:13,380 --> 00:03:16,140
+function calls because I never know. I'm going to have to cut and paste them into other bits of
+
+43
+00:03:16,140 --> 00:03:21,640
+code. So this is my common way of doing this. And then we have a local .j file, and it runs
+
+44
+00:03:21,640 --> 00:03:29,680
+changed. Well, what does changed do? Changed is, here's the finally we have the find. And what does
+
+45
+00:03:29,680 --> 00:03:37,760
+this do? So this takes in the, looks up, makes it, creates a temporary directory with all the current
+
+46
+00:03:37,760 --> 00:03:43,980
+changed files. It's doing some parameter expansion there to replace all the slashes with dashes so
+
+47
+00:03:43,980 --> 00:03:50,380
+that I can keep track of the names without putting slashes in them. And then it makes a temp file
+
+48
+00:03:50,380 --> 00:03:58,060
+and it writes, you know, those things to the file if it doesn't exist. Otherwise, it checks to see
+
+49
+00:03:58,060 --> 00:04:03,260
+that file if all the files are newer than the last file so every time it runs it it writes a file
+
+50
+00:04:03,260 --> 00:04:09,340
+that is just just uses as a time stamp and then it uses the newer comparison and find to see whether
+
+51
+00:04:09,340 --> 00:04:14,700
+any of the files in the current directory of type f are that means zero type files not directories
+
+52
+00:04:14,700 --> 00:04:20,380
+are newer than this file and if they are you know let's let's get a list of them all and return
+
+53
+00:04:20,380 --> 00:04:27,420
+those um and so that way i can now if you pass a parameter to it it'll it'll it'll do you know uh
+
+54
+00:04:27,420 --> 00:04:31,740
+it'll it'll pick a directory wherever you you point it at but but right now it's just it's just
+
+55
+00:04:31,740 --> 00:04:37,260
+picking the current working directory so so that's what's going on with that um again that's all if
+
+56
+00:04:37,260 --> 00:04:45,340
+you want to go find those you go to rbx uh you can go to rbx rob dot live which also has got all my
+
+57
+00:04:45,900 --> 00:04:48,860
+my streaming information on here it's funny it doesn't show periscope on there
+
+58
+00:04:48,860 --> 00:04:55,100
+oh i'm gonna have to redo that i i added the twitter thing and and that's a that's bork
+
+59
+00:04:55,100 --> 00:05:00,620
+it's restreamed scrolled anyway if you go over here um and you can click on any of the other
+
+60
+00:05:00,620 --> 00:05:03,580
+links i should probably add it actually i do have a twitter one right yep there it is but
+
+61
+00:05:03,580 --> 00:05:08,620
+the git lab link will take you to here and then you can click on the dot files and go find it
+
+62
+00:05:08,620 --> 00:05:14,620
+all right have fun with that uh i tell you what it sure sure has been nice to have um i uh
+
+63
+00:05:15,340 --> 00:05:19,480
+I, at one point, was just looping, and it was annoying because it was blinking on the screen all the time.
+
+64
+00:05:19,480 --> 00:05:20,720
+So, have fun.
+
+65
+00:05:20,720 --> 00:05:22,100
+If that works, let me know.
+
+66
+00:05:22,100 --> 00:05:24,160
+You know, come chat or leave me a comment.
+
+67
+00:05:24,160 --> 00:05:25,580
+All right, bye.
+

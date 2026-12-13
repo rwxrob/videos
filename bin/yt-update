@@ -62,10 +62,13 @@ do_privacy() {
   while IFS= read -r id; do ids+=("$id"); done < <(sed 's/[[:space:]]*#.*//; s/[[:space:]]*$//' "$idfile" | awk 'NF')
   (( ${#ids[@]} > 0 )) || { echo "no IDs in $idfile" >&2; exit 1; }
   ensure_access
-  local all='[]' i
+  local all='[]' i page
   for ((i = 0; i < ${#ids[@]}; i += 50)); do
     chunk=$(IFS=,; echo "${ids[*]:i:50}")
-    all=$(jq -c --argjson new "$(curl -fsS -H "Authorization: Bearer $access" "$base?part=snippet,status&id=$chunk")" '. + $new.items' <<<"$all")
+    # Pipe both through stdin: with long descriptions they are too big to be
+    # command arguments ("Argument list too long").
+    page=$(curl -fsS -H "Authorization: Bearer $access" "$base?part=snippet,status&id=$chunk")
+    all=$(printf '%s\n%s\n' "$all" "$page" | jq -cs '.[0] + .[1].items')
   done
   echo "--- setting ${#ids[@]} videos to $newstatus"
   jq -r --arg ns "$newstatus" '.[] | "\(.id)  \(.status.privacyStatus) -> \($ns)  \(.snippet.title[:60])"' <<<"$all"
@@ -100,6 +103,7 @@ if [[ $mode == channel ]]; then
   (( ${#desc} <= 1000 )) || { echo "channel description is ${#desc} chars; limit is 1000" >&2; exit 1; }
 else
 md=${YT_DATA_DIR:-$root/data}/YT$uid.md
+[[ -f $md ]] || md=$root/shorts/YT$uid.md   # Shorts live in shorts/
 [[ -f $md ]] || { echo "no such file: $md" >&2; exit 1; }
 
 # Title is the first "# " heading.

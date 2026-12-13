@@ -1,0 +1,232 @@
+1
+00:00:00,000 --> 00:00:08,600
+video on this so you know just don't become a tech bigot this is coming from a guy who has been a
+
+2
+00:00:08,600 --> 00:00:15,460
+tech bigot before um i don't know what it is but there's something about being young that makes you
+
+3
+00:00:15,460 --> 00:00:23,400
+and and and you know ambitious um that tends to make you into more of a tech bigot uh what is a
+
+4
+00:00:23,400 --> 00:00:27,220
+bigot because a person with you know extreme biases you think everybody else is a moron if
+
+5
+00:00:27,220 --> 00:00:33,140
+don't agree with you and again this is a part this video is a part of a series about mentally
+
+6
+00:00:33,140 --> 00:00:38,980
+preparing for a tech job and the warning is it's very cautionary i don't really need to do a lot
+
+7
+00:00:38,980 --> 00:00:43,940
+about this um i do have a couple stories about it though so you can stick around for the stories but
+
+8
+00:00:43,940 --> 00:00:51,300
+the takeaway is don't allow yourself to think that just because you like a particular technology
+
+9
+00:00:52,420 --> 00:00:59,380
+that it is the only solution it might not even be the best solution and picking the best technology
+
+10
+00:00:59,380 --> 00:01:06,580
+for a specific problem may not have anything to do with how good the technology is it may have to do
+
+11
+00:01:06,580 --> 00:01:13,700
+more with the team that's maintaining uh the solution long term so let me give you a very
+
+12
+00:01:13,700 --> 00:01:18,180
+specific example i've talked about this story before but i once helped a good friend of mine
+
+13
+00:01:19,300 --> 00:01:24,820
+uh create a wordpress site uh in php which if anybody knows me you know what i think about that
+
+14
+00:01:24,820 --> 00:01:34,820
+and for her um her uh what's the word the you know the homeowners association right and this
+
+15
+00:01:34,820 --> 00:01:38,900
+is a part of a bigger video about about anticipating the needs about why you should
+
+16
+00:01:38,900 --> 00:01:45,220
+not be a web dev and a bunch of reasons like that but it came about because this person wanted to
+
+17
+00:01:45,220 --> 00:01:53,300
+pay me and i said you know who's going to maintain it and she's like it's going to be me so and again
+
+18
+00:01:53,300 --> 00:01:57,940
+i talk about this in another video but why it's important that you choose solutions that are best
+
+19
+00:01:57,940 --> 00:02:03,620
+for the problem at hand and this particular problem was very specific to this woman
+
+20
+00:02:03,620 --> 00:02:11,140
+who wanted to maintain this site for herself now i hate php php has destroyed projects that i have
+
+21
+00:02:11,140 --> 00:02:17,060
+done before because of memory leaks i know php in 2024 is way better than it was in 2004 when i
+
+22
+00:02:17,060 --> 00:02:24,740
+started you know writing daemons in it which is completely stupid um the point is that you know
+
+23
+00:02:24,740 --> 00:02:32,260
+because i was not you know anti-wordpress which in so many ways another person i helped by the way
+
+24
+00:02:32,260 --> 00:02:39,460
+who did a yoga site they were hacked by a plugin and they lost their entire yoga site um um because
+
+25
+00:02:39,460 --> 00:02:46,420
+php and so you know you would think that that would make me say thou shalt not you know recommend to
+
+26
+00:02:46,420 --> 00:02:54,020
+any further people how to use php php sucks um but when you consider the solution if you're truly
+
+27
+00:02:54,020 --> 00:03:00,920
+in the right mindset that's going to get you the trust that you need to get good and to get employed
+
+28
+00:03:00,920 --> 00:03:07,900
+and to get advanced in your career your employer the person is going to be paying you your customers
+
+29
+00:03:07,900 --> 00:03:14,220
+whether you're customers or your employer they care that to know that you are going to be thinking
+
+30
+00:03:14,220 --> 00:03:20,300
+about their needs all of their needs not just because you think arch is the coolest linux on
+
+31
+00:03:20,300 --> 00:03:23,820
+the planet therefore you're going to do everything in arch you're going to run arch on your laptop
+
+32
+00:03:23,820 --> 00:03:27,440
+blah blah blah and you're going to install arch on the server platforms god help you if you do that
+
+33
+00:03:27,440 --> 00:03:33,340
+by the way dude if you were to install arch in some enterprise technology camps you would literally
+
+34
+00:03:33,340 --> 00:03:38,060
+lose your job over that um there's other jobs there's other companies such as valve where if
+
+35
+00:03:38,060 --> 00:03:44,540
+you used arch it would be part of your job point is you're not biased you're not a bigot you can
+
+36
+00:03:44,540 --> 00:03:52,780
+have preferences you can have opinions god knows i do but that does not mean that they color every
+
+37
+00:03:52,780 --> 00:03:59,740
+recommendation you make for a solution for the person that you are being paid to help
+
+38
+00:04:00,460 --> 00:04:04,140
+Or the person that you just care about who's asking you a question, which language should I
+
+39
+00:04:04,140 --> 00:04:11,580
+learn? You don't just blurt out go or rust. You ask them Socratically, what do you want to do?
+
+40
+00:04:11,580 --> 00:04:19,200
+That is what it means to not be a tech bigot. It means to think about the needs of the person
+
+41
+00:04:19,200 --> 00:04:25,640
+asking the question, whether that be somebody who's paying you or otherwise, what is it that
+
+42
+00:04:25,640 --> 00:04:32,880
+they need and and maybe maybe if they're you know uh maybe if they're somebody in the science field
+
+43
+00:04:32,880 --> 00:04:39,580
+who wants to you know write an you know a real a really quickly handled thing maybe python is the
+
+44
+00:04:39,580 --> 00:04:44,380
+best language for them maybe maybe emacs is the best editor for them because they're never ever
+
+45
+00:04:44,380 --> 00:04:48,800
+leaving their terminal maybe you know what i'm saying there there are a lot there are a lot of
+
+46
+00:04:48,800 --> 00:04:56,680
+considerations um that said and i'll conclude the video with this i have been roundly criticized
+
+47
+00:04:56,680 --> 00:05:03,980
+for being a tech bigot and particularly because i've been so anti-rust uh there's actually an
+
+48
+00:05:03,980 --> 00:05:09,540
+entire reddit thread about my rust um you know disagreements to be fair i went into rust wanting
+
+49
+00:05:09,540 --> 00:05:15,380
+to like it i really did and at the time i was kind of frustrated because it just didn't i first
+
+50
+00:05:15,380 --> 00:05:18,980
+I hated the syntax. I didn't do anything I wanted to. I didn't like the governance committee.
+
+51
+00:05:18,980 --> 00:05:24,500
+And there's a million reasons. But since then, I mean, even then, I wasn't a bigot. I was like,
+
+52
+00:05:24,500 --> 00:05:32,340
+you know what? I don't feel like the hype matches the reality. And I said so. And I got
+
+53
+00:05:32,340 --> 00:05:39,620
+canceled by a bunch of people for calling it out. And I still don't think that's being a tech bigot.
+
+54
+00:05:40,120 --> 00:05:44,600
+And that, this goes into another video, which I'll do immediately called what it means to
+
+55
+00:05:44,600 --> 00:05:49,560
+have strong opinions and, and when you should know to change those opinions and how that
+
+56
+00:05:49,560 --> 00:05:53,120
+prevents you from being a tech bigot and you're being able to change your opinions.
+
+57
+00:05:53,120 --> 00:05:56,120
+For example, um, my position on Rust.
+
+58
+00:05:56,120 --> 00:05:58,820
+Um, so stay tuned for another video on that one.
+

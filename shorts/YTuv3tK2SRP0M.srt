@@ -1,0 +1,40 @@
+1
+00:00:00,800 --> 00:00:05,760
+this is just a quick video about how to synchronize your panes so that you can have the same thing
+
+2
+00:00:05,760 --> 00:00:12,880
+happen in the same directory i mean in this in all three different panes uh with with uh
+
+3
+00:00:12,880 --> 00:00:20,720
+tmux a lot of people already know this so this is uh so to do it you need to do you know colon
+
+4
+00:00:20,720 --> 00:00:28,320
+set sync tab on and then i'll synchronize your panes and then when you want to actually do
+
+5
+00:00:28,320 --> 00:00:35,940
+something individually to each one. You can do set synchronization op. So you just need to make
+
+6
+00:00:35,940 --> 00:00:40,360
+a specific change to this one and then you can go back to it pretty easily. You can of course map
+
+7
+00:00:40,360 --> 00:00:47,640
+that to something. I don't because I don't use this enough to do that. But if you did, you can
+
+8
+00:00:47,640 --> 00:00:52,800
+make it into a quick key if you want to. If you have suggestions about what your favorite key is
+
+9
+00:00:52,800 --> 00:00:55,940
+for synchronized panes and you've actually bound that to a hotkey, please let me know.
+
+10
+00:00:56,320 --> 00:00:57,220
+Maybe I'll use your idea.
+

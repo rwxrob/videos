@@ -1,0 +1,5248 @@
+1
+00:00:00,000 --> 00:00:29,980
+Thank you.
+
+2
+00:00:30,000 --> 00:00:59,980
+Thank you.
+
+3
+00:01:00,000 --> 00:01:29,980
+Thank you.
+
+4
+00:01:30,000 --> 00:01:59,980
+Thank you.
+
+5
+00:02:00,000 --> 00:02:29,980
+Thank you.
+
+6
+00:02:30,000 --> 00:02:59,980
+Thank you.
+
+7
+00:03:00,000 --> 00:03:29,980
+Thank you.
+
+8
+00:03:30,000 --> 00:03:59,980
+Thank you.
+
+9
+00:04:00,000 --> 00:04:29,980
+Thank you.
+
+10
+00:04:30,000 --> 00:04:59,980
+Thank you.
+
+11
+00:05:00,000 --> 00:05:29,980
+Thank you.
+
+12
+00:05:30,000 --> 00:05:42,040
+all right my wife and i had some sort of a disconnect on dinner i was like i'm hungry
+
+13
+00:05:42,040 --> 00:05:49,560
+i feel so bad um all right we are going to get going here on beginner boost day four
+
+14
+00:05:49,560 --> 00:05:57,740
+so i'm already uh two minutes over my normal time i don't know let me ask you guys really
+
+15
+00:05:57,740 --> 00:06:03,440
+quick. This is the problem with starting on time. People wander in kind of late, you know what I
+
+16
+00:06:03,440 --> 00:06:09,660
+mean? So if I start on time, this is an age-old problem I've had, even when I've been teaching at
+
+17
+00:06:09,660 --> 00:06:14,700
+school and stuff. If I start on time, then people get used to knowing that I start on time, and then
+
+18
+00:06:14,700 --> 00:06:19,760
+they end up figuring out that they're late, and then they learn to come early. If I give, say I
+
+19
+00:06:19,760 --> 00:06:23,140
+will wait for five minutes for people to come around, people figure out that there's an extra
+
+20
+00:06:23,140 --> 00:06:27,980
+five minutes. And so they're still five minutes late. So the way my theory goes on this is people
+
+21
+00:06:27,980 --> 00:06:34,360
+are going to be late, are always going to be late, no matter what time you start. And so if you keep
+
+22
+00:06:34,360 --> 00:06:40,380
+pushing it back, they'll keep being late for that time and you end up losing the time. So as of
+
+23
+00:06:40,380 --> 00:06:47,620
+tomorrow, at seven o'clock, I am going to start with our lesson or whatever it is that we had to
+
+24
+00:06:47,620 --> 00:06:53,920
+do. And so if you're not here at seven, like at seven, you can go see the VOD and you won't learn
+
+25
+00:06:53,920 --> 00:06:57,940
+anything. There's a really good chance I'll actually start my first video at seven. I'm
+
+26
+00:06:57,940 --> 00:07:03,980
+going to try to, I mean, I obviously have a certain amount of administrative stuff that I have to do
+
+27
+00:07:03,980 --> 00:07:09,080
+at the beginning, so we'll let that, but I can't guarantee that's going to be the case every time.
+
+28
+00:07:11,520 --> 00:07:12,140
+All right.
+
+29
+00:07:12,140 --> 00:07:13,860
+How's that?
+
+30
+00:07:13,860 --> 00:07:16,560
+Regex Blackmagic.
+
+31
+00:07:16,560 --> 00:07:17,020
+Keep it right.
+
+32
+00:07:17,020 --> 00:07:20,920
+I know it rears to the zeroth argument, which is the name of the script,
+
+33
+00:07:20,920 --> 00:07:24,420
+and I know that somehow cuts away the path and returns its script name,
+
+34
+00:07:24,420 --> 00:07:24,900
+but I don't know.
+
+35
+00:07:24,900 --> 00:07:28,060
+Are we talking about some sort of script?
+
+36
+00:07:28,060 --> 00:07:29,320
+You guys are looking at scripts together?
+
+37
+00:07:29,320 --> 00:07:31,360
+Oh, parameter expansion.
+
+38
+00:07:31,360 --> 00:07:32,720
+Yeah, that's what that's going on.
+
+39
+00:07:32,720 --> 00:07:34,060
+That's parameter expansion, guys.
+
+40
+00:07:34,060 --> 00:07:37,300
+That is the same as base name.
+
+41
+00:07:37,300 --> 00:07:40,340
+So just let me let you know that.
+
+42
+00:07:40,400 --> 00:07:55,520
+So the answer to your question is that $0 thing you posted, that is a parameter expansion that is exactly the same as calling the command base name, which gives you.
+
+43
+00:07:55,520 --> 00:07:57,780
+So this is a little bit of fun trivia here.
+
+44
+00:07:57,780 --> 00:07:59,420
+We're going to get into shell scripting.
+
+45
+00:07:59,420 --> 00:08:02,400
+It's actually the first scripting language we're going to learn to code.
+
+46
+00:08:02,400 --> 00:08:05,160
+And there's some cryptic stuff here.
+
+47
+00:08:05,160 --> 00:08:06,580
+So one of the things is this.
+
+48
+00:08:07,760 --> 00:08:18,740
+So if I did, I don't know, foo equals some bar.
+
+49
+00:08:18,740 --> 00:08:21,900
+So there we go.
+
+50
+00:08:21,900 --> 00:08:24,340
+If we do foo, right, that'll just echo foo.
+
+51
+00:08:24,340 --> 00:08:30,700
+But if I say I want to chomp all the way, I want to chomp everything up to the first slash,
+
+52
+00:08:30,700 --> 00:08:37,200
+and you just get bar, which is exactly the same as base name bar.
+
+53
+00:08:37,760 --> 00:08:47,160
+same thing difference is is it base name is an executable that has to be invoked with a subshell
+
+54
+00:08:47,160 --> 00:08:50,800
+we're going to talk all about that when we do shell scripting that's why that's actually one
+
+55
+00:08:50,800 --> 00:08:54,280
+of the reasons i want to learn shell scripting first even though it's very non-traditional to
+
+56
+00:08:54,280 --> 00:08:57,860
+start with shell scripting first i think it i think it's going to give you a really solid handle
+
+57
+00:08:57,860 --> 00:09:03,600
+on what's going on on the command line you know and you might you might as well just learn the
+
+58
+00:09:03,600 --> 00:09:07,740
+if statements and logic and stuff and boom you got a language under your belt you know why not
+
+59
+00:09:07,740 --> 00:09:18,260
+so um so that's what's up with that uh all right so let's let's go back and i've been working on a
+
+60
+00:09:18,260 --> 00:09:23,240
+lot of stuff today making a workspace builder thing and that's because today we're going to
+
+61
+00:09:23,240 --> 00:09:34,720
+be doing a bunch of stuff with um uh we're going to be doing a bunch of stuff with containers i
+
+62
+00:09:34,720 --> 00:09:39,900
+believe today for the first time uh and shell can make you feel dangerous it is it's dangerous and
+
+63
+00:09:39,900 --> 00:09:47,040
+awesome how's it going deflare welcome everybody um so let's go back to where we are again so if
+
+64
+00:09:47,040 --> 00:09:54,100
+you haven't if you're new uh the the source of all truth and knowledge for the boost here's one space
+
+65
+00:09:54,100 --> 00:10:00,540
+to go it's in the the this is in the title today but this is where you want to bookmark bookmark
+
+66
+00:10:00,540 --> 00:10:08,700
+it star it watch it rss feed follow it if you want to because if anything at all changes here
+
+67
+00:10:08,700 --> 00:10:13,820
+you want to know about it if you want to stay up on the boost and i decided to make this a repo
+
+68
+00:10:13,820 --> 00:10:22,620
+instead of oops uh i decided to make this a repo uh instead of a what do you mean s command not
+
+69
+00:10:22,620 --> 00:10:32,680
+found. Did I break my script? I think I did. Uh-oh. Bad me. There we go. So I've been playing with my
+
+70
+00:10:32,680 --> 00:10:38,100
+path today in case you're wondering. So that's the best way, the most efficient way to do this
+
+71
+00:10:38,100 --> 00:10:41,900
+because it can search everything. You can go in there and you can search for things that you're
+
+72
+00:10:41,900 --> 00:10:46,020
+missing and find it and all that. If I was doing this as a website, that would take a lot more
+
+73
+00:10:46,020 --> 00:10:50,040
+effort to keep that maintained. That's actually what got us last week and last time and every
+
+74
+00:10:50,040 --> 00:10:56,340
+other times. So I'm in the process of putting all knowledge that I have whatsoever, uh, into one of
+
+75
+00:10:56,340 --> 00:11:02,160
+like five repos that are based on Zettelkasten, which we did a video about two days ago. Uh, so
+
+76
+00:11:02,160 --> 00:11:06,960
+if, if you're new and you're wondering, you're going to be lost. So I'm gonna tell you right
+
+77
+00:11:06,960 --> 00:11:12,300
+now, if you're new, you're going to be lost. You need to go back and watch day zero, day one,
+
+78
+00:11:12,300 --> 00:11:18,140
+and day two. Okay. And day three, we are on day three, aren't we? Or did I get it wrong?
+
+79
+00:11:20,040 --> 00:11:22,440
+A little learning is a dangerous thing.
+
+80
+00:11:22,440 --> 00:11:27,000
+Drink deep and taste not the period in the spring.
+
+81
+00:11:27,000 --> 00:11:29,900
+Their shallows draw to intoxicate the brain.
+
+82
+00:11:29,900 --> 00:11:32,720
+And drinking literally sober thus again.
+
+83
+00:11:32,720 --> 00:11:36,040
+That's cool.
+
+84
+00:11:36,040 --> 00:11:39,020
+The sound is quite low.
+
+85
+00:11:39,020 --> 00:11:44,900
+That would be inconsistent with the indicators I have.
+
+86
+00:11:46,280 --> 00:11:49,980
+Unless there's something else here.
+
+87
+00:11:49,980 --> 00:11:51,520
+I'm showing my sound as high.
+
+88
+00:11:51,520 --> 00:11:52,800
+Does anybody else have that for that?
+
+89
+00:11:52,800 --> 00:11:54,120
+All right, just checking.
+
+90
+00:11:54,120 --> 00:12:01,400
+Thank you for the coffee, woman from outside of the screenshot.
+
+91
+00:12:01,400 --> 00:12:02,180
+Bye.
+
+92
+00:12:02,180 --> 00:12:07,780
+So, I actually think I might have the day wrong.
+
+93
+00:12:07,780 --> 00:12:09,300
+What day is it today?
+
+94
+00:12:09,300 --> 00:12:11,360
+We're on day four, right?
+
+95
+00:12:11,360 --> 00:12:13,880
+Day three.
+
+96
+00:12:13,880 --> 00:12:14,720
+Day three.
+
+97
+00:12:14,980 --> 00:12:38,340
+Okay. Day three was Linux and Unix. We talked about the Linux approach yesterday and we're good to go. So now we're back to day four, getting on the terminal. And this actually, I noticed I didn't put containers into day four. We might be able to fit this in today, but I don't want to push this really hard.
+
+98
+00:12:38,340 --> 00:12:47,300
+So what is the goal for day four? Today's goal is to get a terminal for you working, right?
+
+99
+00:12:47,300 --> 00:12:52,980
+And as usual, the purpose of Beginner Boost is not to do it for you, it's to help you get through
+
+100
+00:12:52,980 --> 00:12:57,460
+it, help you learn on your own. It's to show you what you don't know, help you understand what
+
+101
+00:12:57,460 --> 00:13:03,540
+those things are, and then help you as a community figure out how to do those things. So you're not
+
+102
+00:13:03,540 --> 00:13:07,780
+going to see a lot of videos from me showing you step-by-step how to do things because there's tons
+
+103
+00:13:07,780 --> 00:13:12,980
+of stuff out there about that. And if there isn't, then we will do it. But in this particular case,
+
+104
+00:13:12,980 --> 00:13:17,540
+there's not a lot of stuff to say. So what I'm going to tell you to do right now, if you haven't
+
+105
+00:13:17,540 --> 00:13:26,500
+done it, is first of all, if you have a Mac, you need to get a terminal. And I've thought about
+
+106
+00:13:26,500 --> 00:13:29,860
+doing this. I actually have the equipment to do it. It's just not set up right now to actually
+
+107
+00:13:29,860 --> 00:13:34,340
+plug a Mac in and show you how to use a terminal on a Mac. But I'm going to attempt to do that by
+
+108
+00:13:34,340 --> 00:13:38,300
+identifying some resources online, some videos and stuff to show you that you can go watch the
+
+109
+00:13:38,300 --> 00:13:43,580
+same thing. But the bottom line is you can just open up a Mac and, and have a terminal and get
+
+110
+00:13:43,580 --> 00:13:51,220
+it working. Uh, and same thing with windows, you can just open up a console, uh, you know,
+
+111
+00:13:51,220 --> 00:13:55,940
+type CMD and you've got a windows terminal. Now windows is going to take a little bit more doing
+
+112
+00:13:55,940 --> 00:13:59,960
+and we're going to get into that. Um, and I'm just overviewing the day and then we'll go through
+
+113
+00:13:59,960 --> 00:14:03,120
+this one POMO session at a time for each one.
+
+114
+00:14:03,120 --> 00:14:07,980
+And we'll address the questions about VS Code and whether
+
+115
+00:14:07,980 --> 00:14:11,160
+the terminal in there is okay and Alacrity and Kitty and all that.
+
+116
+00:14:11,160 --> 00:14:14,380
+Let's put Kitty up here.
+
+117
+00:14:14,380 --> 00:14:18,180
+All these other great terminals that are out there and what to do about those.
+
+118
+00:14:18,180 --> 00:14:23,820
+And we're going to talk about WSL
+
+119
+00:14:23,820 --> 00:14:30,660
+actually WSL
+
+120
+00:14:30,660 --> 00:14:32,620
+comes down here a little bit farther on
+
+121
+00:14:32,620 --> 00:14:33,980
+but we are going to talk about
+
+122
+00:14:33,980 --> 00:14:35,960
+actually let's put it in here
+
+123
+00:14:35,960 --> 00:14:37,340
+what about WSL
+
+124
+00:14:37,340 --> 00:14:40,400
+on Windows
+
+125
+00:14:40,400 --> 00:14:41,740
+okay so
+
+126
+00:14:41,740 --> 00:14:44,700
+and I've actually had some new information
+
+127
+00:14:44,700 --> 00:14:46,100
+on that so
+
+128
+00:14:46,100 --> 00:14:47,920
+we'll cover that
+
+129
+00:14:47,920 --> 00:14:50,200
+alright
+
+130
+00:14:50,200 --> 00:14:58,800
+All right. So that's the overview today. So the goal for today is for you to be on a terminal.
+
+131
+00:14:58,800 --> 00:15:04,040
+It might not be pretty. If we're going to spend any time at all today customizing the terminal to
+
+132
+00:15:04,040 --> 00:15:10,380
+be pretty and look pretty for you, which isn't always a factor of the terminal itself. Sometimes
+
+133
+00:15:10,380 --> 00:15:15,100
+it's like directory colors and things like that. There's some other configurations you have to set
+
+134
+00:15:15,100 --> 00:15:21,580
+and we'll get into that but but just the baseline theme stuff like that uh you know what what can
+
+135
+00:15:21,580 --> 00:15:27,820
+you do with the theme how can you change it and think um and so so that's that's what that's what
+
+136
+00:15:27,820 --> 00:15:35,900
+we're going to cover uh these three here are all about windows so uh
+
+137
+00:15:40,140 --> 00:15:45,180
+i'm going to keep these under windows and uh we're going to do mac
+
+138
+00:15:45,180 --> 00:15:53,820
+and we'll do mac here mac is actually really easy and is there i mean i don't imagine there's
+
+139
+00:15:53,820 --> 00:15:58,140
+anybody out there if if you have linux i don't have to tell you what to do you just click on it
+
+140
+00:15:58,140 --> 00:16:05,580
+okay so so i'll get the only videos i'm gonna have to so let's do the linux one really fast
+
+141
+00:16:05,580 --> 00:16:12,620
+during this pomo. If you have Linux, just push the command key, super key, Windows key, whatever you
+
+142
+00:16:12,620 --> 00:16:20,140
+want to call it, and type terminal and hit enter. There's your terminal. You have a terminal. That's
+
+143
+00:16:20,140 --> 00:16:23,420
+all you have to do. And then you can go in and configure your terminal. So actually, let's start
+
+144
+00:16:23,420 --> 00:16:27,360
+with Linux before we end this one. So if you happen to have Linux installed, and we're not going to
+
+145
+00:16:27,360 --> 00:16:31,520
+talk about whether you should install Linux or not. We talked about that yesterday. Go back and watch
+
+146
+00:16:31,520 --> 00:16:35,820
+day three, particularly the end of day three, we talked all about what I recommend you should do.
+
+147
+00:16:35,820 --> 00:16:40,740
+You don't necessarily have to install Linux on hardware, but go back and watch that.
+
+148
+00:16:40,740 --> 00:16:47,020
+So if, what about, but if you have Linux and you've got it installed, it's pretty easy.
+
+149
+00:16:47,020 --> 00:16:50,540
+You just, you know, and you go to your preferences here. I'm using GNOME Terminal.
+
+150
+00:16:50,540 --> 00:16:53,840
+We're not going to get into the specific terminals. If you have questions about your
+
+151
+00:16:53,840 --> 00:16:58,100
+terminals during the breaks and stuff, let us know. And we're here to help you set that up.
+
+152
+00:16:58,100 --> 00:17:01,120
+But I really don't want to lose a lot of time on this because really we just want to work
+
+153
+00:17:01,120 --> 00:17:06,160
+the terminal even if it's just black and white now i i do like to have my my terminal colored uh
+
+154
+00:17:06,160 --> 00:17:11,680
+even if it is just a talker container uh so we're gonna spend time with that uh you can just go in
+
+155
+00:17:11,680 --> 00:17:17,760
+here and change the the themes um if you want to do that if you're on um well we'll get into the
+
+156
+00:17:17,760 --> 00:17:24,160
+different themes i uh what's your fonts and everything uh i uh on linux i prefer ubuntu
+
+157
+00:17:24,160 --> 00:17:29,680
+mono nerd font uh which you can go install if you want to the installing fonts is outside of
+
+158
+00:17:29,680 --> 00:17:34,460
+of the scope of this. We're not going to talk about that. But it's not hard. Most of the time
+
+159
+00:17:34,460 --> 00:17:38,580
+when you go out to find a font, you just download it and you double click the file and it says,
+
+160
+00:17:38,580 --> 00:17:44,880
+do you want to install this font? And you say, yes. That happens on Mac, Windows, and Linux
+
+161
+00:17:44,880 --> 00:17:49,280
+exactly the same way. So as you're out there browsing for fonts, make sure you get a safe one.
+
+162
+00:17:49,280 --> 00:17:55,560
+Some of you asked how to get the emojis and stuff in your font. I would strongly suggest
+
+163
+00:17:55,560 --> 00:18:02,000
+nerd fonts. Uh, I did a video about called what's your font. Uh, if you want to go watch that video,
+
+164
+00:18:02,000 --> 00:18:09,660
+but otherwise, um, if you just go search for nerd font, let me see here.
+
+165
+00:18:09,660 --> 00:18:22,340
+Yeah. If you just, uh, Oh, Oh, Oh, Oh, Oh, what have I done? I broke my, did I break my terminal?
+
+166
+00:18:22,340 --> 00:18:24,460
+I did. I feel so
+
+167
+00:18:24,460 --> 00:18:26,420
+dumb. I'm going to have
+
+168
+00:18:26,420 --> 00:18:27,300
+to kill it right now.
+
+169
+00:18:27,300 --> 00:18:32,500
+Yeah, I did. I broke my terminal.
+
+170
+00:18:32,500 --> 00:18:34,280
+You know why?
+
+171
+00:18:34,280 --> 00:18:35,780
+There, that was better.
+
+172
+00:18:35,780 --> 00:18:38,560
+Alright, so CD boost.
+
+173
+00:18:38,560 --> 00:18:41,600
+Yeah.
+
+174
+00:18:41,600 --> 00:18:44,420
+I'm sorry. You know what?
+
+175
+00:18:44,420 --> 00:18:46,140
+It's because I was messing with my script path
+
+176
+00:18:46,140 --> 00:18:48,060
+until I broke stuff, but it's good to break stuff
+
+177
+00:18:48,060 --> 00:18:49,520
+because then you can fix it again. Don't worry.
+
+178
+00:18:49,520 --> 00:18:50,900
+Never fear.
+
+179
+00:18:52,340 --> 00:19:00,780
+uh so i actually don't need to do much here i can just do tmux live duplicate session twitch
+
+180
+00:19:00,780 --> 00:19:06,760
+do we already have one going on okay tmux dash t we're gonna don't worry about this guys
+
+181
+00:19:06,760 --> 00:19:22,800
+do do do do do do do do do do do tmux stash is it just t yeah no what have i done
+
+182
+00:19:22,800 --> 00:19:29,800
+i'm sorry i'm running i i changed my tmux configure i did a lot of stuff today
+
+183
+00:19:29,800 --> 00:19:34,480
+so now i have a problem with this so we're just going to go ahead and tail
+
+184
+00:19:34,480 --> 00:19:41,800
+i'm just gonna run wechat down here again i what i did is i moved i moved wechat over to uh
+
+185
+00:19:41,800 --> 00:19:46,520
+off the server now it's actually local uh that you don't know what that means but
+
+186
+00:19:46,520 --> 00:19:51,500
+we'll eventually talk about that um all right so so so so so
+
+187
+00:19:51,500 --> 00:20:00,620
+i don't know why it's doing that it should not be doing that i must have an error in my tmux
+
+188
+00:20:00,620 --> 00:20:07,240
+i don't know why that is i don't i'm worried
+
+189
+00:20:07,240 --> 00:20:18,160
+i'm i'm actually legitimately worried no what have i done all right so let me try this again
+
+190
+00:20:18,160 --> 00:20:29,880
+do do do do do do do do do do uh okay give me a second here we i i should have checked all this
+
+191
+00:20:29,880 --> 00:20:37,660
+stuff before i was trying to i was trying to do it too fast and i lost my way can you still see
+
+192
+00:20:37,660 --> 00:20:48,460
+what i say hello there irc is not a buffer this is a buffer come on come on come on come on there
+
+193
+00:20:48,460 --> 00:20:58,880
+we go this is not a channel this is not a channel and i am now eventified as the right person all
+
+194
+00:20:58,880 --> 00:21:09,760
+hey there is that working wait did that not work oh that's rvx uh hey there
+
+195
+00:21:09,760 --> 00:21:18,720
+rc this buffer is not a channel i think i broke my twitch irc
+
+196
+00:21:18,720 --> 00:21:25,780
+one minute fifty to fix it no no i'm not gonna fix it i'm done
+
+197
+00:21:25,780 --> 00:21:34,620
+nope i'm just gonna move on we're gonna move on yeah i'm not gonna waste you guys this time
+
+198
+00:21:34,620 --> 00:21:38,420
+but i mean it's stuff i can play with if you guys want to know later
+
+199
+00:21:38,420 --> 00:21:44,140
+it's it's for some reason my twitch isn't isn't logging in so and it's not working on my my system
+
+200
+00:21:44,140 --> 00:21:47,060
+server i mean i know one way i could do it wait
+
+201
+00:21:47,060 --> 00:21:54,620
+did it work oh my gosh it finally worked it took forever
+
+202
+00:21:54,620 --> 00:22:00,840
+all right so good well that makes me feel a little bit better there's something going on
+
+203
+00:22:00,840 --> 00:22:09,980
+i don't know what i'll figure it out that's what it's all about um i i think i have a problem with
+
+204
+00:22:09,980 --> 00:22:15,160
+my my other tmux here and so that's that's kind of the issue here i think i've changed tmux
+
+205
+00:22:15,160 --> 00:22:21,040
+somehow to not be happy and i have a feeling it's because it doesn't have a tmux a tmux thing so
+
+206
+00:22:21,040 --> 00:22:32,640
+uh yeah i was just gonna say uh unset tmux uh tmux see i don't i don't understand what's
+
+207
+00:22:32,640 --> 00:22:41,020
+going on with that something's going on my my tmux is not happy i don't know why so we'll just
+
+208
+00:22:41,020 --> 00:22:48,540
+we'll just keep it there uh i don't i don't i don't know what to do i don't know what to it's
+
+209
+00:22:48,540 --> 00:22:56,560
+it's i'm quite certain it's because i have i did not change my my team up configuration stuff
+
+210
+00:22:56,560 --> 00:23:01,340
+so yeah anyway um
+
+211
+00:23:01,340 --> 00:23:08,420
+the crazy thing is is that the is that the b1 is working so we'll just keep down okay fine
+
+212
+00:23:08,420 --> 00:23:17,200
+all right that was an unnecessary break so we're going to start a new um uh whatever you want to
+
+213
+00:23:17,200 --> 00:23:46,400
+Oh, you want to swap? You guys want to see something cool? Let's see. Swap pane. Swap pane from one to two. There. Fish. There. All right. So next thing's first. Next thing's next. Whatever you want to call about that. You know what else you can do with T-Mucks? You can actually type directly to it. Yeah.
+
+214
+00:23:47,200 --> 00:23:56,120
+i know there's a show called fish it's kind of a joke time for us to do a video so um
+
+215
+00:23:56,120 --> 00:24:01,300
+and i've already actually sort of done this video but we'll go ahead and do it again
+
+216
+00:24:01,300 --> 00:24:07,600
+no not anything yet we're about to do it right now so uh just me messing around so the new topic
+
+217
+00:24:07,600 --> 00:24:26,020
+will be let's do a topic called getting windows get windows terminal that is the current topic
+
+218
+00:24:26,020 --> 00:24:34,200
+and so get a witness terminal this is gonna be really weird because you're just gonna see me
+
+219
+00:24:34,200 --> 00:24:40,600
+with a linux terminal here talking about this uh and i'm i'm not you know i'm trying to keep this
+
+220
+00:24:40,600 --> 00:24:46,840
+fast so how do you get a windows terminal well there there are many ways to get terminal so the
+
+221
+00:24:46,840 --> 00:24:53,480
+first thing you should know and i'm going to see if i can show you this just through um you know
+
+222
+00:24:54,520 --> 00:25:02,200
+pictures. Windows Terminal. And we'll go see what we can find here.
+
+223
+00:25:02,200 --> 00:25:12,320
+I'm going to open up this one. And a new browser. So this is the Windows Terminal you want.
+
+224
+00:25:12,320 --> 00:25:19,340
+It's really sexy. You want to see the video? It's got a pretty cool video that goes with it.
+
+225
+00:25:19,340 --> 00:25:23,320
+I mean, I have nothing to do with Microsoft, of course, but the video is kind of fun. It takes
+
+226
+00:25:23,320 --> 00:25:27,400
+like a few seconds the new windows terminal i have yeah i have to tell you this is a big deal
+
+227
+00:25:27,400 --> 00:25:38,780
+because uh because it has where is the promo here it is you guys ready i like the music i like the
+
+228
+00:25:38,780 --> 00:25:46,520
+music it's like they try to be like all cool like apple you guys ready oh does this make you want
+
+229
+00:25:46,520 --> 00:25:53,480
+use windows it might be like oh my god it's like so loud it blew my ears out
+
+230
+00:25:53,480 --> 00:26:14,520
+powershell now don't you just want to go do powershell look at all those back slashes
+
+231
+00:26:16,520 --> 00:26:26,200
+watch what i do i just got muted for that you watch this video is going to get muted and like
+
+232
+00:26:26,200 --> 00:26:30,900
+banned by microsoft and blah blah blah it's an advertisement for god's sake you think they would
+
+233
+00:26:30,900 --> 00:26:35,460
+like that i played it for them but youtube who knows what they're going to do actually there's
+
+234
+00:26:35,460 --> 00:26:40,300
+a number of things in this that i want to show you that they argue for you to get the new windows
+
+235
+00:26:40,300 --> 00:26:47,860
+this is 2019 i actually saw this when they when they did the um the uh what was it uh is it edge
+
+236
+00:26:47,860 --> 00:26:51,900
+they call it they have their conference over microsoft uh and that was the first time i saw
+
+237
+00:26:51,900 --> 00:26:57,200
+wso2 i watched hours and hours of videos from the internals teams uh i watched the people talking
+
+238
+00:26:57,200 --> 00:27:02,880
+about it um who worked on this terminal they talked about all the challenges they had um
+
+239
+00:27:02,880 --> 00:27:07,000
+getting off of the old terminal you can understand it with the the command terminal from windows has
+
+240
+00:27:07,000 --> 00:27:14,540
+been the same for decades um yeah and well you know it's funny somebody mentioned they like the
+
+241
+00:27:14,540 --> 00:27:22,540
+right like right click uh we've been middle clicking from unix forever so i do think it's
+
+242
+00:27:22,540 --> 00:27:28,040
+kind of cute that people are like realizing that the way the mouse was originally intended to be
+
+243
+00:27:28,040 --> 00:27:32,340
+used you know engelbart that's how he wanted the three button mouse is the original mouse style
+
+244
+00:27:32,340 --> 00:27:38,180
+not what Microsoft made and and it it had a right you know it had a middle click to do paste
+
+245
+00:27:38,180 --> 00:27:41,420
+you would select and then you would push a button for middle click and it would paste
+
+246
+00:27:41,420 --> 00:27:45,320
+and so it's it's funny because a lot of Microsoft people with the new Windows terminal like oh my
+
+247
+00:27:45,320 --> 00:27:49,340
+god you can right click and it just pastes you don't have to even use your keyboard like yeah
+
+248
+00:27:49,340 --> 00:27:56,040
+that's how it was invented in 1969 and then it took Microsoft to screw it up and cause everybody
+
+249
+00:27:56,040 --> 00:28:01,660
+to have to do ctrl c ctrl v for the rest of their lives even though that was you know that's an
+
+250
+00:28:01,660 --> 00:28:05,260
+interrupt and all those other reasons uh every terminal has paste yeah
+
+251
+00:28:05,260 --> 00:28:15,240
+so this is a terminal you want um i i did make a video complaining about it there is a couple
+
+252
+00:28:15,240 --> 00:28:19,040
+of things i don't like about it uh i don't i actually i think you can get it for linux
+
+253
+00:28:19,040 --> 00:28:23,620
+i do i think you can get it for windows windows terminal for linux yeah i i thought that was
+
+254
+00:28:23,620 --> 00:28:30,000
+really weird it's like how do i sell yeah yeah add terminal and new windows no that's different
+
+255
+00:28:30,000 --> 00:28:34,920
+So, this is different. We're going to do this next. Here's why it's awesome. Lots of good videos
+
+256
+00:28:34,920 --> 00:28:39,160
+out here. Watch other people. You don't have to watch me for this. So, get it. Go get it. Go get
+
+257
+00:28:39,160 --> 00:28:42,620
+it from the store. If you're working in an enterprise that doesn't have access to the store,
+
+258
+00:28:42,620 --> 00:28:51,420
+you might have to do some extra things to get it and stuff. So, the Windows Terminal. Windows
+
+259
+00:28:51,420 --> 00:28:56,900
+Terminal just did it. And you don't, okay, when you watch a lot of videos about the Windows
+
+260
+00:28:56,900 --> 00:29:02,460
+you're going to see things. They're going to tell you, uh, can I get it for here? I don't think I
+
+261
+00:29:02,460 --> 00:29:10,820
+can. No, I don't think I want it. Um, uh, you're going to, they're going to, they're going to tell
+
+262
+00:29:10,820 --> 00:29:17,020
+you stuff about WSL and Unix and all this stuff. Don't bother with that stuff yet. That's tomorrow.
+
+263
+00:29:17,020 --> 00:29:21,640
+Okay. So tomorrow we're going to do that. If you, if you want to take your hand at it, you can do
+
+264
+00:29:21,640 --> 00:29:29,880
+it. I'll spoiler alert. Tomorrow, we're going to be installing Docker. And that means on Windows
+
+265
+00:29:29,880 --> 00:29:38,480
+that you want to install WSL 2 and then Docker Desktop. And if you have WSL or WSL 2. So,
+
+266
+00:29:38,480 --> 00:29:46,000
+see, somebody asked about that. See, you, okay. So, strictly speaking, Windows Terminal is not
+
+267
+00:29:46,000 --> 00:29:54,560
+the same as WSL. Not the same. WSL is the Windows subsystem for Linux, and so you just need, you can
+
+268
+00:29:54,560 --> 00:29:58,880
+actually install the Windows Terminal and use the command prompt in PowerShell before you ever
+
+269
+00:29:58,880 --> 00:30:03,800
+install WSL2. Most people, however, will probably read about it, will read about people setting up
+
+270
+00:30:03,800 --> 00:30:09,500
+WSL2 and then installing Windows Terminal, which will show that it has it in there. It'll have a
+
+271
+00:30:09,500 --> 00:30:15,060
+little tab, and you can go run Linux from there. And there's a number of problems with WSL2 for
+
+272
+00:30:15,060 --> 00:30:20,500
+Linux, some of which I've documented very vocally. I did a big rant about why WSL2 is
+
+273
+00:30:20,500 --> 00:30:28,580
+busted, particularly if you're using AnyConnect from Cisco, which a lot of people are from their
+
+274
+00:30:28,580 --> 00:30:35,880
+VPN. You can't even connect. There's a big firewall issue. This is the goal for Windows
+
+275
+00:30:35,880 --> 00:30:42,000
+people. Windows people have the most work to do for the next two days. You have the most work to
+
+276
+00:30:42,000 --> 00:30:45,800
+do. Linux has already got a terminal. Mac's already got a terminal. The Windows people are
+
+277
+00:30:45,800 --> 00:30:49,720
+going to have to go through a number of steps. So I'm just going to talk about those steps right now.
+
+278
+00:30:49,720 --> 00:30:54,720
+This video is supposed to be about Windows Terminal, but if you want to go ahead and do that
+
+279
+00:30:54,720 --> 00:31:03,300
+first, we'll make another video about WSL2. Okay, so I'm going to stop this video right now,
+
+280
+00:31:03,460 --> 00:31:07,040
+And you guys just know that that's the end of that one.
+
+281
+00:31:07,040 --> 00:31:09,820
+All right.
+
+282
+00:31:09,820 --> 00:31:12,040
+So next video, though.
+
+283
+00:31:12,040 --> 00:31:18,020
+So let's do this.
+
+284
+00:31:18,020 --> 00:31:18,900
+Let's do.
+
+285
+00:31:18,900 --> 00:31:25,080
+Okay.
+
+286
+00:31:25,080 --> 00:31:27,000
+So, yeah, first of all, if you.
+
+287
+00:31:27,000 --> 00:31:27,780
+All right.
+
+288
+00:31:27,780 --> 00:31:32,500
+Let me start by saying nobody has to install these things if you don't want to.
+
+289
+00:31:33,200 --> 00:31:37,140
+If you-- all right, so let's do a video about that.
+
+290
+00:31:37,140 --> 00:31:38,060
+Let's do a video about that.
+
+291
+00:31:38,060 --> 00:31:45,240
+So let's do a video about that really quickly.
+
+292
+00:31:45,240 --> 00:31:59,200
+OK, so let me do another video.
+
+293
+00:31:59,200 --> 00:32:01,200
+Add a stream marker.
+
+294
+00:32:01,200 --> 00:32:01,660
+All right.
+
+295
+00:32:01,660 --> 00:32:04,000
+So we're going to talk about this really quickly as well.
+
+296
+00:32:04,000 --> 00:32:12,180
+So we've talked about installing some of the other terminals, particularly Windows Terminal, which is for Microsoft, which means that they track you and they do different things.
+
+297
+00:32:12,180 --> 00:32:14,640
+You can try to find ways to just disable that.
+
+298
+00:32:14,640 --> 00:32:21,780
+And it's really up to you how much of that you're okay with.
+
+299
+00:32:21,780 --> 00:32:26,700
+But what I'm going to suggest against is something that I used to actually really like, and I don't like it anymore.
+
+300
+00:32:26,700 --> 00:32:30,960
+It's a terminal from the Rust people called Alacrity.
+
+301
+00:32:31,660 --> 00:32:36,320
+And, um, and there's some other stuff in, I don't know where Kitty's from.
+
+302
+00:32:36,320 --> 00:32:40,680
+It's another, there are a lot of alternative terminals out there that run everywhere.
+
+303
+00:32:40,680 --> 00:32:45,820
+And the biggest argument for learning, using Alacrity and Kitty is almost always a consistent
+
+304
+00:32:45,820 --> 00:32:50,400
+configuration, uh, and a consistent experience across all operating systems.
+
+305
+00:32:50,400 --> 00:32:53,960
+So a lot of people like that and they, they push it a lot.
+
+306
+00:32:53,960 --> 00:32:56,780
+Other streamers have had people pushing it on their streams as well.
+
+307
+00:32:57,520 --> 00:33:02,120
+The guy, Undead Leech, who's one of the maintainers for the Alacrity project, was a regular here for a long time.
+
+308
+00:33:02,120 --> 00:33:04,940
+These actually made transparency in our Esky Aquarium.
+
+309
+00:33:04,940 --> 00:33:12,280
+But these, I got to tell you straight up that I have run into significant bugs with Alacrity.
+
+310
+00:33:12,280 --> 00:33:13,720
+At first, they were just annoyances.
+
+311
+00:33:13,720 --> 00:33:20,600
+But the biggest bug that I recently encountered with Alacrity, which they might fix eventually, was on Windows.
+
+312
+00:33:20,600 --> 00:33:24,520
+If I was in full screen with Alacrity and I got a notification of any kind,
+
+313
+00:33:25,060 --> 00:33:33,620
+It would not only would it not display it properly, it would reposition my buffers and auto-scroll my screen.
+
+314
+00:33:33,620 --> 00:33:37,440
+And so every time a notification came up, I had no idea where I was.
+
+315
+00:33:37,440 --> 00:33:43,180
+I had to refresh my screen, heal it with Control-L, and I had to go find my spot where I was.
+
+316
+00:33:43,180 --> 00:33:44,620
+That is not okay.
+
+317
+00:33:44,620 --> 00:33:47,360
+That is a completely unworkable solution.
+
+318
+00:33:47,360 --> 00:33:53,660
+And it also doesn't do all of the ANSI terminal escapes and some of the colors and stuff that I like to use.
+
+319
+00:33:53,800 --> 00:33:59,040
+it doesn't have its support for Blink. It's just missing a lot of stuff still because it's still
+
+320
+00:33:59,040 --> 00:34:04,540
+a beta project. It's not really finished. It's wicked fast. It's GPU accelerated and all of that,
+
+321
+00:34:04,540 --> 00:34:07,460
+but these days you really don't notice a difference if you're using a terminal.
+
+322
+00:34:07,460 --> 00:34:13,540
+So I suggest to, particularly to the people who are just beginning, to use what's easiest for you
+
+323
+00:34:13,540 --> 00:34:19,660
+to install and get going with, and especially for the learning process. I mean, if you are so afraid
+
+324
+00:34:19,660 --> 00:34:24,620
+of Microsoft sniffing you, you probably shouldn't even put Microsoft on your computer at all.
+
+325
+00:34:24,620 --> 00:34:35,340
+You can't say, "Well, I don't want telemetry in my Windows terminal, but I'm also okay with
+
+326
+00:34:35,340 --> 00:34:46,460
+Windows, period." If you're going to drop the telemetry, drop Windows, or learn to use a
+
+327
+00:34:46,460 --> 00:34:50,900
+a container and just use it within the container. And when you set up Docker container and stuff
+
+328
+00:34:50,900 --> 00:34:54,960
+like that, the terminal's not going to know anything about what's going on in there unless
+
+329
+00:34:54,960 --> 00:34:59,820
+there's something in there that I'm not aware of. But when it comes to Alacrity and Kitty,
+
+330
+00:34:59,820 --> 00:35:04,400
+I would just say no to that. And that's a really short video that I just tell you
+
+331
+00:35:04,400 --> 00:35:09,140
+why I don't like Alacrity and Kitty these days. I do have a configuration for it. I really like
+
+332
+00:35:09,140 --> 00:35:15,620
+the YAML configuration that you can set group box or whatever you want. And there's a lot of
+
+333
+00:35:15,620 --> 00:35:17,920
+You can change transparency just by changing the file.
+
+334
+00:35:17,920 --> 00:35:25,360
+I really, really hate Microsoft Windows' really hidden path to its JSON configuration file.
+
+335
+00:35:25,360 --> 00:35:32,560
+It is really, really hard to pull that thing out and put it in and save it someplace so you can do it again.
+
+336
+00:35:32,560 --> 00:35:38,860
+You have to use the graphic interface to change the configuration of your terminal.
+
+337
+00:35:38,860 --> 00:35:40,980
+You can't just go to the file.
+
+338
+00:35:40,980 --> 00:35:50,860
+The file is so buried that you have to use the graphic interface to kind of point you to the file so then you can go get the file from the non-graphic interface.
+
+339
+00:35:50,860 --> 00:35:52,700
+It's just crazy.
+
+340
+00:35:52,700 --> 00:35:55,880
+But, you know, eventually you can get rid of Windows.
+
+341
+00:35:55,880 --> 00:35:56,760
+You don't need to use it at all.
+
+342
+00:35:56,760 --> 00:36:10,820
+So my suggestion to you, if you're just starting out again, especially on Windows, is to just use Windows Terminal as is and then, you know, go in there and make your adjustments and that kind of thing.
+
+343
+00:36:10,980 --> 00:36:15,100
+we'll talk about the Groobox theme as its own video today as well.
+
+344
+00:36:15,100 --> 00:36:19,080
+So this video is supposed to be about Alacrity and Kitty.
+
+345
+00:36:19,080 --> 00:36:22,440
+Just the reason I don't think you should use them
+
+346
+00:36:22,440 --> 00:36:25,400
+is because they're not there by default.
+
+347
+00:36:25,400 --> 00:36:27,640
+They're harder to install and get.
+
+348
+00:36:27,640 --> 00:36:28,860
+I mean, they're not that hard to install,
+
+349
+00:36:28,860 --> 00:36:31,240
+but they also have quirks in them
+
+350
+00:36:31,240 --> 00:36:35,240
+that are enough to get you to have a bad day.
+
+351
+00:36:35,240 --> 00:36:37,660
+And so I had discussed some of that.
+
+352
+00:36:37,660 --> 00:36:40,040
+So that video was kind of all over the place, but oh well.
+
+353
+00:36:40,980 --> 00:36:51,460
+so uh next video um yeah i hate those i don't like honeymoon at all you guys can use those if
+
+354
+00:36:51,460 --> 00:37:00,500
+you want so a lot of people like alacrity and there's yeah yeah i've you'd have to look deep
+
+355
+00:37:00,500 --> 00:37:05,220
+for the problems on alacrity on linux uh alacrity on linux isn't got very many problems at all
+
+356
+00:37:05,220 --> 00:37:12,160
+so let's take a this okay we're going to be we're between videos here so at 7 44 i'll do another
+
+357
+00:37:12,160 --> 00:37:18,880
+video you guys have your questions you want to be informal right now is the time to do it um so again
+
+358
+00:37:18,880 --> 00:37:19,880
+uh
+
+359
+00:37:19,880 --> 00:37:28,000
+my chroma key is my chroma not working what's my chroma doing right now
+
+360
+00:37:28,000 --> 00:37:39,940
+did i knock myself out of whack again today has been a bad day man you know what it is
+
+361
+00:37:39,940 --> 00:37:44,740
+this thing keeps rotating i have no idea why but it keeps rotating
+
+362
+00:37:44,740 --> 00:37:52,040
+thank you for that i might have to write off some of these videos and just redo them they're short
+
+363
+00:37:52,040 --> 00:38:00,300
+videos. They're really short videos. So, yeah, let's actually do that. Let's do that. Let's redo
+
+364
+00:38:00,300 --> 00:38:15,880
+the video here. Let's do a video. All right, I'm going to do a video. How's my chroma? Does it look
+
+365
+00:38:15,880 --> 00:38:21,060
+better? Yeah, you know what I think it is? I think it's the wiggling. It just sort of slowly
+
+366
+00:38:21,060 --> 00:38:36,080
+rotates off all right um do do do do i do that video again because it was like all over the place
+
+367
+00:38:48,080 --> 00:38:57,760
+All right. Ready, set. Damn it. This is going to be short videos.
+
+368
+00:38:57,760 --> 00:39:09,120
+All right. So this topic seems to be pretty popular. So I'm going to redo this topic
+
+369
+00:39:09,120 --> 00:39:16,240
+and I'm going to do a TLDR for you right away. For the sake of the boost, the beginner boost,
+
+370
+00:39:17,680 --> 00:39:23,320
+I don't think it's worth time messing with your terminal or messing with the new terminal.
+
+371
+00:39:23,320 --> 00:39:27,420
+I think you should do that, just like I think you should play around with lots of different
+
+372
+00:39:27,420 --> 00:39:28,600
+Linux OSs and stuff.
+
+373
+00:39:28,600 --> 00:39:33,040
+But for the boost, I just want to get you boosted, and then you can go play around with
+
+374
+00:39:33,040 --> 00:39:38,600
+all that stuff when you have time to do that, and you've learned all the major basic stuff
+
+375
+00:39:38,600 --> 00:39:38,900
+first.
+
+376
+00:39:38,900 --> 00:39:45,120
+So, by the way, to the studio audiences here, we've got quite a few people in here, there
+
+377
+00:39:45,120 --> 00:39:46,240
+are a number of other terminals.
+
+378
+00:39:46,380 --> 00:39:50,340
+The reason that I don't recommend use Alacrity is because it has enough quirks.
+
+379
+00:39:50,340 --> 00:39:52,320
+First of all, it has to be installed, which is not that bad.
+
+380
+00:39:52,320 --> 00:39:58,360
+But anytime you use anything besides what's on there already, you have to do installation
+
+381
+00:39:58,360 --> 00:40:01,740
+and futzing, and it takes away time from your boost time.
+
+382
+00:40:01,740 --> 00:40:04,220
+And I want to be, you know, it's going to take us a long time.
+
+383
+00:40:04,220 --> 00:40:05,060
+We've got a lot of stuff to do.
+
+384
+00:40:05,060 --> 00:40:11,320
+So I don't want to bog you down with a bunch of these little details, which includes installing
+
+385
+00:40:11,320 --> 00:40:13,480
+another terminal and talking about why that terminal is a thing.
+
+386
+00:40:13,760 --> 00:40:18,940
+By the way, this goes the same for window managers, and we're not even going to talk
+
+387
+00:40:18,940 --> 00:40:22,180
+about window managers at all, because it's not a part of the boost at all.
+
+388
+00:40:22,180 --> 00:40:23,900
+We're going to be just on the terminal.
+
+389
+00:40:23,900 --> 00:40:25,980
+All of those things are really interesting things.
+
+390
+00:40:25,980 --> 00:40:28,440
+They're just not relevant to the beginner boost.
+
+391
+00:40:28,440 --> 00:40:29,980
+You can have talking about this.
+
+392
+00:40:29,980 --> 00:40:33,720
+So if you guys want to share terminals with each other and which ones you like to use
+
+393
+00:40:33,720 --> 00:40:35,860
+better than the other, go for it.
+
+394
+00:40:35,860 --> 00:40:41,740
+But bottom line, I don't use Alacrity anymore because it has a major bug or two in Windows
+
+395
+00:40:41,740 --> 00:40:43,400
+that causes it to really screw up with notifications.
+
+396
+00:40:43,760 --> 00:40:51,240
+I've never experienced a problem on Alacrity on Linux, except for having it not use all of the ASCII terminal escapes.
+
+397
+00:40:51,240 --> 00:40:52,980
+There are a few of them that are missing.
+
+398
+00:40:52,980 --> 00:40:56,720
+I actually wrote a library, and I noticed that the Alacrity stuff wasn't there yet.
+
+399
+00:40:56,720 --> 00:41:00,840
+And I confirmed with UndeadLeach, one of the committers there, that that was not in there yet.
+
+400
+00:41:00,840 --> 00:41:03,080
+So these are still beginner projects.
+
+401
+00:41:03,080 --> 00:41:03,640
+They're nice.
+
+402
+00:41:03,640 --> 00:41:06,340
+They're really fast for GPU accelerated things.
+
+403
+00:41:06,340 --> 00:41:08,820
+But GNOME Terminal works fine for me on Linux.
+
+404
+00:41:10,440 --> 00:41:14,040
+And the other, you know, the built-in, the Windows terminal works fine for me on Windows.
+
+405
+00:41:14,040 --> 00:41:20,540
+And on Mac, of course, just the Mac terminal is actually one of the best terminals I've ever
+
+406
+00:41:20,540 --> 00:41:26,500
+encountered, period, hands down, that's just built in. And there's significant difference
+
+407
+00:41:26,500 --> 00:41:32,060
+of opinion about this. Konimu, and there's all these other terminals, iTerm2, and you're going
+
+408
+00:41:32,060 --> 00:41:36,660
+to read a lot about people's favorite terminal. The biggest decision you need to make when you're
+
+409
+00:41:36,660 --> 00:41:43,100
+deciding what terminal to use is how easy is it going to be to configure and get working no matter
+
+410
+00:41:43,100 --> 00:41:49,160
+what. And that's why just use what comes with a computer. That's my take. If you want to do more
+
+411
+00:41:49,160 --> 00:41:57,220
+customization, that's fine. I just don't like losing time on that. Okay. So wait, why didn't
+
+412
+00:41:57,220 --> 00:42:06,700
+that pop up oh that was a yeah yeah yeah a lot of people use different things there's a lot of
+
+413
+00:42:06,700 --> 00:42:12,880
+different stuff that gets used and you can use whatever you want so that this again you're the
+
+414
+00:42:12,880 --> 00:42:19,220
+boss of you you use what you want but i'm telling you if you just use gnome terminal and use the
+
+415
+00:42:19,220 --> 00:42:23,240
+terminal mac terminal that comes with mac and use the the new windows terminal that comes with
+
+416
+00:42:23,240 --> 00:42:26,340
+Windows, the default terminal on Windows is unacceptable.
+
+417
+00:42:26,340 --> 00:42:27,580
+It doesn't do anything.
+
+418
+00:42:27,580 --> 00:42:31,400
+Then if you use those things, you should be fine.
+
+419
+00:42:31,400 --> 00:42:34,140
+OK, so another question coming up about that.
+
+420
+00:42:34,140 --> 00:42:35,800
+Let's do another video on that.
+
+421
+00:42:35,800 --> 00:42:42,560
+I want to see if I can make sure I got all this in here.
+
+422
+00:42:42,560 --> 00:42:49,300
+OK, so VS Code, if you would have a kitty or alacrity,
+
+423
+00:42:49,300 --> 00:42:50,400
+or are we talking about that?
+
+424
+00:42:53,240 --> 00:42:55,640
+VS Code. Okay. Let's talk about all these other things.
+
+425
+00:42:55,640 --> 00:43:05,820
+The boost. Okay. So I was afraid of this. When we talk about... I wonder if we can make this
+
+426
+00:43:05,820 --> 00:43:15,020
+into a video. I'm going to make a video about this.
+
+427
+00:43:23,240 --> 00:43:39,680
+The terminal is different than the command line.
+
+428
+00:43:39,680 --> 00:43:48,960
+I guess I need to make a video about that, because I'm trying to make it easy for people.
+
+429
+00:43:48,960 --> 00:44:00,720
+beginners are not going to, I'm not going to get this. So, um, is that under 50 characters?
+
+430
+00:44:00,720 --> 00:44:11,920
+All right, we're gonna do another video. Um, so I, this is a tough time. This day is gonna,
+
+431
+00:44:11,920 --> 00:44:15,520
+is harder than I thought it would be. But I, so one of the things I need to clarify
+
+432
+00:44:15,520 --> 00:44:19,960
+is that the terminal is different than the command line shell.
+
+433
+00:44:19,960 --> 00:44:22,940
+All right, and what do I mean by that?
+
+434
+00:44:22,940 --> 00:44:32,820
+The terminal is an application that has these little, you know, cells, they're called.
+
+435
+00:44:32,820 --> 00:44:36,380
+You know, like this is actually not a big old thing.
+
+436
+00:44:36,380 --> 00:44:38,840
+This is actually made out of a bunch of cells.
+
+437
+00:44:38,840 --> 00:44:39,780
+You see this right here?
+
+438
+00:44:39,780 --> 00:44:41,620
+That's what a terminal is.
+
+439
+00:44:41,620 --> 00:44:52,580
+a terminal is an application that uses cells that are twice as high as they are wide to put text on
+
+440
+00:44:52,580 --> 00:44:59,660
+the screen. This has been the way terminals have been this way since the dawn of time. And there
+
+441
+00:44:59,660 --> 00:45:04,400
+are many, many, strictly speaking, when we say this is a terminal, strictly speaking, it's a
+
+442
+00:45:04,400 --> 00:45:11,060
+terminal emulator. Because in the old days, the terminals were real. I mean, you know,
+
+443
+00:45:11,060 --> 00:45:16,660
+they were actual green screen terminals. And so, I mean, let's go see if we can find one. It's kind
+
+444
+00:45:16,660 --> 00:45:27,800
+of fun. So, I mean, if you want to get really pedantic, so here's like one of the original
+
+445
+00:45:27,800 --> 00:45:36,320
+uh terminals here you know you can see it's pretty you know it's an actual terminal and as
+
+446
+00:45:36,320 --> 00:45:42,240
+we said terminals had you know where do they come from what are they about well terminals came from
+
+447
+00:45:42,240 --> 00:45:48,800
+uh uh came from um teletype machines actually let me give you the history of that really fast
+
+448
+00:45:48,800 --> 00:45:59,720
+uh teletype machines so without a full-blown history in computers uh you know which would
+
+449
+00:45:59,720 --> 00:46:05,960
+take way too long for us to go into uh we can at least talk about uh the teletype so
+
+450
+00:46:05,960 --> 00:46:10,600
+communication started out with you know just little strips you see people like you know those
+
+451
+00:46:10,600 --> 00:46:14,600
+little things for like stock exchanges like that and then there was morris code you remember that
+
+452
+00:46:14,600 --> 00:46:22,840
+And then you get all the way to something that was a little bit faster than that.
+
+453
+00:46:22,840 --> 00:46:32,840
+And people wanted to be able to push the letter D or something and have it send a number of ones and zeros just like as if it were Morse code that would represent the letter D.
+
+454
+00:46:32,840 --> 00:46:35,800
+And that was the beginning of digital, by the way.
+
+455
+00:46:35,800 --> 00:46:47,080
+That was the beginning of how information, including a letter, could be communicated as a number, as a base two number, a binary number, a digital number.
+
+456
+00:46:47,080 --> 00:46:54,540
+And we'll talk about ASCII later, but you need to understand that that's where terminals come from.
+
+457
+00:46:54,540 --> 00:47:00,640
+So when we say install a terminal, what we're actually saying is install a terminal emulator.
+
+458
+00:47:00,640 --> 00:47:09,440
+and every single terminal emulator that's on Linux or on any computer is still strictly tied
+
+459
+00:47:09,440 --> 00:47:13,780
+to the old school teletype. And we're going to have some fun with that when it comes to like
+
+460
+00:47:13,780 --> 00:47:18,820
+line returns and carriage returns. Those are things that get communicated to the terminal
+
+461
+00:47:18,820 --> 00:47:26,320
+that are not visible but cause it to change. And so I just really want to punch the difference
+
+462
+00:47:26,320 --> 00:47:36,220
+between a shell and a terminal. Okay, so the shell uses a terminal. Does that make sense? The shell
+
+463
+00:47:36,220 --> 00:47:45,160
+is a program. It's an interactive program that runs one line at a time inside of a terminal.
+
+464
+00:47:45,160 --> 00:47:54,040
+And a terminal is what displays all of those letters and numbers and everything. And so it's
+
+465
+00:47:54,040 --> 00:47:56,820
+really important too that we understand the difference here because of the difference between
+
+466
+00:47:56,820 --> 00:48:06,660
+a terminal user interface and a command line interface. Anybody know the difference? So,
+
+467
+00:48:06,660 --> 00:48:16,980
+the terminal user interface just means that you're looking at a bunch of, you know, I'm looking at
+
+468
+00:48:16,980 --> 00:48:28,000
+95 columns by 25 rows of each one of those cells is filled with bits that cause it to display that
+
+469
+00:48:28,000 --> 00:48:34,100
+way based on the code that goes for the thing that's being displayed in that spot. And the
+
+470
+00:48:34,100 --> 00:48:39,780
+whole ASCII code sequences and the ANSI terminals and everything, that's all been well-defined. We
+
+471
+00:48:39,780 --> 00:48:43,480
+won't get down into those weeds. It's really fun, actually. If you want to learn how to do color like
+
+472
+00:48:43,480 --> 00:48:49,800
+I'm doing right here, you have to know how to send a special escape, it's called, to the terminal to
+
+473
+00:48:49,800 --> 00:48:53,360
+send that to say, hey, the next thing coming is a different color. And we're going to get into that
+
+474
+00:48:53,360 --> 00:48:58,180
+when we start coding. And when we start coding in shell and Python and C and stuff, we'll do a little
+
+475
+00:48:58,180 --> 00:49:03,440
+bit of that terminal stuff. So that's the terminal. Now, I can do all kinds of things on the terminal.
+
+476
+00:49:03,440 --> 00:49:09,900
+So I can run T matrix. Let me ask you a question. So is this T matrix application, is this a terminal
+
+477
+00:49:09,900 --> 00:49:20,400
+user interface application, or is this a command line interface, a shell? So this is an application,
+
+478
+00:49:20,400 --> 00:49:26,220
+the T-Matrix, which, and my fish, you know, you guys know about the fish, right? The fish is using
+
+479
+00:49:26,220 --> 00:49:35,420
+the terminal UI to draw as if each one of those was a big fat pixel, you know, however it wants
+
+480
+00:49:35,420 --> 00:49:38,880
+to to the screen. And you can make art that way, you can do whatever. It doesn't have to be.
+
+481
+00:49:39,400 --> 00:49:42,380
+Now, but that's, is that a command line or is that, you know, is that a shell?
+
+482
+00:49:42,380 --> 00:49:43,120
+There's no shell there.
+
+483
+00:49:43,120 --> 00:49:43,880
+That's an application.
+
+484
+00:49:43,880 --> 00:49:47,520
+So that's a terminal user interface application, a terminal application.
+
+485
+00:49:47,520 --> 00:49:50,960
+But if I say, is it a command line application, right?
+
+486
+00:49:50,960 --> 00:49:52,640
+So let's try one.
+
+487
+00:49:52,640 --> 00:50:04,040
+So if I CD, if I make a temp directory, oh, I don't know, temp, make temp-d.
+
+488
+00:50:04,040 --> 00:50:06,780
+So there's this, we're in a sample directory here.
+
+489
+00:50:07,340 --> 00:50:12,240
+And if I am going to use, I can use this tool called GitHub, it's GitHub CLI, and I'm going
+
+490
+00:50:12,240 --> 00:50:19,620
+to create a repo in here, repo create, okay, wait, so let's do this, git init, and then
+
+491
+00:50:19,620 --> 00:50:21,880
+we'll do GH repo create.
+
+492
+00:50:21,880 --> 00:50:29,100
+Now, this looks like it's a command line UI, but you'll notice how when I accept things,
+
+493
+00:50:29,100 --> 00:50:32,100
+it lets me change things up.
+
+494
+00:50:32,100 --> 00:50:36,860
+Now, watch, I can push my up and down arrow, and I can change what line it's on.
+
+495
+00:50:37,340 --> 00:50:43,420
+Now, strictly speaking, this is not a command line application.
+
+496
+00:50:43,420 --> 00:50:54,900
+It started up from the command line shell command, but it is a terminal application because it's letting me modify in an interactive terminal way.
+
+497
+00:50:54,900 --> 00:50:57,060
+I'm able to access things from different areas.
+
+498
+00:50:57,060 --> 00:51:00,100
+You may have used terminal applications before.
+
+499
+00:51:00,100 --> 00:51:06,900
+If you ever look at the old school like point of sale things for the stores, the green screens, those are terminal interfaces.
+
+500
+00:51:07,100 --> 00:51:13,780
+you hit tab and it moves all around through the screen and stuff. So those are terminal user
+
+501
+00:51:13,780 --> 00:51:19,280
+interfaces, whereas a command line interface would be something more along the lines of git.
+
+502
+00:51:19,280 --> 00:51:27,260
+So git has no fancy thing. If I wanted to do a command, I want to publish it or clone it or
+
+503
+00:51:27,260 --> 00:51:31,940
+something, I have to do a git command like this and I can hit tab and it will show me all my
+
+504
+00:51:31,940 --> 00:51:34,800
+different commands. That's a command line interface. So we're going to be spending most
+
+505
+00:51:34,800 --> 00:51:38,920
+of our time on the command line interface. But again, the reason that I really wanted to get
+
+506
+00:51:38,920 --> 00:51:47,380
+into this is because as we talk more and more about the differences between the command line
+
+507
+00:51:47,380 --> 00:51:51,120
+and the terminal, it's important to distinguish that they're different applications. So let's
+
+508
+00:51:51,120 --> 00:52:01,120
+end on that. So the terminal is an application that emulates what used to be done on a teletype
+
+509
+00:52:01,120 --> 00:52:05,420
+machine let's see if we can go find another better one that's what a terminal is actually
+
+510
+00:52:05,420 --> 00:52:09,880
+strictly speaking it's a terminal emulator app nobody calls them that anymore we just call them
+
+511
+00:52:09,880 --> 00:52:14,360
+terminal apps you know or you know the terminal application whatever you want to call so here's
+
+512
+00:52:14,360 --> 00:52:19,100
+another one see that look see that look at that man you can zoom in on that you can see it so so
+
+513
+00:52:19,100 --> 00:52:22,580
+but we don't do that anymore right so instead of printing to paper and then printing out and taking
+
+514
+00:52:22,580 --> 00:52:27,860
+the paper with us we're actually printing to the screen so we need to put in an application instead
+
+515
+00:52:27,860 --> 00:52:34,260
+of having a teletype machine. And that application for Windows is the best one, is the new Windows
+
+516
+00:52:34,260 --> 00:52:39,420
+Terminal, which you can install. For Mac, it's a terminal that comes with it, terminal emulator
+
+517
+00:52:39,420 --> 00:52:45,440
+that comes with it. And of course, for Linux, it comes on there also by itself. So that's the
+
+518
+00:52:45,440 --> 00:52:51,380
+terminal application. So the follow-on question to this is always, I've got Windows Terminal,
+
+519
+00:52:51,380 --> 00:52:57,440
+do I need WSL? And so that brings us to the next question, which is still related to this video,
+
+520
+00:52:57,440 --> 00:53:07,040
+and I want to talk about that. So the terminal application has nothing to do with what's running
+
+521
+00:53:07,040 --> 00:53:15,320
+underneath. The only thing that it cares about is that the programs that are running know how to
+
+522
+00:53:15,320 --> 00:53:22,260
+talk to a terminal interface. That's it. And so when I say that, so you could run that at Phish
+
+523
+00:53:22,260 --> 00:53:26,900
+program. It can run the Phish program on Windows. You could run it on Mac. You could run it on
+
+524
+00:53:26,900 --> 00:53:33,480
+anything, as long as the terminal application that you run it from is there. Why does that matter?
+
+525
+00:53:33,480 --> 00:53:39,440
+Because the next question that I get, particularly from Windows people, is, well, does this mean I
+
+526
+00:53:39,440 --> 00:53:47,640
+have to install Linux? Do I have to install Ubuntu? The two are often thought of in the same
+
+527
+00:53:47,640 --> 00:53:55,360
+thought, because you kind of want to use Ubuntu Linux from the terminal, obviously. But it's a
+
+528
+00:53:55,360 --> 00:53:59,480
+two-stage process. You need to get the terminal installed, and then you need to install Linux
+
+529
+00:53:59,480 --> 00:54:07,420
+or WSL or whatever application you want to run or Git Bash. Git Bash is a Linux. Git Bash is
+
+530
+00:54:07,420 --> 00:54:14,280
+kind of interesting, and actually we'll do a video on that just now. So that's the main point.
+
+531
+00:54:14,280 --> 00:54:17,860
+The terminal is different from the command line shell, and it's different than the operating
+
+532
+00:54:17,860 --> 00:54:22,120
+system. It has nothing to do with those things. At the end of the day, it's just an application.
+
+533
+00:54:22,320 --> 00:54:28,520
+So just install that application without thinking about what's going to be running in that application for now, okay?
+
+534
+00:54:28,520 --> 00:54:30,260
+And then we'll talk about that a little bit later.
+
+535
+00:54:30,260 --> 00:54:42,080
+All right, so the next one video I want to do is ship good bash for Windows.
+
+536
+00:54:42,080 --> 00:54:45,760
+Let me see if I can do this.
+
+537
+00:54:45,760 --> 00:54:49,600
+So let's do this one.
+
+538
+00:54:52,320 --> 00:55:06,300
+Okay. So, uh, ready go. Uh, OG mechanical keyword. Yeah. So this is a video about get bash on
+
+539
+00:55:06,300 --> 00:55:17,700
+windows. Uh, what is get bash? So get bash is a application that was created so that people could
+
+540
+00:55:17,700 --> 00:55:27,300
+use bash on anything and bash is a command line shell and you can't have a command line shell
+
+541
+00:55:27,300 --> 00:55:36,420
+without a terminal which meant that the bash team had to build in to get bash a terminal application
+
+542
+00:55:36,420 --> 00:55:42,740
+to go with it and by default they put in a terminal application called minty in my in my tty i think
+
+543
+00:55:44,100 --> 00:55:49,840
+But Git Bash will work with any terminal application that's installed on your computer.
+
+544
+00:55:49,840 --> 00:55:53,500
+So the answer as to whether you should put Git Bash on your Windows computer or not,
+
+545
+00:55:53,500 --> 00:56:02,060
+I put it on there no matter what, personally, because it works without WSL2 no matter what.
+
+546
+00:56:02,060 --> 00:56:09,020
+And it's really important you understand that Git Bash is a Windows application.
+
+547
+00:56:09,020 --> 00:56:17,060
+I know that sounds weird, but Git Bash is a Windows application that behaves like Linux, like Bash.
+
+548
+00:56:17,060 --> 00:56:24,160
+It's Bash running inside of Windows, but it's running as an application.
+
+549
+00:56:24,160 --> 00:56:26,620
+It's not running any level deeper than that.
+
+550
+00:56:26,620 --> 00:56:32,740
+It's not integrated with it like we see with the Windows subsystem for Linux on Windows.
+
+551
+00:56:32,740 --> 00:56:35,520
+And should you run Git Bash on a Mac?
+
+552
+00:56:35,520 --> 00:56:37,500
+I don't think you should run Git Bash on a Mac at all.
+
+553
+00:56:37,500 --> 00:56:41,320
+In fact, it's not really well-supported, but Macs don't need it.
+
+554
+00:56:41,320 --> 00:56:44,700
+Macs come with their own terminal and software.
+
+555
+00:56:44,700 --> 00:56:47,980
+Macs, underneath the hood, a Mac is a Unix system.
+
+556
+00:56:47,980 --> 00:56:55,400
+It's a BSD Unix system that's been changed over the years in many ways, but it is Unix 100%.
+
+557
+00:56:55,400 --> 00:56:58,000
+So you don't need to mess with that at all.
+
+558
+00:56:58,000 --> 00:57:03,260
+And these days, Windows is also becoming a Linux system underneath.
+
+559
+00:57:03,260 --> 00:57:07,080
+And that's what the Windows subsystem for Linux is.
+
+560
+00:57:07,500 --> 00:57:09,820
+which still has to be installed as of today.
+
+561
+00:57:09,820 --> 00:57:20,860
+But the way they're going, it's very probable that the Windows subsystem for Linux will come by default enabled on Windows by 2022, I would have bet.
+
+562
+00:57:20,860 --> 00:57:27,040
+Because the whole world is going Unix, Linux, for all the reasons we've talked about in, I think, day two.
+
+563
+00:57:27,040 --> 00:57:29,280
+So should you get GitBash?
+
+564
+00:57:29,280 --> 00:57:32,560
+You might as well, but you do not need GitBash for the beginner boost.
+
+565
+00:57:32,560 --> 00:57:36,520
+GitBash is just a reliable way to get Bash.
+
+566
+00:57:36,520 --> 00:57:56,040
+So if you wanted to do some of the fancier things that you learned how to do from Bash, like, I don't know, find files on your system, and you want to find files on your Windows system using the find command as opposed to whatever Windows comes with that does it, that would be one reason you might want to have that on there.
+
+567
+00:57:56,820 --> 00:58:18,700
+However, most people these days are going to put in WSL2 because it's faster, it has quirks for sure, but it is so low level, it's definitely the direction Windows is going in, and it also really, really speeds up Docker Desktop when you put it in.
+
+568
+00:58:18,700 --> 00:58:26,720
+So the answer is yes, eventually, but I would say bypass it for the sake of the beginner boost.
+
+569
+00:58:26,720 --> 00:58:27,560
+You don't need that.
+
+570
+00:58:27,560 --> 00:58:30,080
+So that's a long-winded answer to that one.
+
+571
+00:58:30,080 --> 00:58:34,800
+What are you guys asking down there?
+
+572
+00:58:34,800 --> 00:58:36,420
+You've got questions.
+
+573
+00:58:36,420 --> 00:58:42,000
+Let me take a five-minute break here.
+
+574
+00:58:48,700 --> 00:58:51,460
+Where's PUMO? Yeah.
+
+575
+00:58:51,460 --> 00:58:59,400
+How does this relate to the graphics pipeline?
+
+576
+00:58:59,400 --> 00:59:02,860
+The graphics pipeline is completely different.
+
+577
+00:59:02,860 --> 00:59:04,200
+It's completely different.
+
+578
+00:59:04,200 --> 00:59:05,220
+Yeah.
+
+579
+00:59:05,220 --> 00:59:14,220
+So the, I mean, if you really want to get into the weeds on this, we won't.
+
+580
+00:59:14,220 --> 00:59:17,820
+But so in this particular case, we're using something called the X-Window system.
+
+581
+00:59:18,640 --> 00:59:32,280
+And so the computer cuts out a pane, a window, an X window, and gives the application control over what it does with each pixel inside of that.
+
+582
+00:59:32,280 --> 00:59:39,380
+And the terminal application is responsible for drawing those pixels properly inside of a cell.
+
+583
+00:59:39,380 --> 00:59:44,500
+And so the main library for doing that is still endcurses, it's called.
+
+584
+00:59:44,500 --> 00:59:47,840
+And it is a really, really low level.
+
+585
+00:59:48,340 --> 00:59:55,440
+subsystem that, you know, turns ASCII characters into, you know, something that's displayed as
+
+586
+00:59:55,440 --> 01:00:00,400
+pixels on your computer. So that's what's actually going on. How's it going, silly boy?
+
+587
+01:00:00,400 --> 01:00:08,800
+Yeah, people are using WSL2 in Windows all the time. Yep. It does have some quirks. So,
+
+588
+01:00:08,800 --> 01:00:16,640
+so a terminal executes the shells command. A terminal, a terminal provides the interface to
+
+589
+01:00:16,640 --> 01:00:23,020
+the user to type in commands. That's right. Much exactly like the teletype, the old teletype we
+
+590
+01:00:23,020 --> 01:00:29,300
+were looking at. So the terminal replaces the teletype. Exactly. That's all it is. It's just
+
+591
+01:00:29,300 --> 01:00:33,900
+a replacement for the teletype, literally. In fact, when you go, you're going to see this,
+
+592
+01:00:33,900 --> 01:00:39,180
+but inside a slash dev, you're going to see a whole bunch of TTYs. See all these dev TTYs?
+
+593
+01:00:39,180 --> 01:00:45,620
+The reason they're called TTY is teletype. So there is still is a reference to the teletype
+
+594
+01:00:45,620 --> 01:00:52,900
+machine in unix today every time you get a tty tty is a device it's a it's a it's as if it's a
+
+595
+01:00:52,900 --> 01:00:57,920
+stream it's a stream of data to that teletype and so all the data is being streamed around
+
+596
+01:00:57,920 --> 01:01:12,960
+uh in in unix system um a digital hipster yeah how's it going uh all right so so what else we
+
+597
+01:01:12,960 --> 01:01:16,680
+got here. Let's see if we can get back on track on some other stuff.
+
+598
+01:01:38,620 --> 01:01:41,140
+Okay, so I'm just dumping in here.
+
+599
+01:01:41,140 --> 01:01:47,080
+All right, so we've got an hour left to talk about this.
+
+600
+01:01:47,080 --> 01:01:55,700
+Is there any Unix, any, I mean, we should probably talk about Groobox.
+
+601
+01:02:08,620 --> 01:02:14,660
+And I have-- I'm going to do a video about GrooveBox right now.
+
+602
+01:02:14,660 --> 01:02:28,120
+All right.
+
+603
+01:02:28,120 --> 01:02:30,280
+OK, I'm going to do a video about GrooveBox
+
+604
+01:02:30,280 --> 01:02:32,040
+because we're talking about terminals right now
+
+605
+01:02:32,040 --> 01:02:33,700
+and the Beginner Boost.
+
+606
+01:02:33,700 --> 01:02:37,760
+GrooveBox is the terminal that I'm using right now.
+
+607
+01:02:37,760 --> 01:02:42,100
+And terminals have themes, and you can change the colors of them, stuff like that,
+
+608
+01:02:42,100 --> 01:02:43,240
+no matter where you want to do this.
+
+609
+01:02:43,240 --> 01:02:49,840
+And the colors for Groovebox I've set here, I actually had, there's probably an easier way,
+
+610
+01:02:49,840 --> 01:02:54,060
+but in Gnome Terminal, I had to set the current terminals by going and getting the values.
+
+611
+01:02:54,060 --> 01:02:56,320
+So let me show you where to get those values.
+
+612
+01:02:56,320 --> 01:02:57,420
+You can set them all here.
+
+613
+01:02:59,020 --> 01:03:07,980
+And so if you just do a basic search for Groovebox on the internets, you'll find the GitHub site with it.
+
+614
+01:03:07,980 --> 01:03:11,720
+And you can pull that up and look at that.
+
+615
+01:03:11,720 --> 01:03:17,120
+And this will give you the Groovebox colors that get random different.
+
+616
+01:03:17,120 --> 01:03:18,700
+There's a dark mode and there's a light mode.
+
+617
+01:03:18,700 --> 01:03:26,540
+It's important to tell you that Groovebox was inspired by my previously favorite theme, Solarized.
+
+618
+01:03:27,680 --> 01:03:35,400
+I used this theme for years and years and years, and rumor has it this was invented by a firefighter, actually.
+
+619
+01:03:35,400 --> 01:03:47,620
+So Solarize was the first of the dual yin-yang kind of things that capitalized on contrast and colors that could work in both ways.
+
+620
+01:03:47,620 --> 01:03:53,980
+And to do that, they had to take some real serious liberties with how colors work in the terminal.
+
+621
+01:03:55,340 --> 01:03:57,540
+But it turned out to be popular.
+
+622
+01:03:57,540 --> 01:04:02,260
+It created something of a war with pre-builder diehard troop people.
+
+623
+01:04:02,260 --> 01:04:04,860
+See all these colors here, all of these grays here?
+
+624
+01:04:04,860 --> 01:04:10,220
+These grays technically are supposed to be bright versions of these other colors.
+
+625
+01:04:10,220 --> 01:04:20,900
+And so it provided a much more subtle terminal difference.
+
+626
+01:04:20,900 --> 01:04:27,320
+but if you but if you but Solarize uh a lot of other Solarize did have problems uh it's particularly
+
+627
+01:04:27,320 --> 01:04:33,060
+it's black had problems it would it would turn out to not be visible in some places and so it's had
+
+628
+01:04:33,060 --> 01:04:39,760
+people have tried to do better with it and improve upon it and probably the most popular um replacement
+
+629
+01:04:39,760 --> 01:04:47,620
+for it is now um is Groovebox and Groovebox as you can see here's the color palette yeah it has
+
+630
+01:04:47,620 --> 01:04:54,180
+it actually defines uh a lot of different parts of the palette it does have the multiple versions
+
+631
+01:04:54,180 --> 01:05:01,900
+of gray and it kind of uses orange it's it's weird but it this is the place where it's really
+
+632
+01:05:01,900 --> 01:05:07,940
+distinctly different because it does still use the old school traditional you know colors uh as
+
+633
+01:05:07,940 --> 01:05:12,160
+opposed to giving them all up but if if you want to give them up these are the these are the ones
+
+634
+01:05:12,160 --> 01:05:19,240
+you could use it for if you wanted to so and here's the light mode version um and the only way
+
+635
+01:05:19,240 --> 01:05:24,300
+so how do you get it well if you what you do is you go into your your whatever your thing is if
+
+636
+01:05:24,300 --> 01:05:30,180
+you can't find a therm a theme that already has it you can go in there and you can set the um
+
+637
+01:05:30,180 --> 01:05:38,840
+you can set the the number for the color to these colors here and this actually tells you so zero
+
+638
+01:05:38,840 --> 01:05:43,400
+one two three four five so depending on your terminal so my terminal i have here i got my
+
+639
+01:05:43,400 --> 01:05:48,280
+preferences i've been my colors here here's zero one two three four five seven eight so this is the
+
+640
+01:05:48,280 --> 01:05:55,400
+16 original colors uh and i um uh don't remember don't forget by the way if you do this don't
+
+641
+01:05:55,400 --> 01:06:01,320
+forget to uh set these colors up here uh the one for the default color for this is your white for
+
+642
+01:06:01,320 --> 01:06:06,520
+most of your text and this is your your um uh real black background that's the background of your
+
+643
+01:06:06,520 --> 01:06:13,720
+terminal uh and you'll notice that this color for me is is 282828 it's slightly different than this
+
+644
+01:06:13,720 --> 01:06:19,940
+color here because i didn't want stuff disappearing uh and so that way there's always a contrast
+
+645
+01:06:19,940 --> 01:06:25,360
+and so i picked that this i can't remember which one this is but this this is a that's one of these
+
+646
+01:06:25,360 --> 01:06:32,000
+colors picked from over here and and i just i just set that up myself um it doesn't take
+
+647
+01:06:32,000 --> 01:06:37,040
+much time to just put the colors that values in there. And that's how you do that. It's not too
+
+648
+01:06:37,040 --> 01:06:43,920
+hard. And that's the GroupBox theme. Certainly, Modern Terminal have presets for popular schemes.
+
+649
+01:06:43,920 --> 01:06:50,360
+They do. Solarize is built in by default into all terminals these days. GroupBox is not. GroupBox
+
+650
+01:06:50,360 --> 01:06:59,840
+is not built in by default on anything, including MS Windows. So I had to go in and set my own.
+
+651
+01:07:00,280 --> 01:07:08,440
+Why is it so popular? The reason it's so popular is because of the muted. For you to really truly
+
+652
+01:07:08,440 --> 01:07:20,220
+appreciate something like this, you have to understand that people who have been staring
+
+653
+01:07:20,220 --> 01:07:26,620
+at terminals all their life, what do they appreciate? Seriously, if you've been staring
+
+654
+01:07:26,620 --> 01:07:33,960
+eternal for 13 hours a day, you appreciate the subtle contrast between the colors without them
+
+655
+01:07:33,960 --> 01:07:43,720
+being overly strong. And so it's a very subjective thing, obviously, but the appeal is that it
+
+656
+01:07:43,720 --> 01:07:51,520
+doesn't force your eyes to over strain. And you sort of get natural contrast between things without
+
+657
+01:07:51,520 --> 01:07:57,700
+them being you know too too stark and and and some people really like the old school traditional
+
+658
+01:07:57,700 --> 01:08:03,540
+really really black screen and stuff like that but i have come to one of the things i really like
+
+659
+01:08:03,540 --> 01:08:10,140
+about groupbox is i think it really nailed uh the amount of dark so because like if this were black
+
+660
+01:08:10,140 --> 01:08:15,040
+i mean you know i can actually change this to be black right now uh and you know some people might
+
+661
+01:08:15,040 --> 01:08:20,700
+like it better uh but i i think it's just too strong so this is 282828 but if i go here which
+
+662
+01:08:20,700 --> 01:08:25,560
+i actually have to do if i want to do um if i want to do just um so now you know everything kind
+
+663
+01:08:25,560 --> 01:08:31,500
+of fades into the background and there's a very strong but but to me it just kind of i don't know
+
+664
+01:08:31,500 --> 01:08:39,040
+i i'm i'm really affected by colors so like working in a really really black uh screen all
+
+665
+01:08:39,040 --> 01:08:46,280
+the time starts to wear on my soul over time there's just something about the more subtle
+
+666
+01:08:46,280 --> 01:08:52,220
+you know colors there's other term there's other there's other they're even more friendly there's
+
+667
+01:08:52,220 --> 01:08:57,600
+ones like chalk is another popular one and uh i mean everybody's got a favorite a favorite right
+
+668
+01:08:57,600 --> 01:09:04,740
+um but this this is my favorite because it just it's aesthetic as aesthetically pleasing uh it
+
+669
+01:09:04,740 --> 01:09:10,740
+it it doesn't get too cheesy with its sort of you know chart you know pastel kind of like
+
+670
+01:09:10,740 --> 01:09:17,080
+appeal. Uh, and it just, it just fits for me. So, so that's, that's honestly, that's the main
+
+671
+01:09:17,080 --> 01:09:24,140
+reason. Um, there, there has been, how you going by our binary? Uh, yeah, dark gray is much easier
+
+672
+01:09:24,140 --> 01:09:28,980
+on the eyes. Yeah. I think that that's what it is. Um, there is a gist of it. Yep. Thank you for
+
+673
+01:09:28,980 --> 01:09:32,460
+that. If you have an old display, full black would minimize the amount of light emitted by
+
+674
+01:09:32,460 --> 01:09:38,660
+your display. Yes, probably would too. Um, there, there are a lot of reasons to pick a theme and I
+
+675
+01:09:38,660 --> 01:09:43,680
+actually had the really traditional Xterm colors on here for a long time if you go back and see my
+
+676
+01:09:43,680 --> 01:09:51,340
+other colors. And even more recently, I used to use transparency quite a bit. In case anybody
+
+677
+01:09:51,340 --> 01:09:57,960
+wants to do that, by the way, you trade eyesight problems with the feeling of being outside and
+
+678
+01:09:57,960 --> 01:10:03,660
+connected. And it's kind of a trade-off, right? Because your eyes hurt more, but you don't feel
+
+679
+01:10:03,660 --> 01:10:09,800
+is boxed in because, I mean, you guys have seen me do this before, right? So in order to do this,
+
+680
+01:10:09,800 --> 01:10:15,100
+you have to go 100% black background, and then you can set your terminal. You can change your
+
+681
+01:10:15,100 --> 01:10:20,760
+transparency and turn on transparent background, and you can go all the way up, and you can see
+
+682
+01:10:20,760 --> 01:10:24,500
+everything in the background, right? And it really just depends on what's in your background. And
+
+683
+01:10:24,500 --> 01:10:30,600
+I'll give away another secret here. So, you know, I just go get a fancy YouTube video and play it in
+
+684
+01:10:30,600 --> 01:10:34,940
+the background so that's that's when i do transparency sometimes when i want to feel
+
+685
+01:10:34,940 --> 01:10:41,020
+like i'm outside uh i'll go get this is a crazy one but no that's not i cannot do that this is
+
+686
+01:10:41,020 --> 01:10:45,820
+one of my popular ones so i'll full screen it this is not related to groovebox but this is what
+
+687
+01:10:45,820 --> 01:10:51,560
+groovebox looks like when it's put into a transparency uh uh i'm gonna turn this off but
+
+688
+01:10:51,560 --> 01:10:58,300
+if i go back to here now you can see i've got that on top right and you can you can do that
+
+689
+01:10:58,300 --> 01:11:04,540
+sometimes that's nice it's like looking through a window you know what i mean uh and if you like
+
+690
+01:11:04,540 --> 01:11:10,380
+the fireplace or the beach and that's fine but uh you really pay for it and as soon as you stop
+
+691
+01:11:10,380 --> 01:11:15,180
+doing it that way uh you'll really notice the difference i'm just going to tell you right now
+
+692
+01:11:15,180 --> 01:11:22,380
+because i mean this is let's do neofitch again uh so i mean it depends on how dark you go with it
+
+693
+01:11:22,380 --> 01:11:27,400
+right if you and and i i've already seen my old videos i'm always tweaking this right
+
+694
+01:11:27,400 --> 01:11:32,440
+yes it's kind of a look at you go to light you can't read anything i mean that that would that
+
+695
+01:11:32,440 --> 01:11:38,140
+would no just no so so at what point do you know you go you go like this and i just i just want to
+
+696
+01:11:38,140 --> 01:11:42,460
+have it there i will say this about groovebox groovebox has done a really outstanding job
+
+697
+01:11:42,460 --> 01:11:48,620
+uh once i went i set the background to true you know 100 black uh meshing with every background
+
+698
+01:11:48,620 --> 01:11:53,980
+that I've thrown at it pretty much so I I think it's fine for transparency as well in the background
+
+699
+01:11:53,980 --> 01:11:58,520
+um and that's I think that's probably one of the main reasons that I still I still gravitate
+
+700
+01:11:58,520 --> 01:12:04,460
+for Groovebox uh it is sometimes it's really fun it just depends on my mood uh the main reason that
+
+701
+01:12:04,460 --> 01:12:09,000
+I don't do displays like this in the background for the beginner boost is because I want a consistent
+
+702
+01:12:09,000 --> 01:12:13,040
+background I want to be able to cut and paste videos in different spaces and not have them
+
+703
+01:12:13,040 --> 01:12:18,200
+look like they're out of place because they're in different uh you know one has a beach and
+
+704
+01:12:18,200 --> 01:12:23,420
+another one doesn't. So, uh, that's really the main reason. It's also where I wear a black t-shirt
+
+705
+01:12:23,420 --> 01:12:29,000
+every time. So, uh, in case you were wondering, so that's why we have a good old groove box here,
+
+706
+01:12:29,000 --> 01:12:41,060
+uh, keeping us happy. And, uh, so, so yeah. Um, yep. Any other questions there?
+
+707
+01:12:43,060 --> 01:12:55,340
+Um, so let's do, uh, back to the boost here, um, my favorite thing, root box, what about
+
+708
+01:12:55,340 --> 01:12:56,340
+the facility on windows?
+
+709
+01:12:56,340 --> 01:13:03,880
+I don't know if, let's do the VS code thing.
+
+710
+01:13:03,880 --> 01:13:08,800
+Um, let's do the VS code thing.
+
+711
+01:13:08,800 --> 01:13:12,720
+I can actually install it on here and I can show you.
+
+712
+01:13:12,720 --> 01:13:19,180
+nice i had to finally give in on my uptime uh yeah beginner boost consistent background was
+
+713
+01:13:19,180 --> 01:13:24,000
+really important i could because i'm gonna be moving videos around like crazy yeah and these
+
+714
+01:13:24,000 --> 01:13:28,640
+these are pretty standard colors they're you know they're they're hopefully they're easy to read
+
+715
+01:13:28,640 --> 01:13:34,220
+you know i'm assuming some teachers might put these videos up on the screen and hopefully the
+
+716
+01:13:34,220 --> 01:13:38,120
+kids in the back can read the terminal the the the size of the colors and the fonts and everything
+
+717
+01:13:38,120 --> 01:13:41,700
+And so visibility is the maximum reason for me doing it this way.
+
+718
+01:13:41,700 --> 01:13:42,860
+Yeah.
+
+719
+01:13:42,860 --> 01:13:45,140
+And it's, it's, it's pretty, I mean, I know it could be,
+
+720
+01:13:45,140 --> 01:13:49,100
+I could probably go bigger with the font, but you know, uh,
+
+721
+01:13:49,100 --> 01:13:52,440
+VS code on windows. So let's, let's talk about that for a second. Um,
+
+722
+01:13:52,440 --> 01:13:59,240
+um, I, okay. Let's talk about VS code.
+
+723
+01:14:07,880 --> 01:14:10,680
+OK, so let's talk about VS Code.
+
+724
+01:14:10,680 --> 01:14:23,340
+All right, so another video.
+
+725
+01:14:23,340 --> 01:14:25,100
+So what about VS Code?
+
+726
+01:14:25,100 --> 01:14:28,760
+So today, it was day four of the Beginner Boost.
+
+727
+01:14:28,760 --> 01:14:32,680
+We are doing everything about the terminal, getting yourself a terminal.
+
+728
+01:14:34,080 --> 01:14:37,980
+And inevitably, somebody will say, well, why not just use VS Code?
+
+729
+01:14:37,980 --> 01:14:39,500
+The whole world uses VS Code.
+
+730
+01:14:39,500 --> 01:14:41,980
+And what does VS Code even look like, right?
+
+731
+01:14:41,980 --> 01:14:43,060
+You guys, have you used it?
+
+732
+01:14:43,060 --> 01:14:45,160
+So this is VS Code.
+
+733
+01:14:45,160 --> 01:14:47,120
+I have VS Codeium and VS Code.
+
+734
+01:14:47,120 --> 01:14:51,580
+So we'll use the actual code, VS Code, just so you guys can see what it is.
+
+735
+01:14:51,580 --> 01:14:53,960
+This is VS Code.
+
+736
+01:14:53,960 --> 01:14:57,160
+And nothing wrong with VS Code.
+
+737
+01:14:57,160 --> 01:14:58,280
+I really liked it.
+
+738
+01:14:58,280 --> 01:14:59,360
+I used it for a full year.
+
+739
+01:14:59,360 --> 01:15:03,980
+I made a video about that before I decided to go back to VI for lots of reasons.
+
+740
+01:15:04,080 --> 01:15:11,820
+I'll talk about later. And the important reason to bring up VS Code today is because VS Code comes
+
+741
+01:15:11,820 --> 01:15:17,220
+with a terminal built in. It comes with a terminal emulator built in. And more importantly, in
+
+742
+01:15:17,220 --> 01:15:25,440
+particular, if you're working with young people, you can change the theme. Okay. So you can go over
+
+743
+01:15:25,440 --> 01:15:29,540
+here and you can click color theme. So when you're working with nine to 12 year olds, which I worked
+
+744
+01:15:29,540 --> 01:15:34,340
+with for a long time in addition to, you know, older people. You see this? It has Solarize already
+
+745
+01:15:34,340 --> 01:15:41,980
+in it. So let's say I want to use Solarize Dark. I can put Solarize Dark, and now I've got Solarized,
+
+746
+01:15:41,980 --> 01:15:49,320
+right? I got all my stuff there. In fact, I can full screen this, and how do you full screen the
+
+747
+01:15:49,320 --> 01:15:55,400
+window? I don't remember. I don't even think you can maximize the panel. Okay, there you go. Is that
+
+748
+01:15:55,400 --> 01:16:01,260
+enough for NeoFetch? Probably not. But let's check. Can I shut this? It's a cool way. All right.
+
+749
+01:16:01,260 --> 01:16:09,860
+So let's try NeoVim or NeoFetch. So there's NeoFetch. It works fine. There's all your colors.
+
+750
+01:16:09,860 --> 01:16:16,660
+So what about VS Code? Honestly, I don't care if you use VS Code. If you want, you are the boss of
+
+751
+01:16:16,660 --> 01:16:21,620
+you. If you want to use VS Code, fine. If you want to use the terminal in VS Code, which actually is
+
+752
+01:16:21,620 --> 01:16:26,680
+written in JavaScript. It's pretty amazing. That's totally okay. It's still going to meet,
+
+753
+01:16:26,680 --> 01:16:31,220
+you're still going to have to install, you know, something to run in the terminal. And in the case
+
+754
+01:16:31,220 --> 01:16:35,880
+of Windows, it's going to be WSL2 for, or Git Bash. Git Bash used to be the default, by the way,
+
+755
+01:16:35,880 --> 01:16:39,020
+and then they changed it to WSL2, but you have, both of those have to be installed on Windows.
+
+756
+01:16:39,020 --> 01:16:44,020
+If you're on a Mac, you get a terminal right away. So, so you get a nice, pretty colorful
+
+757
+01:16:44,020 --> 01:16:48,220
+terminal on a Mac without going in and messing with, with the, you know, the terminal theme
+
+758
+01:16:48,220 --> 01:16:53,860
+settings the way you want to. And I mean, if you're on Linux, it's the same thing, right? You
+
+759
+01:16:53,860 --> 01:16:59,720
+get a terminal automatically. The reason people use VS Code is not because of its terminal. They
+
+760
+01:16:59,720 --> 01:17:05,060
+use VS Code because of this. They use it because of all the ways to organize all the stuff that's
+
+761
+01:17:05,060 --> 01:17:12,320
+over here. And sometimes, there's my no-mitcher, sometimes I won't lie, I like it better. Sometimes
+
+762
+01:17:12,320 --> 01:17:16,000
+I like VS Code, particularly when I'm working with web development or anything like that. It's
+
+763
+01:17:16,000 --> 01:17:19,920
+probably one of the reasons that VS Code is so popular, particularly with web developers,
+
+764
+01:17:19,920 --> 01:17:26,400
+is because of that. Now, we are not going to be doing web development during the boost.
+
+765
+01:17:26,400 --> 01:17:30,040
+We'll do some minimal web development. I'm going to call it web documents,
+
+766
+01:17:30,040 --> 01:17:33,800
+so you can get an understanding of that, enough to write notes and stuff, but not enough
+
+767
+01:17:33,800 --> 01:17:38,200
+to become a web developer, enough for you to maybe move into the field if you want to. But
+
+768
+01:17:38,200 --> 01:17:41,880
+again, this boost, the purpose of this boost is to show you what you might not know,
+
+769
+01:17:41,880 --> 01:17:45,580
+give you a sense of the web stuff if you want to go into it, but to focus on
+
+770
+01:17:45,580 --> 01:17:50,780
+you know, the core skills, which are really learning how to use your computer, the stuff on
+
+771
+01:17:50,780 --> 01:17:55,400
+your computer, primarily, you know, through the terminal, and then build up from there,
+
+772
+01:17:55,400 --> 01:18:02,260
+including, you know, eventually web pages and stuff like that. So this is why VS Code is not
+
+773
+01:18:02,260 --> 01:18:07,240
+the first thing that we install. But since we are talking about terminals, this is one of those
+
+774
+01:18:07,240 --> 01:18:12,740
+opportunities where you can install it. If you are younger, as I said before, or if you're working
+
+775
+01:18:12,740 --> 01:18:20,320
+with young people this is hands down the easiest way to get them to be really engaged because they
+
+776
+01:18:20,320 --> 01:18:26,400
+can go immediately you might see a really crazy theme this actually i use this theme for like
+
+777
+01:18:26,400 --> 01:18:33,960
+probably five months i did i used red i in fact it gives me kind of it kind of gets me all all
+
+778
+01:18:33,960 --> 01:18:40,140
+happy inside looking at this theme i used i used this red theme to do all my development in like
+
+779
+01:18:40,140 --> 01:18:45,120
+the beginning of 2019 yeah and i did some story games of javascript and a bunch of bunch of
+
+780
+01:18:45,120 --> 01:18:50,300
+interactive you know stuff like that it it looks it doesn't it looks kind of it's over it looks
+
+781
+01:18:50,300 --> 01:18:55,780
+overwhelming but it's kind of fun to code in i i was like it just kept kind of i don't know why
+
+782
+01:18:55,780 --> 01:19:02,460
+reminds me of diablo yes so if you the other thing too about this is oh my god there are so
+
+783
+01:19:02,460 --> 01:19:08,880
+many color themes for vs code there's literally probably thousands if not millions at this point
+
+784
+01:19:08,880 --> 01:19:14,400
+of color themes. I'm sure finding a Groovebox theme is just a matter of searching really quickly.
+
+785
+01:19:14,400 --> 01:19:20,320
+Let's go see if we can find one. Extensions. And this is why VS Code is so popular,
+
+786
+01:19:20,320 --> 01:19:24,560
+because of all its extensions, which is also why it's not something I use, because it gets
+
+787
+01:19:24,560 --> 01:19:30,800
+bloated really fast. In fact, the base image is really, really bloated these days. So you can go
+
+788
+01:19:30,800 --> 01:19:35,760
+get it. Let's see if we can find Groovebox. I just talked about that in another video.
+
+789
+01:19:36,640 --> 01:19:40,880
+group box material thing let's go try this one see what it's like and this is why people like
+
+790
+01:19:40,880 --> 01:19:46,960
+vs code it's so easy oh look at that look at that i clicked on two i typed one i typed eight
+
+791
+01:19:46,960 --> 01:19:54,960
+characters and now i got Groovebox all right so you know if this if you like this better than
+
+792
+01:19:54,960 --> 01:20:00,800
+than the built-in terminal that's fine you can go get this and do it this way if you want to do that
+
+793
+01:20:02,080 --> 01:20:08,400
+Okay. I mean, nobody's going to judge you. It's really up to you. And pretty much all the other
+
+794
+01:20:08,400 --> 01:20:15,160
+streamers and YouTubers use this, but I don't particularly feel inclined to have to use it.
+
+795
+01:20:15,160 --> 01:20:19,700
+I mean, I could. It looks pretty fast even right now. Not even going very slow. I'd be curious to
+
+796
+01:20:19,700 --> 01:20:24,440
+see how it does the Docker stuff. I'm going to see how it does that. One of the biggest complaints
+
+797
+01:20:24,440 --> 01:20:33,760
+i have about this is um uh let's see hard there we go oh i'll get that okay uh probably this
+
+798
+01:20:33,760 --> 01:20:39,460
+probably my main major complaint about about rootbox in general is i'm not rootbox uh vs code
+
+799
+01:20:39,460 --> 01:20:48,220
+is it never it never gets out of the way it's always got this crap you can you can try your
+
+800
+01:20:48,220 --> 01:20:53,580
+hardest to get it out of there and it's always there and and it's a little overbearing it's it's
+
+801
+01:20:53,580 --> 01:20:59,160
+much, much easier to do Git management here with creating branches and stuff. If you want to do
+
+802
+01:20:59,160 --> 01:21:04,280
+that, you can definitely do that. We are not going to be doing that. We're going to be learning from
+
+803
+01:21:04,280 --> 01:21:10,340
+the terminal. But, you know, I go back and forth. Sometimes I really like having a little bit of
+
+804
+01:21:10,340 --> 01:21:15,400
+mouse ability, you know, in this stuff, particularly when you're cutting and pasting stuff. You know,
+
+805
+01:21:15,400 --> 01:21:20,620
+DAP doesn't always do it. You know, delete the current, you know, paragraph and yank it. Sometimes
+
+806
+01:21:20,620 --> 01:21:23,940
+it's nice to have good old cut and paste and be able to do your development this way.
+
+807
+01:21:23,940 --> 01:21:29,020
+And so, yeah, I'll let you guys make the decision. That's really all I have to say about VS Code.
+
+808
+01:21:29,020 --> 01:21:35,520
+I'm not pushing it. I'm also not pushing you away from it. I just, it's really up to you. I still
+
+809
+01:21:35,520 --> 01:21:41,060
+think you should get Windows Terminal installed if you're a Windows user, mostly because that's
+
+810
+01:21:41,060 --> 01:21:48,780
+going to allow you to pop off the, you know, the right, the right, well, same, you can do the same
+
+811
+01:21:48,780 --> 01:21:53,520
+thing here as well so there's really no no no need even for that uh to get a terminal by the
+
+812
+01:21:53,520 --> 01:22:00,120
+way uh is just uh control back tick a couple a couple things uh since vs code i'll tell you
+
+813
+01:22:00,120 --> 01:22:04,600
+about that that people don't know about so did you see that so control back tick which you can
+
+814
+01:22:04,600 --> 01:22:08,080
+do with one hand yeah you can do that with one hand it'll give you a terminal go back to the
+
+815
+01:22:08,080 --> 01:22:12,040
+terminal off the terminal uh this actually is one of the main reasons that i use this instead of
+
+816
+01:22:12,040 --> 01:22:15,520
+something like brackets or some of those other editors out there i've done videos about that
+
+817
+01:22:15,520 --> 01:22:22,360
+before. But one of the things I really like about this, this is actually, do I have code in here?
+
+818
+01:22:22,360 --> 01:22:31,380
+Okay. So this is a tip that not many people know about VS Code. So one of the most powerful things
+
+819
+01:22:31,380 --> 01:22:34,920
+about the command line is being able to run around and navigate from the command line very quickly
+
+820
+01:22:34,920 --> 01:22:38,980
+instead of having to use your stupid mousing around, right? So let's say you want to go and
+
+821
+01:22:38,980 --> 01:22:43,820
+attempt, or let's say you want to make a new directory, okay? So we're going to make, we're
+
+822
+01:22:43,820 --> 01:22:51,640
+going to cd into a new directory, make temp dash d. And now we're in this really weird esoteric
+
+823
+01:22:51,640 --> 01:22:58,320
+directory. Now let's change the entire workspace context of VS Code from the command line. To do
+
+824
+01:22:58,320 --> 01:23:06,300
+that, you just do code, and you can do dash r, I think, or just dot. And that will start VS Code
+
+825
+01:23:06,300 --> 01:23:12,380
+from that spot. I believe dash r, I don't remember. I think one of them is like, yeah,
+
+826
+01:23:12,380 --> 01:23:19,060
+go ahead and replace it if that's the one. Nope, that's it. Code dot. So, yep, there we go. Actually,
+
+827
+01:23:19,060 --> 01:23:23,860
+it is dash r. So dash r replaces the current context, I'm pretty sure. It's code dash r.
+
+828
+01:23:23,860 --> 01:23:29,580
+There, that's the one. So that just throws away your previous one and resets it to this one. If
+
+829
+01:23:29,580 --> 01:23:33,520
+you want to do without that, it'll make up new VS Code. But as you can see, there's nothing in
+
+830
+01:23:33,520 --> 01:23:41,940
+here, right? So I can make a new dot md file and do my stuff here and turn my preview on markdown.
+
+831
+01:23:41,940 --> 01:23:49,060
+it's a really great way to learn markdown too because like uh something you know uh here is
+
+832
+01:23:49,060 --> 01:23:58,660
+uh the way to do it you know there's there's just so so so many so many advantages to doing
+
+833
+01:23:58,660 --> 01:24:04,980
+it with vs code and this is why vs code is still the leading editor you can actually invite people
+
+834
+01:24:04,980 --> 01:24:11,940
+uh to join uh your session and and do it collaboratively and a bunch of stuff and so
+
+835
+01:24:11,940 --> 01:24:16,180
+for most people in the graphic world and in the developer world they're going to remain
+
+836
+01:24:16,180 --> 01:24:22,580
+uh primarily vs code users and that's fine uh i i still prefer my command line but again i'm just
+
+837
+01:24:22,580 --> 01:24:27,700
+using it now and i'm like oh that's kind of nice i i i go back and forth i really do i go back and
+
+838
+01:24:27,700 --> 01:24:32,340
+forth between the two i'm not just a terminal guy all the time sometimes you know one little click
+
+839
+01:24:32,340 --> 01:24:38,920
+is really nice. Source control, you can initialize a repository. One of the things that's bad about
+
+840
+01:24:38,920 --> 01:24:42,340
+doing all of these things is graphically is that you forget how to do it from the command line.
+
+841
+01:24:42,340 --> 01:24:48,220
+So you kind of lose knowledge. And that's one of my main complaints about it. So I just want to
+
+842
+01:24:48,220 --> 01:24:53,860
+just show you that tip before we left. So again, the tip is just code space dash R space dot to
+
+843
+01:24:53,860 --> 01:24:57,400
+reset to the current director from the command line and open VS code right there.
+
+844
+01:24:58,660 --> 01:25:03,860
+the dash r re-establishes your current workspace and replaces it with the new one if you don't do
+
+845
+01:25:03,860 --> 01:25:09,220
+that if you're uh yeah and by the way if you you can be out wandering around and not even have vs
+
+846
+01:25:09,220 --> 01:25:18,740
+code open right so let's try that so you can be um you can be out and about um so let's say i'm
+
+847
+01:25:18,740 --> 01:25:26,260
+back in um i don't know slash temp all right so let's say i want to open vs code from here code
+
+848
+01:25:26,260 --> 01:25:33,060
+space dot and that will open vs code from that location with all of these things that i've
+
+849
+01:25:33,060 --> 01:25:40,340
+downloaded here i mean some of them are kind of weird and stuff but you get the point right so i
+
+850
+01:25:40,340 --> 01:25:46,580
+got your directories here and there's my new see and and you can actually reset it while you're
+
+851
+01:25:46,580 --> 01:25:53,060
+still doing this uh and pull up my terminal let's go back home let's say uh let's go to my dot files
+
+852
+01:25:53,060 --> 01:26:06,060
+how about that good oops um review x rob uh dot all right so this stupid annoying thing so let's
+
+853
+01:26:06,060 --> 01:26:10,720
+do that let's like reset it let's reset this whole session from here dash r dot and now it's
+
+854
+01:26:10,720 --> 01:26:18,620
+going to change the whole session to be my um where i'm at another quick tip make sure you go
+
+855
+01:26:18,620 --> 01:26:24,460
+to file and turn autosave on i'm just going to tell you right now those are the two most common
+
+856
+01:26:24,460 --> 01:26:29,660
+mistakes people make if you turn autosave on it'll save you hassle because if the thing crashes or
+
+857
+01:26:29,660 --> 01:26:35,980
+something it won't be lost uh and that'll that'll cover that for you all right i mean that's really
+
+858
+01:26:35,980 --> 01:26:41,100
+all i have to say about vs code if you want to do that go for it um i don't know how that's going
+
+859
+01:26:41,100 --> 01:26:46,860
+to complicate your world uh with docker but but i imagine it will be fine another reason not to do
+
+860
+01:26:46,860 --> 01:26:51,260
+it is it is yet another electron instruments which is you know another memory hog so that's
+
+861
+01:26:51,260 --> 01:26:55,420
+that's really up to you that's all what did you guys you guys have anything interesting to say
+
+862
+01:26:55,420 --> 01:27:04,300
+uh yeah bloated about vs code yeah uh it's kind of zippy with zero extensions yeah it is
+
+863
+01:27:04,300 --> 01:27:11,600
+and see this is why i had to give it up because i had i had like some really base base extensions
+
+864
+01:27:11,600 --> 01:27:13,980
+and it just got slow.
+
+865
+01:27:13,980 --> 01:27:16,680
+The slowest thing about VS Code is
+
+866
+01:27:16,680 --> 01:27:17,840
+once you open it,
+
+867
+01:27:17,840 --> 01:27:20,140
+you don't ever want to close it
+
+868
+01:27:20,140 --> 01:27:22,100
+because if you close it,
+
+869
+01:27:22,100 --> 01:27:24,580
+you have to wait for it to boot up again.
+
+870
+01:27:24,580 --> 01:27:27,040
+So you kind of have to just write off
+
+871
+01:27:27,040 --> 01:27:28,620
+that memory for the whole day
+
+872
+01:27:28,620 --> 01:27:29,680
+and just leave it running
+
+873
+01:27:29,680 --> 01:27:32,120
+and then change the context like I showed you
+
+874
+01:27:32,120 --> 01:27:33,680
+if you're going to use that method.
+
+875
+01:27:33,680 --> 01:27:34,780
+And that means, you know,
+
+876
+01:27:34,780 --> 01:27:35,900
+and you saw how long it took
+
+877
+01:27:35,900 --> 01:27:38,180
+to just load up a new context, right?
+
+878
+01:27:38,180 --> 01:27:40,040
+From the command line terminal,
+
+879
+01:27:40,040 --> 01:27:41,040
+that stuff is instant.
+
+880
+01:27:41,140 --> 01:27:43,600
+I go in and out of VI all the time, and it freaks people out.
+
+881
+01:27:43,600 --> 01:27:45,840
+Like, isn't it more efficient to stay in your editor?
+
+882
+01:27:45,840 --> 01:27:47,980
+And I'm like, it is, but not necessarily.
+
+883
+01:27:47,980 --> 01:27:52,440
+VI opens in nanoseconds, so I can reopen it and remember where I was when I left off.
+
+884
+01:27:52,440 --> 01:27:56,700
+So that method of editing and stuff kind of catches people off guard.
+
+885
+01:27:56,700 --> 01:28:01,060
+And then they're like, well, why are you not using some sort of tree thing inside of Vim?
+
+886
+01:28:01,060 --> 01:28:03,660
+Well, you don't need it if you're using VI, particularly VI,
+
+887
+01:28:03,660 --> 01:28:05,140
+because it's even smaller than Vim.
+
+888
+01:28:05,140 --> 01:28:06,420
+It starts to be even faster.
+
+889
+01:28:06,420 --> 01:28:09,240
+But if you're using VS Code, you've got to kind of keep it running,
+
+890
+01:28:09,240 --> 01:28:11,060
+and that's one of the reasons I didn't want it around.
+
+891
+01:28:11,140 --> 01:28:18,640
+um yeah it does have zen mode that hides stuff but it's it's yeah not not it it probably has a
+
+892
+01:28:18,640 --> 01:28:26,080
+lot of a lot of changes yeah and there's a mouse the mouse issue is it ctrl k then z now uh
+
+893
+01:28:26,080 --> 01:28:32,680
+to a working directory yeah yeah vs code has a fundamental association between a workspace
+
+894
+01:28:32,680 --> 01:28:38,240
+and a directory and you can put configurations for vs code in that directory in a dot vs code file
+
+895
+01:28:38,800 --> 01:28:42,980
+So you can, like, say, I only want this one to do this and that, this and such, you know.
+
+896
+01:28:42,980 --> 01:28:45,280
+And it's, you know, it's nice.
+
+897
+01:28:45,280 --> 01:28:51,180
+The hardest part with VS Code that I had was getting it to save all my settings for VS Code
+
+898
+01:28:51,180 --> 01:28:54,480
+in a way that I could save in a GitHub repo and pull them up again.
+
+899
+01:28:54,480 --> 01:28:57,020
+And I know they did some progress on that.
+
+900
+01:28:57,020 --> 01:29:00,860
+But when I was using it a couple years ago, it was really, really hard to do that.
+
+901
+01:29:00,860 --> 01:29:04,340
+You couldn't just, you know, say, I want all of these settings.
+
+902
+01:29:04,340 --> 01:29:06,560
+So say I wanted to keep my Groovebox every time, right?
+
+903
+01:29:07,380 --> 01:29:13,300
+And the directories that resulted from that were really bloated, and they were making my docfiles really unhappy.
+
+904
+01:29:13,300 --> 01:29:22,860
+And that was another reason I left it, is it didn't have an easy way to cache its configuration so that I could start it up from someplace else.
+
+905
+01:29:22,860 --> 01:29:24,740
+And people were like, well, why would you want to do that?
+
+906
+01:29:24,740 --> 01:29:26,280
+You're just going to be working the same computer all the time.
+
+907
+01:29:26,280 --> 01:29:28,020
+No, sometimes I work from different computers.
+
+908
+01:29:28,020 --> 01:29:37,020
+So as you can see, that's why I'm building a docfiles container, so I can just pop up workspace any time I want, and I know exactly what I'm dealing with.
+
+909
+01:29:37,020 --> 01:29:43,440
+And I don't have to go reconfigure the whole thing every time, let alone install, you know, this.
+
+910
+01:29:43,440 --> 01:29:46,120
+So anyway, that's VS Code.
+
+911
+01:29:46,120 --> 01:29:52,340
+It's probably really important that I talk about VS Code during the boost because we are not going to use VS Code.
+
+912
+01:29:52,340 --> 01:29:55,480
+And people think I'm absolutely out of my mind for not using it.
+
+913
+01:29:55,480 --> 01:30:00,040
+But yeah, yeah, space emacs and VIMO.
+
+914
+01:30:00,040 --> 01:30:01,800
+Yeah, this is the thing.
+
+915
+01:30:01,800 --> 01:30:05,720
+Okay, so why should I use an emulator plugin when I can use the actual thing?
+
+916
+01:30:07,020 --> 01:30:15,460
+Yeah, I've even caught myself using VI from the terminal in a VS Code session all the time.
+
+917
+01:30:15,460 --> 01:30:17,700
+I'm like, I'm doing VI, and I'm like, oh, wait, yeah, I'm in VS Code.
+
+918
+01:30:17,700 --> 01:30:19,500
+There's nothing wrong with that, right?
+
+919
+01:30:19,500 --> 01:30:21,300
+Maybe you want to do both.
+
+920
+01:30:21,300 --> 01:30:22,880
+Maybe you want to have it open.
+
+921
+01:30:22,880 --> 01:30:27,100
+As long as you have autosave on, if you have autosave on, it'll actually pick up the changes.
+
+922
+01:30:27,100 --> 01:30:29,480
+If you change them in VI, it'll pick up those changes.
+
+923
+01:30:29,480 --> 01:30:32,300
+It'll put them in the file, so then you can keep the graphic from if you're cut and paste
+
+924
+01:30:32,300 --> 01:30:32,960
+if you want to do that.
+
+925
+01:30:32,960 --> 01:30:34,640
+It's really up to you.
+
+926
+01:30:35,480 --> 01:30:41,180
+editing code is your business. It's your business. And I might have opinions about how it works
+
+927
+01:30:41,180 --> 01:30:46,240
+really fast for me, and I can share those things. But at the end of the day, your code editor is
+
+928
+01:30:46,240 --> 01:30:55,240
+very personal choice unless you're being required to make lightweight containers. And in that case,
+
+929
+01:30:55,240 --> 01:30:59,620
+you would not ever bundle VS code with a base container or something like that just so people
+
+930
+01:30:59,620 --> 01:31:04,360
+can edit. And that doesn't make sense. But you get my point. It's like, there's a reason that
+
+931
+01:31:04,360 --> 01:31:08,820
+VI, not VIM, is built into BusyBox container because it needs to stay light.
+
+932
+01:31:08,820 --> 01:31:12,840
+So when you're making these, you need to really draw a distinction, and I'm going to end with
+
+933
+01:31:12,840 --> 01:31:17,260
+this. We had somebody kind of get burned. I think maybe having a phone with me, it wasn't actually
+
+934
+01:31:17,260 --> 01:31:24,640
+a situation where they got burned, but you need to make a strong distinction between what's your
+
+935
+01:31:24,640 --> 01:31:32,140
+own personal workflow and workspace, and what are you standardizing for everybody in your work
+
+936
+01:31:32,140 --> 01:31:40,960
+environment. Because you can't force everybody to use VS Code unless you're the CEO. And they have.
+
+937
+01:31:40,960 --> 01:31:45,340
+There's people who have said, thou shalt use VS Code in our company or you can't work here. And I'm
+
+938
+01:31:45,340 --> 01:31:49,060
+like, bye-bye. I don't want to be here. I didn't say that. But there's no way I would ever work for
+
+939
+01:31:49,060 --> 01:31:55,560
+a company that mandated an editor. I think that's just ridiculously stupid. All right. The dog is
+
+940
+01:31:55,560 --> 01:32:01,460
+is the dog is trying to get into my room she's like grabbing at my my thing so i better leave
+
+941
+01:32:01,460 --> 01:32:07,340
+this here this this topic about vs code seriously the dog is trying to break into my can you hear
+
+942
+01:32:07,340 --> 01:32:13,480
+she's trying to break into my door uh any other questions i gotta go let her in all right end
+
+943
+01:32:13,480 --> 01:32:27,020
+to that video there what why are you why are you so scared are you scared of the thunder okay you
+
+944
+01:32:27,020 --> 01:32:36,100
+can come hide she wanted to hide she was like scared daddy let me come in um you have created
+
+945
+01:32:36,100 --> 01:32:41,780
+32 running in the background and return to it a couple key presses yeah i know
+
+946
+01:32:41,780 --> 01:32:49,940
+i i know people love doing that but i i don't that the the look um since we're
+
+947
+01:32:49,940 --> 01:32:53,460
+kind of off the clock right now so let me just let me just uh
+
+948
+01:32:53,460 --> 01:33:03,220
+five minutes there the idea of going back and forth between your ide and and using it and getting
+
+949
+01:33:03,220 --> 01:33:13,280
+in buying more RAM. I've lived through Eclipse. I've lived through Visual Studio, which is even
+
+950
+01:33:13,280 --> 01:33:19,080
+worse. It's so bad. These are things that literally thought it was okay to take every
+
+951
+01:33:19,080 --> 01:33:24,340
+ounce of RAM and memory and resources from the whole computer because it was based on this
+
+952
+01:33:24,340 --> 01:33:31,800
+assumption like we're the only thing running here. And I actually am more of a fan of some
+
+953
+01:33:31,800 --> 01:33:38,840
+the lightweight editors these days, you know, any of the stuff from IntelliJ, or what's it called?
+
+954
+01:33:38,840 --> 01:33:44,740
+It's not IntelliJ. You know, I think I'd probably be interested to try Goland and some of that kind
+
+955
+01:33:44,740 --> 01:33:51,180
+of stuff, but I am not a fat editor fan. I just have never liked it. I feel like it's,
+
+956
+01:33:51,180 --> 01:33:57,240
+but if I was, my opinions might have changed if I was editing thousands of lines of code.
+
+957
+01:33:57,820 --> 01:34:05,020
+You know, my work history has been, you know, I've maintained thousands of lines of code and stuff, and I've usually been okay with that.
+
+958
+01:34:05,020 --> 01:34:15,160
+And to tell you the truth, the fact that I do use a different sort of editing style has changed many of my preferences with regard to how long files are and how organized they are and things like that.
+
+959
+01:34:15,160 --> 01:34:24,540
+I actually think I'm a better programmer because I don't use a fat IDE that will let you put 8,000 lines in a file and navigate it without a problem.
+
+960
+01:34:25,580 --> 01:34:31,160
+I think that is a serious fail, and other people will disagree.
+
+961
+01:34:31,160 --> 01:34:35,880
+So, you know, that's just not how I see the world.
+
+962
+01:34:35,880 --> 01:34:39,960
+And what else we got?
+
+963
+01:34:39,960 --> 01:34:44,020
+ZShell, and then changing the back to bash.
+
+964
+01:34:44,020 --> 01:34:45,520
+No, you can leave it ZShell.
+
+965
+01:34:45,520 --> 01:34:48,060
+We're not going to use it.
+
+966
+01:34:48,060 --> 01:34:51,000
+We're going to use Docker, Hobnoms.
+
+967
+01:34:51,000 --> 01:34:52,640
+So, yeah, we're going to put Docker on there.
+
+968
+01:34:52,640 --> 01:34:55,520
+It's not going to matter what your shell is.
+
+969
+01:34:55,580 --> 01:35:01,040
+to start it up. Any shell whatsoever. In fact, to tell you the truth, you really don't even need to
+
+970
+01:35:01,040 --> 01:35:07,800
+install WSL2 if you wanted to on Windows. You could just start it straight from the command
+
+971
+01:35:07,800 --> 01:35:15,280
+line. All you need is a way to be able to start Docker. That's it. And it happens to be easier to
+
+972
+01:35:15,280 --> 01:35:23,940
+start Docker from WSL2, and it speeds it up because it is Linux. And so I would suggest that.
+
+973
+01:35:25,580 --> 01:35:28,960
+You won't find ZShell on a production server usually. Nope.
+
+974
+01:35:28,960 --> 01:35:36,960
+Okay, so we're talking about shells. We're kind of going forward into tomorrow's stuff.
+
+975
+01:35:36,960 --> 01:35:43,600
+But for today, the shell that we're going to be learning is going to be Bash.
+
+976
+01:35:43,600 --> 01:35:47,640
+But whatever shell you have on your computer right now doesn't matter.
+
+977
+01:35:47,640 --> 01:35:54,960
+And your customizations to Mac and getting around ZShell and installing the good new utilities and all those kinds of things,
+
+978
+01:35:55,480 --> 01:35:58,900
+They're definitely a part of Boost, but we're going to save them until the very end.
+
+979
+01:35:58,900 --> 01:36:05,240
+So the very end of the Boost is going to be, I want to trick out my workstation.
+
+980
+01:36:05,240 --> 01:36:06,600
+I want to install Linux.
+
+981
+01:36:06,600 --> 01:36:11,320
+I want to turn Mac into Linux as much as I can.
+
+982
+01:36:11,320 --> 01:36:13,120
+At least I want to make the commands the same.
+
+983
+01:36:13,120 --> 01:36:16,620
+Those kind of questions are going to come at the end.
+
+984
+01:36:17,260 --> 01:36:29,540
+For the sake of today, day four, the only goal is to get a terminal working that you like to look at and that will be able to start Docker.
+
+985
+01:36:29,540 --> 01:36:37,180
+And everything else will be consistent across the board, across all operating systems because of Docker.
+
+986
+01:36:37,180 --> 01:36:40,520
+And that's coming up here in a couple of days.
+
+987
+01:36:40,520 --> 01:36:45,960
+So it's easier to emulate Vim in VS Code than to emulate VS Code in Vim.
+
+988
+01:36:47,260 --> 01:36:53,220
+yeah probably uh the beast she's terrified there's no way she's coming up here
+
+989
+01:36:53,220 --> 01:36:59,280
+she's so afraid she she's like pushing my door down to get in here she thinks she's safer
+
+990
+01:36:59,280 --> 01:37:04,020
+underneath my table for some reason i don't know why she thinks somehow i can protect her from the
+
+991
+01:37:04,020 --> 01:37:10,940
+thunder she's like shaking oh my god oh honey it's okay it's okay she's shaking like crazy
+
+992
+01:37:10,940 --> 01:37:19,840
+she's so scared she gets so afraid of the rain july 4th oh my god it's like people think july
+
+993
+01:37:19,840 --> 01:37:28,500
+4th is a fun holiday yeah unless you have a dog it's okay sam it's okay yeah
+
+994
+01:37:28,500 --> 01:37:38,560
+poor girl i'm sad for her now android studio it's a shame does it oh
+
+995
+01:37:38,560 --> 01:37:46,380
+it's just getting worse is it really visual studio professional i heard i heard they did an audit i
+
+996
+01:37:46,380 --> 01:37:50,280
+read a microsoft blog actually i did they did an audit there was 50 000 unused lines of code
+
+997
+01:37:50,280 --> 01:37:56,680
+in visual studio it's just this like behemoth application with so much code and nobody even
+
+998
+01:37:56,680 --> 01:38:07,860
+knows what it does massive technical that um i don't do any the problem with okay so dracnet let
+
+999
+01:38:07,860 --> 01:38:11,340
+Let me talk about that for a second.
+
+1000
+01:38:11,340 --> 01:38:13,140
+And actually, I'm going to make a video about this.
+
+1001
+01:38:13,140 --> 01:38:14,320
+This is an important video.
+
+1002
+01:38:14,320 --> 01:38:20,780
+So let me put it in the Boost main.
+
+1003
+01:38:20,780 --> 01:38:30,860
+Why not just use Vim plug-ins with VS Code?
+
+1004
+01:38:30,860 --> 01:38:37,840
+I get this question all the time.
+
+1005
+01:38:37,840 --> 01:38:44,320
+and and i want to answer it so um
+
+1006
+01:38:44,320 --> 01:38:50,320
+i'm going to give this one a nice official answer that i can make a video out of
+
+1007
+01:38:50,320 --> 01:38:58,720
+so here we go um so uh every time we talk about emulators particularly vs code um
+
+1008
+01:38:58,720 --> 01:39:02,160
+i am always asked let me shut the door real quick
+
+1009
+01:39:07,840 --> 01:39:10,140
+All right, I'll start over.
+
+1010
+01:39:10,140 --> 01:39:16,260
+Every time I get asked a question about why I don't use VS Code every day and why I use
+
+1011
+01:39:16,260 --> 01:39:21,580
+Vim or VI, inevitably, somebody says, well, why can't you just use the Vim plugins?
+
+1012
+01:39:21,580 --> 01:39:23,980
+And I did use the Vim plugins for a long time.
+
+1013
+01:39:23,980 --> 01:39:30,920
+And the main reason is because you can't integrate the shell with plugins.
+
+1014
+01:39:30,920 --> 01:39:35,840
+And that's a very short statement that has a lot, it's the tip of the iceberg, I know.
+
+1015
+01:39:35,840 --> 01:39:42,880
+in order for you to truly understand how to use vi properly you will use the least number of
+
+1016
+01:39:42,880 --> 01:39:50,160
+fault of filters and plugins possible and that includes vim this is why neo vim is a disastrous
+
+1017
+01:39:50,160 --> 01:39:57,760
+fail because it it capitalizes on the ability to extend vim in ways that are ungodly and unheard
+
+1018
+01:39:57,760 --> 01:40:05,040
+of and just frankly stupid uh why do you want to write you know node and js plugins and python and
+
+1019
+01:40:05,040 --> 01:40:06,620
+and all this stuff in Vim.
+
+1020
+01:40:06,620 --> 01:40:09,800
+To do that is fundamentally against Unix philosophy,
+
+1021
+01:40:09,800 --> 01:40:12,720
+and that argument applies to VS Code.
+
+1022
+01:40:12,720 --> 01:40:18,520
+So if I was going to use-- see, using Vim is much more--
+
+1023
+01:40:18,520 --> 01:40:19,680
+people ask me all the time, too, why
+
+1024
+01:40:19,680 --> 01:40:21,540
+don't I use the graphic interface or the web
+
+1025
+01:40:21,540 --> 01:40:23,980
+and just use Vimium, which I do.
+
+1026
+01:40:23,980 --> 01:40:27,500
+And the reason is because, yes, Vim navigation
+
+1027
+01:40:27,500 --> 01:40:30,340
+is just one tiny piece of the reason that you use Vim.
+
+1028
+01:40:30,340 --> 01:40:31,980
+It's not even the main piece.
+
+1029
+01:40:31,980 --> 01:40:33,260
+It's not even the main piece.
+
+1030
+01:40:33,260 --> 01:40:40,240
+The main reason that you use VI is because you want to write code that writes code.
+
+1031
+01:40:40,240 --> 01:40:44,240
+You want to write code that writes code, right?
+
+1032
+01:40:44,240 --> 01:40:47,120
+Done, right?
+
+1033
+01:40:47,120 --> 01:40:49,200
+So this is bash code in a script.
+
+1034
+01:40:49,200 --> 01:40:50,780
+Why on earth would I do that?
+
+1035
+01:40:50,780 --> 01:40:54,900
+Because I want to send it to the shell and replace it with its output.
+
+1036
+01:40:54,900 --> 01:40:59,660
+You know, I want to send this to the shell.
+
+1037
+01:40:59,660 --> 01:41:02,880
+I want to do some complicated, I did this the other day and messed it up.
+
+1038
+01:41:03,260 --> 01:41:12,640
+So, I want to do 3 times 57, 45 divided by 1.374, I want to be able to do this and send
+
+1039
+01:41:12,640 --> 01:41:15,520
+that to the shell and get the output.
+
+1040
+01:41:15,520 --> 01:41:22,180
+Those types of tasks that I just did are not supported by any amount of extension to
+
+1041
+01:41:22,180 --> 01:41:25,900
+VS Code or to Vim or to NeoVim or anything else.
+
+1042
+01:41:25,900 --> 01:41:31,120
+They require a fundamental understanding of how VI was intended to be used in the first
+
+1043
+01:41:31,120 --> 01:41:36,140
+place, which is shell integration. And if you're not doing those things, say I want to put a
+
+1044
+01:41:36,140 --> 01:41:39,540
+calendar in the middle of my thing here. I'm going to put it here. I'm going to insert right here.
+
+1045
+01:41:39,540 --> 01:41:43,520
+I'm going to go bang, bang, and replace this type cal. I'm going to replace the calendar. I got it.
+
+1046
+01:41:43,520 --> 01:41:48,900
+Now, it's got some quirks on it, right? Any number of things. I mean, I can write any code
+
+1047
+01:41:48,900 --> 01:41:54,000
+whatsoever in any language and have it generate stuff in here. Let's say I want to write some
+
+1048
+01:41:54,000 --> 01:41:59,080
+markdown. Hello there. I mean, I know you have previewers and stuff, right? But let's say I want
+
+1049
+01:41:59,080 --> 01:42:03,520
+actual stuff. I don't know. Let's say I want to do a table. How about that? Those are hard, right?
+
+1050
+01:42:03,520 --> 01:42:14,780
+Let's do a table. So like foo, bar, and I'm going to say three, I don't know, three, five, right?
+
+1051
+01:42:14,780 --> 01:42:19,480
+So there's my table. So I'm going to have a table here. This is a table on markdown.
+
+1052
+01:42:19,480 --> 01:42:26,500
+Let's convert this into a whole thing. Let's convert this whole document into a markdown,
+
+1053
+01:42:26,500 --> 01:42:31,540
+one command line. All right, let's do the whole thing. Sorry. Let's change the whole thing. Now
+
+1054
+01:42:31,540 --> 01:42:38,980
+I have HTML table rendered in place without even leaving the editor. None of that is doable in VS
+
+1055
+01:42:38,980 --> 01:42:43,780
+Code. It's not doable in a Vim plugin. And it's the reason that you should spend most of your
+
+1056
+01:42:43,780 --> 01:42:49,380
+focus, if you're going to be a terminal master, writing tiny shell scripts that are filters.
+
+1057
+01:42:49,380 --> 01:42:54,900
+Let's say you want to use one to comment code. I'm going to send all of this code to CMT. That's
+
+1058
+01:42:54,900 --> 01:42:59,300
+going to make my comment just like that i didn't have to do visual mode if i want to do a different
+
+1059
+01:42:59,300 --> 01:43:05,620
+kind of comment i can do cmt slash slash why because i wrote that filter in shell all you have
+
+1060
+01:43:05,620 --> 01:43:09,540
+to do is look at it like this let's go look at this thing let's go here's the code that's the
+
+1061
+01:43:09,540 --> 01:43:15,860
+entire code for it the reason you need to learn them properly and the first language you need to
+
+1062
+01:43:15,860 --> 01:43:21,940
+learn to code in after vim is positive shell is because if you don't know how to do the two together
+
+1063
+01:43:21,940 --> 01:43:27,780
+you don't know vi you don't know vim and you don't know the linux command line period you
+
+1064
+01:43:27,780 --> 01:43:32,340
+don't know the unix philosophy and this is why emacs is an abomination because it decided to
+
+1065
+01:43:32,340 --> 01:43:36,580
+be all things to all people and it was totally wrong it's why neo vim is an abomination and
+
+1066
+01:43:36,580 --> 01:43:41,620
+it's why all of the different plugin suggestions are just misguided because they are throwing away
+
+1067
+01:43:41,620 --> 01:43:47,780
+the most valuable reason to use vi in the first place there that's all i have to say about that
+
+1068
+01:43:49,780 --> 01:43:53,080
+uh do anybody have a comment about that that we want to put on tape
+
+1069
+01:43:53,080 --> 01:43:58,620
+so yeah i got the semicolon that time that's why
+
+1070
+01:43:58,620 --> 01:44:12,140
+no i can't no i can't it comes pretty damn close uh yeah i was i was looking at that with uh who
+
+1071
+01:44:12,140 --> 01:44:19,260
+was it motion motion and i were looking at that yeah yeah we were looking at that it doesn't
+
+1072
+01:44:19,260 --> 01:44:25,460
+it comes emax's doom mode comes as close as at closest of anything i've ever met
+
+1073
+01:44:25,460 --> 01:44:33,300
+to doing it right but it doesn't do it completely right it has it has some other quirks with the
+
+1074
+01:44:33,300 --> 01:44:40,060
+shell like the shell command line stuff uh only vim too i don't know what that is what is that
+
+1075
+01:44:40,060 --> 01:44:52,160
+what is this what is only them too oh no no no i saw this one already uh
+
+1076
+01:44:52,160 --> 01:45:00,160
+yeah i did i i remember looking at this yeah i know that's the one that it actually just
+
+1077
+01:45:00,160 --> 01:45:06,080
+changes everything yeah yeah i remember that i remember it was non-free and it totally changes
+
+1078
+01:45:06,080 --> 01:45:09,020
+the whole it doesn't have navigation or anything it's like you have to change everything
+
+1079
+01:45:09,020 --> 01:45:11,460
+we'll be going into Vim and POSIX Shell
+
+1080
+01:45:11,460 --> 01:45:13,080
+we're going to do all of POSIX Shell
+
+1081
+01:45:13,080 --> 01:45:14,180
+yep
+
+1082
+01:45:14,180 --> 01:45:16,820
+we're going to do all of POSIX Shell here
+
+1083
+01:45:16,820 --> 01:45:19,020
+because I know of no one else
+
+1084
+01:45:19,020 --> 01:45:19,980
+covering POSIX Shell
+
+1085
+01:45:19,980 --> 01:45:22,860
+and if they are they're definitely not covering it right
+
+1086
+01:45:22,860 --> 01:45:24,360
+because they're teaching locale
+
+1087
+01:45:24,360 --> 01:45:26,680
+or local which is not POSIX and things like that
+
+1088
+01:45:26,680 --> 01:45:28,420
+I just ran into that today
+
+1089
+01:45:28,420 --> 01:45:30,860
+so that's what's going to go
+
+1090
+01:45:30,860 --> 01:45:32,620
+we only have a few more minutes here
+
+1091
+01:45:32,620 --> 01:45:34,900
+we've got 12 minutes for tonight
+
+1092
+01:45:34,900 --> 01:45:35,340
+to go
+
+1093
+01:45:35,340 --> 01:45:38,800
+before we go is there any other topics
+
+1094
+01:45:38,800 --> 01:45:47,180
+uh related to to a terminal so if you're wondering what to do today your goal by the by tomorrow is
+
+1095
+01:45:47,180 --> 01:45:52,060
+to have a terminal of your choice whatever kind of terminal you want i told you my reasons for
+
+1096
+01:45:52,060 --> 01:45:55,580
+the terminals that i picked and you can make your own decisions because you're your own boss
+
+1097
+01:45:55,580 --> 01:46:00,960
+uh the link between vi and linux command line gives the perspective of yvm thanks for uh several
+
+1098
+01:46:00,960 --> 01:46:09,200
+a video later on that. Yeah. You know, ARV, RDVX, the reason that I have to show that about VI all
+
+1099
+01:46:09,200 --> 01:46:16,100
+the time is because no one knows it. No one. People have been using VI for 30 years and they
+
+1100
+01:46:16,100 --> 01:46:21,220
+still don't use it right because no one ever teaches you to use VI. They send you through
+
+1101
+01:46:21,220 --> 01:46:24,840
+the VimTutor or whatever, and then you just kind of struggle through it and learn your minor things,
+
+1102
+01:46:24,840 --> 01:46:30,500
+but you don't ever learn the power of VI. There is one, I think I remember there was like one blog
+
+1103
+01:46:30,500 --> 01:46:32,660
+out there that
+
+1104
+01:46:32,660 --> 01:46:33,960
+was somebody,
+
+1105
+01:46:33,960 --> 01:46:36,080
+they're kind of playing on
+
+1106
+01:46:36,080 --> 01:46:37,960
+VI Wizards 3 and it was like
+
+1107
+01:46:37,960 --> 01:46:40,280
+talking about all the discoveries of when you hit level
+
+1108
+01:46:40,280 --> 01:46:42,180
+20 and almost all of the discoveries
+
+1109
+01:46:42,180 --> 01:46:44,280
+at level 20 and above are just, they're not
+
+1110
+01:46:44,280 --> 01:46:46,320
+really anything. They're just teaching you how to use shell.
+
+1111
+01:46:46,320 --> 01:46:48,300
+And by the way, if you want to
+
+1112
+01:46:48,300 --> 01:46:49,980
+use Node as your command line, I don't care.
+
+1113
+01:46:49,980 --> 01:46:52,240
+You can even write integrated Node
+
+1114
+01:46:52,240 --> 01:46:54,260
+shell scripts. You can
+
+1115
+01:46:54,260 --> 01:46:55,780
+write filters using Node that
+
+1116
+01:46:55,780 --> 01:46:57,720
+alter the content of the code
+
+1117
+01:46:57,720 --> 01:47:00,400
+of the stuff. You can write
+
+1118
+01:47:00,400 --> 01:47:04,240
+it doesn't matter. It doesn't matter what your command line does at that point.
+
+1119
+01:47:04,240 --> 01:47:13,820
+And here's the other thing. Yeah, the move point, exactly. This is the fundamental purpose of the
+
+1120
+01:47:13,820 --> 01:47:19,140
+Unix philosophy, the whole idea of filtering stud in and stud out, and all of that stuff that we
+
+1121
+01:47:19,140 --> 01:47:25,260
+talked about two days ago, yesterday, actually yesterday, the entire point of the Unix philosophy
+
+1122
+01:47:25,260 --> 01:47:30,260
+is to keep things, to do one thing well, and to use filters, input and output, and all that stuff.
+
+1123
+01:47:30,400 --> 01:47:35,440
+And the things that thumb their nose at that fail every time, every time.
+
+1124
+01:47:35,440 --> 01:47:40,100
+I mean, Emacs might be able to do a pretty damn close job to emulate it with Doom mode.
+
+1125
+01:47:40,100 --> 01:47:46,060
+But think about all the work it had to do just to do what VI already does in like one
+
+1126
+01:47:46,060 --> 01:47:48,700
+two hundredth of the memory space.
+
+1127
+01:47:48,700 --> 01:47:55,060
+It's just, it just, it drives me crazy because the people that make the decisions about what
+
+1128
+01:47:55,060 --> 01:48:01,140
+editor they pick and and and and how they extend their editor in particular i mean i you look the
+
+1129
+01:48:01,140 --> 01:48:09,620
+best vim rcs are the smallest vim rcs because they don't have a lot of customization syntax yes and
+
+1130
+01:48:09,620 --> 01:48:16,260
+mine's like 500 lines and there are some things that are nice the syntax vim rc vim and neo vim
+
+1131
+01:48:16,260 --> 01:48:21,540
+frankly are great for things like syntax and and you know kind of stepping it up a notch kind of
+
+1132
+01:48:21,540 --> 01:48:30,180
+getting you closer to a VS Code situation going on. But at the end of the day, the less Vim script,
+
+1133
+01:48:30,180 --> 01:48:36,420
+the better. The fewer plugins, the better. It should be more a matter of how much of this can
+
+1134
+01:48:36,420 --> 01:48:41,860
+I write a script for, or can I use as a script that already exists. And that includes linting
+
+1135
+01:48:41,860 --> 01:48:47,380
+and stuff. Do you know what I mean? You can put a linter in there, and all it has to do
+
+1136
+01:48:47,380 --> 01:48:52,400
+is just on save, just run your whole script through a linter and you're done. That linter
+
+1137
+01:48:52,400 --> 01:48:56,320
+is a command. It's a command that takes standard input and puts standard output.
+
+1138
+01:48:56,320 --> 01:49:01,940
+So if you do the Unix philosophy right, you don't have to rethink all of these things.
+
+1139
+01:49:01,940 --> 01:49:07,800
+And of course, that's the main reason for using BI, in my opinion.
+
+1140
+01:49:09,400 --> 01:49:20,060
+Yeah. Yeah. After 2020. Look, I, I, I want to say I, I personally am really intrigued, uh, by
+
+1141
+01:49:20,060 --> 01:49:27,420
+the Emacs workflow. Uh, because I know a lot of people that are far smarter than me. All of the
+
+1142
+01:49:27,420 --> 01:49:33,780
+people who use Emacs that I look up to are people who never leave their editor. They're in their
+
+1143
+01:49:33,780 --> 01:49:39,080
+editor all day. They're, you know, Torvalds and people like that. They're usually really, really,
+
+1144
+01:49:39,080 --> 01:49:44,220
+you know, hardcore software engineers and programmers. And I think the reason that Emacs
+
+1145
+01:49:44,220 --> 01:49:49,080
+doesn't appeal to me, well, there's two reasons I haven't tried it. I did briefly try it and I was
+
+1146
+01:49:49,080 --> 01:49:54,900
+like, nope, not doing it. One is I have the muscle memory for VI. Two, VI is on everything. And I am
+
+1147
+01:49:54,900 --> 01:50:00,120
+a cloud native person, system administrator. So it's more important for me to be productive on
+
+1148
+01:50:00,120 --> 01:50:05,780
+any number of containers, including BusyBox, which has BI built in, not Emacs, right? If they
+
+1149
+01:50:05,780 --> 01:50:12,180
+were to put Emacs on there, it would probably increase the size. Let's try it. You want to try
+
+1150
+01:50:12,180 --> 01:50:22,080
+it? I wonder how big, much bigger the container would be. If you were to put Emacs on a BusyBox
+
+1151
+01:50:22,080 --> 01:50:26,800
+container, of course, that's not, you should be mind mounting anyway, right? If you're going to
+
+1152
+01:50:26,800 --> 01:50:31,040
+be changing stuff uh every day for like three weeks before it stops feeling like garbage of
+
+1153
+01:50:31,040 --> 01:50:37,040
+experience yeah look i i i again i i if i throw any shade at emacs it's because i'm just having
+
+1154
+01:50:37,040 --> 01:50:43,420
+fun uh i i know a lot of people who use it i really respect um and i just i just i personally
+
+1155
+01:50:43,420 --> 01:50:51,300
+i don't think first there's there's a tire an entire like sort of subset of tech jobs that i
+
+1156
+01:50:51,300 --> 01:50:56,100
+think do not benefit from emacs in fact i think they could be harmed by it so anything in pen
+
+1157
+01:50:56,100 --> 01:51:03,720
+testing uh sre work pen testing work uh cloud native stuff you know containers anything that
+
+1158
+01:51:03,720 --> 01:51:09,340
+is minimalistic you have to be on really quickly um now the one thing about containers i will say
+
+1159
+01:51:09,340 --> 01:51:13,040
+that this is kind of nice because we're kind of winding up here the one thing that containers has
+
+1160
+01:51:13,040 --> 01:51:18,140
+really done is it's opened up the world to people who want to do emacs because you're just bind
+
+1161
+01:51:18,140 --> 01:51:22,900
+mounting your container you don't care uh i'm sorry this is not beginner material yet i'm just
+
+1162
+01:51:22,900 --> 01:51:30,720
+kind of riffing on this. If you want to write your Docker files and you, you know, and if you're
+
+1163
+01:51:30,720 --> 01:51:34,960
+properly losing ephemeral containers and you're like bind mounting, you know, your volume so you
+
+1164
+01:51:34,960 --> 01:51:40,160
+can work on your code within them and the containers are not doing that, you know, we live
+
+1165
+01:51:40,160 --> 01:51:44,920
+in the containerization and Kubernetes and everything has created a world where you can
+
+1166
+01:51:44,920 --> 01:51:49,400
+edit using whatever you want. And in fact, for the first time, I think that we're going to start to
+
+1167
+01:51:49,400 --> 01:51:55,220
+see people with, you know, Arch Linux on their home systems, uh, even in the container world,
+
+1168
+01:51:55,220 --> 01:52:01,140
+because they can modify, uh, their container interfaces without, um, you know, having any of
+
+1169
+01:52:01,140 --> 01:52:09,660
+that turn out to be, uh, too much bloat in any, in any sense, you know? So I, uh, so yeah, in the
+
+1170
+01:52:09,660 --> 01:52:14,360
+old days I would, I would have been, uh, I, I just think, I think the containerization is going to
+
+1171
+01:52:14,360 --> 01:52:20,280
+improve things for a lot of people uh because it's gonna it provides a lot more choice uh at
+
+1172
+01:52:20,280 --> 01:52:26,540
+the end of the day i think that's i think that's gonna be gonna be the good thing uh and uh stuff
+
+1173
+01:52:26,540 --> 01:52:33,980
+so yeah i i think i'm probably done for tonight uh so you guys have you guys have some questions
+
+1174
+01:52:33,980 --> 01:52:40,440
+or i can't read them i need to probably catch up here um
+
+1175
+01:52:40,440 --> 01:52:49,500
+let's see what's the latest verdict on wsl2 so tomorrow we're going to spend
+
+1176
+01:52:49,500 --> 01:52:59,200
+the whole day talking about that stuff um uh all right one last video on that let's do let's do
+
+1177
+01:52:59,200 --> 01:53:08,820
+the video on that um since it is kind of it does kind of go here right so let's do it uh
+
+1178
+01:53:08,820 --> 01:53:17,300
+All right, so let's do a quick one on this.
+
+1179
+01:53:17,300 --> 01:53:20,820
+So what about WSL2 on Windows?
+
+1180
+01:53:20,820 --> 01:53:24,260
+At this point in the boost, we're talking about terminals, and I did a video talking
+
+1181
+01:53:24,260 --> 01:53:29,040
+about the difference between the terminal and the stuff running in the terminal, which
+
+1182
+01:53:29,040 --> 01:53:33,780
+includes this shell, and that's what WSL2 is.
+
+1183
+01:53:33,780 --> 01:53:38,300
+It's not just a shell, but it's an entire Linux subsystem, the Windows subsystem for
+
+1184
+01:53:38,300 --> 01:53:45,380
+Linux. And I've done videos on complaining about WSL2. It has a really fatal, horrible bug
+
+1185
+01:53:45,380 --> 01:53:53,900
+that keeps it from working with VPNs because of a huge bug in how it handles the firewalls.
+
+1186
+01:53:53,900 --> 01:54:02,740
+And so I was really mad because it does not work at work. So however, WSL2 on Windows,
+
+1187
+01:54:02,740 --> 01:54:07,260
+I've come to find out after that, accelerates Docker.
+
+1188
+01:54:07,260 --> 01:54:10,780
+So this is really a question more not for the terminal day,
+
+1189
+01:54:10,780 --> 01:54:15,640
+but for the day where we talk about what are you going to run in your terminal
+
+1190
+01:54:15,640 --> 01:54:17,480
+and getting containers running and all that.
+
+1191
+01:54:17,480 --> 01:54:24,760
+And so in the case of Windows, at this point, like it or not,
+
+1192
+01:54:24,760 --> 01:54:28,260
+it's pretty much mandatory that you have to install WSL2.
+
+1193
+01:54:28,260 --> 01:54:30,860
+And the writing is on the wall in every way.
+
+1194
+01:54:30,860 --> 01:54:39,200
+Even Docker, when Docker installs, it pushes WSL2 really heavily because they know that they can make everything much faster with it.
+
+1195
+01:54:39,200 --> 01:54:41,360
+In fact, they give you a big warning if you don't.
+
+1196
+01:54:41,360 --> 01:54:43,900
+They say, hey, if you don't put WSL2, everything can be a lot slower.
+
+1197
+01:54:43,900 --> 01:54:45,260
+And it's true.
+
+1198
+01:54:45,260 --> 01:54:46,340
+And I tested it.
+
+1199
+01:54:46,340 --> 01:54:48,760
+I tested it on this Windows machine right here for work.
+
+1200
+01:54:48,760 --> 01:54:57,780
+And so this is my current position on WSL2 as of May 10th, 8.57 p.m.
+
+1201
+01:54:57,780 --> 01:54:58,580
+It might change tomorrow.
+
+1202
+01:54:59,500 --> 01:55:22,420
+My current position is that if you're going to do anything with Docker on Windows and you have a new enough computer to do so to install WSL2 first, do all of that, and then, yeah, some Windows 10, they're not even giving you an option now, and then install Docker in that with WSL2 acceleration.
+
+1203
+01:55:22,420 --> 01:55:28,660
+So that's my current position for that. I did make a video where I recommended GitBash being
+
+1204
+01:55:28,660 --> 01:55:36,040
+fine for some people, but I think that that's getting a really small amount. And after using
+
+1205
+01:55:36,040 --> 01:55:45,260
+GitBash for two weeks and starting Docker from GitBash, that is a pain in the butt.
+
+1206
+01:55:45,260 --> 01:55:50,260
+It's a pain in the butt because of bind mounting and pathing and volumes and all that stuff.
+
+1207
+01:55:50,760 --> 01:55:53,820
+But it's also so stinking slow.
+
+1208
+01:55:53,820 --> 01:55:55,020
+I mean, it's so slow.
+
+1209
+01:55:55,020 --> 01:56:01,860
+It takes seriously like five or six seconds for it to even just come up and give you a prompt from the terminal.
+
+1210
+01:56:01,860 --> 01:56:07,660
+And WSL just pops right up instantly because it's already in RAM memory and everything.
+
+1211
+01:56:07,660 --> 01:56:10,580
+And then all the containers that are running off WSL do that.
+
+1212
+01:56:10,740 --> 01:56:19,380
+So my current solution at work is to install WSL2, to install Docker Desktop, and to create
+
+1213
+01:56:19,380 --> 01:56:24,880
+what I call a sort of a workspace container.
+
+1214
+01:56:24,880 --> 01:56:28,740
+And my workspace container, you can watch me building on that tonight if you want, but
+
+1215
+01:56:28,740 --> 01:56:36,800
+my workspace container is a container that just runs and I can tweak for the work I'm
+
+1216
+01:56:36,800 --> 01:56:44,520
+doing, and I just leave it running, and I reload that container, and that gets past all the bugs
+
+1217
+01:56:44,520 --> 01:56:51,720
+in WSL2 with regard to the firewall, because it uses the networking from the host that contains it.
+
+1218
+01:56:51,720 --> 01:56:57,320
+We haven't talked about containers at all, and so that's going to sound like a lot of stuff over
+
+1219
+01:56:57,320 --> 01:57:03,240
+your head. The answer is put WSL2 on it. Follow the steps to do it. It's a pain in the butt still.
+
+1220
+01:57:03,320 --> 01:57:07,880
+getting closer. They're very close to one command line that's going to do it, and I have a feeling
+
+1221
+01:57:07,880 --> 01:57:12,520
+that even that's going to go away, and it's just going to be installed by default. It might not be
+
+1222
+01:57:12,520 --> 01:57:17,480
+turned on by default, but it's going to become something in your settings that you're just going
+
+1223
+01:57:17,480 --> 01:57:24,280
+to click a toggle on your Windows 10, and you'll just have it on when you boot. I mean, that's
+
+1224
+01:57:24,280 --> 01:57:29,880
+really coming, so you might as well get used to doing it that way, and then installing other stuff
+
+1225
+01:57:29,880 --> 01:57:38,500
+on top of that. I personally didn't spend any time configuring my WSL2 because I'm spending all
+
+1226
+01:57:38,500 --> 01:57:45,000
+that time configuring my workspace container so that it does and looks pretty and does everything
+
+1227
+01:57:45,000 --> 01:57:49,080
+that I want in it. Because I can reload the workspace container anywhere, anytime on any
+
+1228
+01:57:49,080 --> 01:57:55,720
+computer. And I don't feel like customizing a WSL2 is just going to go away when that computer goes
+
+1229
+01:57:55,720 --> 01:58:00,540
+away, uh, even though I've gotten around a lot of that by having a GitHub repo, right? For most of
+
+1230
+01:58:00,540 --> 01:58:10,860
+it. So that's, that's my take on WSL2. Any other, any other input on that guys? Uh, yeah.
+
+1231
+01:58:10,860 --> 01:58:24,580
+Yeah. Yeah. Yeah. Okay. So, uh, windows is poopy.
+
+1232
+01:58:25,720 --> 01:58:29,920
+So I think that's all I have to say about that.
+
+1233
+01:58:29,920 --> 01:58:30,760
+Let me mark that one.
+
+1234
+01:58:30,760 --> 01:58:34,560
+And we're going to be, I'm going to call it a day here.
+
+1235
+01:58:34,560 --> 01:58:38,540
+Did I miss anything before I leave?
+
+1236
+01:58:38,540 --> 01:58:43,480
+So we did, the terminal is different than command line.
+
+1237
+01:58:43,480 --> 01:58:45,720
+Terminal emulators replace teletype machines.
+
+1238
+01:58:45,720 --> 01:58:50,280
+We should probably put origins of a terminal.
+
+1239
+01:58:50,280 --> 01:58:54,120
+Yeah, different than command line shell.
+
+1240
+01:58:54,120 --> 01:58:55,140
+What about a lacquerie or kitty?
+
+1241
+01:58:55,720 --> 01:58:58,140
+Shoulders get Bash on Windows, my favorite theme, Groovebox.
+
+1242
+01:58:58,140 --> 01:59:01,180
+Why not just use Wimplug as a VS Code?
+
+1243
+01:59:01,180 --> 01:59:03,240
+What about WSL2 on Windows?
+
+1244
+01:59:03,240 --> 01:59:08,320
+I mean, that's two hours of stuff, so I think that'll get you guys through.
+
+1245
+01:59:08,320 --> 01:59:11,760
+Day four, get to terminal.
+
+1246
+01:59:11,760 --> 01:59:16,060
+So day five, before I leave, so you guys can get ready for tomorrow.
+
+1247
+01:59:16,060 --> 01:59:19,780
+Now, day five, I have not even organized yet.
+
+1248
+01:59:19,780 --> 01:59:21,520
+So if you guys have to go, I understand.
+
+1249
+01:59:21,520 --> 01:59:24,820
+Day five, seriously, look at this.
+
+1250
+01:59:25,180 --> 01:59:26,660
+I have not broken it down at all.
+
+1251
+01:59:26,660 --> 01:59:28,640
+I'm going to have to do a little bit of breaking it down before tomorrow.
+
+1252
+01:59:28,640 --> 01:59:35,800
+This is one of those things where we're just going to cover as much as we can and just go, you know.
+
+1253
+01:59:35,800 --> 01:59:45,720
+And if you want to watch me, I'm going to drop the stream just so I have the cutoff point.
+
+1254
+01:59:45,720 --> 01:59:54,140
+And I'll be bringing up the stream again, and I'm going to be building my personal .files container six hours when.
+
+1255
+01:59:55,180 --> 02:00:02,580
+Which one was six hours? Oh, my other videos? Yeah. The videos are long. Please tell me this
+
+1256
+02:00:02,580 --> 02:00:10,600
+video doesn't have six hours on it though. How long is this video? I should not be. Yeah. Yeah.
+
+1257
+02:00:10,600 --> 02:00:17,120
+You guys are talking. You're talking. I can see you in the back chat. Okay. Yeah. Yeah. Yeah.
+
+1258
+02:00:17,120 --> 02:00:22,280
+I'm never going to do more than two hours a day. And even that, if you want to wait around for,
+
+1259
+02:00:22,280 --> 02:00:25,540
+it's going to get smaller, and I'm going to cut videos out of that so it'll be even shorter.
+
+1260
+02:00:25,540 --> 02:00:31,260
+So people during the year who want to watch it won't have to. If they want to watch all the
+
+1261
+02:00:31,260 --> 02:00:37,360
+banter and breaks and talk about dogs and stuff in between, they can, but the Pomodoro has been
+
+1262
+02:00:37,360 --> 02:00:41,740
+helping me really stay on task. So for tomorrow, what's the container? Why should I care? Install
+
+1263
+02:00:41,740 --> 02:00:47,840
+Docker. What's the difference between a container and image? Docker basics. Manage the Linux for
+
+1264
+02:00:47,840 --> 02:01:01,540
+container. I don't know, man. I think we can probably get here, learn to use the Linux
+
+1265
+02:01:01,540 --> 02:01:06,880
+terminal. Yeah, the terminal stuff is where we start to get really into it. And I already
+
+1266
+02:01:06,880 --> 02:01:15,060
+did the difference between a TUI and a GUI. Actually, I need to put that up here. I did
+
+1267
+02:01:15,060 --> 02:01:23,120
+that already. Yay. Sam, are you okay? She's like, can you hear her? She's like panting
+
+1268
+02:01:23,120 --> 02:01:31,500
+out loud. She's terrified. Yeah, we're just going to be playing with our first containers
+
+1269
+02:01:31,500 --> 02:01:37,260
+tomorrow. So if you want to get ahead of the curve, install, get your terminal working
+
+1270
+02:01:37,260 --> 02:01:44,780
+and install Docker Desktop. That's it. That's it. If you have a Linux system, you're not
+
+1271
+02:01:44,780 --> 02:01:47,920
+going to be installing Docker Desktop. I'm just going to be installing Docker on Linux, which is
+
+1272
+02:01:47,920 --> 02:01:58,800
+a different thing. Okay. All right. I am going to drop the, I don't know, I guess we could raid
+
+1273
+02:01:58,800 --> 02:02:04,580
+somebody for fun for a bit. We got everybody here. I'll be gone for about, maybe gone for about 15
+
+1274
+02:02:04,580 --> 02:02:08,060
+minutes and then I'm going to come back and I'll be coding. I'm going to be doing some Docker work
+
+1275
+02:02:08,060 --> 02:02:14,300
+actually tonight, building my own .files repo. So if anybody wants to watch that, you can stop by
+
+1276
+02:02:14,300 --> 02:02:28,620
+and watch it that's I'll be doing a lot of shell scripting stuff like that so yeah oh wow good you
+
+1277
+02:02:28,620 --> 02:02:42,200
+go. Juanma. Who's that? Oh, Freeman's up. How to build a PC. Code help and advice. Depend
+
+1278
+02:02:42,200 --> 02:02:51,300
+a bot. Etienne writes code. Those are all great people. On regarde comment marche la
+
+1279
+02:02:51,300 --> 02:02:59,180
+The desktop didn't work on Mac.
+
+1280
+02:02:59,180 --> 02:03:02,000
+Docker desktop didn't work?
+
+1281
+02:03:02,000 --> 02:03:06,180
+Did you get Docker installed from the command line?
+
+1282
+02:03:06,180 --> 02:03:09,880
+How did you get it on Mac?
+
+1283
+02:03:09,880 --> 02:03:11,760
+Through the terminal?
+
+1284
+02:03:11,760 --> 02:03:13,200
+Did you do it with brew?
+
+1285
+02:03:13,200 --> 02:03:17,820
+That's something I haven't tested yet,
+
+1286
+02:03:17,820 --> 02:03:18,700
+and we're going to cover it tomorrow,
+
+1287
+02:03:18,700 --> 02:03:19,520
+so that's why I was asking.
+
+1288
+02:03:21,300 --> 02:03:23,780
+Uh, I do not have an M1, I'm pretty sure.
+
+1289
+02:03:23,780 --> 02:03:30,120
+Is it a brew?
+
+1290
+02:03:30,120 --> 02:03:30,480
+Okay.
+
+1291
+02:03:30,480 --> 02:03:31,720
+Yeah.
+
+1292
+02:03:31,720 --> 02:03:34,580
+Well, okay, that's good.
+
+1293
+02:03:34,580 --> 02:03:36,280
+I mean, that's what I would normally tell people.
+
+1294
+02:03:36,280 --> 02:03:38,580
+You really can't have a Mac without brew these days.
+
+1295
+02:03:38,580 --> 02:03:39,940
+I mean, let's just be real.
+
+1296
+02:03:39,940 --> 02:03:42,020
+You can't.
+
+1297
+02:03:42,020 --> 02:03:43,260
+You have to have it.
+
+1298
+02:03:43,260 --> 02:03:50,520
+It's, it's like, I used Mac and brew for three or four years while I was a skill stack for
+
+1299
+02:03:50,520 --> 02:04:02,860
+everything most of my go to my first go code was on a mac uh use cask uh hmm i haven't used
+
+1300
+02:04:02,860 --> 02:04:11,240
+cask that much been a while though hot tub subathon no oh wow we got a big thunderstorm
+
+1301
+02:04:11,240 --> 02:04:20,880
+outside do you see the lights we're gonna lose our power damn hey vera oh my god
+
+1302
+02:04:20,880 --> 02:04:29,280
+there's like a serious thunderstorm outside right now like really serious like i'm gonna
+
+1303
+02:04:29,280 --> 02:04:35,080
+get electrocuted i'm gonna get all my coke i have all my stuff is in a in a bar so it'll if
+
+1304
+02:04:35,080 --> 02:04:39,660
+it blows up i won't blow up you know i'm gonna put the fish on and leave the stream on if you
+
+1305
+02:04:39,660 --> 02:04:40,780
+I'm not going to rate anybody.
+
+1306
+02:04:40,780 --> 02:04:43,340
+Because I'm going to be right back writing code.
+
+1307
+02:04:43,340 --> 02:04:47,720
+So, yeah.
+
+1308
+02:04:47,720 --> 02:04:49,420
+So, you guys can just watch the fishies.
+
+1309
+02:04:49,420 --> 02:04:54,560
+And I may even...
+
+1310
+02:04:54,560 --> 02:04:58,460
+Actually, let me just do this.
+
+1311
+02:04:58,460 --> 02:05:04,060
+Let me stop the stream so that I have a stream that I can publish immediately.
+
+1312
+02:05:04,060 --> 02:05:05,920
+I'll be right back.
+

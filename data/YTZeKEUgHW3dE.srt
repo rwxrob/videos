@@ -1,0 +1,252 @@
+1
+00:00:00,000 --> 00:00:04,480
+Okay, so before we get going on everything, I have to talk about what it means to have basic
+
+2
+00:00:04,480 --> 00:00:09,320
+computer skills. And you think that this would be obvious, but I've learned over time mentoring
+
+3
+00:00:09,320 --> 00:00:15,780
+one-on-one that it's actually not. So I'm going to just summarize these individual items in this
+
+4
+00:00:15,780 --> 00:00:20,720
+kind of overview format right now, and then you can decide if you want to drill down and get
+
+5
+00:00:20,720 --> 00:00:26,160
+details about each one of these bullet points. So the first one is you need to learn how to really
+
+6
+00:00:26,160 --> 00:00:32,400
+type. I mean really type, like touch type. You need to get a computer that you can modify,
+
+7
+00:00:32,400 --> 00:00:38,340
+that you have admin access to. I have taught so many classes where the people that were in the
+
+8
+00:00:38,340 --> 00:00:42,000
+class did not have the ability to install software because they weren't giving it to their parents
+
+9
+00:00:42,000 --> 00:00:47,040
+because they didn't trust their kid. Install and learn the best web browser. What is the best web
+
+10
+00:00:47,040 --> 00:00:52,260
+browser? Stay tuned and check in for that and we'll talk about what the best web browser is
+
+11
+00:00:52,260 --> 00:00:58,460
+for work specifically. You need to be able to create a free ProtonMail account. In my opinion,
+
+12
+00:00:58,460 --> 00:01:02,580
+if I were mentoring you, I would tell you, you need a ProtonMail account or you can't be
+
+13
+00:01:02,580 --> 00:01:08,680
+with me. I have a separate video about why I believe ProtonMail is the one true email provider.
+
+14
+00:01:08,680 --> 00:01:13,780
+You can disagree with me and that's fine. But if you, if I was mentoring you, I would require it.
+
+15
+00:01:13,780 --> 00:01:20,280
+You need to have a Gmail account and a Google and YouTube and all that because you want to be able
+
+16
+00:01:20,280 --> 00:01:24,480
+to use YouTube, but more importantly, so you can have multiple Gmail accounts that are not being
+
+17
+00:01:24,480 --> 00:01:28,680
+used for anything private, which can all go to the same place. So you can have multiple test
+
+18
+00:01:28,680 --> 00:01:32,580
+accounts like GitHub, for example, and have them all mapped to the same Gmail address, which is
+
+19
+00:01:32,580 --> 00:01:39,020
+then forwarded to your centralized Proton account. You need to have the ability to set up multiple
+
+20
+00:01:39,020 --> 00:01:45,260
+Gmail accounts, as I mentioned, which has got a video. And then you need to learn how to write
+
+21
+00:01:45,260 --> 00:01:50,400
+notes. You need to be able to document your learning. That does not necessarily have to be
+
+22
+00:01:50,400 --> 00:01:56,500
+any particular way, but we will talk about Markdown and HTML and YAML and other methods for
+
+23
+00:01:56,500 --> 00:02:02,320
+documenting your learning. But if you don't have the ability, specifically, you need a GitHub
+
+24
+00:02:02,320 --> 00:02:08,020
+account. You need a GitHub account. You need a private notes repo at the least. You probably
+
+25
+00:02:08,020 --> 00:02:14,040
+need a lab repo also where you can put your codebook in. A codebook is a place where you put
+
+26
+00:02:14,040 --> 00:02:19,560
+your code that you write so that you create your own textbook that you can go back and refer to
+
+27
+00:02:19,560 --> 00:02:25,280
+later as a way to practice your skills. This is all stuff that you maintain, that you own,
+
+28
+00:02:25,280 --> 00:02:31,000
+that you don't have to ask permission to use. You don't have to subscribe. You just have GitHub,
+
+29
+00:02:31,000 --> 00:02:34,780
+right? And you have to have GitHub, period, if you're going to be a technologist today.
+
+30
+00:02:34,780 --> 00:02:40,680
+You need to develop search-centric user interface habits. You need to know what alt-tab
+
+31
+00:02:40,680 --> 00:02:46,720
+means. You need to know how to use the search-centric commands of your system, whether it's Mac or
+
+32
+00:02:46,720 --> 00:02:51,780
+Windows or Linux. You need to get used to using that because it will save you a tremendous amount
+
+33
+00:02:51,780 --> 00:02:59,420
+of time compared to digging down through menus in, you know, whatever your favorite, you know,
+
+34
+00:02:59,420 --> 00:03:04,740
+desktop interface is. And it also completely negates the argument about your desktop interface.
+
+35
+00:03:04,740 --> 00:03:09,600
+If you don't have search-centric abilities in your desktop interface, then you're doing it wrong,
+
+36
+00:03:09,660 --> 00:03:13,080
+in my opinion, because you're wasting time unnecessarily
+
+37
+00:03:13,080 --> 00:03:16,400
+by learning whatever their navigation system is.
+
+38
+00:03:16,400 --> 00:03:20,940
+You need to learn how to scan and read books quickly,
+
+39
+00:03:20,940 --> 00:03:23,880
+whether it's a book or it's a piece of technology.
+
+40
+00:03:23,880 --> 00:03:26,840
+We're gonna, you know, like Kindle
+
+41
+00:03:26,840 --> 00:03:28,280
+or something like that, or a webpage.
+
+42
+00:03:28,280 --> 00:03:31,880
+Later on, far later on in the beginner boost,
+
+43
+00:03:31,880 --> 00:03:34,360
+we're gonna talk about using text-based web browsing
+
+44
+00:03:34,360 --> 00:03:38,240
+without a web browser so that you can actually find things
+
+45
+00:03:38,240 --> 00:03:43,600
+as fast as possible and you will be able to scan and get answers to your questions in seconds that
+
+46
+00:03:43,600 --> 00:03:49,120
+take people using graphic browsers minutes and that i guarantee you if you have not seen me do
+
+47
+00:03:49,120 --> 00:03:54,480
+this this is the number one thing people ask me how are you doing this magic knowing how to do
+
+48
+00:03:54,480 --> 00:03:59,920
+text-based research from the command line is one of the most powerful things you can learn to enable
+
+49
+00:03:59,920 --> 00:04:05,360
+your ability to get answers quickly which is a fundamental skill in the in the in the area of
+
+50
+00:04:05,360 --> 00:04:12,420
+technology. You'll learn to use AI assistants like ChatGPT from the command line as fast as possible
+
+51
+00:04:12,420 --> 00:04:20,600
+and supplement your learning by doing that and getting answers from AI, but backing them up with
+
+52
+00:04:20,600 --> 00:04:28,080
+answer hits that come from DuckDuckGo and Google, all done from the command line. These are all basic
+
+53
+00:04:28,080 --> 00:04:33,940
+computer skills. The searching from the command line is more advanced, and we will talk about that
+
+54
+00:04:33,940 --> 00:04:41,480
+later. But, but knowing how to do those searches, um, using a web browser first, um, is sort of
+
+55
+00:04:41,480 --> 00:04:45,620
+fundamental to being able to say, okay, now let's do that same thing, but let's do it from the
+
+56
+00:04:45,620 --> 00:04:50,300
+command line. And let's also have like a command line history of all of our searches that we can
+
+57
+00:04:50,300 --> 00:04:56,540
+query at any given moment with Vim bindings. For example, these are all, uh, I consider these to
+
+58
+00:04:56,540 --> 00:05:02,000
+be basic computer skills. Um, you'll notice I did not say that you need to be able to install your
+
+59
+00:05:02,000 --> 00:05:06,140
+own hardware and your own operating system. You will need to do that, but
+
+60
+00:05:06,140 --> 00:05:12,840
+that's not basic and that will be covered in the Linux module that we talk
+
+61
+00:05:12,840 --> 00:05:15,980
+about in the beginner boost. So that is meant, this has been meant to be an
+
+62
+00:05:15,980 --> 00:05:19,880
+overview of the basic computer skills and there will be videos that you can
+
+63
+00:05:19,880 --> 00:05:22,280
+drill down on each of those.
+

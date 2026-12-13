@@ -1,0 +1,664 @@
+1
+00:00:00,000 --> 00:00:03,720
+Okay, so how do you find out what jobs are out there in the tech industry?
+
+2
+00:00:03,720 --> 00:00:10,180
+There are many ways, but probably the most reliable way in America
+
+3
+00:00:10,180 --> 00:00:15,560
+is to go out to a site called the Bureau of Labor and Statistics,
+
+4
+00:00:15,560 --> 00:00:20,980
+which we'll do now, bls.gov, bls.gov.
+
+5
+00:00:20,980 --> 00:00:26,440
+And this is called, I mean, this is an organization.
+
+6
+00:00:26,440 --> 00:00:28,000
+So let's talk about this for a second.
+
+7
+00:00:28,000 --> 00:00:36,460
+So the labor statistics is an organization in the United States that's responsible for maintaining a bunch of information about the job outlook, what's out there and everything.
+
+8
+00:00:36,460 --> 00:00:45,320
+In my opinion, they are low enough to fly under the radar of, you know, political divisiveness that happens in the government.
+
+9
+00:00:45,320 --> 00:00:57,320
+And they are a very boring organization whose sole job is to just deal with statistics about, you know, employment and job opportunities and all of those kind of things.
+
+10
+00:00:57,320 --> 00:01:05,160
+And they're not particularly cutting edge when it comes to understanding jobs.
+
+11
+00:01:05,160 --> 00:01:08,380
+And that kind of acts against them in some cases.
+
+12
+00:01:08,380 --> 00:01:17,660
+Like, for example, when a new tech job emerges like AI, you'll notice in the statistics they have a hard time deciding where that goes.
+
+13
+00:01:17,660 --> 00:01:18,980
+And I have some theories about that.
+
+14
+00:01:18,980 --> 00:01:21,900
+So let's just go straight onto the site and go take a look.
+
+15
+00:01:21,900 --> 00:01:26,740
+This is the only site in the boost that we're going to talk about.
+
+16
+00:01:27,320 --> 00:01:34,740
+Um, they're obviously the other way to do this is to go to any of the, you know, to go
+
+17
+00:01:34,740 --> 00:01:38,340
+to Indeed or, or to search for jobs for job postings.
+
+18
+00:01:38,340 --> 00:01:44,760
+Um, but just know that the Bureau of Labor Statistics is a much more reliable that there's
+
+19
+00:01:44,760 --> 00:01:46,200
+another video where I talk about this as well.
+
+20
+00:01:46,200 --> 00:01:48,100
+So this is probably going to be a repeat for some of you.
+
+21
+00:01:48,100 --> 00:01:54,800
+Um, just be very leery of any other resource out there and make sure that you know what
+
+22
+00:01:54,800 --> 00:01:59,120
+the motivation is for them to produce this thing uh when we look at the bureau of labor statistics
+
+23
+00:01:59,120 --> 00:02:06,140
+so we know that they are motivated um by as close to you know authentic motivations as that we could
+
+24
+00:02:06,140 --> 00:02:13,340
+have um you go over here under search bls and search for jobs and oh damn that's kind of cool
+
+25
+00:02:13,340 --> 00:02:21,400
+how about we search for a job um and it's like a lot of different things here job openings your
+
+26
+00:02:21,400 --> 00:02:27,220
+you can go to your own exploration. It may change over time. Oh, the OOH, the Occupational Outlook
+
+27
+00:02:27,220 --> 00:02:34,880
+Handbook, is the coolest thing. You can get this as an app. You can start looking for jobs here in
+
+28
+00:02:34,880 --> 00:02:39,920
+any kind of ways. But the thing that we're going to zoom right in on is a computer and information
+
+29
+00:02:39,920 --> 00:02:47,880
+technology job sectors. And here we see the breakdown. And I'm just going to bring attention
+
+30
+00:02:47,880 --> 00:02:55,740
+to three primary jobs here that are used for the Beginner Boost. These things are listed on the
+
+31
+00:02:55,740 --> 00:03:04,480
+front page of the Beginner Boost with regard to targeted careers. So I've spent way too much time
+
+32
+00:03:04,480 --> 00:03:11,920
+laboring over what material should be included to get everybody started well in a tech job. What
+
+33
+00:03:11,920 --> 00:03:17,860
+does everybody mean? And this kind of delineates what I mean by that, by everybody. These are all
+
+34
+00:03:17,860 --> 00:03:25,700
+the jobs that i feel like the content in the beginner boost will prepare you for um and there's
+
+35
+00:03:25,700 --> 00:03:30,060
+some debate about whether the content that i have like does a web developer really need to learn vim
+
+36
+00:03:30,060 --> 00:03:35,660
+you know and we can agree to disagree on some of that stuff but it certainly won't hurt you and so
+
+37
+00:03:35,660 --> 00:03:40,360
+when i've had to make a decision about whether it applies to everything uh those decisions have been
+
+38
+00:03:40,360 --> 00:03:45,860
+largely based on what is the job outlook as as captured in the bureau of labor statistics i've
+
+39
+00:03:45,860 --> 00:03:52,760
+been following these stats since 2013 um and it's been very very telling to see how the numbers
+
+40
+00:03:52,760 --> 00:03:58,380
+change year to year unfortunately that is not captured anywhere um i actually put this in
+
+41
+00:03:58,380 --> 00:04:03,540
+another video i'm sorry if this is repetitive there's an old website i have rvx.gg jobs which
+
+42
+00:04:03,540 --> 00:04:08,240
+just gives you a sense of this um you can see the numbers here from back when i originally wrote this
+
+43
+00:04:08,240 --> 00:04:14,200
+this was several years ago and and now we see the new information so computer information scientists
+
+44
+00:04:14,200 --> 00:04:18,960
+um i happen to think oh thank you for the sub i i happen to think that computer information
+
+45
+00:04:18,960 --> 00:04:26,320
+research scientists is where they are now capturing uh the ai jobs um you know the i don't know that
+
+46
+00:04:26,320 --> 00:04:31,180
+um but it tells you master's degree medium pay you know what kind of thing you're going to be doing
+
+47
+00:04:31,180 --> 00:04:36,560
+computer network architects and people that deal with networking uh their salaries computer
+
+48
+00:04:36,560 --> 00:04:40,680
+programmers this is an interesting one because this was actually in decline this is a tech job
+
+49
+00:04:40,680 --> 00:04:45,780
+that's in decline um so that's something to be careful of and watch out for what is the difference
+
+50
+00:04:45,780 --> 00:04:50,680
+between a programmer and a software developer i'll let you read about it make sure you understand
+
+51
+00:04:50,680 --> 00:04:55,040
+the difference between you that before you go for one of those careers um computer support
+
+52
+00:04:55,040 --> 00:05:00,480
+specialists these are great entry-level jobs um these are people that you know they used to call
+
+53
+00:05:00,480 --> 00:05:05,220
+us desk side support these are people that are starting they usually are helping people on site
+
+54
+00:05:05,220 --> 00:05:13,380
+to do things and get going uh comp tia certification that kind of thing falls under under this um
+
+55
+00:05:13,380 --> 00:05:21,620
+computer systems analysts uh this is always a tough one um you know what is an analyst uh
+
+56
+00:05:21,620 --> 00:05:26,900
+they typically need a bachelor's degree computer science information systems
+
+57
+00:05:27,780 --> 00:05:37,860
+um this is a hard one to quantify uh everybody calls a systems analyst somebody it's people that
+
+58
+00:05:37,860 --> 00:05:44,180
+are studying how a system works and making it better um and so it's kind of an architectural
+
+59
+00:05:44,180 --> 00:05:49,380
+area um let me jump right to the three that i think are the most uh significant number one
+
+60
+00:05:49,380 --> 00:05:53,540
+the information security analyst this is by far the fastest growing career according to
+
+61
+00:05:53,540 --> 00:05:55,900
+at the Bureau of Labor and Statistics in all of these.
+
+62
+00:05:55,900 --> 00:06:01,160
+It is growing at a rate of 32% per year.
+
+63
+00:06:01,160 --> 00:06:03,580
+They cannot get people.
+
+64
+00:06:03,580 --> 00:06:05,020
+Earlier today, somebody said,
+
+65
+00:06:05,020 --> 00:06:06,100
+I can't find a job in tech.
+
+66
+00:06:06,100 --> 00:06:07,080
+And I'm like, are you sure?
+
+67
+00:06:07,080 --> 00:06:09,900
+You're not looking for the wrong job
+
+68
+00:06:09,900 --> 00:06:12,380
+because there's a drought of people.
+
+69
+00:06:12,380 --> 00:06:14,060
+There's not enough people to fill the need
+
+70
+00:06:14,060 --> 00:06:17,100
+for security analysts according to these statistics.
+
+71
+00:06:17,100 --> 00:06:19,640
+This number jumped.
+
+72
+00:06:19,640 --> 00:06:21,600
+The median pay, last time I checked this,
+
+73
+00:06:21,600 --> 00:06:22,300
+it was around 100.
+
+74
+00:06:22,300 --> 00:06:28,240
+and it's jumped way up because there's a drought and where there's no supply, you know, the cost of
+
+75
+00:06:28,240 --> 00:06:32,680
+the people that are here goes up. If you like security and hacking and that kind of thing,
+
+76
+00:06:32,680 --> 00:06:39,360
+this is a really, really great career path. I actually was attempting to do this in 2020 when
+
+77
+00:06:39,360 --> 00:06:45,200
+I started streaming and I abandoned my OSCP pursuit for security certification and all this
+
+78
+00:06:45,200 --> 00:06:50,120
+stuff because I discovered after talking with professionals that it was a lot of paper pushing.
+
+79
+00:06:50,580 --> 00:06:52,560
+At least half of the job is writing reports
+
+80
+00:06:52,560 --> 00:06:54,460
+and running software that somebody else has written.
+
+81
+00:06:54,460 --> 00:06:57,700
+The really cool thing, the zero-day discovery
+
+82
+00:06:57,700 --> 00:07:02,480
+and hacking and the pen testing kind of things,
+
+83
+00:07:02,480 --> 00:07:07,980
+the actual hacking, that is not really the job.
+
+84
+00:07:07,980 --> 00:07:10,620
+And so I decided to not do that
+
+85
+00:07:10,620 --> 00:07:13,540
+and to stick with the very boring operations career.
+
+86
+00:07:13,540 --> 00:07:17,820
+The second job I want to mention is software developers.
+
+87
+00:07:18,940 --> 00:07:23,940
+This is growing at a rate of 25% and, uh, you know, the money is really good.
+
+88
+00:07:23,940 --> 00:07:28,120
+Um, and you still, they still recommend you get a bachelor's degree.
+
+89
+00:07:28,120 --> 00:07:32,100
+Uh, I don't suggest you get a software developer bachelor's degree.
+
+90
+00:07:32,100 --> 00:07:38,660
+I actually suggest you get a degree in something else and, uh, potentially, you know, mathematics
+
+91
+00:07:38,660 --> 00:07:45,960
+or language or liberal art or something, and then put into this, um, uh, you know, on top
+
+92
+00:07:45,960 --> 00:07:51,900
+But I do not think that a computer science degree is worth it, in my opinion.
+
+93
+00:07:51,900 --> 00:08:02,060
+I know I've read story of story and heard story after story of people who get CS degrees and can't find jobs because they didn't learn how to do software development.
+
+94
+00:08:02,060 --> 00:08:06,600
+I know that sounds crazy, but we can talk about it.
+
+95
+00:08:06,600 --> 00:08:07,480
+That's pretty much true.
+
+96
+00:08:07,480 --> 00:08:11,120
+You can search for those stories for yourself.
+
+97
+00:08:11,120 --> 00:08:13,060
+Many people agree with that.
+
+98
+00:08:14,660 --> 00:08:23,100
+You definitely want to hire, you know, you want to consider, it's better for you to prove that
+
+99
+00:08:23,100 --> 00:08:27,560
+you know how to think and to learn how to think. And there's many other things you can do to major
+
+100
+00:08:27,560 --> 00:08:34,560
+in for that. In my case, I majored in Russian, right? And I'm a very well-paid infrastructure,
+
+101
+00:08:34,560 --> 00:08:40,020
+you know, engineer who does a lot of seniors, has been paid as a senior software developer as well,
+
+102
+00:08:40,020 --> 00:08:46,000
+all self-taught. And, you know, am I making less money than somebody who had a computer science
+
+103
+00:08:46,000 --> 00:08:52,760
+degree? I probably will never know that. But I don't, I don't feel that that is true. I've known
+
+104
+00:08:52,760 --> 00:08:59,340
+many, many people that were self-taught, depending on the job. Now, if you're going to be doing
+
+105
+00:08:59,340 --> 00:09:04,160
+software development all the time, and this, I talk about this in a different video, you might
+
+106
+00:09:04,160 --> 00:09:09,740
+want to go, you know, with more of a CS degree. Web developers and digital designers, this is one
+
+107
+00:09:09,740 --> 00:09:13,780
+I want to put out here. This is growing at 16%. I do feel that this particular job market is pretty
+
+108
+00:09:13,780 --> 00:09:17,880
+glutted. And there are a lot of other people that will teach you
+
+109
+00:09:17,880 --> 00:09:20,400
+how to do web development online. There's lots of them.
+
+110
+00:09:20,400 --> 00:09:25,920
+So I personally would not pursue that, having
+
+111
+00:09:25,920 --> 00:09:29,680
+said that I was a web developer when I got into this. Data
+
+112
+00:09:29,680 --> 00:09:33,680
+administrators, database administrators, and architects. This used to be the king of the
+
+113
+00:09:33,680 --> 00:09:36,100
+professions, especially if you learn DB2 for IBM
+
+114
+00:09:36,100 --> 00:09:40,040
+because it's so hard to find people
+
+115
+00:09:40,040 --> 00:09:42,240
+and you're responsible for the gems of the company
+
+116
+00:09:42,240 --> 00:09:44,800
+and it's a high-responsibility job.
+
+117
+00:09:44,800 --> 00:09:45,660
+They make a lot of money.
+
+118
+00:09:45,660 --> 00:09:49,400
+Computer support specialists, computer programmers,
+
+119
+00:09:49,400 --> 00:09:50,300
+computer network architects.
+
+120
+00:09:50,300 --> 00:09:53,620
+Computer network architects are probably the fastest path
+
+121
+00:09:53,620 --> 00:09:56,360
+to a tech career, a high-paying tech career
+
+122
+00:09:56,360 --> 00:09:59,080
+because you go get your CCNA,
+
+123
+00:09:59,080 --> 00:10:02,080
+you go to your community college,
+
+124
+00:10:02,080 --> 00:10:04,460
+you get your certificate in Cisco or whatever,
+
+125
+00:10:04,960 --> 00:10:09,200
+and you immediately go to work this is a pretty cookie cutter sort of career path
+
+126
+00:10:09,200 --> 00:10:18,080
+and a lot of people uh like this path because there's not a lot of variation and extra you
+
+127
+00:10:18,080 --> 00:10:22,480
+know side quests that they have to do to prove it it's it's like you either know how to administer
+
+128
+00:10:22,480 --> 00:10:29,600
+cisco systems and map subnets and stuff like that or you don't um and it pays very high for
+
+129
+00:10:30,160 --> 00:10:36,240
+uh compared to the amount of training many people may find it extremely boring just working with
+
+130
+00:10:36,240 --> 00:10:41,280
+networking just setting up networks for organizations and debugging the problems
+
+131
+00:10:41,280 --> 00:10:44,880
+that they have with their networks obviously there's a good good amount of pay here because
+
+132
+00:10:44,880 --> 00:10:49,280
+there's so much responsibility if you get your networking wrong you can literally take down a
+
+133
+00:10:49,280 --> 00:10:54,960
+company with like an art packet storm you know wrong um there's some you know there's a lot of
+
+134
+00:10:54,960 --> 00:11:00,560
+of really major responsibilities that go for, for network. Um, this is also one of the, one of the
+
+135
+00:11:00,560 --> 00:11:07,140
+degrees that you can usually get from a community college, um, that has a lot of, a lot of value,
+
+136
+00:11:07,140 --> 00:11:14,820
+really for, you know, cost per value, um, for what you get out of it is, is really, really high.
+
+137
+00:11:14,820 --> 00:11:21,540
+I mean, it's, it's low cost for what you get out of it. Um, so, so that would be it. Network and
+
+138
+00:11:21,540 --> 00:11:29,280
+computer systems administrators. Um, uh, the operational jobs, uh, are not really here. I
+
+139
+00:11:29,280 --> 00:11:33,440
+don't think where's the ones that I would do. Yeah. Okay. Computer network and computer systems
+
+140
+00:11:33,440 --> 00:11:37,820
+administrators. Okay. So they mix these two together. Um, so I was speaking specifically
+
+141
+00:11:37,820 --> 00:11:43,140
+about network engineering, um, operational jobs don't pay as much, but they're usually a lot more
+
+142
+00:11:43,140 --> 00:11:48,080
+satisfying. And I did another video about this, uh, because there's not as much stress, um, as
+
+143
+00:11:48,080 --> 00:11:49,340
+when you're doing software development.
+
+144
+00:11:49,340 --> 00:11:51,480
+They're not growing very fast,
+
+145
+00:11:51,480 --> 00:11:54,100
+but these jobs tend to be very robust.
+
+146
+00:11:54,100 --> 00:11:58,620
+And I did a whole video about how to weather the storm in IT
+
+147
+00:11:58,620 --> 00:12:01,140
+between the boom-bust cycles when the bubbles burst.
+
+148
+00:12:01,140 --> 00:12:09,140
+And that fundamentally requires knowing how to get that job.
+
+149
+00:12:09,140 --> 00:12:11,540
+Every ranked reviewer knows about this rant.
+
+150
+00:12:11,540 --> 00:12:13,380
+That's true.
+
+151
+00:12:13,380 --> 00:12:16,120
+So this is just me making a video about it
+
+152
+00:12:16,120 --> 00:12:17,020
+so that you can watch it.
+
+153
+00:12:17,600 --> 00:12:19,560
+The takeaway of this video is very simple.
+
+154
+00:12:19,560 --> 00:12:24,660
+Go to the BLS.gov, check it out, see which job you want,
+
+155
+00:12:24,660 --> 00:12:27,080
+get to know what it's about,
+
+156
+00:12:27,080 --> 00:12:32,280
+and then start going outside of just this resource
+
+157
+00:12:32,280 --> 00:12:33,360
+and start asking around.
+
+158
+00:12:33,360 --> 00:12:35,880
+See if you can find people who are going to do those things.
+
+159
+00:12:35,880 --> 00:12:39,120
+And you'll probably find several people
+
+160
+00:12:39,120 --> 00:12:40,920
+that you didn't even know who are doing those things.
+
+161
+00:12:40,920 --> 00:12:43,880
+And, you know, pin them to the wall,
+
+162
+00:12:43,880 --> 00:12:44,880
+buy them a beer or something,
+
+163
+00:12:45,040 --> 00:12:51,260
+get, get them to, uh, to talk about what they do. And there's another video about how to identify a
+
+164
+00:12:51,260 --> 00:12:56,140
+mentor and to solicit the help of a professional to help you help guide your career path as you're
+
+165
+00:12:56,140 --> 00:13:02,740
+breaking in. Um, so, so make sure you watch out that, that video as well. And that's all for that.
+
+166
+00:13:02,740 --> 00:13:04,060
+So check BLS.gov out.
+

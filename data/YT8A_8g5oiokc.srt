@@ -1,0 +1,284 @@
+1
+00:00:00,000 --> 00:00:09,600
+All right, this is a quick video about how to forward your Gmail to ProtonMail or to any other
+
+2
+00:00:09,600 --> 00:00:17,260
+provider. First things first, you need to log in to your Gmail. This is, I'm about to show a very,
+
+3
+00:00:17,260 --> 00:00:22,360
+very, very old Gmail. You can see the date stamps on these go way back to 2019. That's because all
+
+4
+00:00:22,360 --> 00:00:30,240
+the mail has been forwarded. Click on settings, click on see all settings, and then click on
+
+5
+00:00:30,240 --> 00:00:35,980
+forwarding and pop IMAP. This is not particularly obvious, particularly to beginners. This is why
+
+6
+00:00:35,980 --> 00:00:41,520
+we're doing this video. And here you'll see forwarding, learn more, disable forwarding,
+
+7
+00:00:41,520 --> 00:00:48,260
+forward a copy of incoming email to, this is my current email, and delete the Gmail copy. Now,
+
+8
+00:00:48,260 --> 00:00:55,640
+if you are unclear about this at first i would probably have it keep it just know that you're
+
+9
+00:00:55,640 --> 00:01:00,800
+gonna need to go clean it out if you keep that if you if you keep that around you'll need to go
+
+10
+00:01:00,800 --> 00:01:05,140
+clean it out and your gmail will fill up and it becomes kind of annoying and as you can see i still
+
+11
+00:01:05,140 --> 00:01:10,740
+have tons of stuff left over from 2019 that i still haven't cleaned out um so i have it set to
+
+12
+00:01:10,740 --> 00:01:15,900
+delete the copy now the downside of that is you don't get in you know if your proton in this case
+
+13
+00:01:15,900 --> 00:01:21,340
+my rwx.gg is my proton mail there's a separate video about proton mail make sure you go watch
+
+14
+00:01:21,340 --> 00:01:26,060
+a video about proton mail and why to use it and why i use it and why i think it's the primary one
+
+15
+00:01:26,060 --> 00:01:32,220
+um but this is you know this is how you do the forwarding um by the way this forwarding
+
+16
+00:01:32,220 --> 00:01:42,240
+includes the ability to send multiple email addresses um to my single proton mail account
+
+17
+00:01:42,240 --> 00:01:48,640
+free, free ProtonMail account. What do I mean by that? So I'm going to go ahead and show you,
+
+18
+00:01:48,640 --> 00:01:54,680
+um, just, just, I'm not going to send any email right now, but I want to show you all the different,
+
+19
+00:01:54,680 --> 00:02:02,040
+um, things that you can do, uh, with the single email address. Okay. So, um, my email, my Gmail
+
+20
+00:02:02,040 --> 00:02:09,460
+is robma. So gmail.com. And, uh, so here we go. Robma at gmail.com. That's one of my addresses.
+
+21
+00:02:09,940 --> 00:02:13,840
+and a lot of people don't know this about gmail but we're going to be i don't know where to put
+
+22
+00:02:13,840 --> 00:02:20,000
+this video so i'm going to just put it here um google automatically supports without documenting
+
+23
+00:02:20,000 --> 00:02:25,280
+it very well the plus so you can put the plus after this and you can put whatever you want here
+
+24
+00:02:25,280 --> 00:02:31,620
+so you have an infinite number of email addresses that you can use this is very powerful um i've
+
+25
+00:02:31,620 --> 00:02:35,420
+talked about this in the github video but i want to make it its own video while we're talking about
+
+26
+00:02:35,420 --> 00:02:41,880
+forwarding because ProtonMail doesn't support multiple infinite email addresses. But if you are
+
+27
+00:02:41,880 --> 00:02:46,800
+setting up, you know, pseudo accounts or, you know, you know, generic accounts out there, test
+
+28
+00:02:46,800 --> 00:02:52,380
+accounts on GitHub or whatever, and you don't want to necessarily create a new email address, this is
+
+29
+00:02:52,380 --> 00:02:58,720
+very powerful because you can have all of those, an infinite number of email addresses all forwarded
+
+30
+00:02:58,720 --> 00:03:04,400
+to your central account just by using this supported convention. This convention has been
+
+31
+00:03:04,400 --> 00:03:10,360
+around since 2013. And all you have to do is add a plus. You can put whatever you want here. So you
+
+32
+00:03:10,360 --> 00:03:17,240
+could say, you know, get a test one at gmail.com, you know, or two, you know, you know what I'm
+
+33
+00:03:17,240 --> 00:03:26,080
+saying? There is another thing you can do here. You can actually use a dot. You can actually put
+
+34
+00:03:26,080 --> 00:03:32,100
+a dot anywhere in the email address. This isn't as useful, but you can, these are all equivalent.
+
+35
+00:03:32,100 --> 00:03:39,640
+so um all of these emails that i'm putting here are going to go to the same person um
+
+36
+00:03:39,640 --> 00:03:47,640
+and they so the number of dots you can actually put multiple dots if you want i mean so i think
+
+37
+00:03:47,640 --> 00:03:50,960
+what happened over there at google i don't know but i think what happened to google is that they
+
+38
+00:03:50,960 --> 00:03:54,880
+they started doing the dots and they realized you know what we need a more generic way to just
+
+39
+00:03:54,880 --> 00:04:01,760
+redirect any email whatsoever um a lot of people don't know this in fact i'm pretty sure most people
+
+40
+00:04:01,760 --> 00:04:05,480
+watching this video, it's going to, you know, for many of them, even though they've been in the
+
+41
+00:04:05,480 --> 00:04:09,140
+industry for a long time, it's going to be the first time they've seen this. I just, this is why
+
+42
+00:04:09,140 --> 00:04:15,420
+it's super important that you do this. I, does the email get, get used and filtered by Google
+
+43
+00:04:15,420 --> 00:04:19,600
+and does Google and, you know, invade your privacy more than others? Yes. I mean, that's a separate
+
+44
+00:04:19,600 --> 00:04:27,180
+video, but what I want to just point out is that you can leverage this in many capacities, but as a
+
+45
+00:04:27,180 --> 00:04:33,520
+professional as a technology professional this is extremely powerful way to manage multiple you know
+
+46
+00:04:33,520 --> 00:04:39,560
+multiple accounts without having multiple email addresses if you're an educator um i have used
+
+47
+00:04:39,560 --> 00:04:49,780
+this before um i have i have used this method before to to set up private schools um so in one
+
+48
+00:04:49,780 --> 00:04:56,160
+case uh actually i can i don't mind sharing the school with you i had like um you know woodlawn
+
+49
+00:04:56,160 --> 00:05:06,600
+plus, and then, you know, first dot last at gmail.com. And so I was able to provide,
+
+50
+00:05:06,600 --> 00:05:14,180
+this is actually a really valuable way to provide email access that is you, you're an authorized
+
+51
+00:05:14,180 --> 00:05:21,840
+user. But so like, say you're setting up somebody with VS code or, or GitLab, or you're using some
+
+52
+00:05:21,840 --> 00:05:27,380
+sort of service that requires a unique, uh, a unique email, um, you can still fulfill the school
+
+53
+00:05:27,380 --> 00:05:33,920
+policies of having, you know, an adult behind the email that's receiving any email that's sent to
+
+54
+00:05:33,920 --> 00:05:39,480
+it. So if there's unsolicited spam and God knows there are, there is in the internet, um, it's not
+
+55
+00:05:39,480 --> 00:05:44,860
+going to minor children, you know, in your student's body, it could go, it goes all into that one
+
+56
+00:05:44,860 --> 00:05:51,100
+account. Um, and then you are there. So the other great thing about this is if somebody does like a
+
+57
+00:05:51,100 --> 00:05:56,760
+password reset uh or yeah one of your students is struggling for some reason and that the account
+
+58
+00:05:56,760 --> 00:06:00,760
+that they're using that is associated with that email that's coming to you you're getting the
+
+59
+00:06:00,760 --> 00:06:05,900
+email so not the student the student's not having to log in and and they're not having to justify
+
+60
+00:06:05,900 --> 00:06:11,080
+their you know existence on gmail and google you don't have that that whole problem in fact you can
+
+61
+00:06:11,080 --> 00:06:15,240
+negate the entire conversation you probably should tell the parents that you're setting
+
+62
+00:06:15,240 --> 00:06:19,080
+them up an account but that you're the one receiving the email uh when you're dealing
+
+63
+00:06:19,080 --> 00:06:24,360
+with children under 13 um in particular this is this is a consideration if you're teaching in a
+
+64
+00:06:24,360 --> 00:06:29,680
+public school system in america anyway um and you know there's some places where it might be actually
+
+65
+00:06:29,680 --> 00:06:35,760
+against the law for a child to have an account or a google that's up to you to decide but by using
+
+66
+00:06:35,760 --> 00:06:41,080
+this technique of of adding the plus after that and creating one account that's associated with
+
+67
+00:06:41,080 --> 00:06:45,920
+an adult who's responsible for all the people uh that are using you know that account for whatever
+
+68
+00:06:45,920 --> 00:06:50,720
+reason um i i really feel that ethically that's that you know that's the best solution for those
+
+69
+00:06:50,720 --> 00:06:56,800
+kind of things so i'm this is a pretty long video but i i i'm really pleased to have discovered this
+
+70
+00:06:56,800 --> 00:07:02,320
+it took me a couple years actually um to discover all these little quirks while i was working at
+
+71
+00:07:02,320 --> 00:07:06,000
+skill stack and i just want to make that available to everybody else
+

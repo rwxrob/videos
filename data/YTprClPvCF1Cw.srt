@@ -1,0 +1,600 @@
+1
+00:00:00,000 --> 00:00:06,840
+Um, okay. So here's the term skill stack. This is where it came from. Uh, when I was at IBM and
+
+2
+00:00:06,840 --> 00:00:11,120
+we're going to show you how to make your own skills deck, it's not that hard how to make one
+
+3
+00:00:11,120 --> 00:00:18,420
+and how to track it. Um, a skill stack is just a way of knowing what you should learn. So we
+
+4
+00:00:18,420 --> 00:00:23,480
+recently did a video about knowing the activities you want, what jobs have those activities, what
+
+5
+00:00:23,480 --> 00:00:28,900
+employers, you know, hire for that. And what are the specific, you know, um, quintessential skills
+
+6
+00:00:28,900 --> 00:00:32,880
+that you need to get that job and then start writing down what those employers have to tell
+
+7
+00:00:32,880 --> 00:00:36,620
+you, whether the titles, what are the, you know, all of the terms and everything.
+
+8
+00:00:36,620 --> 00:00:40,400
+And that part can be a little bit overwhelming because you're like, man, they're talking
+
+9
+00:00:40,400 --> 00:00:41,240
+about all this stuff, right?
+
+10
+00:00:41,240 --> 00:00:45,580
+Well, if you've already asked them to think, what is the one most important thing you've
+
+11
+00:00:45,580 --> 00:00:47,140
+already started your skill stack, right?
+
+12
+00:00:47,140 --> 00:00:49,680
+That's the first item, the first line item in your skill stack.
+
+13
+00:00:49,680 --> 00:00:55,360
+So I'm going to describe an activity that I came up with, um, kind of accidentally when
+
+14
+00:00:55,360 --> 00:01:00,520
+I was trying to do a job change. And I'll tell you a little story about that. So when I was at IBM,
+
+15
+00:01:00,520 --> 00:01:06,460
+I, at one point in my career, I realized that my career was kind of happening to me instead of me
+
+16
+00:01:06,460 --> 00:01:11,960
+controlling the career. Um, I think that happens to everybody at a certain point. Um, and you know,
+
+17
+00:01:11,960 --> 00:01:16,620
+I was, I was, uh, you know, I was writing, I was, I was doing third level support for software that
+
+18
+00:01:16,620 --> 00:01:22,020
+tattletaled on, you know, whether they were paying enough for Tivoli software. I hated it. I absolutely
+
+19
+00:01:22,020 --> 00:01:26,220
+hated it. And I was like, okay, I'm going to go to another job. Um, and I started interviewing
+
+20
+00:01:26,220 --> 00:01:31,600
+and kind of funny failure that I had. I actually interviewed for an educational job. It was a,
+
+21
+00:01:31,600 --> 00:01:36,440
+it was creating educational software, uh, primarily web stuff. And I had been employed.
+
+22
+00:01:36,440 --> 00:01:39,640
+I was like a webmaster for God's sake. So I thought, okay, this would be no problem,
+
+23
+00:01:39,640 --> 00:01:44,400
+but I hadn't been keeping my skills up for what, 10 years or so. So, I mean, it had, I mean,
+
+24
+00:01:44,400 --> 00:01:48,140
+I'd written JavaScript. I'd written live script, you know, before many of these people that
+
+25
+00:01:48,140 --> 00:01:53,380
+ultimately interviewed me had even been born, but it didn't matter. So I went into this job
+
+26
+00:01:53,380 --> 00:01:56,820
+interview and it's kind of embarrassing, but I wanted to do this job and it was one of these
+
+27
+00:01:56,820 --> 00:02:01,320
+live things, right? Show us the thing. It was a little bit of a lead Cody thing. Not really. It
+
+28
+00:02:01,320 --> 00:02:05,220
+was mostly just to get a sense of it. And they said, we'll start with something simple. Show us
+
+29
+00:02:05,220 --> 00:02:11,280
+how you parse JSON. And I did not know JSON.parse. I knew it existed. I've never used it. I wrote
+
+30
+00:02:11,280 --> 00:02:19,100
+mostly Pearl and see, uh, you know, my entire career. Um, and so I told the guy, I knew I could
+
+31
+00:02:19,100 --> 00:02:25,940
+do it, but I didn't. So I ended up writing a regular expression, Jason parser in Pearl and
+
+32
+00:02:25,940 --> 00:02:33,040
+this, this, you know, young person who kind of annoyed me at the time says, well, so do you think
+
+33
+00:02:33,040 --> 00:02:37,780
+there's a simpler way? And they, the way they talked down to me, I wanted to reach through that
+
+34
+00:02:37,780 --> 00:02:43,680
+phone or that whatever that thing the internet was and just slap that kid i was so pissed i mean
+
+35
+00:02:43,680 --> 00:02:49,200
+this this this little pipsqueak who was like in diapers when i was building the freaking internet
+
+36
+00:02:49,200 --> 00:02:55,900
+literally through two internet service providers was at was talking down to me about parsing json
+
+37
+00:02:55,900 --> 00:03:06,400
+and i did not like that i did not like that i was so mad and and you know what sometimes that kind
+
+38
+00:03:06,400 --> 00:03:08,400
+You need an experience like that.
+
+39
+00:03:08,400 --> 00:03:11,480
+I wasn't mad at him, but he was the messenger.
+
+40
+00:03:11,480 --> 00:03:18,060
+And the message was, hey, old man, you have forgotten to keep your skills stack up to date.
+
+41
+00:03:18,060 --> 00:03:20,040
+That was the message.
+
+42
+00:03:20,040 --> 00:03:21,800
+And he just happened to be the messenger.
+
+43
+00:03:21,800 --> 00:03:24,600
+So obviously I didn't get it.
+
+44
+00:03:24,600 --> 00:03:27,280
+The recruiter that I had interviewed with, it got me the position.
+
+45
+00:03:27,280 --> 00:03:28,820
+He says, well, they really like you.
+
+46
+00:03:28,820 --> 00:03:30,060
+They like your energy and your experience.
+
+47
+00:03:30,060 --> 00:03:33,580
+But, you know, they just want you to come back once you have more of the basic skills that they need.
+
+48
+00:03:33,580 --> 00:03:35,460
+I went, oh, my God.
+
+49
+00:03:35,460 --> 00:03:36,000
+Okay.
+
+50
+00:03:36,000 --> 00:03:45,140
+And I knew better, but my hubris had made me had made it think that, oh, hey, I could go into these jobs and get it no matter what, just because, you know, I can do anything.
+
+51
+00:03:45,140 --> 00:03:54,040
+I can learn anything fast enough. And I can. I can learn pretty much. So I immediately set forward to never, ever have that happen again.
+
+52
+00:03:54,040 --> 00:03:59,820
+And that is when I built my first skill stack. And all I did is I took a piece of paper.
+
+53
+00:03:59,820 --> 00:04:04,540
+at the time I started making a little app for it. Uh, but you don't need that. You just need
+
+54
+00:04:04,540 --> 00:04:11,760
+a piece of paper with three columns. Really? That's it. Maybe just two columns, three columns.
+
+55
+00:04:11,760 --> 00:04:20,720
+And the one column, um, uh, the one column is just reference points, acronyms, titles of languages,
+
+56
+00:04:20,720 --> 00:04:25,680
+concepts, you know, all this stuff that you're going to think that you're going to hear about.
+
+57
+00:04:26,820 --> 00:04:32,500
+and um the you know and then the the middle column is going to be a number it's going to be a ranking
+
+58
+00:04:32,500 --> 00:04:37,300
+and then the third column now i've actually done this video already so i'm having a hard time
+
+59
+00:04:37,300 --> 00:04:45,220
+because i'm redoing the same thing so um i'm going to go ahead and tell you so to do a skill
+
+60
+00:04:45,220 --> 00:04:49,220
+stack is very simple you you you start you remember that whole thing about writing that number one
+
+61
+00:04:49,220 --> 00:04:52,660
+thing that's going to help you get the job from your employer the potential employer that you asked
+
+62
+00:04:53,460 --> 00:04:57,700
+put that down in my case it would have been pearl right and then i would have given myself a rank in
+
+63
+00:04:57,700 --> 00:05:01,780
+the first column and i'm using uh i actually interviewed for a google job and they gave me
+
+64
+00:05:01,780 --> 00:05:05,220
+their ranking system let me tell you this ranking system really quickly which i also already did
+
+65
+00:05:05,220 --> 00:05:09,700
+in another video but i'm gonna do it again so zero is i have no idea what it is somebody said this
+
+66
+00:05:09,700 --> 00:05:14,180
+thing and i need to know what it is i have no idea uh one is i know what it is i can tell you
+
+67
+00:05:14,180 --> 00:05:19,140
+what it is but i have no idea how to use it or do it uh two is i it's kind of an experimental
+
+68
+00:05:19,140 --> 00:05:23,480
+knowledge. I'm messing around with it. I'm sort of dangerous. You know, I know what's up, but I,
+
+69
+00:05:23,480 --> 00:05:27,800
+I could tell you about it enough and I could kind of have a sense of it. Three means that I could
+
+70
+00:05:27,800 --> 00:05:34,200
+be gainfully employed doing it. That means I have the minimum necessary skill to meet the needs of
+
+71
+00:05:34,200 --> 00:05:42,360
+any job that required that thing. Right. Um, four is, um, four, it means that you are kind of the
+
+72
+00:05:42,360 --> 00:05:47,520
+SME. You're the subject matter expert on the topic with your group. Uh, you know, your localized
+
+73
+00:05:47,520 --> 00:05:52,060
+group um of you know your team they come to you when they have a question about pearl for example
+
+74
+00:05:52,060 --> 00:05:57,600
+um you know my case i'm that way on my team for go i am definitely the sme on my team for go i
+
+75
+00:05:57,600 --> 00:06:02,760
+have the most experience in it uh among the the 12 people on my team or so um and they they
+
+76
+00:06:02,760 --> 00:06:06,560
+regularly come to me to bounce ideas and make sure that i am the one who reviews the stuff so
+
+77
+00:06:06,560 --> 00:06:13,200
+and then beyond that is a is a five and a five means that you have kind of larger scope so
+
+78
+00:06:13,200 --> 00:06:17,200
+outside of your immediate team, not only are you the team expert, but you know, you're giving
+
+79
+00:06:17,200 --> 00:06:21,620
+conferences internally within your company. Uh, you're regularly being asked to, to present at
+
+80
+00:06:21,620 --> 00:06:28,100
+meetups. Um, and everything above that from six to 10, 10 being I invented it. I am Larry Wall.
+
+81
+00:06:28,100 --> 00:06:34,360
+I invented Pearl in that case, you know? Um, and again, this is Google who made this and then,
+
+82
+00:06:34,360 --> 00:06:38,440
+but six would mean, you know, I'm regularly doing conference presentations and I'm gainfully
+
+83
+00:06:38,440 --> 00:06:43,140
+employed doing this. People pay me a lot of money to, to assign direction. Seven would be something
+
+84
+00:06:43,140 --> 00:06:47,680
+like I'm on the board, you know, I help make, you know, directional decisions on the go for the go
+
+85
+00:06:47,680 --> 00:06:53,920
+team. I regularly, you know, core contributor, uh, again, eight, nine, it's all different levels of,
+
+86
+00:06:53,920 --> 00:07:00,160
+you know, real solid mastering organization and leadership at the level of, uh, above five. So
+
+87
+00:07:00,160 --> 00:07:06,000
+most of us will never get above five in most of the things that we need to do. Um, and, but our
+
+88
+00:07:06,000 --> 00:07:13,880
+goal should be a three we should definitely be a three in anything that we that someone tells us
+
+89
+00:07:13,880 --> 00:07:20,100
+we need to learn to get the job right now the reason that we're having a column here is because
+
+90
+00:07:20,100 --> 00:07:25,740
+you're gonna you're gonna hear about things that you're you're gonna hear about them it's gonna
+
+91
+00:07:25,740 --> 00:07:30,980
+make you very uncomfortable you're gonna be like I don't know what that is so in order to not freak
+
+92
+00:07:30,980 --> 00:07:35,240
+out write it down anyway and then you may come back you might once you learn what it is you go
+
+93
+00:07:35,240 --> 00:07:37,740
+well, that has nothing to do with what I want to do in my job or anything.
+
+94
+00:07:37,740 --> 00:07:40,380
+Then you put, you put, you know, where you're at.
+
+95
+00:07:40,380 --> 00:07:42,180
+So you're a zero and now you're a one, right?
+
+96
+00:07:42,180 --> 00:07:43,140
+Because you know what it is.
+
+97
+00:07:43,140 --> 00:07:46,320
+So you just write it down and write a zero and then you figure out what it is.
+
+98
+00:07:46,320 --> 00:07:50,560
+You make yourself a one and then, but this is where the third column comes in.
+
+99
+00:07:50,560 --> 00:07:56,140
+The more that you get into, you know, knowing about your employer and the key skills.
+
+100
+00:07:56,140 --> 00:07:57,920
+So there's that one skill that you asked your employer.
+
+101
+00:07:57,920 --> 00:08:00,400
+Remember, you said, what is the one thing that I need to learn to get a job here?
+
+102
+00:08:00,400 --> 00:08:03,560
+That thing goes in column, the other column.
+
+103
+00:08:04,080 --> 00:08:09,640
+And in that specific thing, you probably want to put a five or a three or at least a three, right?
+
+104
+00:08:09,640 --> 00:08:12,920
+So in my case, in that time, I'm using my example, it would be Pearl.
+
+105
+00:08:12,920 --> 00:08:16,020
+And I would have had in the, you know, there's three columns.
+
+106
+00:08:16,020 --> 00:08:21,000
+There's, you know, the title, there's where I am and where I want to be or where I need to be.
+
+107
+00:08:21,000 --> 00:08:28,760
+And in that last column, I would put a five because not only do I want to be, you know, employable,
+
+108
+00:08:28,760 --> 00:08:31,400
+I want to be so employable that they can't resist me.
+
+109
+00:08:31,480 --> 00:08:36,020
+As soon as they see me and they see my skills and I can produce the trust, they're going
+
+110
+00:08:36,020 --> 00:08:37,560
+to be, oh my God, we have to have this guy.
+
+111
+00:08:37,560 --> 00:08:39,580
+I don't care how we're going to get him.
+
+112
+00:08:39,580 --> 00:08:40,520
+We have to hire them.
+
+113
+00:08:40,520 --> 00:08:42,520
+And that's, by the way, that's a really fun place to be.
+
+114
+00:08:42,520 --> 00:08:49,700
+It is so much fun to be in that, you know, especially if you've been, you know, just
+
+115
+00:08:49,700 --> 00:08:51,660
+begging for work for so long.
+
+116
+00:08:51,660 --> 00:08:56,980
+But once you become an expert in something, it is extremely satisfying.
+
+117
+00:08:56,980 --> 00:09:00,700
+So much so that you got to watch out because you can become Anakin Skywalker and that's
+
+118
+00:09:00,700 --> 00:09:01,380
+a separate video.
+
+119
+00:09:01,480 --> 00:09:06,360
+beware of anakin's syndrome make sure you watch that one so that's the skill stack that's it and
+
+120
+00:09:06,360 --> 00:09:12,040
+once you get your skill stack done you just keep that piece of paper and you just you modify it
+
+121
+00:09:12,040 --> 00:09:18,280
+you change your numbers based on what how you're tweaking your job opportunities and in my opinion
+
+122
+00:09:18,280 --> 00:09:24,120
+you should keep two of them circled either circled or squared um two of the line items
+
+123
+00:09:24,120 --> 00:09:29,080
+right and that is the thing that you're working on currently that you know you have to do but
+
+124
+00:09:29,080 --> 00:09:34,280
+you don't want to do because it's hard and it's not as fun and the thing you know that you have to
+
+125
+00:09:34,280 --> 00:09:39,560
+do that's that's also really really fun and i i like to have two of those things you don't have
+
+126
+00:09:39,560 --> 00:09:45,960
+to do this but i like that because then when you're you know strapped for motivation um you
+
+127
+00:09:45,960 --> 00:09:50,920
+can work with your best best brain power motivation on the hard thing and then when that's that you
+
+128
+00:09:50,920 --> 00:09:57,240
+know your desire to work on that wanes you can fail over to the fun thing without you know going
+
+129
+00:09:57,240 --> 00:10:02,440
+and watch a movie or something nothing wrong with relaxing but that's what i like about having you
+
+130
+00:10:02,440 --> 00:10:08,360
+know there's always two things and the really great thing about having your own little paper
+
+131
+00:10:08,360 --> 00:10:15,720
+based skill stack app is that it really gives you direction it makes you feel like you know exactly
+
+132
+00:10:15,720 --> 00:10:20,920
+what to do and and if you feel like you've gotten that one specific line item to where it needs to
+
+133
+00:10:20,920 --> 00:10:27,080
+to be find the next line item. You know what I mean? You don't, you're, you're, you're not being
+
+134
+00:10:27,080 --> 00:10:32,220
+inundated with a huge, you know, collection of all the things that you need to learn in this job
+
+135
+00:10:32,220 --> 00:10:38,060
+listing. You are just focused. You're totally focused on that one thing and the other fun
+
+136
+00:10:38,060 --> 00:10:43,660
+thing or whatever, one or two things at a time. And, and when you do that, it will work and you
+
+137
+00:10:43,660 --> 00:10:49,220
+will, you will master that thing. You'll produce evidence of that mastery. And we'll talk about
+
+138
+00:10:49,220 --> 00:10:55,020
+how to do all that through the boost. But, but that, that is how you get the job because you're
+
+139
+00:10:55,020 --> 00:10:59,140
+now focused on the things that are, you know, what the job it takes, you know, what the specific
+
+140
+00:10:59,140 --> 00:11:03,840
+skills are that you need to build. And you're tracking your skill stack in a way that is
+
+141
+00:11:03,840 --> 00:11:10,640
+manageable and approachable. That means it's not overwhelming you. If there's so much to learn in
+
+142
+00:11:10,640 --> 00:11:16,340
+tech that if you don't do this, and this happened to me because I was like, I was trying to get back
+
+143
+00:11:16,340 --> 00:11:20,060
+into tech and i was like well damn i don't know json very well do i really need to learn it and
+
+144
+00:11:20,060 --> 00:11:24,380
+so i started just you know writing everything down just to get it out of my head and then i
+
+145
+00:11:24,380 --> 00:11:30,860
+could go back and evaluate whether i needed it or not um so that is uh that's how you track your
+
+146
+00:11:30,860 --> 00:11:37,400
+own skill stack it's also the name um that's also the the um uh the name of the company uh skill
+
+147
+00:11:37,400 --> 00:11:43,900
+stack s-k-i-l-s-t-a-k that's where that came from um and that's you know it's the basis of the
+
+148
+00:11:43,900 --> 00:11:51,980
+entire boost. We are going to be specifically helping you put blocks into your stack for most
+
+149
+00:11:51,980 --> 00:11:57,400
+of the rest of the boost, but, but starting out with the stack and having you manage your own
+
+150
+00:11:57,400 --> 00:12:00,260
+is an important part of the beginning of this whole thing.
+

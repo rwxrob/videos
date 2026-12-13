@@ -1,0 +1,468 @@
+1
+00:00:00,000 --> 00:00:05,220
+video i'm gonna make a video pay attention you definitely want this function here's the function
+
+2
+00:00:05,220 --> 00:00:10,000
+you want right here why is this a function number one why is this a function
+
+3
+00:00:10,000 --> 00:00:16,000
+it's a function because it's going to change your current working directory
+
+4
+00:00:16,000 --> 00:00:20,080
+which is a property of your currently running shell
+
+5
+00:00:20,080 --> 00:00:27,960
+and this is bash if zshell has functions that you know bash you can just put them in your
+
+6
+00:00:27,960 --> 00:00:33,440
+bash rc you're good to go um write this down if you want to i put a link to my dot files you can
+
+7
+00:00:33,440 --> 00:00:38,000
+go look at my dot files and you can find this it's in my bash rc you're gonna have to find it though
+
+8
+00:00:38,000 --> 00:00:43,480
+i'm not gonna cut and paste the entire code obviously um let's let's break down what the
+
+9
+00:00:43,480 --> 00:00:50,240
+thing is doing though so you can see so first of all it's a function and um uh let's actually look
+
+10
+00:00:50,240 --> 00:00:59,120
+the bash rc my bash rc here um i don't have a lot of functions in fact in general i'll make a video
+
+11
+00:00:59,120 --> 00:01:06,160
+about this but in general i don't believe in making functions um unless they're modifying the existing
+
+12
+00:01:06,160 --> 00:01:11,840
+environment uh i'll use an occasional alias but rather than use a function or an alias almost
+
+13
+00:01:11,840 --> 00:01:21,140
+always I will make a command instead and somebody's having fun with me um and commands are
+
+14
+00:01:21,140 --> 00:01:26,820
+commands are infinitely superior for reasons that I'll talk about in another video but ultimately
+
+15
+00:01:26,820 --> 00:01:33,740
+the reason is a standalone executable command even if it's only one line can be used anywhere
+
+16
+00:01:33,740 --> 00:01:41,800
+anywhere you would do a system exec or an exec of any kind not just as a filter command from within
+
+17
+00:01:41,800 --> 00:01:50,020
+bi but as a pipe to other programs and lots of other reasons so i will default to commands even
+
+18
+00:01:50,020 --> 00:01:54,640
+if they're just one line the only time i'll ever do a function this is part of the beginner boost
+
+19
+00:01:54,640 --> 00:01:59,780
+but the only time i'll do a function is if it's changing the state of the current shell which is
+
+20
+00:01:59,780 --> 00:02:04,400
+what clone is doing uh or if it's an alias and it's just i'm just lazy like schmocks i don't
+
+21
+00:02:04,400 --> 00:02:08,620
+want to type schmod plus you know dash whatever so those are the only times but let's actually
+
+22
+00:02:08,620 --> 00:02:14,540
+break down uh this clone function starting with this very important part down at the bottom if you
+
+23
+00:02:14,540 --> 00:02:22,700
+do not export the function it will not be available to any sub shells and you know if you're doing
+
+24
+00:02:22,700 --> 00:02:27,340
+exec bash dash l or anything like that and you are regularly switching back and forth between
+
+25
+00:02:27,340 --> 00:02:31,660
+you know functions and sub functions you write a script and you want to call clone from your script
+
+26
+00:02:31,660 --> 00:02:37,340
+can't do it unless you export the function because it will be available to sub sub processes
+
+27
+00:02:37,340 --> 00:02:43,260
+So make sure you have that and and export down there that just says if the beginning was true,
+
+28
+00:02:43,260 --> 00:02:49,180
+in other words, if it was able to run, clone, and define that function in runtime, which is
+
+29
+00:02:49,180 --> 00:02:55,740
+when the BashRC runs, then go ahead and export the function. All right. Up here, we have the
+
+30
+00:02:55,740 --> 00:03:01,660
+regular processing of variables. Because this is Bash, we have local up here, which defines these
+
+31
+00:03:01,660 --> 00:03:07,300
+uh, these things, these, these operations to be, these assignments to be local to the function
+
+32
+00:03:07,300 --> 00:03:13,440
+block. Um, and if you've used other shells, you know that this is not a shell thing. This is a
+
+33
+00:03:13,440 --> 00:03:20,780
+bash thing. Um, um, so that's what that's doing. Um, you would not use declare there. You can use
+
+34
+00:03:20,780 --> 00:03:25,360
+declare there for other things. Local and declare are largely the same, but go read about it in the
+
+35
+00:03:25,360 --> 00:03:32,140
+page if you want. So this says make the repo and put the first argument to the cloned function
+
+36
+00:03:32,140 --> 00:03:41,680
+into it. And it also says to define a variable called user. That's just declaring a variable
+
+37
+00:03:41,680 --> 00:03:46,880
+called user for use within the function. You can actually just separate those with spaces. That's
+
+38
+00:03:46,880 --> 00:03:54,880
+all that's doing. Here we have local repo equals blah. This actually replaces repo with a copy of
+
+39
+00:03:54,880 --> 00:04:03,500
+itself um and the copy of itself this is a find and replace kind of thing this uh puts this uh
+
+40
+00:04:03,500 --> 00:04:10,540
+url at to the beginning it adds that to the beginning of the repo um and then uh we have
+
+41
+00:04:10,540 --> 00:04:17,620
+this one um what is this one doing oh this one is stripping off uh so this this allows you to
+
+42
+00:04:17,620 --> 00:04:22,040
+call clone so let's say you accidentally cut and paste uh of course this only works with github
+
+43
+00:04:22,040 --> 00:04:28,060
+but if you accidentally custom paste the url that has https it'll get rid of it it'll get rid of
+
+44
+00:04:28,060 --> 00:04:32,300
+the gate at github.com and that's because we're going to assume it's github and we're going to
+
+45
+00:04:32,300 --> 00:04:39,780
+build up uh the way to clone it uh down below um using just the these these commands down here so
+
+46
+00:04:39,780 --> 00:04:44,800
+let's get down there so then we do if equals by the way if you're using bash always always always
+
+47
+00:04:44,800 --> 00:04:50,600
+always always always always i'm going to say it again always always always always always always
+
+48
+00:04:50,600 --> 00:04:59,700
+always always always use double brackets in bash they are safer they they turn they deactivate
+
+49
+00:04:59,700 --> 00:05:06,540
+expansion if you are using single brackets in your bash code you're doing it wrong fight me
+
+50
+00:05:06,540 --> 00:05:14,680
+um all right so here here you go double brackets and this says uh if repo contains blight like why
+
+51
+00:05:14,680 --> 00:05:18,780
+are there quotes around it because it's double brackets and you can't even use it that uh around
+
+52
+00:05:18,780 --> 00:05:24,620
+it, right? And then it says, okay, so it says, hey, I have a slash at the beginning. Then just get rid
+
+53
+00:05:24,620 --> 00:05:32,600
+of the slash. That's what this is. This is get rid of the slash. That's all it is. And never use
+
+54
+00:05:32,600 --> 00:05:40,460
+double brackets. Don't test me. All right. Else user equals get user. If you happen to have an
+
+55
+00:05:40,460 --> 00:05:46,220
+environment variable set for get user, it'll use that instead. Otherwise, if the user doesn't have
+
+56
+00:05:46,220 --> 00:05:50,660
+anything at that point let's go ahead and and see let's give it the user environment variable so
+
+57
+00:05:50,660 --> 00:05:59,340
+this is assuming you have the same identity as your github and if by the way if you're like
+
+58
+00:05:59,340 --> 00:06:04,260
+working on a system of em or whatever and you your your active user is not the same as your github
+
+59
+00:06:04,260 --> 00:06:10,900
+user um you know sucks to be you uh i would i mean you can definitely modify this to your to what
+
+60
+00:06:10,900 --> 00:06:15,780
+you like but i i always make sure that the account i'm using is the same as my github account
+
+61
+00:06:16,220 --> 00:06:21,640
+Um, you don't have to do that, obviously, but if you did, great, uh, down here, we actually
+
+62
+00:06:21,640 --> 00:06:22,900
+grabbed the name of the repo.
+
+63
+00:06:22,900 --> 00:06:28,200
+Uh, we're grabbing the user, uh, people are having fun with me on the stickers today.
+
+64
+00:06:28,200 --> 00:06:34,700
+Uh, user D, we can have that, uh, this is building up the user directory.
+
+65
+00:06:34,700 --> 00:06:40,480
+So this is assuming that you're following the same syntax that I am or the same system
+
+66
+00:06:40,480 --> 00:06:41,020
+that I am.
+
+67
+00:06:41,020 --> 00:06:43,880
+So for example, um, like it or hate it.
+
+68
+00:06:43,880 --> 00:06:48,780
+I always put my repos in an uppercase repos because I don't know because people that's what
+
+69
+00:06:48,780 --> 00:06:54,640
+they do um you can use lowercase whatever you want I always put all my github stuff uh I could
+
+70
+00:06:54,640 --> 00:07:00,820
+have github.com getlab.com source.hut whatever and I always follow an organization that follows
+
+71
+00:07:00,820 --> 00:07:09,500
+the domain organization so that when two repos uh collide uh that have the same username um and
+
+72
+00:07:09,500 --> 00:07:15,460
+you know you can put those in here uh i i have this is a lesson i learned very much the hard way
+
+73
+00:07:15,460 --> 00:07:20,420
+by just putting everything in this like universal repos directory and then obviously having naming
+
+74
+00:07:20,420 --> 00:07:26,980
+collisions so avoid that avoid that by using fully qualified uh directory structures that match
+
+75
+00:07:26,980 --> 00:07:32,440
+the domain you know internet system and you'll never have a problem with conflict so if you have
+
+76
+00:07:32,440 --> 00:07:38,480
+rfx rob slash dot files and you have like joe schmo slash dot files you know you're not going
+
+77
+00:07:38,480 --> 00:07:43,740
+of smash into each other. In fact, I still have stuff from GitLab that I have not ported over to
+
+78
+00:07:43,740 --> 00:07:49,900
+GitHub. And those repos are identically named, even though they have different content. And I
+
+79
+00:07:49,900 --> 00:07:55,180
+have a GitLab.com and a GitHub.com. And all that stuff is available in the environment variable
+
+80
+00:07:55,180 --> 00:08:01,820
+repos, which is defined earlier. And that's what that's about. So that says, hey, I'm going to go
+
+81
+00:08:01,820 --> 00:08:06,160
+get GitHub. So this clone, obviously you could get fancier with it, but this particular clone
+
+82
+00:08:06,160 --> 00:08:11,920
+function assumes that i want to clone something from github and then we have right here by the
+
+83
+00:08:11,920 --> 00:08:18,480
+way it doesn't have to be me but if i don't provide a name uh it will assume that i want
+
+84
+00:08:18,480 --> 00:08:23,040
+to clone my own thing which is super cool um when you're getting on a new system and you just want
+
+85
+00:08:23,040 --> 00:08:26,640
+to clone your stuff and you don't want to do all the stuff it would take to do gh repo clone blah
+
+86
+00:08:26,640 --> 00:08:30,400
+blah blah build up your own structure directory structure and everything so that's what this is
+
+87
+00:08:30,400 --> 00:08:36,260
+is about so we have path here we got the user d uh and the name that builds the full tire path to
+
+88
+00:08:36,260 --> 00:08:42,280
+the fling now this is why it's a function right here so this says if the directory exists that's
+
+89
+00:08:42,280 --> 00:08:52,800
+what this is about then uh go into it cd into it uh and we're done right so this is really cool
+
+90
+00:08:52,800 --> 00:08:58,000
+because this says if i already cloned it just cd into it right so if i don't know if i cloned it
+
+91
+00:08:58,000 --> 00:09:02,880
+or not i can use the same clone command and it'll just go into a dummy you already cloned it right
+
+92
+00:09:02,880 --> 00:09:07,520
+and it returns from the function otherwise it continues and it says okay i'm going to go ahead
+
+93
+00:09:07,520 --> 00:09:14,560
+and make this directory uh using a recursive parental as it says the dash p is a unix
+
+94
+00:09:14,560 --> 00:09:19,280
+i'm sorry as a linux only thing this is not positive compliant you can't do make directory
+
+95
+00:09:19,280 --> 00:09:24,800
+dash p on uh i think you can on z shell because they added it i think k shell added it but it is
+
+96
+00:09:24,800 --> 00:09:28,960
+not positive strictly speaking make directory dash p is not positive so you'd have to do something
+
+97
+00:09:28,960 --> 00:09:34,880
+else there but because i'm always using a shell that supports make their dash p uh i'm okay and
+
+98
+00:09:34,880 --> 00:09:38,640
+that says go ahead and make the whole thing including any sub parent directories which are
+
+99
+00:09:38,640 --> 00:09:45,920
+not created and then cd into that uh and then go ahead and echo the github command
+
+100
+00:09:45,920 --> 00:09:53,200
+to the shell so i can see what it's doing and then do it so that that'll actually print out
+
+101
+00:09:53,200 --> 00:09:58,000
+the command to the shell and then we're going to get we're going to get repo clone uh that one and
+
+102
+00:09:58,000 --> 00:10:01,920
+we're going to recurse sub modules so that there's any sub modules inside of the get repo those will
+
+103
+00:10:01,920 --> 00:10:06,960
+also be subcloned and then it cds into the new thing that just got cloned which is just one
+
+104
+00:10:06,960 --> 00:10:14,240
+directory down and we're good to go so all of that gives me this kind of functionality so we can go
+
+105
+00:10:14,240 --> 00:10:23,000
+out to a random uh let's go out to a random github repo of anybody's um and my zett's already
+
+106
+00:10:23,000 --> 00:10:28,440
+there let's see if we can find i don't know we want to let's do kubernetes which one that i've
+
+107
+00:10:28,440 --> 00:10:35,320
+been using lately that i was looking at um i mean there's some oh i know let's do ascii doc
+
+108
+00:10:35,320 --> 00:10:41,140
+yeah because that's actually one we were just doing let's try ascii doc okay so then i do clone
+
+109
+00:10:41,140 --> 00:10:47,880
+ascii doc so i'm not in i'm like completely in a different place get a rdx rob right so clone
+
+110
+00:10:47,880 --> 00:10:55,860
+ascii doctor doctor right so i hit enter and i already had it cloned it looks like i already
+
+111
+00:10:55,860 --> 00:11:04,820
+had it cloned so let's delete it let's delete it yeah we can delete it let's try again uh clone
+
+112
+00:11:04,820 --> 00:11:09,140
+ascii doctor all right so it's going to go in there recurse sub module boom there it is and
+
+113
+00:11:09,140 --> 00:11:14,540
+it cd'd me right into it right how cool is that um i don't think i have my cv clones so i'm going
+
+114
+00:11:14,540 --> 00:11:20,600
+to clone my own cv directory there it is and now i'm in my cv directory really cool right and if i
+
+115
+00:11:20,600 --> 00:11:23,780
+go into here i clone it i go back into there just cds into the link because i already have it
+
+116
+00:11:23,780 --> 00:11:29,200
+there you go that's it you're welcome it's in my dot files go check it out see you later
+
+117
+00:11:29,200 --> 00:11:30,720
+beginner boost may the 4th
+

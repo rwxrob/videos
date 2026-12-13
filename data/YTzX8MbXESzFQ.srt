@@ -1,0 +1,804 @@
+1
+00:00:00,000 --> 00:00:07,220
+Hey there YouTube, what do I think of the book Eloquent JavaScript is a question I was given
+
+2
+00:00:07,220 --> 00:00:11,700
+and it's kind of fun that somebody asked this question, even though we're not going to cover
+
+3
+00:00:11,700 --> 00:00:16,340
+JavaScript till later in the beginner boost, I want to say how much I love Eloquent JavaScript,
+
+4
+00:00:16,340 --> 00:00:21,480
+I always have. Of all the JavaScript books, and believe me, I've studied all of them,
+
+5
+00:00:21,480 --> 00:00:27,460
+this one is my favorite, it's my second favorite actually, there's another one,
+
+6
+00:00:28,260 --> 00:00:29,420
+Honestly, I can't remember the name.
+
+7
+00:00:29,420 --> 00:00:30,460
+I'll put it in the comments.
+
+8
+00:00:30,460 --> 00:00:31,920
+I haven't seen it in so long.
+
+9
+00:00:31,920 --> 00:00:33,200
+It was made by a French guy.
+
+10
+00:00:33,200 --> 00:00:35,920
+It's just very direct.
+
+11
+00:00:35,920 --> 00:00:38,800
+What are my criteria for selecting a good JavaScript book?
+
+12
+00:00:38,800 --> 00:00:43,100
+First of all, let me just say my criteria are not the same
+
+13
+00:00:43,100 --> 00:00:46,780
+as somebody who is going to be a programmer.
+
+14
+00:00:46,780 --> 00:00:51,620
+By trade, my choice of what book is best
+
+15
+00:00:51,620 --> 00:00:54,380
+is what book teaches the fundamentals of programming
+
+16
+00:00:54,380 --> 00:01:01,260
+and particularly, um, you know, the better parts of JavaScript without getting into its warts.
+
+17
+00:01:01,260 --> 00:01:07,300
+Um, and I'm going to refrain from commenting on all the other books out there. There are a couple
+
+18
+00:01:07,300 --> 00:01:14,020
+books in JavaScript that, that get me very angry. There's, there's a couple that I literally hate.
+
+19
+00:01:14,020 --> 00:01:19,120
+I hate them. They're so bad. I'm not going to, you're going to want to know. You're going to
+
+20
+00:01:19,120 --> 00:01:25,640
+have to come watch me you're gonna have to ask me off the off the record officially so because i i'm
+
+21
+00:01:25,640 --> 00:01:29,440
+not gonna throw it under the bus right now this let's talk about what's good let's talk about
+
+22
+00:01:29,440 --> 00:01:39,080
+positive things okie dokie eloquent javascript is good because it covers very basic things in a nice
+
+23
+00:01:39,080 --> 00:01:47,780
+organized way um and one of the things i really love about it is that it introduces you to uh
+
+24
+00:01:47,780 --> 00:01:55,120
+to functions but not just functions to uh first class functions so this is see this right here
+
+25
+00:01:55,120 --> 00:02:01,340
+uh defining a function right here this this is one of the primary criteria for me on a javascript
+
+26
+00:02:01,340 --> 00:02:08,460
+thing um as you see here it says a function definition is a regular binding where the value
+
+27
+00:02:08,460 --> 00:02:16,480
+of the binding is a function and i gotta just say thank you thank you thank you thank you thank you
+
+28
+00:02:16,480 --> 00:02:18,780
+for writing this the right way.
+
+29
+00:02:18,780 --> 00:02:21,340
+The reason this is so important
+
+30
+00:02:21,340 --> 00:02:23,600
+is because if you are teaching,
+
+31
+00:02:23,600 --> 00:02:26,140
+if you're teaching a new person
+
+32
+00:02:26,140 --> 00:02:27,640
+about programming in general,
+
+33
+00:02:27,640 --> 00:02:29,480
+they learn about variables,
+
+34
+00:02:29,480 --> 00:02:31,760
+they learn about data types,
+
+35
+00:02:31,760 --> 00:02:33,400
+they learn, you know, basic data types,
+
+36
+00:02:33,400 --> 00:02:34,840
+like what's a string, what's a number,
+
+37
+00:02:34,840 --> 00:02:37,000
+this kind of thing, what's a letter.
+
+38
+00:02:37,000 --> 00:02:40,800
+And then when it comes time to talk about functions,
+
+39
+00:02:40,800 --> 00:02:44,080
+you know, most books will,
+
+40
+00:02:44,080 --> 00:02:46,060
+you know, and other languages, frankly,
+
+41
+00:02:46,340 --> 00:02:55,540
+will dive into this kind of confusing side quest that talks about, well, you have to do this and
+
+42
+00:02:55,540 --> 00:03:02,780
+this and this. But the reason I like this so much is I'm going to emphasize this. Functions are just
+
+43
+00:03:02,780 --> 00:03:09,920
+another data type. That is literally the meaning of a first class function. That means that functions
+
+44
+00:03:09,920 --> 00:03:15,320
+are just like any other data type. They can be assigned. They can be changed. They can be
+
+45
+00:03:15,320 --> 00:03:19,760
+reassigned they can be thrown around they can be passed as arguments they can be returned from a
+
+46
+00:03:19,760 --> 00:03:25,060
+function and if there's one thing that java strip does really well and people are surprised to hear
+
+47
+00:03:25,060 --> 00:03:31,180
+this from me it's dealing with first class functions and functions you know and and frankly
+
+48
+00:03:31,180 --> 00:03:37,220
+the original idea behind object-oriented programming which and i quote jim copeland
+
+49
+00:03:37,220 --> 00:03:45,300
+allows the language to adapt to the mental models of the user of the programmer and class-based
+
+50
+00:03:45,300 --> 00:03:49,060
+object-oriented programming such as languages like java and once again i quote jim copplain
+
+51
+00:03:49,060 --> 00:03:55,860
+one of the agile manifesto signers big time deal you cannot code object-oriented programming in
+
+52
+00:03:55,860 --> 00:04:02,820
+java and i quote again you have who here codes javascript he said and you have a good chance
+
+53
+00:04:02,820 --> 00:04:07,060
+of being able to code true object-oriented programming the kind where you can adapt
+
+54
+00:04:07,780 --> 00:04:15,620
+part of the adaptation is allowing functions to be reassigned at runtime now some people will like
+
+55
+00:04:15,620 --> 00:04:20,980
+cringe really hard right there when i said that and we could debate another day about whether
+
+56
+00:04:20,980 --> 00:04:26,180
+you should be able to change the behavior of a program while it's running but whether you agree
+
+57
+00:04:26,180 --> 00:04:31,540
+with that or not that is the definition the original definition of object-oriented programming
+
+58
+00:04:31,540 --> 00:04:41,460
+go look it up so this is why i am such a fan of eloquent javascript because almost all of the um
+
+59
+00:04:41,460 --> 00:04:48,340
+javascript that we all the books that talk about javascript do not do it this way now
+
+60
+00:04:48,340 --> 00:04:52,900
+the only thing this could do better that i would like it to do better would have it to be a modern
+
+61
+00:04:52,900 --> 00:04:57,700
+version of this instead of having it be the word function if it actually used the modern
+
+62
+00:04:59,140 --> 00:05:06,420
+javascript's notation which uh allows you to simulate just you know greatly simplify this
+
+63
+00:05:06,420 --> 00:05:13,860
+using um this very functional syntax the arrow function yeah it's absolutely amazing and again
+
+64
+00:05:13,860 --> 00:05:21,060
+this is another reason that i really love javascript i love how almost lispy i mean people
+
+65
+00:05:21,060 --> 00:05:27,300
+call javascript lisp all the time there's people who regularly cite that it is really just lisp in
+
+66
+00:05:27,300 --> 00:05:33,840
+in disguise. I don't know about that debate if I would go so far as to say that, but you see how
+
+67
+00:05:33,840 --> 00:05:37,980
+this is constant here? That's because you can't change that once it's been defined, but if you
+
+68
+00:05:37,980 --> 00:05:43,080
+were to not have that be a constant, then it would be a dynamic behavior, and it could be swapped out,
+
+69
+00:05:43,080 --> 00:05:47,160
+you know. The problem is you'd have to make sure it was, you know, synchronous, but JavaScript is
+
+70
+00:05:47,160 --> 00:05:51,420
+already, does everything. If you're a beginner, and you're trying to decide what book to get,
+
+71
+00:05:51,420 --> 00:05:58,300
+this is this is one of the best books to get it's also free so um there are a number of things that
+
+72
+00:05:58,300 --> 00:06:06,680
+i don't like about it um i am kind of on the fence with regard to semicolons uh we will cover all of
+
+73
+00:06:06,680 --> 00:06:11,240
+this by the way when we do javascript we're going to learn javascript and python and beginner boost
+
+74
+00:06:11,240 --> 00:06:16,740
+at the same time and the reason for that is because i want to draw a really strong contrast
+
+75
+00:06:16,740 --> 00:06:19,100
+between the languages that are doing the same thing.
+
+76
+00:06:19,100 --> 00:06:20,360
+Two interpreted languages.
+
+77
+00:06:20,360 --> 00:06:23,460
+Interpreted means it's a little loosier, goosier.
+
+78
+00:06:23,460 --> 00:06:26,500
+And they were going to show you,
+
+79
+00:06:26,500 --> 00:06:27,720
+because this right here,
+
+80
+00:06:27,720 --> 00:06:30,040
+you cannot, you can do something like this,
+
+81
+00:06:30,040 --> 00:06:32,200
+but you cannot use anonymous functions in Python
+
+82
+00:06:32,200 --> 00:06:33,580
+in nearly the same way.
+
+83
+00:06:33,580 --> 00:06:36,000
+You can, they have a thing called a Lambda,
+
+84
+00:06:36,000 --> 00:06:37,760
+but it's not the same, I promised you.
+
+85
+00:06:37,760 --> 00:06:40,160
+So why would you care about that?
+
+86
+00:06:40,160 --> 00:06:42,560
+Well, that becomes an issue
+
+87
+00:06:42,560 --> 00:06:45,280
+related to what kind of languages you want to use,
+
+88
+00:06:45,600 --> 00:06:46,860
+why you would use the language.
+
+89
+00:06:46,860 --> 00:06:48,840
+This video is not about that.
+
+90
+00:06:48,840 --> 00:06:50,980
+So this video is answering one question.
+
+91
+00:06:50,980 --> 00:06:54,040
+Should I use Eloquent JavaScript to learn JavaScript?
+
+92
+00:06:54,040 --> 00:06:55,300
+I think you should.
+
+93
+00:06:55,300 --> 00:06:56,420
+I think it's a great idea.
+
+94
+00:06:56,420 --> 00:06:59,240
+A downside of this, though,
+
+95
+00:06:59,240 --> 00:07:00,620
+is that this, remember,
+
+96
+00:07:00,620 --> 00:07:03,760
+this does not have a lot of,
+
+97
+00:07:03,760 --> 00:07:05,480
+it may have changed it since last time.
+
+98
+00:07:05,480 --> 00:07:06,760
+I mean, oh, there's Arrow Function.
+
+99
+00:07:06,760 --> 00:07:08,060
+They added it.
+
+100
+00:07:08,060 --> 00:07:08,560
+What?
+
+101
+00:07:08,560 --> 00:07:09,960
+No way.
+
+102
+00:07:09,960 --> 00:07:11,740
+That was not there when I first reviewed this
+
+103
+00:07:11,740 --> 00:07:13,060
+something like six years ago.
+
+104
+00:07:13,060 --> 00:07:14,560
+Well, back at Skillstack,
+
+105
+00:07:14,640 --> 00:07:15,860
+There's the arrow function, my friends.
+
+106
+00:07:15,860 --> 00:07:17,120
+Isn't that gorgeous?
+
+107
+00:07:17,120 --> 00:07:18,840
+Oh, I just love it.
+
+108
+00:07:18,840 --> 00:07:21,260
+I love the fat arrow functions.
+
+109
+00:07:21,260 --> 00:07:22,720
+I just think they're so gorgeous.
+
+110
+00:07:22,720 --> 00:07:23,500
+I wish Go had it.
+
+111
+00:07:23,500 --> 00:07:24,260
+I really do.
+
+112
+00:07:24,260 --> 00:07:26,680
+But whatever.
+
+113
+00:07:26,680 --> 00:07:29,580
+You know, it's just such a...
+
+114
+00:07:29,580 --> 00:07:30,580
+I like JavaScript.
+
+115
+00:07:30,580 --> 00:07:34,160
+I legitimately like JavaScript as the syntax of JavaScript.
+
+116
+00:07:34,160 --> 00:07:38,360
+There are a couple of places that it gets a little bit messy.
+
+117
+00:07:38,360 --> 00:07:40,440
+So, for example, semicolons.
+
+118
+00:07:40,440 --> 00:07:43,320
+I'm a fan of no semicolons,
+
+119
+00:07:43,480 --> 00:07:45,120
+but I could be convinced to add them back.
+
+120
+00:07:45,120 --> 00:07:47,700
+If you're a beginner, you should put them in there
+
+121
+00:07:47,700 --> 00:07:49,240
+because they're there,
+
+122
+00:07:49,240 --> 00:07:52,060
+but they can cause problems, actually.
+
+123
+00:07:52,060 --> 00:07:54,320
+So you don't have to have them,
+
+124
+00:07:54,320 --> 00:07:55,740
+but you should have them
+
+125
+00:07:55,740 --> 00:07:57,000
+because there's a few edge cases.
+
+126
+00:07:57,000 --> 00:07:59,140
+I'll do a whole video on that
+
+127
+00:07:59,140 --> 00:07:59,980
+if I haven't done it already,
+
+128
+00:07:59,980 --> 00:08:02,320
+whether you just use semicolons or not.
+
+129
+00:08:02,320 --> 00:08:05,380
+But one of the downsides I was going to tell you
+
+130
+00:08:05,380 --> 00:08:08,080
+is that down at the bottom here,
+
+131
+00:08:08,080 --> 00:08:10,180
+there's not a lot of projects,
+
+132
+00:08:10,180 --> 00:08:13,240
+functions with side effects.
+
+133
+00:08:13,480 --> 00:08:15,480
+A function with side effects is not a function anymore.
+
+134
+00:08:15,480 --> 00:08:16,860
+At least it's not a true function.
+
+135
+00:08:16,860 --> 00:08:17,740
+Oh, there we go.
+
+136
+00:08:17,740 --> 00:08:18,500
+A pure function.
+
+137
+00:08:18,500 --> 00:08:19,680
+See this?
+
+138
+00:08:19,680 --> 00:08:21,260
+Look, it's telling you about this stuff.
+
+139
+00:08:21,260 --> 00:08:22,720
+This is another reason I love this.
+
+140
+00:08:22,720 --> 00:08:24,440
+It's actually getting in.
+
+141
+00:08:24,440 --> 00:08:26,180
+What's the difference between a function and a not?
+
+142
+00:08:26,180 --> 00:08:27,820
+This, nobody talks about this.
+
+143
+00:08:27,820 --> 00:08:30,600
+Nobody talks about these very important things
+
+144
+00:08:30,600 --> 00:08:32,240
+that beginners need to know from the very beginning.
+
+145
+00:08:32,240 --> 00:08:32,700
+No one.
+
+146
+00:08:32,700 --> 00:08:34,140
+No one talks about this.
+
+147
+00:08:34,140 --> 00:08:37,560
+This is like, you read most books out there about JavaScript.
+
+148
+00:08:37,560 --> 00:08:38,920
+They don't even touch that topic.
+
+149
+00:08:38,920 --> 00:08:41,160
+So this is one of the reasons I really like it.
+
+150
+00:08:42,160 --> 00:08:45,820
+Oh, I don't know about that.
+
+151
+00:08:45,820 --> 00:08:47,260
+I did not know about that,
+
+152
+00:08:47,260 --> 00:08:49,100
+about the whole semicolon thing.
+
+153
+00:08:49,100 --> 00:08:50,900
+There are arguments both ways.
+
+154
+00:08:50,900 --> 00:08:52,100
+Let's not have that argument now.
+
+155
+00:08:52,100 --> 00:08:57,260
+There is a problem, if I remember right,
+
+156
+00:08:57,260 --> 00:08:59,200
+with them not having...
+
+157
+00:08:59,200 --> 00:09:02,160
+I remember they were a little light on project ideas.
+
+158
+00:09:02,160 --> 00:09:05,660
+And they do talk about Node.js,
+
+159
+00:09:05,660 --> 00:09:07,820
+which you can't escape talking about JavaScript
+
+160
+00:09:07,820 --> 00:09:09,000
+without talking about Node.js.
+
+161
+00:09:10,960 --> 00:09:20,420
+And they also talk about the DOM, which is, you know, technically the DOM is outside the scope of JavaScript.
+
+162
+00:09:20,420 --> 00:09:26,760
+But since JavaScript was specifically created to manipulate the DOM, it's like talking about C without talking about Unix.
+
+163
+00:09:26,760 --> 00:09:29,600
+C was invented to create Unix.
+
+164
+00:09:29,600 --> 00:09:34,580
+So JavaScript was invented to manipulate the DOM.
+
+165
+00:09:34,960 --> 00:09:41,180
+Therefore, not talking about the DOM in a book about JavaScript is kind of, you know, would be wrong.
+
+166
+00:09:41,180 --> 00:09:44,180
+Right. So we want we want to at least talk about the document object model.
+
+167
+00:09:44,180 --> 00:09:53,400
+Does that put this entire book into the sort of, you know, underneath the web development realm?
+
+168
+00:09:53,400 --> 00:09:57,180
+It kind of does. But I mean, let's be real. JavaScript is for web development.
+
+169
+00:09:57,180 --> 00:10:01,220
+It is. You can do all kinds of other things with it.
+
+170
+00:10:01,720 --> 00:10:04,880
+But at the end of the day, JavaScript was created for web development
+
+171
+00:10:04,880 --> 00:10:08,160
+and it will continue to be for web development in whatever form.
+
+172
+00:10:08,160 --> 00:10:11,600
+And it's still primarily good at that.
+
+173
+00:10:11,600 --> 00:10:14,340
+It's one of those don't cross the streams things.
+
+174
+00:10:14,340 --> 00:10:16,300
+All right, so that's it.
+
+175
+00:10:16,300 --> 00:10:17,780
+I guess that's kind of the end.
+
+176
+00:10:17,780 --> 00:10:19,720
+I'm trying to see if there's anything else here I forgot.
+
+177
+00:10:19,720 --> 00:10:21,280
+Project, a robot.
+
+178
+00:10:21,280 --> 00:10:26,380
+My favorite project, by the way, if you're looking to do a project,
+
+179
+00:10:26,380 --> 00:10:27,340
+this looks pretty cool.
+
+180
+00:10:29,760 --> 00:10:31,820
+I don't remember this project being there before.
+
+181
+00:10:31,820 --> 00:10:32,540
+Was it always there?
+
+182
+00:10:32,540 --> 00:10:35,560
+One of my favorite projects to do in JavaScript
+
+183
+00:10:35,560 --> 00:10:38,700
+is to make an interactive story game.
+
+184
+00:10:38,700 --> 00:10:42,320
+And I don't know that we're going to be able to do that.
+
+185
+00:10:42,320 --> 00:10:43,300
+We might.
+
+186
+00:10:43,300 --> 00:10:44,680
+We might do that, actually.
+
+187
+00:10:44,680 --> 00:10:46,200
+That might be our major project.
+
+188
+00:10:46,200 --> 00:10:51,080
+And so, yeah, you're in the video now.
+
+189
+00:10:51,080 --> 00:10:56,160
+So that's pretty much it.
+
+190
+00:10:56,160 --> 00:10:58,200
+An interactive story game.
+
+191
+00:10:58,260 --> 00:11:01,260
+make a story game where they can type in kind of like Zork, right?
+
+192
+00:11:01,260 --> 00:11:04,420
+The really great thing about doing it with JavaScript is you can actually put
+
+193
+00:11:04,420 --> 00:11:09,320
+like jump scares and pretty fast bear kind of things into your,
+
+194
+00:11:09,320 --> 00:11:12,560
+so they can like be thinking they're playing this text-based adventure on
+
+195
+00:11:12,560 --> 00:11:13,000
+their, you know,
+
+196
+00:11:13,000 --> 00:11:16,720
+their interactive text console in a webpage and all of a sudden you can like
+
+197
+00:11:16,720 --> 00:11:18,760
+surprise them with something. It's really fun.
+
+198
+00:11:18,760 --> 00:11:24,600
+So, so yeah. So that's my, that's,
+
+199
+00:11:24,700 --> 00:11:26,940
+That's my opinion on eloquent JavaScript.
+
+200
+00:11:26,940 --> 00:11:28,820
+And we'll make other videos
+
+201
+00:11:28,820 --> 00:11:31,040
+about if you have questions about other things.
+

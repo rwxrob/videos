@@ -1,0 +1,724 @@
+1
+00:00:00,000 --> 00:00:05,440
+Okay, so people have asked for me to talk about how to do the move last utility.
+
+2
+00:00:05,440 --> 00:00:07,860
+I kind of showed it off with a little bit of show and tell here.
+
+3
+00:00:07,860 --> 00:00:14,280
+Because it's one of those things where you just get so excited by a tiny little thing that makes your life just that much easier.
+
+4
+00:00:14,280 --> 00:00:18,360
+First of all, let me show you what it does, assuming I didn't break it just now.
+
+5
+00:00:18,360 --> 00:00:23,360
+I think I did. We were just messing with it. We decided to do a video on it.
+
+6
+00:00:30,000 --> 00:00:37,140
+I'm out here and I have a sound I want to download a sound right I just downloaded this awesome
+
+7
+00:00:37,140 --> 00:00:42,000
+sound I'm gonna go ahead and download that again just to prove the point so this downloads the
+
+8
+00:00:42,000 --> 00:00:48,880
+sound like is on my system somewhere right it's actually in the downloads directory but I want
+
+9
+00:00:48,880 --> 00:00:53,520
+to get it here one of the most annoying things to do on the terminal is to go move around and copy
+
+10
+00:00:53,520 --> 00:00:57,660
+things from where they are I could have just moved and then you know do downloads actually
+
+11
+00:00:57,660 --> 00:01:05,560
+um, tilde downloads. I mean, it's just, I suck at typing. So there's all my stuff that I got so I
+
+12
+00:01:05,560 --> 00:01:09,880
+could do, which one is it? I don't even remember the name of it. Right. The truth is I don't normally
+
+13
+00:01:09,880 --> 00:01:13,600
+look at the names anymore because I don't need to remember them. So there's this big, long, hairy
+
+14
+00:01:13,600 --> 00:01:17,400
+name, right? So it wouldn't be great if I could just do that and then put it right there. But what
+
+15
+00:01:17,400 --> 00:01:25,400
+if I had a command where I could just do this move last, uh, uh, Hey dot wave. So what I wanted
+
+16
+00:01:25,400 --> 00:01:31,020
+to do is like move that whole file wherever it lives to this current directory get it from the
+
+17
+00:01:31,020 --> 00:01:39,380
+downloads directory and rename it done one command there it is hey dot wave the end how do you
+
+18
+00:01:39,380 --> 00:01:45,820
+download the thing uh and so we started i started showing people uh this command that i had started
+
+19
+00:01:45,820 --> 00:01:50,220
+writing i'm just going to go through the command really quickly i'm not really gonna um i'm just
+
+20
+00:01:50,220 --> 00:01:55,460
+going to unpack the command for you, not, um, not like take you through it, like really, really
+
+21
+00:01:55,460 --> 00:02:04,380
+detailed. Uh, but you caught me in the middle of making this command, uh, sort of less Unixy, um,
+
+22
+00:02:04,380 --> 00:02:11,740
+as I had it before I have it, uh, relying on a bunch of other commands, uh, that are, you know,
+
+23
+00:02:11,740 --> 00:02:15,800
+that's the Unix way, make one command and each command that does something. Uh, and I actually
+
+24
+00:02:15,800 --> 00:02:20,880
+was bringing in this function so I could make it into an independent script that just can stand on
+
+25
+00:02:20,880 --> 00:02:26,260
+its own without any dependencies other than what's on the system already by default. And of course
+
+26
+00:02:26,260 --> 00:02:32,940
+this currently is a shell script, a dash script, not necessarily a bash. On the newest right, yes,
+
+27
+00:02:32,940 --> 00:02:37,260
+there's still a newest dependency. So let me show you a cool little VI trick. So I'm actually, I
+
+28
+00:02:37,260 --> 00:02:41,460
+don't know where newest is. It's pretty relatively close. I don't even know where I am. I'm just
+
+29
+00:02:41,460 --> 00:02:46,900
+going to go ahead and import it in here uh the way you do that is I'm just going to type uh I'm
+
+30
+00:02:46,900 --> 00:02:55,480
+just going to type uh cat uh which uh newest because I know it's in my past somewhere so and
+
+31
+00:02:55,480 --> 00:03:01,080
+then I do bang bang and send this line to bash which is probably another way to do that but that's
+
+32
+00:03:01,080 --> 00:03:06,720
+my favorite and then it goes and finds the whole entire script and injects it into my vi session
+
+33
+00:03:06,720 --> 00:03:11,520
+right there as you can see this is bash so that means i have to upgrade the whole script bash
+
+34
+00:03:11,520 --> 00:03:18,000
+instead of posix uh you know dash and um you can see it's doing a lot of fun stuff uh this is one
+
+35
+00:03:18,000 --> 00:03:25,840
+of my favorite things from bash which sets the uh input a separator to uh an actual backslash end
+
+36
+00:03:25,840 --> 00:03:34,560
+character but we're not gonna get into that right now uh so there's a good old ls-1 i could have
+
+37
+00:03:34,560 --> 00:03:41,900
+on this with a find command, but this is good enough. And I'm going to go ahead and do some,
+
+38
+00:03:41,900 --> 00:03:48,360
+I'm going to do a little bit of upgrading here and properly declare this. So we're going to
+
+39
+00:03:48,360 --> 00:03:57,700
+declare F. So echo F minus one. This is an array. So we're going to go ahead and declare it as an
+
+40
+00:03:57,700 --> 00:04:03,320
+array. And I'm going to go ahead and declare this too. I hope I'm not breaking anything, but
+
+41
+00:04:03,320 --> 00:04:09,380
+uh i want to check that okay uh what is dash g's check for dash g is one of the most common
+
+42
+00:04:09,380 --> 00:04:12,940
+oh definitely make this a match i just went through another video if you want to watch it
+
+43
+00:04:12,940 --> 00:04:19,560
+uh the google i went through the google shell style guidelines and it is awesome i think every
+
+44
+00:04:19,560 --> 00:04:24,920
+shell scripter should read it uh and it makes a really solid case an explanation for using double
+
+45
+00:04:24,920 --> 00:04:32,560
+brackets versus single brackets uh the biggest part being that single brackets do shell expansion
+
+46
+00:04:32,560 --> 00:04:38,240
+and double brackets do not I've been coding in shell for years and I did not really have a solid
+
+47
+00:04:38,240 --> 00:04:42,620
+handle on that until I read that guideline it was really great to read that uh so I'm just doing a
+
+48
+00:04:42,620 --> 00:04:46,700
+couple of other things that I recently learned about in the so yeah go watch that video if you
+
+49
+00:04:46,700 --> 00:04:53,000
+want it's on YouTube and uh there's a number of other things going on here that are okay to do
+
+50
+00:04:53,000 --> 00:05:02,080
+uh but you know a little bit magical uh i'm gonna go ahead and put uh the function
+
+51
+00:05:02,080 --> 00:05:08,360
+wait so actually i need to i imported this guy this guy needs to be a function now so i need
+
+52
+00:05:08,360 --> 00:05:14,020
+to make him a function newest uh i'd love that they said not to use the function keyword that
+
+53
+00:05:14,020 --> 00:05:19,880
+made me so happy they didn't say not to but they like didn't like it uh i don't like the function
+
+54
+00:05:19,880 --> 00:05:27,360
+keyboard so uh this tell n thing is is pretty much it's pretty it's too hard to do here uh tell
+
+55
+00:05:27,360 --> 00:05:34,800
+n this is actually using a peg markdown parser written in shell uh to do syntax highlighting
+
+56
+00:05:34,800 --> 00:05:42,740
+using a pseudo simplified markdown syntax and i'm super proud of that but uh way too much to put in
+
+57
+00:05:42,740 --> 00:05:48,600
+there that's definitely gonna stay its own thing uh if you don't want to do that though uh we could
+
+58
+00:05:48,600 --> 00:05:53,560
+comment that out and i can give it to you without the dependency uh and just actually you know what
+
+59
+00:05:53,560 --> 00:05:58,600
+i can lose the dependency on teln and i'll come back to that a little bit later let's finish our
+
+60
+00:05:58,600 --> 00:06:03,160
+our porting of all our dependencies uh or importing of all the dependencies and making them into
+
+61
+00:06:03,160 --> 00:06:12,200
+functions instead of um instead of uh you know separate commands so yeah you found the guideline
+
+62
+00:06:12,200 --> 00:06:19,000
+thank you for that. I think we're all good to go. I do need to practice using newest.
+
+63
+00:06:19,000 --> 00:06:23,160
+There's a problem you have with using functions too, is it's a little bit hard to test them
+
+64
+00:06:23,160 --> 00:06:29,640
+without having them as commands. You can go ahead and test. This guy though, I'm going to go ahead
+
+65
+00:06:29,640 --> 00:06:38,600
+and change this one from a teln to just a plain old. Should I do print? I can just do printf.
+
+66
+00:06:41,640 --> 00:06:48,840
+i can do should we do printf i kind of like printf lately um so so yeah um
+
+67
+00:06:48,840 --> 00:06:58,200
+and and we'll do what the first color is and then we'll do uh what the second color is
+
+68
+00:06:58,200 --> 00:07:06,040
+and if you don't have a printf you kind of have to know about this uh and then backslash and i'm
+
+69
+00:07:06,040 --> 00:07:11,480
+going to follow the convention of putting curly brackets around around variables um
+
+70
+00:07:11,480 --> 00:07:15,640
+and you know what else i'm going to do another convention that they do they have if you have
+
+71
+00:07:15,640 --> 00:07:22,120
+more than one function uh google recommends you add a main function and i like that because people
+
+72
+00:07:22,120 --> 00:07:27,960
+from other languages can accept that and and like it it means nothing happens until i call it so
+
+73
+00:07:27,960 --> 00:07:34,200
+down here i'll just call main and i'll give it um uh all the arguments which by the way they also
+
+74
+00:07:34,200 --> 00:07:42,600
+said was the standard way to call printf is from c yep uh but when you start to have a number of
+
+75
+00:07:42,600 --> 00:07:49,640
+things it kind of starts making more sense uh percent s it also i mean it also feels a lot
+
+76
+00:07:49,640 --> 00:07:56,280
+more like a template variable or uh you know template literals from javascript format strings
+
+77
+00:07:56,280 --> 00:08:02,360
+from python and uh i think it's just called format strings in rust which i've really been
+
+78
+00:08:02,360 --> 00:08:10,360
+warming up to tell you the truth uh so what do we have here uh okay so that was me making another
+
+79
+00:08:10,360 --> 00:08:15,160
+another color distinction so it's hard to know whether to put the color there or the actual thing
+
+80
+00:08:15,160 --> 00:08:18,600
+um either one would work
+
+81
+00:08:18,600 --> 00:08:27,800
+oh i mean i mean i mean i mean let's try this with echo all right enough of this craziness
+
+82
+00:08:28,680 --> 00:08:34,600
+uh so that will be this will be um from what was it before i broke it
+
+83
+00:08:34,600 --> 00:08:42,600
+so i i just broke my thing so let's was it red i think it was yellow right
+
+84
+00:08:42,600 --> 00:08:48,760
+i don't know what it was i'll have to go figure it out so no i actually think it's gold gold
+
+85
+00:08:48,760 --> 00:08:55,880
+uh from no no no no no we want this to be kind of gray about that gray
+
+86
+00:08:57,800 --> 00:08:59,700
+This is not the part you care about, I know.
+
+87
+00:08:59,700 --> 00:09:01,620
+But it's
+
+88
+00:09:01,620 --> 00:09:05,900
+I'm a little mad
+
+89
+00:09:05,900 --> 00:09:07,960
+that I didn't check what my colors were.
+
+90
+00:09:07,960 --> 00:09:09,880
+I should probably
+
+91
+00:09:09,880 --> 00:09:11,960
+go do that right now. Anyway, I'm trying
+
+92
+00:09:11,960 --> 00:09:14,000
+to show you too, is you can actually import colors
+
+93
+00:09:14,000 --> 00:09:15,700
+directly.
+
+94
+00:09:15,700 --> 00:09:18,080
+I am obsessed with colors,
+
+95
+00:09:18,080 --> 00:09:20,280
+okay? Just lay off.
+
+96
+00:09:20,280 --> 00:09:22,140
+I tell you what,
+
+97
+00:09:22,140 --> 00:09:23,100
+we'll add the colors later.
+
+98
+00:09:23,100 --> 00:09:25,560
+Okay? They'll be in
+
+99
+00:09:25,560 --> 00:09:27,140
+the next segment.
+
+100
+00:09:27,800 --> 00:09:36,020
+all right so from uh from actually from i need to hear the music a little bit more
+
+101
+00:09:36,020 --> 00:09:45,360
+and we'll go to let's get rid of all the colors for now two is i'm using the convention that
+
+102
+00:09:45,360 --> 00:09:49,360
+google suggests which is to put uh brackets curly brackets if you don't want to and i actually
+
+103
+00:09:49,360 --> 00:09:55,040
+like that because you can find your variables easier two all right uh
+
+104
+00:09:56,300 --> 00:10:00,580
+yeah i mean that's simple enough that's that's all good uh we don't need to do any escaping or
+
+105
+00:10:00,580 --> 00:10:05,560
+anything in there and uh that's good enough for for for government work or whatever people say
+
+106
+00:10:05,560 --> 00:10:12,560
+these days uh local from and local to good yes thank you very much that would be consistent with
+
+107
+00:10:12,560 --> 00:10:17,760
+the the um and of course these are now local too we talked about that on another video
+
+108
+00:10:17,760 --> 00:10:23,220
+it's a long video of that that i think it's an hour and a half but i go through every single
+
+109
+00:10:23,220 --> 00:10:29,940
+point in the style guideline from google and i gotta tell you i'm so happy i did it um so this
+
+110
+00:10:29,940 --> 00:10:36,900
+declares f is an array these are locally uh that backslash n does the new line return yep this is
+
+111
+00:10:36,900 --> 00:10:40,980
+just saving me from doing two echoes i could have just done this might be easier to read did you just
+
+112
+00:10:40,980 --> 00:10:48,500
+do it this way uh you'll see this a lot in shell code uh unfortunately there's a lot of shell code
+
+113
+00:10:48,500 --> 00:10:57,460
+out there that does multiple echoes on different lines uh not local mv oh whoopsie
+
+114
+00:10:57,460 --> 00:11:05,600
+thank you for that all right so main echo this is a really great one that they did too this
+
+115
+00:11:05,600 --> 00:11:12,680
+passes all the arguments to the script on to the function as they were passed uh which is really
+
+116
+00:11:12,680 --> 00:11:18,540
+awesome so that's a that's a pretty healthy little script that's almost ready
+
+117
+00:11:18,540 --> 00:11:25,100
+to give to y'all let's test it shall we shall we test it go back and download
+
+118
+00:11:25,100 --> 00:11:38,880
+this thing again download save file okay okay save that file and let's hope it
+
+119
+00:11:38,880 --> 00:11:49,940
+works move lasts another dot wave it did it huzzah it copied it over so let's do a quick review
+
+120
+00:11:49,940 --> 00:11:54,700
+you might notice by the way that the script i've been editing is not in this directory i'm using
+
+121
+00:11:54,700 --> 00:12:03,460
+something called vic which is for me it's just a function it just opens vi them against the files
+
+122
+00:12:03,460 --> 00:12:08,020
+that's the first argument which is and the which finds the argument finds that file so it's a
+
+123
+00:12:08,020 --> 00:12:14,100
+really handy way to open up and edit a script wherever it lives to tweak on it. Sometimes it's
+
+124
+00:12:14,100 --> 00:12:17,580
+a bad idea because you'll end up tweaking on the script and forgetting to commit it to git or
+
+125
+00:12:17,580 --> 00:12:22,060
+something. So it's not always the best thing, but if you're regularly committing your .files and
+
+126
+00:12:22,060 --> 00:12:28,560
+your scripts and stuff, it works well. It's a pretty good way to do that. So vicmvlast, I don't
+
+127
+00:12:28,560 --> 00:12:35,120
+have to know where it lives. I can just go edit it. And sometimes that's nice to see what's inside
+
+128
+00:12:35,120 --> 00:12:41,120
+of a thing by the way so vicls will actually open ls where it is and you can see the binary file
+
+129
+00:12:41,120 --> 00:12:50,960
+inside uh and that i think you just give a full path to a single argument uh for the single argument
+
+130
+00:12:50,960 --> 00:13:00,040
+i asked earlier about changing the path uh as in this path about why it would change that and when
+
+131
+00:13:00,040 --> 00:13:05,800
+and stuff. I have to look into that one. Let's just wrap up this video about MVlast. So we've
+
+132
+00:13:05,800 --> 00:13:11,440
+created four functions. I don't like to call them functions, but that's what people call them.
+
+133
+00:13:11,440 --> 00:13:16,200
+I actually call them subroutines or procedures because they're not functions. They don't have
+
+134
+00:13:16,200 --> 00:13:21,520
+return values. LastDown sort of has a return value, but it's the thing that it prints out,
+
+135
+00:13:21,520 --> 00:13:29,320
+which, you know, call it what you want. I'm not calling it a function. So, and this here is where
+
+136
+00:13:29,320 --> 00:13:35,560
+magic happens so this says you know print out ls in other words list you know one to align
+
+137
+00:13:35,560 --> 00:13:45,080
+with no color uh all of the files in order that the so that the last one the most recent one with
+
+138
+00:13:45,080 --> 00:13:54,760
+the most recent um uh last modified time appears at the top and uh if nobody passes in an argument
+
+139
+00:13:55,480 --> 00:14:01,720
+go ahead and use this directory as the argument this this is beautiful this little thing here
+
+140
+00:14:01,720 --> 00:14:07,400
+this parameter expansion this parameter expansion says use if there's a value for one if they passed
+
+141
+00:14:07,400 --> 00:14:13,000
+in an argument use it otherwise use dot it's a way of setting a default value and it's just so
+
+142
+00:14:13,000 --> 00:14:17,640
+awesome it's one of the best things about shell that i just really love that saves you like
+
+143
+00:14:17,640 --> 00:14:24,260
+several lines of code uh and so yeah and then that's that's it this grab this this creates an
+
+144
+00:14:24,260 --> 00:14:29,340
+array uh a whole bunch there's probably lots of ways to do this but this this return so it creates
+
+145
+00:14:29,340 --> 00:14:37,040
+f is an array and f minus one says take the top item uh or the last item i think off the list
+
+146
+00:14:37,040 --> 00:14:44,040
+um and and one of the two i can't remember i have to go look up the which are these trds one of them
+
+147
+00:14:44,040 --> 00:14:48,460
+is is ordering the list so that uh the most recent one is either at the top or at the bottom i don't
+
+148
+00:14:48,460 --> 00:14:55,420
+remember uh but but this would imply that it's pulling it off the off of the um off of the bottom
+
+149
+00:14:55,420 --> 00:15:02,440
+so that means the last item listed is the most recent and so it grabs that one and echoes it
+
+150
+00:15:02,440 --> 00:15:13,540
+and then that can be uh returned to uh to to this uh move last i would never do that oh you're
+
+151
+00:15:13,540 --> 00:15:19,260
+talking about moving it to another place yes you can do that does that not work that should work
+
+152
+00:15:19,260 --> 00:15:28,080
+does that not work uh no because it would have messed up my sorting peter in this case yeah and
+
+153
+00:15:28,080 --> 00:15:33,200
+this in this case i mean this is this is again so in fact ls may not be the best thing here you
+
+154
+00:15:33,200 --> 00:15:38,460
+could use you could use you could use find as well so ls or find all i need is a list of all
+
+155
+00:15:38,460 --> 00:15:45,400
+the files in the directory uh and there's there's at least four ways to do that so i just did ls
+
+156
+00:15:45,400 --> 00:15:49,380
+now i just want to use ls fastest and simplest and i made sure there's no colors in the output
+
+157
+00:15:49,380 --> 00:15:56,440
+uh colors can mess up the title um but i am curious about this comment about the full path
+
+158
+00:15:56,440 --> 00:16:02,720
+so you're saying you can't move it to a new path pretty sure you can uh he asked about using a
+
+159
+00:16:02,720 --> 00:16:07,260
+second argument for a specific to spec a path but that's not yet no because we just did that
+
+160
+00:16:07,260 --> 00:16:13,820
+uh why would you mess color mess up sorting uh i have color equals auto and i combine it with
+
+161
+00:16:13,820 --> 00:16:20,640
+those sorting options in the past uh probably because my ls is already in the past my ls was
+
+162
+00:16:20,640 --> 00:16:28,380
+already mapped there we go color equals auto could that be a reason uh aliases are used when you're
+
+163
+00:16:28,380 --> 00:16:37,180
+executing interactively um i'm pretty sure they're used from scripts too yeah i have to go look i
+
+164
+00:16:37,180 --> 00:16:38,960
+I always go back and forth between that and functions.
+
+165
+00:16:38,960 --> 00:16:43,180
+Yeah, I didn't want to take any chances.
+
+166
+00:16:43,180 --> 00:16:45,180
+Command ls.
+
+167
+00:16:45,180 --> 00:16:47,500
+Yeah, I guess I could have done that.
+
+168
+00:16:47,500 --> 00:16:51,940
+I don't use that a lot, but I could have done that.
+
+169
+00:16:51,940 --> 00:16:54,920
+There's that one one.
+
+170
+00:16:54,920 --> 00:16:55,720
+I can remove this guy.
+
+171
+00:16:55,720 --> 00:16:56,420
+I don't need him anymore.
+
+172
+00:16:56,420 --> 00:16:57,960
+All right.
+
+173
+00:16:57,960 --> 00:17:00,360
+So any other questions about that?
+
+174
+00:17:00,360 --> 00:17:04,580
+Any other optimizations you guys can see?
+
+175
+00:17:05,240 --> 00:17:10,900
+So newest downloads just says if it's if you know last down is command one of your scripts
+
+176
+00:17:10,900 --> 00:17:15,400
+Here's a little video about how to add color. So you may have seen the other video. I just did about
+
+177
+00:17:15,400 --> 00:17:18,480
+how to do an MV last and
+
+178
+00:17:18,480 --> 00:17:24,760
+This is a fun video a fun little tool to pull in the last download and put it in your current directory or whatever you want
+
+179
+00:17:24,760 --> 00:17:26,420
+To name it whatever path
+
+180
+00:17:26,420 --> 00:17:28,420
+You can watch the video about that
+
+181
+00:17:28,420 --> 00:17:32,160
+But what I would like to do is actually have it print out color
+

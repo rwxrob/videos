@@ -1,0 +1,100 @@
+1
+00:00:00,000 --> 00:00:10,460
+Um, okay. Markdown. Markdown. Why not markup? This is going to seem backwards or upside down
+
+2
+00:00:10,460 --> 00:00:18,720
+because we're going to learn markdown before markup. And I just want to break down the way
+
+3
+00:00:18,720 --> 00:00:23,120
+that we're going to approach markdown in a single video upfront so you can decide if you're interested
+
+4
+00:00:23,120 --> 00:00:29,300
+in getting into this or not. If you're not, fine. But if you are, here's how. We're going to first
+
+5
+00:00:29,300 --> 00:00:34,540
+of all, understand the history and purpose of markdown, where it came from, what problem it
+
+6
+00:00:34,540 --> 00:00:40,560
+was solving, who made it, etc. Then we're going to learn a simplified standardized version of
+
+7
+00:00:40,560 --> 00:00:47,800
+markdown that will get quite interesting when we talk about where it came from and how hard it has
+
+8
+00:00:47,800 --> 00:00:53,520
+been to standardize. In fact, some would say it still hasn't been standardized. We will pick one
+
+9
+00:00:53,520 --> 00:00:59,180
+specific type of very customized markdown called GitHub-flavored markdown, and we'll talk about
+
+10
+00:00:59,180 --> 00:01:05,520
+why that one should be the one that you learn, uh, above all others, in my opinion. And then
+
+11
+00:01:05,520 --> 00:01:12,080
+we'll briefly touch on some terms you might hear, LaTeX and MathJax, and when to use them and why
+
+12
+00:01:12,080 --> 00:01:18,680
+you would care. Uh, we are not going to learn those technologies right now, but you, you'll know
+
+13
+00:01:18,680 --> 00:01:24,300
+when to use them and where to go use them. Some of you will have a very specific need for that.
+
+14
+00:01:24,800 --> 00:01:29,120
+and um which is you know fundamentally the reason that we're using get a flavor markdown
+
+15
+00:01:29,120 --> 00:01:33,680
+um at least one person is like wait aren't we already aren't we gonna learn pandoc
+
+16
+00:01:33,680 --> 00:01:39,440
+um well i guess we should say use pandoc should we do that
+
+17
+00:01:39,440 --> 00:01:49,360
+uh experiment uh with pandoc so pandoc is an amazing tool uh that helps you to leverage all
+
+18
+00:01:49,360 --> 00:01:56,980
+all these other things. We should probably also experiment with make docs, but we will not do
+
+19
+00:01:56,980 --> 00:02:02,900
+that. In fact, let's make that an extra. How about that? Experiment with make docs. You can't quite
+
+20
+00:02:02,900 --> 00:02:06,580
+experiment with make docs until you get a command line access, which you don't have yet. So I'm going
+
+21
+00:02:06,580 --> 00:02:10,720
+to get rid of that. Take it back. I take it all back. I'm so sorry. I forgot. You haven't learned
+
+22
+00:02:10,720 --> 00:02:16,720
+that. You haven't learned that. Pandoc is amazing. You haven't learned the terminal yet. So when you
+
+23
+00:02:16,720 --> 00:02:21,360
+learn the terminal, we can do all of those things and we can revisit that. We can come back and use
+
+24
+00:02:21,360 --> 00:02:26,580
+some of those cool technologies. Right now, we're going to be learning Markdown without any need
+
+25
+00:02:26,580 --> 00:02:32,180
+for anything special on your computer. Yeah. And let's talk about that now.
+

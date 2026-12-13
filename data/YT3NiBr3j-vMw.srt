@@ -1,0 +1,2600 @@
+1
+00:00:00,000 --> 00:00:08,100
+All right. Welcome to rwx.gg to rwxrob live. Today, I'm going to cover the basic markdown.
+
+2
+00:00:08,100 --> 00:00:13,100
+So it's a little bit of a boost to get you going on how to write markdown, specifically basic
+
+3
+00:00:13,100 --> 00:00:21,180
+markdown. We won't be going over, clapping your hands, we won't be going over how to make markdown
+
+4
+00:00:21,180 --> 00:00:26,620
+like in general. We're just going to, all the different markdowns, we're just going to dive
+
+5
+00:00:26,620 --> 00:00:33,340
+right into basic markdown. There is another video about all of the markdowns. What is markdown? Why
+
+6
+00:00:33,340 --> 00:00:39,780
+you should use it and why I think it's the most important, frankly, the most important language
+
+7
+00:00:39,780 --> 00:00:46,140
+you'll ever learn to write because it's the most sustainable long-term language to capture all of
+
+8
+00:00:46,140 --> 00:00:54,940
+your knowledge. And so, yeah, so that is a, that'll come. So today, for right now, we're just
+
+9
+00:00:54,940 --> 00:01:02,180
+going to do basic markdown what does that mean uh okay so goodbye fish for now uh cd back into
+
+10
+00:01:02,180 --> 00:01:14,600
+the readme directory uh so if you want to follow along uh rwx.gg slash lang slash md slash basic
+
+11
+00:01:14,600 --> 00:01:20,600
+uh there is a shortcut for that i don't remember right now um but that will get you to the to the
+
+12
+00:01:20,600 --> 00:01:26,060
+readme file, I'm going to be working in the terminal. So the content you'll see me using
+
+13
+00:01:26,060 --> 00:01:33,820
+is, you know, actual basic Markdown. It's actually Pandoc Markdown. That's why you see this YML
+
+14
+00:01:33,820 --> 00:01:40,800
+stuff up here. I'll cover that in a different video. And I'm using a couple little conveniences
+
+15
+00:01:40,800 --> 00:01:46,540
+of Pandoc, such as links that don't need, you know, actual links in them or something like that.
+
+16
+00:01:46,540 --> 00:01:50,740
+But as you can see, right off the bat, Markdown is readable.
+
+17
+00:01:50,740 --> 00:01:52,420
+It's readable as text.
+
+18
+00:01:52,420 --> 00:01:54,400
+You're like, well, what's going on with these ones and everything?
+
+19
+00:01:54,400 --> 00:01:55,580
+Well, never fear.
+
+20
+00:01:55,580 --> 00:01:56,840
+We're going to cover all of that.
+
+21
+00:01:56,840 --> 00:02:00,280
+And I'll justify why I think you should do it that way.
+
+22
+00:02:00,280 --> 00:02:01,460
+All right.
+
+23
+00:02:01,460 --> 00:02:03,220
+So let's scroll down.
+
+24
+00:02:03,220 --> 00:02:06,780
+First of all, when you write Markdown, everything is a block.
+
+25
+00:02:06,780 --> 00:02:13,880
+And so just remember that pretty much everything we talk about that's block-ish, paragraphs
+
+26
+00:02:13,880 --> 00:02:14,900
+and things like that.
+
+27
+00:02:15,620 --> 00:02:21,420
+You always have to have a blank line between and I'm mentioning this now because I've taught this before and people
+
+28
+00:02:21,420 --> 00:02:24,760
+forget this and they cram everything together like this and
+
+29
+00:02:24,760 --> 00:02:29,800
+No, just no, it doesn't work. My syntax hider doesn't like it all that stuff. All right
+
+30
+00:02:29,800 --> 00:02:35,440
+By the way, we'll talk about how to get your vim to show these really pretty colors
+
+31
+00:02:35,440 --> 00:02:38,580
+I made a I extended the vim pendog plugin
+
+32
+00:02:38,580 --> 00:02:41,880
+So that actually does things like smart quotes and stuff like that
+
+33
+00:02:41,880 --> 00:02:45,180
+I'll talk about that in a separate boost for you to use that
+
+34
+00:02:45,620 --> 00:02:55,620
+okay so paragraphs uh so just use original no do not under any circumstances use the original mark
+
+35
+00:02:55,620 --> 00:03:01,700
+sound that john gruber described uh that is bad advice that is really bad advice and i'm glad
+
+36
+00:03:01,700 --> 00:03:07,540
+somebody out there had the guts to say that uh there are so many things wrong with the original
+
+37
+00:03:07,540 --> 00:03:13,780
+markdown that it would take me a full hour just to document all of the problems with the original
+
+38
+00:03:13,780 --> 00:03:20,660
+markdown by the way if you actually want to look up all of those problems go read go search for
+
+39
+00:03:20,660 --> 00:03:28,260
+something called um github and git lab are not standard markdown okay so this is i'm glad you
+
+40
+00:03:28,260 --> 00:03:35,300
+guys are bringing this up because these are really really common misconceptions so for example um
+
+41
+00:03:35,300 --> 00:03:40,580
+let's so first of all if you want to read about why that is you can of course read this material
+
+42
+00:03:40,580 --> 00:03:44,980
+I'll talk about it. And I've actually tried to put little callouts every time there's a specific
+
+43
+00:03:44,980 --> 00:03:50,540
+question about that and there's an FAQ at the bottom. But the fundamental reason that you want
+
+44
+00:03:50,540 --> 00:03:59,440
+to use basic markdown is because, two reasons really, you want to eliminate the possible
+
+45
+00:03:59,440 --> 00:04:06,040
+problems that exist in the basic markdown and every other flavor of markdown that has come up
+
+46
+00:04:06,040 --> 00:04:07,540
+since then, including GitHub.
+
+47
+00:04:07,540 --> 00:04:10,960
+GitHub has, in many ways, destroyed Markdown
+
+48
+00:04:10,960 --> 00:04:12,880
+by adding things that suck.
+
+49
+00:04:12,880 --> 00:04:17,380
+And making changes, particularly the underscores.
+
+50
+00:04:17,380 --> 00:04:18,240
+There's a couple of things they did
+
+51
+00:04:18,240 --> 00:04:21,040
+that were really valuable that we'll go forward and show you.
+
+52
+00:04:21,040 --> 00:04:25,640
+And the second reason that you want to use a basic Markdown
+
+53
+00:04:25,640 --> 00:04:28,700
+is for compatibility and consistency.
+
+54
+00:04:28,700 --> 00:04:31,560
+And I cannot stress this enough.
+
+55
+00:04:31,560 --> 00:04:35,080
+If you try to go search for, I mean, the first hit
+
+56
+00:04:35,080 --> 00:04:37,320
+that'll come up from any common markdown
+
+57
+00:04:37,320 --> 00:04:40,640
+or markdown tutorial will be full of,
+
+58
+00:04:40,640 --> 00:04:41,820
+well, you can do it this way or this way
+
+59
+00:04:41,820 --> 00:04:43,920
+or this way or this way or this way or this way.
+
+60
+00:04:43,920 --> 00:04:45,780
+Don't do that.
+
+61
+00:04:45,780 --> 00:04:47,660
+Just don't, don't do that.
+
+62
+00:04:47,660 --> 00:04:49,520
+You'll get so much cognitive overhead.
+
+63
+00:04:49,520 --> 00:04:51,220
+You'll never remember it right.
+
+64
+00:04:51,220 --> 00:04:52,400
+You'll end up doing something
+
+65
+00:04:52,400 --> 00:04:55,140
+that you think is supported everywhere and it's not.
+
+66
+00:04:55,140 --> 00:04:56,720
+And you'll get surprised
+
+67
+00:04:56,720 --> 00:04:57,960
+'cause Discord won't do it that way
+
+68
+00:04:57,960 --> 00:04:59,780
+or 'cause Reddit does it in a different way
+
+69
+00:04:59,780 --> 00:05:01,120
+or because I'm telling you,
+
+70
+00:05:01,120 --> 00:05:04,500
+I've been writing in markdown for more than eight years
+
+71
+00:05:04,500 --> 00:05:07,540
+And the experience that I've had over that time,
+
+72
+00:05:07,540 --> 00:05:10,860
+finding all of the incompatibilities and inconsistencies
+
+73
+00:05:10,860 --> 00:05:13,140
+have caused me to make this guide
+
+74
+00:05:13,140 --> 00:05:16,340
+because this is the least amount of cognitive overhead,
+
+75
+00:05:16,340 --> 00:05:18,700
+the least amount of trouble you have to go through,
+
+76
+00:05:18,700 --> 00:05:21,200
+and it has the most consistency.
+
+77
+00:05:21,200 --> 00:05:22,760
+And I'm going to make a case for consistency
+
+78
+00:05:22,760 --> 00:05:23,680
+before I get into this.
+
+79
+00:05:23,680 --> 00:05:25,840
+I'll be repeating references to this stuff later
+
+80
+00:05:25,840 --> 00:05:27,680
+throughout the whole syntax thing.
+
+81
+00:05:27,680 --> 00:05:29,840
+But you want consistency.
+
+82
+00:05:29,840 --> 00:05:31,940
+So the original markdown allowed you
+
+83
+00:05:31,940 --> 00:05:40,580
+to literally display a horizontal rule using any number of infinite styles. Don't do that. Settle on
+
+84
+00:05:40,580 --> 00:05:47,520
+one. If maybe you don't like my four dashes, fine. Whatever you do, settle on one. Why? Because then
+
+85
+00:05:47,520 --> 00:05:51,560
+when you shell script it, for example, like this, for example, there's like two different ways to
+
+86
+00:05:51,560 --> 00:05:58,280
+do headers. But if you actually did it decently, you can actually grip all the headers out of your
+
+87
+00:05:58,280 --> 00:06:04,080
+page by just doing a simple grep like that. See all those headers? There's all the headers.
+
+88
+00:06:04,080 --> 00:06:11,280
+All right. Now, if I had used ATX headers, which we'll talk about later, I couldn't do that. Why?
+
+89
+00:06:11,280 --> 00:06:17,740
+Because it's inconsistent. You don't want 10 ways to do a header. You don't want an infinite number
+
+90
+00:06:17,740 --> 00:06:22,340
+of ways to do a code block. And not just so that you can find them through your code so that your
+
+91
+00:06:22,340 --> 00:06:27,380
+code gets simpler, so other people can code to it. And if you're interested in that, I'm actually
+
+92
+00:06:27,380 --> 00:06:36,260
+making, I'm actually writing a Peg Pandoc Lite parser using pest.rs in Rust. And if you want to
+
+93
+00:06:36,260 --> 00:06:44,060
+watch that, I'll be doing that on stream. And I am codifying Pandoc Lite, which is basic markdown
+
+94
+00:06:44,060 --> 00:06:50,740
+plus a little bit more. I cannot advocate for you to use this more because it's so important.
+
+95
+00:06:50,740 --> 00:06:56,960
+All right. So here we go. We're going to go ahead and show you why. I'll be talking about
+
+96
+00:06:56,960 --> 00:07:01,680
+consistency as we go through, but I just really want to make, there are lots and lots of Markdown
+
+97
+00:07:01,680 --> 00:07:07,120
+editors. We will not be talking on Markdown editors today. The only Markdown editor I
+
+98
+00:07:07,120 --> 00:07:13,980
+officially recommend is Vim with, but there are a lot of other editors out there. Any of the
+
+99
+00:07:13,980 --> 00:07:19,120
+editors, by the way, that are out there, almost all of them will support basic Markdown. So you
+
+100
+00:07:19,120 --> 00:07:23,940
+just have to, but that also lets you do other things. So for example, one of the most deadly
+
+101
+00:07:23,940 --> 00:07:30,440
+things that a markdown editor will do is do auto numbering of ordered lists. And we're going to get
+
+102
+00:07:30,440 --> 00:07:35,020
+to that. Don't do it because then when somebody else goes to edit your document, they're going to
+
+103
+00:07:35,020 --> 00:07:40,400
+have the horrible task of renumbering that list rather than just renumbering it automatically.
+
+104
+00:07:40,400 --> 00:07:45,700
+Okay, so let's keep going. So I'm going to jump back here, but I think it's, I'm glad you guys
+
+105
+00:07:45,700 --> 00:07:50,180
+asked those questions because so many people think, oh, this is easy. No problem here. And there's
+
+106
+00:07:50,180 --> 00:07:54,420
+actually a lot of problems and you know what you might not think it's a big deal but anybody who's
+
+107
+00:07:54,420 --> 00:07:59,600
+been watching me on my over the over the shoulder streams like you know will notice that i spend a
+
+108
+00:07:59,600 --> 00:08:04,280
+significant amount of time editing markdown and if you do not have a consistent you're going to end
+
+109
+00:08:04,280 --> 00:08:09,260
+up with thousands and thousands of lines of knowledge source over time in a knowledge base
+
+110
+00:08:09,260 --> 00:08:15,440
+and if you do not arrive at a consistent format early on in the process you will want to shoot
+
+111
+00:08:15,440 --> 00:08:20,800
+yourself later. So I'm just, I've gone through the experience on this so much. I cannot tell you
+
+112
+00:08:20,800 --> 00:08:27,440
+how, how strongly I feel about this. Okay. So, and let's keep going. Type 4 is awesome.
+
+113
+00:08:27,440 --> 00:08:31,380
+We'll talk about the tools. We're not going to, we're not going to talk about tools here. And by
+
+114
+00:08:31,380 --> 00:08:36,320
+the way, I noticed that a lot of you are like jumping for the tool. Where's the tool? Where's
+
+115
+00:08:36,320 --> 00:08:43,080
+the tool? Tools are what got us into this mess. Okay. So don't think about your knowledge as,
+
+116
+00:08:43,560 --> 00:08:49,740
+what tools are out there. Think of the knowledge based on what is the most sustainable format and
+
+117
+00:08:49,740 --> 00:08:54,780
+what is the most sustainable syntax for my knowledge, and then start looking for tools.
+
+118
+00:08:54,780 --> 00:09:00,200
+Don't go looking for the tools first. That's what got us into this internet problem in the first
+
+119
+00:09:00,200 --> 00:09:06,540
+place. That's what caused the browser wars of the 90s because somebody decided to extend HTML and do
+
+120
+00:09:06,540 --> 00:09:11,520
+it a different way, the same way we see people extending Markdown. Just agree on a format.
+
+121
+00:09:11,860 --> 00:09:17,360
+Your best editor right now is Notepad, for God's sake, if you're on Windows.
+
+122
+00:09:17,360 --> 00:09:20,240
+Stick with something simple for now.
+
+123
+00:09:20,240 --> 00:09:21,700
+Do not trust the tools.
+
+124
+00:09:21,700 --> 00:09:22,820
+Learn the format.
+
+125
+00:09:22,820 --> 00:09:26,040
+This is the most important language you're ever going to learn, so learn it now.
+
+126
+00:09:26,040 --> 00:09:29,560
+And it takes only about 20 minutes if you don't have Mr. Rob ranting in front of you.
+
+127
+00:09:29,560 --> 00:09:32,340
+It really only takes about 20 minutes.
+
+128
+00:09:32,340 --> 00:09:35,400
+Yeah, use Nano, use FIM, use whatever.
+
+129
+00:09:35,400 --> 00:09:38,560
+Just don't think about editors right now.
+
+130
+00:09:38,560 --> 00:09:41,880
+I promise you we'll cover editors, but I want to make sure you get the format down first.
+
+131
+00:09:41,880 --> 00:09:43,560
+All right, so let's do this.
+
+132
+00:09:43,560 --> 00:09:51,680
+Let's open up, let's see, lang, I got rid of it, md, so rdbx.gg slash lang slash md if you
+
+133
+00:09:51,680 --> 00:09:55,640
+want to go follow along, and then I'll be opening the readme.md file.
+
+134
+00:09:55,640 --> 00:10:01,560
+Okay, so first things first, markdown, paragraphs, I have to kind of regroup here.
+
+135
+00:10:01,560 --> 00:10:02,980
+Oops, I opened the wrong one.
+
+136
+00:10:02,980 --> 00:10:06,260
+So that's the main, that's the one about markdown in general.
+
+137
+00:10:07,200 --> 00:10:13,920
+basic is one of three markdowns that I document on here. Basic, Common, and Pandoc Light.
+
+138
+00:10:13,920 --> 00:10:20,080
+There's Pandoc Light, and there's Pandoc Full, and I'll probably refer to Pandoc Full for the
+
+139
+00:10:20,080 --> 00:10:27,680
+editors out there. Ed is a great editor. You can use Ed to make markdown if you want. So Lang, MD,
+
+140
+00:10:27,680 --> 00:10:33,280
+and then Basic. Okay, so people laugh about Ed. It's actually a very valid editor for pen testing
+
+141
+00:10:33,280 --> 00:10:38,500
+right now still when you don't have a vi full terminal so anyway paragraphs paragraphs a
+
+142
+00:10:38,500 --> 00:10:43,640
+paragraph is just a long big long single line of text followed by a blank uh to move around the
+
+143
+00:10:43,640 --> 00:10:48,480
+paragraphs you just have to copy so this is why i have to tell you something this is one that i
+
+144
+00:10:48,480 --> 00:10:54,460
+actually changed on i was writing in markdown and you know way probably 10 years ago when it first
+
+145
+00:10:54,460 --> 00:11:01,480
+came out um and uh back then i would have done this you guys know what this is right so back in
+
+146
+00:11:01,480 --> 00:11:04,920
+the old days, this is what I would have done. See this? See how all the lines are wrapped? They're
+
+147
+00:11:04,920 --> 00:11:09,300
+all on an individual line. Well, what happens when you start using a pane? Ooh, you see what just
+
+148
+00:11:09,300 --> 00:11:16,760
+happened there? Not pretty, right? Not pretty. So if I, so the modern way to do this, all editors,
+
+149
+00:11:16,760 --> 00:11:24,760
+all modern editors will, you know, they are, don't have any problem making it into one big long line.
+
+150
+00:11:24,760 --> 00:11:29,660
+I'm using capital J to join all those. And I mean, I could have done it another way, but so then you
+
+151
+00:11:29,660 --> 00:11:35,420
+get wrapping that works. Okay. So just use a big, long blank line. And not only that, but watch how
+
+152
+00:11:35,420 --> 00:11:40,740
+easy it is to move stuff around, right? I don't have to do section selects. I can just DD on VI.
+
+153
+00:11:40,740 --> 00:11:48,260
+It's just so much easier. So make your paragraphs one big line and then, uh, put, you know, of course
+
+154
+00:11:48,260 --> 00:11:53,060
+the blank spaces around there. All right. Um, uh, it's funny. Long-time advocate for 80 character
+
+155
+00:11:53,060 --> 00:11:56,520
+lines. Linus Horwald's actually changed his mind on that. You can follow the link on that. That was
+
+156
+00:11:56,520 --> 00:12:01,320
+relatively recently this like within the last week or two yeah so it's pretty interesting he's
+
+157
+00:12:01,320 --> 00:12:06,180
+like no it's modern terminals you can use a lot more uh so here's i wrote a little example of
+
+158
+00:12:06,180 --> 00:12:11,100
+wrapping here just to show you what i just showed you already uh okay so formatting you probably
+
+159
+00:12:11,100 --> 00:12:21,200
+already saw this but um so one star for italics okay two stars for bold three stars for bold
+
+160
+00:12:21,200 --> 00:12:26,940
+italics. That's it. Now, you guys will probably know you can use underscores and all kinds of
+
+161
+00:12:26,940 --> 00:12:35,160
+stuff. Don't use underscores. I cannot emphasize enough how screwed up underscores will be because
+
+162
+00:12:35,160 --> 00:12:40,580
+you'll go to emphasize something and it will have an underscore in the title somewhere and it will
+
+163
+00:12:40,580 --> 00:12:48,460
+screw it up. All right. It's very rare to have a star in something. So it's and this is actually
+
+164
+00:12:48,460 --> 00:12:54,700
+such a big problem that GitHub decided to change the behavior of underscores in one particular
+
+165
+00:12:54,700 --> 00:12:59,100
+case if it doesn't have spaces around it, which is not markdown. That's not the standard. So
+
+166
+00:12:59,100 --> 00:13:02,460
+there's like so many different implementations of it because underscores are so problematic.
+
+167
+00:13:02,460 --> 00:13:08,140
+Just drop them completely. There's no formatting tool that needs them or requires them.
+
+168
+00:13:08,140 --> 00:13:14,940
+So just use the star. Yeah, but Discord does. Yes. So that's another example.
+
+169
+00:13:15,740 --> 00:13:21,900
+okay so we have the three so just one two and three stars not hard to remember right uh easy
+
+170
+00:13:21,900 --> 00:13:29,740
+to find and again because these stars are in side of of paragraphs and stuff you don't have a risk
+
+171
+00:13:29,740 --> 00:13:34,940
+of mixing them up with with um list items which we'll talk about in a bit people ask well what's
+
+172
+00:13:34,940 --> 00:13:40,460
+up with the stars for line items too okay back ticks back ticks for monospaced uh sometimes
+
+173
+00:13:40,460 --> 00:13:45,820
+called code or preformatted. This is really cool. When it gets implemented, it actually shows you
+
+174
+00:13:45,820 --> 00:13:50,260
+what it, what it, in HTML. Another thing that's really great about Pandoc, about basic markdown
+
+175
+00:13:50,260 --> 00:13:56,760
+and Pandoc is that it doesn't depend on HTML. Okay. So what about underscores? There is me big
+
+176
+00:13:56,760 --> 00:14:01,360
+talk about underscores. I'm going to skip that. Headings. Okay. This is one of those cases where
+
+177
+00:14:01,360 --> 00:14:06,320
+you have two options. I showed that already, but just use one hashtag for level one, two for level
+
+178
+00:14:06,320 --> 00:14:13,020
+to, and so on. Really think about how you're managing your knowledge if you have more than
+
+179
+00:14:13,020 --> 00:14:18,540
+three or four level of heading. Usually, if you've got a document with that many headers,
+
+180
+00:14:18,540 --> 00:14:25,920
+in my opinion, you should be breaking that down and factoring it into separate knowledge nodes
+
+181
+00:14:25,920 --> 00:14:31,960
+that are of a more finite size so they can be aggregated later. That's a part of a much larger
+
+182
+00:14:31,960 --> 00:14:37,080
+discussion about the Read Me World exchange. I won't get into it here, but almost always,
+
+183
+00:14:37,080 --> 00:14:42,840
+if you have more than three or four headers, you have too much stuff in a single thing.
+
+184
+00:14:42,840 --> 00:14:48,200
+I also, this is something we're going to get to later. I'm going to show you how I don't believe
+
+185
+00:14:48,200 --> 00:14:57,000
+in using more than a... Okay, so this is hard to explain. There should only be one level one
+
+186
+00:14:57,000 --> 00:15:01,080
+header in any document and that's an SEO thing. People violate that all the time,
+
+187
+00:15:01,080 --> 00:15:06,960
+But just if you do that, if you do that one thing that will force you to, you know, keep your
+
+188
+00:15:06,960 --> 00:15:13,140
+knowledge concise and factored properly so that you don't have this big, massive document.
+
+189
+00:15:13,140 --> 00:15:17,840
+I mean, unless you want a big, massive document, think about factoring your knowledge out into
+
+190
+00:15:17,840 --> 00:15:22,860
+smaller pieces is that you can later patch them together in whatever way you want. You can
+
+191
+00:15:22,860 --> 00:15:26,600
+aggregate them just like source code. And you don't, you know, so if you want a book with certain
+
+192
+00:15:26,600 --> 00:15:33,420
+chapters, you can do that. If you decide on one massive document that has particular titles and
+
+193
+00:15:33,420 --> 00:15:39,640
+stuff like that, then you can't break it up. So let me just say that. So here we go. There's a
+
+194
+00:15:39,640 --> 00:15:44,920
+little, this is a little sneak peek here. These things are Pandoc callouts, which I will not talk
+
+195
+00:15:44,920 --> 00:15:51,140
+about right now, but as we keep going forward, they're pretty dang cool. Links and hyperlinks.
+
+196
+00:15:51,520 --> 00:15:54,120
+Okay, so there's three forms of links and hyperlinks.
+
+197
+00:15:54,120 --> 00:15:56,260
+I kind of categorize them.
+
+198
+00:15:56,260 --> 00:15:58,400
+You have words, you have URLs, and you have images.
+
+199
+00:15:58,400 --> 00:15:59,880
+So words.
+
+200
+00:15:59,880 --> 00:16:01,860
+Hyperlinking words is pretty easy.
+
+201
+00:16:01,860 --> 00:16:05,880
+All you do is you just wrap the words in like this in brackets.
+
+202
+00:16:05,880 --> 00:16:12,020
+And with an immediate parenthesis pair, you put the link inside.
+
+203
+00:16:12,020 --> 00:16:14,760
+And that's just an HTTP web link.
+
+204
+00:16:14,760 --> 00:16:17,300
+It can be a local link as it is here.
+
+205
+00:16:17,300 --> 00:16:19,300
+It can be a long link like it is here.
+
+206
+00:16:19,300 --> 00:16:20,780
+You get the point.
+
+207
+00:16:21,520 --> 00:16:28,520
+automated, auto-linked URLs. Okay. So auto-linked URLs, according to the original markdown
+
+208
+00:16:28,520 --> 00:16:32,980
+specification, which you can't even call a specification. John Gruber wouldn't even get
+
+209
+00:16:32,980 --> 00:16:38,120
+involved in the specification because he's like, guys, you guys are freaking out. So angle brackets
+
+210
+00:16:38,120 --> 00:16:44,060
+and otherwise known as, you know, less than or greater than around full URLs or anything you
+
+211
+00:16:44,060 --> 00:16:49,860
+want linked. Never omit the angle brackets. I don't care if GitLab says or GitHub says you can
+
+212
+00:16:49,860 --> 00:16:55,360
+omit them, never omit the angle brackets. Just don't because there's so many things that don't
+
+213
+00:16:55,360 --> 00:17:00,580
+support them. Plus, there are situations where you want to link like a mail to or a phone or
+
+214
+00:17:00,580 --> 00:17:05,240
+something like that. And those things have to have angle brackets anyway. Just put angle brackets
+
+215
+00:17:05,240 --> 00:17:09,700
+around it. Your syntax highlighter will be happy. Everybody will be happy. You won't ever be
+
+216
+00:17:09,700 --> 00:17:17,900
+disappointed. Okay. Those are called pointy boys. Is that what you call them? Angle brackets was a
+
+217
+00:17:17,900 --> 00:17:23,180
+one for me. I learned that about two years ago. Okay. So images, we're getting to image links,
+
+218
+00:17:23,180 --> 00:17:28,780
+by the way, image links are the most complicated thing in all of basic markdown. This is a,
+
+219
+00:17:28,780 --> 00:17:35,820
+this is an image. So an image is a link just, you know, surround the, except for having link text
+
+220
+00:17:35,820 --> 00:17:40,620
+here. In fact, you can test this. If you take, if you remove the, if you remove the exclamation
+
+221
+00:17:40,620 --> 00:17:45,900
+point at the front, you can check your links to see if they work because the text that is in here
+
+222
+00:17:46,540 --> 00:17:52,300
+will actually also, if you click on it, it will link to the picture and the picture will open up.
+
+223
+00:17:52,300 --> 00:17:57,100
+So if you were going to link to a picture, you could do that. But if you put the exclamation
+
+224
+00:17:57,100 --> 00:18:02,620
+point in front that says embed it, which makes it instead of making it a link to the thing,
+
+225
+00:18:02,620 --> 00:18:07,580
+it actually includes the picture right there. I'm trying really hard to avoid HTML terminology
+
+226
+00:18:07,580 --> 00:18:11,180
+because one of the best things about basic markdown and pound doc markdown
+
+227
+00:18:11,180 --> 00:18:17,900
+is that it is not web specific and i i cannot emphasize that enough you can actually write an
+
+228
+00:18:17,900 --> 00:18:23,820
+entire textbook that's using markdown and these links and image embeds and stuff will be rendered
+
+229
+00:18:23,820 --> 00:18:30,620
+in latex or whatever rather than html so the the wise people on the part on the pandoc project
+
+230
+00:18:30,620 --> 00:18:38,380
+decided to remove the html centric nature and focus of the original markdown which was a pearl
+
+231
+00:18:38,380 --> 00:18:44,700
+script to you know convert this into html and in in order to make pandoc which is you know the
+
+232
+00:18:44,700 --> 00:18:51,100
+world's most universal document converter and so basic markdown and pandoc light markdown and all
+
+233
+00:18:51,100 --> 00:18:56,860
+the panda markdown are are not html dependent okay so back here we go so here's actually one
+
+234
+00:18:56,860 --> 00:19:01,420
+that's referencing an image as you notice here i left out the content of the stuff between the
+
+235
+00:19:01,420 --> 00:19:07,740
+brackets uh that's because this image doesn't have particular significance so i don't it doesn't need
+
+236
+00:19:07,740 --> 00:19:14,700
+alt text if you know anything about about html but anything really alt text is the text that appears
+
+237
+00:19:14,700 --> 00:19:20,700
+when you hover over the picture or directly underneath the picture if it's a figure and it
+
+238
+00:19:20,700 --> 00:19:24,700
+will you know give an explanation about what that is if you're using a text-based browser or if
+
+239
+00:19:24,700 --> 00:19:30,460
+you're blind and you need you know you want read it to you what that thing is never omit your alt
+
+240
+00:19:30,460 --> 00:19:36,860
+text unless it is truly an image that has no bearing on the content value uh it's really
+
+241
+00:19:36,860 --> 00:19:42,780
+important that you do that for accessibility. If you don't you know you're a bad person because
+
+242
+00:19:42,780 --> 00:19:47,020
+you're making content that can't be viewed by people who have visual handicaps and that's just
+
+243
+00:19:47,020 --> 00:19:53,980
+not cool. So you might even get sued for it like Pizza Hut. So here we go. If you want to actually
+
+244
+00:19:53,980 --> 00:19:59,100
+link one of these things and you can see that this is a link if you break it up into its pieces.
+
+245
+00:20:01,340 --> 00:20:08,700
+so here we go we have images are just links with an exclamation point in front yes so and linked
+
+246
+00:20:08,700 --> 00:20:15,340
+images are just images with links around them so i know it's hard to see as i said this is the most
+
+247
+00:20:15,340 --> 00:20:21,020
+complicated syntax you'll ever see in basic markdown it has a bracket you can actually see
+
+248
+00:20:21,020 --> 00:20:27,100
+here if i help out a little bit you can see that this stuff inside of here is just an image
+
+249
+00:20:27,100 --> 00:20:33,420
+right? But the image is surrounded by a link, okay? And that makes you have a link. Now, in this
+
+250
+00:20:33,420 --> 00:20:38,380
+particular case, here's the one you should probably look at. This is an actual example of it. This is
+
+251
+00:20:38,380 --> 00:20:44,140
+me using a link. And then I also have put an attribute, which is a Pandoc thing, which is one
+
+252
+00:20:44,140 --> 00:20:50,060
+of the most amazing things that Pandoc introduced. It's now a submission for the Common Mark Standards.
+
+253
+00:20:50,060 --> 00:20:54,940
+Thank God, it's so cool. We'll talk about that during Pandoc Lite. If you want to see what
+
+254
+00:20:54,940 --> 00:20:57,020
+what these call-outs are and these attributes are,
+
+255
+00:20:57,020 --> 00:20:59,220
+those are two of the very specific things
+
+256
+00:20:59,220 --> 00:21:02,180
+in Pandog Lite that I'll talk about in a separate video.
+
+257
+00:21:02,180 --> 00:21:05,580
+All right, so here we have another list.
+
+258
+00:21:05,580 --> 00:21:08,840
+Okay, so list in general, save yourself some time.
+
+259
+00:21:08,840 --> 00:21:12,040
+What's the image about the image size?
+
+260
+00:21:12,040 --> 00:21:13,260
+Image size is inferred.
+
+261
+00:21:13,260 --> 00:21:18,140
+This is, there's no way to put the image size in there.
+
+262
+00:21:18,140 --> 00:21:20,960
+If you want to put the image size in there and you care,
+
+263
+00:21:20,960 --> 00:21:25,220
+First of all, image size is a very HTML specific thing.
+
+264
+00:21:25,220 --> 00:21:28,680
+If you do want to provide the size for the images,
+
+265
+00:21:28,680 --> 00:21:32,480
+you can do it with Pandoc Lite and Pandoc Full Markdown
+
+266
+00:21:32,480 --> 00:21:34,400
+by adding an attribute.
+
+267
+00:21:34,400 --> 00:21:37,040
+So you can add an attribute that specifies the size
+
+268
+00:21:37,040 --> 00:21:38,520
+if you wish to do so.
+
+269
+00:21:38,520 --> 00:21:39,320
+So that's a good question.
+
+270
+00:21:39,320 --> 00:21:40,160
+I'm glad you asked that.
+
+271
+00:21:40,160 --> 00:21:44,380
+But that is not this properly escape entities.
+
+272
+00:21:44,380 --> 00:21:44,760
+Yes.
+
+273
+00:21:44,760 --> 00:21:48,560
+In fact, we're jumping ahead again with Pandoc Lite.
+
+274
+00:21:49,080 --> 00:21:51,520
+You can escape anything with a backtick.
+
+275
+00:21:51,520 --> 00:21:54,820
+And in fact, everything that needs to be escaped with a backtick,
+
+276
+00:21:54,820 --> 00:21:55,800
+Pandoc adds that.
+
+277
+00:21:55,800 --> 00:21:58,620
+Pandoc and CommonMark both standardized on that
+
+278
+00:21:58,620 --> 00:22:01,660
+because it is a disastrous fail in Markdown
+
+279
+00:22:01,660 --> 00:22:05,060
+because it's not standardized about how you escape things, right?
+
+280
+00:22:05,060 --> 00:22:09,820
+And you can always put HTML into a Markdown file,
+
+281
+00:22:09,820 --> 00:22:12,460
+but you never, ever, ever should.
+
+282
+00:22:12,460 --> 00:22:15,800
+In fact, doing so is such a bad idea.
+
+283
+00:22:16,320 --> 00:22:23,900
+You almost always do not need to put HTML inside of your Markdown file, particularly styles.
+
+284
+00:22:23,900 --> 00:22:30,580
+Styles have no business being anywhere inside a Markdown file because they can easily be linked in and be in a separate file.
+
+285
+00:22:30,580 --> 00:22:37,260
+There is an edge case where you might want to embed view components or something like that.
+
+286
+00:22:37,260 --> 00:22:44,140
+But I'm going to make a strong case for separating your applications, your web applications, which are awesome, from your knowledge.
+
+287
+00:22:44,140 --> 00:22:49,160
+If you start integrating your knowledge and your applications, you end up with JSX, which
+
+288
+00:22:49,160 --> 00:22:51,180
+is a horrible disaster.
+
+289
+00:22:51,180 --> 00:22:53,920
+It's ruined our World Wide Web.
+
+290
+00:22:53,920 --> 00:22:58,180
+And in fact, there's all kinds of people on big sites, Wired Magazine, everything that
+
+291
+00:22:58,180 --> 00:23:01,860
+are now writing about, well, maybe React's not as good as we should have thought for
+
+292
+00:23:01,860 --> 00:23:04,540
+the web, you know, despite all of the problems.
+
+293
+00:23:04,540 --> 00:23:05,320
+They're like, they're starting.
+
+294
+00:23:05,320 --> 00:23:09,040
+It's funny because it's the same kind of tone that these people are writing about who started
+
+295
+00:23:09,040 --> 00:23:11,920
+to question CoffeeScript before it got completely abandoned.
+
+296
+00:23:12,320 --> 00:23:19,800
+So what's happening is when people put HTML inside of their knowledge, they permanently marry the
+
+297
+00:23:19,800 --> 00:23:29,600
+knowledge to HTML forever. And JSX and React is even worse because, you know, it's worse because
+
+298
+00:23:29,600 --> 00:23:33,580
+you cannot separate the knowledge from the application anymore. And now you're forever
+
+299
+00:23:33,580 --> 00:23:38,540
+dependent on a particular technology. And we know about web technologies, how long they live, right?
+
+300
+00:23:38,540 --> 00:23:45,160
+So what I'm trying to tell you is the best part about basic markdown and Pandoc markdown
+
+301
+00:23:45,160 --> 00:23:50,320
+is that it is not specifically tied to any rendering format.
+
+302
+00:23:50,320 --> 00:23:55,000
+And it's so important that you think about your knowledge that way because you don't
+
+303
+00:23:55,000 --> 00:23:58,480
+want to create a knowledge base that's specific.
+
+304
+00:23:58,480 --> 00:23:59,900
+I mean, think about Gutenberg project.
+
+305
+00:23:59,900 --> 00:24:01,160
+What if it had done the same thing?
+
+306
+00:24:01,160 --> 00:24:02,720
+You don't want those dependencies.
+
+307
+00:24:02,720 --> 00:24:05,560
+You want to stay as independent as possible.
+
+308
+00:24:05,780 --> 00:24:10,600
+However, if you know, I've done this before, particularly in education, if you know that
+
+309
+00:24:10,600 --> 00:24:16,300
+your markdown is going to be okay to have an HTML component in it because it's going
+
+310
+00:24:16,300 --> 00:24:18,060
+to be, you know, maybe there's a view component.
+
+311
+00:24:18,060 --> 00:24:19,400
+This is why I love you, by the way.
+
+312
+00:24:19,400 --> 00:24:21,360
+The reason I love you so much is because it's progressive.
+
+313
+00:24:21,360 --> 00:24:29,180
+So I can add a component to my markdown page that is not dependent on, you know, the content
+
+314
+00:24:29,180 --> 00:24:31,180
+is not dependent on the little widget, right?
+
+315
+00:24:31,180 --> 00:24:32,480
+The widget is an extra.
+
+316
+00:24:32,480 --> 00:24:33,400
+It's an extra.
+
+317
+00:24:33,400 --> 00:24:37,640
+There's like a picture of the table or there, for example, maybe I have a table full of values,
+
+318
+00:24:37,640 --> 00:24:42,680
+right? And so I progressively add on a view press widget or even a straight up JavaScript widget.
+
+319
+00:24:42,680 --> 00:24:48,280
+And I can even write the HTML in Markdown because that's allowed, but everybody knows that won't be
+
+320
+00:24:48,280 --> 00:24:52,840
+rendered when it goes to a textbook and it won't be rendered when it goes over here to a PDF,
+
+321
+00:24:52,840 --> 00:24:59,640
+but it will allow some interactivity in the HTML rendering of it that does not affect the content.
+
+322
+00:24:59,640 --> 00:25:04,360
+and that's really important and when you even when you look at images you should never depend
+
+323
+00:25:04,360 --> 00:25:08,520
+on an image for the full communication if you can help it because you have people that are going to
+
+324
+00:25:08,520 --> 00:25:13,800
+be consuming your content who cannot read because they can't i mean they can't look at your images
+
+325
+00:25:13,800 --> 00:25:17,880
+so you know think about your knowledge that you're putting out there and i'm i know i'm kind of
+
+326
+00:25:17,880 --> 00:25:24,360
+triggered on this topic because i feel so strongly about it we are ruining our world wide web with
+
+327
+00:25:24,360 --> 00:25:29,400
+stuff that people cannot consume because we're not thinking about all the possible ways that
+
+328
+00:25:29,400 --> 00:25:34,200
+that content might be consumed in the future. And so let me keep going. So list, you know,
+
+329
+00:25:34,200 --> 00:25:41,960
+put a thumbtack in that little rant and let's go more forward. So lists. All right. So lists,
+
+330
+00:25:41,960 --> 00:25:51,240
+let's look at lists here. So again, consistency. So what do we got with consistency about lists?
+
+331
+00:25:51,240 --> 00:25:57,240
+There are so many ways to do lists. And this is one of the things I will say, the indulgences I
+
+332
+00:25:57,240 --> 00:26:04,600
+allow myself to do when i'm making pandoc content uh you know which would mean this so just know
+
+333
+00:26:04,600 --> 00:26:12,760
+use stars okay so and frankly you should really ask yourself do i want uh you know a list
+
+334
+00:26:12,760 --> 00:26:21,320
+out here my list getting kind of hairy out here right uh so i do want to say that i mean i've
+
+335
+00:26:21,320 --> 00:26:26,440
+actually thought about changing this particular section because i'm so on the fence on this
+
+336
+00:26:26,440 --> 00:26:33,700
+particular point. So the way lists work, the full lists work is that you can have like a single one
+
+337
+00:26:33,700 --> 00:26:39,920
+and it can use, you can use stars. I might even change it right now. Well, no, I'm not, I'm not
+
+338
+00:26:39,920 --> 00:26:44,880
+going to change it. Okay. So, and this is why, because consistency. Okay. So this is basic
+
+339
+00:26:44,880 --> 00:26:49,740
+markdown. And the reason I even have it as a single level is because blogging platforms like
+
+340
+00:26:49,740 --> 00:26:54,960
+medium don't even let you have more than one level of list. And if you, if you follow these
+
+341
+00:26:54,960 --> 00:26:59,100
+compat I used to blog on medium I don't anymore because of the paywall but when I used to blog on
+
+342
+00:26:59,100 --> 00:27:04,060
+medium I could literally go to any web browser and copy and paste my whole page with a with a mouse
+
+343
+00:27:04,060 --> 00:27:11,540
+and paste it into medium and it just worked why because I didn't go for more than one level of
+
+344
+00:27:11,540 --> 00:27:18,280
+outline list of one level of list like this it worked right so again basic markdown puts
+
+345
+00:27:18,280 --> 00:27:24,160
+compatibility uh above everything else and and so that means you know stick with stars for your
+
+346
+00:27:24,160 --> 00:27:29,040
+lists try to keep yourself down to one bulleted list you can usually communicate the same thing
+
+347
+00:27:29,040 --> 00:27:36,920
+by breaking out your your list into two parts and having two you know first level lists however you
+
+348
+00:27:36,920 --> 00:27:42,060
+see i already i mean when you start writing you know larger content you're going to want to have
+
+349
+00:27:42,060 --> 00:27:46,120
+outlines and things like that and so that's going to kind of creep in there and encourage you to
+
+350
+00:27:46,120 --> 00:27:50,640
+watch the pandoc light um where i talk about that where you know at that point it's kind of time to
+
+351
+00:27:50,640 --> 00:27:54,980
+allow yourself more flexibility because as soon as you buy it off on Pandoc, you're already writing
+
+352
+00:27:54,980 --> 00:27:59,540
+off Medium and everything else because you're using things that aren't supported there, but you're
+
+353
+00:27:59,540 --> 00:28:06,000
+doing it for a greater good, which is you're going to be making books and Kindle and EPUB and
+
+354
+00:28:06,000 --> 00:28:12,520
+knowledge apps that are searchable. So anyway, that's my feeling on that. Let's go down to list
+
+355
+00:28:12,520 --> 00:28:19,580
+again. Using the number lists, just use One Dot for this. One Dot is the original. It's the only
+
+356
+00:28:19,580 --> 00:28:25,020
+one supported by the original markdown. There's lots of variations on this. Pandoc has, this is
+
+357
+00:28:25,020 --> 00:28:31,460
+one area where I have a really hard time because Pandoc has got an infinite number of expressing
+
+358
+00:28:31,460 --> 00:28:37,680
+these. If you're a restructured text fan, by the way, they also allow pound signs. Pandoc Lite
+
+359
+00:28:37,680 --> 00:28:42,940
+allows pound signs, so just keep that in mind. In fact, as I've been going through it, and it's kind
+
+360
+00:28:42,940 --> 00:28:48,800
+of a plug for the Pandoc Lite video that's to come, there are a lot of things that Pandoc has
+
+361
+00:28:48,800 --> 00:28:55,540
+added that are specifically to support restructured text. You can almost translate verbatim a
+
+362
+00:28:55,540 --> 00:29:00,660
+restructured document into Pandoc Markdown. Almost. There's a few things you have to change. So if
+
+363
+00:29:00,660 --> 00:29:05,060
+you've done that. All right. So then we have the reason that you want to use one dot instead of
+
+364
+00:29:05,060 --> 00:29:09,560
+one, two, three, four is this. All of a sudden, what if JavaScript is the most important, right?
+
+365
+00:29:09,560 --> 00:29:13,580
+I didn't have to just do a bunch of renumbering. I didn't have to write a Vim filter to renumber
+
+366
+00:29:13,580 --> 00:29:18,060
+it. I didn't have to use an editor that uses that. I can still manage the whole thing. Now,
+
+367
+00:29:18,060 --> 00:29:21,740
+I still might have to count them, in which case I can just send them to WC and count how many I
+
+368
+00:29:21,740 --> 00:29:28,820
+have. I have five of them. Okay. You see that by the way? WC. I use a VI exclamation point on a
+
+369
+00:29:28,820 --> 00:29:34,200
+magic wand to count those by sending those lines to WC and counting them. So counting is a problem
+
+370
+00:29:34,200 --> 00:29:39,060
+for you because you have a lot of them. You can always do something like that. All right. Separators.
+
+371
+00:29:39,060 --> 00:29:46,380
+Now this is, they're also called horizontal rules. Context separators. There's lots of them.
+
+372
+00:29:48,060 --> 00:29:53,020
+I personally think that three dashes is the way to do this.
+
+373
+00:29:53,020 --> 00:29:55,640
+I'm sorry, four dashes.
+
+374
+00:29:55,640 --> 00:29:57,160
+Why four dashes?
+
+375
+00:29:57,160 --> 00:30:04,280
+Four dashes because up here, three dashes is the YML standard that has been so stable
+
+376
+00:30:04,280 --> 00:30:06,200
+it hasn't changed in almost 10 years.
+
+377
+00:30:06,200 --> 00:30:07,820
+And they are not changing that.
+
+378
+00:30:07,820 --> 00:30:12,840
+So three dashes, by the way, three dashes are for YAML text.
+
+379
+00:30:12,840 --> 00:30:14,400
+It always has to appear at the top, of course.
+
+380
+00:30:14,400 --> 00:30:18,240
+But there's nothing that says YAML sections can't appear anywhere in the document.
+
+381
+00:30:18,240 --> 00:30:23,020
+And in fact, Pandoc allows you to mix your YAML throughout your markdown document.
+
+382
+00:30:23,020 --> 00:30:31,000
+And that is why you do not want to mess with the horizontal rule dashes and just stick with those.
+
+383
+00:30:31,000 --> 00:30:35,080
+It is also true that you can have stars and you can squiggles.
+
+384
+00:30:35,080 --> 00:30:36,900
+You can do all kinds of things for separators.
+
+385
+00:30:36,900 --> 00:30:37,520
+Just don't.
+
+386
+00:30:37,520 --> 00:30:39,100
+Why would you ever do that?
+
+387
+00:30:39,100 --> 00:30:39,580
+You can't.
+
+388
+00:30:39,580 --> 00:30:42,420
+You see how I just found mine by searching for four dashes?
+
+389
+00:30:42,580 --> 00:30:46,780
+If you're not consistent, you're going to have all kinds of things you're going to have to search for,
+
+390
+00:30:46,780 --> 00:30:50,880
+let alone like keep them, you know, rep them out or something like that.
+
+391
+00:30:50,880 --> 00:30:53,080
+So just stick with four dashes. You'll be happy.
+
+392
+00:30:53,080 --> 00:30:54,600
+That's a little more.
+
+393
+00:30:54,600 --> 00:30:59,660
+I mean, there is an argument to be made to not use dashes at all.
+
+394
+00:30:59,660 --> 00:31:04,400
+And I have toyed with that idea because I know.
+
+395
+00:31:04,400 --> 00:31:08,340
+But the problem is that I think Reddit, I can't remember which one it is.
+
+396
+00:31:08,340 --> 00:31:13,560
+it's red air slack but one of the tools out there only allows dashes to be used for line separators
+
+397
+00:31:13,560 --> 00:31:17,920
+they can't remember which one it is i'll have to go look it up but so that was why i kept the
+
+398
+00:31:17,920 --> 00:31:23,260
+dashes otherwise uh i would you know in order to make it so distinct i would i would go with
+
+399
+00:31:23,260 --> 00:31:30,580
+something else um but and i i don't want to go with dots because you know dots i've thought about
+
+400
+00:31:30,580 --> 00:31:35,120
+doing like with a space between but then there's systems that don't like that just so i don't know
+
+401
+00:31:35,120 --> 00:31:40,280
+my best, my, the thing I've put in all throughout my knowledge base is four dashes. Uh, and I
+
+402
+00:31:40,280 --> 00:31:45,600
+suggest that if you, if anybody has, um, uh, another, another idea, they have three dashes
+
+403
+00:31:45,600 --> 00:31:52,140
+of YAML for it, four dashes is HR. That is, that is my, my, my current recommendation for basic.
+
+404
+00:31:52,140 --> 00:31:57,960
+Um, until I come up with a better one and I haven't, no one, if you, if I'm open to input
+
+405
+00:31:57,960 --> 00:32:03,660
+on that particular point, four dashes for consistency, hard returns. So hard returns are
+
+406
+00:32:03,660 --> 00:32:09,640
+really really controversial uh well the reason that i wouldn't lose three three of those because
+
+407
+00:32:09,640 --> 00:32:16,560
+i'm more the problem student doctor the problem is is that three three uh stars uh three stars is
+
+408
+00:32:16,560 --> 00:32:24,100
+almost always going to be um a list right it's gonna you're gonna find three stars all throughout
+
+409
+00:32:24,100 --> 00:32:30,160
+because you're gonna have emphasis plus you know so bold italic kind of stuff so i don't like stars
+
+410
+00:32:30,160 --> 00:32:34,400
+for that kind of thing uh but if you guys have any more suggestions i mean three underscores maybe
+
+411
+00:32:34,400 --> 00:32:38,400
+that's the thing i think three underscores would conflict with all the with all the underscore
+
+412
+00:32:38,400 --> 00:32:42,320
+formatting problems that are already going on but i'm open to suggestions if you guys can make the
+
+413
+00:32:42,320 --> 00:32:46,640
+case we can look at all the different thing product tools that i've looked at let's go back to hard
+
+414
+00:32:46,640 --> 00:32:56,400
+returns so four underscores yeah so um so markdown markdown allows for this is a super duper
+
+415
+00:32:56,400 --> 00:33:02,800
+controversial thing uh there's some people who hate this because you can't search for it reliably
+
+416
+00:33:02,800 --> 00:33:11,920
+uh but at the end of a line if there is more than one space it will automatically hard break
+
+417
+00:33:11,920 --> 00:33:19,400
+and the html equivalent is br right um so this is like me simulating it by showing it um and this
+
+418
+00:33:19,400 --> 00:33:28,700
+is what it looks like when it's rendered with uh with an obfuscator uh yeah so so anyway um there
+
+419
+00:33:28,700 --> 00:33:35,400
+you go uh vim plugin let's shows you where those are i really suggest if this is a case where i
+
+420
+00:33:35,400 --> 00:33:39,860
+really think you do need an editor that will show you that because not seeing that you have a hard
+
+421
+00:33:39,860 --> 00:33:48,860
+break can be annoying. There have been people who have pitched for this, which is Course in Coding,
+
+422
+00:33:48,860 --> 00:33:56,820
+and it's been really shut down because it really messes up the readability, which is a big
+
+423
+00:33:56,820 --> 00:34:03,820
+emphasis of the original markdown. It was really, really a big deal that the source code,
+
+424
+00:34:03,820 --> 00:34:10,740
+the source knowledge code could be readable as well. In fact, um, some people, that's why setX
+
+425
+00:34:10,740 --> 00:34:15,520
+headers are a thing that lets you put underlines, um, because it's, and because they wanted it to
+
+426
+00:34:15,520 --> 00:34:22,320
+be readable. Um, so anyway, puts to put spaces between paragraphs, uh, you could, but the problem
+
+427
+00:34:22,320 --> 00:34:28,240
+here is that if you did that, uh, that would make two solid paragraphs instead of one paragraph with
+
+428
+00:34:28,240 --> 00:34:32,800
+a line break in it. Uh, and this kind of thing, roses are red, that kind of stuff. It makes sense
+
+429
+00:34:32,800 --> 00:34:38,680
+do that, uh, addresses and thing. All right. So let's keep going. The Vim Pandoc plugin we talked
+
+430
+00:34:38,680 --> 00:34:43,860
+about, uh, ligatures or the, that's what these things are where it combines different, different
+
+431
+00:34:43,860 --> 00:34:51,280
+things to show it to you. Let's not talk about BRBR. Yeah. So, uh, all right, there we go a little
+
+432
+00:34:51,280 --> 00:34:56,660
+bit more. So blocks, uh, blocks in the traditional sense. Now you're going to see some really weird
+
+433
+00:34:56,660 --> 00:35:01,980
+stuff here because I'm showing you the markdown. Please don't get, uh, you know, scared. Uh, I'm
+
+434
+00:35:01,980 --> 00:35:06,940
+to talk about what this markdown stuff is here pretty soon uh you can probably already guess that
+
+435
+00:35:06,940 --> 00:35:12,620
+it's the extremely rare case where you have to have markdown that contains markdown code
+
+436
+00:35:12,620 --> 00:35:17,740
+uh and so i i allow that exception in my personal approach to this because there's no other way to
+
+437
+00:35:17,740 --> 00:35:24,300
+do it so but normally uh discord uses this everybody uses this three backticks not four
+
+438
+00:35:25,660 --> 00:35:34,940
+not five not two accepting that thou proceedest to three five is right out right so three backticks
+
+439
+00:35:34,940 --> 00:35:43,660
+and you could it's not an original joke by the way so uh so there you go and so this creates
+
+440
+00:35:43,660 --> 00:35:49,740
+exactly what we had before except for it kind of indents it uh it puts it as a uh pre-formatted
+
+441
+00:35:50,300 --> 00:35:58,060
+uh code block um but now this is where we have to give holy tactics yes we have to give this is
+
+442
+00:35:58,060 --> 00:36:06,540
+what we have to give credit to github uh github invented code fences uh and you know rightfully so
+
+443
+00:36:06,540 --> 00:36:13,420
+it was github right so the whole idea of creating contextual syntax in markdown came from github
+
+444
+00:36:13,420 --> 00:36:19,660
+100 all them as far as i know and so you know i bag on them a lot but i they really deserve
+
+445
+00:36:19,660 --> 00:36:26,060
+credit for that because that's really revolutionary um so they put three backticks and then they uh
+
+446
+00:36:26,060 --> 00:36:31,100
+some sort of language identifier right here which has to be immediately falling there's no space
+
+447
+00:36:31,100 --> 00:36:37,260
+and there's massive disagreement about that across the board uh and pandoc and common mark both
+
+448
+00:36:37,260 --> 00:36:44,780
+decided that you cannot have a space it must be the immediate first keyword after that to identify
+
+449
+00:36:44,780 --> 00:36:49,580
+what the what the syntax of the language is and then you can you can set your renderer however
+
+450
+00:36:49,580 --> 00:36:53,980
+you want there's there's latex renderers and stuff and people have written books using this
+
+451
+00:36:53,980 --> 00:36:58,620
+this method now so that they can syntax highlight now that we support color in our books i don't i
+
+452
+00:36:58,620 --> 00:37:01,900
+use black and white for everything but you know there are a lot of people who do support color
+
+453
+00:37:01,900 --> 00:37:10,140
+in books these days for an affordable price um so that's one way to do that um so yeah and i i
+
+454
+00:37:10,140 --> 00:37:13,660
+noted here about syntax highlighting i disable syntax highlighting because for educational
+
+455
+00:37:13,660 --> 00:37:18,300
+applications uh you know blackboardy kind of things possibly printing out on paper you know
+
+456
+00:37:18,300 --> 00:37:22,780
+there's like half of the world still doesn't have internet access and guess what they still use
+
+457
+00:37:22,780 --> 00:37:29,020
+paper so my knowledge is not dependent on color uh because i want my knowledge to be somebody can
+
+458
+00:37:29,020 --> 00:37:33,700
+print it off take it to their their classroom wherever they are and be able to still learn to
+
+459
+00:37:33,700 --> 00:37:39,700
+code um even if they're not in in a world you know that in a country that has or an area has that
+
+460
+00:37:39,700 --> 00:37:45,440
+so I mean just reconsider your syntax highlighting uh don't I mean I know it's pretty and everything
+
+461
+00:37:45,440 --> 00:37:52,480
+but just don't assume people can read it you know there are people who have color blindness
+
+462
+00:37:52,480 --> 00:37:59,140
+my stepson has color blindness uh half of the syntax styles that people pick if you pick a color
+
+463
+00:37:59,140 --> 00:38:04,800
+for your syntax highlighting make sure that you give your users the ability to change it because
+
+464
+00:38:04,800 --> 00:38:12,180
+there are so many people with color issues who cannot see anything but black and white and you
+
+465
+00:38:12,180 --> 00:38:18,940
+cannot possibly anticipate every one of them. So I'm going to make a huge plug for this. This is a
+
+466
+00:38:18,940 --> 00:38:23,760
+rampant thing on the internet. There are code samples in tiny little fonts that have massively
+
+467
+00:38:23,760 --> 00:38:29,580
+weird different color schemes that the author liked that are directly against the original intent
+
+468
+00:38:29,580 --> 00:38:35,100
+the creators of the world wide web who said everybody gets the same color because everybody
+
+469
+00:38:35,100 --> 00:38:40,380
+can't be guaranteed to see the same colors and they and so in a reader mode kind of situation
+
+470
+00:38:40,380 --> 00:38:44,380
+you really want to think about making your knowledge sources if you're writing something
+
+471
+00:38:44,380 --> 00:38:50,060
+for a reader of some time an electroconic reader of some kind that doesn't have color support that
+
+472
+00:38:50,060 --> 00:38:56,700
+the that the person can control and if you put syntax color in there please please provide at
+
+473
+00:38:56,700 --> 00:39:02,540
+least three different ways for people to either turn off your syntax colors or for them to be
+
+474
+00:39:02,540 --> 00:39:08,140
+able to see the different ones and to switch back and forth between them because if you don't you're
+
+475
+00:39:08,140 --> 00:39:12,620
+going to be shutting your content out to a particular group of people and that's just not
+
+476
+00:39:12,620 --> 00:39:19,260
+cool it's just not cool so yeah org mode is a disaster you shouldn't use that nor should you
+
+477
+00:39:19,260 --> 00:39:23,740
+use emacs uh for reasons that i'll talk about in another and another thing if you want to read about
+
+478
+00:39:23,740 --> 00:39:30,780
+it. Go to rwx.gg/stupid/emacs and you can read about that. I love Emacs, just not for most people.
+
+479
+00:39:30,780 --> 00:39:38,300
+Okay. So here we go. Although there are other ways to write blocks. Okay. So this is a table,
+
+480
+00:39:38,300 --> 00:39:42,380
+by the way, this little thing here is a Pandoc table. This is not included in basic markdown,
+
+481
+00:39:42,380 --> 00:39:46,380
+but I want to show you how easy tables are. We'll get back to that when we get to that.
+
+482
+00:39:46,380 --> 00:39:52,380
+So let's see. Okay. So I did write a little bit about the exception for markdown here.
+
+483
+00:39:53,260 --> 00:40:02,940
+so uh an org rant on streaming uh so so tilde tilde tilde markdown and four tildes markdown
+
+484
+00:40:02,940 --> 00:40:09,260
+uh this is i i hate that this is unclean it feels like a hack to me i wish there was a way to do
+
+485
+00:40:09,260 --> 00:40:15,420
+this uh but very frequently you will be writing code markdown code about markdown code you'll
+
+486
+00:40:15,420 --> 00:40:20,940
+even be writing markdown code about markdown code about markdown code which is what i'm doing right
+
+487
+00:40:20,940 --> 00:40:26,860
+now uh in which case you have that extremely rare situation where you have to have you know something
+
+488
+00:40:26,860 --> 00:40:34,380
+that that actually does like this and allows it to be to be viewed um it's worth noting that uh
+
+489
+00:40:34,380 --> 00:40:43,420
+code fences in uh markdown um are allowed to be tildes uh but that's i think that's allowed in
+
+490
+00:40:43,420 --> 00:40:50,260
+common mark and github as well uh but i just backtick the tildes are not supported in discord
+
+491
+00:40:50,260 --> 00:40:55,860
+as far as i know uh and i don't believe reddit supports them uh so you know that you the three
+
+492
+00:40:55,860 --> 00:41:01,100
+is three backticks um i think common mark supports tildes does anybody know out there i probably
+
+493
+00:41:01,100 --> 00:41:06,760
+should research that but i think it does but i do know that the few times that you need to have
+
+494
+00:41:06,760 --> 00:41:11,880
+markdown inside of markdown uh are really that's really the only exception and then and then you
+
+495
+00:41:11,880 --> 00:41:16,500
+can just happily search out everything with 3BagTex. And let me just tell you, I'm going to
+
+496
+00:41:16,500 --> 00:41:24,120
+make another solid case for consistency here. So let me just show you one. So if I were going to
+
+497
+00:41:24,120 --> 00:41:31,020
+just grep out all the headers out of here, and this is, I want the markdown that I use to be
+
+498
+00:41:31,020 --> 00:41:38,560
+easy enough to use with basic tools, not some elaborate parser. So here are all of the lines
+
+499
+00:41:38,560 --> 00:41:45,220
+that begin with, you know, hashtag. And as you can see, there's going to be, there's the headers,
+
+500
+00:41:45,220 --> 00:41:53,800
+there's the regular ones. But beyond that, oops, I can't type today. So beyond that, you're going to
+
+501
+00:41:53,800 --> 00:42:01,320
+see that there are some headers that should not be there. And why are they there? Well, they're
+
+502
+00:42:01,320 --> 00:42:08,380
+there because they are included inside of a code fence. Okay. In fact, let me just show you,
+
+503
+00:42:08,440 --> 00:42:12,020
+just test you one if I were to that's not a comment for that kind of thing but you know if
+
+504
+00:42:12,020 --> 00:42:19,000
+it were how about this here's some markdown I'll fix this one later but um you know actually let's
+
+505
+00:42:19,000 --> 00:42:26,600
+do another grep grep for here so you see what it did it actually returned here is some markdown as
+
+506
+00:42:26,600 --> 00:42:36,880
+one of the the leading you know uh items in there and it didn't block it well if you've been fancy
+
+507
+00:42:36,880 --> 00:42:45,040
+with your code fences then you have to write a rather elaborate parser to decide that you are
+
+508
+00:42:45,040 --> 00:42:58,000
+inside of a code fence uh yeah so uh my point is this if you stick with three dashes it's very easy
+
+509
+00:42:58,000 --> 00:43:04,480
+it's maybe three lines of shell script to say am i inside a code fence or not and that's you know
+
+510
+00:43:04,480 --> 00:43:10,720
+something called state in a parser uh in code fence you know it says if i have a hash beginning
+
+511
+00:43:10,720 --> 00:43:17,760
+starting with a hashtag and not in code fence print it out that's a really easy thing to write
+
+512
+00:43:17,760 --> 00:43:22,800
+uh in shell even right so you don't have to have an elaborate language to do the parsing
+
+513
+00:43:22,800 --> 00:43:29,600
+if you don't stick with three backticks for your code fence or these other particular ones in my
+
+514
+00:43:29,600 --> 00:43:36,980
+case, actually, the one that I actually use, I search for, I activate a codefence state if I
+
+515
+00:43:36,980 --> 00:43:44,760
+have three backticks, or if I have three tildes, or if I have four tildes. So that's hard, but it's
+
+516
+00:43:44,760 --> 00:43:52,700
+still not nearly as complicated as allowing any infinite number of either backticks or tildes.
+
+517
+00:43:53,480 --> 00:44:00,180
+And so that consistency allows you to write really quick tools that manipulate your knowledge
+
+518
+00:44:00,180 --> 00:44:00,500
+source.
+
+519
+00:44:00,500 --> 00:44:03,620
+And you're going to be, I don't know if you saw me all morning, this morning on over the
+
+520
+00:44:03,620 --> 00:44:04,040
+shoulder mode.
+
+521
+00:44:04,040 --> 00:44:09,560
+I was like doing tons of that because I wanted to hurry and quickly reorganize the content
+
+522
+00:44:09,560 --> 00:44:10,680
+and cut it out of this and that.
+
+523
+00:44:10,680 --> 00:44:14,060
+So I'm just going to make a pause and make a case for that consistency.
+
+524
+00:44:14,060 --> 00:44:19,520
+A similar, another consistency I make is I use the three, we haven't talked about Pandoc
+
+525
+00:44:19,520 --> 00:44:24,840
+light markdown, but all these callouts that you see, these are all using three colons. You can use
+
+526
+00:44:24,840 --> 00:44:29,840
+an unlimited number of colons according to the Pandoc light specification, and I don't. I
+
+527
+00:44:29,840 --> 00:44:39,380
+specifically stick with three. Okay, so what tricks? No, when you went from tricks to the, oh yeah.
+
+528
+00:44:39,380 --> 00:44:45,420
+So here you go. So let's keep going. I just take longer than I thought, but hopefully the
+
+529
+00:44:45,420 --> 00:44:51,480
+commentary is not completely annoying. So FYI, here's my callouts. We'll talk about callouts
+
+530
+00:44:51,480 --> 00:44:56,940
+during Pandoc Lite. Block quotes. I used to use block quotes for everything, and then I stopped.
+
+531
+00:44:56,940 --> 00:45:02,460
+Because why? Because they're so annoying. You have to put a greater than sign in front of every
+
+532
+00:45:02,460 --> 00:45:08,000
+single line. So this is how you do it, by the way. Here is an example of one that actually appears.
+
+533
+00:45:08,000 --> 00:45:15,160
+This is how you would do multiple lines. But you can already tell how annoying this gets when you
+
+534
+00:45:15,160 --> 00:45:19,900
+try to edit this thing, right? So unless you have really good wrapping setup and everything and
+
+535
+00:45:19,900 --> 00:45:24,320
+like that, even then it breaks because it's marked out. It's not smart enough to know that
+
+536
+00:45:24,320 --> 00:45:29,880
+you want to do automatic line continuation, blah, blah, blah. So I got to tell you, I save block
+
+537
+00:45:29,880 --> 00:45:34,540
+quotes for block quotes. I used to use them for all these call outs that I'm seeing, you're seeing
+
+538
+00:45:34,540 --> 00:45:38,140
+in here. I used to use block quotes for all of that. And I would put a little emoji in front of
+
+539
+00:45:38,140 --> 00:45:44,980
+here. I used to call them contextual quotes, block quotes. That's stupid. It's like Ryan Dahl says
+
+540
+00:45:44,980 --> 00:45:49,900
+and 10 things he hates about node you know he's the creator of node you know that cute thing that
+
+541
+00:45:49,900 --> 00:45:57,520
+you think you want to add that cute feature that you think is a good idea don't do it that's that's
+
+542
+00:45:57,520 --> 00:46:03,440
+his exact words it's like he was like he was commenting to all of the programmers out there
+
+543
+00:46:03,440 --> 00:46:09,300
+saying next time you think there's a cute little thing there that that might be just don't anything
+
+544
+00:46:09,300 --> 00:46:13,200
+you think is cute just don't do it and that was one of the things that i did that i thought was
+
+545
+00:46:13,200 --> 00:46:21,400
+cute. So just stick with the boring stuff, right? And, and so, so yeah, so up here we have, we have
+
+546
+00:46:21,400 --> 00:46:26,560
+the, you know, that's where, so I bought quotes. I don't use a block quote unless it's actually a
+
+547
+00:46:26,560 --> 00:46:31,420
+quote. Almost all of the quotes I have are one line paragraphs. So they don't even have a second
+
+548
+00:46:31,420 --> 00:46:36,220
+line. And for that kind of thing, that is nice because you have an additional format. It does
+
+549
+00:46:36,220 --> 00:46:41,740
+render in HTML as a block quote. And, you know, allows you to, if you have a quotations index
+
+550
+00:46:41,740 --> 00:46:45,620
+in advanced pandoc. It'll create a nice little index of all your quotes and all that stuff.
+
+551
+00:46:45,620 --> 00:46:54,220
+So that is block quotations. Tables. Okay, I had to make a mention of tables here because
+
+552
+00:46:54,220 --> 00:47:01,100
+so many people abuse tables. So the first thing you need to know about tables is they are not a
+
+553
+00:47:01,100 --> 00:47:05,180
+part of the original markdown standard and never were. They were never intended to be a part of
+
+554
+00:47:05,180 --> 00:47:13,080
+the standard. GitHub added them. The problem is GitHub added horrible tables. They borrowed from
+
+555
+00:47:13,080 --> 00:47:18,700
+other languages and other markdown formats that shall rename them unnamed, and they decided to
+
+556
+00:47:18,700 --> 00:47:29,740
+add tables. These disgustingly ugly tables. If you want the full rant on tables, please see my
+
+557
+00:47:29,740 --> 00:47:34,160
+video to come called Pandoc Lite, where I'll talk about the different table formats, and I will show
+
+558
+00:47:34,160 --> 00:47:42,780
+the one true table format, which is this. This is a table. That is a table. And if you see the
+
+559
+00:47:42,780 --> 00:47:49,220
+tables that Vera is showing you, if you do that, fine. I think that is absolutely stupid. I will
+
+560
+00:47:49,220 --> 00:47:55,740
+never maintain that. I maintain hundreds of tables and documentation. And if I had to go through
+
+561
+00:47:55,740 --> 00:48:00,300
+that every time I had to make a change in the table, I would shoot myself in the head. I totally
+
+562
+00:48:00,300 --> 00:48:09,420
+would so thankfully for us the great people the academics who made pandoc because they actually
+
+563
+00:48:09,420 --> 00:48:14,140
+write knowledge source not because they're a coder and engineer because they actually use this shit
+
+564
+00:48:14,140 --> 00:48:20,240
+made the most wonderful table format ever known to man that is slightly mod this is the simplest
+
+565
+00:48:20,240 --> 00:48:25,680
+form and it has three forms you can do uh full uh like line returns and all that stuff but you don't
+
+566
+00:48:25,680 --> 00:48:30,340
+need bars in front. It's all white space. It all lines up. It's easier to read in source code and
+
+567
+00:48:30,340 --> 00:48:36,340
+it's easier to read as it's implemented. Let me just say, again, ahead of myself, this is a
+
+568
+00:48:36,340 --> 00:48:42,380
+PennDog table conversation, but it's really, if you want to have a good time, go read the thread
+
+569
+00:48:42,380 --> 00:48:48,280
+about how when tables got proposed for the common mark standard. Tables are not common mark. They
+
+570
+00:48:48,280 --> 00:48:52,780
+are not supported by common mark. You know why? Because they couldn't agree on what to be included
+
+571
+00:48:52,780 --> 00:48:55,700
+and there's no direct evidence of this,
+
+572
+00:48:55,700 --> 00:48:58,700
+but JGM, I think pretty much stuck his foot in the sand,
+
+573
+00:48:58,700 --> 00:49:01,620
+I went down and said, no, no tables.
+
+574
+00:49:01,620 --> 00:49:04,660
+These tables, GitHub made disastrously bad tables.
+
+575
+00:49:04,660 --> 00:49:07,860
+He didn't say so, but I would bet money
+
+576
+00:49:07,860 --> 00:49:09,840
+that he felt like my tables are better.
+
+577
+00:49:09,840 --> 00:49:12,160
+We're just gonna say punt on this
+
+578
+00:49:12,160 --> 00:49:14,280
+and we're not even gonna include tables in the standard.
+
+579
+00:49:14,280 --> 00:49:17,300
+And then he went quietly along
+
+580
+00:49:17,300 --> 00:49:18,820
+and supported their version of tables,
+
+581
+00:49:18,820 --> 00:49:20,340
+their horrible version of tables.
+
+582
+00:49:20,660 --> 00:49:26,820
+and then his glorious beautiful wonderful version of tables and both of them are in pandoc so i will
+
+583
+00:49:26,820 --> 00:49:31,780
+cover that in pandoc lite when we talk about that uh and and you can go through that so if you're
+
+584
+00:49:31,780 --> 00:49:38,100
+sticking with pandoc you're great the only reason the only reason anybody might want tables is if
+
+585
+00:49:38,100 --> 00:49:44,500
+they wanted their table to appear on github that's it and if you if you're willing to sacrifice
+
+586
+00:49:44,500 --> 00:49:50,420
+sustainability and easy to use managed tables just so that they render properly in the default
+
+587
+00:49:50,420 --> 00:49:55,460
+readme editor of GitHub instead of, you know, I don't know, rendering it as a web page or a PDF
+
+588
+00:49:55,460 --> 00:50:00,740
+instead. Fine. But that is the only case that I can see where you would ever want to do tables.
+
+589
+00:50:00,740 --> 00:50:06,820
+I spent about an hour and I am done. So why not get up tables? I just ranted about that right
+
+590
+00:50:06,820 --> 00:50:11,860
+there. Can I use HTML in my markdown? I ranted about that already. The answer is yes, but you
+
+591
+00:50:11,860 --> 00:50:17,540
+shouldn't unless you really have what about table of contents tocs are supported in pendoc they are
+
+592
+00:50:17,540 --> 00:50:21,460
+not a part of the markdown standard nor should you use them since they are not compatible across
+
+593
+00:50:21,460 --> 00:50:26,500
+the board but again this is supposed to be a conversation about basic markdown in fact i'm
+
+594
+00:50:26,500 --> 00:50:30,260
+going to go through and i'm going to recap uh really quick it says should i use reference links
+
+595
+00:50:30,260 --> 00:50:37,380
+at the bottom uh no uh if you know uh so uh let's see what about underscores don't use them can use
+
+596
+00:50:37,380 --> 00:50:42,660
+HTTP for links. Don't use that because you can't be aware to get that. Reference links. I do need
+
+597
+00:50:42,660 --> 00:50:51,300
+to add one rant that I missed. Reference links are when you do a link. Again, this is something you
+
+598
+00:50:51,300 --> 00:50:58,180
+should not do for reasons I'll describe. I used to be a seriously huge fan of reference links and
+
+599
+00:50:58,180 --> 00:51:04,340
+because it made it so pretty, but it's not a good idea. All right, so let me take this and
+
+600
+00:51:04,340 --> 00:51:08,740
+and change it into a reference link. So a reference link would be like this. I would have,
+
+601
+00:51:08,740 --> 00:51:15,500
+it's good that you know about them though. So I would say external sites, right? And then I would
+
+602
+00:51:15,500 --> 00:51:23,580
+have this here. And then I would put this HTTP here. And oops, got a little bit more than I
+
+603
+00:51:23,580 --> 00:51:30,540
+wanted. There you go. And then up here, I just delete this. Okay. So that is supported in some
+
+604
+00:51:30,540 --> 00:51:37,300
+renderers and some it's not. This is supported by all standard markdown renders. Everyone from the
+
+605
+00:51:37,300 --> 00:51:42,780
+very, very beginning, this is supported, right? That saves you a little bit of typing. It's really
+
+606
+00:51:42,780 --> 00:51:48,380
+stupid though, because why? Because you don't care about this down here. By the way, most of the time
+
+607
+00:51:48,380 --> 00:51:53,760
+this little line 128 here that I got here is at the bottom of the page. And I know even if your
+
+608
+00:51:53,760 --> 00:51:57,760
+documents are small, which they should be, you should, you could, you could be like, you know,
+
+609
+00:51:57,760 --> 00:52:03,000
+300 line or 200 lines down and you've got this reference link then what happens you got this
+
+610
+00:52:03,000 --> 00:52:09,820
+line you go copy this thing put it into another page where's your link nowhere to be found you
+
+611
+00:52:09,820 --> 00:52:16,840
+can't find a link so the reason people complain about this um the reason people really complain
+
+612
+00:52:16,840 --> 00:52:23,720
+about this is because they don't like that they have these links in here and so a couple things
+
+613
+00:52:23,720 --> 00:52:28,720
+here. One of them is don't link to big, long links. Find a tiny link if you need it, if you're
+
+614
+00:52:28,720 --> 00:52:36,280
+really that overwhelmed with it. The second thing is all modern editors have some way to hide this
+
+615
+00:52:36,280 --> 00:52:43,140
+link from you so you can't see it. Now, my actual tool, my Pandoc Vim plugin actually does that,
+
+616
+00:52:43,140 --> 00:52:50,220
+but I've disabled it on purpose because I want to see what things are being linked to. I want to
+
+617
+00:52:50,220 --> 00:52:55,920
+check the accuracy of my links as I go, including the big long hairy ones. And because the big long
+
+618
+00:52:55,920 --> 00:53:02,540
+hairy ones are just another bit of text inside of a big long paragraph, I don't care. Does it
+
+619
+00:53:02,540 --> 00:53:07,600
+remove the readability? Yes, somewhat removes the readability, I won't lie. But you know, you can
+
+620
+00:53:07,600 --> 00:53:12,140
+activate that so that that will go small for you and just show you that that is a link and it will
+
+621
+00:53:12,140 --> 00:53:16,220
+only show it when it's highlighted. If that's a real big problem, there's other editors out there
+
+622
+00:53:16,220 --> 00:53:20,980
+we'll talk about editors later, but Type4 is one of the many editors that will hide the link from
+
+623
+00:53:20,980 --> 00:53:27,540
+you and allow you to keep the link in line. Do not use reference links if you care about editing
+
+624
+00:53:27,540 --> 00:53:32,360
+your content for a very long time. You're going to eventually leave dangling ones, and then you're
+
+625
+00:53:32,360 --> 00:53:36,800
+going to be searching through your whole document, looking for it, because you don't even know if
+
+626
+00:53:36,800 --> 00:53:41,400
+you're still using it in that page because you copied it out a year ago, blah, blah, blah. Just
+
+627
+00:53:41,400 --> 00:53:48,220
+keep them together don't separate them and you will be a happy person um that's all i have for
+
+628
+00:53:48,220 --> 00:53:52,180
+basic markdown boost i'm going to go into casual mode and talk to you guys a little bit about it
+
+629
+00:53:52,180 --> 00:53:55,640
+and i'll keep that on the stream just know you're still on the video if you guys want to talk
+
+630
+00:53:55,640 --> 00:54:01,000
+um but if you have any any specific questions otherwise all the rest of this will be covered
+
+631
+00:54:01,000 --> 00:54:06,620
+in one of two other videos uh there will be a one other video to talk about all of the markdowns in
+
+632
+00:54:06,620 --> 00:54:11,800
+general uh and how they relate i talked about it a lot in this video but i'll be you know just
+
+633
+00:54:11,800 --> 00:54:16,700
+talking about that and why to use markdown over all the others will be making that case i'm going
+
+634
+00:54:16,700 --> 00:54:22,920
+to talk about that's actually in something called knowledge as source um that's that video another
+
+635
+00:54:22,920 --> 00:54:30,020
+video i'll be doing is uh markdown editors and all it talks about is editors and plugins and
+
+636
+00:54:30,020 --> 00:54:35,660
+what's the best one for for emacs and what's the best one for for this and what's the best one for
+
+637
+00:54:35,660 --> 00:54:41,100
+you know, uh, VS code and all that stuff that doesn't belong in this video. And the third one
+
+638
+00:54:41,100 --> 00:54:48,820
+will be, uh, I'll be doing a specific video about Pandoc light. Um, and I, that's it.
+
+639
+00:54:48,820 --> 00:54:56,800
+I'm not going to be doing, I I've seriously been tempted to do a video about, um, uh,
+
+640
+00:54:56,800 --> 00:55:02,920
+I've been seriously tempted to do a video about, uh, all of Pandoc. And after having done one
+
+641
+00:55:02,920 --> 00:55:08,300
+recently in one of our one of our videos here i've decided no i'm just going to focus on the
+
+642
+00:55:08,300 --> 00:55:15,420
+best parts of pandoc uh that i think uh will sustain you for a very very long time i actually
+
+643
+00:55:15,420 --> 00:55:19,900
+think they have a really good shot at making it into the common mark standard uh based on how
+
+644
+00:55:19,900 --> 00:55:26,300
+ubiquitous they are already in pandoc um there's a lot of edge cases that you can use little things
+
+645
+00:55:26,300 --> 00:55:30,920
+over the years that have uh accrued in pandoc that i think you should still avoid even though
+
+646
+00:55:30,920 --> 00:55:34,780
+you can use them. They're cool. Uh, namely bibliographies, reference links, definition
+
+647
+00:55:34,780 --> 00:55:38,580
+lists, all this stuff. So, uh, I won't be talking about that, but so the three videos
+
+648
+00:55:38,580 --> 00:55:44,640
+that come, uh, knowledge as source, uh, uh, editors, uh, Markdown editors specifically
+
+649
+00:55:44,640 --> 00:55:50,520
+and, um, Pandoc light Markdown, which is my word, uh, Pandoc light, less feeling.
+
+650
+00:55:50,520 --> 00:55:53,000
+All right. Somebody asked for an order.
+

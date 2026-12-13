@@ -1,0 +1,3432 @@
+1
+00:00:00,000 --> 00:00:06,840
+time ago, let me tell a story. A long time ago, there was this really awesome tool. I'm going to
+
+2
+00:00:06,840 --> 00:00:20,220
+say like 1997, maybe, called Tripwire. And if you search for Tripwire today, security tool,
+
+3
+00:00:20,220 --> 00:00:27,760
+you find a bunch of stuff. And before I tell the rest of my story, I want to make sure I'm
+
+4
+00:00:27,760 --> 00:00:34,260
+actually streaming am i streaming yes i'm streaming okay well so here's the here's how it
+
+5
+00:00:34,260 --> 00:00:39,860
+goes uh so this this tool called tripwire was one of many security tools back in the day when
+
+6
+00:00:39,860 --> 00:00:47,840
+a thing called bestie used to be good bestie lbs it's like like a uh word for french word for castle
+
+7
+00:00:47,840 --> 00:00:53,940
+or fort and used to use that to like harden your systems and stuff like that and make it you make
+
+8
+00:00:53,940 --> 00:01:00,580
+yourself all safe. We're talking, was it probably 98, 99? And these great, there was these great
+
+9
+00:01:00,580 --> 00:01:04,720
+security tools. And that was back when I was really into security and doing performance
+
+10
+00:01:04,720 --> 00:01:11,020
+assessments on Nike.com and blah, blah, blah. Anyway, yeah. And one of the great tools of the
+
+11
+00:01:11,020 --> 00:01:16,640
+day was Tripwire. And someday I'll tell the story again of how I caught a hacker by using Tripwire
+
+12
+00:01:16,640 --> 00:01:22,880
+who invaded my system, twice actually, a different hacker. There was another hacker, never actually
+
+13
+00:01:22,880 --> 00:01:28,180
+found him. I just re-imaged my system because I hadn't run Bastille on the system. And the other
+
+14
+00:01:28,180 --> 00:01:31,740
+one was Tripwire. Now this, I'll maybe back up a little bit and tell you why we're having this
+
+15
+00:01:31,740 --> 00:01:36,960
+conversation. So this morning, I had rebooted my machine yesterday because somehow after putting
+
+16
+00:01:36,960 --> 00:01:43,300
+Library on, Library, you guys know what Library is? So Library is a streaming service. Not a
+
+17
+00:01:43,300 --> 00:01:48,300
+streaming service. Library is a, God, I get roasted for saying that. Library.tv is a platform for
+
+18
+00:01:48,300 --> 00:01:53,980
+exchange that uses blockchain and you know i you guys know i don't like blockchain that much but
+
+19
+00:01:53,980 --> 00:02:00,100
+it's still um i mean i think i just think it's a flawed technology it's it's got a maximum lifetime
+
+20
+00:02:00,100 --> 00:02:04,560
+and blah blah blah but still this is a service for sharing that lets people like organize their
+
+21
+00:02:04,560 --> 00:02:09,360
+their video and everything anyway so i come in today and i found out there was a somehow i turned
+
+22
+00:02:09,360 --> 00:02:15,420
+on uh some recording somehow and i thought maybe i've been hacked and so then i went and i rebooted
+
+23
+00:02:15,420 --> 00:02:22,540
+my machine and stuff and i found um that my yubi key for my password wasn't working and i was like
+
+24
+00:02:22,540 --> 00:02:29,000
+oh shit my one swerver for this stream and and i was like this is scaring me and it turns out to
+
+25
+00:02:29,000 --> 00:02:33,400
+be nothing i had just it just i just moved stuff around because of my because of my git lab
+
+26
+00:02:33,400 --> 00:02:42,960
+identifiers and stuff and so it was it was not a big deal at all um and so yeah i went ahead and
+
+27
+00:02:42,960 --> 00:02:51,400
+you know stop freaking out and and calm down and thought you know what I really need I need
+
+28
+00:02:51,400 --> 00:02:56,440
+I need tripwire and the reason I need tripwire is because tripwire will tell you whenever anything
+
+29
+00:02:56,440 --> 00:03:00,780
+changes on your machine and so then I started looking for it again and I've looked for it
+
+30
+00:03:00,780 --> 00:03:05,880
+before and not been able to find it there's a thing called tripwire that you can download
+
+31
+00:03:05,880 --> 00:03:11,840
+from apt or arch or however you want to get it but it's not the same thing it's related to post
+
+32
+00:03:11,840 --> 00:03:17,500
+fix it's a mail related thing and could be i'm not remember the name right i don't know but i
+
+33
+00:03:17,500 --> 00:03:22,340
+remember it as being tripart anyway uh cyber security solutions for the enterprise i think
+
+34
+00:03:22,340 --> 00:03:26,900
+what happened is that this tiny little tool grew up into this big old company which happens a lot
+
+35
+00:03:26,900 --> 00:03:31,060
+right i mean qt comes to mind right because you know that was this tiny little thing and now it's
+
+36
+00:03:31,060 --> 00:03:37,980
+this big monstrous thing that's on every computer you know dashboard and every car everywhere and
+
+37
+00:03:37,980 --> 00:03:42,980
+it's like you know just throwing out its open source license now and blah blah blah you know
+
+38
+00:03:42,980 --> 00:03:47,360
+it's funny how many open source projects grow up and become greedy kind of like boomers
+
+39
+00:03:47,360 --> 00:03:54,640
+so so so when you look at um
+
+40
+00:03:54,640 --> 00:04:04,920
+what's going on here uh the bottom line is that there is no tripwire uh oh wow wow wow maybe it's
+
+41
+00:04:04,920 --> 00:04:12,280
+good karma i just found something here look at this uh originally by tripwire inc yeah okay so
+
+42
+00:04:12,280 --> 00:04:16,840
+there's the answer to this problem this is this is actually what's happening here i really want
+
+43
+00:04:16,840 --> 00:04:21,380
+to make sure this is streaming i'm a little bit paranoid that it's not uh because i don't want to
+
+44
+00:04:21,380 --> 00:04:30,200
+do it again so i don't want to waste my time so i'm gonna go check bear with me um so yeah there
+
+45
+00:04:30,200 --> 00:04:38,180
+I'm actually streaming good everybody's just asleep anyway so so yeah it looks
+
+46
+00:04:38,180 --> 00:04:41,840
+like it looks like it is true the the all-powerful Wikipedia has answered our
+
+47
+00:04:41,840 --> 00:04:45,620
+question for us I didn't realize there was an open source for fire I hadn't
+
+48
+00:04:45,620 --> 00:04:49,260
+searched for that before so this is this is the tool that I used to use once upon
+
+49
+00:04:49,260 --> 00:04:58,520
+a time let's see if we can find some more information about it this article
+
+50
+00:04:58,520 --> 00:05:04,340
+needs citations for verification okay blah blah blah uh wow when was this posted two years ago wow
+
+51
+00:05:04,340 --> 00:05:13,820
+okay um that's it yeah there's nothing here nothing here people oh wait there it is
+
+52
+00:05:13,820 --> 00:05:17,200
+the open source tripwire is a free software security and data integrity
+
+53
+00:05:17,200 --> 00:05:22,340
+oh wait wait there's a link hey barnzy uh integrity tool for monitoring and learning
+
+54
+00:05:22,340 --> 00:05:27,320
+specific the project is based on code originally written by tripwire we actually found one maybe i
+
+55
+00:05:27,320 --> 00:05:31,360
+don't need to make one maybe I can just fork this project because I actually want to add some stuff
+
+56
+00:05:31,360 --> 00:05:39,280
+to it uh let's do that let's just look at this really quick oh my gosh oh my gosh we're definitely
+
+57
+00:05:39,280 --> 00:05:45,460
+gonna save you I'm gonna save you for reading am I already monitoring this I've unread notifications
+
+58
+00:05:45,460 --> 00:05:50,940
+okay fine don't want that I don't use this very much I'm gonna star this repo hey look at how few
+
+59
+00:05:50,940 --> 00:05:57,920
+stars this is such a great tool man uh s shot one do you feel too good good good good good
+
+60
+00:05:57,920 --> 00:06:04,960
+uh clang are you kidding me um you know what i want to rewrite one of these tools in either go
+
+61
+00:06:04,960 --> 00:06:11,320
+or rust how's it going barzy i am good i just had a i if you backtrack a little bit in the video i
+
+62
+00:06:11,320 --> 00:06:16,640
+talk about why i panicked a little bit this morning because i thought i'd been hacked it's
+
+63
+00:06:16,640 --> 00:06:20,580
+inevitable i think it's the universe reminding me that i need to lock myself down if i'm going to
+
+64
+00:06:20,580 --> 00:06:26,300
+be doing this much streaming and stuff uh you know so that i'm not you know the number one way
+
+65
+00:06:26,300 --> 00:06:30,920
+to get hacked by the way is to download software that's shitty or have somebody in your house
+
+66
+00:06:30,920 --> 00:06:35,540
+download bad software and have it infect your whole network you know i have hard lines and
+
+67
+00:06:35,540 --> 00:06:40,560
+stuff to protect against wi-fi hacking but that that that's the main reason you're going to get
+
+68
+00:06:40,560 --> 00:06:43,780
+compromised anyway i thought i was compromised i thought man i can't even tell if my system's
+
+69
+00:06:43,780 --> 00:06:49,060
+been compromised and i was like what have i done how have i allowed myself to become so lax
+
+70
+00:06:49,060 --> 00:06:54,020
+uh now that i'm streaming so um it put the fear of god in me and so i'm actually thinking about
+
+71
+00:06:54,020 --> 00:07:01,240
+implementing uh some kind of blue team detection methods uh on my systems uh people should probably
+
+72
+00:07:01,240 --> 00:07:04,320
+were probably saying well you should have done that in the first place and yeah you're right
+
+73
+00:07:04,320 --> 00:07:16,540
+so um so yeah hey paint artist um so here we go generating keys the first step is to generate
+
+74
+00:07:16,540 --> 00:07:24,220
+site and local key files uh and this so it looks like the old original uh tripwire is still alive
+
+75
+00:07:24,220 --> 00:07:30,060
+and well and then i may not actually need to create my own uh i'm going anyway because i want
+
+76
+00:07:30,060 --> 00:07:35,580
+to make it and go uh again i'm not gonna hey yeah it's been a while well stuff's coming around pain
+
+77
+00:07:35,580 --> 00:07:42,700
+don't worry quint uh you know lots of lots of social networks yeah and it's actually it's a good
+
+78
+00:07:42,700 --> 00:07:47,300
+idea for everybody to do this it's really really fun actually there's really only two things you
+
+79
+00:07:47,300 --> 00:07:53,360
+need to protect yourself besides a good password manager of course um you need to be able to tell
+
+80
+00:07:53,360 --> 00:07:58,580
+what's changed on your computer and you need to be able to tell in terms of files on the file
+
+81
+00:07:58,580 --> 00:08:04,500
+system and you need to be able to tell what's talking i'm not talking about what's open what's
+
+82
+00:08:04,500 --> 00:08:08,360
+you know what what what can be scanned and stuff that's a good thing too that's like you know run
+
+83
+00:08:08,360 --> 00:08:14,200
+discovery on yourself. But more importantly, what is communicating outward? And if you really want
+
+84
+00:08:14,200 --> 00:08:19,080
+to get crazy, you can actually put an outbound firewall and prevent anything from talking to
+
+85
+00:08:19,080 --> 00:08:22,900
+the outside world from your computer. And that's the super way to protect you because then you
+
+86
+00:08:22,900 --> 00:08:28,800
+can't, nothing can open up a reverse server to you. Have you done any hack the box? I did a
+
+87
+00:08:28,800 --> 00:08:33,300
+couple of those where you have to set up a server and then, you know, because you can't directly
+
+88
+00:08:33,300 --> 00:08:36,720
+connect to it. So you open up a back door and then you connect to the back door. The back door
+
+89
+00:08:36,720 --> 00:08:41,660
+connects to you actually and then you tunnel through that and it's really common way to get
+
+90
+00:08:41,660 --> 00:08:46,560
+into a system but you can shut all of that down by having a firewall but more importantly just
+
+91
+00:08:46,560 --> 00:08:49,800
+just knowing what's on your system you don't have to really freak out with your firewalls and stuff
+
+92
+00:08:49,800 --> 00:08:54,240
+as long as you every day you can or every day or two you can like get a report in your mail or
+
+93
+00:08:54,240 --> 00:08:58,880
+something and go say hey what what's changed here has there any new files and this is how i caught
+
+94
+00:08:58,880 --> 00:09:04,620
+the hacker who set tried to set himself up in in my uh slash dev and i caught him before he set
+
+95
+00:09:04,620 --> 00:09:08,920
+everything up and trojans everything and you know when they trojan you then you can't see anything
+
+96
+00:09:08,920 --> 00:09:13,540
+because ls and everything doesn't show up so you want a solution that doesn't depend on any common
+
+97
+00:09:13,540 --> 00:09:17,720
+commands because those things are the first things to get trojan when somebody's got a root
+
+98
+00:09:17,720 --> 00:09:26,760
+kid on your system so this uh this little you know accidental scare this morning that i had
+
+99
+00:09:26,760 --> 00:09:31,400
+by thinking somebody might have invaded my system made me think oh i gotta put this on here
+
+100
+00:09:31,400 --> 00:09:38,800
+and frankly i think other people probably should as well um this looks to me like uh
+
+101
+00:09:38,800 --> 00:09:44,120
+like tripwire is the same in fact oh tw admin there you go it's it's this is interesting it's
+
+102
+00:09:44,120 --> 00:09:49,260
+like flashback in fact when i started this video today i did not uh anticipate finding this this
+
+103
+00:09:49,260 --> 00:09:53,980
+was a real lucky find uh on the video i thought it had been gone i thought it had been consumed
+
+104
+00:09:53,980 --> 00:09:59,340
+by tripwire inc and this was forever going to not be allowed to be used uh you know because
+
+105
+00:09:59,340 --> 00:10:07,100
+had been made into something else. Man, it's got really great reporting. It looks like it's got a
+
+106
+00:10:07,100 --> 00:10:14,160
+binary report file. Once again, another reason to make Pagan so that I can write a query language
+
+107
+00:10:14,160 --> 00:10:22,900
+for my tripwire results. Yeah. And this is the kind of thing that TJ would probably be interested
+
+108
+00:10:22,900 --> 00:10:29,500
+it into with his apex stuff i'd love to probably talk to him about that um testing email configures
+
+109
+00:10:29,500 --> 00:10:33,900
+i don't need to do any of this stuff so this has got a lot of extra stuff oh shit it's c++ of
+
+110
+00:10:33,900 --> 00:10:40,500
+course and this need this dude okay somebody wants uh you know i'm gonna put it on the wishlist right
+
+111
+00:10:40,500 --> 00:10:45,980
+now i'm gonna put on the wishlist right now and i'm gonna make it when i get time and i'm gonna
+
+112
+00:10:45,980 --> 00:10:51,080
+start I'm gonna scope it out right now I'm gonna like carve out some space for
+
+113
+00:10:51,080 --> 00:10:57,680
+it I bet I doubt very seriously that narc is available on github I doubt it I
+
+114
+00:10:57,680 --> 00:11:08,960
+doubts it / narc yeah there's an arc already wired long time cocoa and rails
+
+115
+00:11:08,960 --> 00:11:19,120
+coder okay well i mean i'm not gonna judge um you can never judge anybody by their repo anyway a lot
+
+116
+00:11:19,120 --> 00:11:26,000
+of times it's so out of date i bet you there's a narc on gitlab though nope there already is
+
+117
+00:11:26,000 --> 00:11:36,500
+there's a narc well that's fine um since december 13 2018 relatively new user um anyway so we can
+
+118
+00:11:36,500 --> 00:11:44,340
+still make it, right? And I'm going to make it actually, just not right now. But I am going to
+
+119
+00:11:44,340 --> 00:11:48,460
+carve out space for it, which I tend to do. Maybe rather than doing that, I'm going to go ahead and
+
+120
+00:11:48,460 --> 00:11:58,980
+just make a wish list thing really quick. So bear with me, particularly because I want people to
+
+121
+00:11:58,980 --> 00:12:00,580
+See what's out there.
+
+122
+00:12:00,580 --> 00:12:04,060
+And maybe start it without me.
+
+123
+00:12:04,060 --> 00:12:13,320
+I'm going to mention again, I'm on library now, lbry.tv.
+
+124
+00:12:13,320 --> 00:12:15,960
+If you want to go there instead of YouTube or wherever.
+
+125
+00:12:15,960 --> 00:12:21,940
+That's kind of a nice backup because, you know, reasons.
+
+126
+00:12:21,940 --> 00:12:22,680
+What am I doing?
+
+127
+00:12:22,680 --> 00:12:27,380
+I haven't woken up fully yet, even though I've been up for a long time.
+
+128
+00:12:28,740 --> 00:12:31,800
+All right, so I'm still making a blog entry.
+
+129
+00:12:31,800 --> 00:12:34,000
+What the, Rob, pay attention to what you're doing.
+
+130
+00:12:34,000 --> 00:12:34,820
+Okay, here we go.
+
+131
+00:12:34,820 --> 00:12:40,260
+So, NARC, an open source tripwire replacement,
+
+132
+00:12:40,260 --> 00:12:43,140
+as if I couldn't type that, but all right.
+
+133
+00:12:43,140 --> 00:12:55,260
+The original tripwire, oopsie.
+
+134
+00:12:56,700 --> 00:13:00,320
+I wonder if I have it in the other buffer. Let me see. Yep.
+
+135
+00:13:00,320 --> 00:13:05,880
+The original tripwire seems to be alive and well.
+
+136
+00:13:05,880 --> 00:13:13,740
+However, it looks like it could use an update.
+
+137
+00:13:13,740 --> 00:13:22,880
+And perhaps a rewrite in a modern language.
+
+138
+00:13:25,460 --> 00:13:50,800
+I'd also like to focus on the reporting aspect above all others, above all, and add both inbound
+
+139
+00:13:50,800 --> 00:13:54,520
+and outbound ports
+
+140
+00:13:54,520 --> 00:13:58,420
+to the monitor
+
+141
+00:13:58,420 --> 00:14:03,520
+to
+
+142
+00:14:03,520 --> 00:14:05,640
+narc on
+
+143
+00:14:05,640 --> 00:14:16,620
+to narc on stuff
+
+144
+00:14:16,620 --> 00:14:20,080
+that is not
+
+145
+00:14:20,080 --> 00:14:36,720
+supposed to be on my system. How's it going? How's it going, Peter? So there we go. That's
+
+146
+00:14:36,720 --> 00:14:52,760
+what I want. Let me build that real quick. Save added NARC to the wish list. And that's really it.
+
+147
+00:14:52,760 --> 00:15:00,780
+I'm probably going to drop the stream and come back so I have a new title. I'm going to get back
+
+148
+00:15:00,780 --> 00:15:05,920
+to the pagan development a little bit here, but let me just wrap up. So for those who are just
+
+149
+00:15:05,920 --> 00:15:12,480
+joining me um once upon a time there was a tool called tripwire that would tell you you could set
+
+150
+00:15:12,480 --> 00:15:19,640
+it up to run reports on your system and it would send you an email or whatever uh notifying you of
+
+151
+00:15:19,640 --> 00:15:24,740
+any changes to your system and by using this you could detect hackers almost immediately
+
+152
+00:15:24,740 --> 00:15:31,940
+um there's nothing you can do you you cannot hack a computer without creating files on the computer
+
+153
+00:15:31,940 --> 00:15:35,680
+it's almost impossible unless you'd have to take over an application but those applications would
+
+154
+00:15:35,680 --> 00:15:39,800
+have to change unless there's like a running daemon process that that would go away as soon
+
+155
+00:15:39,800 --> 00:15:44,640
+as that daemon process is restarted in other words detecting change files no matter where they are
+
+156
+00:15:44,640 --> 00:15:49,460
+uh is one of the best ways to detect whether you've been hacked and you don't have to do any
+
+157
+00:15:49,460 --> 00:15:55,800
+crazy signatures and all that shit that mcafee does mcafee's a shit by the way go read up on
+
+158
+00:15:55,800 --> 00:16:00,400
+what's happening with that whole fiasco uh i'm not talking about the company i'm talking about
+
+159
+00:16:00,400 --> 00:16:09,080
+the person um and you know so just being able to detect what has happened on the system is a big
+
+160
+00:16:09,080 --> 00:16:14,480
+deal and that's what tripwire used to do and then it became tripwire inc and it kind of faded into
+
+161
+00:16:14,480 --> 00:16:19,980
+obscurity and i didn't know it even existed and i just found it on github just now uh but when i
+
+162
+00:16:19,980 --> 00:16:24,900
+started the video i was like man we need to make one of these so that's the that's the the rerun
+
+163
+00:16:24,900 --> 00:16:30,480
+on all that. I also don't want it to be GPL2. So that's another reason to do it. I'm going to put
+
+164
+00:16:30,480 --> 00:16:37,700
+that in my notes here. This is the kind of thing that I think, I mean, I appreciate that it could
+
+165
+00:16:37,700 --> 00:16:42,400
+be GPL2, but I want more wider adoption, including by people in the enterprise who can't use GPL2
+
+166
+00:16:42,400 --> 00:16:47,500
+through no fault of their own. They're not allowed. Their companies don't allow them to use it. So if
+
+167
+00:16:47,500 --> 00:16:52,020
+you were to run GPL2 software as a part of, you know, like global services at IBM for something
+
+168
+00:16:52,020 --> 00:16:57,460
+like that you could get in trouble because you know you're well you're getting less trouble at
+
+169
+00:16:57,460 --> 00:17:01,160
+ibmg and global services because they they use open source all the time because they're a service
+
+170
+00:17:01,160 --> 00:17:05,600
+they're not a product but if you know it's still it's always one of those gray areas to use gpl
+
+171
+00:17:05,600 --> 00:17:10,180
+software at all in the enterprise which sucks because it allows apple to rape bsd and not
+
+172
+00:17:10,180 --> 00:17:15,540
+tell anybody that they are using them at all um but you know it is a little bit more permissive
+
+173
+00:17:15,540 --> 00:17:27,680
+get more adopted. So, uh, another consideration, uh, would be the license. So change from GPL
+
+174
+00:17:27,680 --> 00:17:41,280
+V2 to Apache. Uh, that's all. Oops. That's all. And, uh, so yeah, that's all I was doing. I just
+
+175
+00:17:41,280 --> 00:17:46,620
+want to talk about it i do want to make it i'm not quite to the position where i'm going to go
+
+176
+00:17:46,620 --> 00:17:51,000
+ahead and carve out uh get lab space for it everything like that because we already have
+
+177
+00:17:51,000 --> 00:17:56,660
+um we've already we've already proven that there's there's not enough domain space out there to take
+
+178
+00:17:56,660 --> 00:18:00,920
+it over it'll have to be a subproject or some other project so i'm not gonna not gonna mess
+
+179
+00:18:00,920 --> 00:18:07,360
+with that but uh in short we need a tool that tells everybody what's changed on the system in
+
+180
+00:18:07,360 --> 00:18:12,580
+order to catch potential hackers who've gotten on your system such as the one who set up shop in
+
+181
+00:18:12,580 --> 00:18:21,060
+my slash dev uh some time ago back when i was a kid a kid a youngun caught him though definitely
+
+182
+00:18:21,060 --> 00:18:32,840
+caught him reported him everything so what an ibm de speaking of ibm for ibm cloud and the author
+
+183
+00:18:32,840 --> 00:18:35,800
+from the right of the book, practical cloud security.
+
+184
+00:18:35,800 --> 00:18:38,500
+Interesting, so at least he's used to using Tripwire.
+
+185
+00:18:38,500 --> 00:18:40,040
+It looks like he's probably my age.
+
+186
+00:18:40,040 --> 00:18:44,240
+Key Weston, committed to the repository.
+
+187
+00:18:44,240 --> 00:18:46,340
+Portland, good old Portland.
+
+188
+00:18:46,340 --> 00:18:49,700
+This is where it came from, by the way.
+
+189
+00:18:49,700 --> 00:18:51,200
+So the whole tool came from Portland.
+
+190
+00:18:51,200 --> 00:18:54,340
+That's where Tripwire is, that Tripwire Inc is.
+
+191
+00:18:54,340 --> 00:18:56,780
+There's a lot of good, yeah, there, see there,
+
+192
+00:18:56,780 --> 00:18:58,200
+that person's from Tripwire Inc.
+
+193
+00:18:58,200 --> 00:19:02,480
+Tripwire Inc's a, it looks like a pretty good company.
+
+194
+00:19:02,480 --> 00:19:09,040
+I just wish that everything didn't grow up and become annoyingly proprietary.
+
+195
+00:19:09,040 --> 00:19:12,120
+I'm not against proprietary software.
+
+196
+00:19:12,120 --> 00:19:16,560
+I just sometimes wish that there were better things out there that weren't proprietary.
+
+197
+00:19:16,560 --> 00:19:19,480
+So we can rewrite this.
+
+198
+00:19:19,480 --> 00:19:25,400
+We can actually, because this is GPL2, we can completely rip the whole thing and copy its architecture and design.
+
+199
+00:19:25,400 --> 00:19:26,580
+Let's save ourselves a lot of time.
+
+200
+00:19:26,580 --> 00:19:27,980
+They even wrote man pages.
+
+201
+00:19:27,980 --> 00:19:30,040
+We can look at all those kind of things.
+
+202
+00:19:30,040 --> 00:19:31,980
+So that's an effort that I definitely want to do.
+
+203
+00:19:32,060 --> 00:19:33,060
+I put that in my wishlist.
+
+204
+00:19:33,060 --> 00:19:36,320
+If anybody else wants to do this, I don't care.
+
+205
+00:19:36,320 --> 00:19:37,140
+I just want it done.
+
+206
+00:19:37,140 --> 00:19:38,440
+I just want to be able to run it.
+
+207
+00:19:38,440 --> 00:19:43,820
+And you can actually do this very thing with a find command and a shell script, right?
+
+208
+00:19:43,820 --> 00:19:46,580
+I mean, you can simulate the entire thing with one find command.
+
+209
+00:19:46,580 --> 00:19:47,820
+I wonder how hard that would be.
+
+210
+00:19:47,820 --> 00:19:52,220
+So let's do that.
+
+211
+00:19:52,220 --> 00:19:53,960
+Let's do it with a single find command.
+
+212
+00:19:53,960 --> 00:19:56,440
+Actually, no, because I don't want to have you seal my system.
+
+213
+00:19:56,440 --> 00:20:01,220
+But all it would really need to be is it's the same one I did like has changed, right?
+
+214
+00:20:02,060 --> 00:20:07,020
+um in fact i already have you know what i already have i already have one
+
+215
+00:20:07,020 --> 00:20:11,420
+well it would give me all the file names and then what you have to do is you have to do the
+
+216
+00:20:11,420 --> 00:20:16,780
+diff against the file this is a pretty easy shell script to write let me challenge you to write that
+
+217
+00:20:16,780 --> 00:20:28,060
+shell script uh so i have um has changed uh i think i do no what is it it's this is the way i
+
+218
+00:20:28,060 --> 00:20:38,620
+do my my automatic uh testing stuff on change got vic on change there's on change and then has changed
+
+219
+00:20:38,620 --> 00:20:43,900
+has changed is a list of all the files that have changed within a certain directory
+
+220
+00:20:43,900 --> 00:20:56,380
+um yep and then changed yeah there it is there's the find so i need all you need to do is make a
+
+221
+00:20:56,380 --> 00:21:02,860
+make a file and say okay show me every single file that has changed since this last file changed
+
+222
+00:21:02,860 --> 00:21:09,740
+and you just take those two things and dip them and the ones that the ones that uh you just have
+
+223
+00:21:09,740 --> 00:21:15,080
+to you have to dip it against an exceptions list so the way tripwire works is uh you run
+
+224
+00:21:15,080 --> 00:21:21,820
+you know i can run this right now actually and just run it on my my root directory
+
+225
+00:21:21,820 --> 00:21:28,020
+you know let's do that changed and it'll give me all the files that have changed within my directory
+
+226
+00:21:28,020 --> 00:21:33,500
+right a lot of them obviously and those have all changed this last time i ran it now watch when i
+
+227
+00:21:33,500 --> 00:21:40,580
+run it there's not gonna be anything there why did you see what just happened there here you can
+
+228
+00:21:40,580 --> 00:21:48,940
+have this program i'll give it to you free of charge you can have the change program okay all
+
+229
+00:21:48,940 --> 00:21:55,900
+it does is it makes a temp file that sees what's changed let's see what's changed and since then
+
+230
+00:21:55,900 --> 00:22:01,100
+there you go well man look at all that firefox stuff like updating its cache like crazy right
+
+231
+00:22:01,100 --> 00:22:08,740
+so the only other thing you need to add to this script and to have effectively a simple tripwire
+
+232
+00:22:08,740 --> 00:22:16,940
+is is an exceptions list and so then you create like a glob star and you pass it into find right
+
+233
+00:22:16,940 --> 00:22:22,440
+you say hey okay anything that's in here don't don't include it and and then you can like out
+
+234
+00:22:22,440 --> 00:22:25,480
+out log because when you do this on your whole system of course you're going to have syslogs
+
+235
+00:22:25,480 --> 00:22:29,680
+and everything i could be firing all the time and so what you say is you just say okay i don't care
+
+236
+00:22:29,680 --> 00:22:33,600
+about anything that matches here and here and here but other than anything else i want to see it
+
+237
+00:22:33,600 --> 00:22:41,520
+and then you have uh you just turn it on in fact you know you could even put it in a file that just
+
+238
+00:22:41,520 --> 00:22:46,940
+sits there you get in a daemon that just sits there and tells you and and you could you know
+
+239
+00:22:46,940 --> 00:22:51,000
+you could have you could have that being a file you can come in every morning and see it you can
+
+240
+00:22:51,000 --> 00:22:56,180
+have an email yourself every day that's what i used to do um i mean back when proc mail was around
+
+241
+00:22:56,180 --> 00:23:03,920
+and stuff um and so yeah it just tells you everything that's changed uh what else do we
+
+242
+00:23:03,920 --> 00:23:08,620
+have man look at all that stuff that changed firefox is pretty busy in the background there
+
+243
+00:23:08,620 --> 00:23:15,080
+oh look my WeChat changed because I wrote something to it uh oh what's this Skype for
+
+244
+00:23:15,080 --> 00:23:25,080
+Linux changed hey I already have a tripwire huzzah turns out I already had it it's just find
+
+245
+00:23:25,080 --> 00:23:31,780
+so that is one of the better things about find but it's still worth doing I think I still think
+
+246
+00:23:31,780 --> 00:23:36,060
+this is worth you've ever noticed this look at this Firefox all the Firefox and Chrome stuff is
+
+247
+00:23:36,060 --> 00:23:41,020
+all using sqlite table i was talking about sqlite the other day yeah this is all using like flat
+
+248
+00:23:41,020 --> 00:23:48,280
+file sqlite these are all sql databases i just think that's really cool cool um even your cookies
+
+249
+00:23:48,280 --> 00:23:53,080
+are sqlite files now they're all data which means you can access them all using sqlite from the
+
+250
+00:23:53,080 --> 00:23:57,780
+command line if you want to go like do searches against your cookies and stuff yeah pretty cool
+
+251
+00:23:57,780 --> 00:24:03,400
+Anyway, so I'm running changed, and you can go get a copy of it there.
+
+252
+00:24:03,400 --> 00:24:06,100
+What is this?
+
+253
+00:24:06,100 --> 00:24:07,480
+Skylib?
+
+254
+00:24:07,480 --> 00:24:08,180
+Who's Skylib?
+
+255
+00:24:08,180 --> 00:24:09,200
+Skype for Linux.
+
+256
+00:24:09,200 --> 00:24:12,280
+Skype for Linux, cache, transfer security.
+
+257
+00:24:12,280 --> 00:24:17,500
+So if you want to look at what people are changing and stuff, this is the way to do it.
+
+258
+00:24:17,500 --> 00:24:23,720
+So actually, porting that into Go is not going to be very hard.
+
+259
+00:24:25,800 --> 00:24:29,460
+that might be like a weekend hackathon project.
+
+260
+00:24:29,460 --> 00:24:32,080
+What hackathons do we have that are coming up, guys?
+
+261
+00:24:32,080 --> 00:24:34,320
+Do we have any hackathons coming up?
+
+262
+00:24:34,320 --> 00:24:37,100
+I don't do hackathons very much.
+
+263
+00:24:37,100 --> 00:24:41,700
+I think there's a GitLab hackathon coming up, right?
+
+264
+00:24:41,700 --> 00:24:44,080
+No, is there?
+
+265
+00:24:44,080 --> 00:24:47,500
+But that means you want to hack on hackathon.
+
+266
+00:24:47,500 --> 00:24:50,620
+I want to find like a generic cybersecurity hackathon.
+
+267
+00:24:50,620 --> 00:24:53,560
+GitLab hackathon is a virtual event.
+
+268
+00:24:54,520 --> 00:24:57,280
+Contributing code documentation, translation, UX, or two more to the GitLab.
+
+269
+00:24:57,280 --> 00:24:58,220
+To the GitLab.
+
+270
+00:24:58,220 --> 00:25:01,460
+I love using unnecessary articles, definite articles.
+
+271
+00:25:01,460 --> 00:25:03,820
+That's why I put the thought in front of everything, in case you're wondering.
+
+272
+00:25:03,820 --> 00:25:13,060
+So, yeah, I'm pretty sure Netlify had one, and I know that DigitalOcean is having one.
+
+273
+00:25:13,060 --> 00:25:14,780
+Hacktoberfest, right?
+
+274
+00:25:14,780 --> 00:25:19,520
+DigitalOcean Hacktoberfest.
+
+275
+00:25:19,520 --> 00:25:22,200
+But I don't know what that means, actually.
+
+276
+00:25:22,200 --> 00:25:23,480
+I haven't ever really read about it.
+
+277
+00:25:23,480 --> 00:25:24,500
+Let's go read about it really quick.
+
+278
+00:25:24,520 --> 00:25:30,620
+what i'm looking for right now is is an opportunity to do narc we could start narc as a as a hacked as
+
+279
+00:25:30,620 --> 00:25:36,980
+a as a hacktober ish hackathon sort of thing is it hacktoberfest this is the kind of project that
+
+280
+00:25:36,980 --> 00:25:42,920
+we could like carve out a day or two and just knock it out you know what i mean you just like
+
+281
+00:25:42,920 --> 00:25:50,120
+knock it out and then collaborate on it you know is it is it so they do four pull requests to get
+
+282
+00:25:50,120 --> 00:25:56,700
+shirt oh my god well does it matter what open source project it is because i've been trying to
+
+283
+00:25:56,700 --> 00:26:02,620
+get people to do that a lot so they think that there are a lot of spam yeah a lot of spam
+
+284
+00:26:02,620 --> 00:26:08,540
+interesting uh like painter said a lot of spam well you know i i mean that's actually interesting
+
+285
+00:26:08,540 --> 00:26:13,040
+because that's one of the ways that i try to help people when i mentor them is i i try to keep a lot
+
+286
+00:26:13,040 --> 00:26:17,620
+of open source projects running so people can contribute to those projects on a smaller scale
+
+287
+00:26:17,620 --> 00:26:19,720
+until they can ramp up to some of the bigger projects.
+
+288
+00:26:19,720 --> 00:26:21,720
+And that's how Ethan's made Seaview.
+
+289
+00:26:21,720 --> 00:26:25,800
+I mean, color pick, whatever.
+
+290
+00:26:25,800 --> 00:26:28,220
+Seapick, color picker.
+
+291
+00:26:28,220 --> 00:26:29,160
+It's really cool.
+
+292
+00:26:29,160 --> 00:26:30,540
+Do I have it on here still?
+
+293
+00:26:30,540 --> 00:26:31,740
+I wonder if I have it on here still.
+
+294
+00:26:31,740 --> 00:26:32,940
+Seapick.
+
+295
+00:26:32,940 --> 00:26:34,020
+Nope.
+
+296
+00:26:34,020 --> 00:26:38,040
+See, yes.
+
+297
+00:26:38,040 --> 00:26:40,100
+Is it color pick?
+
+298
+00:26:40,100 --> 00:26:41,040
+I forgot it.
+
+299
+00:26:41,040 --> 00:26:42,100
+I forgot the name of it.
+
+300
+00:26:42,100 --> 00:26:46,300
+Anyway, how's it going, Nell?
+
+301
+00:26:47,620 --> 00:26:54,020
+uh so yeah here let me see what's changed since now let's go look for change now oh my gosh look
+
+302
+00:26:54,020 --> 00:27:00,120
+at that i like go to sleep now obviously i just need to make an exceptions list for my change list
+
+303
+00:27:00,120 --> 00:27:07,280
+huh hmm what if i just changed now you now you know what i'm i i'm you guys know what ends up
+
+304
+00:27:07,280 --> 00:27:17,580
+happening now right four hours later it's like all i need to do here is make an exception sort
+
+305
+00:27:17,580 --> 00:27:24,460
+and i'm good to go three people needs to opt in to participate to october fest does it i see
+
+306
+00:27:24,460 --> 00:27:28,680
+so not every repo counts these there these are changes since this year because of spam
+
+307
+00:27:28,680 --> 00:27:35,140
+uh that makes sense it makes sense makes sense it makes a lot of sense this is really all you need
+
+308
+00:27:35,140 --> 00:27:36,980
+So how can we do this?
+
+309
+00:27:36,980 --> 00:27:39,000
+Let's see if we could just make a quick addition here.
+
+310
+00:27:39,000 --> 00:27:45,000
+Look, I want everything that does not have the following prefix.
+
+311
+00:27:45,000 --> 00:27:50,420
+So yeah, let's do that.
+
+312
+00:27:50,420 --> 00:27:57,400
+I mean, I could just combine.
+
+313
+00:27:57,400 --> 00:27:59,600
+I mean, it wouldn't be the fastest, most efficient way,
+
+314
+00:27:59,600 --> 00:28:04,280
+but what I could do is I could throw that in, combine it,
+
+315
+00:28:04,360 --> 00:28:08,460
+And then did unique on the files and then just stick with the files that are unique.
+
+316
+00:28:08,460 --> 00:28:15,200
+If they're not unique, well, actually, no, because I'd have to do a said filter.
+
+317
+00:28:15,200 --> 00:28:20,560
+Actually, I can think of a million ways to do this in shell right now.
+
+318
+00:28:20,560 --> 00:28:24,200
+Then it's really, I'm really fighting back the urge to do that.
+
+319
+00:28:24,200 --> 00:28:30,000
+All we really need to do is change these fines and then pipe them into exceptionalist effects.
+
+320
+00:28:30,120 --> 00:28:36,460
+I think FIND already has an exceptions syntax in it.
+
+321
+00:28:36,460 --> 00:28:41,760
+And I haven't, I mean, FIND is one of those commands that nobody ever fully understands.
+
+322
+00:28:41,760 --> 00:28:46,560
+And the more people who understand, I have worked with professional system administrators
+
+323
+00:28:46,560 --> 00:28:48,800
+who had no idea FIND existed.
+
+324
+00:28:48,800 --> 00:28:51,060
+And they were in their 40s.
+
+325
+00:28:51,060 --> 00:28:52,560
+I kid you not.
+
+326
+00:28:52,560 --> 00:28:56,340
+And I was like, how have you been doing your job without FIND?
+
+327
+00:28:58,360 --> 00:29:04,580
+So, any dash T, blah, blah, blah, FSType, find it.
+
+328
+00:29:04,580 --> 00:29:09,140
+So, it's one of those commands that's like its own command unto itself, kind of like GPG.
+
+329
+00:29:09,140 --> 00:29:15,580
+Let's see, day start, measure times, no, follow, deprecated, no.
+
+330
+00:29:15,580 --> 00:29:20,840
+Test which appear on it, it's coming on, blah, blah, blah.
+
+331
+00:29:20,840 --> 00:29:24,920
+Oh, I guess we could do follow and have it just keep telling us what's new.
+
+332
+00:29:26,460 --> 00:29:28,380
+Last week with typos, because of this event, really?
+
+333
+00:29:28,380 --> 00:29:34,120
+Maybe that's why I got so many Golang project things.
+
+334
+00:29:34,120 --> 00:29:41,720
+I think I opened up, I just noticed I got three issues on the Go thing.
+
+335
+00:29:41,720 --> 00:29:45,680
+Somebody was asking me if it was an open source project, and I'm like, aha.
+
+336
+00:29:45,680 --> 00:29:51,300
+I was like, now I'm starting to put it all together.
+
+337
+00:29:51,300 --> 00:29:53,580
+These are mine, though.
+
+338
+00:29:53,580 --> 00:29:54,240
+These are all mine.
+
+339
+00:29:54,240 --> 00:29:58,300
+so i didn't get a random i didn't i didn't get around it that's all these have all been closed
+
+340
+00:29:58,300 --> 00:30:06,440
+i gotta close those not right now though procrastinate uh that's interesting pain i
+
+341
+00:30:06,440 --> 00:30:11,080
+mean because you do you're all you're all over those open source projects um i'm wondering if
+
+342
+00:30:11,080 --> 00:30:16,640
+we can do the exceptions list there's got to be an exceptions thing and already in find if there is
+
+343
+00:30:16,640 --> 00:30:26,740
+we are good to go max depth no ignore re-erase no no leave no mount no don't descend into
+
+344
+00:30:26,740 --> 00:30:32,020
+file systems because that would like slam your nfs if you're still using that back in the day
+
+345
+00:30:32,020 --> 00:30:39,080
+min depth no before he found out about tab completion oh my god
+
+346
+00:30:39,080 --> 00:30:46,480
+do you see why i want to make more content about this about terminal proficiency is the word we'll
+
+347
+00:30:46,480 --> 00:30:53,160
+use because people don't know mac is like a a rock star of a c coder and he never knew about
+
+348
+00:30:53,160 --> 00:30:58,700
+set dash ovi even though he's a big vi user you know i'm not i'm not i'm not picking on him i'm
+
+349
+00:30:58,700 --> 00:31:06,680
+just saying yeah it's like i i had a couple people look three months three months ago i
+
+350
+00:31:06,680 --> 00:31:11,200
+discovered cd path because i was trying to see if bash had the same thing z shell had
+
+351
+00:31:11,200 --> 00:31:17,840
+it. Never known about it. I use it every day now. And it's not documented anywhere because it's kind
+
+352
+00:31:17,840 --> 00:31:22,760
+of controversial, but no more controversial than a regular path as far as I'm concerned.
+
+353
+00:31:22,760 --> 00:31:31,040
+I'm not seeing anything here in Find that would allow me to provide an exceptions list. That's
+
+354
+00:31:31,040 --> 00:31:36,340
+what I want now. Obviously, I can just pipe it into a thing that compares my exceptions list.
+
+355
+00:31:36,340 --> 00:31:41,560
+i can even do it just you know with unique i talked about that but i'm looking for something
+
+356
+00:31:41,560 --> 00:31:53,260
+that is in i could do a not regex you can do not predicates with find yeah you can
+
+357
+00:31:53,260 --> 00:31:58,120
+find is an entire language man find is you know what oh
+
+358
+00:31:58,120 --> 00:32:01,340
+you know what
+
+359
+00:32:01,340 --> 00:32:02,740
+oh my gosh
+
+360
+00:32:02,740 --> 00:32:05,820
+you know
+
+361
+00:32:05,820 --> 00:32:06,800
+what
+
+362
+00:32:06,800 --> 00:32:13,200
+I just got another idea
+
+363
+00:32:13,200 --> 00:32:14,380
+I have to write this down
+
+364
+00:32:14,380 --> 00:32:17,640
+why does this
+
+365
+00:32:17,640 --> 00:32:18,380
+not exist
+
+366
+00:32:18,380 --> 00:32:25,380
+we need a find
+
+367
+00:32:25,380 --> 00:32:25,900
+replacement
+
+368
+00:32:25,900 --> 00:32:48,980
+I want to find that with a good query language, the find command, whoopsie, I am not typing
+
+369
+00:32:48,980 --> 00:33:03,860
+very well. Defined command is a... Oh, you found it? -iname -finame -txt not iname dot...
+
+370
+00:33:03,860 --> 00:33:12,900
+Findtxt but ignores all dot files. Yes. The problem is that we need to derive that
+
+371
+00:33:12,900 --> 00:33:18,420
+from... We need to derive the list of files from a file.
+
+372
+00:33:18,980 --> 00:33:36,180
+and i'm almost positive it exists uh essential tool for system administration um particularly um
+
+373
+00:33:36,180 --> 00:33:48,100
+uh uh disk usage and uh security audits
+
+374
+00:33:48,980 --> 00:34:17,160
+But the syntax of the arguments has always been ridiculously difficult to remember, requiring multiple references.
+
+375
+00:34:18,980 --> 00:34:32,860
+to the man page wouldn't it be cool that be cool if we came up with a find
+
+376
+00:34:32,860 --> 00:34:49,980
+replacement that had a drop dead simple query language that it read either as a
+
+377
+00:34:49,980 --> 00:35:09,020
+single string or or passed into standard output or just placed in a file with a
+
+378
+00:35:09,020 --> 00:35:22,400
+shebang line pointing to it it would essentially be a link it would be let's
+
+379
+00:35:22,400 --> 00:35:32,660
+see it's not essentially it would be an actual language for finding things on
+
+380
+00:35:32,660 --> 00:35:49,660
+your system. No, not, like, awk, or said. Alright, so, okay, good resources for Golang.
+
+381
+00:35:49,660 --> 00:35:57,920
+No, actually, the answer is no. Not for a beginner. I'm sorry. I hate saying that. I
+
+382
+00:35:57,920 --> 00:35:58,640
+I want to make one.
+
+383
+00:35:58,640 --> 00:36:01,240
+I've actually talked about it in the books I want to author.
+
+384
+00:36:01,240 --> 00:36:06,640
+Here is my list of all the resources I've gathered.
+
+385
+00:36:06,640 --> 00:36:08,220
+I'm not saying any of them are particularly good.
+
+386
+00:36:08,220 --> 00:36:10,420
+A lot of them are really out of date.
+
+387
+00:36:10,420 --> 00:36:11,780
+I started to review them all.
+
+388
+00:36:11,780 --> 00:36:16,120
+It just really depends on what you're trying to get out of the language.
+
+389
+00:36:16,120 --> 00:36:24,980
+If you already have coding experience, let's see, for what do you want to use Go?
+
+390
+00:36:24,980 --> 00:36:26,280
+There you go.
+
+391
+00:36:26,280 --> 00:36:26,900
+That's a good question.
+
+392
+00:36:27,920 --> 00:36:34,060
+So my standard suggestion is quite simply, go read the spec.
+
+393
+00:36:34,060 --> 00:36:38,580
+If you have any coding experience at all, so the answer to the question, is there any
+
+394
+00:36:38,580 --> 00:36:44,180
+good resources for a beginner to learn programming for the first time and go as their first language,
+
+395
+00:36:44,180 --> 00:36:45,740
+the answer is absolutely not.
+
+396
+00:36:45,740 --> 00:36:46,660
+There are none.
+
+397
+00:36:46,660 --> 00:36:51,260
+But if the answer, if your question is, I already know how to code and I want to learn
+
+398
+00:36:51,260 --> 00:37:00,600
+how to do go a lot um then then writing examples for my juniors that need to use go get uh extensively
+
+399
+00:37:00,600 --> 00:37:09,480
+interesting um go get hmm uh well i tell you what this is my standard recommendation
+
+400
+00:37:09,480 --> 00:37:18,000
+and uh i i really believe reading the spec the spec is not that hard or grok if you know ebnf
+
+401
+00:37:18,000 --> 00:37:23,840
+which you should you can read it and it has the entire spec of the language here it's not by
+
+402
+00:37:23,840 --> 00:37:28,320
+example it's like the actual spec it's like telling somebody to read the man page for bash right
+
+403
+00:37:28,320 --> 00:37:33,380
+but i still believe in that i believe the best place to get there's things in the man page such
+
+404
+00:37:33,380 --> 00:37:39,380
+as cd path that i have never read about anywhere else not on any website not in there's like you
+
+405
+00:37:39,380 --> 00:37:44,080
+know parameter expansion not covered anywhere in bash and the same goes for go the go specification
+
+406
+00:37:44,080 --> 00:37:49,260
+has things that you might not know uh it has things about profiling that i did not know about
+
+407
+00:37:49,260 --> 00:37:55,040
+uh juniors are lazy and i get i get you know yeah your users juniors are lazy i think the best thing
+
+408
+00:37:55,040 --> 00:38:03,140
+to do is to is to send them to tour go which obviously i hate because this is it it needs
+
+409
+00:38:03,140 --> 00:38:09,600
+javascript to run it and it's also really annoying beginners hate it um because you know
+
+410
+00:38:09,600 --> 00:38:11,480
+And then there's how to write Go and effective Go.
+
+411
+00:38:11,480 --> 00:38:13,260
+Effective Go is really important.
+
+412
+00:38:13,260 --> 00:38:20,020
+This is really good at giving you a sense of, like, the styles and the idioms from Go.
+
+413
+00:38:20,020 --> 00:38:23,020
+Not repeat yourself and blah, blah, blah.
+
+414
+00:38:23,020 --> 00:38:28,500
+But all this stuff in the Go world is basically like it's been written by C coders.
+
+415
+00:38:28,500 --> 00:38:32,660
+And so they expect you to know C already, and that really annoys me.
+
+416
+00:38:33,000 --> 00:38:41,860
+There's headfirstgo, which, headfirstgo, headfirstgo is not too bad.
+
+417
+00:38:41,860 --> 00:38:43,120
+The problem is it's ancient.
+
+418
+00:38:43,120 --> 00:38:44,980
+Ancient.
+
+419
+00:38:44,980 --> 00:38:47,200
+This is like ancient.
+
+420
+00:38:47,200 --> 00:38:55,500
+And when I was reading the specific, yeah, there's stuff in there that you'll just find.
+
+421
+00:38:55,500 --> 00:38:58,860
+I tell the people that too, to go to the whatwg if they want to learn HTML.
+
+422
+00:38:58,860 --> 00:39:01,680
+Go learn it from whatwg, which has examples.
+
+423
+00:39:03,000 --> 00:39:10,560
+Yeah. Yeah. Yeah. Yeah. So, uh, the problem with all the books is they try to eliminate the stuff
+
+424
+00:39:10,560 --> 00:39:16,140
+that they don't think is important. And almost always, that's a bad idea because that's eventually
+
+425
+00:39:16,140 --> 00:39:19,160
+going to, you're going to need it and you don't ever, you don't ever come around to getting it.
+
+426
+00:39:19,160 --> 00:39:27,660
+So this, this book is very, uh, approachable and fun and everything. Um, and I, I own it.
+
+427
+00:39:27,660 --> 00:39:29,740
+It's also inverted right now because I have dark mode on.
+
+428
+00:39:29,740 --> 00:39:33,800
+But I'm using MU PDF.
+
+429
+00:39:33,800 --> 00:39:38,620
+And this, I mean, I like the approach of the book.
+
+430
+00:39:38,620 --> 00:39:39,720
+This is what they're talking about right now.
+
+431
+00:39:39,720 --> 00:39:41,840
+But you get back to the end here.
+
+432
+00:39:41,840 --> 00:39:47,300
+And this is, you know, go syntax, go playground, do this, right?
+
+433
+00:39:47,300 --> 00:39:50,820
+The problem is that it doesn't, it's a nice happy introduction.
+
+434
+00:39:50,820 --> 00:39:52,920
+The problem is it doesn't talk about GoMod at all.
+
+435
+00:39:52,920 --> 00:39:54,280
+At all.
+
+436
+00:39:54,580 --> 00:39:58,420
+Because it's like teaching you Go 1.12, I think, 1.11.
+
+437
+00:39:58,420 --> 00:40:02,400
+And there hasn't been a new one out, and we're up to 1.15 now,
+
+438
+00:40:02,400 --> 00:40:04,860
+and GoMod is a massive, massive change.
+
+439
+00:40:04,860 --> 00:40:06,500
+I did a video on it.
+
+440
+00:40:06,500 --> 00:40:08,220
+It's still one of my biggest hits on YouTube
+
+441
+00:40:08,220 --> 00:40:10,220
+about how to set up a Go project properly
+
+442
+00:40:10,220 --> 00:40:11,540
+because nobody tells you how to do it.
+
+443
+00:40:11,540 --> 00:40:15,540
+Effective Go tells you how to do it right.
+
+444
+00:40:15,540 --> 00:40:19,220
+Effective Go updated itself.
+
+445
+00:40:19,220 --> 00:40:22,340
+I'm going to go ahead and save this.
+
+446
+00:40:22,340 --> 00:40:22,960
+Give me a second.
+
+447
+00:40:23,520 --> 00:40:27,260
+My KnowledgeNet build routine, which is something I still need to build out.
+
+448
+00:40:27,260 --> 00:40:30,840
+This is supposed to be a NARC tripwire thing.
+
+449
+00:40:30,840 --> 00:40:34,160
+I'm actually going to go ahead and shut down this video and restart it, so stay with me.
+
+450
+00:40:34,160 --> 00:40:35,120
+I'm not going to go anywhere.
+
+451
+00:40:35,120 --> 00:40:40,320
+I just need to retitle the video and stuff so that we can have a good break, a nice logical break.
+
+452
+00:40:40,320 --> 00:40:47,720
+And so I'm just going to save this here, find replacement idea.
+
+453
+00:40:47,720 --> 00:40:53,220
+I'm just publishing my wish list changes for the other thing, and you asked about the Go sources.
+
+454
+00:40:53,520 --> 00:41:00,580
+the first hour of doing things to go, yeah, well, and you should, right? I teach GoMod very first.
+
+455
+00:41:00,580 --> 00:41:05,540
+It's like, well, do I need it? Yes, you do. Don't try to do anything without GoMod. I mean,
+
+456
+00:41:05,540 --> 00:41:10,180
+it should be the first thing everybody does, even if you don't think you need it. And I refuse to
+
+457
+00:41:10,180 --> 00:41:16,340
+teach, oh, here's the simple happy way to do it, like go run, go main, go this, because it doesn't
+
+458
+00:41:16,340 --> 00:41:21,800
+stick with you. And then you, you know, something that works like package.json and node, well,
+
+459
+00:41:21,860 --> 00:41:27,200
+they have that right that's that's what that is i don't like package.json at all it's actually one
+
+460
+00:41:27,200 --> 00:41:35,040
+of brian doll's number one regrets about node um so yeah make sure you understand replace by the
+
+461
+00:41:35,040 --> 00:41:39,700
+way that took me six hours to find and when i found it i was like rejoicing and i teach it
+
+462
+00:41:39,700 --> 00:41:43,760
+everybody first thing because it's not covered replace is what saves you when you're working on
+
+463
+00:41:43,760 --> 00:41:47,580
+two things at the same time or you're working on private repos you're working on git repos that
+
+464
+00:41:47,580 --> 00:41:51,640
+aren't published and all this stuff and you don't want to use the caching server there's lots of
+
+465
+00:41:51,640 --> 00:41:55,560
+around the caching server, but the easiest way around the caching server is to use GoModReplace.
+
+466
+00:41:55,560 --> 00:41:59,800
+Just make sure you don't save it in your final project because it'll force everybody else to
+
+467
+00:41:59,800 --> 00:42:04,360
+use your locations, your local locations for your additional packages that are listed in
+
+468
+00:42:04,360 --> 00:42:09,560
+your required list for GoMod. And if you don't have that, then it will break. And it's actually
+
+469
+00:42:09,560 --> 00:42:16,360
+an open bug in Go, which I've complained about extensively. It has no business. Replace has no
+
+470
+00:42:16,360 --> 00:42:21,240
+business being in Go.Mod. It should have been in some other file that can be added to a gitignore.
+
+471
+00:42:21,640 --> 00:42:29,960
+But somebody made a really dumb decision there and they kept it in.
+
+472
+00:42:29,960 --> 00:42:33,760
+Anyway, so if you're looking for a book, this is a good one.
+
+473
+00:42:33,760 --> 00:42:36,520
+Yes, it's very junior.
+
+474
+00:42:36,520 --> 00:42:37,300
+It's very fun.
+
+475
+00:42:37,300 --> 00:42:38,180
+It's very Mickey Mouse.
+
+476
+00:42:38,180 --> 00:42:42,900
+People will feel like, oh, I refuse to, you know, I don't.
+
+477
+00:42:42,900 --> 00:42:44,700
+Why are they teaching reflection also?
+
+478
+00:42:44,700 --> 00:42:49,820
+I mean, I just don't get why they're teaching reflection in the first chapter.
+
+479
+00:42:51,000 --> 00:42:53,940
+And it's like, you shouldn't be using reflection anyway.
+
+480
+00:42:53,940 --> 00:42:57,080
+But whatever.
+
+481
+00:42:57,080 --> 00:43:02,300
+I do like the approach of this book better than all the other books for beginners.
+
+482
+00:43:02,300 --> 00:43:05,160
+The problem is it doesn't cover Go 1.13.
+
+483
+00:43:05,160 --> 00:43:08,000
+That's also, you've got to pay for it, you know.
+
+484
+00:43:08,000 --> 00:43:15,180
+So yeah, here, just running through it right now.
+
+485
+00:43:15,180 --> 00:43:16,440
+Valid operations.
+
+486
+00:43:16,440 --> 00:43:17,020
+Do this.
+
+487
+00:43:17,020 --> 00:43:19,720
+Go to golang.org, which isn't even a thing anymore.
+
+488
+00:43:21,000 --> 00:43:25,100
+Uh, no, I'm sorry. GoDoc is not a thing anymore. That's moved. There's a new site for that.
+
+489
+00:43:25,100 --> 00:43:31,980
+Um, do, do, do, do, do. If you're going to, it's just another thing that the book doesn't
+
+490
+00:43:31,980 --> 00:43:36,120
+encounter, doesn't, doesn't take into account. The number one first place to go, if you want
+
+491
+00:43:36,120 --> 00:43:45,880
+to learn go is go.dev. All right. Go.dev is the major source for all things learning about go.
+
+492
+00:43:45,880 --> 00:43:53,560
+go.dev is like the new home to take yeah yeah at least read it first yeah
+
+493
+00:43:53,560 --> 00:44:00,700
+uh yeah i'm not touching the reflect package man and ever that's why i don't use json tags
+
+494
+00:44:00,700 --> 00:44:05,880
+anymore instructs because i i refuse to use reflect unless i have to and it's just some
+
+495
+00:44:05,880 --> 00:44:11,380
+quick and dirty thing i would rather it my own marshalling from now on i i just i i hate it
+
+496
+00:44:11,380 --> 00:44:16,820
+sorry sorry if you made it irresponsible for it or you like it i apologize i am i am done with
+
+497
+00:44:16,820 --> 00:44:21,300
+reflect anyway i can get somebody was telling me that switch uses reflect quint do you know
+
+498
+00:44:21,300 --> 00:44:29,340
+do you know oh quint we had we had one of the go compiler team from google on the stream the other
+
+499
+00:44:29,340 --> 00:44:35,960
+day yeah i hope he comes back he's really nice dude yeah he started streaming on twitch too like
+
+500
+00:44:35,960 --> 00:44:40,960
+he's got like four streams up on twitch i want to i don't know but i want to i want to think that i
+
+501
+00:44:40,960 --> 00:44:44,160
+I might have inspired him to start streaming
+
+502
+00:44:44,160 --> 00:44:46,040
+because he's been streaming about some of his compiler stuff.
+
+503
+00:44:46,040 --> 00:44:47,380
+He's been working on compiler issues.
+
+504
+00:44:47,380 --> 00:44:48,760
+Yeah.
+
+505
+00:44:48,760 --> 00:44:51,820
+Anyway, so if you want to learn Go, this is the place to go.
+
+506
+00:44:51,820 --> 00:44:52,180
+Ha!
+
+507
+00:44:52,180 --> 00:44:53,560
+Oh, my God.
+
+508
+00:44:53,560 --> 00:44:54,960
+I actually said that.
+
+509
+00:44:54,960 --> 00:45:01,620
+He said Go Coffee.
+
+510
+00:45:01,620 --> 00:45:03,960
+I mean, this is just the community kind of portal.
+
+511
+00:45:03,960 --> 00:45:06,140
+Guess what?
+
+512
+00:45:06,140 --> 00:45:07,000
+Uh-oh.
+
+513
+00:45:07,000 --> 00:45:09,480
+Are you working at Google while you're on the Go team, too?
+
+514
+00:45:10,420 --> 00:45:14,180
+Your name is D Diego.
+
+515
+00:45:14,180 --> 00:45:17,700
+Are you the same one Diego?
+
+516
+00:45:17,700 --> 00:45:19,320
+I should probably know who you are,
+
+517
+00:45:19,320 --> 00:45:20,260
+but I don't.
+
+518
+00:45:20,260 --> 00:45:23,540
+Should I,
+
+519
+00:45:23,540 --> 00:45:26,980
+should I know you Dan Diego?
+
+520
+00:45:26,980 --> 00:45:31,580
+Are you the same person or just with a different account?
+
+521
+00:45:31,580 --> 00:45:33,980
+I'm sorry.
+
+522
+00:45:33,980 --> 00:45:34,220
+I,
+
+523
+00:45:34,220 --> 00:45:34,960
+I don't,
+
+524
+00:45:34,960 --> 00:45:35,960
+I don't know all the names.
+
+525
+00:45:35,960 --> 00:45:36,960
+I know like the big names,
+
+526
+00:45:36,960 --> 00:45:37,400
+but I'm not,
+
+527
+00:45:37,400 --> 00:45:39,300
+I'm not that into the go community to know.
+
+528
+00:45:39,300 --> 00:45:39,900
+I'm sorry.
+
+529
+00:45:39,980 --> 00:45:42,020
+I apologize if I don't know you.
+
+530
+00:45:42,020 --> 00:45:42,880
+I'll look you up.
+
+531
+00:45:42,880 --> 00:45:44,600
+It bothers me to go.
+
+532
+00:45:44,600 --> 00:45:46,160
+Oh, because you're DA Go?
+
+533
+00:45:46,160 --> 00:45:48,340
+I see, I see.
+
+534
+00:45:48,340 --> 00:45:50,480
+Okay, I gotcha, I gotcha.
+
+535
+00:45:50,480 --> 00:45:51,880
+The Dora song?
+
+536
+00:45:51,880 --> 00:45:52,820
+I love the Dora song.
+
+537
+00:45:52,820 --> 00:45:54,760
+My wife has Dora on all the time.
+
+538
+00:45:54,760 --> 00:45:56,700
+My stepson's 21 years old.
+
+539
+00:45:56,700 --> 00:46:00,380
+She still plays Dora.
+
+540
+00:46:00,380 --> 00:46:02,680
+Behind the map, behind the map.
+
+541
+00:46:02,680 --> 00:46:04,440
+Every time I have to work with Go-Lang maps,
+
+542
+00:46:04,440 --> 00:46:05,700
+I start singing the Dora song.
+
+543
+00:46:05,700 --> 00:46:06,940
+Behind the map.
+
+544
+00:46:09,200 --> 00:46:11,600
+I love it.
+
+545
+00:46:11,600 --> 00:46:12,260
+I love it.
+
+546
+00:46:12,260 --> 00:46:13,100
+That is a good thing.
+
+547
+00:46:13,100 --> 00:46:13,940
+It's a positive thing.
+
+548
+00:46:13,940 --> 00:46:15,060
+You know what else I put on sometimes?
+
+549
+00:46:15,060 --> 00:46:17,400
+I might actually put it on if I wasn't going to get a copyright strike.
+
+550
+00:46:17,400 --> 00:46:23,440
+I put, oh God, why am I spacing on the name?
+
+551
+00:46:23,440 --> 00:46:24,880
+Teletubbies.
+
+552
+00:46:24,880 --> 00:46:30,520
+I refuse to put Barney on, but I will put Teletubbies on.
+
+553
+00:46:30,520 --> 00:46:32,880
+My wife will put Teletubbies on.
+
+554
+00:46:32,880 --> 00:46:34,140
+There's like no reason at all.
+
+555
+00:46:34,140 --> 00:46:35,900
+We're all like, I'm in my 50s.
+
+556
+00:46:35,900 --> 00:46:37,560
+My wife's got Teletubbies on the TV.
+
+557
+00:46:38,920 --> 00:46:48,620
+In an age of, like, massive social dystopia, what's a little Teletubbies going to hurt, right?
+
+558
+00:46:48,620 --> 00:46:51,400
+Anyway, it's probably time.
+
+559
+00:46:51,400 --> 00:46:55,440
+Now that I'm talking about Teletubbies, it's definitely time for me to conclude this segment of the stream.
+
+560
+00:46:55,440 --> 00:46:59,140
+I'm going to go grab some coffee and come back and do some more pagan programming.
+
+561
+00:46:59,140 --> 00:47:01,620
+If you want to get going and go, go.dev.
+
+562
+00:47:01,620 --> 00:47:03,960
+Tripwire is a thing.
+
+563
+00:47:03,960 --> 00:47:05,660
+Here it is, Tripwire on GitHub.
+
+564
+00:47:06,720 --> 00:47:09,000
+Tripwire, apparently the open source version is still there.
+
+565
+00:47:09,000 --> 00:47:09,920
+It's just been hiding.
+
+566
+00:47:09,920 --> 00:47:12,620
+The Deletubbies segment, yes.
+
+567
+00:47:12,620 --> 00:47:20,640
+Tripwire-open-source is still a thing, even though it's in C++,
+
+568
+00:47:20,640 --> 00:47:23,100
+and it needs to be, it's got a ceiling here format.
+
+569
+00:47:23,100 --> 00:47:24,280
+It makes me interested.
+
+570
+00:47:24,280 --> 00:47:26,160
+So they've been playing with that.
+
+571
+00:47:26,160 --> 00:47:28,800
+And then I do want to rewrite that as narc,
+
+572
+00:47:28,800 --> 00:47:31,920
+and we just realized we probably want to rewrite the find command as well,
+
+573
+00:47:32,180 --> 00:47:42,940
+And we may actually already have something to cover what I started getting into, which is, you know, how do you find out when something's changed on your system?
+
+574
+00:47:42,940 --> 00:47:44,900
+And here I am.
+
+575
+00:47:44,900 --> 00:47:45,820
+I'm going to do changed again.
+
+576
+00:47:45,820 --> 00:47:47,740
+Look at all these files that have changed since the last time.
+
+577
+00:47:47,740 --> 00:47:49,800
+So I need to add exceptions to that.
+
+578
+00:47:49,800 --> 00:47:51,060
+I probably can add that to a shell script.
+
+579
+00:47:51,060 --> 00:47:53,380
+Sounds like a weekend project.
+
+580
+00:47:53,380 --> 00:47:55,860
+Find replacement wish.
+
+581
+00:47:55,860 --> 00:47:57,720
+Just an idea that popped in my mind.
+
+582
+00:47:57,720 --> 00:48:02,300
+Since you're working on a large data set, would SQL be a bad choice for searching a file system?
+
+583
+00:48:02,300 --> 00:48:05,200
+Something like select file name, file, blah, blah, blah, blah, blah.
+
+584
+00:48:05,200 --> 00:48:07,060
+No, that sounds like a great idea.
+
+585
+00:48:07,060 --> 00:48:11,600
+In fact, Peter, you know, why make a new language, right?
+
+586
+00:48:11,600 --> 00:48:15,340
+Peter, you might be onto something there.
+
+587
+00:48:15,340 --> 00:48:16,200
+You might be onto something there.
+
+588
+00:48:16,200 --> 00:48:17,460
+We need to stick together.
+
+589
+00:48:17,460 --> 00:48:20,220
+If you can work on a weekend, we should do like a hackathon on that.
+
+590
+00:48:20,220 --> 00:48:27,620
+What if all we did is we just made a SQLite file, right?
+
+591
+00:48:27,720 --> 00:48:33,380
+what if we instead of doing find yeah what if we just just did a sqlite file
+
+592
+00:48:33,380 --> 00:48:38,820
+and just you know did the same we basically leveraging this this is i mean look at all the
+
+593
+00:48:38,820 --> 00:48:44,620
+sqlite that that mozilla uses i mean so we have these little little flat file databases and we
+
+594
+00:48:44,620 --> 00:48:48,900
+use an existing query language and we create the domain fields for it and people already know sql
+
+595
+00:48:48,900 --> 00:48:55,620
+they have to learn a new language you're a genius peter peter you're a genius you're a genius i
+
+596
+00:48:55,620 --> 00:49:00,620
+would give you a genius credits if I could do that right now uh I mean the modern definition
+
+597
+00:49:00,620 --> 00:49:05,040
+of the word genius my autistic stepson has told me that the word genius does not mean somebody
+
+598
+00:49:05,040 --> 00:49:11,680
+who's really smart I do I like that idea a lot because why why why why invent something new when
+
+599
+00:49:11,680 --> 00:49:17,600
+you don't have to but what we don't have is we don't have what we could do hmm you know what
+
+600
+00:49:17,600 --> 00:49:22,680
+you're gonna make me write this down aren't you yes that's I I have to write it down I forget it
+
+601
+00:49:22,680 --> 00:49:24,420
+Because I'm 52 and my brain doesn't work.
+
+602
+00:49:24,420 --> 00:49:25,560
+It's like, I forget shit.
+
+603
+00:49:25,560 --> 00:49:29,900
+Your brain is, the only thing you have to remember
+
+604
+00:49:29,900 --> 00:49:30,760
+is how to get to the library.
+
+605
+00:49:30,760 --> 00:49:32,640
+Albert Einstein.
+
+606
+00:49:32,640 --> 00:49:35,120
+He was the one who told me that.
+
+607
+00:49:35,120 --> 00:49:36,380
+Somebody on the stream told me that.
+
+608
+00:49:36,380 --> 00:49:41,400
+So the only thing I have to remember
+
+609
+00:49:41,400 --> 00:49:42,900
+is how to search and write stuff down.
+
+610
+00:49:42,900 --> 00:49:44,120
+That's all I have to remember.
+
+611
+00:49:44,120 --> 00:49:50,260
+Replacement for find with a good query language.
+
+612
+00:49:50,260 --> 00:49:51,020
+Okay.
+
+613
+00:49:51,900 --> 00:49:57,420
+has a drop dead simple query language, maybe even just SQL.
+
+614
+00:49:57,420 --> 00:50:16,940
+Okay, so one approach could be simply to create SQLite Flap database files
+
+615
+00:50:19,100 --> 00:50:36,700
+files and and and a light weight interface to them so that existing SQL tools could be used
+
+616
+00:50:36,700 --> 00:50:44,640
+uh that's really the way to go I think imagine locate might actually do something like that
+
+617
+00:50:44,640 --> 00:50:57,020
+already but it's old it's this pre-sqlite so i mean uh this is something that could be done
+
+618
+00:50:57,020 --> 00:51:12,180
+rather quickly uh by having different sqlite huh by having different sqlite of files
+
+619
+00:51:12,180 --> 00:51:14,340
+created
+
+620
+00:51:14,340 --> 00:51:17,360
+let's see
+
+621
+00:51:17,360 --> 00:51:20,600
+queries could be
+
+622
+00:51:20,600 --> 00:51:24,280
+made across
+
+623
+00:51:24,280 --> 00:51:24,880
+databases
+
+624
+00:51:24,880 --> 00:51:27,120
+or could they
+
+625
+00:51:27,120 --> 00:51:29,960
+across
+
+626
+00:51:29,960 --> 00:51:30,860
+databases
+
+627
+00:51:30,860 --> 00:51:33,080
+to determine
+
+628
+00:51:33,080 --> 00:51:34,980
+changes
+
+629
+00:51:34,980 --> 00:51:36,880
+in the files
+
+630
+00:51:36,880 --> 00:51:38,660
+in the file system
+
+631
+00:51:38,660 --> 00:51:41,720
+yep I like that idea a lot
+
+632
+00:51:42,120 --> 00:51:43,100
+We've got to really think about that.
+
+633
+00:51:43,100 --> 00:51:45,100
+Why is JPL3 so controversial?
+
+634
+00:51:45,100 --> 00:51:48,340
+I spent, you have to go dig through the files.
+
+635
+00:51:48,340 --> 00:51:50,080
+I refuse to tag my videos.
+
+636
+00:51:50,080 --> 00:51:51,760
+They're just too fucking hard to do.
+
+637
+00:51:51,760 --> 00:51:58,540
+But I talked about that a lot on, when was that, guys?
+
+638
+00:51:58,540 --> 00:51:59,880
+I think that was Sunday.
+
+639
+00:51:59,880 --> 00:52:05,220
+JPL3 is controversial because it's not a software license.
+
+640
+00:52:05,220 --> 00:52:08,380
+In short, it's the short and long and short of it.
+
+641
+00:52:08,380 --> 00:52:10,100
+It has nothing to do with software anymore.
+
+642
+00:52:11,180 --> 00:52:18,900
+I mean, it's related to software, but GPL3 became a hardware license and snuck itself in as a software license.
+
+643
+00:52:18,900 --> 00:52:19,560
+That's why.
+
+644
+00:52:19,560 --> 00:52:20,880
+That's why Linus Torvalds hates it.
+
+645
+00:52:20,880 --> 00:52:21,800
+That's why I hate it.
+
+646
+00:52:21,800 --> 00:52:26,260
+And so that's all I'm going to say about that.
+
+647
+00:52:26,260 --> 00:52:30,520
+I agree 1,000% with Linus Torvalds on that.
+
+648
+00:52:30,520 --> 00:52:32,520
+I actually talk about that.
+
+649
+00:52:32,520 --> 00:52:33,480
+You can go watch the whole video.
+
+650
+00:52:33,480 --> 00:52:36,220
+One of my videos is someone that got a copyright strike.
+
+651
+00:52:36,220 --> 00:52:40,760
+The one that's got me watching Linus Torvalds, that's the one where we talk about that all day.
+
+652
+00:52:41,040 --> 00:52:41,980
+We get really into it.
+
+653
+00:52:41,980 --> 00:52:44,260
+Yeah, I'm not going to repeat that error.
+
+654
+00:52:44,260 --> 00:52:45,900
+I'm going to go ahead and log off.
+
+655
+00:52:45,900 --> 00:52:48,460
+But I think we have an idea for our new tripwire replacement.
+
+656
+00:52:48,460 --> 00:52:50,540
+You know why?
+
+657
+00:52:50,540 --> 00:52:52,780
+Because think about this.
+
+658
+00:52:52,780 --> 00:52:58,980
+Our tripwire replacement could just create a SQLite file that's got a bunch of data points in it.
+
+659
+00:52:58,980 --> 00:53:00,720
+Peter, if you're still with me.
+
+660
+00:53:00,720 --> 00:53:04,720
+And these two ideas could kind of be meshed together.
+
+661
+00:53:04,720 --> 00:53:08,140
+And you could create.
+
+662
+00:53:08,140 --> 00:53:10,560
+All we have to do is just model the domain really well, right?
+
+663
+00:53:11,040 --> 00:53:23,000
+And because these files are being rewritten all the time that, you know, you get one file per scan, so to speak, we don't have all the, you know, the big considerations we'd have to have for maintaining a data store and all that.
+
+664
+00:53:23,000 --> 00:53:24,060
+We can just throw it away.
+
+665
+00:53:24,060 --> 00:53:31,580
+In other words, you know, we wouldn't have to maintain a data model between things because there's a good chance that the SQLite file is going to get discarded anyway.
+
+666
+00:53:32,000 --> 00:53:41,520
+The point being that you could have something that assesses your system and builds a database as SQLite at regular intervals, right?
+
+667
+00:53:41,520 --> 00:53:44,740
+And then you can just create other front ends that compare those things.
+
+668
+00:53:44,740 --> 00:53:49,060
+And so we can actually implement our Tripwire as a SQLite database.
+
+669
+00:53:49,060 --> 00:53:52,100
+And we can prototype the whole thing in Python or Shell.
+
+670
+00:53:52,100 --> 00:53:55,940
+You don't even really need to do that in Go or Rust or whatever.
+
+671
+00:53:55,940 --> 00:54:01,540
+The more I think about that project, the more I think about how fun that would be to bottle up as a walkthrough project.
+
+672
+00:54:02,000 --> 00:54:09,200
+where you can help somebody. It's so much fun to make something significant while you're learning
+
+673
+00:54:09,200 --> 00:54:15,000
+how to code. I mean, I don't think anybody here disagrees with that. And when it's something that
+
+674
+00:54:15,000 --> 00:54:22,880
+actually is of that, a really great thing about a project like NARC like this is that it's small
+
+675
+00:54:22,880 --> 00:54:30,920
+enough to be attainable for somebody who's just learning to code. And yet it's useful enough to
+
+676
+00:54:30,920 --> 00:54:35,640
+be cool enough to motivate you to do it if you want to do this kind of stuff so you know TJ
+
+677
+00:54:35,640 --> 00:54:40,160
+Hollowaycheck and others have suggested the best way to learn is to go rip apart an existing project
+
+678
+00:54:40,160 --> 00:54:44,500
+that's been written by people you trust and respect and look at how they coded it that's
+
+679
+00:54:44,500 --> 00:54:49,940
+actually you know the best way to learn uh you know sort of hands-on learning but you've got to
+
+680
+00:54:49,940 --> 00:54:55,160
+have a comprehensive angle on it as well but but this is one of those great projects so I'm just
+
+681
+00:54:55,160 --> 00:55:03,940
+pausing for a second to, uh, to just realize what a great project it would be. Um, uh, what a great,
+
+682
+00:55:03,940 --> 00:55:17,520
+uh, what a great, uh, uh, project this is for learning a specific, uh, language as well.
+
+683
+00:55:19,040 --> 00:55:38,600
+It's practical, relatively simple, it's practical, uses tech and techniques that
+
+684
+00:55:38,600 --> 00:55:48,980
+are relevant and it's relatively simple to implement. Why are you not happy?
+
+685
+00:55:48,980 --> 00:55:49,940
+Did I spell you wrong?
+
+686
+00:55:49,940 --> 00:55:52,760
+Langage.
+
+687
+00:55:52,760 --> 00:55:53,820
+There we go.
+
+688
+00:55:53,820 --> 00:55:56,300
+And you're also not happy because you're spelled with an E.
+
+689
+00:55:56,300 --> 00:55:56,900
+I see.
+
+690
+00:55:56,900 --> 00:55:57,460
+Okay.
+
+691
+00:55:57,460 --> 00:56:06,040
+I mean, I started six months ago, and the CEO of the company put me in charge of the
+
+692
+00:56:06,040 --> 00:56:07,340
+Git integration of his application.
+
+693
+00:56:07,340 --> 00:56:08,480
+Interesting.
+
+694
+00:56:08,480 --> 00:56:10,800
+That's pretty nice.
+
+695
+00:56:10,800 --> 00:56:12,300
+It's pretty cool.
+
+696
+00:56:12,300 --> 00:56:13,660
+It's a great project.
+
+697
+00:56:16,060 --> 00:56:21,380
+I do not, I think you should not use anything with GPL3.
+
+698
+00:56:21,380 --> 00:56:22,860
+I strongly believe that.
+
+699
+00:56:22,860 --> 00:56:28,980
+I believe that you will hamper your adoption, particularly in an age that is becoming more and more embedded.
+
+700
+00:56:28,980 --> 00:56:36,200
+And you are making decisions for the hardware manufacturers that are not your business because you're creating software.
+
+701
+00:56:36,200 --> 00:56:38,500
+That's my short answer.
+
+702
+00:56:38,500 --> 00:56:42,200
+And that is exactly the same position as Linus Revolts.
+
+703
+00:56:42,200 --> 00:56:45,280
+I completely, a thousand percent agree with him.
+
+704
+00:56:46,060 --> 00:56:56,220
+uh then don't use it do not use it i'm telling you unless you are if if any of that if any of
+
+705
+00:56:56,220 --> 00:57:03,880
+that software ever touches a piece of hardware for a vendor uh to use go get oh libget oh did
+
+706
+00:57:03,880 --> 00:57:12,240
+it does really wow interesting yeah i didn't know that yeah it's funny i'm gonna dan stay tuned
+
+707
+00:57:12,240 --> 00:57:15,520
+because I'm going to be back in the Git land here pretty soon
+
+708
+00:57:15,520 --> 00:57:16,980
+because I'm going to...
+
+709
+00:57:16,980 --> 00:57:18,820
+Another project I want to get to eventually is...
+
+710
+00:57:18,820 --> 00:57:21,020
+If I ever get to, I've got to kill the stream
+
+711
+00:57:21,020 --> 00:57:22,940
+so I can start back up and work on my pegging project.
+
+712
+00:57:22,940 --> 00:57:26,940
+But I want to do the GITs.
+
+713
+00:57:26,940 --> 00:57:30,320
+I want a tool that talks to all the Git sources.
+
+714
+00:57:30,320 --> 00:57:34,820
+And, you know, it talks GraphQL.
+
+715
+00:57:34,820 --> 00:57:36,120
+It has all the same stuff as Hub.
+
+716
+00:57:36,120 --> 00:57:40,700
+Did you see that Hub, the GitHub command line tool
+
+717
+00:57:40,700 --> 00:57:44,960
+is all GraphQL and it's written in Go.
+
+718
+00:57:44,960 --> 00:57:47,580
+Yeah.
+
+719
+00:57:47,580 --> 00:57:50,400
+I mean, well, I'm sure you know a lot too.
+
+720
+00:57:50,400 --> 00:57:52,200
+But yeah, hang out with us.
+
+721
+00:57:52,200 --> 00:57:54,560
+I'm not going to be doing anything with Git recently,
+
+722
+00:57:54,560 --> 00:57:56,400
+but eventually I'm going to return
+
+723
+00:57:56,400 --> 00:57:59,080
+and I'm going to start doing some stuff with the API.
+
+724
+00:57:59,080 --> 00:58:01,620
+Eventually I need to get it doing more of the Go API stuff
+
+725
+00:58:01,620 --> 00:58:03,700
+for GraphQL and GitLab.
+
+726
+00:58:03,700 --> 00:58:06,100
+I wrote a simple little thing called Gits
+
+727
+00:58:06,100 --> 00:58:08,760
+just to delete repos on GitLab for right now.
+
+728
+00:58:10,140 --> 00:58:13,540
+And I'm not using, the thing of it is, I'm just using GraphQL directly.
+
+729
+00:58:13,540 --> 00:58:16,680
+I'm not even using the Git interface.
+
+730
+00:58:16,680 --> 00:58:18,880
+And so I don't know what kind of requirements you have there.
+
+731
+00:58:18,880 --> 00:58:24,060
+But, yeah, I haven't played with GoGit at all.
+
+732
+00:58:24,060 --> 00:58:24,940
+It might be fun to play with.
+
+733
+00:58:24,940 --> 00:58:27,980
+Anyway, I'm going to go ahead and save this one.
+
+734
+00:58:27,980 --> 00:58:31,380
+I need to rebuild that.
+
+735
+00:58:31,380 --> 00:58:36,780
+Save, let's see.
+
+736
+00:58:39,480 --> 00:58:47,160
+learning project comment my save is just a git push git whatever just short
+
+737
+00:58:47,160 --> 00:58:51,660
+shorthand for all that a functional requirements of the git integration yes
+
+738
+00:58:51,660 --> 00:58:56,720
+yes that would be fun yeah I mean you know you could I don't know how much
+
+739
+00:58:56,720 --> 00:59:00,360
+proprietary information you're able to discuss but I have we have a discord
+
+740
+00:59:00,360 --> 00:59:04,980
+that's got a lot of very experienced people in there if you there's I actually
+
+741
+00:59:04,980 --> 00:59:11,380
+I think there's a git channel. Let me go check. Uh-oh, that's not what I wanted. I don't think
+
+742
+00:59:11,380 --> 00:59:19,160
+my Discord is open right now. Yep, because I rebooted. Is it totally open source? Oh yeah,
+
+743
+00:59:19,160 --> 00:59:24,420
+then hop in there and throw that out. There's got to be a git channel in here, is there not?
+
+744
+00:59:24,420 --> 00:59:30,500
+Look, I would tell you something. I am the worst admin ever for Discord. I have no time to do
+
+745
+00:59:30,500 --> 00:59:33,880
+anything in here. Who knows what people are saying in here. There could be massive racism,
+
+746
+00:59:33,880 --> 00:59:40,340
+and I have no idea it's happening I just can't spend time on it I'm sorry it's just way too much
+
+747
+00:59:40,340 --> 00:59:45,940
+stuff but um I wanted to say that I had a git channel in here I guess I don't I do yeah there
+
+748
+00:59:45,940 --> 00:59:55,540
+it is so there's a git channel um oh hansky's in here nice hansky he's been on our in our twitch
+
+749
+00:59:55,540 --> 01:00:03,820
+channel here talking to us um copy I'll give you guys a copy of that how about that so there's the
+
+750
+01:00:03,820 --> 01:00:08,680
+there's the git invite if you want that. And with that, that's a good place for me to take a break.
+
+751
+01:00:08,680 --> 01:00:13,280
+It's almost noon here. I'm going to just take about a 5-10 minute break or something. I'm going
+
+752
+01:00:13,280 --> 01:00:19,800
+to come back and be doing more pagan coding. I'm going to try to go fast on that. I inevitably get
+
+753
+01:00:19,800 --> 01:00:25,880
+distracted. I just accept that. But that's what I'll be doing when I come back. I'm going to be
+
+754
+01:00:25,880 --> 01:00:30,440
+working on pagan. Before I drop, I'm going to start my new habit of checking in with YouTube,
+
+755
+01:00:31,280 --> 01:00:33,160
+See if we got any comments over here.
+
+756
+01:00:33,160 --> 01:00:36,960
+I know I feel sorry for the YouTubers because I don't see them.
+
+757
+01:00:36,960 --> 01:00:38,800
+My new habit of checking in.
+
+758
+01:00:38,800 --> 01:00:41,320
+Yeah, nobody's there.
+
+759
+01:00:41,320 --> 01:00:42,720
+I only have one.
+
+760
+01:00:42,720 --> 01:00:44,160
+Oh, we got eight people watching on YouTube.
+
+761
+01:00:44,160 --> 01:00:44,820
+That's very nice.
+
+762
+01:00:44,820 --> 01:00:46,040
+Thank you for watching, YouTube.
+
+763
+01:00:46,040 --> 01:00:47,540
+Here, shout out to you.
+
+764
+01:00:47,540 --> 01:00:48,700
+I'm waving to you right now.
+
+765
+01:00:48,700 --> 01:00:49,500
+I can't see you, but.
+
+766
+01:00:49,500 --> 01:00:56,040
+And the Periscope people, which I seriously doubt there's anybody over there.
+
+767
+01:00:56,040 --> 01:00:57,900
+I'm surprised, though.
+
+768
+01:00:57,900 --> 01:00:59,880
+I'm getting lots of viewers on Twitter.
+
+769
+01:01:00,600 --> 01:01:05,140
+I was really surprised by that, and so I'm just letting everybody know.
+
+770
+01:01:05,140 --> 01:01:11,540
+Ooh, terminal apps, stateful terminal apps.
+
+771
+01:01:11,540 --> 01:01:13,160
+No, you should use cView for that.
+
+772
+01:01:13,160 --> 01:01:15,620
+I don't know what that is, but anyway.
+
+773
+01:01:15,620 --> 01:01:21,680
+Do we have Terrascope, Periscope paper?
+
+774
+01:01:21,680 --> 01:01:26,780
+This number always goes up, so as soon as I actually publish some things, it starts to come up.
+
+775
+01:01:28,820 --> 01:01:30,340
+And then, oh wow, I got retweeted.
+
+776
+01:01:30,340 --> 01:01:31,100
+That's scary.
+
+777
+01:01:31,100 --> 01:01:34,100
+Where's my Periscope link?
+
+778
+01:01:34,100 --> 01:01:35,880
+Am I still streaming?
+
+779
+01:01:35,880 --> 01:01:36,740
+I guess I am.
+
+780
+01:01:36,740 --> 01:01:39,400
+There's usually a Periscope link on here.
+
+781
+01:01:39,400 --> 01:01:39,940
+You know what I'm saying?
+
+782
+01:01:39,940 --> 01:01:41,140
+You guys know what I'm saying?
+
+783
+01:01:41,140 --> 01:01:44,080
+You can go ahead and do the whole Periscope thing here.
+
+784
+01:01:44,080 --> 01:01:46,200
+Where is it?
+
+785
+01:01:46,200 --> 01:01:47,780
+You click here and it'll take you to Periscope.
+
+786
+01:01:47,780 --> 01:01:49,060
+5, 4, 3, 2, 1.
+
+787
+01:01:49,060 --> 01:01:51,780
+I promise I'm not going to do this every time.
+
+788
+01:01:51,780 --> 01:01:54,640
+I just am trying to see if we're picking up.
+
+789
+01:01:55,020 --> 01:02:01,680
+There's an API I need to make, an API tool that uses the WebSocket that Restream provides
+
+790
+01:02:01,680 --> 01:02:05,580
+so I can watch all my people.
+
+791
+01:02:05,580 --> 01:02:06,120
+Hey, Austin.
+
+792
+01:02:06,120 --> 01:02:11,780
+Because, you know, there's nothing going on here.
+
+793
+01:02:11,780 --> 01:02:15,620
+Apparently, though, the Restream has a lot of that.
+
+794
+01:02:15,620 --> 01:02:18,160
+So, yeah.
+
+795
+01:02:18,160 --> 01:02:21,520
+Let me just got here.
+
+796
+01:02:21,520 --> 01:02:23,240
+Is that linked to NARC?
+
+797
+01:02:23,240 --> 01:02:24,500
+Google isn't coming up with anything.
+
+798
+01:02:24,660 --> 01:02:25,760
+Because NARC just happened.
+
+799
+01:02:25,760 --> 01:02:26,280
+Hi, guys.
+
+800
+01:02:26,280 --> 01:02:28,200
+NARC is a tool that we're going to make.
+
+801
+01:02:28,200 --> 01:02:30,480
+And I just put it in the wish list.
+
+802
+01:02:30,480 --> 01:02:33,380
+So let me just recap before I close since everybody's just showing up.
+
+803
+01:02:33,380 --> 01:02:36,260
+It says idea here.
+
+804
+01:02:36,260 --> 01:02:37,600
+Let me just put that there.
+
+805
+01:02:37,600 --> 01:02:38,420
+All right.
+
+806
+01:02:38,420 --> 01:02:43,840
+So, yeah, if you go to – I almost don't want to say this on stream.
+
+807
+01:02:43,840 --> 01:02:46,380
+I am extremely opinionated and personal in my blog.
+
+808
+01:02:46,380 --> 01:02:47,980
+I don't even like calling it a blog.
+
+809
+01:02:47,980 --> 01:02:48,920
+It's more personal notes.
+
+810
+01:02:48,920 --> 01:02:51,880
+But I will go here because I have a wishes list right here.
+
+811
+01:02:53,360 --> 01:02:56,820
+And my wishes list is two things came up from this video.
+
+812
+01:02:56,820 --> 01:02:59,800
+One, NARC, an open source tripwire replacement idea.
+
+813
+01:02:59,800 --> 01:03:03,420
+The original tripwire seems to be alive and well, however, and this we found on the stream,
+
+814
+01:03:03,420 --> 01:03:03,840
+by the way.
+
+815
+01:03:03,840 --> 01:03:05,800
+I didn't find that before I started this video.
+
+816
+01:03:05,800 --> 01:03:09,140
+However, it looks like it could use an update and perhaps a rewrite in a modern language
+
+817
+01:03:09,140 --> 01:03:09,760
+like over Rust.
+
+818
+01:03:09,760 --> 01:03:13,840
+I'd also like to focus on reporting aspect above all and add both inbound and outbound
+
+819
+01:03:13,840 --> 01:03:18,580
+ports to the monitor to NARC on get it stuff that is not supposed to be on my system.
+
+820
+01:03:18,580 --> 01:03:22,440
+This is how I caught the hacker from Amsterdam back in 2000.
+
+821
+01:03:23,200 --> 01:03:26,420
+Any consideration would be the license change from GPL2 to Apache.
+
+822
+01:03:26,420 --> 01:03:28,100
+That's another thing, too.
+
+823
+01:03:28,100 --> 01:03:32,320
+This could be a great project for learning as well, since it's relatively simple.
+
+824
+01:03:32,320 --> 01:03:35,240
+In fact, we almost did the entire project just using find.
+
+825
+01:03:35,240 --> 01:03:41,240
+And I will send, I'll give everybody another copy of the change script, which is the shell
+
+826
+01:03:41,240 --> 01:03:43,020
+script that does essentially the same thing.
+
+827
+01:03:43,020 --> 01:03:47,000
+It just timestamps everything that's changed.
+
+828
+01:03:47,000 --> 01:03:47,880
+Watch if I do it now.
+
+829
+01:03:47,880 --> 01:03:51,440
+It'll only show me the files that have changed since the last run have changed.
+
+830
+01:03:52,040 --> 01:03:53,860
+And that way you can kind of identify things.
+
+831
+01:03:53,860 --> 01:04:02,600
+And that led to a conversation about how we could possibly create a SQLite database with all the data from Find because Find is such a pain in the butt.
+
+832
+01:04:02,600 --> 01:04:09,740
+And that was another wish I put here as a replacement for a good query language for Find, which is always a trip to the man page to understand it.
+
+833
+01:04:09,740 --> 01:04:17,440
+And then somebody suggested, Peter, I think, that it should be SQLite and we could go ahead and combine these two wishes and do that.
+
+834
+01:04:17,440 --> 01:04:18,800
+So that's something I do plan to do.
+
+835
+01:04:18,800 --> 01:04:21,920
+I did want to make a video on it because I want it done.
+
+836
+01:04:22,040 --> 01:04:24,060
+I don't necessarily have time to do it right now.
+
+837
+01:04:24,060 --> 01:04:28,280
+It would be a relatively fun project if somebody wants to do it and take it on.
+
+838
+01:04:28,280 --> 01:04:34,560
+We checked out NARC is taken on GitHub and GitLab.
+
+839
+01:04:34,560 --> 01:04:37,700
+Therefore, I did not choose to make a name for that.
+
+840
+01:04:37,700 --> 01:04:39,060
+That was just a name that kind of fell out.
+
+841
+01:04:39,060 --> 01:04:42,660
+I was really surprised there wasn't already a NARC tool out there.
+
+842
+01:04:42,660 --> 01:04:44,060
+But I like the name NARC.
+
+843
+01:04:44,060 --> 01:04:45,620
+I would rather just type NARC, whatever.
+
+844
+01:04:45,620 --> 01:04:47,720
+Again, NARC is just a blue team.
+
+845
+01:04:47,720 --> 01:04:56,780
+And I like it, too, because it's kind of like, you know, you're a hacker and you have an arc that's tattling on the other hackers who have hacked you.
+
+846
+01:04:56,780 --> 01:04:59,580
+So, you know what I mean?
+
+847
+01:04:59,580 --> 01:05:01,620
+It's like, I'm going to tell you've been hacked.
+
+848
+01:05:01,620 --> 01:05:03,020
+I'm going to tell on them, you know.
+
+849
+01:05:03,020 --> 01:05:04,260
+So I kind of like it.
+
+850
+01:05:04,260 --> 01:05:04,900
+It's easy to type.
+
+851
+01:05:04,900 --> 01:05:06,740
+So somebody make it, please.
+
+852
+01:05:06,740 --> 01:05:10,380
+Somebody beat me to it.
+
+853
+01:05:10,380 --> 01:05:11,620
+It would not be that hard.
+
+854
+01:05:11,620 --> 01:05:13,260
+All right.
+
+855
+01:05:13,260 --> 01:05:16,160
+I'm going to put the fishing on and go take a break.
+
+856
+01:05:16,160 --> 01:05:20,980
+I will be back again when I come back I'm gonna be working more on the parsing expression grammar
+
+857
+01:05:20,980 --> 01:05:26,100
+notation pegan it's a language meta language go to pegan.dev if you want to know I should be less
+
+858
+01:05:26,100 --> 01:05:29,980
+than 15 20 minutes all right talk to you
+

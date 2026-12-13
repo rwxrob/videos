@@ -1,0 +1,692 @@
+1
+00:00:00,000 --> 00:00:05,300
+So this is a tough video, but it's one of the most important ones to watch at the beginning
+
+2
+00:00:05,300 --> 00:00:05,920
+of the boost.
+
+3
+00:00:05,920 --> 00:00:08,400
+So I'm going to make it right now so everybody can rewatch it.
+
+4
+00:00:08,400 --> 00:00:14,680
+Once you've kind of figured out how to find your happy place and to find a motivation
+
+5
+00:00:14,680 --> 00:00:18,760
+and overcome depression and self-doubt and the fact that you've lost a job or you've
+
+6
+00:00:18,760 --> 00:00:22,460
+paid a lot of money for a computer science degree and it doesn't have any relevance and
+
+7
+00:00:22,460 --> 00:00:29,200
+you can't get a job and you're starting to really, you know, you've gotten over that.
+
+8
+00:00:29,200 --> 00:00:36,160
+so that that is a huge hurdle to get over um but once you've gotten over that then the next part
+
+9
+00:00:36,160 --> 00:00:43,820
+starts to take to crystallize and that is commitment and i don't know how else to say this
+
+10
+00:00:43,820 --> 00:00:53,700
+so i'm gonna try to tell you a story so let's say that you are someone who knows that they need to
+
+11
+00:00:53,700 --> 00:00:58,240
+do more with their life that has already started and you don't know where to start you're feeling
+
+12
+00:00:58,240 --> 00:01:04,360
+totally hopeless. Um, and you've gotten past the hopelessness, but you're like, you're moving into
+
+13
+00:01:04,360 --> 00:01:09,780
+the part where you're like ready to be committed and motivated. And we, we touched on this a little
+
+14
+00:01:09,780 --> 00:01:14,360
+bit later in another video called committing to a tech lifestyle. But even before you commit to a
+
+15
+00:01:14,360 --> 00:01:18,560
+tech lifestyle and you made a decision, you want to work in tech, there's something that you need
+
+16
+00:01:18,560 --> 00:01:26,760
+to do to yourself that for yourself to yourself that nobody else can do for you. And this is a
+
+17
+00:01:26,760 --> 00:01:33,760
+really hard video to make because it's very hard to put words around this you have to want it you
+
+18
+00:01:33,760 --> 00:01:41,440
+have to want it i mean really want it just saying you want it isn't enough when i say want it i mean
+
+19
+00:01:41,440 --> 00:01:47,780
+you need to do the work and i'm i'm talking like scoggins here it's probably one of the things that
+
+20
+00:01:47,780 --> 00:01:54,060
+i do agree with him on you know you can't you have to commit to it you have to want it you have
+
+21
+00:01:54,060 --> 00:02:00,520
+to stay hard and all those other stupid things, he says. You know, you really do. You really have
+
+22
+00:02:00,520 --> 00:02:05,620
+to want it. And nobody is ever going to be able to give you that motivation. You have got to find
+
+23
+00:02:05,620 --> 00:02:11,720
+it inside of yourself. I can't give it to you. No one else can. In fact, when I used to interview
+
+24
+00:02:11,720 --> 00:02:16,720
+people at the beginning to come when they would join Skillstack to be mentored, one of the things
+
+25
+00:02:16,720 --> 00:02:22,300
+that I would look for in them and their parents was commitment. If they were not, if they had not
+
+26
+00:02:22,300 --> 00:02:29,860
+already found the the if they had not already come to a place on their own where they were
+
+27
+00:02:29,860 --> 00:02:36,140
+motivated to make a change i mean seriously motivated like to put in the work to make a
+
+28
+00:02:36,140 --> 00:02:41,040
+change then i didn't want to deal with them and that's not because they're bad people it's because
+
+29
+00:02:41,040 --> 00:02:46,840
+they weren't ready i can't tell you how many people that i have run into over the since 2013
+
+30
+00:02:46,840 --> 00:02:52,580
+even before that talk, talk, talk, talk, talk. I want this. I want this. I want this. And then
+
+31
+00:02:52,580 --> 00:03:00,160
+they don't ever do anything about it. They don't. And they're not bad people. I am not calling them
+
+32
+00:03:00,160 --> 00:03:04,060
+out saying they're bad people. They're human beings. They're human beings that have different
+
+33
+00:03:04,060 --> 00:03:07,620
+things going on with their life. There's human. And I'm going to tell you about a story of one
+
+34
+00:03:07,620 --> 00:03:13,260
+actually kind of sad story. It's about a mother who had been putting off something she wanted to
+
+35
+00:03:13,260 --> 00:03:16,920
+her whole life she still had young kids at home and she had uh she had a husband who was employed
+
+36
+00:03:16,920 --> 00:03:22,280
+and and um it's kind of a sad story but i'm going to tell you about this story because
+
+37
+00:03:22,280 --> 00:03:30,180
+this woman uh was like the paragon of internal commitment and motivation and it was all
+
+38
+00:03:30,180 --> 00:03:37,500
+completely destroyed it's so so this this woman came to me and she said i've always wanted to
+
+39
+00:03:37,500 --> 00:03:42,080
+learn tech it's something i've always felt like i could do everybody in my circle tells me i can't
+
+40
+00:03:42,080 --> 00:03:46,940
+do it. People that she loved were like telling her, like, hey, they're like making fun of her
+
+41
+00:03:46,940 --> 00:03:49,880
+and stuff. Oh, you really, that's really cool that you always want to, I mean, it's just that
+
+42
+00:03:49,880 --> 00:03:56,020
+all by itself. I was like, you are in. And, and she came and she, her motivation and commitment,
+
+43
+00:03:56,020 --> 00:03:59,940
+I mean, she had a lot of other challenges to deal with because she literally had no basis in it.
+
+44
+00:03:59,940 --> 00:04:04,180
+She could type barely. She would bring these folders with her. She'd bring these folders,
+
+45
+00:04:04,180 --> 00:04:08,680
+these paper folders, and she'd like, take these serious notes because she was raised as a note
+
+46
+00:04:08,680 --> 00:04:13,460
+take her you know in the traditional educational sense i mean she tried everything that she she
+
+47
+00:04:13,460 --> 00:04:18,780
+knew how to do to be a really good student and she put in a lot of time she was always motivated
+
+48
+00:04:18,780 --> 00:04:23,040
+she was always there she was staying up late she was having trouble because she had to you know
+
+49
+00:04:23,040 --> 00:04:27,200
+juggle raising children and and being a home provider i mean in the more traditional sense
+
+50
+00:04:27,200 --> 00:04:32,820
+she you know she she had to spend you know her free time after the fact you know trying to work
+
+51
+00:04:32,820 --> 00:04:37,540
+on this this tech stuff to learn code and she was so motivated in fact she saw the command line she
+
+52
+00:04:37,540 --> 00:04:41,900
+had no basis of reference for the hierarchical file menu so when i tried to describe to her what
+
+53
+00:04:41,900 --> 00:04:46,600
+urls are web addresses and how it's just like a file system she had no point of reference because
+
+54
+00:04:46,600 --> 00:04:50,920
+she was using a mac that had recent files all the time and had no organizational thing i showed her
+
+55
+00:04:50,920 --> 00:04:55,300
+from the command line how to move you know a dozen files into another directory and she said show me
+
+56
+00:04:55,300 --> 00:05:02,640
+that now i want to learn that i want to learn that i want to learn that that is what i want to learn
+
+57
+00:05:02,640 --> 00:05:08,400
+I want to be show me this magic and she was so excited to see the command line to to have you
+
+58
+00:05:08,400 --> 00:05:13,560
+know to have the you know the the veil peeled back you know about what's going on under the hood and
+
+59
+00:05:13,560 --> 00:05:18,720
+she was motivated oh my god she was so motivated now the sad part of this story it's kind of a
+
+60
+00:05:18,720 --> 00:05:25,620
+tragedy um she kept coming but then she started coming and she started not doing anything she'd
+
+61
+00:05:25,620 --> 00:05:30,700
+come back and she was all ready to learn and I was like well you know what have you done I'm here
+
+62
+00:05:30,700 --> 00:05:34,300
+to help direct your own learning you need to be working on some of this stuff in your own time
+
+63
+00:05:34,300 --> 00:05:39,540
+either that or we work for this hour on stuff together but that's like one hour a week your
+
+64
+00:05:39,540 --> 00:05:43,360
+progress is not gonna i had to regularly have that conversation with people i was like look
+
+65
+00:05:43,360 --> 00:05:47,500
+you can either sit with me for an hour and we can work on something together or you can work
+
+66
+00:05:47,500 --> 00:05:51,540
+on something for 10 hours that week and bring your questions and stuff to me for that hour
+
+67
+00:05:51,540 --> 00:05:59,060
+guess who made more progress it's no surprise right so this woman had no time outside of her
+
+68
+00:05:59,060 --> 00:06:04,940
+hour when she was with me um but she was easily forgetting the things from one week to the next
+
+69
+00:06:04,940 --> 00:06:08,140
+because she literally wasn't doing anything between the week i was like what happened she
+
+70
+00:06:08,140 --> 00:06:16,180
+was totally motivated but her work-life balance was not there she she she wasn't getting support
+
+71
+00:06:16,180 --> 00:06:22,120
+at home she was she was she had kids to deal with she had responsibilities and you know she really
+
+72
+00:06:22,120 --> 00:06:28,080
+really wanted to change her to change you know her life and and i to this day it just makes me so
+
+73
+00:06:28,080 --> 00:06:36,780
+sad because I remember the day when I had to say to her, I said, look, I think you're one of the
+
+74
+00:06:36,780 --> 00:06:42,080
+most inspirational people who I've ever had the opportunity to be with and to mentor. I said,
+
+75
+00:06:42,080 --> 00:06:47,300
+but you right now you're wasting your money, giving me your money. And, and it's, you probably
+
+76
+00:06:47,300 --> 00:06:54,460
+need to figure stuff out and, and come back. And she, you know, sort of sobbing a little bit,
+
+77
+00:06:54,460 --> 00:07:00,560
+not really she knew it she knew it and i all i had done was say what was kind of obvious to her
+
+78
+00:07:00,560 --> 00:07:08,080
+but nobody wanted to say it wasn't the right time for her she had motivation but she didn't have the
+
+79
+00:07:08,080 --> 00:07:12,980
+right time so that's kind of part of this message as well you can find happiness and motivation
+
+80
+00:07:12,980 --> 00:07:18,860
+overcome your depression but you have to have commitment and that commitment includes time
+
+81
+00:07:18,860 --> 00:07:27,420
+a lot of time mental time physical time you know you know this physical dedicated space in which to
+
+82
+00:07:27,420 --> 00:07:32,120
+you know be able to think you have got to and so what kind of commitment are we talking about
+
+83
+00:07:32,120 --> 00:07:38,800
+you know and that's really what this video is for it's why it's so early if you cannot commit
+
+84
+00:07:38,800 --> 00:07:43,380
+at least an hour a day and we're going to talk more about committing to a tech lifestyle later
+
+85
+00:07:43,380 --> 00:07:49,620
+but if you cannot commit to at least an hour a day at least an hour a day
+
+86
+00:07:49,620 --> 00:07:56,020
+it's probably not the right time for you to try to dive into tech and the reason for that
+
+87
+00:07:56,020 --> 00:08:01,740
+is because of the way our brains work i mean if you would draw the graph of the people who
+
+88
+00:08:01,740 --> 00:08:05,060
+just did one hour a week it went like this it would go
+
+89
+00:08:05,060 --> 00:08:12,260
+they would learn something really great they'd be all excited and they would forget it by next
+
+90
+00:08:12,260 --> 00:08:16,720
+week next week they couldn't even remember what they did last week and then they do it again and
+
+91
+00:08:16,720 --> 00:08:23,680
+if i was lucky we didn't regress and we would like keep a status quo and i would tell these
+
+92
+00:08:23,680 --> 00:08:28,240
+people and i would tell their parents i'm like your son or daughter is not learning anything
+
+93
+00:08:28,240 --> 00:08:32,740
+they're coming every hour and they're spending time here and they're you know eventually going
+
+94
+00:08:32,740 --> 00:08:37,220
+to know where to go back to look for stuff but it is not sticking because they are not practicing it
+
+95
+00:08:37,220 --> 00:08:42,120
+they are not doing it it's a sport kind of yeah it is kind of like an e-sport it is
+
+96
+00:08:42,120 --> 00:08:46,800
+you have got to repeat it you've got to rinse and repeat and fail often and you've got to
+
+97
+00:08:46,800 --> 00:08:52,220
+the only way you can even save something into your into your human brain is through repetition
+
+98
+00:08:52,220 --> 00:09:00,380
+in russian you know repetition is the mother of learning because why because you need repetition
+
+99
+00:09:00,380 --> 00:09:05,360
+to burn in those neural pathways for you to learn it if you don't do that it's like 40 percent
+
+100
+00:09:05,360 --> 00:09:11,660
+something retention, you're not going to retain anything. And, and so it's not just about being
+
+101
+00:09:11,660 --> 00:09:17,580
+committed, but it's about really putting your time and your money and your energy where your
+
+102
+00:09:17,580 --> 00:09:24,340
+motivation is to prove that, to prove it. Right. And I'm, I'm, I'm like overstating it because this
+
+103
+00:09:24,340 --> 00:09:33,860
+is so important. If you cannot commit six hours a week, minimum at three, maybe, but in my opinion,
+
+104
+00:09:33,860 --> 00:09:38,940
+six. If you cannot commit, and that doesn't all have to be one hour a day. It could be like a
+
+105
+00:09:38,940 --> 00:09:45,980
+three-hour block here or there. If you cannot commit to about six hours a week, forget it.
+
+106
+00:09:45,980 --> 00:09:52,800
+Forget it. You're not going to learn it. And you will be frustrated and you will walk away
+
+107
+00:09:52,800 --> 00:09:56,700
+thinking you'd be more depressed because you tried to do something. And by the way,
+
+108
+00:09:56,700 --> 00:10:01,460
+if that describes your circumstance, you are fine. You can always come back and try it again.
+
+109
+00:10:01,580 --> 00:10:06,720
+you're not dead you can always come back how many how many people have like in their 50s or 60s
+
+110
+00:10:06,720 --> 00:10:10,620
+we had some people saying this already we have people that in their 50s and 60s are going back
+
+111
+00:10:10,620 --> 00:10:16,120
+and getting a ccna or whatever and getting a degree you can come back to it if it's not the
+
+112
+00:10:16,120 --> 00:10:22,480
+right time you absolutely can and it's going to feel like a failure right now that's fine the the
+
+113
+00:10:22,480 --> 00:10:30,680
+point is is it just know that before you embark on this you know what is going to be probably at
+
+114
+00:10:30,680 --> 00:10:37,720
+least a year-long activity at six hours a day i mean at six hours a week then you know the people
+
+115
+00:10:37,720 --> 00:10:41,960
+so to give you an example of people the guys so the guy who had a psychology degree who who got
+
+116
+00:10:41,960 --> 00:10:46,760
+a hundred thousand dollars starting salary he was with me for three years and he was spending
+
+117
+00:10:46,760 --> 00:10:52,120
+probably eight to ten hours a week uh regularly studying and working and he would bring me
+
+118
+00:10:52,120 --> 00:10:57,320
+questions and at one point i mean for three of those hours i was with him he actually paid for
+
+119
+00:10:57,320 --> 00:11:03,160
+triple mentoring and and it took two or three years before he actually was i think two years
+
+120
+00:11:03,160 --> 00:11:10,040
+um two years before he was able to get that job but he was the top of the candidate he got the
+
+121
+00:11:10,040 --> 00:11:13,560
+internship right away he was the top of the candidates list among the interns to get this
+
+122
+00:11:13,560 --> 00:11:17,240
+is a very competitive internship and then he on top of that he got the full-time position
+
+123
+00:11:17,240 --> 00:11:23,160
+but he put the time in he put the time in and he was motivated he's he he learned about things
+
+124
+00:11:23,160 --> 00:11:26,440
+outside that i didn't even know about in fact he taught me about rust i didn't even know rust
+
+125
+00:11:26,440 --> 00:11:33,160
+existed until he found it and then came to me because he was an autodidact who had really taken
+
+126
+00:11:33,160 --> 00:11:37,320
+on the commitment for his own learning and he had already put the money in for his psychology degree
+
+127
+00:11:37,320 --> 00:11:44,040
+which wasn't getting him anything and so he knew that i mean this was it uh another example is my
+
+128
+00:11:44,040 --> 00:11:50,200
+own son who is now you know happily employed as a technologist um who didn't think he wanted to
+
+129
+00:11:50,200 --> 00:11:54,440
+do that for many years and then he kind of went back to it he was actually teaching it for a while
+
+130
+00:11:54,440 --> 00:11:56,480
+I was like, no, I want to do theater arts and a bunch of other things.
+
+131
+00:11:56,480 --> 00:11:58,780
+And then he's like, well, you know, I want to, I want money.
+
+132
+00:11:58,780 --> 00:12:00,800
+So he went back to tech and now he's, you know,
+
+133
+00:12:00,800 --> 00:12:02,440
+gainfully employed as a technologist.
+
+134
+00:12:02,440 --> 00:12:05,680
+So it's really about,
+
+135
+00:12:05,680 --> 00:12:09,580
+it's really about that motivation and the commitment and setting aside the
+
+136
+00:12:09,580 --> 00:12:13,080
+time. If you can't do that, you're going to miss weeks.
+
+137
+00:12:13,080 --> 00:12:15,040
+There's going to be some weeks you're going to have conflicts and stuff like
+
+138
+00:12:15,040 --> 00:12:19,120
+that. But if it becomes chronic, if you can't do it,
+
+139
+00:12:19,120 --> 00:12:21,240
+you can't dedicate yourself to it. You don't want to do it.
+
+140
+00:12:21,240 --> 00:12:24,040
+Either there's something wrong and you really don't want to do it.
+
+141
+00:12:24,440 --> 00:12:30,680
+which is not it's totally okay right uh or it's gonna you know it's not the right thing for you
+
+142
+00:12:30,680 --> 00:12:35,160
+it's not i just own that and i i've told another story about this but i'm going to tell it again
+
+143
+00:12:35,160 --> 00:12:41,480
+so there there was a guy there was a guy who came i've told the story i'm sorry for the repeat um
+
+144
+00:12:41,480 --> 00:12:46,760
+so i'm going to say refer to the other story there was a guy who was really good at tech
+
+145
+00:12:46,760 --> 00:12:51,240
+uh talking the tech but he hated the code and after a year and a half i asked him i said why
+
+146
+00:12:51,240 --> 00:12:53,880
+aren't you finishing your homework you're not putting in the time you're not you're not doing
+
+147
+00:12:53,880 --> 00:12:59,320
+anything and and yeah i mean i wasn't angry at him it's like his money and he's like i just don't
+
+148
+00:12:59,320 --> 00:13:04,680
+like to code i'm like what he's like no i hate coding mr rob i i hate it i always have i don't
+
+149
+00:13:04,680 --> 00:13:08,280
+like the coding i like the idea of it i like the idea well you know what there's lots of other tech
+
+150
+00:13:08,280 --> 00:13:14,520
+jobs you know there's marketing which eventually would probably go into he was obsessed with crypto
+
+151
+00:13:14,520 --> 00:13:21,080
+about that sounds about right you know and he had a really good uh persona he was really good with
+
+152
+00:13:21,080 --> 00:13:25,640
+people he could talk to people he was a really personable guy could really you know communicate
+
+153
+00:13:25,640 --> 00:13:29,640
+well and and that's not always we were talking about that earlier that's a skill being able to
+
+154
+00:13:29,640 --> 00:13:35,080
+communicate is a huge skill um and even though he didn't like the code he discovered that about
+
+155
+00:13:35,080 --> 00:13:40,920
+himself so so if you go through the beginner boost if you're trying to do this and you either can't
+
+156
+00:13:40,920 --> 00:13:45,560
+put in the time or you discover in the middle of it that i really don't like this there is nothing
+
+157
+00:13:45,560 --> 00:13:50,600
+wrong you are in charge you are in charge you're the one who walks away and says well now i know
+
+158
+00:13:50,600 --> 00:13:56,380
+what I don't want to do. Or maybe there's some angle on this, such as, you know, tech marketing
+
+159
+00:13:56,380 --> 00:14:02,000
+or, or project management. There's people who know enough about tech to know the things and
+
+160
+00:14:02,000 --> 00:14:05,820
+they want to become project managers and that, but they don't want to get their hands dirty with the
+
+161
+00:14:05,820 --> 00:14:10,880
+code. And most, I mean, the best project managers come from a coding background, but that doesn't
+
+162
+00:14:10,880 --> 00:14:14,620
+necessarily have to be the case. There's been also really good ones that don't. And project
+
+163
+00:14:14,620 --> 00:14:18,280
+management is a fantastic job. I mean, you'll end up making more money than most engineers
+
+164
+00:14:18,280 --> 00:14:21,000
+and you'll be around the technology
+
+165
+00:14:21,000 --> 00:14:23,720
+and you'll be able to have all this fun, water, cooler conversations
+
+166
+00:14:23,720 --> 00:14:25,600
+about rust versus go.
+
+167
+00:14:25,600 --> 00:14:28,460
+Even though you've never done any.
+
+168
+00:14:28,460 --> 00:14:32,560
+So, I mean, the point is that, number one, you have to commit
+
+169
+00:14:32,560 --> 00:14:35,820
+and commitment means you actually have to put the time in.
+
+170
+00:14:35,820 --> 00:14:37,440
+You have to put the time in it.
+
+171
+00:14:37,440 --> 00:14:40,320
+And you may, number three, you may discover along the way
+
+172
+00:14:40,320 --> 00:14:42,540
+that this isn't for you and that is totally okay.
+
+173
+00:14:42,540 --> 00:14:44,800
+That's all.
+

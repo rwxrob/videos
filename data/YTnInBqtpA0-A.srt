@@ -1,0 +1,1312 @@
+1
+00:00:00,000 --> 00:00:06,040
+rendering go mod vendor specifically why would you do it it doesn't seem to make sense and somebody
+
+2
+00:00:06,040 --> 00:00:11,340
+might suggest it to you like why on earth would i do this um i just completed another video
+
+3
+00:00:11,340 --> 00:00:19,760
+about dealing with building private repos for go projects and you can go watch that video ahead of
+
+4
+00:00:19,760 --> 00:00:23,960
+this time ahead of this video but let me talk to you about some of the problems that you might have
+
+5
+00:00:23,960 --> 00:00:34,960
+So here, as I did before, we have we have a sort of mock program that has a dependency on a private go package.
+
+6
+00:00:34,960 --> 00:00:37,700
+Again, another video completely about that.
+
+7
+00:00:37,700 --> 00:00:41,460
+You can go watch that and you can go see that.
+
+8
+00:00:41,460 --> 00:00:50,140
+But this actually will work after we dealt with all the errors and set go private and did all the things necessary to get this to build.
+
+9
+00:00:50,140 --> 00:00:52,640
+So, in fact, I have a build command still here.
+
+10
+00:00:53,960 --> 00:01:00,540
+go build dash oh hello and this will pull it down and get it and and you can see that in the go.sum
+
+11
+00:01:00,540 --> 00:01:07,780
+file we were able to get this private repo this is a private package but we're still able to get
+
+12
+00:01:07,780 --> 00:01:15,720
+it because we set go private and because this account is a member of the organization that
+
+13
+00:01:15,720 --> 00:01:23,940
+shares ownership a read-only access to this other package which i demonstrated here so
+
+14
+00:01:23,940 --> 00:01:26,500
+So here are the different axes of this and stuff like this.
+
+15
+00:01:26,500 --> 00:01:28,400
+I don't want to redo the other video too much.
+
+16
+00:01:28,400 --> 00:01:30,700
+I went through that in pretty substantial detail.
+
+17
+00:01:30,700 --> 00:01:31,840
+So go back and watch that video.
+
+18
+00:01:31,840 --> 00:01:38,220
+So the next question is, what happens if that package goes away?
+
+19
+00:01:38,220 --> 00:01:39,720
+Right?
+
+20
+00:01:39,720 --> 00:01:43,320
+So there's actually two reasons to do GoVendoring.
+
+21
+00:01:43,320 --> 00:01:50,500
+And I'm going to get into what GoVendoring fixes before we get into it.
+
+22
+00:01:50,580 --> 00:01:54,880
+Because I have not been a fan of vendoring my whole life.
+
+23
+00:01:54,880 --> 00:01:56,360
+I've been like, what is vendoring?
+
+24
+00:01:56,360 --> 00:01:58,840
+Let's talk about what vendoring is in the first place.
+
+25
+00:01:58,840 --> 00:02:01,300
+And I'm just going to run it and you're going to see what it does.
+
+26
+00:02:01,300 --> 00:02:05,600
+And then we're going to talk about how that matches the definition of vendoring.
+
+27
+00:02:05,600 --> 00:02:12,680
+So very simply, rather than having a go sum file here, actually, I think, let's try that.
+
+28
+00:02:12,680 --> 00:02:15,260
+Let's just remove the go.sum file and see what happens.
+
+29
+00:02:15,260 --> 00:02:16,980
+We remove the go.sum file.
+
+30
+00:02:16,980 --> 00:02:19,400
+Let's actually modify our go mod file.
+
+31
+00:02:19,400 --> 00:02:24,840
+so now we don't have anything now can i build i probably can't right if i do go build it's not
+
+32
+00:02:24,840 --> 00:02:31,720
+going to work anymore because it needs the module right well let's actually vendor the dependencies
+
+33
+00:02:31,720 --> 00:02:41,480
+um so let's do go mod vendor uh we're going to go mod vendor and it's like oh okay this imports
+
+34
+00:02:41,480 --> 00:02:48,520
+this no module require it provides it try it by adding go get so the first thing you can't vendor
+
+35
+00:02:48,520 --> 00:02:54,680
+a thing until you've tried to get it the first time when you do a go get this is important that
+
+36
+00:02:54,680 --> 00:03:01,880
+you understand this when you do a go get it updates the module cache which is this mysterious thing
+
+37
+00:03:01,880 --> 00:03:07,160
+that lives in a place you can never remember on your system and that contains not only the source
+
+38
+00:03:07,160 --> 00:03:14,040
+code for the module that you have gotten but also all of the you know it's compiled form and
+
+39
+00:03:14,040 --> 00:03:18,280
+everything so it makes it much easier to use when you're doing your building because go as you know
+
+40
+00:03:18,280 --> 00:03:24,560
+uses static linking, which just stuffs everything all in a big binary. So you still have to do the
+
+41
+00:03:24,560 --> 00:03:30,380
+go get. And if you have the errors that I encountered, I made a whole video about the
+
+42
+00:03:30,380 --> 00:03:37,160
+possible errors you can get from go get. There are many of them and they are very weird. You don't
+
+43
+00:03:37,160 --> 00:03:41,980
+even know what's causing them a lot of times. So please make sure you watch that video. But once
+
+44
+00:03:41,980 --> 00:03:49,200
+you get past those those problems you can go ahead and you get the successful usage of uh of
+
+45
+00:03:49,200 --> 00:03:53,960
+the of the thing now if you're not using them you might be using a tool that automatically attempts
+
+46
+00:03:53,960 --> 00:03:59,380
+to download these things um even when you're editing and that's all well and good but chances
+
+47
+00:03:59,380 --> 00:04:04,240
+are you're going to have to do go get at some point and then and go get dash you which automatically
+
+48
+00:04:04,240 --> 00:04:09,700
+updates the latest version which is not done unless you explicitly do it for obvious security
+
+49
+00:04:09,700 --> 00:04:16,400
+reasons right but there's actually something better than go get dash u and what that is is
+
+50
+00:04:16,400 --> 00:04:21,860
+vendoring so now that now that our our i can actually do a build here i can prove it uh you
+
+51
+00:04:21,860 --> 00:04:25,520
+can see there's my go build it built really fast because the module cache has already been downloaded
+
+52
+00:04:25,520 --> 00:04:33,200
+and updated but what happens if the the project on which this project depends goes away what would
+
+53
+00:04:33,200 --> 00:04:39,240
+happen you know it does make you wonder right well one of the solutions to get around that is
+
+54
+00:04:39,240 --> 00:04:45,780
+something called vendoring. So let's do that now. So go mod vendor, very simple command that was
+
+55
+00:04:45,780 --> 00:04:51,520
+added some time ago that I totally missed and didn't really care about because I never really
+
+56
+00:04:51,520 --> 00:04:57,240
+understood it. I remember reading about special directories and how the vendor directory had
+
+57
+00:04:57,240 --> 00:05:03,020
+special meaning, but I never really connected that how valuable the thing was until I started
+
+58
+00:05:03,020 --> 00:05:10,740
+trying to build from private repos and this is one of the major advantages of go mod vendor
+
+59
+00:05:10,740 --> 00:05:17,980
+by using go mod vendor as a user log i'm going to say this like i'm going to zoom in here so by
+
+60
+00:05:17,980 --> 00:05:26,340
+using go mod vendor as a user who has access to all the repos in the organization i can add
+
+61
+00:05:26,340 --> 00:05:34,820
+all I can pull down all of the dependencies, both on the private repos, as well as all of the
+
+62
+00:05:34,820 --> 00:05:39,760
+external stuff that I might have dependencies on, you know, like stuff in the standard library and
+
+63
+00:05:39,760 --> 00:05:46,100
+thing. And so when you do go mod vendor, what it does is it creates a vendor directory that has
+
+64
+00:05:46,100 --> 00:05:53,940
+everything you have a dependency on. It also adds something to note is it does not download the test
+
+65
+00:05:53,940 --> 00:06:01,220
+code it only downloads the actual code and it downloads the readme uh from the vendor from the
+
+66
+00:06:01,220 --> 00:06:07,060
+dependency the dependent modules okay now let's let's talk about the implications of this okay
+
+67
+00:06:07,060 --> 00:06:13,780
+so they're the first of all let's look at the vendors directory here so the vendor modules
+
+68
+00:06:13,780 --> 00:06:18,820
+directory uh it tells which one it is what package it's on everything it's basically the same
+
+69
+00:06:18,820 --> 00:06:25,180
+information that is in the go.sum file. And by the way, you still have to have a go.sum file
+
+70
+00:06:25,180 --> 00:06:33,880
+even if you have vendored the stuff. In fact, I think, let's try this. I don't think I can build
+
+71
+00:06:33,880 --> 00:06:39,640
+it without that, with vendor. I'm trying to see if go will still do the build without the go.sum
+
+72
+00:06:39,640 --> 00:06:46,360
+file. This will be interesting. Oh my Lord, it did it. Oh, that is so, that is absolute gold
+
+73
+00:06:46,360 --> 00:06:53,380
+information to know right there. So, so look at that. I have a require line in here. Can I get
+
+74
+00:06:53,380 --> 00:06:58,940
+rid of the require line? I wonder if I can get rid of the require line. Oh my goodness gracious. Go
+
+75
+00:06:58,940 --> 00:07:05,060
+build. Nope. Can't do it. Uh, oh wow. This is a new era. I haven't had it before. This is
+
+76
+00:07:05,060 --> 00:07:10,500
+interesting. Inconsistent vendoring. Um, this is interesting as Mark says, explicit in vendor
+
+77
+00:07:10,500 --> 00:07:17,440
+models but not explicit required in go mod aha okay so the answer is uh thou shalt add it to
+
+78
+00:07:17,440 --> 00:07:23,960
+go mod interesting ignore the vendor directory use mod equals read only or mod equals mod to
+
+79
+00:07:23,960 --> 00:07:31,040
+sync the vendor directory go go mod vendor go mod vendor what did it do did it remove it
+
+80
+00:07:31,040 --> 00:07:35,740
+oh i have to do another go get is this going to update my checksum
+
+81
+00:07:35,740 --> 00:07:42,980
+oh this is this is interesting this is this is another example of how this stuff was tacked on
+
+82
+00:07:42,980 --> 00:07:51,300
+uh to go after it was already doing stuff right um whoopsie all right so
+
+83
+00:07:51,300 --> 00:07:56,220
+i'm guessing it's going to add a some file yeah but i don't want to go some file
+
+84
+00:07:56,220 --> 00:08:03,080
+the some file this that's very interesting go mod tidy i wonder if it's going to make
+
+85
+00:08:03,080 --> 00:08:10,440
+a sum file again even though it's been vendored it does oh how stupid is that um that's very very
+
+86
+00:08:10,440 --> 00:08:16,700
+interesting okay anyway so i i mean i don't like the the that we have a ghost sum file there
+
+87
+00:08:16,700 --> 00:08:23,060
+i i guess i don't know anyway so that we apparently the go mod that we don't have to have the
+
+88
+00:08:23,060 --> 00:08:30,520
+the sum file there um i personally i would like this ghost sum file to not be populated with stuff
+
+89
+00:08:30,520 --> 00:08:31,580
+that's in the vendor directory.
+
+90
+00:08:31,580 --> 00:08:33,840
+But maybe I'm missing something there.
+
+91
+00:08:33,840 --> 00:08:35,700
+Anyway, I mean, that still builds just fine.
+
+92
+00:08:35,700 --> 00:08:37,540
+So I got it.
+
+93
+00:08:37,540 --> 00:08:39,400
+Look at how fast it built it, right?
+
+94
+00:08:39,400 --> 00:08:41,600
+Now, did it build it from the stuff in vendor
+
+95
+00:08:41,600 --> 00:08:43,920
+or did it build it from the stuff in the module cache?
+
+96
+00:08:43,920 --> 00:08:46,180
+That's a real question, isn't it, right?
+
+97
+00:08:46,180 --> 00:08:50,480
+So that's basically,
+
+98
+00:08:50,480 --> 00:08:52,420
+that's because you theoretically
+
+99
+00:08:52,420 --> 00:08:54,340
+can have multiple versions on a package vendor.
+
+100
+00:08:54,340 --> 00:08:56,040
+Yes, you could.
+
+101
+00:08:56,040 --> 00:08:56,760
+That's right.
+
+102
+00:08:56,760 --> 00:08:57,660
+That's a good point.
+
+103
+00:08:57,660 --> 00:08:58,900
+So I guess you do need to check some.
+
+104
+00:08:58,900 --> 00:08:59,680
+Good point.
+
+105
+00:08:59,680 --> 00:09:00,280
+Thank you for that.
+
+106
+00:09:00,520 --> 00:09:01,320
+Thank you for that.
+
+107
+00:09:01,320 --> 00:09:06,440
+Yeah, no, but I could see, I could see that you technically you could vendor multiple versions
+
+108
+00:09:06,440 --> 00:09:10,700
+of, and of something you could have, like, I could see that with YAML or something.
+
+109
+00:09:10,700 --> 00:09:16,080
+So, so, so you, you probably should just do as, as, you know, they intend, you can't
+
+110
+00:09:16,080 --> 00:09:19,260
+even vendor a thing until you can go get it for the first time.
+
+111
+00:09:19,260 --> 00:09:26,040
+And that has been pretty easy for us at this time, because we are a user that's logged
+
+112
+00:09:26,040 --> 00:09:31,680
+into the organization and we're not doing CICD where we had to create a pseudo generic user or
+
+113
+00:09:31,680 --> 00:09:39,680
+a pad or a personal access token or something like that. And so let's go ahead and do this.
+
+114
+00:09:39,680 --> 00:09:46,360
+So you see what it's done in the vendor directory and we can do our go build and it works. So that
+
+115
+00:09:46,360 --> 00:09:53,540
+is pretty much it. Now let's talk about, let's stay on topic everybody because we're doing a
+
+116
+00:09:53,540 --> 00:09:58,360
+video. So let's talk about the considerations of when you would use vendoring and some of the
+
+117
+00:09:58,360 --> 00:10:02,400
+reasons that I didn't like vendoring before. The reason that I have never liked vendoring
+
+118
+00:10:02,400 --> 00:10:10,460
+is because I always felt like vendoring meant that I had to copy and paste the code out of some
+
+119
+00:10:10,460 --> 00:10:16,980
+dependent module and put it into a place that I decided that would be used. And that is no longer
+
+120
+00:10:16,980 --> 00:10:22,560
+true. GoModVendor, which is just one command that you can run anywhere, will automatically pull
+
+121
+00:10:22,560 --> 00:10:31,300
+everything down and you can see all the stuff about go help mod vendor I think it is and it'll
+
+122
+00:10:31,300 --> 00:10:35,740
+tell you all about vendor resets the modules main vendor directory causes them to print the names
+
+123
+00:10:35,740 --> 00:10:40,080
+of the vendor modules e causes the fact to attempt to proceed despite errors o causes vendor to create
+
+124
+00:10:40,080 --> 00:10:45,300
+a vendor directory at the given state if you can say if you don't other than vendor vendor is a
+
+125
+00:10:45,300 --> 00:10:51,400
+special name though so I would never change that again the idea of vendoring is pretty simple
+
+126
+00:10:51,400 --> 00:10:57,080
+Well, vendoring means taking something from a dependency that would normally be external
+
+127
+00:10:57,080 --> 00:10:59,700
+to the project and bringing it into the project.
+
+128
+00:10:59,700 --> 00:11:02,580
+That is what vendoring means these days.
+
+129
+00:11:02,580 --> 00:11:05,080
+And why would you do vendoring?
+
+130
+00:11:05,080 --> 00:11:11,920
+So the first reason you would do vendoring is you wanted to simplify your repo.
+
+131
+00:11:11,920 --> 00:11:17,880
+You wanted to take, you only really want, I mean, the downside of GoModVendor is it
+
+132
+00:11:17,880 --> 00:11:19,020
+pulls in the whole thing.
+
+133
+00:11:20,180 --> 00:11:24,900
+And quite frankly, that was new information to me because before, when you did vendoring,
+
+134
+00:11:24,900 --> 00:11:31,840
+another form of vendoring is to cut and paste out one function from some other module and just put
+
+135
+00:11:31,840 --> 00:11:37,540
+that in your project, right? And you probably should make attribution and licensing and all
+
+136
+00:11:37,540 --> 00:11:41,560
+that same stuff that you need to do, but that occasionally you only need one function from
+
+137
+00:11:41,560 --> 00:11:45,340
+another project. And it's actually better for you to copy that function down, especially if it's a
+
+138
+00:11:45,340 --> 00:11:50,160
+pretty simple one and put it in your own code. And it's not illegal to do that. It keeps your
+
+139
+00:11:50,160 --> 00:11:53,760
+project simpler you want to reduce the number of dependencies and if you've been doing any amount
+
+140
+00:11:53,760 --> 00:11:58,420
+of serious go development you know exactly what i'm talking about when you get into the business
+
+141
+00:11:58,420 --> 00:12:08,080
+of doing tons and tons of go you know dependencies you're waiting around forever um and so yeah you
+
+142
+00:12:08,080 --> 00:12:11,300
+have to be able to get a module to vendor it because it was forced to move some stuff to
+
+143
+00:12:11,300 --> 00:12:18,340
+internal instead of vendor oh really you put some stuff in turn yeah internal is another special
+
+144
+00:12:18,340 --> 00:12:25,520
+package name, module, subdirector package name, which we'll talk about later. But yeah, so you
+
+145
+00:12:25,520 --> 00:12:32,300
+have to be able to access the thing that you're going to put in. Interesting that it doesn't
+
+146
+00:12:32,300 --> 00:12:39,540
+allow you to move the internal stuff. Interesting. Yeah. Anyway, so yeah, your package, even if
+
+147
+00:12:39,540 --> 00:12:45,220
+your package repo, your module is private, and that can include GitHub Enterprise Cloud on
+
+148
+00:12:45,220 --> 00:12:51,620
+inner source, which makes everything private, um, you know, you, you can still get at it.
+
+149
+00:12:51,620 --> 00:12:59,000
+Right. Um, and as in this case, my art of art of art of rob get J's test account has read only
+
+150
+00:12:59,000 --> 00:13:04,800
+access to those, to any of those repos in the, under the organization. And therefore I can read
+
+151
+00:13:04,800 --> 00:13:11,740
+it. Therefore I can do go get to do the update and then I can vendor it. So, so the other position
+
+152
+00:13:11,740 --> 00:13:15,820
+of the other point of vendoring it is let's take a hypothetical situation so let's say
+
+153
+00:13:15,820 --> 00:13:24,020
+let's say that you want you have a project and you know i mean this is an extremely hypothetical
+
+154
+00:13:24,020 --> 00:13:27,820
+but it's a very important one you have a very important project that's got a dependency on
+
+155
+00:13:27,820 --> 00:13:34,140
+uh a private repo or another repo uh actually vendoring works with public and private obviously
+
+156
+00:13:34,140 --> 00:13:40,220
+uh we'll get we'll get to vendoring for private repos as as a reason all by itself in a second
+
+157
+00:13:40,220 --> 00:13:46,140
+so let's just talk about the other major reason for doing vendoring what happens if the dependency
+
+158
+00:13:46,140 --> 00:13:52,580
+goes away right and you might think well i've already got it in my stuff and everything
+
+159
+00:13:52,580 --> 00:14:00,420
+if you don't vendor it you don't have a copy of the code and unless you're doing some crazy
+
+160
+00:14:00,420 --> 00:14:05,960
+proxying of the git repos or something like that let's take a very real scenario okay let's say
+
+161
+00:14:05,960 --> 00:14:12,100
+that you have a dependency on and believe me this has happened this has happened let's say you have
+
+162
+00:14:12,100 --> 00:14:21,820
+a dependency on a an external library that has that is discovered to have a really glaring
+
+163
+00:14:21,820 --> 00:14:27,700
+horrible security bug right and let's say it's so embarrassing for the organization that you are
+
+164
+00:14:27,700 --> 00:14:33,320
+dependent on that they drop it they get rid of it they go private it goes dark and you don't have
+
+165
+00:14:33,320 --> 00:14:39,380
+access to the thing anymore and your project now no longer has access to the source code
+
+166
+00:14:39,380 --> 00:14:46,860
+that was used to build it think about i really want to pause for that to sink in for a second
+
+167
+00:14:46,860 --> 00:14:53,620
+if you are on a huge project and you have a dependency on a public repo or private repo
+
+168
+00:14:53,620 --> 00:14:59,780
+that is completely organized and maintained by somebody else and for whatever reason they stop
+
+169
+00:14:59,780 --> 00:15:07,380
+publishing that package you're screwed i mean you're really screwed because even though you
+
+170
+00:15:07,380 --> 00:15:12,740
+may have built with the last cache version when you go to try to build again you're out of luck
+
+171
+00:15:12,740 --> 00:15:22,660
+and that that that module cache that we talked about that only lives on your specific machine
+
+172
+00:15:22,660 --> 00:15:26,980
+for the time that you were building it and if that were to happen i can almost guarantee you
+
+173
+00:15:26,980 --> 00:15:33,060
+there's going to be a lot of a lot of really panicked developers going diving into their cache
+
+174
+00:15:33,060 --> 00:15:39,620
+looking for the source file so they can create their own vendored solution or replacements for
+
+175
+00:15:39,620 --> 00:15:46,740
+the for the package that's now unsupported and unavailable that is a very real risk to a to a
+
+176
+00:15:46,740 --> 00:15:52,340
+project and it is one of the main reasons that you should be very very very very careful about
+
+177
+00:15:52,340 --> 00:15:59,860
+adding dependencies to any other project ever um uh if you have some experience with c dependency
+
+178
+00:15:59,860 --> 00:16:04,740
+management to implement it by yourself yeah because that kind of thing you think it's unlikely
+
+179
+00:16:04,740 --> 00:16:09,940
+to happen but it's a very real thing another another likely scenario let's say somebody has um
+
+180
+00:16:09,940 --> 00:16:18,340
+uh let's say somebody has a very you know horrible security flaw right and they're so embarrassed by
+
+181
+00:16:18,340 --> 00:16:24,260
+the security plot that they take their whole thing down and you now have the security vulnerability
+
+182
+00:16:24,260 --> 00:16:30,020
+and maybe for security reasons or maybe just shame reasons they don't want to say how bad it was and
+
+183
+00:16:30,020 --> 00:16:35,540
+then your project pulls up in a security audit as having a vulnerability for whatever reason right
+
+184
+00:16:35,540 --> 00:16:39,780
+and then you're trying to trace where the vulnerability came from and you're you're looking
+
+185
+00:16:39,780 --> 00:16:43,860
+through your own dependency tree right you're looking through your own dependency tree you're
+
+186
+00:16:43,860 --> 00:16:48,180
+looking through your own pr history and your commits and everything and you can see that that
+
+187
+00:16:48,180 --> 00:16:53,700
+perhaps the audit ran against the version before this and the only the only evidence that you have
+
+188
+00:16:53,700 --> 00:17:00,500
+of the problem at all is in the checksum folder right so if i do i'm going to go get again so i
+
+189
+00:17:00,500 --> 00:17:07,700
+can go update it um let me see sorry get uh go get so let's let's do this again so just so i can
+
+190
+00:17:07,700 --> 00:17:13,700
+update this now this is only got one but if you've seen bigger projects the only evidence that you
+
+191
+00:17:13,700 --> 00:17:20,340
+would have of a change that in that brought about the security vulnerability in your project is going
+
+192
+00:17:20,340 --> 00:17:26,020
+to be a line item a singular line item in your go require or in your go sum file that's going to show
+
+193
+00:17:26,020 --> 00:17:31,700
+that something changed so when you're doing root cause analysis and you're trying to find out what
+
+194
+00:17:31,700 --> 00:17:38,500
+changed and you're looking in your project the only thing that you can look for is what is in
+
+195
+00:17:38,500 --> 00:17:44,580
+the go some file and what is in the go require file and at best at best since they pulled the
+
+196
+00:17:44,580 --> 00:17:49,220
+project at best the only thing that you can actually further research as to why this problem
+
+197
+00:17:49,220 --> 00:17:55,300
+even happened is you can just say well it looks like it might have been one of these possible
+
+198
+00:17:55,300 --> 00:18:00,740
+dependencies that is now gone now i in a perfect world that project would still be available and
+
+199
+00:18:00,740 --> 00:18:06,500
+you could go deep dive into their pr get history and source code history and tree like that but if
+
+200
+00:18:06,500 --> 00:18:10,100
+but in an imperfect world they've already pulled it and you don't have access to it anymore
+
+201
+00:18:10,100 --> 00:18:18,260
+enter go vendoring if you have been using go vendoring then for better or worse all of that
+
+202
+00:18:18,260 --> 00:18:26,500
+code is now saved with your project for better because you can now see instead of having to see
+
+203
+00:18:26,500 --> 00:18:31,060
+a line item change and go some which would could maybe trigger you but then as soon as you see that
+
+204
+00:18:31,060 --> 00:18:35,780
+there's a change in your go some file you could then you could then deep dive into your vendor
+
+205
+00:18:35,780 --> 00:18:43,540
+directory and see the exact changes in fact when you update your go mod vendor you should commit a
+
+206
+00:18:43,540 --> 00:18:51,960
+pr you should commit one pr for your go mod vendor updates because that pr will contain a very
+
+207
+00:18:51,960 --> 00:18:59,160
+exhaustive dip of every single dependency that has changed and although and that can be rather large
+
+208
+00:18:59,160 --> 00:19:05,600
+and that's the downside of this the downside of this is that when you add all these this you can
+
+209
+00:19:05,600 --> 00:19:11,400
+add some dependencies that could be several thousand lines of code and now that code is all
+
+210
+00:19:11,400 --> 00:19:18,880
+permanently stored in your repo bloating your repo beyond you know where it might need to be
+
+211
+00:19:18,880 --> 00:19:23,260
+and i don't even know when go does caching this is something i'd probably have to research
+
+212
+00:19:23,260 --> 00:19:34,020
+but i don't know how many um uh yeah i don't know how many of these um like when you're i don't know
+
+213
+00:19:34,020 --> 00:19:39,780
+what happens with go module caching of a thing that has vendored stuff in it i don't know i don't
+
+214
+00:19:39,780 --> 00:19:44,880
+know so like for example if you were to do a go this is something i need to research but if you
+
+215
+00:19:44,880 --> 00:19:50,640
+do like it's like so somebody does a go get against my stuff right here right is if they
+
+216
+00:19:50,640 --> 00:19:56,200
+if they have a dependency on my thing are they also going to pull in my vendor tree
+
+217
+00:19:56,200 --> 00:20:04,140
+and i think the answer is yes i think that the vendor tree would travel with it so you can see
+
+218
+00:20:04,140 --> 00:20:09,480
+that this this also has a downside because you're now this is the reason i don't like i haven't
+
+219
+00:20:09,480 --> 00:20:14,200
+liked you know carte blanche vendoring of everything the way go mod vendor has worked and
+
+220
+00:20:14,200 --> 00:20:19,640
+it might be that this is is the thing that ultimately makes me decide to use a more precise
+
+221
+00:20:19,640 --> 00:20:25,640
+version of vendoring or go back to using you know generic accounts for dynamic cicd builds without
+
+222
+00:20:25,640 --> 00:20:29,720
+having vendoring at all which is we're going to get to there that's another major reason to use
+
+223
+00:20:29,720 --> 00:20:36,920
+vendoring um but but this met this this part of vendoring uh comes with bloat it does it comes
+
+224
+00:20:36,920 --> 00:20:43,560
+with bloat it's a minimal amount of bloat but it and it's but it's it's bloat right on the one hand
+
+225
+00:20:43,560 --> 00:20:49,480
+it's it's good bloat because it gives you exactly the code that was in your project at a given point
+
+226
+00:20:49,480 --> 00:20:56,040
+in time exactly the exact code is saved with your project so you can go look at it at any moment
+
+227
+00:20:56,040 --> 00:21:01,640
+you can do audits against your own code base that would be really interested to see if hey how's it
+
+228
+00:21:01,640 --> 00:21:08,620
+going tiny fa i would be really interesting to see if um auditors security auditors who are who are
+
+229
+00:21:08,620 --> 00:21:14,440
+passing you know who are sending who are examining go stuff uh bypass the vendor directory because
+
+230
+00:21:14,440 --> 00:21:19,260
+i imagine a lot of security audits would probably look into the vendor directory if they're if
+
+231
+00:21:19,260 --> 00:21:24,380
+their security auditing a go module because they would want to ensure that the vendor dependencies
+
+232
+00:21:24,380 --> 00:21:29,300
+uh which are also in the checksum files so i imagine you know go auditing would probably just
+
+233
+00:21:29,300 --> 00:21:34,780
+be good to look at the checksum file and see if you're at the right version um assuming that the
+
+234
+00:21:34,780 --> 00:21:38,820
+checksum file is in sync with anything that's in your vendor directory which according to everything
+
+235
+00:21:38,820 --> 00:21:46,120
+i've been i've seen so far it is um so again like you get that you get all the code for better or
+
+236
+00:21:46,120 --> 00:21:54,720
+worse it's in there right um so so that is the primary idea behind vendoring the primary idea
+
+237
+00:21:54,720 --> 00:22:01,420
+behind vendoring is to save the code on which i have a dependency with the project for better or
+
+238
+00:22:01,420 --> 00:22:06,680
+worse for all the reasons that i talked about so you always have a copy of the code no matter what
+
+239
+00:22:06,680 --> 00:22:10,720
+happens if your dependencies go away if you're the people that own your packages your package
+
+240
+00:22:10,720 --> 00:22:18,420
+dependencies die, if their GitHub repos blow up, you still have the code. And if the code was
+
+241
+00:22:18,420 --> 00:22:22,760
+released under open source and that were to happen, you would then therefore have the option
+
+242
+00:22:22,760 --> 00:22:29,460
+to take that vendor directory and do whatever you wanted to with it because open source. And that
+
+243
+00:22:29,460 --> 00:22:36,060
+is, you know, all by itself is a reason to use GoVendoring. But there is another reason to use
+
+244
+00:22:36,060 --> 00:22:41,980
+go vendoring related to github enterprise cloud migrations that have dependencies and this
+
+245
+00:22:41,980 --> 00:22:51,420
+is huge this is so huge this is going to be our new direction uh within the company for our
+
+246
+00:22:51,420 --> 00:22:58,320
+enterprise migrations to github enterprise cloud and and and i'm going to take a moment to to really
+
+247
+00:22:58,320 --> 00:23:06,880
+talk about this okay so um when you the the most important take and i've done a lot of videos on
+
+248
+00:23:06,880 --> 00:23:10,780
+this recently because this is a very important thing so in my rather large multinational
+
+249
+00:23:10,780 --> 00:23:17,200
+corporation we are moving from github enterprise server which is effectively public when with
+
+250
+00:23:17,200 --> 00:23:21,280
+regard to go because everything's public right it's all on a server it's just behind a vpn
+
+251
+00:23:21,280 --> 00:23:29,180
+but as far as go is concerned everything's public and go the go module system was designed without
+
+252
+00:23:29,180 --> 00:23:35,980
+question to use public modules everything else has been added on over time to make it work
+
+253
+00:23:35,980 --> 00:23:41,840
+and you're going to see evidence of that all over go watch the videos i already said this but
+
+254
+00:23:41,840 --> 00:23:46,300
+there's a video i did about the five things to consider to get around dependencies on private
+
+255
+00:23:46,300 --> 00:23:50,540
+modules and go because it's not you're like swimming upstream there's like so many comments
+
+256
+00:23:50,540 --> 00:23:54,380
+everywhere on the internet about swimming upstream when you're doing, when you're trying
+
+257
+00:23:54,380 --> 00:23:58,300
+to use private modules, you can do it, but it's always against the grain. It's always feeling
+
+258
+00:23:58,300 --> 00:24:03,560
+like it's a hack. It's always tacked on. It's always some extra thing. Enter go modules,
+
+259
+00:24:03,560 --> 00:24:10,840
+go vendors, sorry, go mod vendor, go mod vendor. So, so let's, let's, let's do the math here.
+
+260
+00:24:10,840 --> 00:24:19,300
+Okay. So what does go mod vendor fundamentally do? It gets rid of the necessity of having access
+
+261
+00:24:19,300 --> 00:24:28,200
+to those external repos so so let's let's paint the picture here right you've got you've got your
+
+262
+00:24:28,200 --> 00:24:32,520
+tool you got your internal tool and you have another library you want to break out some of
+
+263
+00:24:32,520 --> 00:24:41,420
+your code into a centralized library um yeah so so so then you have a dependency on you have
+
+264
+00:24:41,420 --> 00:24:45,780
+dependency on this internal library right well when you want to go enterprise server all of that
+
+265
+00:24:45,780 --> 00:24:51,840
+stuff is public it's all public and you can break it out you don't have a problem right if you have
+
+266
+00:24:51,840 --> 00:24:58,100
+a single project like i do klogin i have a single project klogin it has no dependencies on anything
+
+267
+00:24:58,100 --> 00:25:06,480
+that's not a standard go thing and it's fine right it's totally fine the the go releaser just works
+
+268
+00:25:06,480 --> 00:25:11,840
+because there's no dependencies on any private modules whatsoever right it just works and the
+
+269
+00:25:11,840 --> 00:25:17,820
+go release works and it's able to use the github underscore token which lives for the duration of
+
+270
+00:25:17,820 --> 00:25:21,940
+the github action when it's running and it only has access to that repo it's really great for
+
+271
+00:25:21,940 --> 00:25:26,560
+making release artifacts and all kinds of stuff like that it's super easy to use it's already
+
+272
+00:25:26,560 --> 00:25:30,300
+automatically there you don't have to create a personal access token and add it it's there
+
+273
+00:25:30,300 --> 00:25:37,560
+already so if you are building a go project that has no external dependencies on private repos
+
+274
+00:25:37,560 --> 00:25:43,780
+then you can get away with just using that you don't have to do the ssh setup and all the other
+
+275
+00:25:43,780 --> 00:25:47,560
+stuff that i've done in other videos you don't have to do any of it you just just builds it just
+
+276
+00:25:47,560 --> 00:25:55,440
+works with go releaser now if you as soon as you have a dependency on even one private repo you now
+
+277
+00:25:55,440 --> 00:26:05,000
+have to make all of that stuff work right but go vendoring makes it so that you don't have any
+
+278
+00:26:05,000 --> 00:26:15,400
+external dependencies on anything so i let that sink in for a second so so if you if you have
+
+279
+00:26:15,400 --> 00:26:23,200
+um and the reason it works is because the bringing in the code into the vendor thing
+
+280
+00:26:23,200 --> 00:26:32,640
+as a part of the pr process that bringing in of the code that is done by a user who already has
+
+281
+00:26:32,640 --> 00:26:39,880
+access to all of those other external private things and it's actually pretty easy to build
+
+282
+00:26:39,880 --> 00:26:44,200
+you know locally and just by setting go private like i did in another video
+
+283
+00:26:44,200 --> 00:26:50,760
+and you can play with it with go go you know no proxy and go go no sum as well and those are all
+
+284
+00:26:50,760 --> 00:26:58,200
+things you can go read about elsewhere the point is that because the vendoring action is a develop
+
+285
+00:26:58,200 --> 00:27:05,900
+It's in the developer space and not the CICD process because it's something that a developer
+
+286
+00:27:05,900 --> 00:27:06,320
+does.
+
+287
+00:27:06,320 --> 00:27:07,940
+Like you have to do GoVendor.
+
+288
+00:27:07,940 --> 00:27:14,040
+It's equivalent to copying all of those source files into your project and then submitting
+
+289
+00:27:14,040 --> 00:27:16,720
+a PR for that to be an actual part of your project.
+
+290
+00:27:16,720 --> 00:27:20,700
+You didn't write the code, but you brought it in as if you were writing the code.
+
+291
+00:27:20,700 --> 00:27:29,520
+Because all of that happens by the developer, that happens way before CICD ever gets a piece
+
+292
+00:27:29,520 --> 00:27:29,880
+of it.
+
+293
+00:27:29,880 --> 00:27:37,640
+And so when CICD is invoked, as far as the GitHub action is concerned, every external
+
+294
+00:27:37,640 --> 00:27:43,440
+dependency is now available within a single repo under the vendor directory.
+
+295
+00:27:43,440 --> 00:27:47,740
+And that means that a GitHub token works.
+
+296
+00:27:47,740 --> 00:27:55,640
+a github token works and you this same exact action that you reuse all the time for all your
+
+297
+00:27:55,640 --> 00:28:04,860
+go projects now works for every single project every single go project you have in which you
+
+298
+00:28:04,860 --> 00:28:15,500
+use go vendor so so by doing that you radically radically simplify the steps necessary to make
+
+299
+00:28:15,500 --> 00:28:21,720
+this happen and if you have if you don't know what i'm talking about it's very basically instead
+
+300
+00:28:21,720 --> 00:28:29,200
+of creating convoluted ssh and pat and and proxies and all these other things that are documented in
+
+301
+00:28:29,200 --> 00:28:35,080
+the 45 to 60 minute video elsewhere instead of doing any of that and instead of wrangling with
+
+302
+00:28:35,080 --> 00:28:42,020
+your github team to add a a different account or to add a or or justifying the addition of a read
+
+303
+00:28:42,020 --> 00:28:48,420
+only pat on on an organization or or you know fighting with them or getting deployment keys
+
+304
+00:28:48,420 --> 00:28:56,440
+god help you if you do that instead of any of that go mod vendor by doing go mod vendor you bypass
+
+305
+00:28:56,440 --> 00:29:01,860
+all of that you don't have to talk to any of the teams responsible for setting up your organizations
+
+306
+00:29:01,860 --> 00:29:08,640
+you don't have to justify a pseudo account generic id you don't have to deal with 180 day expiration
+
+307
+00:29:08,640 --> 00:29:15,600
+day pad tokens you don't have any of that that all goes away there's no secondary you know vault
+
+308
+00:29:15,600 --> 00:29:21,600
+storage for the primary secret key for the ssh that goes with the generic account so that you
+
+309
+00:29:21,600 --> 00:29:26,640
+can just change that when it finally expires so you can force it or reissue it and then have you
+
+310
+00:29:26,640 --> 00:29:32,480
+know the secret keys managed on it on the generic the the level of complexity and god help you if
+
+311
+00:29:32,480 --> 00:29:37,920
+you feel like you have to have a github application id with an installation token
+
+312
+00:29:37,920 --> 00:29:45,600
+just to do something that you could have done with go mod vendor so so by accepting the fact
+
+313
+00:29:45,600 --> 00:29:51,760
+that you are bringing in all of the source code dependencies are no longer external dependencies
+
+314
+00:29:51,760 --> 00:29:56,800
+because now they are effective internal dependencies that have been organized under
+
+315
+00:29:56,800 --> 00:30:03,440
+the vendor directory they are external dependencies but they are explicitly managed external
+
+316
+00:30:03,440 --> 00:30:09,280
+dependencies that are present and accountable under the vendor directory and and i'm trying
+
+317
+00:30:09,280 --> 00:30:17,280
+to be as clear as i can about this but the takeaway of this video is that go mod vendor bypasses any
+
+318
+00:30:17,280 --> 00:30:25,440
+problem you could ever have by having your project depend on one or more external private repos
+
+319
+00:30:25,440 --> 00:30:32,240
+which github enterprise cloud forces every single git repo to become
+
+320
+00:30:32,240 --> 00:30:41,040
+and and i that is a problem that's been presented by the by by go's assumption on public repos
+
+321
+00:30:41,040 --> 00:30:45,840
+and if you ask me i mean you know i've watched other people who've said that they didn't want
+
+322
+00:30:45,840 --> 00:30:52,320
+any solution that couldn't also be done by the user from the command line go mod vendor is the
+
+323
+00:30:52,320 --> 00:30:57,960
+easiest of those solutions. If your primary criterion, if your primary requirement for this
+
+324
+00:30:57,960 --> 00:31:03,860
+solution is that it should be usable by interactively by a developer, GoMod Vendor is
+
+325
+00:31:03,860 --> 00:31:11,640
+the definition of easy to use by a developer. So get over your version for GoMod Vendor, in my
+
+326
+00:31:11,640 --> 00:31:18,760
+opinion, and try it out and see if it saves you a lot of time, if it helps you bypass all the
+
+327
+00:31:18,760 --> 00:31:24,620
+hassle by having, you know, private repo dependencies. And please, please, please stop
+
+328
+00:31:24,620 --> 00:31:27,740
+making monorepos. That's a horrible idea.
+

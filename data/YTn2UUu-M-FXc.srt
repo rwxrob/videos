@@ -1,0 +1,380 @@
+1
+00:00:00,000 --> 00:00:04,320
+If you're going to test for race conditions you could do dash race and you know what I think
+
+2
+00:00:04,320 --> 00:00:11,080
+I think it's probably not a good idea to start doing this right away. You saw how much longer
+
+3
+00:00:11,080 --> 00:00:18,420
+that test took to run right? When you add dash race it really really makes your tests go longer
+
+4
+00:00:18,420 --> 00:00:27,820
+but it also gives you a much safer view of what's happening. If you deploy a go application of any
+
+5
+00:00:27,820 --> 00:00:34,080
+kind without running go test dash race that's a fail because there will be race conditions you
+
+6
+00:00:34,080 --> 00:00:40,120
+might not even thought you had uh and actually this is my single biggest complaint about go
+
+7
+00:00:40,120 --> 00:00:46,060
+and i understand why it did it because they did not want to slow down compilation their precious
+
+8
+00:00:46,060 --> 00:00:51,120
+compilation speed it's the thing that the go community go team holds in highest reverence
+
+9
+00:00:51,120 --> 00:00:57,500
+is you know developer speed but even higher than that compilation speed and you know the the the
+
+10
+00:00:57,500 --> 00:01:05,860
+The Rust team can brag about being able to check for race conditions faster than Go
+
+11
+00:01:05,860 --> 00:01:10,020
+because everything they write can't be a race condition, pretty much.
+
+12
+00:01:10,020 --> 00:01:13,780
+But compilation time in Rust is abysmal.
+
+13
+00:01:13,780 --> 00:01:19,440
+It takes a really long time because they have a really complicated, grotesque syntax.
+
+14
+00:01:19,440 --> 00:01:21,820
+And so there's a trade-off.
+
+15
+00:01:22,380 --> 00:01:29,720
+So what that means, though, is that means that beginners coming to Go are more likely to encounter a race condition
+
+16
+00:01:29,720 --> 00:01:33,020
+because they've never checked for it and they've never learned how to profile their code
+
+17
+00:01:33,020 --> 00:01:39,320
+because those are extra steps that are designed to be things that you do maybe once in a blue moon
+
+18
+00:01:39,320 --> 00:01:43,720
+as you're getting ready to deploy, not just compiling the thing to see if it compiles.
+
+19
+00:01:43,720 --> 00:01:47,240
+You saw how fast it compiles and runs without race, right?
+
+20
+00:01:47,240 --> 00:01:48,620
+It's a matter of seconds.
+
+21
+00:01:48,620 --> 00:01:51,180
+Now, if I put, in fact, let's do this.
+
+22
+00:01:51,180 --> 00:01:53,740
+Let's hyperfine that.
+
+23
+00:01:53,740 --> 00:01:54,140
+Should we?
+
+24
+00:01:54,140 --> 00:01:57,540
+Hyperfine.
+
+25
+00:01:57,540 --> 00:01:58,880
+Let's do that.
+
+26
+00:01:58,880 --> 00:02:02,720
+Let's hyperfine GoTest and see how much longer it is.
+
+27
+00:02:02,720 --> 00:02:05,380
+So that averages 160 seconds.
+
+28
+00:02:05,380 --> 00:02:06,340
+Now let's do it with race.
+
+29
+00:02:06,340 --> 00:02:09,900
+And the reason is because it has to fork off a bunch of concurrent threads and everything.
+
+30
+00:02:09,900 --> 00:02:11,200
+Yeah.
+
+31
+00:02:11,200 --> 00:02:13,280
+So, I mean, it's not that much slower.
+
+32
+00:02:13,280 --> 00:02:17,400
+But hold on now.
+
+33
+00:02:17,400 --> 00:02:25,540
+no compilers check for race conditions by default well yeah but okay so but rust prevents you from
+
+34
+00:02:25,540 --> 00:02:31,740
+making race deficient this by default and so one of the big arguments it's it's being presented is
+
+35
+00:02:31,740 --> 00:02:37,460
+that rust is safer because you can't write race conditions and you can't write memory buffer
+
+36
+00:02:37,460 --> 00:02:44,260
+overflows and that's fair for them to say that but it's but it's not fair to say that other
+
+37
+00:02:44,260 --> 00:02:48,900
+languages don't have ways of dealing with that and go is one of those the difference is is that you
+
+38
+00:02:48,900 --> 00:02:54,900
+have to use the checks and and proactively write it and then then people that are fighting against
+
+39
+00:02:54,900 --> 00:03:01,600
+that can can invoke the c argument and say well you can write safe c also as long as you run all
+
+40
+00:03:01,600 --> 00:03:05,980
+those profilers and checkers on it and everything and then and so then they they throw go in the
+
+41
+00:03:05,980 --> 00:03:12,060
+same camp with c yeah i think it's i think of having it be optional as as much i would rather
+
+42
+00:03:12,060 --> 00:03:17,400
+or not wait around for race condition checks every single time that I write a test. I would
+
+43
+00:03:17,400 --> 00:03:22,020
+rather have that be something I can turn on. The reason I'm making a video right now is so that
+
+44
+00:03:22,020 --> 00:03:29,020
+people understand that that exists. So many people who learn Go don't even know there's race
+
+45
+00:03:29,020 --> 00:03:33,500
+conditions. I learned Go. I probably was coding for Go for about a year and it's just the style
+
+46
+00:03:33,500 --> 00:03:39,760
+that I learned by doing projects and looking at things. And there is nothing, there's nothing in
+
+47
+00:03:39,760 --> 00:03:44,560
+any of the materials of the books that I read that says to run it with Dash Race. It wasn't in
+
+48
+00:03:44,560 --> 00:03:51,620
+Torago. It wasn't in, you know, all of the Go books that I read that exist. Not a single one
+
+49
+00:03:51,620 --> 00:03:55,840
+says to use Dash Race. And none of them get into the profile, which we're not going to talk about
+
+50
+00:03:55,840 --> 00:04:01,440
+today, which just helps show how much memory it's using and all that other stuff. And yet that was,
+
+51
+00:04:01,440 --> 00:04:06,500
+there was a, recently a friend of mine was hired to work for a company that does Go development.
+
+52
+00:04:07,100 --> 00:04:15,700
+And the first thing he asked me, the guy who was hiring, was, do your people know how to run the profiler and Go?
+
+53
+00:04:15,700 --> 00:04:19,160
+And I was like, I don't even think I know how to run the profiler that good.
+
+54
+00:04:19,160 --> 00:04:23,160
+So it is a common issue for most languages.
+
+55
+00:04:23,160 --> 00:04:30,020
+So in that sense, I think all the languages are to be looked at in that way.
+
+56
+00:04:30,020 --> 00:04:33,980
+One of the reasons it is coming up right now is that Go is throwing that in everybody.
+
+57
+00:04:34,140 --> 00:04:36,780
+Rust is throwing that in everybody's face and saying,
+
+58
+00:04:36,780 --> 00:04:40,960
+hey, all you other languages that need to learn how to use all this extra stuff
+
+59
+00:04:40,960 --> 00:04:44,880
+and make sure you have a profiler and a compiler and that you do, you know, all of that.
+
+60
+00:04:44,880 --> 00:04:48,140
+And you know how to use your symbolic debugger to write property or whatever.
+
+61
+00:04:48,140 --> 00:04:52,980
+Hey, all y'all, nobody needs to worry about any of that with Rust
+
+62
+00:04:52,980 --> 00:04:55,100
+because Rust doesn't have all that.
+
+63
+00:04:55,100 --> 00:04:57,640
+You don't ever need to worry about learning any of that
+
+64
+00:04:57,640 --> 00:05:00,200
+because you can't write unsafe code in Rust.
+
+65
+00:05:00,200 --> 00:05:02,760
+And I'm going to contend that that's not true.
+
+66
+00:05:03,520 --> 00:05:09,440
+And frankly, I think it's a bad sense to project that to everyone else.
+
+67
+00:05:09,440 --> 00:05:12,740
+To tell a beginner, you don't have to understand your compiler.
+
+68
+00:05:12,740 --> 00:05:16,360
+You don't have to understand anything.
+
+69
+00:05:16,360 --> 00:05:18,320
+You can't write bad code.
+
+70
+00:05:18,320 --> 00:05:24,220
+Look, it's been anti-Rust energy because I just got burned by it the last couple days.
+
+71
+00:05:24,220 --> 00:05:26,920
+I got really burned by it, and I'm running through the energy of this.
+
+72
+00:05:26,920 --> 00:05:31,420
+Look, and if you want to write, I love Rust for what it's being written for,
+
+73
+00:05:31,760 --> 00:05:35,960
+But stop saying that you should use it because it's safe and easy and you can write it fast.
+
+74
+00:05:35,960 --> 00:05:37,480
+Because it's not, okay?
+
+75
+00:05:37,480 --> 00:05:41,300
+Same reason you shouldn't tell a beginner to use Arch, okay?
+
+76
+00:05:41,300 --> 00:05:43,280
+Same reason, right?
+
+77
+00:05:43,280 --> 00:05:45,780
+And JavaScript is awesome for that kind of thing.
+
+78
+00:05:45,780 --> 00:05:47,840
+So, look, I am not anti-Rust.
+
+79
+00:05:47,840 --> 00:05:48,900
+I'm not anti-Rust.
+
+80
+00:05:48,900 --> 00:05:55,180
+What I am anti is I'm anti over-exaggeration of something's strengths and deceiving people
+
+81
+00:05:55,180 --> 00:05:56,740
+in order to gain people to your community.
+
+82
+00:05:56,740 --> 00:05:59,000
+Let's be open with everybody from the outset.
+
+83
+00:05:59,260 --> 00:06:02,680
+It's going to take you a lot longer to learn how to code in Rust.
+
+84
+00:06:02,680 --> 00:06:05,980
+You'll be a fantastic programmer after you learn how to code in Rust.
+
+85
+00:06:05,980 --> 00:06:10,400
+Just like it's going to take you a lot longer to learn how to make an Arch system and run it.
+
+86
+00:06:10,400 --> 00:06:12,960
+But you're going to learn a lot about Linux in the process.
+
+87
+00:06:12,960 --> 00:06:14,280
+It's not a bad thing.
+
+88
+00:06:14,280 --> 00:06:16,800
+But just be real and don't tell people it's going to be easy.
+
+89
+00:06:16,800 --> 00:06:17,540
+It's just like Python.
+
+90
+00:06:17,540 --> 00:06:19,180
+Because it hell ain't.
+
+91
+00:06:19,180 --> 00:06:20,120
+And the others go.
+
+92
+00:06:20,120 --> 00:06:21,220
+And I like to put those two together.
+
+93
+00:06:21,220 --> 00:06:24,020
+I don't know how much of that will actually stay in the final video.
+
+94
+00:06:24,020 --> 00:06:28,660
+Yeah, beginners can use Gentoo, right?
+
+95
+00:06:29,260 --> 00:06:35,040
+But my point is that it's easy to overcomplicate things, which I also...
+

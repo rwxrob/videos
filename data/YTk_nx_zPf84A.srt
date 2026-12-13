@@ -1,0 +1,1540 @@
+1
+00:00:00,000 --> 00:00:05,980
+And I just started having to add a replace directive to my go.mod and I realized I really
+
+2
+00:00:05,980 --> 00:00:07,100
+need to make a video on this.
+
+3
+00:00:07,100 --> 00:00:08,800
+I may have already made a video on this.
+
+4
+00:00:08,800 --> 00:00:09,520
+It doesn't matter.
+
+5
+00:00:09,520 --> 00:00:16,000
+This is one of the most important, most difficult things to know about, not do.
+
+6
+00:00:16,000 --> 00:00:21,600
+It's super easy to do, but it's one of the hardest tricks in the book to learn as a Go
+
+7
+00:00:21,600 --> 00:00:22,720
+program, particularly as a beginner.
+
+8
+00:00:22,720 --> 00:00:28,040
+It took me the better part of six and a half hours or so to find this through searching
+
+9
+00:00:28,040 --> 00:00:30,700
+because I didn't know how to construct the words
+
+10
+00:00:30,700 --> 00:00:33,820
+to describe the scenario of what the problem was.
+
+11
+00:00:33,820 --> 00:00:37,840
+So the first thing I have to show you is the issue, okay?
+
+12
+00:00:37,840 --> 00:00:39,100
+So here's the scenario.
+
+13
+00:00:39,100 --> 00:00:40,840
+You're coding in Go
+
+14
+00:00:40,840 --> 00:00:44,480
+and you're working on two things at the same time.
+
+15
+00:00:44,480 --> 00:00:45,520
+You have a program.
+
+16
+00:00:45,520 --> 00:00:51,460
+So in my case, I have a command box dash pommel,
+
+17
+00:00:51,460 --> 00:00:53,280
+which is a program.
+
+18
+00:00:53,280 --> 00:00:55,260
+It's also a library, but it's a program.
+
+19
+00:00:57,040 --> 00:01:02,240
+let's actually go into the to this part here so pomo is the is the main.co so you have a program
+
+20
+00:01:02,240 --> 00:01:09,200
+here this is using command box which does uh um untagged imports to get side effects and then it
+
+21
+00:01:09,200 --> 00:01:16,720
+allows you to make uh composite composite programs out of sub programs by just importing different
+
+22
+00:01:16,720 --> 00:01:23,040
+command modules provided they they follow the command box api it's my answer to some of the
+
+23
+00:01:23,040 --> 00:01:29,020
+more unwieldy options out there so so you just do this command exec and everything works well right
+
+24
+00:01:29,020 --> 00:01:37,400
+well so here's here's the sticker so i changed command i have a dependency here right so let me
+
+25
+00:01:37,400 --> 00:01:44,280
+go back to the library so and the library is in command.go so and this is of course this is this
+
+26
+00:01:44,280 --> 00:01:48,240
+command box module it's a nice way to you know you can use you can use pseudo markdown to document
+
+27
+00:01:48,240 --> 00:01:52,420
+all nice and clean you can set up your function to actually does the action down here your method
+
+28
+00:01:52,420 --> 00:01:56,440
+blah blah blah blah we'll talk about that later but the main thing we care about for this
+
+29
+00:01:56,440 --> 00:02:02,740
+conversation is this dependency right here so i depend on conf dash go well i just ripped the guts
+
+30
+00:02:02,740 --> 00:02:07,260
+out of conf dash go and you know i made sure to do all the tagging and branching right so that
+
+31
+00:02:07,260 --> 00:02:12,600
+you know people in go who are continuing to use conf dash go uh will still get the expected
+
+32
+00:02:12,600 --> 00:02:16,840
+behavior but when they go to upgrade it's going to break it's a breaking change and i made sure
+
+33
+00:02:16,840 --> 00:02:23,260
+to tag as such. So the breaking change is quite simple. I went from using a JSON file to a simple
+
+34
+00:02:23,260 --> 00:02:29,200
+delimited file akin to properties in Java, but, you know, key equals value pairs, which is easier
+
+35
+00:02:29,200 --> 00:02:32,220
+to parse in a bunch of things like that. But that's the fundamental change in comp-go, and
+
+36
+00:02:32,220 --> 00:02:40,200
+that's a big change. So this package that depends on this other one that I just changed, like last
+
+37
+00:02:40,200 --> 00:02:48,580
+week, needs to be rebuilt. But I need to do it in a way that ensures that it's not published yet,
+
+38
+00:02:48,580 --> 00:02:52,780
+right? I don't want to, I don't, and of course I did everything right. I put it on a different
+
+39
+00:02:52,780 --> 00:02:57,240
+branch and I can even push it to that branch now and it's all public. So I'm kind of got a safety
+
+40
+00:02:57,240 --> 00:03:01,080
+net there. I got a safety net to hold me if I accidentally push it live, right? I'm not doing
+
+41
+00:03:01,080 --> 00:03:06,160
+live development on main. And sometimes that's okay. I think sometimes doing development on main
+
+42
+00:03:06,160 --> 00:03:09,840
+is fine. And then having your branches be your releases, it just depends on how you look at it.
+
+43
+00:03:09,840 --> 00:03:15,560
+but that, but don't get confused. The point of this is I want to run, I want to build
+
+44
+00:03:15,560 --> 00:03:24,280
+command box pomo with a dependency, not on the, the version of conf dash go that's out in the wild
+
+45
+00:03:24,280 --> 00:03:29,520
+that I published. Right. But let's say I was, I hadn't released it yet and I just wanted to check
+
+46
+00:03:29,520 --> 00:03:33,420
+it out, see if it was all going to work. Then I want to mail, I want to build it on a dependency
+
+47
+00:03:33,420 --> 00:03:35,320
+that is on this same computer
+
+48
+00:03:35,320 --> 00:03:38,080
+in my Git branches that are here, right?
+
+49
+00:03:38,080 --> 00:03:44,240
+So this is where the replace parameter comes in
+
+50
+00:03:44,240 --> 00:03:45,120
+or whatever you want to call it.
+
+51
+00:03:45,120 --> 00:03:47,220
+Keyword for go.mod comes in.
+
+52
+00:03:47,220 --> 00:03:50,640
+And honestly, I had to sift through a bunch of stuff to do that.
+
+53
+00:03:50,640 --> 00:03:51,440
+So here's how you do it.
+
+54
+00:03:51,440 --> 00:03:56,580
+You do go.mod and then you just do replace, right?
+
+55
+00:03:56,580 --> 00:03:59,860
+Now, I tend to do this because I can't remember where I am.
+
+56
+00:03:59,860 --> 00:04:02,240
+So I'm going to put a PWD here.
+
+57
+00:04:03,420 --> 00:04:10,940
+turn my s keys on so you can see um so so this is the full path to the file right command box
+
+58
+00:04:10,940 --> 00:04:17,580
+promo i happen to follow the same structure uh pathing pathing for conf dash go okay so we we
+
+59
+00:04:17,580 --> 00:04:25,740
+want to we want to replace anytime i use github.com slash rbx rob slash conf dash go anytime i use
+
+60
+00:04:25,740 --> 00:04:33,100
+this okay uh i forgot my operator you gotta use a fat arrow fat arrow has an equal sign in it
+
+61
+00:04:33,420 --> 00:04:41,720
+and in the greater than okay so this says when building this package or this whatever command
+
+62
+00:04:41,720 --> 00:04:49,320
+or package um use this file directory for any time anytime there's ever an import that says
+
+63
+00:04:49,320 --> 00:04:55,360
+import github.com whatever replace any import so you don't have to change anything else in your
+
+64
+00:04:55,360 --> 00:04:59,600
+project you can leave everything else in your project as if it would be you know published that
+
+65
+00:04:59,600 --> 00:05:06,120
+way so so now when i build it i can do go build and and it should i mean it's going to give me
+
+66
+00:05:06,120 --> 00:05:11,460
+different errors right i mean but but these are errors that i want to see uh undefined conf dash
+
+67
+00:05:11,460 --> 00:05:18,980
+new it's a different one right but but the point of this little video uh is your local one don't
+
+68
+00:05:18,980 --> 00:05:23,660
+use yeah don't use remote repository use the local one yes it's a great way to say that thank
+
+69
+00:05:23,660 --> 00:05:29,580
+you. That is exactly what it says. So, so this directive says now, but the, here's, here's the
+
+70
+00:05:29,580 --> 00:05:35,040
+real danger. And I want to make sure you hear this. So this is really, really powerful, right?
+
+71
+00:05:35,040 --> 00:05:40,820
+This means I can bypass all of the security constraints, all of the check summing, all of the
+
+72
+00:05:40,820 --> 00:05:45,960
+caching, all of the things that can ruin your day. And we'll talk about module caching in another
+
+73
+00:05:45,960 --> 00:05:48,660
+day, which makes it hard to do development unless you know what you're doing and turn it off.
+
+74
+00:05:49,500 --> 00:05:51,940
+These are all really important pieces of Go.
+
+75
+00:05:51,940 --> 00:05:53,120
+I'm not slamming them at all.
+
+76
+00:05:53,120 --> 00:05:56,620
+They have to be there to make it as safe as it is.
+
+77
+00:05:56,620 --> 00:05:58,580
+It's way safer than NPM ever was
+
+78
+00:05:58,580 --> 00:06:01,040
+because these things have all been built in.
+
+79
+00:06:01,040 --> 00:06:03,020
+But when you add a replace directive,
+
+80
+00:06:03,020 --> 00:06:04,720
+there are a couple of dangers.
+
+81
+00:06:04,720 --> 00:06:08,040
+So the pro is obviously that you can build
+
+82
+00:06:08,040 --> 00:06:10,480
+as much as you want against a local copy.
+
+83
+00:06:10,480 --> 00:06:14,120
+It's good for prototyping,
+
+84
+00:06:14,120 --> 00:06:16,800
+and this is really good for simultaneous...
+
+85
+00:06:16,800 --> 00:06:19,000
+The reason that this is not commonly known
+
+86
+00:06:19,000 --> 00:06:20,640
+is because the number of people
+
+87
+00:06:20,640 --> 00:06:22,440
+who are simultaneously developing
+
+88
+00:06:22,440 --> 00:06:26,240
+on multiple separate Git repo packages
+
+89
+00:06:26,240 --> 00:06:27,780
+is probably pretty low.
+
+90
+00:06:27,780 --> 00:06:30,540
+So, I mean, I'm just guessing here,
+
+91
+00:06:30,540 --> 00:06:33,900
+but I figured the reason they haven't really punched this
+
+92
+00:06:33,900 --> 00:06:35,420
+and helped beginners understand it
+
+93
+00:06:35,420 --> 00:06:38,240
+is because you probably don't need it as a beginner
+
+94
+00:06:38,240 --> 00:06:40,120
+because all your stuff's gonna be in a single package,
+
+95
+00:06:40,120 --> 00:06:40,820
+number one.
+
+96
+00:06:40,820 --> 00:06:44,240
+Number two, there's some caveats
+
+97
+00:06:44,240 --> 00:06:45,300
+that I have to share with you.
+
+98
+00:06:45,300 --> 00:06:52,020
+so this is this should only be used in dev the problem with this is is this and there's an open
+
+99
+00:06:52,020 --> 00:06:55,540
+ticket on this which has not been resolved and i'm really i'm just like watching like this with
+
+100
+00:06:55,540 --> 00:06:59,140
+my popcorn you know whatever because because i don't know how they're going to fix it i think
+
+101
+00:06:59,140 --> 00:07:05,140
+this is a really poor i think modules in general were horribly designed i'm not talking the people
+
+102
+00:07:05,140 --> 00:07:10,980
+who made modules had this is not rob pike designing models anymore in my opinion this is this is this
+
+103
+00:07:10,980 --> 00:07:17,140
+is one of the failures of the new go team uh in my opinion and and i'm not i'm not attacking anyone
+
+104
+00:07:17,140 --> 00:07:23,140
+individually but i think that the whole module system has just been a clusterfuck of problems
+
+105
+00:07:23,140 --> 00:07:27,780
+particularly for beginners and this is one of the examples i'm about to tell you this is a
+
+106
+00:07:27,780 --> 00:07:40,320
+seriously big example. If you do this, right? If you put replace in here like this,
+
+107
+00:07:40,320 --> 00:07:47,880
+this will automatically get, if you commit this, this means that anybody who tries to build your
+
+108
+00:07:47,880 --> 00:07:51,840
+thing, and it has happened, tons and tons of people have forgotten they put this replace
+
+109
+00:07:51,840 --> 00:07:56,960
+directive here, and then they commit it. They go ahead and they commit it, and it gets in there,
+
+110
+00:07:56,960 --> 00:08:01,040
+And then the breaks, everybody, everybody's stuff that rebuilds on this stuff is totally
+
+111
+00:08:01,040 --> 00:08:02,800
+fucking busted because why?
+
+112
+00:08:02,800 --> 00:08:05,660
+Because now they can't, the replace, they don't have that thing locally.
+
+113
+00:08:05,660 --> 00:08:08,940
+And the ones that aren't busted, you got to even be more worried about because that means
+
+114
+00:08:08,940 --> 00:08:11,700
+they have a localized copy and it's not even using the checksum version.
+
+115
+00:08:11,700 --> 00:08:16,780
+So I believe the reason that this isn't covered for beginners is because if you leave this
+
+116
+00:08:16,780 --> 00:08:21,980
+in here and you don't delete it before you commit and believe me, I've done it, you're
+
+117
+00:08:21,980 --> 00:08:25,020
+going to really screw your, your, your production release out.
+
+118
+00:08:25,300 --> 00:08:27,880
+And it is a huge ticket, and I'm not going to go pull it up.
+
+119
+00:08:27,880 --> 00:08:29,420
+You can go look at the Go thing about it.
+
+120
+00:08:29,420 --> 00:08:31,960
+And there's a massive threat on this to try to fix it.
+
+121
+00:08:31,960 --> 00:08:34,540
+And they've tried to put it in a different file, which doesn't get it.
+
+122
+00:08:34,540 --> 00:08:38,500
+Because you can't add go.mod to your gitignore.
+
+123
+00:08:38,500 --> 00:08:42,240
+You can't add go.mod to your gitignore.
+
+124
+00:08:42,240 --> 00:08:47,940
+So people are like really, really afraid of this contains go.mod.
+
+125
+00:08:47,940 --> 00:08:49,640
+Let's see.
+
+126
+00:08:49,640 --> 00:08:56,860
+The go compiler rejects to compile is go.mod contains go.mod contains replace.
+
+127
+00:08:56,860 --> 00:09:01,440
+The go compiler rejects the compiler if it's in there.
+
+128
+00:09:01,440 --> 00:09:03,320
+No, it shouldn't.
+
+129
+00:09:03,320 --> 00:09:04,000
+It should not.
+
+130
+00:09:04,000 --> 00:09:07,560
+Are you having a problem with it right now?
+
+131
+00:09:07,560 --> 00:09:09,680
+I mean, I know it works.
+
+132
+00:09:09,680 --> 00:09:11,420
+I know it works in 1.16.
+
+133
+00:09:11,420 --> 00:09:13,120
+I wonder if 1.17 is going to change it.
+
+134
+00:09:13,120 --> 00:09:14,240
+Should we try?
+
+135
+00:09:14,240 --> 00:09:16,680
+Let's try.
+
+136
+00:09:16,680 --> 00:09:23,660
+i mean my goal builds are failing right now for different reasons um so so yeah i mean i can
+
+137
+00:09:23,660 --> 00:09:32,180
+probably do this let's do go let's do go install uh pomo that'll install some stuff directory not
+
+138
+00:09:32,180 --> 00:09:36,940
+oh well i mean there's i got other problems right now because this is why i did this i want to be
+
+139
+00:09:36,940 --> 00:09:45,720
+able to see those those problems oh i put promo pomo undefined new.conf and go line 48 command
+
+140
+00:09:45,720 --> 00:09:53,920
+bugs so this is a different this is a different error um so we're gonna we're gonna take care of
+
+141
+00:09:53,920 --> 00:09:59,720
+it there is no conf dash new anymore where's my conf i can go fix that there we go it's actually
+
+142
+00:09:59,720 --> 00:10:04,140
+no this is gonna have to change because there's no loading and stuff so that but this is what i
+
+143
+00:10:04,140 --> 00:10:08,420
+wanted this is what i wanted so now it's using the right thing and i can go fix this fix me
+
+144
+00:10:08,420 --> 00:10:18,380
+fix me uh change uh to change uh to new comp um but it's not i never said it was gonna be
+
+145
+00:10:18,380 --> 00:10:22,740
+backward compatible it was gonna be a breaking change and i meant that to be the one so that's
+
+146
+00:10:22,740 --> 00:10:31,740
+what it up uh go go mod tidy yes will help clean it up uh go go install blah blah latest it won't
+
+147
+00:10:31,740 --> 00:10:40,300
+compile yeah it will did they take the replace click out i don't understand we have a person
+
+148
+00:10:40,300 --> 00:10:45,680
+at twitch telling me that uh you can't compile with a replace directive in your magomod and i
+
+149
+00:10:45,680 --> 00:10:52,480
+really hope that's true uh you're talking about yeah i'd have to get rid of some of my other bugs
+
+150
+00:10:52,480 --> 00:11:03,320
+first so go let's try it go install which is the new way of doing it yeah go mon tidy yes a script
+
+151
+00:11:03,320 --> 00:11:09,260
+that is being executed before commit oh yeah right relative path can also be used at the right hand
+
+152
+00:11:09,260 --> 00:11:19,140
+side of replace oh my god don't do that no never use relative paths uh i don't know about that oh
+
+153
+00:11:19,140 --> 00:11:24,780
+are you talking about in the okay whoa I'm sorry to overreact there I thought you were suggesting
+
+154
+00:11:24,780 --> 00:11:33,160
+to use uh oh that was interesting it dropped it oh I'm a different thing the um I thought you were
+
+155
+00:11:33,160 --> 00:11:39,080
+suggesting to use it in your imports it's another gotcha we need to make a video about people if
+
+156
+00:11:39,080 --> 00:11:45,100
+you use relative paths in your imports you will be screwed over at some point don't do it don't
+
+157
+00:11:45,100 --> 00:11:50,400
+do it just don't don't use relative paths here somebody suggested relative paths and i thought
+
+158
+00:11:50,400 --> 00:11:53,720
+they were mentioning right here and i was going to be like oh my god you've got to give me more
+
+159
+00:11:53,720 --> 00:12:03,440
+information on that uh go go lang allows a push to repo but won't compile uh cargo let's see
+
+160
+00:12:03,440 --> 00:12:10,520
+it are you saying it won't allow you to to to push it to the repo
+
+161
+00:12:10,520 --> 00:12:12,980
+with a replace
+
+162
+00:12:12,980 --> 00:12:14,800
+in it. I hope it
+
+163
+00:12:14,800 --> 00:12:16,580
+counts. I hope it catches it. Yeah.
+
+164
+00:12:16,580 --> 00:12:20,640
+Yeah, I know, Vikas.
+
+165
+00:12:20,640 --> 00:12:22,720
+That I know. Yeah, so
+
+166
+00:12:22,720 --> 00:12:24,680
+what I was... He was suggesting you can use
+
+167
+00:12:24,680 --> 00:12:25,400
+relative paths there.
+
+168
+00:12:25,400 --> 00:12:28,780
+I haven't been using relative
+
+169
+00:12:28,780 --> 00:12:30,260
+paths there, but
+
+170
+00:12:30,260 --> 00:12:31,940
+if you wanted to, you could.
+
+171
+00:12:31,940 --> 00:12:34,480
+I mean, you could. I could... If I knew
+
+172
+00:12:34,480 --> 00:12:36,120
+that the rest of my path was the same,
+
+173
+00:12:36,120 --> 00:12:38,720
+I could do this probably. I've never done
+
+174
+00:12:38,720 --> 00:12:49,020
+that but i guess that's worth knowing about um that i mean i don't understand what that would
+
+175
+00:12:49,020 --> 00:12:57,980
+be i guess okay yeah you could do conf dash go like that huh let me try
+
+176
+00:12:57,980 --> 00:13:03,020
+so i mean we'll find out here go go build
+
+177
+00:13:03,020 --> 00:13:08,000
+yeah
+
+178
+00:13:08,000 --> 00:13:12,660
+I need to do a pommel stop on that
+
+179
+00:13:12,660 --> 00:13:15,680
+get my other pommel in
+
+180
+00:13:15,680 --> 00:13:18,200
+there
+
+181
+00:13:18,200 --> 00:13:19,540
+alright so
+
+182
+00:13:19,540 --> 00:13:22,160
+so yeah
+
+183
+00:13:22,160 --> 00:13:24,440
+it looks like you could do it
+
+184
+00:13:24,440 --> 00:13:26,360
+relative is nice
+
+185
+00:13:26,360 --> 00:13:28,660
+but it would still break
+
+186
+00:13:28,660 --> 00:13:32,440
+but it is possible to put
+
+187
+00:13:32,440 --> 00:13:37,000
+private ignore rules and info exclude are you guys are talking about the getting more stuff
+
+188
+00:13:37,000 --> 00:13:42,800
+and and and you're talking about some of the pre-hooks and stuff i like your idea for the
+
+189
+00:13:42,800 --> 00:13:47,920
+pre-hook though the pre-hook that says hey you have a replace in here that's a great idea i'm
+
+190
+00:13:47,920 --> 00:13:53,100
+glad i'm glad you suggested that so so there's some people suggesting that i mean you could just
+
+191
+00:13:53,100 --> 00:14:02,380
+do this you could just do just like a grep in there you know grep um grep replace in go.mod
+
+192
+00:14:02,380 --> 00:14:09,020
+and if it's true right so god that's i mean that does that doesn't even take that long
+
+193
+00:14:09,020 --> 00:14:17,460
+you could do get hooks uh pre everything pre-push or pre-commit
+
+194
+00:14:17,460 --> 00:14:22,420
+uh what would we do pre-push right probably what would you suggest a pre-push
+
+195
+00:14:23,100 --> 00:14:34,780
+let's do a pre-push um i mean yeah i mean you could just warn them you know pre-push
+
+196
+00:14:34,780 --> 00:14:40,280
+yeah you could do something like this you could you put something in here and say hey do you have
+
+197
+00:14:40,280 --> 00:14:48,100
+you know do you have it in there uh one is the remote two is the url anyway i mean there's there's
+
+198
+00:14:48,100 --> 00:14:51,400
+there's there's push that you can put in there i'm not gonna go do right now it's pre-commit
+
+199
+00:14:51,400 --> 00:14:56,280
+yeah if you did pre-commit see here's the thing i i actually would probably be doing a lot of
+
+200
+00:14:56,280 --> 00:15:01,280
+commits with it oh right no we would just be for that file yeah yeah yeah yeah that's a great idea
+
+201
+00:15:01,280 --> 00:15:09,940
+okay sorry um yeah that's much better yeah yeah yeah let's do that so get hooks dot pre pre-commit
+
+202
+00:15:09,940 --> 00:15:18,300
+um sample uh let's see the example this is ripped i haven't done this in a while
+
+203
+00:15:18,300 --> 00:15:24,860
+rename this file to pre-commit yeah wait what oh this is just an example
+
+204
+00:15:24,860 --> 00:15:31,200
+yeah so we need to say if blah blah blah against equals head
+
+205
+00:15:31,200 --> 00:15:36,420
+all non-ascii execute one or two redirect or separate box platform
+
+206
+00:15:36,420 --> 00:15:45,560
+i wonder if you just you just return it's just exit one right yeah let's do this right so i
+
+207
+00:15:45,560 --> 00:15:51,300
+think you can do this i mean let's try this it might not hurt so let's say but how do we know
+
+208
+00:15:51,300 --> 00:15:58,960
+how do we know what our thing is i mean it would be we need we need to get we need to get the get
+
+209
+00:15:58,960 --> 00:16:07,160
+hosts i mean we need to get the we need the the um the name of the file is it past the file
+
+210
+00:16:07,160 --> 00:16:15,240
+pre-commit yeah but but does it pass the file i know we're gonna use grep in there but but
+
+211
+00:16:15,560 --> 00:16:23,360
+get different yeah i guess you could do it for the whole entire git commit
+
+212
+00:16:23,360 --> 00:16:28,420
+yeah i haven't thought about that that's a good idea i see what you're saying
+
+213
+00:16:28,420 --> 00:16:30,940
+you're saying to just actually do the whole freaking thing
+
+214
+00:16:30,940 --> 00:16:39,280
+yeah let's do that so let's do get diff grep replace
+
+215
+00:16:39,280 --> 00:16:42,500
+and
+
+216
+00:16:42,500 --> 00:16:45,980
+yeah I mean we'll do something here
+
+217
+00:16:45,980 --> 00:16:46,500
+we'll say
+
+218
+00:16:46,500 --> 00:16:52,080
+get div ref replace and then we could do
+
+219
+00:16:52,080 --> 00:16:56,200
+I mean this is
+
+220
+00:16:56,200 --> 00:16:57,880
+like really sloppy
+
+221
+00:16:57,880 --> 00:17:00,000
+if we
+
+222
+00:17:00,000 --> 00:17:01,880
+ref replace then what so
+
+223
+00:17:01,880 --> 00:17:04,400
+we could have it be like this
+
+224
+00:17:04,400 --> 00:17:05,900
+get div
+
+225
+00:17:05,900 --> 00:17:08,320
+no it would be get div
+
+226
+00:17:08,320 --> 00:17:08,800
+and
+
+227
+00:17:08,800 --> 00:17:12,800
+no no no no what am i talking about your grab replace
+
+228
+00:17:12,800 --> 00:17:19,360
+uh and exit one that might be it
+
+229
+00:17:19,360 --> 00:17:24,220
+yep that's the only one we would need right there
+
+230
+00:17:24,220 --> 00:17:31,720
+um so yeah you think it's important to use cash on a git diff
+
+231
+00:17:34,240 --> 00:17:41,280
+yeah well okay yeah that's not something i normally do but i probably should all right
+
+232
+00:17:41,280 --> 00:17:52,120
+so let's try to commit this so let's do commit uh go mod well i haven't added it yet right no
+
+233
+00:17:52,120 --> 00:17:59,180
+it should add it automatically with commit right yeah commit go.mod uh please enter the commit
+
+234
+00:17:59,180 --> 00:18:13,420
+message uh just testing there we go hook was ignored because it's not set as executable whoopsie
+
+235
+00:18:13,420 --> 00:18:24,300
+so let me try it again you commit it's like there's nothing commit god damn it all right so
+
+236
+00:18:24,300 --> 00:18:28,700
+i'll just i'm gonna kill this branch after this this is interesting i i want to play with this
+
+237
+00:18:28,700 --> 00:18:38,280
+so uh god damn it all right so git commit oh look at that
+
+238
+00:18:38,280 --> 00:18:52,420
+yeah i think it uh i think it failed yeah and that's the that's the the grep
+
+239
+00:18:52,420 --> 00:19:03,040
+yep we got it yep you could do git grep git diff cached go dash mod or we could do the whole
+
+240
+00:19:03,040 --> 00:19:07,880
+entire thing i think the go.mod obviously is more precise right i was but see here's the problem i
+
+241
+00:19:07,880 --> 00:19:14,440
+don't i don't know no no the git diff okay i got you because the git diff gives you the local
+
+242
+00:19:14,440 --> 00:19:20,200
+location i've had problems with doing any git commands from lower repos that are not i mean
+
+243
+00:19:20,200 --> 00:19:25,680
+the test of this is going to be can you do this from a subdirectory right and that's been that's
+
+244
+00:19:25,680 --> 00:19:30,640
+always been my my problem so if i if i went into pomo i mean i'm pretty sure you can but
+
+245
+00:19:30,640 --> 00:19:36,040
+uh some commands don't do this like like add and commit and stuff if you're in the subdirectory it
+
+246
+00:19:36,040 --> 00:19:43,180
+will not go up and add it you have to indicate it but the path so so what am i doing go.com mod
+
+247
+00:19:43,180 --> 00:19:51,060
+and we'll go change this back and we'll do uh commit which should not do anything because
+
+248
+00:19:51,060 --> 00:19:57,980
+there's no change anymore but let's go back and do it all right so commit so git commit
+
+249
+00:19:57,980 --> 00:20:05,780
+see i was afraid of this see it it yeah right here forget forget to execute a bit oh yeah i
+
+250
+00:20:05,780 --> 00:20:10,080
+definitely do that all the time uh on a hook on a hook i wasn't sure you had to put executable on
+
+251
+00:20:10,080 --> 00:20:17,520
+hook i thought it was smart enough to do that on its own git was obviously it's not so um so yeah
+
+252
+00:20:17,520 --> 00:20:24,160
+so let's do that so we've got seem i mean there's lots of stuff that i don't know or forget all the
+
+253
+00:20:24,160 --> 00:20:32,240
+time though but i don't want anybody to be mistaken on that point so so so it did not catch it um
+
+254
+00:20:32,240 --> 00:20:39,280
+i mean that would that would affect any go.mod file so even if you had another go to them i don't
+
+255
+00:20:39,280 --> 00:20:41,820
+I don't know why you would do that, but if you did, it was a, I mean, it still works.
+
+256
+00:20:41,820 --> 00:20:43,040
+So that's a good, that's a good hook.
+
+257
+00:20:43,040 --> 00:20:44,300
+Let me show the hook again.
+
+258
+00:20:44,300 --> 00:20:48,480
+And then I want to chase down the compilation question.
+
+259
+00:20:48,480 --> 00:20:56,620
+Somebody else, WMW from Twitch is claiming that you can't push anything with replace in it.
+
+260
+00:20:56,620 --> 00:20:59,020
+And I have never hit that yet.
+
+261
+00:20:59,020 --> 00:21:04,640
+So if that's true, I want to see if that got adopted, when it got adopted and stuff like that.
+
+262
+00:21:04,640 --> 00:21:05,120
+That's cool.
+
+263
+00:21:05,120 --> 00:21:06,340
+I hope that's true.
+
+264
+00:21:07,160 --> 00:21:08,280
+So pre-commit.
+
+265
+00:21:08,280 --> 00:21:11,140
+So here's the pre-commit.
+
+266
+00:21:11,140 --> 00:21:12,940
+We just repped out the replace of that.
+
+267
+00:21:12,940 --> 00:21:16,560
+You can push because you use Git, yeah?
+
+268
+00:21:16,560 --> 00:21:19,220
+Oh, the X.
+
+269
+00:21:19,220 --> 00:21:19,680
+Lol.
+
+270
+00:21:19,680 --> 00:21:29,240
+So here's a little hook you can put in place.
+
+271
+00:21:29,240 --> 00:21:36,040
+I'm actually going to put this in the notes for this show.
+
+272
+00:21:36,660 --> 00:21:42,620
+If you want to call it that, you won't be able to see it unless you go to the, unless
+
+273
+00:21:42,620 --> 00:21:47,120
+you go to the, it'll be chopped out of the descriptions in the YouTube video, but put
+
+274
+00:21:47,120 --> 00:21:52,440
+that in there and bash and that'll prevent it.
+
+275
+00:21:52,440 --> 00:21:58,980
+So I think that's enough for this one to go install my repo.
+
+276
+00:21:58,980 --> 00:22:01,880
+Why would I, what did you do?
+
+277
+00:22:01,880 --> 00:22:03,480
+Did you make a copy of a repo?
+
+278
+00:22:05,720 --> 00:22:07,160
+Okay, so one more test here.
+
+279
+00:22:07,160 --> 00:22:08,000
+Copy link.
+
+280
+00:22:08,000 --> 00:22:13,920
+You're saying that somebody else won't be imported.
+
+281
+00:22:13,920 --> 00:22:14,520
+I see.
+
+282
+00:22:14,520 --> 00:22:15,600
+I see what you're saying.
+
+283
+00:22:15,600 --> 00:22:19,000
+You did a GoMod with your place on purpose.
+
+284
+00:22:19,000 --> 00:22:19,540
+Yeah.
+
+285
+00:22:19,540 --> 00:22:21,520
+So let's try something.
+
+286
+00:22:21,520 --> 00:22:23,100
+Let's do, let's make,
+
+287
+00:22:23,100 --> 00:22:25,220
+so this is a bit harder to test,
+
+288
+00:22:25,220 --> 00:22:26,020
+so I want to test this.
+
+289
+00:22:26,020 --> 00:22:28,760
+So the claim, and I believe it's true,
+
+290
+00:22:28,760 --> 00:22:31,540
+is that you cannot import anything
+
+291
+00:22:31,540 --> 00:22:33,240
+with a replace in the GoMod file.
+
+292
+00:22:33,240 --> 00:22:34,820
+That it's now blocked.
+
+293
+00:22:35,100 --> 00:22:38,020
+If that's true, then that would mean that the problem has been addressed.
+
+294
+00:22:38,020 --> 00:22:39,120
+And that's really good.
+
+295
+00:22:39,120 --> 00:22:43,160
+Because otherwise, it would have been worse.
+
+296
+00:22:43,160 --> 00:22:44,880
+It would have broke your code and everything, right?
+
+297
+00:22:44,880 --> 00:22:46,660
+So let's try that.
+
+298
+00:22:46,660 --> 00:22:50,540
+So let's do get clone.
+
+299
+00:22:50,540 --> 00:22:53,740
+No, actually, I don't even need that.
+
+300
+00:22:53,740 --> 00:22:59,840
+I can just do voo.go and put a main here.
+
+301
+00:22:59,840 --> 00:23:03,600
+And we can, what is in there?
+
+302
+00:23:03,600 --> 00:23:05,060
+What do you got in there?
+
+303
+00:23:05,100 --> 00:23:11,960
+i'm just trying to see what you got in there git clone
+
+304
+00:23:11,960 --> 00:23:15,080
+paste
+
+305
+00:23:15,080 --> 00:23:28,540
+yeah i i i don't know what's in here first so this is cool i like this test so we got main.go
+
+306
+00:23:28,540 --> 00:23:37,180
+so there's a string and and he's got some sort of printer of their own which means i have to
+
+307
+00:23:37,180 --> 00:23:47,480
+pull that down to get a good sense of what's in there too um yep get clone yep
+
+308
+00:23:47,480 --> 00:23:53,640
+and i guess i i want to see what's in here
+
+309
+00:23:53,640 --> 00:23:59,600
+and a bunch of colors and fun pretty printing this regular kind of thing people a lot of people
+
+310
+00:23:59,600 --> 00:24:06,340
+make these uh i have my own actually go colorable i don't i don't like that i would rather use is
+
+311
+00:24:06,340 --> 00:24:10,020
+this is yeah i'll talk another day about this i think you should use escape strings everybody
+
+312
+00:24:10,020 --> 00:24:16,040
+that's using function calls to put colors and shit is like a huge waste but still looks pretty
+
+313
+00:24:16,040 --> 00:24:26,280
+pretty sane nice pretty printer uh go.mod so he's got colorable in there there's no dependencies
+
+314
+00:24:26,280 --> 00:24:42,680
+1414 okay let's go back to uh this one and look at the go.mod file so let's go is a tty
+
+315
+00:24:43,960 --> 00:24:56,300
+It says replace PP with home, blah, blah, blah.
+
+316
+00:24:56,300 --> 00:25:06,920
+Or let's, in this case, do, let's do, well, there's really no way to know that.
+
+317
+00:25:06,920 --> 00:25:09,460
+Temp slash PP.
+
+318
+00:25:09,460 --> 00:25:12,600
+If we're going to do a true test, I want to do it right, right?
+
+319
+00:25:13,360 --> 00:25:28,160
+so pp back to temp and um go fmt error what's up what oh
+
+320
+00:25:28,160 --> 00:25:40,900
+there all right so i was right i didn't realize i had a space there okay so so we got that um
+
+321
+00:25:40,900 --> 00:25:54,020
+um and heck yeah uh yeah i don't agree with that at all you're talking about pretty printer no
+
+322
+00:25:54,020 --> 00:26:05,260
+hmm oh what you're working on i'm working on replacing uh replacing the go mod so so i think
+
+323
+00:26:06,460 --> 00:26:13,360
+we need to do the build so who gets the install i mean you know it's it's well i guess i see what
+
+324
+00:26:13,360 --> 00:26:21,500
+you're saying so so wait where's my rwx again so this one is the one that has a go mod in it right
+
+325
+00:26:21,500 --> 00:26:28,860
+so in order to even get this by the way this is a good opportunity to tell you about the new not
+
+326
+00:26:28,860 --> 00:26:35,060
+go get but go install if you do go get it has to be in a module that's already got you know
+
+327
+00:26:35,060 --> 00:26:42,180
+checksums and require and everything if you if as i understand it if you do go if you want to tell
+
+328
+00:26:42,180 --> 00:26:46,140
+somebody to install your thing without having to do anything extra then you have to tell them go
+
+329
+00:26:46,140 --> 00:26:52,420
+install so and you have to put the tag at the end so uh i have to go look up this one again so this
+
+330
+00:26:52,420 --> 00:26:59,380
+is your copy of it right so go install this is the new way to do stuff in 1.17 and get beyond
+
+331
+00:26:59,380 --> 00:27:01,520
+there's a lot of gotchas for beginners
+
+332
+00:27:01,520 --> 00:27:03,020
+unfortunately right now
+
+333
+00:27:03,020 --> 00:27:05,960
+wmw9
+
+334
+00:27:05,960 --> 00:27:07,780
+slash
+
+335
+00:27:07,780 --> 00:27:09,740
+rwxrob so the claim is
+
+336
+00:27:09,740 --> 00:27:11,580
+that if you try to install something with
+
+337
+00:27:11,580 --> 00:27:13,020
+a replace directive that
+
+338
+00:27:13,020 --> 00:27:15,620
+go will say uh uh can't do it
+
+339
+00:27:15,620 --> 00:27:16,960
+this is bogus
+
+340
+00:27:16,960 --> 00:27:19,100
+and I really hope that this is true
+
+341
+00:27:19,100 --> 00:27:21,020
+because it wasn't before
+
+342
+00:27:21,020 --> 00:27:23,380
+and that was a huge
+
+343
+00:27:23,380 --> 00:27:23,840
+problem
+
+344
+00:27:23,840 --> 00:27:26,800
+so let's try it
+
+345
+00:27:26,800 --> 00:27:36,680
+so there we go oh this is wonderful uh downloading blah blah blah go install latest
+
+346
+00:27:36,680 --> 00:27:42,260
+uh the go mod file on the model provided name contains one or more replaced directives
+
+347
+00:27:42,260 --> 00:27:46,480
+it must not contain directives that would cause it to be interpreted definitely then
+
+348
+00:27:46,480 --> 00:27:55,760
+if we're in the main module this is fantastic yeah thanks wmw uh this i don't know when they
+
+349
+00:27:55,760 --> 00:27:59,700
+added this it makes me want to go back and look at it but i'm super happy you told me that
+
+350
+00:27:59,700 --> 00:28:05,800
+i was operating under the old assumption that you were not protected from that you should still not
+
+351
+00:28:05,800 --> 00:28:10,240
+include your replace directive right this at this moment by the way if you ever get this error
+
+352
+00:28:10,240 --> 00:28:18,900
+you need to immediately open a ticket on the on the library and say you've got a replace directive
+
+353
+00:28:18,900 --> 00:28:23,000
+in there dude get rid of it but at least the compiler is like filtering it out and saving
+
+354
+00:28:23,000 --> 00:28:28,240
+you from installing software that would do extremely unexpected insecure things. So that's
+
+355
+00:28:28,240 --> 00:28:31,760
+good. That's good. I'm really appreciative of that. So that's a couple ways of doing it. So
+
+356
+00:28:31,760 --> 00:28:37,380
+number one, don't do it, right? Get it out of there. Number two, if you don't trust yourself
+
+357
+00:28:37,380 --> 00:28:45,320
+to remember to do it, then go ahead and create a hook, create a pre-hook, a pre-commit hook that
+
+358
+00:28:45,320 --> 00:28:50,880
+checks the cache and see if there's the word replace in there. If there is, it won't even
+
+359
+00:28:50,880 --> 00:28:55,260
+don't let you commit it. That way you save yourself from the embarrassing error of committing with it
+
+360
+00:28:55,260 --> 00:29:02,140
+in. And if you do on accident commit something with the error in it, you know, just rest assured
+
+361
+00:29:02,140 --> 00:29:08,440
+now you couldn't before. That's why I was terrified that the Go compiler will not put, I don't know
+
+362
+00:29:08,440 --> 00:29:13,320
+what version it is that does this. I want to say it's probably 1.16 at least, but it won't even let
+
+363
+00:29:13,320 --> 00:29:19,100
+you use stuff that has been committed with these errors in it. And that's good because that was not
+
+364
+00:29:19,100 --> 00:29:25,460
+the way it was before uh you did it by accident so that's how you know awesome okay so that's that's
+
+365
+00:29:25,460 --> 00:29:29,500
+this is great this is one of the reasons i love having a community here to back me up when when
+
+366
+00:29:29,500 --> 00:29:34,820
+we go down these paths and i do so rather randomly and ad hoc i don't spend 20 minutes preparing a
+
+367
+00:29:34,820 --> 00:29:40,820
+video for you i just go make one and let you guys fill in the blanks so appreciate that that is how
+
+368
+00:29:40,820 --> 00:29:47,560
+to use the go replace directive you can use it without fear it it is a very useful way to do
+
+369
+00:29:47,560 --> 00:29:53,440
+localized development on several packages at the same time uh it's totally acceptable to do that
+
+370
+00:29:53,440 --> 00:29:59,880
+it's meant for that and so don't be afraid of it uh just make sure you you know you do it right
+
+371
+00:29:59,880 --> 00:30:06,420
+so i'm trying to show you one that i that i just did again before we we part we part ways
+
+372
+00:30:06,420 --> 00:30:15,220
+box pomo so so here we go go.mod.mod and there's i'm sure somebody in the comment section below is
+
+373
+00:30:15,220 --> 00:30:19,400
+going to going to add some more insight into this maybe somebody from the go team will chime in who
+
+374
+00:30:19,400 --> 00:30:25,280
+knows um but so another thing i learned today is that you can use relative paths here i don't know
+
+375
+00:30:25,280 --> 00:30:29,860
+that i would do that but you definitely can do that it's it's easier to remember that than having
+
+376
+00:30:29,860 --> 00:30:34,420
+to do the whole you know full path there uh if you use the same thing again the replace directive
+
+377
+00:30:34,420 --> 00:30:40,600
+is temporary uh i have commented it out on occasion like this i don't know if it's bad
+
+378
+00:30:40,600 --> 00:30:46,500
+practice to leave commented replaces in your go mod file i mean i don't know that that's a bad
+
+379
+00:30:46,500 --> 00:30:50,300
+thing either particularly since you're developing on both of them you can just uncomment that and
+
+380
+00:30:50,300 --> 00:30:57,840
+work on it so that would probably be like what i would end up doing for that um so so that's that's
+
+381
+00:30:57,840 --> 00:31:04,340
+what we had uh yeah it had the go mod has comments for sure so you might want to leave some of these
+
+382
+00:31:04,340 --> 00:31:09,580
+around and say you know just please leave these alone these are for localized development blah
+
+383
+00:31:09,580 --> 00:31:13,780
+blah, blah, blah. And somebody might want to do that as opposed to making a monolith. You know,
+
+384
+00:31:13,780 --> 00:31:18,400
+you might want to actually use an actual Git repo, which tends to be my preference these days.
+
+385
+00:31:18,400 --> 00:31:21,960
+So I'm going to end this video right there. Thanks.
+

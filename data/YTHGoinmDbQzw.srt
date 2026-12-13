@@ -1,0 +1,136 @@
+1
+00:00:00,000 --> 00:00:06,940
+All right, so I was reminded today that you can watch Twitch and YouTube and any other stream
+
+2
+00:00:06,940 --> 00:00:12,000
+with a browser that uses a browser without the browser. You can get rid of the browser and
+
+3
+00:00:12,000 --> 00:00:16,920
+frankly, you can't skip the ads. It doesn't show you the ads. It just gives you a big old break
+
+4
+00:00:16,920 --> 00:00:25,640
+because it pauses the stream. But you can and you can participate in IRC too. So if you join,
+
+5
+00:00:25,640 --> 00:00:31,640
+i already did another video on that if you join twitch irc which is not i agree it's not as good
+
+6
+00:00:31,640 --> 00:00:37,280
+as the regular room hashtag rbx which is our other room but still it works and it's you know it's
+
+7
+00:00:37,280 --> 00:00:43,500
+actual twitch uh chat but if you combine that with mpv and i'll show you how to install that
+
+8
+00:00:43,500 --> 00:00:50,820
+you can watch twitch without a web browser and the overhead from a web browser and use irc for
+
+9
+00:00:50,820 --> 00:00:58,120
+the chat and you don't have to use the browser at all so how do you do that um well first of all
+
+10
+00:00:58,120 --> 00:01:04,520
+you need to install mpv uh you need to do if you're on debian if it was however you're on but
+
+11
+00:01:04,520 --> 00:01:11,240
+if you're on pop os or any debian mint or whatever sudo apt install mpv which i had no i had i mean
+
+12
+00:01:11,240 --> 00:01:19,900
+i did not remember the name quite frankly chris uh chaos sphere reminded us about um mpv uh and
+
+13
+00:01:19,900 --> 00:01:27,200
+been one of our big irc fans for a while um so you can look up mpv oh god i hate it kind of
+
+14
+00:01:27,200 --> 00:01:34,120
+change those colors i did notice something i noticed that when i played it using empire that
+
+15
+00:01:34,120 --> 00:01:41,000
+my fan came on so it's a much bigger hit to your cpu performance or whatever i mean my browser i
+
+16
+00:01:41,000 --> 00:01:45,520
+can watch stuff all day and it doesn't do that but as soon as I turn this on it it did maybe
+
+17
+00:01:45,520 --> 00:01:50,380
+because it's in addition to my browser so I don't know if that's your your best option but if you
+
+18
+00:01:50,380 --> 00:01:56,720
+know it is possible so and then once you have it you just have to um put mpv and then put the url
+
+19
+00:01:56,720 --> 00:02:02,060
+I don't think I even need a quotes there and now you've got it'll come up takes a while
+
+20
+00:02:02,060 --> 00:02:06,520
+so you get the break and it shows you the big old break
+
+21
+00:02:06,520 --> 00:02:16,580
+which is you know which is fine but you know you can't skip the ads right now i don't i don't know
+
+22
+00:02:16,580 --> 00:02:22,080
+if they do in inline ads as well we'll have to see uh i'm gonna get a little bit of an inception
+
+23
+00:02:22,080 --> 00:02:28,040
+going on here because i've got so many of these and my my fan is like totally churning right now
+
+24
+00:02:28,040 --> 00:02:32,420
+But you've got to understand, I'm pushing two streams, and I've got video and two windows.
+
+25
+00:02:32,420 --> 00:02:36,300
+So that's what's going on there.
+
+26
+00:02:36,300 --> 00:02:39,540
+Oh my God, look at that.
+
+27
+00:02:39,540 --> 00:02:44,520
+I'm doing the Inception thing all over again.
+
+28
+00:02:44,520 --> 00:02:47,640
+I'm going to close that up before it kills my computer.
+
+29
+00:02:47,640 --> 00:02:50,760
+So that is not too bad.
+
+30
+00:02:50,760 --> 00:02:51,720
+It's pretty easy.
+
+31
+00:02:51,720 --> 00:02:52,900
+You saw how easy it was to do.
+
+32
+00:02:52,900 --> 00:02:54,140
+Give it a shot.
+
+33
+00:02:54,140 --> 00:02:55,780
+Combine that with the other video.
+
+34
+00:02:55,860 --> 00:03:00,740
+watch the video about how to do Twitch IRC and you don't need your browser at all. Bye.
+

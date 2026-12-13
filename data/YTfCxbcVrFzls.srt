@@ -1,0 +1,696 @@
+1
+00:00:00,000 --> 00:00:02,740
+I started recording, hey, so the question here I got,
+
+2
+00:00:02,740 --> 00:00:03,860
+what do you think of language servers?
+
+3
+00:00:03,860 --> 00:00:04,920
+I think I've answered this before.
+
+4
+00:00:04,920 --> 00:00:07,260
+It's not that I'm against language servers.
+
+5
+00:00:07,260 --> 00:00:08,740
+I actually think they're super cool,
+
+6
+00:00:08,740 --> 00:00:10,340
+the technology behind them.
+
+7
+00:00:10,340 --> 00:00:11,440
+I would really love to make one.
+
+8
+00:00:11,440 --> 00:00:15,860
+Go has a phenomenally awesome parser
+
+9
+00:00:15,860 --> 00:00:17,480
+and language server built into the language.
+
+10
+00:00:17,480 --> 00:00:20,840
+And that's what their linter uses.
+
+11
+00:00:20,840 --> 00:00:22,300
+And so I use the linter.
+
+12
+00:00:22,300 --> 00:00:23,380
+I'm a big fan of linters,
+
+13
+00:00:23,380 --> 00:00:26,800
+which reformat your code and keep it clean and all that.
+
+14
+00:00:26,800 --> 00:00:27,560
+I love that.
+
+15
+00:00:27,560 --> 00:00:28,240
+I use it all the time.
+
+16
+00:00:28,820 --> 00:00:32,140
+I use it extensively in Go because I like to just write the stuff out
+
+17
+00:00:32,140 --> 00:00:33,780
+and then just hit save and have it just do the right thing.
+
+18
+00:00:33,780 --> 00:00:39,680
+I could be convinced to like tab for code completion.
+
+19
+00:00:39,680 --> 00:00:41,000
+I could be convinced to like that.
+
+20
+00:00:41,000 --> 00:00:44,740
+So when I'm doing my coding sessions,
+
+21
+00:00:44,740 --> 00:00:53,120
+I like being able to hover over a thing.
+
+22
+00:00:53,120 --> 00:01:00,900
+A lot of people don't know this, but, you know, VI, Vim, NVI, automatically comes built in with documentation.
+
+23
+00:01:00,900 --> 00:01:08,960
+So I pressed Shift K, so uppercase K, and I was able to get documentation on that thing.
+
+24
+00:01:08,960 --> 00:01:16,700
+And so just to go back to the main point here, the people who tend to like language servers tend to be, in my experience,
+
+25
+00:01:16,700 --> 00:01:22,700
+they tend to be people who like to use graphics browse graphics editors and they like to have all
+
+26
+00:01:22,700 --> 00:01:28,860
+the suggestions pop up for them all the time uh they also tend to use z shell uh which i despise
+
+27
+00:01:28,860 --> 00:01:33,420
+i despise z shell i tried to use it and it just drives me crazy it keeps thinking it's smarter
+
+28
+00:01:33,420 --> 00:01:39,340
+than i am and and i i want vi access to my command line and be able to search for things like that
+
+29
+00:01:39,900 --> 00:01:47,500
+um yeah c for a change word in vi rather than yeah uh if you're gonna change a word throughout
+
+30
+00:01:47,500 --> 00:01:53,900
+your whole entire document base um yeah but i mean there's look people have been doing development
+
+31
+00:01:53,900 --> 00:01:58,780
+without language servers for decades and this is it's going to make me sound old but
+
+32
+00:01:58,780 --> 00:02:08,860
+but there's to me i don't see the benefit and unless somebody sees uh yeah so if somebody has
+
+33
+00:02:09,500 --> 00:02:12,620
+i mean there's there's like there's uh what is that command there's a command that i've never
+
+34
+00:02:12,620 --> 00:02:19,020
+really learned to use and see that allows you to see all the um the symbols and to change them
+
+35
+00:02:19,020 --> 00:02:26,860
+automatically and stuff like that um and and and so those are those are all things so the the people
+
+36
+00:02:26,860 --> 00:02:32,540
+who tend to like language servers tend to be uh the educated ones and we're not talking about the
+
+37
+00:02:32,540 --> 00:02:35,900
+sheep who just do whatever they're told because there's some cool person that they like on youtube
+
+38
+00:02:35,900 --> 00:02:41,280
+or twitch uses it and we're talking about the people who have actually evaluated this um they
+
+39
+00:02:41,280 --> 00:02:45,980
+tend to be people who like graphics browsers and they tend to be people because that's what you
+
+40
+00:02:45,980 --> 00:02:50,180
+know i guess you can make the case that microsoft invented language service so that vs code would
+
+41
+00:02:50,180 --> 00:02:55,080
+work and they tend to be people who like tab completion for stuff and they tend to be people
+
+42
+00:02:55,080 --> 00:03:01,200
+who are okay with pop-ups if if my code if my code editor starts popping shit up in the middle
+
+43
+00:03:01,200 --> 00:03:05,780
+of it while i'm writing i will throw it out the window i hate that i've always despised that i
+
+44
+00:03:05,780 --> 00:03:10,220
+think it's completely inefficient to do it however sometimes it's useful to be able to go get to the
+
+45
+00:03:10,220 --> 00:03:16,100
+documentation faster and that as i said is already built into vim right so vim automatically has
+
+46
+00:03:16,100 --> 00:03:23,160
+built-in documentation highlighting by language by language so you may not even know that you have
+
+47
+00:03:23,160 --> 00:03:27,280
+this and you just you hover over something if it's the right thing you get the syntax you get
+
+48
+00:03:27,280 --> 00:03:31,260
+the signature and you get the documentation that goes with it and by the way all those code
+
+49
+00:03:31,260 --> 00:03:35,160
+completer things that are enabled by language servers they don't give you the documentation
+
+50
+00:03:35,160 --> 00:03:40,660
+they don't they give you they give you the idea of it they give you the thing that says okay go
+
+51
+00:03:40,660 --> 00:03:45,380
+do this thing but they don't you know they give the omni function i don't even know what that is
+
+52
+00:03:45,380 --> 00:03:52,060
+i don't know what it is and you know so that's that's just my style and you know somebody asked
+
+53
+00:03:52,060 --> 00:03:57,160
+so that's my description uh i'm not putting you down if you like it but i i don't think you should
+
+54
+00:03:57,160 --> 00:04:00,340
+change your editor because it doesn't have language server support i think if you're using
+
+55
+00:04:00,340 --> 00:04:08,580
+improperly you don't need it at all and uh the one time i will say that uh i think language i
+
+56
+00:04:08,580 --> 00:04:15,300
+don't know if it's a language server support that enables it but an ide like an emacs ide or or vs
+
+57
+00:04:15,300 --> 00:04:22,100
+code allows you like if you have a symbol to change across you know 3 000 files um you know
+
+58
+00:04:22,100 --> 00:04:27,060
+you can do that right you can you can do that much more easier than you could do with vim you know i
+
+59
+00:04:27,060 --> 00:04:29,300
+I use Perl, you know, PIE and things like that
+
+60
+00:04:29,300 --> 00:04:30,840
+to find out all those things.
+
+61
+00:04:30,840 --> 00:04:31,900
+And I combine that with Git
+
+62
+00:04:31,900 --> 00:04:32,940
+to see which ones they changed
+
+63
+00:04:32,940 --> 00:04:33,840
+that shouldn't have been changed.
+
+64
+00:04:33,840 --> 00:04:37,300
+These are very arcane methods
+
+65
+00:04:37,300 --> 00:04:40,260
+for changing symbols across an entire code base.
+
+66
+00:04:40,260 --> 00:04:42,760
+And C coders have been doing this.
+
+67
+00:04:42,760 --> 00:04:43,780
+They have actual better tools
+
+68
+00:04:43,780 --> 00:04:45,000
+than just random Go developers.
+
+69
+00:04:45,000 --> 00:04:47,940
+And I believe there are other ways to do that.
+
+70
+00:04:47,940 --> 00:04:50,540
+I was actually told by the guy that I work with
+
+71
+00:04:50,540 --> 00:04:54,900
+that Go has something that I haven't configured it.
+
+72
+00:04:54,900 --> 00:04:55,680
+I need to find it.
+
+73
+00:04:56,040 --> 00:04:57,960
+that you can actually, when you go on this,
+
+74
+00:04:57,960 --> 00:04:59,780
+there's some quick key that you can use
+
+75
+00:04:59,780 --> 00:05:02,620
+that will actually navigate to that source code
+
+76
+00:05:02,620 --> 00:05:04,540
+and it will open the file up.
+
+77
+00:05:04,540 --> 00:05:08,300
+And so then you can go like do multiple package development
+
+78
+00:05:08,300 --> 00:05:08,900
+at the same time.
+
+79
+00:05:08,900 --> 00:05:11,120
+And I don't have that enabled right now.
+
+80
+00:05:11,120 --> 00:05:12,740
+I usually have multiple windows up
+
+81
+00:05:12,740 --> 00:05:13,740
+and I just pull it up and stuff.
+
+82
+00:05:13,740 --> 00:05:15,220
+Am I slower?
+
+83
+00:05:15,220 --> 00:05:16,200
+Yeah, I'm probably slower.
+
+84
+00:05:16,200 --> 00:05:17,640
+I mean, you make a decision for yourself.
+
+85
+00:05:17,640 --> 00:05:19,120
+You watch me and you decide if I'm slower
+
+86
+00:05:19,120 --> 00:05:21,280
+than people that have language servers.
+
+87
+00:05:21,280 --> 00:05:23,660
+But the overhead that you have to add
+
+88
+00:05:23,660 --> 00:05:25,680
+to add a language server is just not worth it to me.
+
+89
+00:05:26,040 --> 00:05:32,020
+uh that's the main point the overhead is just not worth it because you have to install it you
+
+90
+00:05:32,020 --> 00:05:36,460
+can't use it everywhere it's all okay i want a lightweight editor that i can take with me
+
+91
+00:05:36,460 --> 00:05:41,820
+anywhere i'm talking about potentially bundling them inside of my bonsai monolith so that i can
+
+92
+00:05:41,820 --> 00:05:45,020
+take it with me wherever i go so i have my exact version of him that i want to use every time
+
+93
+00:05:45,020 --> 00:05:50,320
+and and i like alpine does but i you know that's a different need i want to be productive on as
+
+94
+00:05:50,320 --> 00:05:55,700
+many systems as quickly as possible i don't want to have to spend a half an hour configuring my
+
+95
+00:05:55,700 --> 00:06:00,260
+editor on some target system that I'm on that I might not have access to after 20 minutes.
+
+96
+00:06:00,260 --> 00:06:05,080
+And it's very much a hacker mentality, or an operations mentality. But developers,
+
+97
+00:06:05,080 --> 00:06:11,880
+people who get really deeply into specific code bases, and they are really going deep and hard
+
+98
+00:06:11,880 --> 00:06:17,040
+into those code bases, they benefit from a language server more than I would. And I am not
+
+99
+00:06:17,040 --> 00:06:21,700
+going to say anything bad about that. If that's people who are using Emacs with language servers,
+
+100
+00:06:21,700 --> 00:06:24,260
+or they're using VS Code or NeoVim with language server.
+
+101
+00:06:24,260 --> 00:06:28,360
+I mean, people use language servers as a justification for using NeoVim.
+
+102
+00:06:28,360 --> 00:06:30,460
+And I'm like, well, Vim's got support for it too.
+
+103
+00:06:30,460 --> 00:06:32,840
+And, you know, so you should just go ahead and do it.
+
+104
+00:06:32,840 --> 00:06:35,440
+Yeah, there's a lot of people who use NeoVim.
+
+105
+00:06:35,440 --> 00:06:39,060
+When people come to me with NeoVim, I always ask them the question,
+
+106
+00:06:39,060 --> 00:06:40,040
+why do you use NeoVim?
+
+107
+00:06:40,040 --> 00:06:41,580
+They're always like, why are you not using NeoVim?
+
+108
+00:06:41,580 --> 00:06:44,140
+And I'm like, no, the burden of proof is on you.
+
+109
+00:06:44,140 --> 00:06:45,640
+I don't want this to become a NeoVim rant,
+
+110
+00:06:45,640 --> 00:06:48,300
+but the burden of proof is on you.
+
+111
+00:06:48,740 --> 00:06:54,580
+vim is a default editor on literally billions of systems at this point millions probably at least
+
+112
+00:06:54,580 --> 00:07:00,900
+and if you are going to tell me that i am wrong for using a default editor
+
+113
+00:07:00,900 --> 00:07:08,900
+you need to make the case i don't i don't have to make a case for using the default editor on
+
+114
+00:07:08,900 --> 00:07:13,780
+millions of systems but you know since for over three decades and this doesn't have anything to
+
+115
+00:07:13,780 --> 00:07:19,220
+do with being old and gray-bearded this has to be this has to do with being the industry standard
+
+116
+00:07:19,220 --> 00:07:22,500
+so if if you're going to come at me with but it has lua
+
+117
+00:07:22,500 --> 00:07:29,620
+they have vi and not vim yeah absolutely thank you for that clarification they have vi
+
+118
+00:07:29,620 --> 00:07:34,500
+and this is another reason that i don't let vim isms too many of them i have actually let some
+
+119
+00:07:34,500 --> 00:07:40,020
+creep in but i have not let vim isms creep into my vi sessions because if you get on alpine
+
+120
+00:07:40,020 --> 00:07:45,620
+some of those things that i that i do including my my beloved you know uh double double exclamation
+
+121
+00:07:45,620 --> 00:07:52,020
+point you know filters are not supported in vi on alpine so you have to really think about what
+
+122
+00:07:52,020 --> 00:07:56,980
+your goals are in terms of like editing but a language server is like an unnecessary complete
+
+123
+00:07:56,980 --> 00:08:01,300
+first of all language server the stuff that it gives you even if you have the time to configure
+
+124
+00:08:01,300 --> 00:08:07,060
+it on your own system does not compel me to want to use it all by itself all by itself but even if
+
+125
+00:08:07,060 --> 00:08:11,220
+it didn't have that they'd be like well you know what is your other what are the other reasons for
+
+126
+00:08:11,220 --> 00:08:18,340
+using an editor right so so i find and i have to talk about this a lot i get you know i i love teach
+
+127
+00:08:18,340 --> 00:08:23,620
+by the way and and the prevention and i have come to come to terms and you know i think i i really
+
+128
+00:08:23,620 --> 00:08:29,940
+really do think you have the choice to use neo vim and in terminal mastery uh in in um terminal
+
+129
+00:08:29,940 --> 00:08:35,700
+velocity in the book i will cover neo vim and i just don't use new of him if you want to use
+
+130
+00:08:35,700 --> 00:08:41,780
+the other than fine use it but just know that you're making a conscious decision to not be able
+
+131
+00:08:41,780 --> 00:08:48,500
+to use your editor on another system so so you are going to burn into your muscle memory if you use
+
+132
+00:08:48,500 --> 00:08:55,300
+new of m i beg you don't burn muscle memory stuff into your hands that is not going to work on a
+
+133
+00:08:55,300 --> 00:09:01,860
+system that only has member vi or or at least know the alternative before you only learn new of m
+
+134
+00:09:01,860 --> 00:09:05,700
+okay and this this was about language servers but i think it was kind of a you know kind of
+
+135
+00:09:05,700 --> 00:09:10,580
+a hidden question about new event why aren't you using new of them and that's why that's why so i
+
+136
+00:09:10,580 --> 00:09:14,660
+i have no problem with people using new of them i use it all you want if you want to use it if it
+
+137
+00:09:14,660 --> 00:09:20,180
+makes you more effective as a programmer fine but i strongly encourage you to learn vim first
+
+138
+00:09:20,180 --> 00:09:25,140
+frankly learn vi first frankly learn ed first and that's how we do it in the terminal velocity boost
+
+139
+00:09:25,140 --> 00:09:32,260
+we learn ed first and then we learn vi which is visual mode of ed vi is ed the standard unix
+
+140
+00:09:32,260 --> 00:09:38,100
+editor that is the tagline and then we learn vim right and we allow some vim isms and i go through
+
+141
+00:09:38,100 --> 00:09:42,100
+what vim isms those are and then after that if you want to learn neovim and next year we might do
+
+142
+00:09:42,100 --> 00:09:46,660
+that actually next year we might learn a couple things from neovim like language server completion
+
+143
+00:09:46,660 --> 00:09:51,620
+you know coc and all that stuff that that that some people might want i don't care about it but
+
+144
+00:09:51,620 --> 00:09:56,820
+some people might want it the point is that it's a progressive learning and you maintain the skills
+
+145
+00:09:56,820 --> 00:10:01,140
+of all of the other i don't have it kind of situations so that you're not you know
+
+146
+00:10:01,140 --> 00:10:04,020
+thumbling around because you don't have new of them and you certainly aren't going to ask your
+
+147
+00:10:04,020 --> 00:10:08,740
+bastard operator from hell who's in controlling your jump box into your entire kubernetes cluster
+
+148
+00:10:08,740 --> 00:10:12,500
+hey can i please install neo vim on here why isn't there a new vim on here they'll laugh you out of
+
+149
+00:10:12,500 --> 00:10:20,340
+the room they still have vim 7.1 when i got here two years ago and they still they just barely
+
+150
+00:10:20,340 --> 00:10:26,100
+upgraded to like eight so the point is is that if you have total control of your environment
+
+151
+00:10:26,100 --> 00:10:32,180
+mostly the people that are in software development then fine go to town do whatever you want but but
+
+152
+00:10:32,180 --> 00:10:36,580
+if you don't if you have the risk of having to use the system that you don't have full control
+
+153
+00:10:36,580 --> 00:10:43,220
+and no ssh or remote editing of files is dangerous it's horrible it's a bad thing to do don't do it
+
+154
+00:10:43,220 --> 00:10:48,340
+so but people you know that's that's the way to do that in my opinion my opinion is would be for
+
+155
+00:10:48,340 --> 00:10:55,380
+you to uh to get good with the tools that lead up to it and then if you have to you know fail back
+
+156
+00:10:55,380 --> 00:11:00,180
+to those things you can use those and and that's a concept in web development called progressive
+
+157
+00:11:00,180 --> 00:11:04,500
+web design it's where you support the least amount of technology that the browser supports
+
+158
+00:11:04,500 --> 00:11:08,340
+and that by the way includes having a text-based version of your site that does not depend on
+
+159
+00:11:08,340 --> 00:11:12,260
+javascript if you have a documentation site not an app i just want to put that out there
+
+160
+00:11:12,260 --> 00:11:16,340
+and then you add on right oh hey we got javascript okay let's do that oh we have like full react
+
+161
+00:11:16,340 --> 00:11:20,740
+support oh we have this and so you you kind of like amp up it's kind of like it's kind of like
+
+162
+00:11:20,740 --> 00:11:26,020
+a really old modem and it sound if you've ever heard like go back and listen to this stuff from
+
+163
+00:11:26,020 --> 00:11:30,660
+like the 80s and the 90s of initial modems like the the it would first of all the modem would have
+
+164
+00:11:30,660 --> 00:11:36,260
+one sound and then it would realize oh my god yes i can go i can go i can go longer i can go faster
+
+165
+00:11:36,260 --> 00:11:40,340
+and it would change the sound and then it would change the sound and it would progressively add on
+
+166
+00:11:40,980 --> 00:11:46,900
+uh you know to its capabilities without assuming the top level of capability would progressively
+
+167
+00:11:46,900 --> 00:11:52,500
+add on i suggested that fundamentally is a great way to approach everything whether it be your own
+
+168
+00:11:52,500 --> 00:11:57,860
+learning or your design for an application you don't make assumptions at the highest level you
+
+169
+00:11:57,860 --> 00:12:03,620
+make assumptions at the minimal level like this person doesn't have eyes they can't see right so
+
+170
+00:12:03,620 --> 00:12:06,980
+guess what we need to if we're gonna have pictures there we need to have a description of the
+
+171
+00:12:06,980 --> 00:12:10,920
+the pictures right i mean if you're not doing that you might get sued and lose like like pizza
+
+172
+00:12:10,920 --> 00:12:18,700
+did um so so that's that's that's where i stand on that uh didn't uh did you mean the overhead
+
+173
+00:12:18,700 --> 00:12:25,380
+is just not worth it oh did i whoopsie yeah thank you for that correction so that's that's my
+
+174
+00:12:25,380 --> 00:12:29,060
+thoughts on that please don't feel attacked do what you need to do but that's my explanation of
+

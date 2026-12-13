@@ -1,0 +1,940 @@
+1
+00:00:00,000 --> 00:00:05,780
+ I know another one here. I said davron king's asking how should you prepare for an sre interview
+
+2
+00:00:06,820 --> 00:00:12,040
+ Currently an sre applying somewhere else. I have three interviews with the same company one of the recruiter and then one with an hr
+
+3
+00:00:12,040 --> 00:00:16,280
+ On technical interview, what should I do to prep for the next two interviews? They haven't really told me what to prep for
+
+4
+00:00:16,880 --> 00:00:18,880
+ SRE is such a big term
+
+5
+00:00:19,440 --> 00:00:22,540
+ I'm not I'm not a professional in terms of like
+
+6
+00:00:23,320 --> 00:00:25,320
+ helping people prepare for interviews
+
+7
+00:00:26,280 --> 00:00:30,960
+ I personally believe that the interview process should be
+
+8
+00:00:31,560 --> 00:00:33,560
+ more natural and that
+
+9
+00:00:34,000 --> 00:00:38,720
+ You should probably if you've spent all the right time on the things that
+
+10
+00:00:39,400 --> 00:00:40,520
+ that
+
+11
+00:00:40,520 --> 00:00:43,160
+ Interest you as well as you've done the research
+
+12
+00:00:43,600 --> 00:00:47,600
+ Into the company that you before you apply that a lot of these interview questions answer themselves
+
+13
+00:00:48,360 --> 00:00:52,760
+ Because you're already ready for it. You know, you don't need to overthink it, but but we all overthink it
+
+14
+00:00:53,800 --> 00:00:58,200
+ I did, you know, so and what does sre even mean?
+
+15
+00:00:59,080 --> 00:01:02,620
+ So there's a couple of questions embedded into that question
+
+16
+00:01:02,620 --> 00:01:09,960
+ So the first one is sre site reliability engineer is a Google term for basically a system administrator who codes
+
+17
+00:01:09,960 --> 00:01:15,120
+ I mean somebody who logs into computers and takes care of them and infrastructure and services it keeps it running
+
+18
+00:01:15,680 --> 00:01:20,560
+ But also is responsible for keeping it up and they're paid usually based on
+
+19
+00:01:22,440 --> 00:01:28,920
+ Uptime, you know, like nine four nines used to say nine nine point nine nine percent uptime their their income is based on
+
+20
+00:01:29,160 --> 00:01:34,440
+ How reliably they can keep everything running and and and so that's the job?
+
+21
+00:01:35,040 --> 00:01:39,720
+ It's been many it's had many names in the past in the past used to be called a system administrator
+
+22
+00:01:40,560 --> 00:01:42,600
+ These days sre is Google's term
+
+23
+00:01:42,600 --> 00:01:48,720
+ They wrote a book about it, which I just makes me laugh because the job has been around for a long time before them inventing some new term for it
+
+24
+00:01:49,520 --> 00:01:53,480
+ And it just means that you know, and you've always had to code to be able to do that job anyway by the way
+
+25
+00:01:53,760 --> 00:02:00,520
+ So that's the answer as a first thing. So that's what an sre job is and then how do you prepare for an interview about that?
+
+26
+00:02:01,560 --> 00:02:06,560
+ Well, it depends on the interview, right? Because there's multiple interviews and with the HR person with a recruiter
+
+27
+00:02:07,480 --> 00:02:12,720
+ And a technical interview. I mentioned the next interview questions the next interviews are going to be more
+
+28
+00:02:13,880 --> 00:02:19,480
+ Probably more technical related, but they're going to be like let's talk about let's do deep dives into the specific
+
+29
+00:02:19,560 --> 00:02:22,520
+ Technology we want you to learn or something who knows every company is different
+
+30
+00:02:23,720 --> 00:02:30,080
+ The best way to prepare for that this is I believe there's two really great ways to prepare for any interview
+
+31
+00:02:30,920 --> 00:02:32,920
+ the first one is
+
+32
+00:02:32,920 --> 00:02:41,120
+ Really really show genuine interest in the company that you're interviewing for that means do your research
+
+33
+00:02:41,440 --> 00:02:47,560
+ Do your research study what they do ask why it is that they have this job, you know
+
+34
+00:02:47,560 --> 00:02:54,080
+ Not to yourself not to them like go research at all go read about the challenges that they face as a company
+
+35
+00:02:54,160 --> 00:02:55,560
+ Get into the company in fact
+
+36
+00:02:55,560 --> 00:02:59,320
+ I wouldn't even apply to work for a specific company until I had done that research
+
+37
+00:02:59,320 --> 00:03:04,320
+ If you do that then the questions about what you should say when they say do you have any other question or stuff?
+
+38
+00:03:04,520 --> 00:03:06,520
+ Those are all going to answer themselves
+
+39
+00:03:07,040 --> 00:03:12,280
+ because because you are already done you already have questions because you've already
+
+40
+00:03:13,400 --> 00:03:19,760
+ Dependently researched them and you've created for yourself sort of an internal set of things that you want
+
+41
+00:03:20,840 --> 00:03:22,840
+ to know more about so
+
+42
+00:03:24,520 --> 00:03:30,040
+ You know and in my particular case I had I had a question and it's like I was really curious because they deal with a lot
+
+43
+00:03:30,040 --> 00:03:34,960
+ I'm doing infrastructure engineering for machine learning and they're collecting a lot of data and I asked them
+
+44
+00:03:34,960 --> 00:03:39,040
+ I said well what you know, what is your take on on what's going on with this company in this data?
+
+45
+00:03:39,040 --> 00:03:40,320
+ What are you guys doing with this data?
+
+46
+00:03:40,320 --> 00:03:43,840
+ I mean, I you don't have to tell me what you're doing, but what does your take about where this could go?
+
+47
+00:03:43,840 --> 00:03:46,600
+ And it spun off into a rather interesting conversation
+
+48
+00:03:46,600 --> 00:03:52,560
+ It's being kind of a rabbit hole in the interview because we depend on a time talking about and it was it was fun
+
+49
+00:03:52,560 --> 00:03:59,440
+ And I believe that it contributed to you know me being accepted because it it demonstrated that I don't know that
+
+50
+00:03:59,440 --> 00:04:02,680
+ I'll never the hard part about interviews is no nobody tells you
+
+51
+00:04:03,480 --> 00:04:05,840
+ What worked and what didn't?
+
+52
+00:04:07,480 --> 00:04:10,720
+ The thing that didn't work by the way is asking my potential boss
+
+53
+00:04:10,720 --> 00:04:15,800
+ What is that where his accent was from because I'm interested in foreign languages. That was not the time to ask that
+
+54
+00:04:15,800 --> 00:04:19,280
+ That was a stupid mistake of my part. Don't ever do that
+
+55
+00:04:19,840 --> 00:04:25,840
+ Because it's none of your business. It's an interview your accents make no I was trying it was as a personal level at a personal level
+
+56
+00:04:25,840 --> 00:04:29,800
+ I was I was sincerely interested to know his background
+
+57
+00:04:30,600 --> 00:04:35,560
+ Because I like to know about everybody that I want to work with this and has nothing to do with any kind of racism or cultural is
+
+58
+00:04:36,200 --> 00:04:40,760
+ I just wanted to know what I asked him and it's inappropriate. That's like asking you. What gender are you?
+
+59
+00:04:40,840 --> 00:04:45,400
+ You know that you don't ask those kind of questions during an interview at least not during a job every night
+
+60
+00:04:45,400 --> 00:04:47,400
+ That was a fail. So don't do that
+
+61
+00:04:47,440 --> 00:04:51,760
+ But if you I mean that but I think that's kind of part of the first thing though
+
+62
+00:04:52,200 --> 00:04:58,720
+ Expressing sincere interest in the company that you're asking to work that you're considering working for and that includes sincere interest in the people
+
+63
+00:04:58,720 --> 00:05:05,240
+ Who work there including the people that are interviewing you and if you can show a sincere interest in them and in their background during interview
+
+64
+00:05:05,480 --> 00:05:07,320
+ By perhaps comparing notes
+
+65
+00:05:07,320 --> 00:05:13,320
+ I had a really positive experience with the tech person who was interviewing me because they had a lot of Linux experience from the past
+
+66
+00:05:13,320 --> 00:05:21,240
+ And so we were able to bond a little bit over that now like oh, you know and and talk about those things and so I think that that's the thing
+
+67
+00:05:22,280 --> 00:05:30,120
+ Longest answer about my accent. Yeah, and so and so the other thing too is just know your shit
+
+68
+00:05:30,120 --> 00:05:37,120
+ I apologize for the swear word, but don't go into an interview unless you actually know how to do the stuff
+
+69
+00:05:37,120 --> 00:05:42,260
+ You're applying for and if you don't know it don't lie. That's sort of related to that
+
+70
+00:05:42,840 --> 00:05:47,200
+ So the thing and I don't know what they're gonna do on your particular interview for SRE
+
+71
+00:05:47,400 --> 00:05:49,400
+ but my my my
+
+72
+00:05:49,400 --> 00:05:54,320
+ Interview and god knows we'll see if this has been successful asked me in a year if I'm still the same person
+
+73
+00:05:54,320 --> 00:05:55,440
+ Right and I'm still at the same place
+
+74
+00:05:55,440 --> 00:06:00,080
+ I think I will be based on the interview that I had today actually with the person who hired me
+
+75
+00:06:00,520 --> 00:06:02,600
+ Kind of a checkpoint milestone thing
+
+76
+00:06:02,600 --> 00:06:06,600
+ I believe I will be based on the the positive I have in that particular meeting
+
+77
+00:06:06,800 --> 00:06:13,000
+ But I told them point blank when they hired me. I do not know Kubernetes and then I had to learn it
+
+78
+00:06:13,400 --> 00:06:17,280
+ And at one point I had to say I've never created a darker file
+
+79
+00:06:17,280 --> 00:06:22,160
+ I didn't say that in the interview wish I had and and the person interviewing me was was very
+
+80
+00:06:22,640 --> 00:06:26,720
+ Was very polite and friendly and quick to say oh well, you'll learn it. It's not that bad
+
+81
+00:06:27,440 --> 00:06:29,440
+ It's actually pretty damn bad
+
+82
+00:06:30,920 --> 00:06:36,640
+ But I love it. It's a great challenge, but the but but but from the so the point being so that second point is
+
+83
+00:06:37,160 --> 00:06:44,400
+ know what you're being interviewed for know what you are being you know what you're being expect what's being expected of you and
+
+84
+00:06:45,000 --> 00:06:51,500
+ Be able to talk about it. And that means going for an interview for something that you think you might be qualified for
+
+85
+00:06:52,160 --> 00:06:53,960
+ bad idea
+
+86
+00:06:53,960 --> 00:06:57,880
+ It's a bad idea. It doesn't mean you have to know everything on the list. No one ever does
+
+87
+00:06:58,880 --> 00:07:04,560
+ Right, so don't let that stop you from interviewing but at the same time don't waste people's time by interviewing for stuff
+
+88
+00:07:04,560 --> 00:07:06,560
+ You have no business interviewing for
+
+89
+00:07:06,920 --> 00:07:11,840
+ Because when you go into the interview you're already going to be confident because you've got X and Y project that shows
+
+90
+00:07:12,320 --> 00:07:16,600
+ That you've done it or you've had this experience at work and a previous employer
+
+91
+00:07:16,600 --> 00:07:23,000
+ And you can talk about how you did it and you can say I I did this thing so point one
+
+92
+00:07:23,000 --> 00:07:28,320
+ You know make a bond with a company show interest in the company and the people at the company
+
+93
+00:07:28,880 --> 00:07:34,560
+ Within reason of appropriateness, you know and it's to form that thing and number two
+
+94
+00:07:35,040 --> 00:07:40,560
+ Know your shit. I mean like know it don't go into the interview not knowing stuff if you're afraid of a technical interview
+
+95
+00:07:40,960 --> 00:07:45,360
+ That means that you're somehow not prepared for it because there's some piece of it
+
+96
+00:07:45,360 --> 00:07:47,320
+ You should search yourself and say well, what am I missing?
+
+97
+00:07:47,320 --> 00:07:52,000
+ I mean you're gonna have a lot of imposter syndrome God knows I did I mean I I knew that I mean I was
+
+98
+00:07:52,560 --> 00:07:58,280
+ The reason the only reason I even took this interview by the way is because the job description specifically said
+
+99
+00:07:58,480 --> 00:08:01,000
+ We are not looking for DevOps people
+
+100
+00:08:02,200 --> 00:08:07,760
+ They said they were specifically looking for an infrastructure engineer who had broad expertise and
+
+101
+00:08:08,200 --> 00:08:11,880
+ 10 years of Linux experience. I'm like hell. Yeah, I got that
+
+102
+00:08:12,920 --> 00:08:17,020
+ 10 years of Linux experience was the minimum required even interview for this job and
+
+103
+00:08:17,960 --> 00:08:23,280
+ It's pretty obvious. I mean and after you have 10 minutes of Linux experience by the way, you can pretty much do anything else
+
+104
+00:08:24,880 --> 00:08:30,320
+ Because you can figure it out and that's that's what this job if that had not been in the job description if they had said
+
+105
+00:08:30,600 --> 00:08:33,560
+ Five years or more of Kubernetes experience
+
+106
+00:08:33,560 --> 00:08:37,680
+ I would have thrown it away and I would have gone to the next thing or I would have certified in Kubernetes or something
+
+107
+00:08:37,680 --> 00:08:42,000
+ I wouldn't have even I wouldn't even consider this opportunity so that that little
+
+108
+00:08:43,040 --> 00:08:45,040
+ Brent segment is about point two
+
+109
+00:08:45,680 --> 00:08:48,960
+ Know your stuff make sure you know what you're doing and you'll be fine
+
+110
+00:08:48,960 --> 00:08:53,240
+ You don't really need to you don't really need to care what the interview is going to be about and if you go into the interview
+
+111
+00:08:53,320 --> 00:08:57,960
+ Confident that you know how to how to do the job. You know what the job is more or less
+
+112
+00:08:58,280 --> 00:09:01,400
+ That you've researched the company and you're interested in the company
+
+113
+00:09:01,400 --> 00:09:05,320
+ You got something to ask them then you can just be calm at that point at that point
+
+114
+00:09:05,320 --> 00:09:09,440
+ you can just be calm and and build some relations of trust with the person that you're interviewing with and
+
+115
+00:09:10,600 --> 00:09:17,000
+ That doesn't have to be scary at that point. It doesn't have to be scary there. I don't believe the the job interview should be scary. I
+
+116
+00:09:17,880 --> 00:09:22,800
+ Don't I think that it should be I think it's a good sign of a good company
+
+117
+00:09:23,320 --> 00:09:26,440
+ When the interview process doesn't scare you
+
+118
+00:09:27,640 --> 00:09:33,560
+ If if you are terrified of the interview process because you're afraid you're gonna pass everything and there's this antagonistic
+
+119
+00:09:33,640 --> 00:09:39,880
+ Relationship between you and the hiring team and they're already pitting you versus them to see if you can prove whether you're good enough or not
+
+120
+00:09:40,280 --> 00:09:45,120
+ That I don't I think that's a horrible environment. I would never work for a company like that
+
+121
+00:09:45,120 --> 00:09:49,920
+ I want to work for a company that's gonna nurture their relationship with me and and
+
+122
+00:09:50,720 --> 00:09:58,880
+ Company that I'm gonna be able to be open with and casual with as well as professional with and and that company that I want to deliver for
+
+123
+00:10:00,040 --> 00:10:04,560
+ Even if it's not my primary goal in life to to work for this particular company
+
+124
+00:10:05,720 --> 00:10:11,640
+ You know, it's it's contributing to the world in ways that I that I that I like and so it's easy the interview was easy
+
+125
+00:10:12,040 --> 00:10:14,480
+ Because the interview was just us talking about
+
+126
+00:10:14,920 --> 00:10:18,960
+ My interest in the company and my interest in the technology related to the job
+
+127
+00:10:18,960 --> 00:10:20,960
+ And and the rest of the interview went really well
+
+128
+00:10:21,560 --> 00:10:27,360
+ So and you know, and I got hired based on the first interview. I had I mean, that's not true
+
+129
+00:10:27,680 --> 00:10:33,080
+ There that's not completely true. Let me be fair. I did have a winning review of the CEO for another company
+
+130
+00:10:33,080 --> 00:10:39,040
+ Which was a great company. It just wasn't wasn't the match for me was first of all was based on cryptocurrency
+
+131
+00:10:39,160 --> 00:10:45,280
+ So I had no business being there and it actually caused me to really dig deep and into my soul and ask if I wanted to support
+
+132
+00:10:46,160 --> 00:10:52,240
+ Cryptocurrency as a technology at all even for you know x and y purpose. That's not specifically getting rich
+
+133
+00:10:53,280 --> 00:10:57,080
+ That interview and and that's somebody else that I met here
+
+134
+00:10:57,080 --> 00:11:00,760
+ I'm really really fond of of of that person that that
+
+135
+00:11:01,240 --> 00:11:03,880
+ Introduced me to that and then I interviewed with a fantastic human being
+
+136
+00:11:03,880 --> 00:11:09,720
+ But it's it just was not the right the right fit, but this other so hopefully that would help
+
+137
+00:11:11,160 --> 00:11:13,520
+ Suffering should may suggest it's hit for hiring managers. Yes, please
+
+138
+00:11:14,880 --> 00:11:18,980
+ Any of you who have any any video tips out there, please go go read about them
+
+139
+00:11:20,080 --> 00:11:22,080
+ We're in this together literally
+
+140
+00:11:23,120 --> 00:11:26,600
+ Five years of community might as well be curious to go in person. Yeah, I know
+
+141
+00:11:28,600 --> 00:11:34,040
+ Then a story for three years. Yeah, well the feeling the feeling that you're lying all the time is is
+
+142
+00:11:34,560 --> 00:11:39,880
+ I did it. There's a video. Please go watch it. It's called. I suck I rock
+
+143
+00:11:41,040 --> 00:11:44,120
+ If you're trying to and it's sort of related to the interview question
+
+144
+00:11:44,880 --> 00:11:52,640
+ I suck I rock and I'm having to apply the things that I've said in the video to myself right now because I'm going through
+
+145
+00:11:52,640 --> 00:11:55,480
+ The biggest imposter syndrome I've ever had in my life
+
+146
+00:11:56,640 --> 00:12:03,600
+ But but it's but I'm not an imposter the difference between being an actual imposter and a real imposter is saying you can do it
+
+147
+00:12:03,600 --> 00:12:06,240
+ And then saying and then I'm not being able to do it
+
+148
+00:12:06,440 --> 00:12:11,040
+ The other one is getting paid to do something that you can't do and you told him and you told him you could do
+
+149
+00:12:11,400 --> 00:12:13,400
+ And that's not an imposter. That's a liar
+
+150
+00:12:14,880 --> 00:12:20,000
+ It's a liar and people do it people do it all the time people will lie themselves into jobs and and
+
+151
+00:12:20,400 --> 00:12:24,680
+ And fake it till you make it like they say and then they'll when they get fired like oh well
+
+152
+00:12:24,680 --> 00:12:29,520
+ I got you know, I don't operate that way. I'm like I'm like, I'm like, I don't know this
+
+153
+00:12:29,520 --> 00:12:33,980
+ I do know this I'm really really good at this and by the way a lot of that is is like knowing
+
+154
+00:12:34,560 --> 00:12:36,560
+ who you are
+
+155
+00:12:36,640 --> 00:12:39,760
+ Speaking of Google and craziness. I've been reading this book just for fun
+
+156
+00:12:40,600 --> 00:12:46,940
+ We got this book about it was it was like in the trash bin and not the trash bin. It was in
+
+157
+00:12:48,440 --> 00:12:55,480
+ Thrift store search inside yourself is this it's it's just absolutely passion crazy book
+
+158
+00:12:56,360 --> 00:13:02,400
+ Made by the world's most jolly good Feral about about how to search inside yourself
+
+159
+00:13:02,400 --> 00:13:07,480
+ It's by basically how come Google so it's it's it's it's absolute load of crap. It's gonna be really fun
+
+160
+00:13:07,480 --> 00:13:12,000
+ There's a couple I'm reading a whole thing. I'll do a review later. It's just quick read
+
+161
+00:13:12,240 --> 00:13:14,640
+ But I just I just thought that was funny
+
+162
+00:13:14,640 --> 00:13:19,040
+ But but the idea of actually understanding who you are what you want to do and what you're good at is
+
+163
+00:13:19,280 --> 00:13:24,480
+ fundamental to any of the interview process if you don't know who you are and what you're capable of
+
+164
+00:13:25,400 --> 00:13:27,400
+ you need to spend time on that and
+
+165
+00:13:27,800 --> 00:13:31,640
+ The way you you do that. So last night give you a quick example
+
+166
+00:13:31,640 --> 00:13:37,320
+ This is we got time in this video left if you really want to kind of this is why it's self-assessing is so important
+
+167
+00:13:37,400 --> 00:13:40,820
+ We're gonna talk about this during the art of X method when we do the beginner boost
+
+168
+00:13:41,560 --> 00:13:48,520
+ about how important self-assessment is because self-assessment is where the moment at which you translate
+
+169
+00:13:49,440 --> 00:13:56,400
+ imposter syndrome and individual effort learning effort exploration all that you know r2bx into
+
+170
+00:13:57,080 --> 00:14:02,680
+ Confidence and and as soon as you transfer form your learning exploration
+
+171
+00:14:03,520 --> 00:14:05,520
+ And you transform
+
+172
+00:14:07,000 --> 00:14:11,320
+ I'm going to read up. Okay, but as soon as you transform that into
+
+173
+00:14:12,160 --> 00:14:14,160
+ Into confidence
+
+174
+00:14:14,520 --> 00:14:19,840
+ You're good to go and the act of transforming it into comments actually I had experience with this last night that I will talk to you for later
+
+175
+00:14:19,840 --> 00:14:25,720
+ Which does directly relate to this this thing, but last night. I've been I've been coding on a bunch of stuff
+
+176
+00:14:25,720 --> 00:14:30,680
+ I mean it within within a month. I've had to learn all of containers right my first one
+
+177
+00:14:30,680 --> 00:14:34,040
+ I've had to learn all of Docker and kind and write my own answer, you know
+
+178
+00:14:34,920 --> 00:14:37,560
+ Create my own localized things that my own local registry
+
+179
+00:14:38,080 --> 00:14:44,720
+ learn our back, you know role-based account certification everything and put all this into a nice little package so that I could test
+
+180
+00:14:45,280 --> 00:14:48,720
+ You know the use of this of this Python call into the Kubernetes API
+
+181
+00:14:48,720 --> 00:14:49,880
+ Which is this monster thing as well?
+
+182
+00:14:49,880 --> 00:14:55,240
+ In other words, this what I'm trying to say is that there was a ton of stuff that I had to learn a ton
+
+183
+00:14:55,720 --> 00:14:57,120
+ and and
+
+184
+00:14:57,120 --> 00:15:01,480
+ And so last night while I was wrapping it up and getting ready to deliver this particular piece
+
+185
+00:15:01,480 --> 00:15:07,400
+ Which is just one of many pieces I've been working on I was actually there was a moment where I ran the whole script
+
+186
+00:15:07,400 --> 00:15:08,800
+ And I'll actually could do it for you here
+
+187
+00:15:08,800 --> 00:15:14,760
+ I ran the whole script it did all of this complex amazing stuff that I had been coding into it to get it to do and
+
+188
+00:15:15,080 --> 00:15:22,120
+ And it did all the things that I was asked to do for the for the deliverable and and it it spoke back to me and said
+
+189
+00:15:22,120 --> 00:15:28,040
+ You know to test passing everything and and I had this moment of absolute elation is like that
+
+190
+00:15:28,040 --> 00:15:30,040
+ I hate coding I hate coding I hate coding it works
+
+191
+00:15:30,040 --> 00:15:31,840
+ I love coding, you know
+
+192
+00:15:31,840 --> 00:15:39,200
+ It was that moment and that was where my self-assessment came in and so my imposter center about whether I was good enough to do
+
+193
+00:15:39,200 --> 00:15:41,200
+ All of this stuff transformed in a small way
+
+194
+00:15:42,280 --> 00:15:49,680
+ Into oh my god, I can totally do this stuff and now I'm totally ready for the next steps tasks at hand because now
+
+195
+00:15:49,680 --> 00:15:52,820
+ I'm building on that confidence from that one little
+
+196
+00:15:53,820 --> 00:16:00,880
+ Laboratory experiment. This is the whole X and RvX and why I call them learning labs as opposed to the challenges or something because it was a
+
+197
+00:16:00,880 --> 00:16:05,040
+ Bunch of exploration involved with the task that I was given in order to understand all the
+
+198
+00:16:05,520 --> 00:16:12,600
+ infrastructure and underlying technology to be able to deliver on this relatively simple task for somebody else in this space
+
+199
+00:16:12,600 --> 00:16:19,640
+ but for me being able to put it in that bundle and encapsulate it as a as a learning lab and then deliver it in
+
+200
+00:16:19,640 --> 00:16:21,640
+ That way
+
+201
+00:16:21,840 --> 00:16:26,400
+ Allowed me to see oh my god. I really know this and I'm ready
+
+202
+00:16:26,400 --> 00:16:30,440
+ I'm ready to do the next thing and I don't need to be ready to do all of it
+
+203
+00:16:30,440 --> 00:16:33,600
+ And you guys know you've heard me, you know another videos, you know
+
+204
+00:16:33,600 --> 00:16:36,560
+ Sound rather desperate at the amount of things I've been given to learn all at the same time
+
+205
+00:16:37,000 --> 00:16:39,000
+ But there's two things that have saved me there
+
+206
+00:16:39,400 --> 00:16:43,000
+ One of them is I didn't tell them I knew this up up front. So I don't feel like a liar
+
+207
+00:16:43,920 --> 00:16:48,240
+ You know, I I'm working my best and hardest and I'm using a lot of my own time
+
+208
+00:16:49,640 --> 00:16:53,880
+ To learn this stuff. So I feel justified in that effort. Number two. I am working hard
+
+209
+00:16:53,880 --> 00:17:00,560
+ I'm working really hard and the mystery I have a lot to show for it and in my confidence is incrementally increasing as I go
+
+210
+00:17:00,920 --> 00:17:02,920
+ because I'm packaging
+
+211
+00:17:03,480 --> 00:17:08,400
+ The stuff I'm learning up into these like laboratories as I go which takes a little bit of effort effort on my own time
+
+212
+00:17:08,720 --> 00:17:17,640
+ but every time I do that that includes a moment of self-reflection and assessment which boosts my confidence and and ultimately prepares me for
+
+213
+00:17:18,200 --> 00:17:26,820
+ Interviews at work about this particular milestone which I had today or or interviews to come which are related to new opportunities
+
+214
+00:17:26,880 --> 00:17:28,040
+ so
+
+215
+00:17:28,040 --> 00:17:32,200
+ bundling your learning using the rwx method and then you know or something like it and
+
+216
+00:17:32,400 --> 00:17:37,960
+ And into a lab and a moment of self-reflection and assessment is going to continue to promote your confidence
+
+217
+00:17:37,960 --> 00:17:42,920
+ And it's going to combat the imposter syndrome that you build up, which I have a ton of right now still
+
+218
+00:17:43,440 --> 00:17:45,320
+ But I don't like the word imposter syndrome
+
+219
+00:17:45,320 --> 00:17:48,560
+ I think I'm going to stop using it because it's not that you're an imposter
+
+220
+00:17:48,560 --> 00:17:54,440
+ It's it's that you are being asked to do things you haven't learned yet. That's not an imposter
+
+221
+00:17:54,720 --> 00:17:59,080
+ Right now the term imposter syndrome is you know, and that's another that's another thing
+
+222
+00:17:59,080 --> 00:18:06,560
+ So how do you prepare for the SRE interview? You know as I've said before I wrap up number one, you know, know the company
+
+223
+00:18:07,560 --> 00:18:13,120
+ know what show genuine interest in what they're doing and in the team and and and and and
+
+224
+00:18:13,520 --> 00:18:15,280
+ The job role
+
+225
+00:18:15,280 --> 00:18:19,840
+ So that you know the technologies know the technologies involved know your stuff so that when you go in there
+
+226
+00:18:19,840 --> 00:18:24,720
+ You can talk about it know what you don't know and be willing and honest to say what you don't know in the interview
+
+227
+00:18:24,720 --> 00:18:28,680
+ You don't have anything to be afraid of right and if you have those two things
+
+228
+00:18:28,920 --> 00:18:36,680
+ and and you will have those two things if you've been going into the process of interviewing properly by considering the company before you
+
+229
+00:18:36,680 --> 00:18:38,040
+ even apply and
+
+230
+00:18:38,040 --> 00:18:41,320
+ You know doing being an ongoing rwx auto diet act learner
+
+231
+00:18:41,400 --> 00:18:48,600
+ You know you'll know your stuff because you have been preparing that you've been preparing yourself for this job and said that one extra game of
+
+232
+00:18:48,600 --> 00:18:54,040
+ Whatever, you know, you've spent the time preparing yourself, and you know, we don't know as well
+
+233
+00:18:54,040 --> 00:18:56,600
+ So that's understanding what would you want to win out of it?
+
+234
+00:18:56,840 --> 00:19:01,940
+ So into that interview a be more confident in your ability to learn what you don't know yet
+
+235
+00:19:04,120 --> 00:19:08,000
+ Yes, and I think I think that's yeah, let's talk about that
+

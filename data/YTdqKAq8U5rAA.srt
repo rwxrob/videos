@@ -1,0 +1,228 @@
+1
+00:00:00,000 --> 00:00:14,720
+All right, so I've been accused of being a heretic for remapping Ctrl-B to Ctrl-A in Tmux, and I just want to state why I did that real quick for my friends out there and for Mac.
+
+2
+00:00:15,440 --> 00:00:25,860
+I did that only because I was raised on screen and any of you, yeah, and that's the reason,
+
+3
+00:00:25,860 --> 00:00:34,980
+because I was raised on screen, yep, and the reason for that is because when I get onto a,
+
+4
+00:00:34,980 --> 00:00:40,480
+my fingers know the screen escapes, okay, and control B to me is a little annoying because
+
+5
+00:00:40,480 --> 00:00:47,620
+it's a little farther away to hit and everything uh it also uh it so that is one of the things that
+
+6
+00:00:47,620 --> 00:00:53,600
+i am okay with uh i i i use tmux as a replacement for screen it was actually i was actually uh i
+
+7
+00:00:53,600 --> 00:00:58,600
+actually searched and found many many other people do the same thing almost all of them are you know
+
+8
+00:00:58,600 --> 00:01:03,780
+were techs in the 80s and 90s and so they use screen their whole life it's also the reason that
+
+9
+00:01:03,780 --> 00:01:13,220
+when i like look at something i use more instead of less you know sue me because i was raised to
+
+10
+00:01:13,220 --> 00:01:23,180
+use more so i'm just going to own it uh i want my tmux to act like screen uh i use screen for
+
+11
+00:01:23,180 --> 00:01:29,140
+and if i use uh if i can use the default so can you uh i i don't like do you know what i don't
+
+12
+00:01:29,140 --> 00:01:35,740
+like control B. Don't like it. I actually, here's another secret. I actually saved control B. I use
+
+13
+00:01:35,740 --> 00:01:44,140
+control B for my parent. Yeah. So what? Uh, I use control B for my, for my parent and I use control
+
+14
+00:01:44,140 --> 00:01:48,360
+A for the, the internal T-Mux. I have two Mux, T-Mux is right. That's how I'm doing what I'm doing
+
+15
+00:01:48,360 --> 00:01:53,660
+right here is I actually have a T-Mux that's inside of another T-Mux. Uh, I know you can do
+
+16
+00:01:53,660 --> 00:01:58,780
+that. You can cross those streams just fine. And that's why I do that. In fact, actually,
+
+17
+00:01:58,780 --> 00:02:03,660
+that is a reason you might want to keep the default. So I'm not going to tell you I have
+
+18
+00:02:03,660 --> 00:02:09,840
+a strong opinion about this. This is more of a personal preference. If you want to... So there's
+
+19
+00:02:09,840 --> 00:02:15,980
+arguments both ways, by the way. So for example, the argument goes that you want to use Tmux on
+
+20
+00:02:15,980 --> 00:02:20,460
+your home system. And when you log into a remote system, that's, I don't know, running a Minecraft
+
+21
+00:02:20,460 --> 00:02:24,820
+server or something you want to use screen on that system because tmux isn't installed on that
+
+22
+00:02:24,820 --> 00:02:29,060
+remote system right but screen probably is and you just want to use screen for all the normal reasons
+
+23
+00:02:29,060 --> 00:02:36,340
+just so that you can have it you know up and you know connectable and it doesn't go down when you
+
+24
+00:02:36,340 --> 00:02:39,720
+disconnect and all that all those reasons that you would want to use the terminal multiplexer
+
+25
+00:02:39,720 --> 00:02:49,620
+and if you keep the default mappings for tmux your fingers will know what to do on your own
+
+26
+00:02:49,620 --> 00:02:52,800
+system and then when you get on the remote system you can use screen for over there and they won't
+
+27
+00:02:52,800 --> 00:02:58,280
+uh the every other tmux change that i've made i'm going to confess is out of is out of mnemonic
+
+28
+00:02:58,280 --> 00:03:04,280
+ease so again i'm teaching 10 year olds how to use tmux sometimes and so i've changed that i think
+
+29
+00:03:04,280 --> 00:03:09,380
+that's stupid that they put the percent sign for splits and stuff i i use the bar and the backslash
+
+30
+00:03:09,380 --> 00:03:17,020
+for splitting and i use the dash and the underline for splitting this way and um i i'm going to tell
+
+31
+00:03:17,020 --> 00:03:22,400
+straight up it goes against every argument i've ever made for using the defaults so that they'll
+
+32
+00:03:22,400 --> 00:03:26,020
+be the same when your fingers will just know the right thing to do when you get on another system
+
+33
+00:03:26,020 --> 00:03:33,500
+however when it comes to tmux i'm going to invoke the emacs privilege which is i use tmux every day
+
+34
+00:03:33,500 --> 00:03:42,380
+all day on the same system to me tmux is my emacs if that makes sense okay so to me tmux is my emacs
+
+35
+00:03:42,380 --> 00:04:12,220
+It is my IDE. And as you can see, you see me using it all the time. I'm switching between panes and everything. And so every argument anybody ever makes for setting up their own mnemonic, you know, hotkeys and all the stuff that they love to do with Emacs or VI even or Vim, all of the argument for being able to do that on your own system and be hyperproductive on your Dwarak key bar like Primegian, you know, that kind of stuff kind of dismisses the entire idea that I want to be reliable everywhere and says,
+
+36
+00:04:12,220 --> 00:04:18,060
+i just want to be really efficient on this computer right now and that's how i am with tmux i tmux is
+
+37
+00:04:18,060 --> 00:04:24,160
+my emacs let's put it that way tmux is my emacs that means i feel i feel justified to do some
+
+38
+00:04:24,160 --> 00:04:28,820
+really crazy customizations to the thing and i have god knows i have you're looking at them
+
+39
+00:04:28,820 --> 00:04:35,140
+i mean the stuff at the top and the corner the paint sizes uh all the remappings and everything
+
+40
+00:04:35,140 --> 00:04:40,720
+i'm actually running a tmux inside of tmux uh i have like i have my macro setup that will send
+
+41
+00:04:40,720 --> 00:04:45,800
+keystrokes to a specific pane you know all kinds of stuff that none of it would ever work on a
+
+42
+00:04:45,800 --> 00:04:53,500
+remote system however if i connect to that remote system from here uh it all still works and i'm
+
+43
+00:04:53,500 --> 00:04:57,560
+not familiar with a way to do that in emacs uh can you you guys know if you can run an ssh
+
+44
+00:04:57,560 --> 00:05:04,080
+connection through emacs um to sure i don't mind window can reconfiguration but never remap keys
+
+45
+00:05:04,080 --> 00:05:15,500
+uh oh i yeah i i hear you mac but on that one i'm just gonna i'm just gonna just gonna be a bad
+
+46
+00:05:15,500 --> 00:05:23,240
+person and say i i'm i want my keys because i am so used to using screen i know you caught me
+
+47
+00:05:23,240 --> 00:05:28,980
+you totally caught me but i've been public about it before you can ssh from emex is called tramp
+
+48
+00:05:28,980 --> 00:05:33,800
+mode uh it is okay i had a feeling it was something like that i mean you know it's an operating system
+
+49
+00:05:33,800 --> 00:06:00,640
+So why not? I'm actually using the client. So, yeah. Yeah. So, I mean, to me, my idea of like my replacement for Emacs is to use Tmux, make a new pane, SSH over, you know, cut and paste. You can cut and paste between. I mean, it's it's not too far of an exaggeration to say that, you know, Tmux plus a really configured, well configured Vim is effectively the same thing as Emacs in many ways, because it's, you know, it's got highly customized things.
+
+50
+00:06:00,640 --> 00:06:05,360
+i'm using filters that are my own shell scripts that only exist on my computer the difference is
+
+51
+00:06:05,360 --> 00:06:09,900
+that i can port all of that stuff to any other system anytime i want um and i don't get the
+
+52
+00:06:09,900 --> 00:06:15,580
+sense that that's as easy to do with emacs but i can be wrong i don't use it um the exception
+
+53
+00:06:15,580 --> 00:06:22,620
+proves the rule uh that's probably true yeah um i don't know i mean right now mac i have to use
+
+54
+00:06:22,620 --> 00:06:31,300
+both ctrl b and ctrl a so i'm going to stick with that uh uh to custom writing list code to
+
+55
+00:06:31,300 --> 00:06:38,300
+customize your emacs yeah lots of people love that i i know a lot of people uh that i highly
+
+56
+00:06:38,300 --> 00:06:43,480
+respect that are in that camp that is not me but i know a lot of people who love that
+
+57
+00:06:43,480 --> 00:06:50,940
+so let me just put a thumbtack in this one uh ctrl a i'm going to put a minus
+

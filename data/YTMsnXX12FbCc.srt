@@ -1,0 +1,1132 @@
+1
+00:00:00,800 --> 00:00:05,680
+What does it mean to get going with a Go project and how do you get started and how do you use the
+
+2
+00:00:05,680 --> 00:00:11,520
+new cool things from from git from github the new github command line interface i'm going to go
+
+3
+00:00:11,520 --> 00:00:16,880
+through that but i have to have music so i'm going to put the music on and i'm going to do this in
+
+4
+00:00:16,880 --> 00:00:22,640
+under 25 minutes so just look at by the end of this you'll be all set up with a go project um
+
+5
+00:00:22,640 --> 00:00:29,840
+first things first you need to get yourself a repo i put all of my repos under repos github.com
+
+6
+00:00:30,000 --> 00:00:37,660
+and then I do rwxrob here and then we're going to go through we're not doing kubernetes stuff
+
+7
+00:00:37,660 --> 00:00:49,100
+right now nope so um and then what so then we're going to do we're going to make a repo so we're
+
+8
+00:00:49,100 --> 00:01:03,620
+do GitHub create, do GH create, repo create, sorry, and I'm going to make it, call it Twitch
+
+9
+00:01:03,620 --> 00:01:12,720
+Go. This is going to make a new thing for me, and there we go. So now I can CD into Twitch Go
+
+10
+00:01:12,720 --> 00:01:19,800
+and do a few things. It's on master, you'll notice. So immediately I'm going to make a new
+
+11
+00:01:19,800 --> 00:01:29,300
+branch. We'll call it initial. And so that, by the way, that command branch, it just executes
+
+12
+00:01:29,300 --> 00:01:34,240
+branch instead of doing that. So it's just a git branch. So just in case you're wondering.
+
+13
+00:01:35,140 --> 00:01:40,100
+And after that, we're going to touch a file, MD,
+
+14
+00:01:40,100 --> 00:01:43,160
+and we'll give it a name.
+
+15
+00:01:43,160 --> 00:01:57,700
+We'll call it Go Twitch API in Go using--
+
+16
+00:01:57,700 --> 00:02:01,240
+what do we want to call it--
+
+17
+00:02:01,240 --> 00:02:05,840
+Twitch package module, API package module.
+
+18
+00:02:05,840 --> 00:02:06,740
+This is markdown.
+
+19
+00:02:06,740 --> 00:02:10,800
+There you go.
+
+20
+00:02:10,800 --> 00:02:14,160
+If you want to learn about markdown, here you go.
+
+21
+00:02:14,160 --> 00:02:20,060
+So go to rwx.gg/lang/md.
+
+22
+00:02:20,060 --> 00:02:22,740
+And I suggest learning basic first.
+
+23
+00:02:22,740 --> 00:02:24,260
+And so Twitch API module.
+
+24
+00:02:24,260 --> 00:02:24,920
+Then we're going to do this.
+
+25
+00:02:24,920 --> 00:02:26,180
+I have a thing here.
+
+26
+00:02:26,180 --> 00:02:31,000
+So I'm going to do go badges.
+
+27
+00:02:31,000 --> 00:02:39,480
+And I'm going to give it the URL of the repo, rvx rob twitch-go.
+
+28
+00:02:39,480 --> 00:02:41,340
+So this is a command for the command line.
+
+29
+00:02:41,340 --> 00:02:42,680
+So watch carefully.
+
+30
+00:02:42,680 --> 00:02:45,760
+I'm about to execute this as a command.
+
+31
+00:02:45,760 --> 00:02:49,680
+So bang, bang, it says the current line down here
+
+32
+00:02:49,680 --> 00:02:52,120
+to whatever I say, bash.
+
+33
+00:02:52,120 --> 00:02:55,000
+And it replaces it with the output of that command.
+
+34
+00:02:55,000 --> 00:03:02,160
+That is something I call VIMagic or XGG, VIMagic.
+
+35
+00:03:02,160 --> 00:03:03,060
+You can go read about that.
+
+36
+00:03:03,060 --> 00:03:04,060
+Make sure you understand that.
+
+37
+00:03:04,060 --> 00:03:05,500
+If you don't know that, you don't know VI.
+
+38
+00:03:05,500 --> 00:03:08,260
+And it's the reason you need to learn VI
+
+39
+00:03:08,260 --> 00:03:10,160
+and not a bunch of freaking plug-ins.
+
+40
+00:03:12,360 --> 00:03:26,320
+So we'll just say here the stuff from the Twitch API that I want to use.
+
+41
+00:03:26,320 --> 00:03:30,020
+All right, so then we're going to close that.
+
+42
+00:03:30,020 --> 00:03:37,480
+And next, because it's a package module, and even if it were a command, you kind of want to do this all the time anyway.
+
+43
+00:03:37,480 --> 00:03:41,320
+There's some people who start you out without doing this, but you really should do this every time.
+
+44
+00:03:42,020 --> 00:03:46,240
+Go mod init, github.com, rvx, rob.
+
+45
+00:03:46,240 --> 00:03:47,920
+I mean, even if you don't think you're going to need it,
+
+46
+00:03:47,920 --> 00:03:49,800
+just make a repo for it.
+
+47
+00:03:49,800 --> 00:03:51,260
+It's just easier to start that way
+
+48
+00:03:51,260 --> 00:03:52,820
+and manage your source code,
+
+49
+00:03:52,820 --> 00:03:54,500
+even if it's a small project this way.
+
+50
+00:03:54,500 --> 00:03:58,360
+Just get in the habit of making GitHub repos for stuff
+
+51
+00:03:58,360 --> 00:03:59,780
+or GitLab, whatever you want.
+
+52
+00:03:59,780 --> 00:04:00,780
+If you do GitLab, though,
+
+53
+00:04:00,780 --> 00:04:02,580
+you can't use the GH tool like I did from the command line.
+
+54
+00:04:02,580 --> 00:04:03,600
+You got to do something else.
+
+55
+00:04:03,600 --> 00:04:05,820
+You got to make your own API script, which I did.
+
+56
+00:04:05,820 --> 00:04:08,480
+So, and then what?
+
+57
+00:04:08,480 --> 00:04:10,020
+Twitch-go.
+
+58
+00:04:10,620 --> 00:04:21,180
+So that creates us a go.mod file. And we need to actually make our first file. I call it lib.go.
+
+59
+00:04:21,180 --> 00:04:26,860
+It could be some people will call it twitch.go. If it's a command, it's main.go. If it's a library,
+
+60
+00:04:26,860 --> 00:04:36,060
+I call it lib.go as a convention for myself. So package, twitch. And we're going to put a bunch
+
+61
+00:04:36,060 --> 00:04:46,620
+of things in here eventually. So let's define an interface. Let's actually just start with a struct.
+
+62
+00:04:46,620 --> 00:04:56,940
+We'll start with a private struct for the client. I'm mixing up my C code in my...
+
+63
+00:04:56,940 --> 00:05:05,900
+So I don't know if we need the Twitch.client to be a struct or an interface at this point.
+
+64
+00:05:06,060 --> 00:05:14,520
+that's going to be hard to say private equals lowercase i know uh i'm trying to i'm just i'm
+
+65
+00:05:14,520 --> 00:05:21,920
+contemplating whether to make it lowercase or uppercase um there this book i recently read said
+
+66
+00:05:21,920 --> 00:05:31,040
+to use pass interfaces and return structs so we're going to consider that um but i mean we
+
+67
+00:05:31,040 --> 00:05:35,320
+just need something basic for right now doesn't matter so this is the minimum you need so let's
+
+68
+00:05:35,320 --> 00:05:46,020
+go ahead and add all this stuff. So we're going to add this. This music has to change.
+
+69
+00:05:46,020 --> 00:05:58,620
+All right. All right. So here we go. We've got, what's my status? My skit status. I have
+
+70
+00:05:58,620 --> 00:06:03,940
+new stuff here. I need to commit that. So let's go ahead and commit. And those are all
+
+71
+00:06:03,940 --> 00:06:08,260
+commands by the way they just have alias they're not aliases they're sub command aliases you don't
+
+72
+00:06:08,260 --> 00:06:13,780
+want to use aliases aliases don't work with vi magic so don't use them i made a video about that
+
+73
+00:06:13,780 --> 00:06:19,460
+if you want to see that video vids aliases that'll show you the video about why you shouldn't use
+
+74
+00:06:19,460 --> 00:06:28,660
+aliases um and it's not it's not a popular opinion but i'm telling you just watch it you'll see so add
+
+75
+00:06:30,100 --> 00:06:36,980
+uh initial files no punctuation so we'll go ahead and do that and now i can
+
+76
+00:06:36,980 --> 00:06:47,460
+uh i guess i could branch this again to main and uh branches i have a thing that blocks me from
+
+77
+00:06:47,460 --> 00:06:52,660
+from i have a thing that blocks me from applying the main it's in uh
+
+78
+00:06:54,180 --> 00:07:00,080
+So if you watch, I'll show you if I I'll do another video on this.
+
+79
+00:07:00,080 --> 00:07:01,620
+I think I actually already did.
+
+80
+00:07:01,620 --> 00:07:06,920
+So I have a block that keeps me from committing to Maine because it's such a bad practice.
+
+81
+00:07:06,920 --> 00:07:12,560
+So if I were to try to give push this, it will it will it will swear at me.
+
+82
+00:07:12,560 --> 00:07:14,700
+Yeah.
+
+83
+00:07:14,700 --> 00:07:18,420
+It's probably going to swear at me.
+
+84
+00:07:18,420 --> 00:07:20,200
+Nope, didn't swear at me.
+
+85
+00:07:20,200 --> 00:07:21,280
+You know why?
+
+86
+00:07:21,280 --> 00:07:22,380
+Oh, I got around it.
+
+87
+00:07:22,380 --> 00:07:23,460
+I got around it.
+
+88
+00:07:23,460 --> 00:07:23,840
+Yay.
+
+89
+00:07:24,180 --> 00:07:30,200
+Okay, because, like, watch, if you try to commit to main, it just swears at me.
+
+90
+00:07:30,200 --> 00:07:31,020
+It says don't do that.
+
+91
+00:07:31,020 --> 00:07:33,300
+So that's why I did that.
+
+92
+00:07:33,300 --> 00:07:34,560
+But you should do it anyway.
+
+93
+00:07:34,560 --> 00:07:36,680
+Normally, the way to do that would have been a merge.
+
+94
+00:07:36,680 --> 00:07:41,080
+So now I have to git branch-ls.
+
+95
+00:07:41,080 --> 00:07:47,660
+Yeah, but I don't like that using GitHub for that dependency, personally.
+
+96
+00:07:47,660 --> 00:07:51,920
+That's my take on it.
+
+97
+00:07:51,920 --> 00:07:55,840
+So I'm going to delete the initial branch because I don't need any more.
+
+98
+00:07:55,840 --> 00:08:00,860
+And status, you'll see we're all caught up to date.
+
+99
+00:08:00,860 --> 00:08:04,080
+We don't have any tagging or anything going on yet.
+
+100
+00:08:04,080 --> 00:08:10,640
+Yeah, well, it would have prevented that cheating right there, yeah.
+
+101
+00:08:10,640 --> 00:08:15,580
+Actually, the reason I don't want it is sometimes I want to delete the hook.
+
+102
+00:08:15,580 --> 00:08:18,280
+So here's the pre-commit hook if you want it, by the way.
+
+103
+00:08:18,280 --> 00:08:21,760
+Committing to main is a big no-no.
+
+104
+00:08:21,880 --> 00:08:28,020
+we only have 16 minutes, but, but it's a good topic to talk about. So, um, so here's, here's
+
+105
+00:08:28,020 --> 00:08:34,680
+how you stop it from happening. By the way, if you do get, uh, you can do get hooks pre-commit.
+
+106
+00:08:34,680 --> 00:08:41,760
+If you put that in your, if you, if you put this in your default template, which is,
+
+107
+00:08:41,760 --> 00:08:47,180
+I, uh, how's it going? We're in the middle of a sort of a video here, but we're going for another
+
+108
+00:08:47,180 --> 00:08:58,440
+15 minutes. Git templates, right? So if you put in your Git templates, a hooks file, see this,
+
+109
+00:08:58,440 --> 00:09:03,820
+see where it is? It's in my, this is in my dot files and Git templates hooks pre-commit.
+
+110
+00:09:03,820 --> 00:09:10,400
+Then every repo you make has it. And you saw what it does, right? It says you can't commit to branch,
+
+111
+00:09:10,400 --> 00:09:17,120
+to that branch. And if you have that, then it won't let you, but sometimes I want to delete
+
+112
+00:09:17,120 --> 00:09:21,580
+it because I'm like, ah, this isn't that big a deal. But most of the time I don't, I don't want
+
+113
+00:09:21,580 --> 00:09:28,740
+it to show that. Uh, so I have a command called, um, if you want that git commit hook, by the way,
+
+114
+00:09:28,740 --> 00:09:40,960
+um, let me see if I can get you a copy. Eeks, uh, but my dot files are, uh, here's my dot files.
+
+115
+00:09:40,960 --> 00:09:42,540
+if you want to go through them and see all this stuff
+
+116
+00:09:42,540 --> 00:09:43,380
+so you can follow it.
+
+117
+00:09:43,380 --> 00:09:47,460
+If you don't want the GitCon,
+
+118
+00:09:47,460 --> 00:09:48,620
+I mean, we're fine with the GitCon hook,
+
+119
+00:09:48,620 --> 00:09:50,160
+but for the most part, we're done.
+
+120
+00:09:50,160 --> 00:09:51,320
+We've got our compile done.
+
+121
+00:09:51,320 --> 00:09:53,360
+We can go test and see what's up.
+
+122
+00:09:53,360 --> 00:09:53,940
+There's no tests.
+
+123
+00:09:53,940 --> 00:09:55,060
+We could go install.
+
+124
+00:09:55,060 --> 00:09:56,400
+I always do go install.
+
+125
+00:09:56,400 --> 00:09:58,880
+So, oh, there's another thing to set up in your environment.
+
+126
+00:09:58,880 --> 00:10:02,360
+Okay, so make sure you have the,
+
+127
+00:10:02,360 --> 00:10:06,180
+I personally like to, I have a setup script.
+
+128
+00:10:06,180 --> 00:10:08,600
+So my bash RC, I know it's a little slower to start up,
+
+129
+00:10:08,600 --> 00:10:10,280
+but I like it because of the modularity.
+
+130
+00:10:10,960 --> 00:10:16,640
+uh i could have just you know catted this all together but this makes it nice so if you look
+
+131
+00:10:16,640 --> 00:10:21,920
+you look at what i set up for the go in my it's also a way to test your changes so this is in my
+
+132
+00:10:21,920 --> 00:10:32,480
+dot files if i do um if i go to shell.d and i go to the go stuff golang.sh uh this is the stuff
+
+133
+00:10:32,480 --> 00:10:35,080
+that you definitely, definitely want.
+
+134
+00:10:35,080 --> 00:10:36,000
+All right.
+
+135
+00:10:36,000 --> 00:10:41,840
+So I like having a very precise GoBin directory.
+
+136
+00:10:41,840 --> 00:10:44,700
+And once you have this, you can just do GoI,
+
+137
+00:10:44,700 --> 00:10:48,040
+GoInstall, and it will put it where it needs to go.
+
+138
+00:10:48,040 --> 00:10:50,120
+You could have just done GoPath,
+
+139
+00:10:50,120 --> 00:10:51,080
+and then it would have done,
+
+140
+00:10:51,080 --> 00:10:52,860
+it would have covered GoBin.
+
+141
+00:10:52,860 --> 00:10:56,620
+So if you do GoPath, GoBin is implied.
+
+142
+00:10:56,620 --> 00:10:59,520
+So that's kind of redundant.
+
+143
+00:10:59,520 --> 00:11:00,940
+Actually, I could probably remove that,
+
+144
+00:11:00,940 --> 00:11:02,220
+but I'm going to leave it there anyway.
+
+145
+00:11:02,480 --> 00:11:08,420
+yeah I'm just gonna put it there and that's nice and pretty so but this is
+
+146
+00:11:08,420 --> 00:11:15,740
+important too so this says go use use private stuff here I have manually have
+
+147
+00:11:15,740 --> 00:11:20,180
+to mention dot files whenever you need to use dot files manually have to mention
+
+148
+00:11:20,180 --> 00:11:27,080
+dot files I don't know what that means if you you can if you change the dot
+
+149
+00:11:27,080 --> 00:11:30,500
+files you can just run it if you want to test it I can do like that or source
+
+150
+00:11:30,500 --> 00:11:37,880
+same thing, right? And that tests it. By the way, source is a bash-only thing. Dot is POSIX.
+
+151
+00:11:37,880 --> 00:11:45,740
+So this is what you need. This is in my .files. You can go find it. Here's a copy for you if
+
+152
+00:11:45,740 --> 00:11:50,880
+you want, though. If you want to add that to your own bash-rc, however you want to do your
+
+153
+00:11:50,880 --> 00:11:58,740
+own bash-rc. But this is what gives you this stuff and where to put it. I'm using the
+
+154
+00:11:58,740 --> 00:12:04,240
+the open desktop standard to put .local stuff into .local.
+
+155
+00:12:04,240 --> 00:12:07,020
+It probably should be .local share,
+
+156
+00:12:07,020 --> 00:12:10,500
+but that's usually for other kinds of stuff.
+
+157
+00:12:10,500 --> 00:12:13,920
+.local bin is another thing,
+
+158
+00:12:13,920 --> 00:12:18,180
+but those are all part of the open desktop standard.
+
+159
+00:12:18,180 --> 00:12:23,040
+So it's not good to have stuff in your desktop environment these days.
+
+160
+00:12:23,040 --> 00:12:24,360
+So I don't do that.
+
+161
+00:12:24,360 --> 00:12:25,020
+That's why it's there.
+
+162
+00:12:25,020 --> 00:12:27,280
+And I think that's it.
+
+163
+00:12:27,480 --> 00:12:38,920
+let's go back to there's another project that does the same thing let's see let's
+
+164
+00:12:38,920 --> 00:12:47,420
+go ahead and write this file exists overwrite yes I'm gonna overwrite it
+
+165
+00:12:47,420 --> 00:13:02,620
+okay yeah I live it should be good to go oh where am I twitch.go yeah so oops I
+
+166
+00:13:02,620 --> 00:13:09,260
+got rid of it on accident ah sorry guys I'm spazzing out so let's just do get
+
+167
+00:13:09,260 --> 00:13:14,440
+check out on that file that I just killed there and now we have the one
+
+168
+00:13:14,440 --> 00:13:18,820
+that we started up with which is a nice safety net so you have multiple levels of safety net
+
+169
+00:13:18,820 --> 00:13:23,080
+when you're using git this way it's another video to talk about git but you know you can
+
+170
+00:13:23,080 --> 00:13:26,980
+always check out stuff which is why you should be committing pretty frequently and keeping the
+
+171
+00:13:26,980 --> 00:13:32,820
+commits regular like good for what's there you might be asking well how do you test this so i
+
+172
+00:13:32,820 --> 00:13:39,860
+always test i always immediately create a test and this is how i run all the stuff from the test
+
+173
+00:13:39,860 --> 00:13:50,160
+and i tend to use um stuff that doesn't match and so to do a test uh you just do test and then you
+
+174
+00:13:50,160 --> 00:13:58,280
+follow it by the name so i could do test client uh and then it's always t whoops t testing.t
+
+175
+00:13:58,280 --> 00:14:05,620
+uh and then we're gonna a lot of times just to get it to run i'll t log a call to the thing so
+
+176
+00:14:05,620 --> 00:14:14,780
+So I'll say, I don't know, we could say client equals a new client and then T log to C.
+
+177
+00:14:14,780 --> 00:14:20,580
+And then when I do go test, does it think for VS Code without all the bull?
+
+178
+00:14:20,580 --> 00:14:22,480
+Yeah, it is.
+
+179
+00:14:22,480 --> 00:14:23,020
+It's okay.
+
+180
+00:14:23,020 --> 00:14:25,180
+If you're going to use VS Code, I don't use it.
+
+181
+00:14:25,180 --> 00:14:26,900
+So that passed the test.
+
+182
+00:14:26,900 --> 00:14:30,620
+And if you do go test dash V, it will print out your output.
+
+183
+00:14:30,620 --> 00:14:32,200
+You see there's nothing in there, right?
+
+184
+00:14:32,880 --> 00:14:37,360
+so if i wanted to change that go i could go here we're almost done with this video so
+
+185
+00:14:37,360 --> 00:14:46,880
+client we could say god i don't know user id uh sorry yeah about this user
+
+186
+00:14:46,880 --> 00:14:52,720
+you're supposed to use mix case and go but i hate it
+
+187
+00:14:52,720 --> 00:14:59,680
+so i sometimes do this but you can't do that unless you have control of your own project because it's
+
+188
+00:14:59,680 --> 00:15:08,640
+not the standard the standard for go is mixed case uh so you know whatever make that a string
+
+189
+00:15:08,640 --> 00:15:15,920
+and i mean we're kind of just riffing here at this point wait where's my test
+
+190
+00:15:15,920 --> 00:15:22,080
+snake case too i know i don't they're they're all bad i like
+
+191
+00:15:22,080 --> 00:15:25,520
+the dash what is it kabob case what has a dash in the middle
+
+192
+00:15:29,680 --> 00:15:36,360
+all right so now now what now we have a new client and we can do c dot um actually let's
+
+193
+00:15:36,360 --> 00:15:44,720
+just do that one i'm losing my background what the heck i'm losing my background don't can't
+
+194
+00:15:44,720 --> 00:15:51,800
+lose my background i've got to see the earth yeah there's yeah i i don't know i tell you the truth
+
+195
+00:15:51,800 --> 00:15:58,720
+i usually name myself so small that i don't have to camel case things uh yeah i know
+
+196
+00:15:58,720 --> 00:16:05,860
+it doesn't work anywhere so anyway so let's do our go test dash v again
+
+197
+00:16:05,860 --> 00:16:10,380
+some people ask me why i don't do this from a separate window i often do i'm just doing this
+
+198
+00:16:10,380 --> 00:16:16,300
+for the sake of this a lot of times i'll put the test case over here and i'll do go got which just
+
+199
+00:16:16,300 --> 00:16:24,900
+gott is uh it's just it's just this it clears the screen and then if there's detects a change
+
+200
+00:16:24,900 --> 00:16:29,920
+it runs gott and gott you have to know my whole infrastructure again it's in my dot files
+
+201
+00:16:29,920 --> 00:16:38,640
+uh if you want my dot files you can go get all this but g uh gott is just
+
+202
+00:16:38,640 --> 00:16:45,600
+clear go test right and then it passes on its arguments so when i do got like that
+
+203
+00:16:45,600 --> 00:16:52,480
+a dash v that runs this anytime there's a change to any file so i can do this and i can say
+
+204
+00:16:52,480 --> 00:17:07,040
+uh c dot what is it um uh user as a login equals uh equals something
+
+205
+00:17:09,280 --> 00:17:17,600
+um there we go something so i mean you know and then what we can do like a json version of it so
+
+206
+00:17:17,600 --> 00:17:21,840
+let's do that i always do that i got seven minutes left so another standard thing i do when i
+
+207
+00:17:21,840 --> 00:17:27,040
+initialize a thing is i almost always create a function for it so let's create a function
+
+208
+00:17:27,040 --> 00:17:32,880
+for this this is the methods how you do methods uh and actually it has to it can't be a pointer
+
+209
+00:17:32,880 --> 00:17:41,200
+in this case. I'm implementing the stringer interface, which returns a string. And so,
+
+210
+00:17:41,200 --> 00:17:46,080
+because this is ugly over here, that's really ugly, right? So, you can implement this as JSON.
+
+211
+00:17:46,080 --> 00:17:54,240
+Yeah. So, here we go. So, this is what you can do. You can do
+
+212
+00:17:57,200 --> 00:18:10,160
+the string error equals json dot marshall indent
+
+213
+00:18:10,160 --> 00:18:17,680
+byte actually we need to make a byte
+
+214
+00:18:19,840 --> 00:18:25,860
+Byte equals a byte string.
+
+215
+00:18:25,860 --> 00:18:33,460
+Actually, yeah, I think I'm doing this wrong, but I don't know.
+
+216
+00:18:33,460 --> 00:18:33,940
+We'll see.
+
+217
+00:18:33,940 --> 00:18:42,920
+I'm going to do two spaces there, two spaces there.
+
+218
+00:18:42,920 --> 00:18:48,020
+And actually, we're just checking for the error.
+
+219
+00:18:49,840 --> 00:18:51,580
+We're going to chuck away the error, though.
+
+220
+00:18:51,580 --> 00:18:57,220
+So if there's an error, return an empty string.
+
+221
+00:18:57,220 --> 00:19:05,900
+So if error is not equal to nil, five minutes, return, empty string.
+
+222
+00:19:05,900 --> 00:19:07,560
+Or you can put an error in there or whatever.
+
+223
+00:19:07,560 --> 00:19:09,720
+Just use the formatter.
+
+224
+00:19:09,720 --> 00:19:12,100
+No, no way.
+
+225
+00:19:12,100 --> 00:19:13,300
+Not for this.
+
+226
+00:19:13,300 --> 00:19:16,000
+Because I want it to work for anything.
+
+227
+00:19:16,000 --> 00:19:17,960
+This little hack will work for anything.
+
+228
+00:19:17,960 --> 00:19:19,400
+I have a snippet for this somewhere.
+
+229
+00:19:19,840 --> 00:19:33,280
+but so a string byte. All right, so then there we go, mismatch variables. JSON
+
+230
+00:19:33,280 --> 00:19:42,820
+returns two variables. Marshall indent, I can't remember. I have to look it up
+
+231
+00:19:42,820 --> 00:19:54,340
+probably we'll see s oh it did it enter uh we could do this temporarily
+
+232
+00:19:54,340 --> 00:20:02,100
+print error you should never panic in anything in a library ever
+
+233
+00:20:02,100 --> 00:20:09,620
+it's actual data oh you're right absolutely right
+
+234
+00:20:12,820 --> 00:20:24,240
+Marshall in debt I think I'm doing it backwards yep I'm doing it backwards
+
+235
+00:20:24,240 --> 00:20:34,580
+this is by yeah I can't I'm just doing it for memory so yeah actually you can
+
+236
+00:20:34,580 --> 00:20:38,440
+look that up if you if you hang over it see right here it'll actually tell you
+
+237
+00:20:38,440 --> 00:20:39,720
+what it is.
+
+238
+00:20:39,720 --> 00:20:41,900
+Arsenal and Debt
+
+239
+00:20:41,900 --> 00:20:43,500
+bite error.
+
+240
+00:20:43,500 --> 00:20:50,360
+Arsenal and Debt.
+
+241
+00:20:50,360 --> 00:20:50,980
+I don't remember.
+
+242
+00:20:50,980 --> 00:21:04,720
+Turns to bite in the air.
+
+243
+00:21:04,720 --> 00:21:05,840
+Yeah.
+
+244
+00:21:07,840 --> 00:21:09,080
+I don't remember.
+
+245
+00:21:09,080 --> 00:21:10,760
+I have to go look it up.
+
+246
+00:21:10,760 --> 00:21:12,320
+It's fine.
+
+247
+00:21:12,320 --> 00:21:15,160
+It's for error.
+
+248
+00:21:15,160 --> 00:21:17,300
+Oh, it's doing it.
+
+249
+00:21:17,300 --> 00:21:18,000
+It's just empty.
+
+250
+00:21:18,000 --> 00:21:21,000
+Yeah.
+
+251
+00:21:21,000 --> 00:21:22,640
+Yep, yep, yep, yep.
+
+252
+00:21:22,640 --> 00:21:23,900
+Yep.
+
+253
+00:21:23,900 --> 00:21:26,560
+Yeah, it's doing it.
+
+254
+00:21:26,560 --> 00:21:31,640
+It's doing, I don't know.
+
+255
+00:21:31,640 --> 00:21:37,680
+Interface, prefix indent, martial indent.
+
+256
+00:21:37,840 --> 00:21:45,160
+let's go ahead and get it set us to something in the test I thought we set it to something already
+
+257
+00:21:45,160 --> 00:21:51,540
+I don't know I don't know I'm gonna have to go look at my other one uh that's what I get for
+
+258
+00:21:51,540 --> 00:21:59,460
+doing things live the string client it's it's not I think it's running it though
+
+259
+00:21:59,460 --> 00:22:07,580
+print on I have I mean I've done this so many times but now I just have to go look it it's
+
+260
+00:22:07,580 --> 00:22:14,940
+because of my job. I don't code go every day. Return string byte. I don't think this is actually
+
+261
+00:22:14,940 --> 00:22:27,360
+it. Client. I think this is it, but it doesn't seem to be populating, so why isn't it populating?
+
+262
+00:22:30,840 --> 00:22:37,720
+oh you're right mind's eye good catch good catch so i have to tag this if i'm going to do it this
+
+263
+00:22:37,720 --> 00:22:43,960
+way this is one of the reasons i don't like non what non non public fields by the way so
+
+264
+00:22:43,960 --> 00:22:53,880
+can i just say i use public fields for everything uh so i do
+
+265
+00:22:56,760 --> 00:23:02,520
+there we go so there's your there's the thing the way it's supposed to be good catch mind's eye uh
+
+266
+00:23:02,520 --> 00:23:09,160
+so if you don't if you don't want it to be that way if you want to have it be internal you can but
+
+267
+00:23:09,160 --> 00:23:16,760
+then you have to expose it i think you have to use json it's back tick tags uh and you have to have
+
+268
+00:23:16,760 --> 00:23:25,880
+json uh and then what uh was it name colon user
+
+269
+00:23:25,880 --> 00:23:32,520
+i don't even think it's going to do it because it's still private right yeah
+
+270
+00:23:32,520 --> 00:23:39,400
+yeah i think i don't think it's gonna i think because it's private i don't think it's even
+
+271
+00:23:39,400 --> 00:23:46,120
+going to do it yeah it doesn't it won't export it no you can do that to make it force it into a
+
+272
+00:23:46,120 --> 00:23:52,780
+a lowercase field. So this is something that some people do. Sometimes they'll do this because they
+
+273
+00:23:52,780 --> 00:24:06,300
+want to have a cleaner field, but I don't know, man. I like that. Yeah. So there we go. So name,
+
+274
+00:24:06,300 --> 00:24:12,320
+user login. Whoops. Let's get rid of the name colon. I guess I didn't need that. Oh, another
+
+275
+00:24:12,320 --> 00:24:25,600
+thing if you do this, you probably want, what is it, omit empty. I think that's it. That's like if
+
+276
+00:24:25,600 --> 00:24:31,740
+it's not set and won't print it out. If you don't have that, if you get rid of this, it'll put it
+
+277
+00:24:31,740 --> 00:24:38,000
+anyway. See that? It's not doing it. So we need omit empty in here, but I don't remember where it
+
+278
+00:24:38,000 --> 00:24:51,420
+goes. I think it might be here. Omit. Yeah, I don't remember. Is it inside? Well, this is why
+
+279
+00:24:51,420 --> 00:24:56,760
+I'm making all the mistakes you're going to make, like Mr. Rogers. There you go. Omit empty is all
+
+280
+00:24:56,760 --> 00:25:04,660
+good. So that's good for this video. That's how you get started on a project for Go using the
+
+281
+00:25:04,660 --> 00:25:10,080
+GitHub command line tool. This is a more modern video than the video I previously did on getting
+
+282
+00:25:10,080 --> 00:25:19,000
+started with Go, right? You can look up all those videos here. Start with Go. I'll show you the other
+
+283
+00:25:19,000 --> 00:25:37,020
+but I'll be posting this video today sometime thank you bye oh go no all right so we have a clip there
+

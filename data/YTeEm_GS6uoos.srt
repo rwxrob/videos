@@ -1,0 +1,488 @@
+1
+00:00:00,000 --> 00:00:09,820
+all right now that you know the basic syntax for a web page let's break down the highest level
+
+2
+00:00:09,820 --> 00:00:14,400
+elements and we're going to refer to the specification and we're also going to use
+
+3
+00:00:14,400 --> 00:00:23,800
+VS Code to help us so if you type html5 if you type html you can see you can push the arrow keys
+
+4
+00:00:23,800 --> 00:00:28,400
+up and down and go to html5 and hit enter and it will actually fill out the beginning of a web page
+
+5
+00:00:28,400 --> 00:00:33,740
+for you. We're going to talk about what these are. So the structure of this is documented
+
+6
+00:00:33,740 --> 00:00:44,580
+in the specification, which is, where is it? Here it is. And, you know, this is where we learn
+
+7
+00:00:44,580 --> 00:00:52,500
+about what a doc type is, writing HTML documents. This is, again, the spec, which is another video
+
+8
+00:00:52,500 --> 00:00:58,140
+about why and how to use the spec. And here we go, start tags. We talk about start and dead
+
+9
+00:00:58,140 --> 00:01:03,140
+tags all that but the doc type is important to understand this the doc type is technically not
+
+10
+00:01:03,140 --> 00:01:11,140
+a part of the html it says that hey get ready here comes a document doc type html is the only valid
+
+11
+00:01:11,140 --> 00:01:17,420
+reason to do this you will see lots and lots of pages out there that don't do this that use the
+
+12
+00:01:17,420 --> 00:01:23,540
+old one in fact if you want to write a web crawler to hack a bunch of sites look for all the websites
+
+13
+00:01:23,540 --> 00:01:26,200
+that don't do this, because if they don't do this,
+
+14
+00:01:26,200 --> 00:01:29,080
+the website's more than 20 years out of date at this point,
+
+15
+00:01:29,080 --> 00:01:31,060
+or actually 15, something like that.
+
+16
+00:01:31,060 --> 00:01:35,140
+So make sure you add a doctype HTML to the beginning.
+
+17
+00:01:35,140 --> 00:01:39,540
+The rest of the structure of a document
+
+18
+00:01:39,540 --> 00:01:42,860
+can be summarized pretty simply
+
+19
+00:01:42,860 --> 00:01:48,460
+by dividing the page into two main parts,
+
+20
+00:01:48,460 --> 00:01:52,100
+the body and the head.
+
+21
+00:01:53,540 --> 00:01:58,140
+I'm careful not to say header or heading those all have a very specific meaning in HTML
+
+22
+00:01:58,140 --> 00:02:03,540
+So that stuff is under the HTML syntax
+
+23
+00:02:03,540 --> 00:02:10,680
+Parsing HTML document say no no no no no we don't need to do any of that. Where is it?
+
+24
+00:02:10,680 --> 00:02:14,200
+This might be a place where W3
+
+25
+00:02:14,200 --> 00:02:18,400
+HTML tutorial might be better for you if you want to go through W3 schools
+
+26
+00:02:20,060 --> 00:02:24,560
+I talk at the end of the video about being careful to make sure you don't depend on this entirely.
+
+27
+00:02:24,560 --> 00:02:29,760
+But this will give you the basic structure here, and you can go check it out.
+
+28
+00:02:29,760 --> 00:02:34,580
+This is one of the many places I talk about where you should learn it.
+
+29
+00:02:34,580 --> 00:02:35,700
+Precode Camp's another one.
+
+30
+00:02:35,700 --> 00:02:38,860
+But, you know, find your best resource.
+
+31
+00:02:38,860 --> 00:02:45,640
+But I do recommend that you go to the standard, that you at least know how to go to the standard to look it up.
+
+32
+00:02:45,640 --> 00:02:48,020
+Is this HTML5?
+
+33
+00:02:48,020 --> 00:02:49,480
+Yes, HTML versus XML.
+
+34
+00:02:50,060 --> 00:02:56,780
+common infrastructure um i'm looking for the web page part fetching resources oh wait this is uh
+
+35
+00:02:56,780 --> 00:03:04,540
+i'm missing i'm missing my link where is it um the elements of html there we go that's
+
+36
+00:03:04,540 --> 00:03:10,060
+what i wanted the elements of html so again an element is a key value could be a start and end
+
+37
+00:03:10,060 --> 00:03:15,100
+tag you know it's got the the tags or the things with the angle brackets around them the list
+
+38
+00:03:15,100 --> 00:03:18,620
+that are greater than signs. And then we're here. Here we have the document. So we have the HTML
+
+39
+00:03:18,620 --> 00:03:23,840
+element. We can click on that and then learn about the HTML element. You don't necessarily
+
+40
+00:03:23,840 --> 00:03:29,960
+have to know about the DOM, but before we get too far along, I do want to talk about the DOM.
+
+41
+00:03:29,960 --> 00:03:34,180
+I should have talked about it in the other video, but now is a good time. So what is the DOM? The
+
+42
+00:03:34,180 --> 00:03:40,380
+DOM is the document object model that governs all of this stuff. I did another video on the
+
+43
+00:03:40,380 --> 00:03:44,960
+document web versus the applications web, streaming web, and stuff like that. Make sure you watch
+
+44
+00:03:44,960 --> 00:03:51,880
+that to understand the difference but the document web is the original web and the paradigm for
+
+45
+00:03:51,880 --> 00:03:58,880
+knowledge you know transfer is document as in you know something with a paragraph a section and all
+
+46
+00:03:58,880 --> 00:04:04,340
+that kind of thing and it's really important you understand that because the document object model
+
+47
+00:04:04,340 --> 00:04:11,040
+um which we will not get into too deeply but we're gonna but it does help you understand this
+
+48
+00:04:11,040 --> 00:04:18,300
+the structure of, of a document in general. Um, the idea of it having a heading and, you know,
+
+49
+00:04:18,300 --> 00:04:26,620
+putters and paragraphs and things like that. Um, that is the fundamental, uh, original, uh,
+
+50
+00:04:26,620 --> 00:04:34,940
+original idea behind, um, behind HTML. And so the document object model has, as, has maintained that.
+
+51
+00:04:34,940 --> 00:04:43,840
+Now, the document object model refers to many other things besides, you know, just how the page is outlined.
+
+52
+00:04:43,840 --> 00:04:49,920
+It's come to include things that really don't fall under the category of documents, such as divs.
+
+53
+00:04:49,920 --> 00:05:06,800
+And for that reason, you know, the term document in document-accomplishing models starts to kind of, you know, lose its value when you start looking at using the DOM for JavaScript.
+
+54
+00:05:06,800 --> 00:05:22,840
+The reason I thought about this is because this IDL, this stands for Interface Definition Language, this defines stuff that normally you would see in JavaScript or some other language for manipulating this document object model.
+
+55
+00:05:22,840 --> 00:05:29,300
+So this is the way the thing would be implemented underneath, you know, inside of the web browser or something like that.
+
+56
+00:05:30,200 --> 00:05:44,260
+But so I guess it suffice it to say that you're going to hear about the DOM a lot, about the document object model, about the idea that everything in a particular document has a document object model.
+
+57
+00:05:44,260 --> 00:05:50,540
+So to give you a sense of this, let me actually put something in this document here, and I'll show you what I mean.
+
+58
+00:05:50,540 --> 00:05:55,120
+So when you save this here, let me hit refresh here.
+
+59
+00:05:55,120 --> 00:05:58,520
+Okay, so now we have something we can inspect on it, which we talk about in another video.
+
+60
+00:05:59,180 --> 00:06:07,300
+And you can click on Console here, and you see there's our doc type and our head and our body in HTML, which we'll talk about in a bit.
+
+61
+00:06:07,300 --> 00:06:17,400
+But what I want to show you right now is if you go to the console, this is a little bit of a preview of the JavaScript stuff, which we'll eventually do, but not as a part, this particular part of the boost, which we'll focus on documents.
+
+62
+00:06:17,400 --> 00:06:26,460
+So when you do this, you can say document, and you see that the base of everything in here is a document.
+
+63
+00:06:26,640 --> 00:06:29,360
+So this is where this idea of the DOM comes from.
+
+64
+00:06:29,360 --> 00:06:31,860
+In fact, if you do document location, you can print out.
+
+65
+00:06:31,860 --> 00:06:36,920
+You can see up here, there's the URL of the document.
+
+66
+00:06:36,920 --> 00:06:41,040
+And you can see all the stuff that comes with the document object model.
+
+67
+00:06:41,040 --> 00:06:51,540
+So these are all things that are happening behind the scenes with regard to just this, you know, humble little document page right here.
+
+68
+00:06:52,680 --> 00:06:59,100
+And again, I'm avoiding the temptation to drill down into all of this.
+
+69
+00:06:59,100 --> 00:07:02,360
+Right now, we just care about the elements on the page, head and body.
+
+70
+00:07:02,360 --> 00:07:04,260
+So let's go back and talk about that.
+
+71
+00:07:04,260 --> 00:07:08,440
+So we see, again, doc type HTML is not an element.
+
+72
+00:07:08,440 --> 00:07:12,640
+This is an SGML element, if anything.
+
+73
+00:07:12,640 --> 00:07:15,340
+That's why I put the initial exclamation point.
+
+74
+00:07:15,340 --> 00:07:19,840
+And then we have HTML element with this attribute defining the language.
+
+75
+00:07:20,260 --> 00:07:24,740
+That's not mandated, but, you know, this particular template suggests we do that.
+
+76
+00:07:24,740 --> 00:07:28,980
+We're going to talk about the UTF-8 character sets separately with the meta tag.
+
+77
+00:07:28,980 --> 00:07:33,580
+But here is the head, which has non-printed stuff in it.
+
+78
+00:07:33,580 --> 00:07:38,120
+And then we have the body, which has the stuff that appears on the page.
+
+79
+00:07:38,120 --> 00:07:43,020
+The only place you see stuff in the head is usually in the title, which I talk about separately.
+
+80
+00:07:43,020 --> 00:07:46,680
+And you see how it says document there.
+
+81
+00:07:46,680 --> 00:07:49,060
+So we could change that to be whatever we wanted to.
+
+82
+00:07:50,260 --> 00:07:55,440
+let's go back and just finish reading the specification, uh, summaries for these other
+
+83
+00:07:55,440 --> 00:08:01,240
+element types. So we have, we have HTML, we have a head. Let's read about that. So what is the head
+
+84
+00:08:01,240 --> 00:08:06,800
+head? The first element HTML, it has to be the first by the way. Um, that gives the iframe don't
+
+85
+00:08:06,800 --> 00:08:12,220
+care about that head element start tag can be omitted if the element is empty, uh, or if it's
+
+86
+00:08:12,220 --> 00:08:16,420
+first inside them. So you can actually leave the head element off. And as you saw, that's exactly
+
+87
+00:08:16,420 --> 00:08:21,440
+of what we did uh we could do that and it would be added we didn't in this one but but we could
+
+88
+00:08:21,440 --> 00:08:27,880
+leave it off and be added um let's see it's a global attribute uh it contains attributes that
+
+89
+00:08:27,880 --> 00:08:34,180
+apply to everything uh so here we go so here is the head and we can have the title in there
+
+90
+00:08:34,180 --> 00:08:43,460
+um so let's let's keep going let's go back to the uh the title okay so this is um
+
+91
+00:08:43,460 --> 00:08:50,060
+so the base and the title appear in the head same with link i don't know if we want to talk about
+
+92
+00:08:50,060 --> 00:08:53,920
+and meta we're going to talk about these when we talk about the head element we're going to do a
+
+93
+00:08:53,920 --> 00:08:59,800
+whole thing just on the head element so let's jump forward to the body element um so the the body
+
+94
+00:08:59,800 --> 00:09:10,460
+element um contains uh all the body and that that includes um the stuff that uh well let me show you
+
+95
+00:09:10,460 --> 00:09:12,920
+So you're going to see me doing this a lot, by the way.
+
+96
+00:09:12,920 --> 00:09:17,180
+We're going to be going out to the web page so that I can find it.
+
+97
+00:09:17,180 --> 00:09:17,460
+Here we go.
+
+98
+00:09:17,460 --> 00:09:20,360
+Oh, wait.
+
+99
+00:09:20,360 --> 00:09:20,940
+I was right there.
+
+100
+00:09:20,940 --> 00:09:21,600
+All right.
+
+101
+00:09:21,600 --> 00:09:21,940
+Here we go.
+
+102
+00:09:21,940 --> 00:09:24,020
+So inspect element.
+
+103
+00:09:24,020 --> 00:09:30,900
+And we're going to go to, here you can type document.body.
+
+104
+00:09:30,900 --> 00:09:33,780
+Okay.
+
+105
+00:09:33,780 --> 00:09:34,300
+See that?
+
+106
+00:09:34,300 --> 00:09:35,160
+How it selected it?
+
+107
+00:09:35,160 --> 00:09:38,580
+And now you can see, so I'm using the DOM.
+
+108
+00:09:38,580 --> 00:09:39,360
+I'm using JavaScript.
+
+109
+00:09:39,360 --> 00:09:41,220
+I'm using the DOM from JavaScript to look it up.
+
+110
+00:09:41,220 --> 00:09:44,140
+And you can see now, I can see the attributes from it.
+
+111
+00:09:44,140 --> 00:09:49,040
+We can see that there was a script element injected into the body.
+
+112
+00:09:49,040 --> 00:09:54,740
+This was injected by my dark reader.
+
+113
+00:09:54,740 --> 00:09:58,260
+If I turn my dark reader off, well, I'll go blind, but that stuff will go away.
+
+114
+00:09:58,260 --> 00:10:04,100
+But as you can see, you can actually drill down into the document.object model, the document.body.
+
+115
+00:10:04,100 --> 00:10:08,780
+And you can see the different elements that are in here.
+
+116
+00:10:08,980 --> 00:10:16,780
+so uh and there's code injected by live server that is a comment and so that gets us that gets
+
+117
+00:10:16,780 --> 00:10:23,840
+us down to where we want to be uh which really for right now is what what are the main you know
+
+118
+00:10:23,840 --> 00:10:31,140
+parts of a of a web page we have the doc type you know uh tag at the very top and then we have
+
+119
+00:10:31,140 --> 00:10:38,900
+a head right and then we have a body right and we're going to talk about these these
+
+120
+00:10:38,900 --> 00:10:43,960
+all the other pieces come inside of either a head or a body and we're going to talk about them
+
+121
+00:10:43,960 --> 00:10:51,720
+separately okay so that's it so by now you should know that every web page is broken down into two
+
+122
+00:10:51,720 --> 00:10:56,740
+major parts a head and a body and every modern web page begins with doctyph html
+

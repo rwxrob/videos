@@ -26,7 +26,8 @@ ids=()
 if (( $# )); then
   for a in "$@"; do ids+=("$(norm_id "$a")"); done
 else
-  for f in "$data"/YT*.md; do
+  for f in "$data"/YT*.md "${data%/*}"/shorts/YT*.md; do
+    [[ -f $f ]] || continue
     b=$(basename "$f" .md); ids+=("${b#YT}")
   done
 fi
@@ -46,6 +47,7 @@ for ((i = 0; i < ${#ids[@]}; i += 50)); do
   for id in "${batch[@]}"; do
     n=$((n + 1))
     md=$data/YT$id.md
+    [[ -f $md ]] || md=${data%/*}/shorts/YT$id.md   # Shorts live in shorts/
     prob=()
     item=$(jq --arg i "$id" '.items[] | select(.id == $i)' <<<"$live")
     if [[ -z $item ]]; then echo "MISSING on YouTube: $id"; bad=$((bad + 1)); continue; fi

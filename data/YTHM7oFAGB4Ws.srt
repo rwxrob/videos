@@ -1,0 +1,348 @@
+1
+00:00:00,600 --> 00:00:05,400
+Obi-Wan's out holding me back. He doesn't understand my power.
+
+2
+00:00:05,400 --> 00:00:12,040
+Anakin. Anakin Syndrome. You whiny, whiny Anakin.
+
+3
+00:00:12,040 --> 00:00:22,740
+What is Anakin? Anakin Syndrome is the name that I came up with for really smart people
+
+4
+00:00:24,300 --> 00:00:31,300
+become so full of hubris and confidence in themselves that they end up thinking everything
+
+5
+00:00:31,300 --> 00:00:38,360
+is holding them back and if you're in technology you are probably acquainted with somebody from
+
+6
+00:00:38,360 --> 00:00:45,160
+this it's one thing to be confident and have hubris it's one and and you know and say oh i
+
+7
+00:00:45,160 --> 00:00:49,500
+got new information i was wrong like oh i don't know somebody just asked me why i don't like wsl2
+
+8
+00:00:49,500 --> 00:00:53,660
+because i used to say it was the best thing best linux distribution ever made and now i'm like if
+
+9
+00:00:53,660 --> 00:00:59,060
+you use it you're an idiot speaking to myself who used it for a long time changing your mind
+
+10
+00:00:59,060 --> 00:01:05,500
+is it is not anakin syndrome anakin syndrome is when you get so good at something that you start
+
+11
+00:01:05,500 --> 00:01:09,020
+to think you're better than everybody else and i have talked about this before in another video
+
+12
+00:01:09,020 --> 00:01:14,480
+but i'm going to tell the story again really quickly here's how the story goes um there was
+
+13
+00:01:14,480 --> 00:01:22,600
+a guy who i taught um and he mentored some time ago and he got really good he was kind of small
+
+14
+00:01:22,600 --> 00:01:29,980
+and then he got kind of big and, um, you know, he was, he was good at what he was doing and
+
+15
+00:01:29,980 --> 00:01:34,820
+everything, but then he got so full of himself that he started saying, oh, you know, you don't
+
+16
+00:01:34,820 --> 00:01:39,340
+understand, you're dumb. And then he started thinking he was better than the teacher, um,
+
+17
+00:01:39,340 --> 00:01:48,160
+and become a Sith Lords, right? Only a Sith Lord deals in absolutes, right? And I, I use absolutes
+
+18
+00:01:48,160 --> 00:01:56,600
+all the time but still um you know the idea of anakin syndrome is that um by the way that whole
+
+19
+00:01:56,600 --> 00:02:00,280
+sith lord thing is bullshit it's total bullshit sometimes there are things that are absolute one
+
+20
+00:02:00,280 --> 00:02:06,440
+plus one equals two it's an absolute i'm not a sith lord i'm a kindergarten kid who knows how
+
+21
+00:02:06,440 --> 00:02:12,860
+to do math so that's george lucas just being an idiot it's totally stupid we're not going to go
+
+22
+00:02:12,860 --> 00:02:19,020
+there okay um there are absolutes in the world there absolutely are absolutes in the world um
+
+23
+00:02:19,020 --> 00:02:24,100
+there is one best way to do many many things that's actually a very important principle that
+
+24
+00:02:24,100 --> 00:02:28,980
+we'll talk about in another video so anyway this guy thought he knew everything and i take him
+
+25
+00:02:28,980 --> 00:02:35,400
+aside and say hey um you got to stop countering me in the classroom it's not okay even if you
+
+26
+00:02:35,400 --> 00:02:39,420
+disagree we can talk about it outside the classroom and he's like well okay whatever
+
+27
+00:02:39,420 --> 00:02:44,340
+you know and he you could tell that he just felt out of you know he felt like he knew more than
+
+28
+00:02:44,340 --> 00:02:51,860
+everybody and and then he started posting you know lessons as his own uh and claiming you know
+
+29
+00:02:51,860 --> 00:02:56,840
+basically having everybody tell him how cool he was and awesome i'm like dude okay that's fine to
+
+30
+00:02:56,840 --> 00:03:00,680
+do that but you you know you should give credit where credit is due and i'm not asking for credit
+
+31
+00:03:00,680 --> 00:03:06,400
+i'm saying that you should not be pumping up perception that you're better and then it kind
+
+32
+00:03:06,400 --> 00:03:11,800
+of dawned on me that he didn't even realize that it was happening. And that is going to lead us to
+
+33
+00:03:11,800 --> 00:03:17,580
+the other part of this. Anakin syndrome really is something called the Dunning-Kruger effect.
+
+34
+00:03:17,580 --> 00:03:24,060
+So let's go ahead and do research for this. This is something we can actually search for.
+
+35
+00:03:24,060 --> 00:03:32,140
+What is the Dunning-Kruger effect? All right, I'm going to go to search on the internet.
+
+36
+00:03:33,300 --> 00:03:40,720
+The Dunning-Kruger effect is a cognitive bias in which people are with limited competence in a particular domain overestimate their abilities.
+
+37
+00:03:40,720 --> 00:03:45,360
+It was first described by Justin Kruger and David Dunning in 1999.
+
+38
+00:03:45,360 --> 00:03:55,580
+Some researchers also include the opposite effect for high performers, their tendency to underestimate their skills, which we also talked about earlier.
+
+39
+00:03:55,580 --> 00:03:57,800
+That is imposter syndrome.
+
+40
+00:03:58,280 --> 00:04:06,140
+So Dunning-Kruger is, you know, when you think you are better than you are and you don't know that.
+
+41
+00:04:06,140 --> 00:04:17,420
+In fact, if you want a visual, a mnemonic device to latch on to, I never forget the scene where Anakin doesn't have legs.
+
+42
+00:04:17,420 --> 00:04:25,120
+I mean, you know, and he's like burning and he's, you know, oh, sorry, spoiler alert.
+
+43
+00:04:25,720 --> 00:04:30,540
+And Obi-Wan is standing above him.
+
+44
+00:04:30,540 --> 00:04:32,480
+He's like, I hate you.
+
+45
+00:04:32,480 --> 00:04:34,300
+Anakin's like, I hate you.
+
+46
+00:04:34,300 --> 00:04:37,400
+And Obi-Wan's like, I loved you, Anakin.
+
+47
+00:04:37,400 --> 00:04:39,260
+Another horrible, horrible writing.
+
+48
+00:04:39,260 --> 00:04:42,120
+But still, he's like, I loved you.
+
+49
+00:04:42,120 --> 00:04:43,840
+I treated you like a son, Anakin.
+
+50
+00:04:43,840 --> 00:04:45,300
+And he's like, I hate you.
+
+51
+00:04:45,300 --> 00:04:47,120
+Well, you know what that is?
+
+52
+00:04:47,120 --> 00:04:51,240
+That's what happens when Anakin syndrome fails.
+
+53
+00:04:51,240 --> 00:04:53,280
+It's the end result of Anakin syndrome.
+
+54
+00:04:53,480 --> 00:05:01,060
+and and by the way this scene right before that is very very instructive so anakin is there he
+
+55
+00:05:01,060 --> 00:05:06,260
+thinks he is all that man he's full of anakin syndrome he's got dunning-kruger effect he thinks
+
+56
+00:05:06,260 --> 00:05:11,980
+that he's better than everything else he thinks he's better than his leader his master and it's
+
+57
+00:05:11,980 --> 00:05:17,660
+it goes beyond arrogance right and obi-wan's like anakin i have the high ground i mean come on i
+
+58
+00:05:17,660 --> 00:05:23,340
+taught you better than that i got the high ground he goes don't do it anakin just don't do it
+
+59
+00:05:23,340 --> 00:05:28,000
+just just you know put your sword your lightsaber down and just call it a day
+
+60
+00:05:28,000 --> 00:05:38,500
+nope nope not Anakin full of Dunning-Kruger effect he tries to show that he's better than
+
+61
+00:05:38,500 --> 00:05:43,800
+his master and he actually was better his master a lot of things but when it come down to practical
+
+62
+00:05:43,800 --> 00:05:51,580
+wisdom a lot of times his master in that case is like cut his legs off and frankly sometimes the
+
+63
+00:05:51,580 --> 00:05:56,100
+only way if you're an educator sometimes the only way you can deal with somebody who's really really
+
+64
+00:05:56,100 --> 00:06:03,060
+good who hasn't done that is cut their legs off i'm not metaphorically speaking because they just
+
+65
+00:06:03,060 --> 00:06:08,260
+will not get it and by the way hopefully when you cut their legs off you know eventually they come
+
+66
+00:06:08,260 --> 00:06:13,880
+around and like you were right about me you were right about me luke when i beheaded all of those
+
+67
+00:06:13,880 --> 00:06:20,720
+younglings and now i am saved through the grace of the force yeah if you can tell i don't like
+
+68
+00:06:20,720 --> 00:06:30,140
+Star Wars at all but it serves as a good mnemonic device for this opposite of imposter syndrome oh
+
+69
+00:06:30,140 --> 00:06:38,120
+I can't do anything I suck like I can do anything you can't stop me it's a bad thing it's you brisk
+
+70
+00:06:38,120 --> 00:06:46,420
+out of control and it is all over it is all over just avoid it do the best you can to try to help
+
+71
+00:06:46,420 --> 00:06:50,880
+yourself avoid it and by the way how can you protect yourself from dunning kruger effect
+
+72
+00:06:50,880 --> 00:06:58,980
+mostly you need accountability partners in your circle it could be your wife who's ripping you
+
+73
+00:06:58,980 --> 00:07:04,060
+down all the time and telling you that you're they support you but they also don't lie to you
+
+74
+00:07:04,060 --> 00:07:08,020
+right we're not great it's great if you have a spouse that's that way but it doesn't necessarily
+
+75
+00:07:08,020 --> 00:07:13,180
+have to be a spouse it can be it can be a recruiter it can be your mentor it can be somebody who's
+
+76
+00:07:13,180 --> 00:07:18,200
+in the industry um bottom line it just means that you need to listen to them and if you
+
+77
+00:07:18,200 --> 00:07:23,300
+for some reason don't think that your current mentor knows what they're talking about then
+
+78
+00:07:23,300 --> 00:07:29,460
+seek another opinion you know go go and ultimately you are still in control but but i think the
+
+79
+00:07:29,460 --> 00:07:36,160
+biggest thing to own here is that you accept that you are going to have cognitive biases
+
+80
+00:07:36,160 --> 00:07:40,420
+you just are there's no way any human can avoid them
+
+81
+00:07:40,420 --> 00:07:44,100
+unfortunately there are some humans who deny
+
+82
+00:07:44,100 --> 00:07:47,820
+that they have cognitive biases and I think what I'm encouraging
+
+83
+00:07:47,820 --> 00:07:52,060
+myself and everyone to do here is to accept the fact
+
+84
+00:07:52,060 --> 00:07:55,540
+and reevaluate the fact that we have unknown cognitive biases
+
+85
+00:07:55,540 --> 00:07:59,520
+all the time and one of the biggest ones is Dunning-Kruger
+
+86
+00:07:59,520 --> 00:08:01,960
+especially among technologists
+
+87
+00:08:01,960 --> 00:08:03,780
+yeah
+

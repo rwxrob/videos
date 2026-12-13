@@ -1,0 +1,716 @@
+1
+00:00:00,000 --> 00:00:09,300
+which YAML Go package, module, library should you use?
+
+2
+00:00:09,300 --> 00:00:11,660
+I got this question yesterday.
+
+3
+00:00:11,660 --> 00:00:15,320
+Somebody said, why are you using, and I quote,
+
+4
+00:00:15,320 --> 00:00:25,960
+the out-of-date YAML v3 instead of using the Kubernetes YAML parser?
+
+5
+00:00:25,960 --> 00:00:29,460
+So this video, hopefully it will be short,
+
+6
+00:00:29,660 --> 00:00:35,100
+but i'm going to answer the question the reason i'm going to use i use yaml v3 is because it's
+
+7
+00:00:35,100 --> 00:00:42,380
+the most modern it's the most well-established and it has the least amount of drama and that
+
+8
+00:00:42,380 --> 00:00:48,700
+last one is kind of an interesting one uh because the drama actually exists between the kubernetes
+
+9
+00:00:48,700 --> 00:00:58,860
+project and the yaml project so let's go into that so here i have the different code bases
+
+10
+00:00:58,860 --> 00:01:06,180
+So right off the bat, you'll see the github.com slash go dash yaml, which by the way, this is not
+
+11
+00:01:06,180 --> 00:01:16,340
+the name of the package. The package name is go pkg.in slash yaml.v3, which uses the original
+
+12
+00:01:16,340 --> 00:01:25,220
+method of distinguishing between different versions of packages and modules in Go before
+
+13
+00:01:25,220 --> 00:01:30,900
+modules were a thing so that's why it's there and but the but the definitive location for the source
+
+14
+00:01:30,900 --> 00:01:37,940
+is go yaml slash yaml that's what we're looking at here uh when you look at the tag here um
+
+15
+00:01:37,940 --> 00:01:45,460
+whoops let's go in here now you'll see okay so this is using you see how the branch is v3
+
+16
+00:01:45,460 --> 00:01:50,980
+this is using the branching method of distinction that is recognized by go
+
+17
+00:01:52,340 --> 00:01:59,860
+go modules are very hard to understand for a lot of beginners uh and veterans alike but this gives
+
+18
+00:01:59,860 --> 00:02:09,860
+us kind of a place to look uh for for that um so what are we looking at we're looking at the source
+
+19
+00:02:09,860 --> 00:02:16,020
+code for yaml v3 uh the animal package enables go programs to comfortably encode and decode yaml
+
+20
+00:02:16,020 --> 00:02:24,980
+values it was originally developed by canonical and then picked up and for that reason you will
+
+21
+00:02:24,980 --> 00:02:33,700
+see a lot of weirdness in here and that is for a different video i've done my own there's rwx rob
+
+22
+00:02:33,700 --> 00:02:39,540
+slash yaml library to deal with other stuff here i'll make a separate video on that make sure you
+
+23
+00:02:39,540 --> 00:02:45,680
+watched that video. But while I was working on that, I was asked why I wasn't using the other
+
+24
+00:02:45,680 --> 00:02:52,480
+one. So in window three over here on Kubernetes, we have the source code for github.com slash
+
+25
+00:02:52,480 --> 00:03:00,820
+kubernetes dash sigs slash thanks for the follow slash yaml. And the first thing you might notice
+
+26
+00:03:00,820 --> 00:03:12,400
+just coming into this thing is that you have a go yaml.v3 and a go yaml.v2 like well what is up with
+
+27
+00:03:12,400 --> 00:03:20,340
+that and if you open up the readme you'll see what's up um yaml marshalling and marshalling
+
+28
+00:03:20,340 --> 00:03:27,120
+support for go here's the build status blah blah blah this is a wrapper this is very important
+
+29
+00:03:27,120 --> 00:03:34,380
+information. This Kubernetes project, which is called Kubernetes SIGS, this is a sub-project,
+
+30
+00:03:34,380 --> 00:03:40,900
+a special instance group for Kubernetes, that focuses on this particular thing, parsing YAML
+
+31
+00:03:40,900 --> 00:03:46,900
+reliably for Kubernetes. This says, and as it says in the introduction, this is a wrapper around
+
+32
+00:03:46,900 --> 00:03:53,960
+go-yaml, YAML designed to enable a, quote, better way of handling YAML when marshalling to and from
+
+33
+00:03:53,960 --> 00:04:03,360
+structs. That statement about it being a better way is the reason that there is drama between the
+
+34
+00:04:03,360 --> 00:04:09,080
+Kubernetes project and the YAML project. And we'll get to that. So in short, this library first
+
+35
+00:04:09,080 --> 00:04:14,260
+converts YAML to JSON using GoYAML and then uses JSON-Marshall and non-Marshall to convert it.
+
+36
+00:04:14,260 --> 00:04:24,340
+okay so this there's a lot of problems with this because this introduction this this is extremely
+
+37
+00:04:24,340 --> 00:04:29,780
+confusing my friends and in fact it took me quite a while to undo it when i went to the website and
+
+38
+00:04:29,780 --> 00:04:37,940
+let's do that now when i went to the website where you get hub github github github all right let's
+
+39
+00:04:37,940 --> 00:04:44,260
+do this uh github.com slash could was it sigs something
+
+40
+00:04:44,260 --> 00:04:54,420
+kubernetes sigs okay kubernetes sigs there it is when i when you first go out to the website for
+
+41
+00:04:54,420 --> 00:05:01,140
+this project you'll immediately notice that it is forked from god's yaml which is by the way
+
+42
+00:05:01,700 --> 00:05:12,900
+a really awesome package but it is not a base yaml parser this thing has a dependency itself
+
+43
+00:05:12,900 --> 00:05:20,820
+on the underlying yaml v3 and and this is kind of hard for beginners to figure out how to navigate
+
+44
+00:05:20,820 --> 00:05:29,140
+it if i were to draw a map which i'm not but if i were i tell you what let's do let's do it let's
+
+45
+00:05:29,140 --> 00:05:35,700
+air draw well air draw it okay so so over here you have the kubernetes project right and over here
+
+46
+00:05:35,700 --> 00:05:42,180
+you have well sort of way up here you have the yaml v3 project which is an extension of the yaml
+
+47
+00:05:42,180 --> 00:05:48,500
+v2 project which originally came from canonical okay and then after that you have the gods project
+
+48
+00:05:48,500 --> 00:05:53,060
+the one the one that you just saw that it was forked from and this is extremely misleading
+
+49
+00:05:53,620 --> 00:06:01,940
+if you're looking at the kubernetes project you're like oh this project is a fork of gods
+
+50
+00:06:01,940 --> 00:06:07,300
+slash yaml that is actually true it's also consistent with the introduction
+
+51
+00:06:07,300 --> 00:06:13,780
+which is extremely hard to understand because let's read it again this is wrong
+
+52
+00:06:15,860 --> 00:06:24,820
+okay um this introduction here it is this is okay i i take it back i take it back here it
+
+53
+00:06:24,820 --> 00:06:34,820
+is right here kubernetes yaml is a permanent fork of the god's yaml project which is an encapsulation
+
+54
+00:06:34,820 --> 00:06:40,500
+around this project so what is unclear in fact this just confused me while making this video
+
+55
+00:06:40,500 --> 00:06:48,580
+even now is like what the hell is this thing what the hell am i looking at kubernetes sigs yaml
+
+56
+00:06:48,580 --> 00:06:54,900
+should i use it number one is the first question but before i even ask that answer that question
+
+57
+00:06:54,900 --> 00:07:01,940
+i have to know what the hell it is well i'll tell you what it's not kubernetes-yaml is not
+
+58
+00:07:01,940 --> 00:07:08,020
+an original project as it says right there kubernetes-yaml is a permanent
+
+59
+00:07:08,020 --> 00:07:15,220
+fork that by the way is not very well maintained it has not been kept up to date i happen to know
+
+60
+00:07:15,220 --> 00:07:24,740
+and it is a fork of a project that was designed if you can go look at it to wrap
+
+61
+00:07:24,740 --> 00:07:34,980
+the actual yaml project this is so important right here all right so it is wrapping the official
+
+62
+00:07:34,980 --> 00:07:40,020
+yaml parser which is yaml v3 the one that i have been using and then i have been modifying and not
+
+63
+00:07:40,020 --> 00:07:46,100
+modifying but you know adding helpers for so so let me just i have to come back to this because
+
+64
+00:07:46,100 --> 00:07:54,580
+the statement was rather in my face the other day and they said and i and again i quote why are you
+
+65
+00:07:54,580 --> 00:08:07,040
+using an outdated YAML module for your helper. And as you can see now, I am not. I am using
+
+66
+00:08:07,040 --> 00:08:16,100
+the standard YAML package and module from which these others have diverted or that they have
+
+67
+00:08:16,100 --> 00:08:24,460
+wrapped. In fact, to use the exact language of the package, this is a wrapper around YAML
+
+68
+00:08:24,460 --> 00:08:30,780
+v3 designed to enable a better way of handling yaml when marshalling to and from structs
+
+69
+00:08:30,780 --> 00:08:37,420
+most importantly allowing the use of the json tags so you don't have to have yaml and json tags and
+
+70
+00:08:37,420 --> 00:08:45,740
+that is kind of convenient but it is a wrapper it is an extension of what i agree that they would
+
+71
+00:08:45,740 --> 00:08:51,820
+probably agree is the standard which is go dash yaml yaml in other words go pkg
+
+72
+00:08:53,580 --> 00:08:59,660
+here's how you do the import uh so here the one from canonical okay which is by the way and it's
+
+73
+00:08:59,660 --> 00:09:05,580
+not even original it's an extension uh it's a it's an implement a go implementation of a c
+
+74
+00:09:05,580 --> 00:09:11,420
+library that was generated that is a lot of history but but i think the important part
+
+75
+00:09:11,420 --> 00:09:16,700
+for the takeaway from this here we are looking at the at the super kubernetes one again is that the
+
+76
+00:09:16,700 --> 00:09:27,740
+standard that is used for kubernetes is a fork of a wrapper for the actual yaml module this standard
+
+77
+00:09:27,740 --> 00:09:33,420
+module so i want to just i'm going to say it again i can't get tired of saying this
+
+78
+00:09:33,420 --> 00:09:42,860
+the kubernetes project has decided to use a module that is two dependencies away from the standard
+
+79
+00:09:42,860 --> 00:09:51,500
+and on top of that add a third problem divergence by not maintaining its vendor copy of it and by
+
+80
+00:09:51,500 --> 00:09:58,140
+the way since we're on the topic of vendors do you notice something interesting here again this is the
+
+81
+00:09:58,140 --> 00:10:05,580
+kubernetes version let's let's look at some other problems with it the first look at this 1.12
+
+82
+00:10:07,420 --> 00:10:15,180
+right 1.12 and if you were looking at this you'd be like does this even use go yaml
+
+83
+00:10:15,180 --> 00:10:22,060
+you're like well not according to the requirement here you know why because they
+
+84
+00:10:22,060 --> 00:10:29,340
+vendored it incorrectly that's not fair they've entered it in a way that you would do in 1.12
+
+85
+00:10:30,140 --> 00:10:37,580
+they did not have a vendor directory right in 2024 if you are not doing go mod vendor to
+
+86
+00:10:37,580 --> 00:10:45,100
+vendor your stuff you're doing it wrong go mod vendor creates what is now become a standard
+
+87
+00:10:45,100 --> 00:10:52,300
+the standard being thou shalt put all your vendor stuff in the vendor directory all the go tooling
+
+88
+00:10:52,300 --> 00:10:59,820
+notices this and it's now no longer it's no longer a thing so so you would have no way to know
+
+89
+00:11:00,140 --> 00:11:04,320
+that GoYAML v3 and v2 are actually being vendored,
+
+90
+00:11:04,320 --> 00:11:06,140
+vendoring being the inclusion of something.
+
+91
+00:11:06,140 --> 00:11:08,280
+And there they are.
+
+92
+00:11:08,280 --> 00:11:09,300
+They are included.
+
+93
+00:11:09,300 --> 00:11:10,100
+They are vendored.
+
+94
+00:11:10,100 --> 00:11:16,420
+And, you know, they're not even doing it in a standard way.
+
+95
+00:11:16,420 --> 00:11:20,520
+So, you know, if there's one thing you can conclude here,
+
+96
+00:11:20,520 --> 00:11:23,900
+the Kubernetes project is way, way behind.
+
+97
+00:11:23,900 --> 00:11:26,520
+And they have no intention of keeping up.
+
+98
+00:11:26,520 --> 00:11:28,260
+And that leads into the drama.
+
+99
+00:11:29,240 --> 00:11:32,160
+And I don't know all the details.
+
+100
+00:11:32,160 --> 00:11:35,240
+I honestly can't even remember where I read it.
+
+101
+00:11:35,240 --> 00:11:36,780
+So I'm just telling you that straight up.
+
+102
+00:11:36,780 --> 00:11:41,740
+But as I remember, and this was a long time ago,
+
+103
+00:11:41,740 --> 00:11:45,520
+as I remember, the Kubernetes project had,
+
+104
+00:11:45,520 --> 00:11:49,800
+there was a breaking change made by the YAML team
+
+105
+00:11:49,800 --> 00:11:54,960
+in a non-breaking version of YAML.
+
+106
+00:11:54,960 --> 00:11:55,920
+I think it was V2.
+
+107
+00:11:57,100 --> 00:11:59,780
+And they changed the number of spaces in the indentation.
+
+108
+00:11:59,780 --> 00:12:00,740
+I believe that was it.
+
+109
+00:12:00,740 --> 00:12:02,220
+And it broke.
+
+110
+00:12:02,220 --> 00:12:04,820
+It actually broke the Kubernetes project.
+
+111
+00:12:04,820 --> 00:12:07,420
+And they got mad.
+
+112
+00:12:07,420 --> 00:12:10,300
+And you can probably find the issue out there.
+
+113
+00:12:10,300 --> 00:12:14,380
+And they went ahead and they redid it.
+
+114
+00:12:14,380 --> 00:12:15,100
+They brought it.
+
+115
+00:12:15,100 --> 00:12:17,760
+They actually reverted the change.
+
+116
+00:12:17,760 --> 00:12:19,280
+It's very rare that they did that.
+
+117
+00:12:19,280 --> 00:12:22,080
+And I don't know what they did with the version numbers or something like that.
+
+118
+00:12:22,080 --> 00:12:25,380
+But as far as I know, and again, don't quote me on this.
+
+119
+00:12:25,820 --> 00:12:28,920
+I believe that was the source of the drama
+
+120
+00:12:28,920 --> 00:12:32,780
+that caused things like this to be written
+
+121
+00:12:32,780 --> 00:12:35,280
+in the readme of the Kubernetes YAML project,
+
+122
+00:12:35,280 --> 00:12:41,280
+the decision to permanently fork this other project,
+
+123
+00:12:41,280 --> 00:12:44,000
+which, you know, it's kind of interesting.
+
+124
+00:12:44,000 --> 00:12:47,000
+It didn't just permanently fork this project.
+
+125
+00:12:47,000 --> 00:12:51,420
+It also permanently forked GoYAML v3 and GoYAML v2.
+
+126
+00:12:51,420 --> 00:12:53,860
+So think about that for a second.
+
+127
+00:12:54,100 --> 00:12:58,720
+you don't even know what is so it's you would never know that you would have to really really
+
+128
+00:12:58,720 --> 00:13:04,400
+dig to understand what is actually going on in this kubernetes project with regard to yaml
+
+129
+00:13:04,400 --> 00:13:08,760
+because you're like down here i'll say what's up with this go yaml thing you know this is a
+
+130
+00:13:08,760 --> 00:13:12,680
+permanent fork of this but that means it must be also a permanent fork of this right and you would
+
+131
+00:13:12,680 --> 00:13:17,080
+there is no mention of that but by finding it by looking at it over here and then looking at the
+
+132
+00:13:17,080 --> 00:13:22,680
+build scripts you can figure out that that's what they're doing they're building from a not this
+
+133
+00:13:22,680 --> 00:13:28,320
+isn't in a submodule either this isn't a git submodule this is just a random directory that's
+
+134
+00:13:28,320 --> 00:13:35,080
+been copied that contains all of the source at some random point in time which shall not be known
+
+135
+00:13:35,080 --> 00:13:44,580
+we do not know what time when which version this is we have no idea there we go this package is a
+
+136
+00:13:44,580 --> 00:13:49,040
+fork of the go yammer is intended solely for consumption by kubernetes in this work we plan
+
+137
+00:13:49,040 --> 00:13:51,000
+to support only critical changes required
+
+138
+00:13:51,000 --> 00:13:52,800
+for Kubernetes, such as small bug fixes and
+
+139
+00:13:52,800 --> 00:13:54,920
+regressions. Larger
+
+140
+00:13:54,920 --> 00:13:56,700
+general purpose feature requests should be made
+
+141
+00:13:56,700 --> 00:13:59,020
+upstream to the GoYaml project. We will reject
+
+142
+00:13:59,020 --> 00:14:00,780
+any such changes for this fork unless we are
+
+143
+00:14:00,780 --> 00:14:01,660
+pulling them from upstream.
+
+144
+00:14:01,660 --> 00:14:04,840
+Now, let's come back
+
+145
+00:14:04,840 --> 00:14:06,660
+to the question, I'm sorry,
+
+146
+00:14:06,660 --> 00:14:08,840
+the statement that was made at me
+
+147
+00:14:08,840 --> 00:14:10,640
+while I was doing my thing.
+
+148
+00:14:10,640 --> 00:14:12,260
+The statement was,
+
+149
+00:14:12,260 --> 00:14:15,120
+why would you use the out-of-date
+
+150
+00:14:15,120 --> 00:14:16,940
+non-Kubernetes version when there's
+
+151
+00:14:16,940 --> 00:14:18,440
+a much more recent version
+
+152
+00:14:18,440 --> 00:14:27,000
+does this look recent to you the only time anybody would even make that statement would be if they
+
+153
+00:14:27,000 --> 00:14:33,540
+had not read the readmes from this package so yeah i'm a little bit ranty there because right
+
+154
+00:14:33,540 --> 00:14:38,940
+there it tells you the very reason i would never look at this thing ever and neither should you
+
+155
+00:14:38,940 --> 00:14:47,300
+this package this random copied code from the project that had we don't even know what version
+
+156
+00:14:47,300 --> 00:14:52,740
+it is is based on the fork 3.0.1 which i guarantee you is no longer accurate
+
+157
+00:14:52,740 --> 00:14:59,460
+and they have only been making individual bug fixes and regressions which you cannot know
+
+158
+00:14:59,460 --> 00:15:05,940
+without looking it up in the commit history of this project that means that they have decided
+
+159
+00:15:05,940 --> 00:15:11,540
+to fork for whatever reason because they do not want to deal with the changes of the other project
+
+160
+00:15:11,540 --> 00:15:20,500
+and that is their prerogative but why on earth would i ever build a dependency on a project that
+
+161
+00:15:20,500 --> 00:15:30,100
+has decided willfully to fork the standard project for yaml and also say we have no intention of
+
+162
+00:15:30,100 --> 00:15:35,140
+ever updating except for the changes we want why would i ever want to use that in any project that
+
+163
+00:15:35,140 --> 00:15:41,540
+ibuild that ever uses yaml unless i agreed with the kubernetes team that the yaml team doesn't
+
+164
+00:15:41,540 --> 00:15:46,660
+know what they're doing because that's the implied statement here the implied statement is we don't
+
+165
+00:15:46,660 --> 00:15:51,460
+like the yaml project so we're going to fork it and go we're going to you know fork you
+
+166
+00:15:51,460 --> 00:16:01,140
+we're going to go do our own thing so the answer to why i am using the standard yaml project is
+
+167
+00:16:01,140 --> 00:16:08,100
+because i want my code to be standard i want it to have upstream changes to the official yaml v3
+
+168
+00:16:08,100 --> 00:16:14,340
+project which is overwhelmingly used as a dependency in every project on the planet
+
+169
+00:16:14,340 --> 00:16:20,100
+besides kubernetes and i'm going to take this moment to say what i have said many times
+
+170
+00:16:20,100 --> 00:16:27,940
+kubernetes code is it is the worst code i have ever seen for any major project and go
+
+171
+00:16:29,460 --> 00:16:39,060
+sorry do not look at kubernetes as a way to write go it is one of the worst projects ever you want a
+
+172
+00:16:39,060 --> 00:16:45,460
+lot of good projects ask me i'll tell you there's kind there's uh argocd is a phenomenal project
+
+173
+00:16:45,460 --> 00:16:52,660
+there is a go releaser there are so many awesome awesome go projects to learn how to write go code
+
+174
+00:16:52,660 --> 00:17:00,260
+well the kubernetes code base is not it in fact run screaming from the kubernetes code base it is
+
+175
+00:17:00,260 --> 00:17:05,380
+horrible it's one of the most horrible go code bases i've ever seen in my entire life
+
+176
+00:17:05,380 --> 00:17:10,980
+so for the go project for the for the kubernetes project to say oh we know better than the yaml
+
+177
+00:17:10,980 --> 00:17:16,420
+project well i don't trust them at all they've already destroyed their reputation just by the
+
+178
+00:17:16,420 --> 00:17:21,460
+code they released it's absolute and and i can't believe the whole world is dependent on it honestly
+
+179
+00:17:21,460 --> 00:17:27,880
+of God. I really can't. That's probably a good place for me to stop. Talk to you later.
+

@@ -1,0 +1,1064 @@
+1
+00:00:00,000 --> 00:00:09,460
+All right, I had to make a video about this. This is so cool. So there have been so many things about
+
+2
+00:00:09,460 --> 00:00:17,440
+the GH tool that I've been realizing lately. And one of the most recent ones was how to track
+
+3
+00:00:17,440 --> 00:00:24,520
+to-dos. Everybody knows I've been doing to-dos like this, and it's just a simple thing.
+
+4
+00:00:25,240 --> 00:00:28,360
+Lately, though, you know, just a markdown file.
+
+5
+00:00:28,360 --> 00:00:32,440
+And, you know, people always suggest org mode, but those are all great things.
+
+6
+00:00:32,440 --> 00:00:34,380
+But the problem with them is they're not collaborative.
+
+7
+00:00:34,380 --> 00:00:45,720
+They can be, but they don't play into the major systems that you might use out there, like Rally, like we use at work, or any of these other Kanban board, you know, meets Agile kind of approaches.
+
+8
+00:00:45,720 --> 00:00:49,460
+So people have often said, why don't you just use issues?
+
+9
+00:00:49,460 --> 00:00:58,320
+And up till today, I always thought it was super annoying to track with issues because you had to leave the command line.
+
+10
+00:00:58,320 --> 00:01:00,320
+You couldn't do it quickly. You couldn't write in VI.
+
+11
+00:01:00,320 --> 00:01:03,660
+I mean, there's a million reasons to be annoyed by it.
+
+12
+00:01:03,660 --> 00:01:04,680
+But watch this.
+
+13
+00:01:04,680 --> 00:01:07,080
+So here I am on the Skillstack project.
+
+14
+00:01:07,080 --> 00:01:09,100
+Let me just open that up really quick for you to see.
+
+15
+00:01:09,100 --> 00:01:18,720
+So this is my new project called Skillstack that I created primarily to encapsulate two things.
+
+16
+00:01:18,720 --> 00:01:25,500
+content which is the rwxgg site is now here that's a sub module i need to fix that uh and projects
+
+17
+00:01:25,500 --> 00:01:31,880
+so i've been experimenting with projects recently and discovered at first i was like i don't know
+
+18
+00:01:31,880 --> 00:01:38,020
+if i like these are kind of graphic-y and lame but watch this so just recently i just discovered
+
+19
+00:01:38,020 --> 00:01:43,000
+this so i had to make a video right away so i created several project boards um that you can
+
+20
+00:01:43,000 --> 00:01:47,300
+make by yourself i'll make you a project board real quick so you can see so you can just like
+
+21
+00:01:47,300 --> 00:01:52,160
+my project, you know, and you can put some description in there and you can go ahead and
+
+22
+00:01:52,160 --> 00:01:59,240
+use the template. This is really do this. Okay. So do an automated Kanban with additional triggers
+
+23
+00:01:59,240 --> 00:02:06,240
+for pull request reviews. You can do that if you want, but I would probably say do the automated
+
+24
+00:02:06,240 --> 00:02:13,020
+Kanban. So, and you just create a project. This is so cool. I am so excited about it. You can go
+
+25
+00:02:13,020 --> 00:02:19,500
+through and do all this if you want. I actually don't name these. I usually name mine. In a rally,
+
+26
+00:02:19,500 --> 00:02:26,220
+we do this. Planned sounds more professional, so I use that. We usually have another column called
+
+27
+00:02:26,220 --> 00:02:33,520
+Blocked, which tells you if it's blocked or not, and another one for Done. And I'm going to add a
+
+28
+00:02:33,520 --> 00:02:40,740
+preset here though. So if we're done, we're going to have anything that's been, was moved. Yes.
+
+29
+00:02:40,740 --> 00:02:45,560
+And we're going to, I don't know why, I thought it, let's see.
+
+30
+00:02:45,560 --> 00:02:54,180
+Okay. So anyway, I probably should have done it by hand instead of doing this. What? There's
+
+31
+00:02:54,180 --> 00:03:02,080
+already a done. Why isn't it showing it to me? What? Anyway, refresh. If you want to do that by
+
+32
+00:03:02,080 --> 00:03:09,100
+of hand oh wait there it is okay so put put blocked over here come on baby I know you can do
+
+33
+00:03:09,100 --> 00:03:15,080
+it because I just did it there's a full screen too or is it right here come on there you go now
+
+34
+00:03:15,080 --> 00:03:21,700
+you you need to go over here why are you not moving why are you not moving there we go okay
+
+35
+00:03:21,700 --> 00:03:29,000
+so planned and you know this is again a project this is a card so you can old school right you
+
+36
+00:03:29,000 --> 00:03:33,240
+can go through all these dumb things, but that's not really the reason I wanted to show you. In
+
+37
+00:03:33,240 --> 00:03:36,300
+fact, I'm going to delete all that stuff. I just wanted to show you how to make a project. It's
+
+38
+00:03:36,300 --> 00:03:41,260
+pretty easy to do this, and you probably won't even do any more of that. Over here, you got all
+
+39
+00:03:41,260 --> 00:03:44,940
+this stuff that pops up that you can drag over and everything, but that's not really the cool
+
+40
+00:03:44,940 --> 00:03:50,380
+thing. The cool thing is the stuff you could do from the command line with the GH command line
+
+41
+00:03:50,380 --> 00:03:58,440
+tool. In fact, let me just get rid of that project for now. Edit this project. Come on,
+
+42
+00:03:58,520 --> 00:04:04,920
+you can die. Delete project. Okay. The whole project is gone. All right. So I've got these
+
+43
+00:04:04,920 --> 00:04:09,940
+other projects. And the one I'm in right now, I'm in the overall. So this is the cool thing.
+
+44
+00:04:09,940 --> 00:04:15,060
+Okay. Because I opened multiple projects under the skill stack umbrella, the skill stack repo,
+
+45
+00:04:15,060 --> 00:04:26,600
+I get additional labels in my issues. So watch. So I'm going to go to open this board up so you
+
+46
+00:04:26,600 --> 00:04:32,180
+can see what's going to happen eventually and and actually i i got rid of all my automation so i'm
+
+47
+00:04:32,180 --> 00:04:37,200
+going to go add it back now because now i know what it does so these are the standard ones for
+
+48
+00:04:37,200 --> 00:04:42,520
+new stuff newly added so see how it says issues will be automatically moved here when added to
+
+49
+00:04:42,520 --> 00:04:46,600
+the project yeah well when i first did this i was like i just opened an issue and it didn't get
+
+50
+00:04:46,600 --> 00:04:52,340
+added because i forgot something i'm going to show you how to do that um and the progress so
+
+51
+00:04:52,340 --> 00:04:58,340
+i'm going to go ahead and manage the automation i'm turning automation back on uh when no reopen
+
+52
+00:04:58,340 --> 00:05:05,300
+should be no reopen is over here nearly open okay so i'm turning automation back onto my columns
+
+53
+00:05:05,300 --> 00:05:14,340
+manage automation of request when uh pending approval request i honestly i don't really care
+
+54
+00:05:14,340 --> 00:05:22,720
+about stuff in this kind of space, plant column, it's already used by this rule,
+
+55
+00:05:22,720 --> 00:05:28,620
+newly added pull requests, right, newly added pull requests, and closed
+
+56
+00:05:28,620 --> 00:05:31,660
+pull requests, this project, it will automatically move here, if it closed
+
+57
+00:05:31,660 --> 00:05:36,160
+pull requests, okay, so this is in progress, so pull requests, probably go there,
+
+58
+00:05:36,160 --> 00:05:40,120
+there's probably not going to be a lot of pull requests for this in general, but
+
+59
+00:05:40,120 --> 00:05:46,280
+whatever. Approved by reviewer for request. This project will automatically move here when they
+
+60
+00:05:46,280 --> 00:05:56,600
+meet the minimum number required approved reviewers. Fine. Pending, whatever. So minutiae,
+
+61
+00:05:56,600 --> 00:06:00,520
+probably stuff I'm not going to use. This one is not going to have a thing. And this one is already
+
+62
+00:06:00,520 --> 00:06:05,560
+set to do the right thing, so it just closes out, which is cool. All right, so this site,
+
+63
+00:06:05,560 --> 00:06:12,400
+this thing is all ready to go. So now we'll go back here to the command line and I need, I actually
+
+64
+00:06:12,400 --> 00:06:19,360
+need to do some work here. So I need to say, so I have issues. So I do have issues. So that's
+
+65
+00:06:19,360 --> 00:06:26,820
+actually just a GH issues, right? That's GH issues list or whatever view. I can't even remember
+
+66
+00:06:26,820 --> 00:06:37,500
+because i have to use i don't oh it's issue i think it's issue list right yeah so j issue list
+
+67
+00:06:37,500 --> 00:06:42,840
+which is annoying so i actually have a thing called just issues it's it's just it's just uh
+
+68
+00:06:42,840 --> 00:06:47,360
+issues is just a sub command i don't use aliases because they can't work from within
+
+69
+00:06:47,360 --> 00:06:53,140
+uh vi so let's say i wanted to list all my issues inside of vi couldn't do it as an alias so i make
+
+70
+00:06:53,140 --> 00:07:02,260
+subcommand. I call them shortcut subcommands. Anyway, so here we go. Now what? So I have,
+
+71
+00:07:02,260 --> 00:07:07,760
+what do I need to do in Skillstack? We need to, I already have the thing where I change the
+
+72
+00:07:07,760 --> 00:07:14,280
+schedule, I think, right? So change to right after coworking in the schedule. I actually can go,
+
+73
+00:07:14,280 --> 00:07:20,020
+I've got my aliases set up so I can go change them. I'm going to edit this. I'm going to say
+
+74
+00:07:20,020 --> 00:07:26,780
+uh change the change right after cooking all right so let's say we want to do this we want to say
+
+75
+00:07:26,780 --> 00:07:40,000
+um move to after work and then i can uh do that uh-huh and i can actually
+
+76
+00:07:40,000 --> 00:07:44,460
+let me do another one thing i'm going to change the i want to change the body this time
+
+77
+00:07:44,460 --> 00:07:58,540
+say, uh, really need to, uh, keep, uh, the momentum, momentum of the day going with the
+
+78
+00:07:58,540 --> 00:08:11,320
+amazing daytime community, uh, of serious professionals, uh, who just want to relax
+
+79
+00:08:11,320 --> 00:08:14,420
+and wrap up their workday.
+
+80
+00:08:14,420 --> 00:08:20,120
+So that's just some markdown that it goes in there.
+
+81
+00:08:20,120 --> 00:08:20,940
+I can submit that.
+
+82
+00:08:20,940 --> 00:08:23,100
+So that's an issue, but I don't know.
+
+83
+00:08:23,100 --> 00:08:24,380
+Let's add any other issue.
+
+84
+00:08:24,380 --> 00:08:26,900
+So let's say, what's another issue I need to add?
+
+85
+00:08:26,900 --> 00:08:28,180
+A business issue.
+
+86
+00:08:28,180 --> 00:08:30,620
+Okay, so, oh, no.
+
+87
+00:08:30,620 --> 00:08:33,360
+We have an important issue that we have to do, actually.
+
+88
+00:08:34,160 --> 00:08:45,280
+so i'm going to say issue i need to have um port uh uh skill stack dot io content into
+
+89
+00:08:45,280 --> 00:08:57,680
+import uh about that import skill stack so here's the cool thing uh content and um
+
+90
+00:08:59,280 --> 00:09:11,680
+that IO content is currently under its own repo, but needs to be moved in here for
+
+91
+00:09:11,680 --> 00:09:20,580
+centralization. And something I did learn is you cannot do any of this unless the repo is under
+
+92
+00:09:20,580 --> 00:09:28,480
+you. So don't make an organization. The moral of the story, don't make an organization. I'm
+
+93
+00:09:28,480 --> 00:09:32,880
+considering getting rid of some of my organizations because of it because you can't you can't deal
+
+94
+00:09:32,880 --> 00:09:37,820
+with them unless you they're under you so so then what so we submit but here's here's where we here's
+
+95
+00:09:37,820 --> 00:09:45,840
+where it goes so we're going to go down here to add metadata and we're going to add a project
+
+96
+00:09:45,840 --> 00:09:53,520
+and we're going to say that's the skill stack ios site right so i'm going to like do that on that one
+
+97
+00:09:53,520 --> 00:10:05,940
+and I'm going to submit. Now we have the issues is set. It tells when it was organized. You can do,
+
+98
+00:10:05,940 --> 00:10:19,040
+you can actually do, was it issue view for, no, so it's gh issue view for, there you go,
+
+99
+00:10:19,080 --> 00:10:25,980
+you want to read the whole thing. Open, import contact, skillset contact. It gives you what you
+
+100
+00:10:25,980 --> 00:10:29,860
+can do here. It tells you how many comments. It tells you if there's been comments come in.
+
+101
+00:10:29,860 --> 00:10:37,700
+But the important thing is when you go back to your project, see this? Look. So now it got
+
+102
+00:10:37,700 --> 00:10:44,200
+automatically placed on the combo. And as soon as I do that work, I can say close this issue,
+
+103
+00:10:44,200 --> 00:10:52,720
+whatever, and that issue will get moved over to in progress or blocked and whatever. I mean,
+
+104
+00:10:52,720 --> 00:10:56,960
+I can move it over to blocked and I can manage that way. In other words, I can manage all of my
+
+105
+00:10:56,960 --> 00:11:04,980
+to-dos by project. So step one, so here's how you do this. If you want to manage your to-dos
+
+106
+00:11:04,980 --> 00:11:10,440
+and your project in a way that's consistent with the way that you're going to do it in the
+
+107
+00:11:10,440 --> 00:11:16,520
+enterprise instead of using some quirky plugin that you like or editing a markdown file here's
+
+108
+00:11:16,520 --> 00:11:25,260
+how step one make a project on github and the project might already exist uh it doesn't have
+
+109
+00:11:25,260 --> 00:11:31,060
+to be a project that's doing software it can be a project that in my case skill stack which which
+
+110
+00:11:31,060 --> 00:11:36,540
+if you if you look at the the you know the the project for skill stack it even says here at least
+
+111
+00:11:36,540 --> 00:11:44,660
+it did um you know that we're actually we're in the we were in the middle of making uh a description
+
+112
+00:11:44,660 --> 00:11:49,660
+alias uh to update this because you can't do it from the command line right now you will in 10
+
+113
+00:11:49,660 --> 00:11:56,300
+minutes uh so a live mentor learning community so the skill stack is a project that captures
+
+114
+00:11:56,300 --> 00:12:03,140
+is a repo that captures the work for and the content for all the skill stack stuff and that's
+
+115
+00:12:03,140 --> 00:12:12,380
+the stuff that happens on my on my um my calendar uh after work which is right here which we just
+
+116
+00:12:12,380 --> 00:12:17,160
+decided to move back to to have it be right after work because we're getting the post-work crowd and
+
+117
+00:12:17,160 --> 00:12:23,660
+they're really great people to have in the community um so so so that's what's up and so
+
+118
+00:12:23,660 --> 00:12:29,280
+step one create a project step two i mean a repo step two create a project you can create the repo
+
+119
+00:12:29,280 --> 00:12:32,320
+by the way from the command line. I can do all of that from the command line
+
+120
+00:12:32,320 --> 00:12:35,740
+and then
+
+121
+00:12:35,740 --> 00:12:41,280
+come back in here, add a project. I don't know of a way of being able to add a
+
+122
+00:12:41,280 --> 00:12:45,340
+project to your repo currently. I'm unfamiliar
+
+123
+00:12:45,340 --> 00:12:49,060
+with the ability to do that. That would be something to look into. So actually
+
+124
+00:12:49,060 --> 00:12:53,520
+I'm going to put that as a to-do right now because I don't want to lose it.
+
+125
+00:12:53,520 --> 00:12:54,480
+I'm going to say
+
+126
+00:12:54,480 --> 00:13:18,680
+issue research adding projects from CLI need to determine if a new project can be added
+
+127
+00:13:19,380 --> 00:13:35,140
+or an existing project updated from the CLI, it's probably going to be a GH
+
+128
+00:13:35,140 --> 00:13:42,900
+alias. So there I have an issue. I can add metadata to this so we can see what
+
+129
+00:13:42,900 --> 00:13:54,760
+kindnesses this is I suppose that's research I should probably make a new
+
+130
+00:13:54,760 --> 00:13:59,700
+thing that says research and good first issue help on it invalid let's just
+
+131
+00:13:59,700 --> 00:14:10,260
+documentation and submit so so so there so there it is and so make a github
+
+132
+00:14:10,260 --> 00:14:18,760
+repo, put a project in there, and set up the project so it has automation, and then just use
+
+133
+00:14:18,760 --> 00:14:26,080
+issues to track your to-dos, and you're done. The thing that's really great about that is that
+
+134
+00:14:26,080 --> 00:14:32,900
+everybody else can participate. They can open a thread on the issue. Some people will move that
+
+135
+00:14:32,900 --> 00:14:41,820
+into forums if it gets really crazy right um but yeah so that's pretty much it um i mean it's
+
+136
+00:14:41,820 --> 00:14:49,400
+you might not like it i really like it it's a it's a much better way to track work because um
+
+137
+00:14:49,400 --> 00:14:57,060
+uh i'm doing this right now so i can put it over here um it the reason it's i think it's a much
+
+138
+00:14:57,060 --> 00:15:02,960
+better way to track work is because this is something that can be used collaboratively with
+
+139
+00:15:02,960 --> 00:15:07,240
+a bunch of people. You can put other collaborators on the project, they can do it, or they can even
+
+140
+00:15:07,240 --> 00:15:13,880
+just, you know, submit PRs even. And so whether it's related to code, or it's just, you know,
+
+141
+00:15:13,880 --> 00:15:18,520
+businessy kind of things, it can all be in the same thing. And so you get a collaborative system
+
+142
+00:15:18,520 --> 00:15:23,220
+that's akin to Rally, which you can't get because it's this big, expensive business tool,
+
+143
+00:15:23,820 --> 00:15:29,800
+or some of these other Kanban tools, and you can start practicing in enterprise project management
+
+144
+00:15:29,800 --> 00:15:37,900
+with yourself, for yourself, and with your small group of other people. And you can actually make
+
+145
+00:15:37,900 --> 00:15:41,200
+it so that everybody can keep track of stuff instead of you just having that one to-do list
+
+146
+00:15:41,200 --> 00:15:46,100
+that you have for yourself. By the way, if you want to do the to-do list, this is a good thing
+
+147
+00:15:46,100 --> 00:15:52,700
+to end on. So all of this stuff, these are all projects under a skill stack. But if you want to
+
+148
+00:15:52,700 --> 00:15:57,740
+actually manage your personal workload. Obviously, most of those things are going to fall on me,
+
+149
+00:15:57,740 --> 00:16:05,360
+but if they didn't, say I wanted to isolate my own workload, I can click on my username and I
+
+150
+00:16:05,360 --> 00:16:09,460
+click on projects over here and you can choose to make this public or not, but I have current work
+
+151
+00:16:09,460 --> 00:16:13,660
+across all projects. This personal project board is just to keep track of stuff I personally am
+
+152
+00:16:13,660 --> 00:16:17,680
+working on that gets added from all the boards I have. So the difference between this project
+
+153
+00:16:17,680 --> 00:16:24,140
+and the other projects, as far as I can tell, is that it gets, because of all the link sites,
+
+154
+00:16:24,140 --> 00:16:32,200
+it gets to see all of the work that comes in. So you can see all the work in one stream. All the
+
+155
+00:16:32,200 --> 00:16:37,360
+work from every project that's linked comes in here, and you can decide what things that you
+
+156
+00:16:37,360 --> 00:16:43,900
+personally want to take on. So you could be following a member of four or five projects.
+
+157
+00:16:44,720 --> 00:16:49,120
+i don't know if you can do that across there's some question about whether you can do that
+
+158
+00:16:49,120 --> 00:16:54,640
+across boundaries you have to be a collaborator in the project uh we don't know we still have
+
+159
+00:16:54,640 --> 00:16:59,780
+to figure that out but the for the most part it says here so so move to after work right
+
+160
+00:16:59,780 --> 00:17:08,640
+so if i move this to uh in progress that means i've taken it on now what i can do is i can put
+
+161
+00:17:08,640 --> 00:17:14,040
+stuff these these things have nothing to do with the other board so as far as we can tell they are
+
+162
+00:17:14,040 --> 00:17:22,640
+not included the other board. So you can say, you can do this. You can say, okay, I want to do this,
+
+163
+00:17:22,640 --> 00:17:29,240
+right? So you can take your personal project board, private or public, and you can put the
+
+164
+00:17:29,240 --> 00:17:34,040
+stuff in there. And it's kind of like an old unix.plan file. So anybody coming into GitHub
+
+165
+00:17:34,040 --> 00:17:38,640
+can tell what you're working on. You say, what are you working on? You say, go check my project.
+
+166
+00:17:40,060 --> 00:17:44,640
+No kidding. And it'll tell you exactly what you're planning on working on. People can like
+
+167
+00:17:44,640 --> 00:17:51,160
+see ahead of time what it is that you're working on. And in fact, I find this so useful. I can't
+
+168
+00:17:51,160 --> 00:17:58,840
+wait to start getting gone with this. Just a test issue. Oh, we need to close that. I need to make
+
+169
+00:17:58,840 --> 00:18:06,680
+sure to close that. Add a pause. Not going to do that one. Bug. Better GitHub username. Add
+
+170
+00:18:06,680 --> 00:18:12,120
+bracket. So the thing that's really great about this is this is my to-do list. So every time I
+
+171
+00:18:12,120 --> 00:18:18,260
+add a GitHub issue, I just do get an issue add on any one of those projects, it goes into this
+
+172
+00:18:18,260 --> 00:18:23,600
+running list of to-dos that I can grab at any time. And it just gets updated with my search
+
+173
+00:18:23,600 --> 00:18:30,500
+results every time I open my projects page. So I know it's visual, but occasionally it's nice to
+
+174
+00:18:30,500 --> 00:18:35,280
+know what it is you're working on. I'm quite certain there's a way to list the current projects
+
+175
+00:18:35,280 --> 00:18:40,980
+that you have planned for yourself but I don't mind this being a graphic tool as well because
+
+176
+00:18:40,980 --> 00:18:46,840
+people can click on my name and they can say well what projects is he working on and they can see
+
+177
+00:18:46,840 --> 00:18:52,460
+that I have linked repositories dot file skill stack whatever these are the main repositories
+
+178
+00:18:52,460 --> 00:18:57,860
+that I'm working on right now and and go to town on that I am unaware of the ability to link a
+
+179
+00:18:57,860 --> 00:19:06,680
+repository that you don't own. Um, but so, so that's, that's that. So hopefully this gives you
+
+180
+00:19:06,680 --> 00:19:12,900
+some inspiration to try to manage your, your, um, to try to, to try to manage your stuff in a more
+
+181
+00:19:12,900 --> 00:19:18,960
+organized way. Uh, I'm, uh, and you can use the command line. You can use the command line to do
+
+182
+00:19:18,960 --> 00:19:24,560
+the whole thing. Um, the other thing too, so let's say, let's actually say I do migrate this stuff in.
+
+183
+00:19:24,800 --> 00:19:25,900
+How would I close it?
+
+184
+00:19:25,900 --> 00:19:26,600
+Actually, let's do that.
+
+185
+00:19:26,600 --> 00:19:27,560
+Let's close one right now.
+
+186
+00:19:27,560 --> 00:19:32,080
+So this is current work across.
+
+187
+00:19:32,080 --> 00:19:34,380
+I need to be able to pull this down from the command line.
+
+188
+00:19:34,380 --> 00:19:35,080
+This is important.
+
+189
+00:19:35,080 --> 00:19:35,900
+I need to do that.
+
+190
+00:19:35,900 --> 00:19:39,360
+I need to make another ticket on this.
+
+191
+00:19:39,360 --> 00:19:42,700
+I need to make a ticket on this issue.
+
+192
+00:19:42,700 --> 00:19:45,840
+research
+
+193
+00:19:45,840 --> 00:19:49,140
+personal project
+
+194
+00:19:49,140 --> 00:19:54,540
+CLI listing
+
+195
+00:19:54,540 --> 00:19:58,100
+so I need to
+
+196
+00:19:58,100 --> 00:20:01,680
+be able to quickly
+
+197
+00:20:01,680 --> 00:20:06,540
+list all my in progress
+
+198
+00:20:06,540 --> 00:20:09,900
+personal project
+
+199
+00:20:09,900 --> 00:20:12,740
+tasks
+
+200
+00:20:12,740 --> 00:20:14,760
+issues
+
+201
+00:20:14,760 --> 00:20:17,500
+whatever issues slash cards
+
+202
+00:20:17,500 --> 00:20:19,560
+from my
+
+203
+00:20:19,560 --> 00:20:21,300
+personal
+
+204
+00:20:21,300 --> 00:20:25,160
+div.com rvx
+
+205
+00:20:25,160 --> 00:20:26,460
+rob slash
+
+206
+00:20:26,460 --> 00:20:29,860
+wait
+
+207
+00:20:29,860 --> 00:20:33,080
+users rvx
+
+208
+00:20:33,080 --> 00:20:34,840
+rob slash
+
+209
+00:20:34,840 --> 00:20:35,680
+projects
+
+210
+00:20:35,680 --> 00:20:38,740
+page
+
+211
+00:20:38,740 --> 00:20:57,620
+so that I don't have to open the GUI even though others can see that work for themselves from the GUI.
+
+212
+00:20:57,620 --> 00:21:01,080
+So I'm going to submit that.
+
+213
+00:21:01,080 --> 00:21:04,280
+I don't know if there's metadata, but I always go to it just in case.
+
+214
+00:21:07,420 --> 00:21:16,720
+labels, what label do we have on this? What label do I have on this? I want to make, I want to make
+
+215
+00:21:16,720 --> 00:21:25,960
+one that's called research. Is there one that's called, oh, it's a question. Ooh, question. I
+
+216
+00:21:25,960 --> 00:21:35,040
+forgot about question. Let's do question. Let's do submit. No, we need to do more metadata.
+
+217
+00:21:37,420 --> 00:21:44,020
+Yep. I need to do that again. Issue 6. I want to get some metadata, some other projects in there.
+
+218
+00:21:44,020 --> 00:21:52,980
+So this goes on. Is that business related or SkillSec.io related? I'll put it under business.
+
+219
+00:21:52,980 --> 00:22:05,080
+And there we go. So reload. And this doesn't load it automatically because I need the menu.
+
+220
+00:22:06,920 --> 00:22:08,980
+And let's see here, reload.
+
+221
+00:22:08,980 --> 00:22:10,680
+See, this stuff I want to be able to list.
+
+222
+00:22:10,680 --> 00:22:13,820
+This should show, it's not though.
+
+223
+00:22:13,820 --> 00:22:16,220
+Why is it not searching?
+
+224
+00:22:16,220 --> 00:22:19,300
+Menu, current work across all projects.
+
+225
+00:22:19,300 --> 00:22:22,720
+Skillstack.
+
+226
+00:22:22,720 --> 00:22:25,780
+Well, I don't know about that.
+
+227
+00:22:25,780 --> 00:22:27,660
+That one looks a little iffy.
+
+228
+00:22:27,660 --> 00:22:31,200
+I know when I click on Project Serial, it'll be under Business.
+
+229
+00:22:31,200 --> 00:22:31,860
+That'll be there.
+
+230
+00:22:31,860 --> 00:22:33,400
+Yep.
+
+231
+00:22:33,400 --> 00:22:35,560
+Research Personal, Project CLA listings.
+
+232
+00:22:35,560 --> 00:22:36,380
+It's a question.
+
+233
+00:22:36,860 --> 00:22:39,340
+Ooh, questions are magenta-like.
+
+234
+00:22:39,340 --> 00:22:40,020
+That's cool.
+
+235
+00:22:40,020 --> 00:22:42,780
+Yep.
+
+236
+00:22:42,780 --> 00:22:47,020
+So that's planned and in progress.
+
+237
+00:22:47,020 --> 00:22:47,900
+All right.
+
+238
+00:22:47,900 --> 00:22:49,880
+I think this is enough to cover this topic.
+
+239
+00:22:49,880 --> 00:22:51,440
+It's really fun.
+
+240
+00:22:51,440 --> 00:22:55,580
+And the only thing missing is for me to be able to list what I'm working on
+
+241
+00:22:55,580 --> 00:22:58,140
+without going to the graphic thing.
+
+242
+00:22:58,140 --> 00:22:59,940
+But I'm sure that's there, and I'll figure it out.
+
+243
+00:22:59,940 --> 00:23:01,060
+Stay tuned.
+
+244
+00:23:01,060 --> 00:23:06,140
+But in the meantime, you might want to look at this way of managing your work
+
+245
+00:23:06,140 --> 00:23:08,540
+because this is the way other businesses do it.
+
+246
+00:23:08,540 --> 00:23:10,080
+It's the way my business does it every day.
+
+247
+00:23:10,080 --> 00:23:12,660
+And we have a meeting once a week,
+
+248
+00:23:12,660 --> 00:23:14,180
+two meetings every week, actually,
+
+249
+00:23:14,180 --> 00:23:16,460
+that both involve rally boards
+
+250
+00:23:16,460 --> 00:23:17,620
+that are called Kanban boards.
+
+251
+00:23:17,620 --> 00:23:18,520
+They just look like this.
+
+252
+00:23:18,520 --> 00:23:21,960
+And so this is a really great way
+
+253
+00:23:21,960 --> 00:23:23,260
+to track all of your to-dos
+
+254
+00:23:23,260 --> 00:23:25,140
+that can be moved around.
+
+255
+00:23:25,140 --> 00:23:28,700
+The thing that's better than this
+
+256
+00:23:28,700 --> 00:23:30,200
+and my dumb little VI thing
+
+257
+00:23:30,200 --> 00:23:32,420
+is I get one little line about what's needed,
+
+258
+00:23:32,420 --> 00:23:34,140
+but I can't provide any additional information.
+
+259
+00:23:34,280 --> 00:23:39,800
+certainly can't have a discussion thread on it. And any of these things, I can click on them,
+
+260
+00:23:39,800 --> 00:23:47,480
+and here is the description of the issue. I can give it assignees. It tells what project it's tied
+
+261
+00:23:47,480 --> 00:23:52,600
+to. It's got pull requests. I can go to the issue for full details. But I can even go to the issue
+
+262
+00:23:52,600 --> 00:23:57,000
+and I can actually write a whole bunch of like, and this can all be done from the command line,
+
+263
+00:23:57,000 --> 00:24:02,760
+I can have a whole thread about the work on this issue. And this is how open source gets done today.
+
+264
+00:24:02,760 --> 00:24:08,820
+So being able to do this will be a very natural workflow for people that have been associated with this already.
+
+265
+00:24:08,820 --> 00:24:13,360
+And if not, it plays very nicely into a business environment as well.
+
+266
+00:24:13,360 --> 00:24:15,220
+So that's it.
+

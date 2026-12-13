@@ -1,0 +1,528 @@
+1
+00:00:00,000 --> 00:00:08,380
+we go. Fridays. Fridays. We love our Fridays, don't we? We love them. We are doing all kinds
+
+2
+00:00:08,380 --> 00:00:13,640
+of different things on a Friday. TGIF, right? Look it up if you don't know what it means.
+
+3
+00:00:13,640 --> 00:00:24,560
+Fridays are when a lot of companies give learning time away. And we're going to talk about what
+
+4
+00:00:24,560 --> 00:00:30,120
+that means and why you should insist upon it but the short answer if you're not to watch anything
+
+5
+00:00:30,120 --> 00:00:37,940
+else in the video is when you're deciding where to work one of the points of data points that you
+
+6
+00:00:37,940 --> 00:00:48,640
+should research is do they provide time on the job to learn if they don't now no companies on
+
+7
+00:00:48,640 --> 00:00:53,340
+the planet these days provide money to go to training and by the way they shouldn't that's
+
+8
+00:00:53,340 --> 00:01:00,520
+a totally stupid thing. And I may talk about that at the end of the video. So hang on to your,
+
+9
+00:01:00,520 --> 00:01:05,200
+you know, to the rest of the video, go to the end or something about why I think paying for training
+
+10
+00:01:05,200 --> 00:01:09,600
+is totally idiotic and stupid, especially conferences might have its own video. I don't
+
+11
+00:01:09,600 --> 00:01:15,840
+know. We'll see. Um, but the idea that a company that you work for should give you, particularly
+
+12
+00:01:15,840 --> 00:01:22,980
+a technology company should give you time to learn and to work on your own projects related to what's
+
+13
+00:01:22,980 --> 00:01:29,940
+required at work or not is now table stakes, as they say. It's a poker term. I don't know where
+
+14
+00:01:29,940 --> 00:01:35,940
+it comes from. That is, if you don't have that, you should literally walk the other way because
+
+15
+00:01:35,940 --> 00:01:42,540
+every other tech company pretty much offers that. If you are not, you shouldn't probably start with
+
+16
+00:01:42,540 --> 00:01:46,460
+that question. Hey, am I going to get Fridays off so I can learn? That should probably be not. How
+
+17
+00:01:46,460 --> 00:01:50,920
+much vacation am I going to? I mean, you need to show interest, obviously, in the employer. You're
+
+18
+00:01:50,920 --> 00:01:56,080
+building trust with them. But one way that they can demonstrate trust in you is that they can
+
+19
+00:01:56,080 --> 00:02:01,400
+give you the time on Friday. Some companies it's a happy day. Some companies it's a whole day. They
+
+20
+00:02:01,400 --> 00:02:07,200
+all have a different name for it. When I was at IBM, it was Think Friday. Every company has got
+
+21
+00:02:07,200 --> 00:02:13,820
+a different name for that time. And by the way, be careful. They will try to take it from you,
+
+22
+00:02:13,820 --> 00:02:19,540
+right? So they will try to have organized training during that time because it's supposed to be for
+
+23
+00:02:19,540 --> 00:02:24,500
+training. And then your managers will say, oh, they just gave us Fridays for my team to learn
+
+24
+00:02:24,500 --> 00:02:29,840
+what I want them to learn. That is not how it works, my friends. That is not how it works.
+
+25
+00:02:29,840 --> 00:02:36,200
+It is supposed to be unfettered, guiltless learning and work on your own projects. And by
+
+26
+00:02:36,200 --> 00:02:44,200
+the way, this is how Gmail was invented. This is how Google Maps was invented. Some of the biggest
+
+27
+00:02:44,200 --> 00:02:49,800
+best projects ever invented in Silicon Valley or elsewhere have come about as people's passion
+
+28
+00:02:49,800 --> 00:02:54,660
+projects where they autodidactically learned everything they needed to make a thing that
+
+29
+00:02:54,660 --> 00:02:59,340
+didn't exist. And they were, they look forward to their Fridays because they could use that Friday
+
+30
+00:02:59,340 --> 00:03:02,920
+instead of, you know, getting drunk at five o'clock or something, they would, you know,
+
+31
+00:03:02,920 --> 00:03:07,200
+be burning the midnight oil or whatever, working on their favorite project that they started that
+
+32
+00:03:07,200 --> 00:03:12,540
+their company was smart enough to say, you can work on this. So whether or not you're getting
+
+33
+00:03:12,540 --> 00:03:16,640
+that time to do your own learning uh or you're getting that time to work your own projects in my
+
+34
+00:03:16,640 --> 00:03:23,100
+opinion they're kind of similar and thankfully the company that i work for does uh very clearly and
+
+35
+00:03:23,100 --> 00:03:29,500
+cleanly give us that time uh to to work on things and i regularly stream that uh the things that i'm
+
+36
+00:03:29,500 --> 00:03:35,960
+learning on my own like right now i'm i'm really diving deep into github uh actions and so that's
+
+37
+00:03:35,960 --> 00:03:39,920
+the thing that's the thing that we're doing right now we're making a video right now so happy happy
+
+38
+00:03:39,920 --> 00:03:47,120
+to talk to you in a second um so that is it make sure that you're doing that and there's something
+
+39
+00:03:47,120 --> 00:03:54,320
+that kind of goes along with this right so most tech companies are going to require that you commit
+
+40
+00:03:54,320 --> 00:04:02,160
+to learning on your own time i started by talking about how you know you should expect a company to
+
+41
+00:04:02,160 --> 00:04:07,280
+give you that time but this video has got two major points to it the first one is yes the company
+
+42
+00:04:07,280 --> 00:04:14,020
+should be giving you enough time and that should be paid time by the way to learn. Should they send
+
+43
+00:04:14,020 --> 00:04:19,720
+you off to training and conferences? No, maybe another video for that. But the other piece of
+
+44
+00:04:19,720 --> 00:04:24,640
+this is that the company, the people that are hiring you, they are trusting you. And if you're
+
+45
+00:04:24,640 --> 00:04:29,620
+going to join the IT lifestyle, the company, the employer, I don't know if this is purely an IT
+
+46
+00:04:29,620 --> 00:04:36,100
+thing. We could have a conversation about that. But I think that absolutely in IT, one of the
+
+47
+00:04:36,100 --> 00:04:40,560
+points, the expectations, one of the points of trust with this employer-employee relationship
+
+48
+00:04:40,560 --> 00:04:48,520
+is that you will learn what is necessary to do the job. Can he get the job? Yes, I'm not arguing
+
+49
+00:04:48,520 --> 00:04:53,200
+with that. Can he do the job? I'm not arguing with that with you. I know he can get the job,
+
+50
+00:04:53,200 --> 00:04:57,840
+but can he do the job? I'm not arguing with that with you. If you can't do the job because you
+
+51
+00:04:57,840 --> 00:05:03,940
+don't know, the employer expects you to figure it out, and they don't have to tell you that.
+
+52
+00:05:03,940 --> 00:05:11,120
+that is a bottom line expectation and if you are not okay being expected to learn on your own time
+
+53
+00:05:11,120 --> 00:05:17,160
+in addition to the friday that they give you and that means i mean not all of the education that
+
+54
+00:05:17,160 --> 00:05:20,820
+you're going to need is going to fit into even eight hours on a friday sometimes i mean like
+
+55
+00:05:20,820 --> 00:05:26,620
+when you get thrown into kubernetes you know if you're a salaried employee you're the number of
+
+56
+00:05:26,620 --> 00:05:32,120
+hours doesn't even matter anymore right it's it just means that you've got to make the time and
+
+57
+00:05:32,120 --> 00:05:36,240
+if you have a deadline and the company's established the deadline and you don't know the thing and
+
+58
+00:05:36,240 --> 00:05:41,020
+you're being responsible to do the thing, then you're expected to learn it. And you need to be
+
+59
+00:05:41,020 --> 00:05:47,920
+okay with that. If you are not okay not knowing things, then this is not the lifestyle for you
+
+60
+00:05:47,920 --> 00:05:53,660
+because you are going to have to learn constantly. And you need to set up a plan about the next thing
+
+61
+00:05:53,660 --> 00:05:57,660
+you need to learn is important. You need to be able to prioritize the things that you feel are
+
+62
+00:05:57,660 --> 00:06:01,180
+the most important for you to learn. And that doesn't just go for your current employer, that
+
+63
+00:06:01,180 --> 00:06:06,440
+goes for your career that that the really great the really important part about making fridays
+
+64
+00:06:06,440 --> 00:06:14,480
+anything you want to learn is that you can maintain your career trajectory you may be
+
+65
+00:06:14,480 --> 00:06:19,540
+in a job doing web development but you want to learn go so you can do back end or middleware
+
+66
+00:06:19,540 --> 00:06:26,560
+development and your employer or whoever and and you you need to set forth your own plan there's
+
+67
+00:06:26,560 --> 00:06:30,900
+another video about becoming an autodidact and what that means and that is it what are the
+
+68
+00:06:30,900 --> 00:06:37,120
+technologies. I need to learn to advance my career path, whatever it is. And you need to decide,
+
+69
+00:06:37,120 --> 00:06:41,000
+and there's lots of videos I've made already about establishing what it is you want to do and where
+
+70
+00:06:41,000 --> 00:06:45,900
+you want to go. But so you may not want to be a desktop support person your whole life, right?
+
+71
+00:06:45,900 --> 00:06:49,820
+But it might, you took the A plus exam and now you're a desktop support person. You're getting
+
+72
+00:06:49,820 --> 00:06:56,120
+paid tech money instead of, you know, waiter money. But now you want to do more. I want to
+
+73
+00:06:56,120 --> 00:07:00,880
+become a network engineer, but it's not a part of your immediate job. Well, a good company is going
+
+74
+00:07:00,880 --> 00:07:04,880
+give you fridays to learn that stuff and they why are you learning network engineering they should
+
+75
+00:07:04,880 --> 00:07:09,920
+never ask that question and if they do go work someplace else i'm telling you and i mean if you
+
+76
+00:07:09,920 --> 00:07:15,200
+want to accept that that's up to you obviously but you need to not forget the fact that you need to
+
+77
+00:07:15,200 --> 00:07:21,280
+put on your list the things that you need to learn next right and sometimes that might let some of
+
+78
+00:07:21,280 --> 00:07:26,400
+your skills like kind of fade you can't be focusing on all your skills at all the same time there's
+
+79
+00:07:26,400 --> 00:07:32,080
+another video about focus um you can't it's just it's impossible especially in tech you need to be
+
+80
+00:07:32,080 --> 00:07:36,480
+able to look things up and do the research really quickly i call it just in time learning that
+
+81
+00:07:36,480 --> 00:07:41,920
+probably deserves its own its own video but just in time learning is developing research skills
+
+82
+00:07:41,920 --> 00:07:46,720
+and note-taking skills and and being able to query the internet as fast as possible and there's going
+
+83
+00:07:46,720 --> 00:07:51,680
+to be lots of videos about to do that like for example how to do text-based web searching in a
+
+84
+00:07:51,680 --> 00:07:56,000
+fraction of the time in literally seconds where it would have taken you a minute or two using a
+
+85
+00:07:56,000 --> 00:08:00,560
+graphic interface we're going to do that in the boost there's other videos about how to use text
+
+86
+00:08:00,560 --> 00:08:05,680
+based browsing how to use chat gpt from the command line how to back it up with actual internet search
+
+87
+00:08:05,680 --> 00:08:11,200
+and then how to how to query your own zettelkasten database your own knowledge base of accumulated
+
+88
+00:08:11,200 --> 00:08:17,040
+notes and have that be your way to get an answer quickly to a problem it's more important that
+
+89
+00:08:17,040 --> 00:08:23,680
+you're able to learn quickly and able to look up what you learned particularly as you age like me
+
+90
+00:08:23,680 --> 00:08:27,920
+because my memory is not what it was and i've got to be able to look all those things up so
+
+91
+00:08:27,920 --> 00:08:33,760
+this has kind of been a lead-in to a lot of other videos that we're going to do uh regarding you know
+
+92
+00:08:33,760 --> 00:08:38,880
+just-in-time learning in particular and specific techniques about how to do that but the when you
+
+93
+00:08:38,880 --> 00:08:44,560
+sign up for a tech job you are signing up with the expectation that number one you are going to learn
+
+94
+00:08:44,560 --> 00:08:50,800
+what's necessary to do the job and and two that your employer is going to give you the time to
+
+95
+00:08:50,800 --> 00:08:55,440
+learn that job and then i'm going to end on something that's rather negative but i'm going
+
+96
+00:08:55,440 --> 00:09:02,640
+to say it anyway your employer doesn't owe you training period they don't owe you anything in
+
+97
+00:09:02,640 --> 00:09:08,800
+2024 this whole you know organizational man you're going to get a watch when you retire stuff it's all
+
+98
+00:09:08,800 --> 00:09:14,080
+gone this is an at will and employment thing that means you can leave any time and as long as you
+
+99
+00:09:14,080 --> 00:09:19,200
+keep your toolbox full of sharpened tools you can leave any time it's another reason for you to make
+
+100
+00:09:19,200 --> 00:09:23,400
+sure that you're learning what you want in your career because you are in control of your career
+
+101
+00:09:23,400 --> 00:09:28,900
+and you can leave anytime. And if there's one empowering, the empowering nature of learning
+
+102
+00:09:28,900 --> 00:09:34,900
+skills in IT is extremely valuable because you can leave anytime and go someplace else. In fact,
+
+103
+00:09:34,900 --> 00:09:40,400
+you'll have recruiters knocking on your door. I'm thinking of Greg. Greg, you out there? I'm
+
+104
+00:09:40,400 --> 00:09:46,240
+thinking of Greg. Greg has got people regularly coming to them saying, hey, I got another job
+
+105
+00:09:46,240 --> 00:09:51,400
+over here for him because they know how good the reputation is so good he you know he's been keeping
+
+106
+00:09:51,400 --> 00:09:58,220
+his own skills up and he's been doing it your your company doesn't owe you anything but time to do the
+
+107
+00:09:58,220 --> 00:10:03,300
+learning necessary to do the job and for you to keep your own career progress they do not owe you
+
+108
+00:10:03,300 --> 00:10:08,320
+a trip they do not owe you money for a conference and i've already told you the story about about
+
+109
+00:10:08,320 --> 00:10:14,480
+the time i got sent to training just to repeat it really quickly for the sake of time um i was sent
+
+110
+00:10:14,480 --> 00:10:20,000
+i was sent to some training it cost 2300 bucks or so and the other guy we all got the same
+
+111
+00:10:20,000 --> 00:10:23,760
+certificate and i put the extra time in i actually used my off time and they just got drunk and
+
+112
+00:10:23,760 --> 00:10:29,280
+didn't do anything and they didn't learn anything and then they came and then i i negotiated with
+
+113
+00:10:29,280 --> 00:10:33,840
+my i just i'm repeating this i'm sorry if you've already heard it just stop now so i told my
+
+114
+00:10:33,840 --> 00:10:38,080
+manager when i got back i said hey i don't want to do that i said i give me half the money i'll
+
+115
+00:10:38,080 --> 00:10:43,200
+buy books and i'll do it and i did this story as a method of backing up yourself because i know i've
+
+116
+00:10:43,200 --> 00:10:47,580
+got those books available that I can go to. And that was a way to squelch my imposter syndrome
+
+117
+00:10:47,580 --> 00:10:51,620
+because I know I can answer any question I wanted to. So there is another video on imposter syndrome
+
+118
+00:10:51,620 --> 00:10:57,960
+where I talk about this story. But the point is that by, you know, my manager did, if there is a
+
+119
+00:10:57,960 --> 00:11:03,060
+budget at all, use that budget to spend it on resources. But it's the most important thing you
+
+120
+00:11:03,060 --> 00:11:08,260
+can get from your employer is time. Time for you to work on learning those things. And secondarily,
+
+121
+00:11:08,260 --> 00:11:13,420
+perhaps money, uh, to buy books. But as you know, the internet, you can learn anything without a
+
+122
+00:11:13,420 --> 00:11:16,500
+book. I mean, some of the books are a little bit better. Some, some companies already have those
+
+123
+00:11:16,500 --> 00:11:21,520
+books, but if you're going to get money, negotiate to have that money go towards resources and not
+
+124
+00:11:21,520 --> 00:11:26,560
+toward, especially conferences. They're a waste of time. Conferences are an extremely huge waste
+
+125
+00:11:26,560 --> 00:11:31,000
+of time. I'll make a whole video about that. Um, they, you don't learn anything from them.
+
+126
+00:11:31,000 --> 00:11:34,700
+You're out money. They are, they, you get drunk. You have fun with your friends. You get to meet
+
+127
+00:11:34,700 --> 00:11:39,980
+your heroes. Great. They're not educational. I mean, the amount of education that you can get
+
+128
+00:11:39,980 --> 00:11:47,080
+from a conference per minute and per dollar is ridiculous compared to what you could do on your
+
+129
+00:11:47,080 --> 00:11:51,000
+own time if you were just given the same amount of time on a Friday to do that. Not to mention
+
+130
+00:11:51,000 --> 00:11:55,740
+the fact that you could watch all the salient points of the conference by yourself and glean
+
+131
+00:11:55,740 --> 00:11:59,280
+out that information. Stop lying and telling people you need to go to a conference because
+
+132
+00:11:59,280 --> 00:12:02,880
+of the training. All right, I'm done. Enough complaining from me.
+

@@ -1,0 +1,44 @@
+1
+00:00:00,000 --> 00:00:08,220
+So, set-o vi tells me to use a shell history. So, so far you've been probably
+
+2
+00:00:08,220 --> 00:00:13,080
+using the up arrows and down arrows to get your history, right? Well, set-o vi
+
+3
+00:00:13,080 --> 00:00:17,760
+enables you to use home row. So I'm using kkkjjjj and I can also search
+
+4
+00:00:17,760 --> 00:00:22,440
+through my history with slash and search for config and it will find it. So it's
+
+5
+00:00:22,440 --> 00:00:26,940
+like having a big old history file that you're editing with vi mode. This is the
+
+6
+00:00:26,940 --> 00:00:32,380
+reason that control l is a bad recommendation to anybody for clearing the screen because it's
+
+7
+00:00:32,380 --> 00:00:38,620
+specific to the emacs mode for shell which is the default because the guys who made bash were emacs
+
+8
+00:00:38,620 --> 00:00:45,260
+users and so control l is not a way you should ever clear the screen you should clear the screen
+
+9
+00:00:45,260 --> 00:00:49,420
+with a let's see if you don't like the type clear i tell you what let's add an alias right now okay
+
+10
+00:00:49,420 --> 00:00:56,060
+if you don't like clear let's add an alias to keep you happy alias c equals clear okay
+
+11
+00:00:56,700 --> 00:00:59,640
+I'm going to do thoughts to rerun it, and now I can...
+

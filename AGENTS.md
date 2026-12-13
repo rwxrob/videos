@@ -4,7 +4,28 @@
 
 For every video on YouTube: review it for selection, approve, transcribe, update title, description, tags and chapters, publish the video, and keep all of that in sync with this repo.
 
+The end state is that every video is either public and synced, or private. None should be left unlisted: an unlisted video (including one left for "later" or "maybe") is unfinished and still needs a decision. A private video is finished. Reaching the goal does not skip approval: publishing and making videos private still need the user's say-so.
+
+When the user approves a video's title, that approves the video for publishing with its prepared title and text; do not ask again. This covers only the titles the user actually approved, not ones merely listed without a reply.
+
 A video is not "synced" until it has been fully transcribed and its title has been validated against the transcript, in addition to the description, tags and chapters matching what is on YouTube.
+
+## Title emojis
+
+Start the title of a new video with one emoji that says what kind of video it is:
+
+| Emoji | Kind of video |
+|---|---|
+| `🚀` | Learning tech: tutorials, courses, upskilling sessions |
+| `💡` | Tips and discoveries |
+| `🤬` | Rants |
+| `📰` | News |
+
+Pick the one that fits best and use only one. Videos that fit none of these (IRL, gaming, chat) get none of them. Do not change older videos' emojis.
+
+## YouTube Shorts
+
+YouTube Shorts, including the ones from Twitch, go in `shorts/YT<UID>.md` (and `.srt`), never in `data/`, so they can be left out of searches and LLM builds. A Short is a video with `#shorts` in the description or a duration of 60 seconds or less. `yt-sync run` writes public Shorts to `shorts/` by itself. A Short that is still unlisted stays in `data/` until it is published; then run `bin/yt-sync sortshorts` to move it. `yt-update` and `yt-check` find Shorts in `shorts/` too.
 
 ## Series titles
 

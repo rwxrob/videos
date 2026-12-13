@@ -1,0 +1,1704 @@
+1
+00:00:00,000 --> 00:00:08,860
+so certification what is it um why do we do it do i need to do it um so just just to start out if
+
+2
+00:00:08,860 --> 00:00:12,360
+you don't know what certification is so maybe you are just coming to the industry you've never heard
+
+3
+00:00:12,360 --> 00:00:16,120
+of the word before don't know what we're talking about you might be young you might be you know
+
+4
+00:00:16,120 --> 00:00:20,980
+retiring or you might be whatever it doesn't matter let me just talk about this word for a
+
+5
+00:00:20,980 --> 00:00:26,240
+second so certification is the act of formally proving your skills and knowledge through tests
+
+6
+00:00:26,240 --> 00:00:32,120
+and time demonstrations so it's a way for you to have somebody else say this person knows what
+
+7
+00:00:32,120 --> 00:00:43,100
+they're doing and a lot of occupations require it and some do not in some professions getting
+
+8
+00:00:43,100 --> 00:00:47,900
+a certification is is a good thing and in other cases it actually can be a bad thing
+
+9
+00:00:47,900 --> 00:00:49,040
+and we're going to talk about why
+
+10
+00:00:56,240 --> 00:01:07,340
+Let's first start with a diagram, a picture I made some time ago to talk about this.
+
+11
+00:01:07,340 --> 00:01:13,360
+A lot of this stuff, the question about certification, and we'll get into some authorities on this,
+
+12
+00:01:13,360 --> 00:01:22,760
+but the question on certification is fundamentally linked to how specific your skill set is
+
+13
+00:01:22,760 --> 00:01:31,020
+And how much you depend on trust, reputation, art.
+
+14
+00:01:31,020 --> 00:01:35,680
+And so the spectrum is pretty obvious, it's pretty intuitive if you think about it.
+
+15
+00:01:35,680 --> 00:01:40,440
+There are things in life, surgeons, electricians, doctors, airline pilots, air traffic controllers,
+
+16
+00:01:40,440 --> 00:01:45,260
+people like that, who, yeah, as a society, we agree you need to have these skills and
+
+17
+00:01:45,260 --> 00:01:49,480
+they need to be like this and they need to be measured in this way.
+
+18
+00:01:49,480 --> 00:01:55,720
+And so, and for our safety, we make sure that CPR, lifeguards, drivers, even drivers, right?
+
+19
+00:01:55,720 --> 00:02:00,700
+You know, people joke all the time that there's no license required to be a parent, but there
+
+20
+00:02:00,700 --> 00:02:11,200
+is to be a driver, you know, but licenses, you know, degrees, certifications, they're
+
+21
+00:02:11,200 --> 00:02:20,080
+all different variations of validating your skill set and that is critical for society you can't have
+
+22
+00:02:20,080 --> 00:02:26,880
+it without that so and then over here we have the the demonstrative performance reputation and
+
+23
+00:02:26,880 --> 00:02:35,280
+portfolio things which are these can't really be measured the measurement is is what you have done
+
+24
+00:02:35,280 --> 00:02:42,320
+and the trust you have established so ceos senior executives child care providers actors
+
+25
+00:02:42,320 --> 00:02:50,480
+they have a body of work they have you know a cv full of successes sculptors professional mentors
+
+26
+00:02:50,480 --> 00:02:57,680
+you know can they be trusted show me what they've done and over here grouped over here
+
+27
+00:02:57,680 --> 00:03:03,280
+are software developers project managers race car drivers game developers lawn care professionals
+
+28
+00:03:03,280 --> 00:03:14,480
+carpenters so you know learn to be a carpenter don't learn to be a hammer user right so that's
+
+29
+00:03:14,480 --> 00:03:20,540
+not a thing right people people don't have careers as hammer users certified hammer user
+
+30
+00:03:20,540 --> 00:03:27,900
+no they're carpenters right so we we need to keep track of that hairstylists hairstylists are kind
+
+31
+00:03:27,900 --> 00:03:31,720
+of close to the middle too right you have them they do have trust and stuff like that but they
+
+32
+00:03:31,720 --> 00:03:36,460
+also have to certify this person knows how to cut hair without killing people and without making them
+
+33
+00:03:36,460 --> 00:03:44,640
+look like monsters okay you know my sister's a hairstylist hi amy if you're out there um so uh
+
+34
+00:03:44,640 --> 00:03:51,080
+you know that that's this is how it goes and the tough part about any career so this is not
+
+35
+00:03:51,080 --> 00:03:56,900
+how you know why should i get certified in tech this is why should i certify period but we're now
+
+36
+00:03:56,900 --> 00:04:04,700
+going to move over to tech. So the answer is you should certify if you feel like or if society
+
+37
+00:04:04,700 --> 00:04:11,560
+feels like you need to be certified to prove your skills. And if you don't, you should stick with
+
+38
+00:04:11,560 --> 00:04:18,120
+producing output and building trust. And that means in the case of software developers putting
+
+39
+00:04:18,120 --> 00:04:22,720
+stuff on GitHub, you know, participating in open source projects, that's building trust. They want
+
+40
+00:04:22,720 --> 00:04:27,560
+to see you can work with a team you need to do everything in your power to build trust reputation
+
+41
+00:04:27,560 --> 00:04:33,080
+and portfolio and the truth is you kind of need some of this stuff as a surgeon you know you need
+
+42
+00:04:33,080 --> 00:04:38,680
+to show hey this bird this surgeon is has has been really great he's done all these amazing things but
+
+43
+00:04:38,680 --> 00:04:44,420
+but you know he has to certify with the medical board and hold his license and all that so there
+
+44
+00:04:44,420 --> 00:04:51,560
+is some crossover of course but um but that's tough um and by the way if there is when there
+
+45
+00:04:51,560 --> 00:04:56,540
+is crossover sometimes it makes sense for you just to lean towards a certification for example
+
+46
+00:04:56,540 --> 00:05:04,660
+as if actually as our friend here says it sucks that many certs are very expensive let me go to
+
+47
+00:05:04,660 --> 00:05:08,780
+the other one if certs are worth it or not all depends on your situation if you're already in
+
+48
+00:05:08,780 --> 00:05:13,040
+the industry and you have contracts you can always get a new job but if you're trying to get in nobody
+
+49
+00:05:13,040 --> 00:05:19,360
+will even look at you if you don't have anything to show so i think that's key i like those words
+
+50
+00:05:19,360 --> 00:05:24,320
+anything to show in some cases if you're trying to become a computer technician
+
+51
+00:05:24,320 --> 00:05:30,580
+you know getting an a plus certification makes sense if you have a lot of experience already as
+
+52
+00:05:30,580 --> 00:05:35,780
+a computer technician uh and you have that on your resume that shows you're being trusted
+
+53
+00:05:35,780 --> 00:05:41,900
+then you might not need to get the certification right so so the stuff that's on the light end of
+
+54
+00:05:41,900 --> 00:05:45,420
+certification over here there are some things that no matter how much experience you have such
+
+55
+00:05:45,420 --> 00:05:51,940
+is like cissp you know which is a you have to get that renewed every three years or an emt they have
+
+56
+00:05:51,940 --> 00:05:57,620
+to certify every year and they ain't going away thank god but some of the as this stuff approaches
+
+57
+00:05:57,620 --> 00:06:02,920
+the middle you have more of a choice you know do i do i get certified as a hairstylist man i got a
+
+58
+00:06:02,920 --> 00:06:07,360
+big following you know i got a lot of people who trust me and so you can depend on your trust as
+
+59
+00:06:07,360 --> 00:06:11,280
+opposed to some sort of it because you're not you're not building a community and sometimes
+
+60
+00:06:11,280 --> 00:06:16,460
+the certificate initially can buy you the trust it's like well i don't know who they are but i'm
+
+61
+00:06:16,460 --> 00:06:21,420
+going to trust them this is why word of mouth is so important important in in pretty much every
+
+62
+00:06:21,420 --> 00:06:28,700
+industry so my entire business here is is word of mouth very very little marketing i would put
+
+63
+00:06:28,700 --> 00:06:33,960
+myself over here with professional mentors you know i am not a certified teacher and i make sure
+
+64
+00:06:33,960 --> 00:06:38,740
+that's very clear that's why i don't i call myself a community as opposed to a school if you use the
+
+65
+00:06:38,740 --> 00:06:43,600
+word school or teacher or things like that you've you know you're invoking all kinds of societal
+
+66
+00:06:43,600 --> 00:06:48,400
+protections about what that means and that's fine that's the way society should be but my goal is to
+
+67
+00:06:48,400 --> 00:06:54,320
+be is to work for you you're the boss you know i'm not a teacher i'm i work for you i'm your helper
+
+68
+00:06:54,320 --> 00:07:00,620
+you tell me what to do okay so let's now back this up with a little bit more than just mr rob's
+
+69
+00:07:00,620 --> 00:07:06,400
+opinion i think a lot of this is intuitive though now let's take one comment here before i move on
+
+70
+00:07:06,400 --> 00:07:09,900
+It sucks that many certs are very expensive, especially in the tech world.
+
+71
+00:07:09,900 --> 00:07:14,180
+It makes it even more difficult to get them if you don't already have a well-paying job at the base.
+
+72
+00:07:14,180 --> 00:07:21,780
+And I think I'm going to come back to that comment because this is part of a conversation about the racket, which is certification.
+
+73
+00:07:21,780 --> 00:07:24,260
+And I'll end with that.
+
+74
+00:07:24,260 --> 00:07:27,000
+So stay tuned and we'll talk about that near the end.
+
+75
+00:07:27,000 --> 00:07:36,380
+Including how CompTIA is now lobbying for people to not be able to repair their own devices because they want to force you to take their tests.
+
+76
+00:07:36,400 --> 00:07:41,520
+and pay their money. So this is obviously a problem for society and we need to think about
+
+77
+00:07:41,520 --> 00:07:47,740
+this. So let's talk about the negative aspects of certification at the end. So we've covered
+
+78
+00:07:47,740 --> 00:07:52,240
+what certification means and generally why you might lean toward getting one. Let's now talk
+
+79
+00:07:52,240 --> 00:07:57,140
+about some, I want to bring in some other experts who've talked about this question on Quora that I
+
+80
+00:07:57,140 --> 00:08:02,080
+found some time ago. And then I want to return, and this is going to be more than 15 minutes,
+
+81
+00:08:02,080 --> 00:08:07,720
+we're going to return to when what is wrong with the certification system even
+
+82
+00:08:07,720 --> 00:08:13,480
+though but why we have to still use so next so here here the author of cracking
+
+83
+00:08:13,480 --> 00:08:16,840
+the coding interview this is considered the Bible of passing your whiteboard
+
+84
+00:08:16,840 --> 00:08:20,200
+interviews which I will talk about and I think her I think are unethical if not
+
+85
+00:08:20,200 --> 00:08:24,220
+illegal it doesn't matter they're still a thing in Silicon Valley if you want a
+
+86
+00:08:24,220 --> 00:08:26,840
+job there I would never work for a company that requires a whiteboard
+
+87
+00:08:26,840 --> 00:08:30,400
+interview and I don't recommend you work there either but if you want to
+
+88
+00:08:30,400 --> 00:08:36,920
+prepare for one. This is the Bible. And Gail, who made it, was a hiring manager. We're going to meet
+
+89
+00:08:36,920 --> 00:08:42,960
+her next. She was on Quora. I have a little problem with the fact that she produces a new
+
+90
+00:08:42,960 --> 00:08:48,120
+version of this in paper every year. I wish that that weren't the case. I wish there was an
+
+91
+00:08:48,120 --> 00:08:54,820
+alternative. It seems like a little bit of a money grab to me, Gail. So anyway, and I'm going to go
+
+92
+00:08:54,820 --> 00:09:00,180
+to the score question, which I thought really, really well dealt with the question. I was
+
+93
+00:09:00,180 --> 00:09:04,860
+actually very happy I could find it again having not looked for it in probably three years but it's
+
+94
+00:09:04,860 --> 00:09:09,300
+still there and I recommend you read the whole thing and here it is at the top it's core.com
+
+95
+00:09:09,300 --> 00:09:15,180
+are certifications for software engineers worth it and this is a really really perfect question
+
+96
+00:09:15,180 --> 00:09:20,880
+because you know spoiler alert I'll tell you the conclusion at the end is largely about the word
+
+97
+00:09:20,880 --> 00:09:26,520
+software engineers or the two words software engineers and so there's a little bit of a
+
+98
+00:09:26,520 --> 00:09:32,340
+disagreement it's not heated by any means in here about whether you should get a certification or
+
+99
+00:09:32,340 --> 00:09:39,820
+not and ultimately the conclusion i'll jump ahead is that if you uh are indeed basically you know
+
+100
+00:09:39,820 --> 00:09:43,660
+doing what i was talking about if you are if you're one of these people an engineer network
+
+101
+00:09:43,660 --> 00:09:48,960
+administrator or a software engineer in the sense that i am making system software which is what a
+
+102
+00:09:48,960 --> 00:09:55,660
+gentleman from microsoft actually mentions um then yeah that sounds like a reasonable thing
+
+103
+00:09:55,660 --> 00:10:02,380
+if you are a java developer hell no in fact gail's supposed to far i'm going to use her words which
+
+104
+00:10:02,380 --> 00:10:06,840
+are very strong in fact it was stronger than i would have i would have said it actually shocked
+
+105
+00:10:06,840 --> 00:10:12,620
+me that's why i'm so interested in this so first of all gail is somebody uh who coached she was
+
+106
+00:10:12,620 --> 00:10:19,220
+apparently one of the hiring people at um at the higher end companies for a while i believe google
+
+107
+00:10:19,220 --> 00:10:24,520
+actually she says the elite software companies microsoft google amazon etc are generally not
+
+108
+00:10:24,520 --> 00:10:29,020
+neutral about certifications for software engineers they they're actually negative
+
+109
+00:10:29,020 --> 00:10:34,380
+i have a feeling that she that she um changed that word to tell you the truth
+
+110
+00:10:34,380 --> 00:10:40,980
+um at one point no it says it was i thought she had pejorative in there at one point but anyway
+
+111
+00:10:40,980 --> 00:10:45,680
+so they view it negatively yes that's right if you have a certification and you're applying for
+
+112
+00:10:45,680 --> 00:10:52,520
+one of these companies and don't list your certification on your resume and i'm not going
+
+113
+00:10:52,520 --> 00:10:57,140
+to read all of her words here but i will say the reason is that the first paragraph is that while
+
+114
+00:10:57,140 --> 00:11:02,160
+certifications demonstrate some degree of knowledge that's not what those elite companies are looking
+
+115
+00:11:02,160 --> 00:11:06,600
+for they don't really care about what you know they assume that if you're smart and know the
+
+116
+00:11:06,600 --> 00:11:11,380
+basics of computer science, you'll be able to learn whatever knowledge is missing. A certification,
+
+117
+00:11:11,380 --> 00:11:17,640
+however, suggests that you do care about knowledge over improving your actual skills.
+
+118
+00:11:17,640 --> 00:11:24,100
+That is so important. And this is coming from someone who was directly responsible for hiring
+
+119
+00:11:24,100 --> 00:11:30,300
+at Google. So, you know, more importantly, however, the types of people who get certifications tend
+
+120
+00:11:30,300 --> 00:11:36,200
+to be the people, tend not to be the right caliber of engineer. And then this is a little
+
+121
+00:11:36,200 --> 00:11:40,220
+controversial. I, for example, have never considered getting a certification and nor have
+
+122
+00:11:40,220 --> 00:11:46,500
+any of the coders I know at these companies. That immediately throws into question her ability as a
+
+123
+00:11:46,500 --> 00:11:52,340
+coder. Thank you for the follow. If I want to learn more, I'm going to focus on taking classes
+
+124
+00:11:52,340 --> 00:11:57,000
+and of course there and building my own stuff. I might even try top coder blah blah blah and I'm
+
+125
+00:11:57,000 --> 00:12:02,740
+going to memorize Java facts so that I can show them that I've memorized the facts. I wouldn't do
+
+126
+00:12:02,740 --> 00:12:09,200
+that because i know that i know that no employer i want to work for would care about that yes this
+
+127
+00:12:09,200 --> 00:12:14,880
+is all circular i recognize that but basically she she's saying that the hiring people who hire
+
+128
+00:12:14,880 --> 00:12:21,520
+that people who are looking for good people are automatically going to look for people who
+
+129
+00:12:21,520 --> 00:12:29,180
+understand that certificate that the best way to demonstrate your skills is to produce content to
+
+130
+00:12:29,180 --> 00:12:37,280
+produce uh you know trust by participating in an open source project etc doing your top tail
+
+131
+00:12:37,280 --> 00:12:42,680
+competition stuff like that if you fill your resume if you stuff your resume with certificates
+
+132
+00:12:42,680 --> 00:12:47,260
+and you submit them in her opinion to google and microsoft and amazon they're gonna they're gonna
+
+133
+00:12:47,260 --> 00:12:50,960
+go why does he feel or she feel like they have to lean on these certificates so much
+
+134
+00:12:50,960 --> 00:12:55,720
+i mean shouldn't they shouldn't they be shouldn't there be like a body of their work already shouldn't
+
+135
+00:12:55,720 --> 00:12:59,500
+they already be like well-known in industry i mean if they're senior enough why are they
+
+136
+00:12:59,500 --> 00:13:03,260
+messing with these certificates oh i see they were like way way way long ago when they were
+
+137
+00:13:03,260 --> 00:13:09,040
+first breaking into the industry oh well that makes sense because i'm 15 and i i want a job
+
+138
+00:13:09,040 --> 00:13:13,420
+as a linux system administrator and nobody will take me seriously and that's that's the point of
+
+139
+00:13:13,420 --> 00:13:20,520
+our friend in chat here so so yeah you know and then but i do want to bring one other voice into
+
+140
+00:13:20,520 --> 00:13:27,560
+this conversation which is from a microsoft guy if i can find him um it's down here i can't find
+
+141
+00:13:27,560 --> 00:13:30,960
+it right now and i'm not i'll let you guys find it go through and search through this there's some
+
+142
+00:13:30,960 --> 00:13:39,320
+good good opinions on this um but the the sort of counter opinion of this is turned out to be
+
+143
+00:13:39,320 --> 00:13:45,840
+related to um someone who was using the terms who was taking you know exception with the term
+
+144
+00:13:45,840 --> 00:13:53,260
+software engineer. So software engineer is where it gets sticky. And by the way, that term came
+
+145
+00:13:53,260 --> 00:13:58,720
+from a woman who worked at NASA who felt that she wanted to add weight to her software developer
+
+146
+00:13:58,720 --> 00:14:02,040
+position. And so she started calling herself a software engineer. It's kind of an interesting
+
+147
+00:14:02,040 --> 00:14:10,920
+story. And a very, very talented, capable NASA person. And you get to be careful too, because
+
+148
+00:14:10,920 --> 00:14:15,620
+like some mechanical and chemical engineers and stuff, they just do not like that software
+
+149
+00:14:15,620 --> 00:14:20,820
+people call themselves engineers but it's becoming more of a thing these days particularly if you're
+
+150
+00:14:20,820 --> 00:14:25,060
+just coding in java and you're just making apps that's not really software engineering but it's
+
+151
+00:14:25,060 --> 00:14:29,380
+become the term so i even on my own documentation i have senior software engineer it's a pretty
+
+152
+00:14:29,380 --> 00:14:35,460
+standard term for uh what you're going to look for and hire so this this um i believe it was
+
+153
+00:14:35,460 --> 00:14:40,900
+microsoft i don't remember at the moment it's not as important as the point i guess but they were
+
+154
+00:14:40,900 --> 00:14:47,820
+saying that an engineer does need more certification and that follows that if you're an
+
+155
+00:14:47,820 --> 00:14:52,540
+ops engineer or a systems engineer or a software engineer that yeah you might need a certification
+
+156
+00:14:52,540 --> 00:14:59,240
+but they agreed um at the end that it was really the term that they were disagreeing with and not
+
+157
+00:14:59,240 --> 00:15:08,180
+the nature of the learning so um in this or the certification so when they when gail accepted
+
+158
+00:15:08,180 --> 00:15:13,620
+software developers just like okay let's switch the terminology software developer oh yeah yeah
+
+159
+00:15:13,620 --> 00:15:19,060
+yeah and they both agreed really soft on that you know um software network engineer and they're both
+
+160
+00:15:19,060 --> 00:15:22,420
+like oh no no no that's one thing where yeah you probably do need engineering so they pretty much
+
+161
+00:15:22,420 --> 00:15:28,820
+agreed um with what i'm sort of illustrating here and and so when you're trying to decide whether
+
+162
+00:15:28,820 --> 00:15:33,780
+you need a certification first of all you should ask does this career need a certification period
+
+163
+00:15:34,500 --> 00:15:41,540
+linux system administrator devops sre um you know or will or would it benefit from it because i'm
+
+164
+00:15:41,540 --> 00:15:44,980
+young or i'm trying to break in an industry and i've been a teacher and i want to get in
+
+165
+00:15:44,980 --> 00:15:52,260
+yeah sure or i'm really really young so the um new caller effort from the p-tech
+
+166
+00:15:52,260 --> 00:16:00,420
+colleges for ibm jenny ramidi who jenny ramidi who founded the ibm initiative that the k-16
+
+167
+00:16:00,420 --> 00:16:06,180
+Initiative, which has 16-year-olds getting jobs, both within IBM and elsewhere, immediately.
+
+168
+00:16:06,180 --> 00:16:10,380
+Well, they're stacked with certificates by the time that they get out.
+
+169
+00:16:10,380 --> 00:16:16,080
+And the same goes for WGU, which I'll just plug right now.
+
+170
+00:16:16,080 --> 00:16:21,300
+I do not have anything to do with these guys, other than maybe you want to get a master's
+
+171
+00:16:21,300 --> 00:16:24,200
+here sometime, wgu.edu.
+
+172
+00:16:24,200 --> 00:16:28,220
+And this is a mostly online.
+
+173
+00:16:28,220 --> 00:16:29,880
+It's accredited.
+
+174
+00:16:30,040 --> 00:16:38,880
+It's very trusted. It's been ranked the number one best deal in education for a very long time, depending on the degree you want to get.
+
+175
+00:16:38,880 --> 00:16:42,540
+So cybersecurity, let's say this is this is something you might want to look at.
+
+176
+00:16:42,540 --> 00:16:58,060
+I'll do I do a full video on WGU. In fact, I think I did one and getting a cybersecurity degree from an organization like WGU remotely makes a lot of sense because it includes all the cost of certification for free.
+
+177
+00:16:58,360 --> 00:17:00,820
+And you're not penalized for finishing the program early.
+
+178
+00:17:00,820 --> 00:17:04,940
+So that you pay a set amount and you can get through it really fast.
+
+179
+00:17:04,940 --> 00:17:06,280
+Why am I telling you about this?
+
+180
+00:17:06,280 --> 00:17:12,240
+Because this is, being a teacher, anything that finds itself on the certification end
+
+181
+00:17:12,240 --> 00:17:18,000
+of the spectrum actually plays very well to this kind of thing of like, you know, getting
+
+182
+00:17:18,000 --> 00:17:20,560
+a career because you can improve your skills.
+
+183
+00:17:20,560 --> 00:17:25,540
+In fact, they even have a certificate that's kind of in the green there called Certified
+
+184
+00:17:25,540 --> 00:17:26,640
+Website Developer.
+
+185
+00:17:27,060 --> 00:17:28,620
+You learn HTML and CSS, that's it.
+
+186
+00:17:28,620 --> 00:17:35,160
+Now, if you can't prove that you know HTML and CSS from your portfolio, you know.
+
+187
+00:17:35,160 --> 00:17:40,400
+But WGU is heavy on the certificates because they are a remote program.
+
+188
+00:17:40,400 --> 00:17:43,260
+You do get a mentor, but they're a remote program.
+
+189
+00:17:43,260 --> 00:17:48,980
+So they really depend on this point that our friend is making in chat that you really need to prove your stuff.
+
+190
+00:17:48,980 --> 00:17:52,340
+And a lot of people are changing careers or breaking in.
+
+191
+00:17:53,600 --> 00:18:00,400
+so i hope that that has covered the certification question so you can help evaluate whether you
+
+192
+00:18:00,400 --> 00:18:10,000
+really need one traditionally it is broken into two shops apps and ops in fact the local college
+
+193
+00:18:10,000 --> 00:18:17,360
+here davidson college they have a sock and a knock the sock is the software operation center
+
+194
+00:18:17,360 --> 00:18:22,080
+and the knock is the network operation center and that's you know that's all the operations
+
+195
+00:18:23,200 --> 00:18:28,560
+and it is traditionally divided into those two parts and and you can make the case that devops
+
+196
+00:18:28,560 --> 00:18:34,400
+is you know both is the industry and the um methodology for connecting the two and keeping
+
+197
+00:18:34,400 --> 00:18:40,160
+them you know singing kumbaya and working well together and stuff so it's like how does this
+
+198
+00:18:40,160 --> 00:18:47,360
+software stuff get deployed to the you know to the operation center i wish i still had the um
+
+199
+00:18:48,400 --> 00:18:53,440
+i threw it away but viable one of our chat members gave me the there's a there's a picture
+
+200
+00:18:53,440 --> 00:18:58,960
+of a girl in front of a birding house and said oh my job's done that's ops problem now
+
+201
+00:18:58,960 --> 00:19:05,360
+because they just finished their software it's a it's an age-old um a conflict actually and and
+
+202
+00:19:05,360 --> 00:19:11,040
+there's lots of jokes about something called the bastard operator from hell bfh because they would
+
+203
+00:19:11,040 --> 00:19:17,120
+have to say is your is your software worthy and i'll probably do a video on on on that cultural
+
+204
+00:19:17,120 --> 00:19:23,200
+thing at some point it's pretty fun actually um and it's probably related more to devops so we'll
+
+205
+00:19:23,200 --> 00:19:28,240
+go into that because devops aspires to squelch that fire and make that work but why do you care
+
+206
+00:19:28,240 --> 00:19:34,960
+because if you tend to gravitate towards software the number one thing you should be doing is is
+
+207
+00:19:34,960 --> 00:19:39,040
+is learning languages and producing things with those languages while you learn them don't wait
+
+208
+00:19:39,040 --> 00:19:44,160
+until you learn a language don't ever read an entire book and then go do it do this stuff
+
+209
+00:19:44,160 --> 00:19:48,900
+experiment while you're doing it and then get involved read people's code go get it on a team
+
+210
+00:19:48,900 --> 00:19:55,640
+for open source prove to to everyone the world that you can be a software developer and frankly
+
+211
+00:19:55,640 --> 00:20:00,000
+you don't need a certificate if you can do that i know that because i got people who just got jobs
+
+212
+00:20:00,000 --> 00:20:05,340
+at 16 who are doing that very thing they proved it through their through their what they had done
+
+213
+00:20:05,340 --> 00:20:09,520
+and they could talk about what they had done with great with great excitement enthusiasm in their
+
+214
+00:20:09,520 --> 00:20:15,680
+voice. So that was very convincing. If you're going into cybersecurity, that's a really solid
+
+215
+00:20:15,680 --> 00:20:19,720
+or a network engineer. You definitely want to just do nothing more than get the certificates.
+
+216
+00:20:19,720 --> 00:20:24,760
+You probably want to get an A plus and then get the network ones. And I'm going to do a whole
+
+217
+00:20:24,760 --> 00:20:30,360
+video on the path to cybersecurity engineer, senior cybersecurity. I'm not one. I did work
+
+218
+00:20:30,360 --> 00:20:37,620
+indirectly with security as a sort of system software developer and wrote protocols for
+
+219
+00:20:37,620 --> 00:20:41,820
+collecting data and audit data at IBM so I can speak to that from that
+
+220
+00:20:41,820 --> 00:20:50,700
+perspective but this certification for for for different security operations
+
+221
+00:20:50,700 --> 00:20:53,460
+kinds of things is something I would definitely get a certificate for and I
+
+222
+00:20:53,460 --> 00:20:58,140
+can talk about the ones that I that I know are required this goes back to WGU
+
+223
+00:20:58,140 --> 00:21:01,380
+they have certificates that they have you know collaborated with the
+
+224
+00:21:01,380 --> 00:21:05,760
+government on and certifications that are not required that are particularly
+
+225
+00:21:05,760 --> 00:21:13,060
+valuable in the industry, such as OSCP. So these are all topics I'll cover in other streams or
+
+226
+00:21:13,060 --> 00:21:24,100
+other chats. But back to this question here. So this has been a long video, but that's okay. You
+
+227
+00:21:24,100 --> 00:21:28,860
+can chop it if you don't want to go on. But I now want to talk about some of the negative aspect of
+
+228
+00:21:28,860 --> 00:21:32,900
+certification. So this is where you can end if you don't want to hear things go negative.
+
+229
+00:21:34,040 --> 00:21:41,080
+certification has become a complete racket. There are people who provide certifications who have
+
+230
+00:21:41,080 --> 00:21:46,240
+no business providing it. And one of the biggest offenders of this is CompTIA, the biggest one in
+
+231
+00:21:46,240 --> 00:21:56,740
+the world. Lawsuit against right to repair. So this has been in the news this month recently.
+
+232
+00:21:56,740 --> 00:22:06,880
+this is what february 2020 and i i won't uh oh wow company this is new information when did this
+
+233
+00:22:06,880 --> 00:22:15,160
+come eight days ago oh oh this is great okay so give you the background here this is super
+
+234
+00:22:15,160 --> 00:22:21,800
+interesting i didn't know about this um come to a very hit the news big time because the company
+
+235
+00:22:21,800 --> 00:22:26,020
+which is one of the companies that gives you a plus and network plus and linux plus and a lot
+
+236
+00:22:26,020 --> 00:22:29,080
+of required certifications for different organizations, particularly the government
+
+237
+00:22:29,080 --> 00:22:35,960
+require A+, if you want to be in Department of Defense, they went about on a lobbying spree
+
+238
+00:22:35,960 --> 00:22:41,460
+with local governments asking them to go to vote against the right to repair, which was
+
+239
+00:22:41,460 --> 00:22:45,820
+shutting down small-time repairmen and people who wanted to just work on iPhones and stuff.
+
+240
+00:22:45,820 --> 00:22:51,660
+And they were arguing that they had no right to do that, that it was insecure, and that
+
+241
+00:22:51,660 --> 00:23:00,960
+our country was less secure for and that ultimately we would be worse off without a lot of people who
+
+242
+00:23:00,960 --> 00:23:08,680
+received their certification now there's a surprise right and this really really pissed a lot of
+
+243
+00:23:08,680 --> 00:23:14,340
+people off technologists there's people boycotting comp ti certificates you know people were suggesting
+
+244
+00:23:14,340 --> 00:23:19,860
+i throw my book out the window i you know i'm always always hated certificates i'm just going
+
+245
+00:23:19,860 --> 00:23:23,960
+to tell you because nine times out of ten the certificate is not testing your knowledge
+
+246
+00:23:23,960 --> 00:23:29,720
+and in the case of CompTIA let's just give you an example Linux plus you have to take like a 60
+
+247
+00:23:29,720 --> 00:23:35,680
+question multiple choice test down in a testing center that's like Fort Knox and you have to pay
+
+248
+00:23:35,680 --> 00:23:41,580
+your money no matter what you don't get a retake that's it and one of the other reasons to go to
+
+249
+00:23:41,580 --> 00:23:48,260
+WG by the way is you get two retakes for free so you know after that by the way you're done
+
+250
+00:23:48,260 --> 00:23:52,180
+apparently you can never take the test again and you're out of the program so you better make sure
+
+251
+00:23:52,180 --> 00:23:57,520
+you're ready to take those now i'm i'm a guy kind of guy who horribly tests horribly i just i am a
+
+252
+00:23:57,520 --> 00:24:03,580
+hands-on guy i'm constantly practically inclined and i'm very thorough so i take a long time to
+
+253
+00:24:03,580 --> 00:24:10,620
+accomplish anything so um for me this is you know i'm not a comp ti guy certifications guy so
+
+254
+00:24:10,620 --> 00:24:14,540
+i'm already kind of against it as it is because it's not testing you now the offensive security
+
+255
+00:24:14,540 --> 00:24:19,940
+for example, that organization has certificates where you have to have a connection to their
+
+256
+00:24:19,940 --> 00:24:26,100
+virtual private network, their VPN, and you work on actual systems. You break in and they give you
+
+257
+00:24:26,100 --> 00:24:30,400
+a challenge and you have to finish the challenges in 24 hours. That's the way I believe certifications
+
+258
+00:24:30,400 --> 00:24:35,400
+should be measured. That is a measure of your skill. And you can probably think back to a movie
+
+259
+00:24:35,400 --> 00:24:39,700
+or two where someone had to prove their skill and they had to do some outstanding feat in front of
+
+260
+00:24:39,700 --> 00:24:45,580
+everyone and prove it they didn't sit down and answer a theoretical like question and you know
+
+261
+00:24:45,580 --> 00:24:51,540
+for multiple choice quiz on whether on on their skills they actually had to do them and i've had
+
+262
+00:24:51,540 --> 00:24:59,360
+um a respectable um leader and teacher at a community college in the network side um bring
+
+263
+00:24:59,360 --> 00:25:04,000
+in candidates for networking and and put them in front of some things to work on it who had received
+
+264
+00:25:04,000 --> 00:25:09,220
+their certificates and they couldn't do anything so they had to say i'm sorry no you need to go
+
+265
+00:25:09,220 --> 00:25:15,660
+actually get some experience. So I just want to tell you that because if you can prove you can do
+
+266
+00:25:15,660 --> 00:25:24,140
+something, um, even with stuff that lends itself more to certification, that will always be better.
+
+267
+00:25:24,140 --> 00:25:29,900
+It will always be better to have actual experience. And that means setting up a
+
+268
+00:25:29,900 --> 00:25:35,160
+mail server in your house for fun, which I did. Um, or, you know, running Kubernetes in your house
+
+269
+00:25:35,160 --> 00:25:39,820
+for fun and putting and putting Minecraft servers on there or rebuilding your own computer or you
+
+270
+00:25:39,820 --> 00:25:43,900
+know installing Linux seven different times with all the different operating systems and practicing
+
+271
+00:25:43,900 --> 00:25:50,040
+these things get you experience whether or not you certify and the the the first person you
+
+272
+00:25:50,040 --> 00:25:56,080
+certified for Linux essentials actually did that he was you know the kind of kid he played around
+
+273
+00:25:56,080 --> 00:26:02,880
+a lot with stuff and he went down and aced his his um you know at Linux essentials so there's
+
+274
+00:26:02,880 --> 00:26:07,540
+other things LPIC is a little bit harder but my point is experience is always going to win out
+
+275
+00:26:07,540 --> 00:26:12,680
+so don't think that you can go through the A plus book and begin the A plus book is pretty funny
+
+276
+00:26:12,680 --> 00:26:16,440
+because when you're reading through it you're like okay well do this and this and this they're
+
+277
+00:26:16,440 --> 00:26:20,260
+telling you what all the sockets and all the you know what serial is and all that jazz and you're
+
+278
+00:26:20,260 --> 00:26:26,360
+like it's all pictures of computers where if you don't even have a computer to work on you're kind
+
+279
+00:26:26,360 --> 00:26:33,060
+of messed up and so i've i've made a i've made a good point of of that here is about i have a lab
+
+280
+00:26:33,060 --> 00:26:37,960
+with a bunch of stuff you can play with it's very montessori montessori you know you take a thing
+
+281
+00:26:37,960 --> 00:26:41,720
+out and you experiment and you play and you learn through experience well that's kind of what i have
+
+282
+00:26:41,720 --> 00:26:46,060
+here looking around i have a bunch of stuff you know electronics and computers and everything
+
+283
+00:26:46,060 --> 00:26:53,160
+and people can just take it and mess with it and then learn hands-on and then when the tests come
+
+284
+00:26:53,160 --> 00:26:57,540
+up there much easier. You still have to do some reading and theory, but most of it is hands-on.
+
+285
+00:26:57,540 --> 00:27:04,080
+So get yourself some hands-on access. So let's talk about CompTIA. So it's really great to hear
+
+286
+00:27:04,080 --> 00:27:09,120
+that CompTIA stopped lobbying because thanks to online pressure, and I want to believe that that
+
+287
+00:27:09,120 --> 00:27:16,160
+came about through Louis Grossman. Yeah, he was the one in the video, so you should get all the
+
+288
+00:27:16,160 --> 00:27:22,480
+credit so but this is part of my i suppose disillusionment with certification in general
+
+289
+00:27:22,480 --> 00:27:28,480
+is that it's a racket i mean it is a real racket the cissp there's a real funny
+
+290
+00:27:28,480 --> 00:27:34,580
+god i wish i could find i think that might even be in the quora thing i think this thread the
+
+291
+00:27:34,580 --> 00:27:40,960
+quora thread where is it i think it has somebody chimes in who got their cissp for it's a security
+
+292
+00:27:40,960 --> 00:27:47,460
+certification it's largely on the executive side and she mentioned that she just she just knows she
+
+293
+00:27:47,460 --> 00:27:50,920
+has to go pay her three hundred dollars every two years or something and it's just part of the ritual
+
+294
+00:27:50,920 --> 00:27:57,340
+and she just has to plan on it nothing's changed but she has to do it every time and so you get
+
+295
+00:27:57,340 --> 00:28:01,280
+stuff that's in the gray area where people are pushing saying hey you should really certify
+
+296
+00:28:01,280 --> 00:28:06,280
+and and by the way you should pay us for the certification and the person's like i can i have
+
+297
+00:28:06,280 --> 00:28:10,300
+overwhelming experience demonstrating my skills why are you making me do this every time but you
+
+298
+00:28:10,300 --> 00:28:16,780
+would never be okay with an emt saying why are you making me certify in cpr every year right so
+
+299
+00:28:16,780 --> 00:28:21,900
+it's an ongoing debate but unfortunately there's this level of greed and corruption in the
+
+300
+00:28:21,900 --> 00:28:26,480
+certification industry because it's a racket they have a total monopoly com cia in particular
+
+301
+00:28:26,480 --> 00:28:31,860
+so so they they make all the rules this is the same problem as the sat test and the act they're
+
+302
+00:28:31,860 --> 00:28:38,560
+all run by the same groups and they all suck but they have all the power and so they make it happen
+
+303
+00:28:38,560 --> 00:28:43,040
+um and so that's that's where i view certifications kind of negatively
+
+304
+00:28:43,040 --> 00:28:47,620
+um however and that's why i don't have one because to be quite honest i'm like
+
+305
+00:28:47,620 --> 00:28:52,780
+i would rather work five times as hard to prove with my own size like you want to come you want
+
+306
+00:28:52,780 --> 00:28:56,300
+to come down to my place i'll show you the lab where i built my own you know this and this and
+
+307
+00:28:56,300 --> 00:29:01,920
+this i mean and i'm so convinced and and try to be i've never needed to do that of course all the
+
+308
+00:29:01,920 --> 00:29:07,320
+jobs i've applied for they were more traditional so they they they hired you based on your experience
+
+309
+00:29:07,320 --> 00:29:14,240
+in fact the first job i got i listed on my resume you know set up virtual machines automated through
+
+310
+00:29:14,240 --> 00:29:21,180
+apache server for 256 virtual machines or so something like that and um the interviewer who
+
+311
+00:29:21,180 --> 00:29:29,140
+is um going to be my boss asked me point blank did you do this and i said absolutely you want
+
+312
+00:29:29,140 --> 00:29:35,740
+to see the pearl code it was the 90s but he's like because because that was what he wanted
+
+313
+00:29:35,740 --> 00:29:39,240
+And there's a number of lessons involved in that story that I'll tell another day.
+
+314
+00:29:39,240 --> 00:29:48,800
+But the number one lesson from the story was I had a specific, you know, demonstrable, measurable results on my resume that could be validated.
+
+315
+00:29:48,800 --> 00:29:52,640
+So, you know, there you go.
+
+316
+00:29:52,640 --> 00:29:55,260
+That's my take on certificates.
+
+317
+00:29:55,260 --> 00:29:56,980
+Yes, they help you.
+
+318
+00:29:56,980 --> 00:30:02,320
+But then there's one other negative part about certificates that I want to talk about before we leave this topic.
+
+319
+00:30:03,780 --> 00:30:11,340
+people who rely on certificates to hire you are lazy most of the time they're lazy now if it's a
+
+320
+00:30:11,340 --> 00:30:15,560
+lawyer yeah they want to make sure you pass the bar and you've got you know all the things in
+
+321
+00:30:15,560 --> 00:30:20,720
+place to prove that you know what you're doing but there i have experienced this and i've helped
+
+322
+00:30:20,720 --> 00:30:27,760
+do some hiring and um you know none of the people that i was working with in god were these kind of
+
+323
+00:30:27,760 --> 00:30:35,260
+people. But I have definitely got the sense that there are hiring people in the industry who are
+
+324
+00:30:35,260 --> 00:30:42,020
+so desperate to get help that they will grab a certificate, somebody with a certificate,
+
+325
+00:30:42,020 --> 00:30:47,680
+and they'll stick them in the door. And I know this because I know of one specific case where,
+
+326
+00:30:47,680 --> 00:30:50,180
+by the way, this guy was later taken away by the...
+
+327
+00:30:57,760 --> 00:31:04,060
+for many people the certificates are an excuse well I hired him and they had an
+
+328
+00:31:04,060 --> 00:31:08,800
+MCSP and so if they do badly you can say well look I didn't look he has an
+
+329
+00:31:08,800 --> 00:31:12,400
+MCSP on his thing it's not my fault that I hired a bad guy he's a bad guy he
+
+330
+00:31:12,400 --> 00:31:15,340
+lied about a certificate or the certificate program is crap they
+
+331
+00:31:15,340 --> 00:31:20,240
+measured him incorrectly has nothing to do with me the hiring manager that's my
+
+332
+00:31:20,240 --> 00:31:24,640
+main point of disagreement if you're hiring somebody your job is to make
+
+333
+00:31:24,640 --> 00:31:27,660
+sure they're gonna work on the team it's not to freak them out in front of a
+
+334
+00:31:27,660 --> 00:31:32,200
+of a whiteboard or it's not to look at the right letters on the resume it's to
+
+335
+00:31:32,200 --> 00:31:37,420
+examine their experience and examine how they do on the job and hire them based
+
+336
+00:31:37,420 --> 00:31:41,000
+on that and have the confidence to back it up because you witnessed it and to
+
+337
+00:31:41,000 --> 00:31:43,920
+take responsibility for your recommendation for this person coming
+
+338
+00:31:43,920 --> 00:31:48,480
+into your company and I've seen the opposite of that I've seen I've seen one
+
+339
+00:31:48,480 --> 00:31:51,660
+kid to make it all the way in a kid don't say he's the one who's taken by
+
+340
+00:31:51,660 --> 00:31:55,780
+the FBI he put MCSP on his resume and that I somebody decided to call him out
+
+341
+00:31:55,780 --> 00:31:58,780
+on it so they called it and they looked it up cities after actually have it and
+
+342
+00:31:58,780 --> 00:32:02,380
+after he'd already been hired they asked him point-blank you told us you have
+
+343
+00:32:02,380 --> 00:32:05,780
+MCSP on your resume and it was like it was a stamp it wasn't even like a
+
+344
+00:32:05,780 --> 00:32:15,340
+letters and he said I didn't say I ever had one that actually happened it's no
+
+345
+00:32:15,340 --> 00:32:19,660
+surprise that this guy was taken away by the FBI for freaking and for stealing
+
+346
+00:32:19,660 --> 00:32:23,540
+credit card money I wish I would been there on that day I wish anything I'd
+
+347
+00:32:23,540 --> 00:32:31,140
+been there on that day um so you know just these are i i'm sorry i'm ending on a negative tone but
+
+348
+00:32:31,140 --> 00:32:36,560
+but when you go into this certification game just know have your eyes wide open make sure someone's
+
+349
+00:32:36,560 --> 00:32:41,120
+not taking advantage of you there's nothing like giving somebody a piece of paper and making them
+
+350
+00:32:41,120 --> 00:32:47,120
+feel like they've done something you know that false validation and they and they go out and
+
+351
+00:32:47,120 --> 00:32:50,560
+the thing that's really insidious about this is that people actually think they know it
+
+352
+00:32:50,560 --> 00:32:55,300
+i really really hate this about clubs free code camps guilty of this too
+
+353
+00:32:55,300 --> 00:32:59,920
+they give you a nice certificate at the end of your of your web development thing i tested 40
+
+354
+00:32:59,920 --> 00:33:05,020
+people none of them could make a web page from beginning to end not a single one so
+
+355
+00:33:05,020 --> 00:33:12,040
+you know what was wrong was it the system was it me was it them i deliberately didn't help i
+
+356
+00:33:12,040 --> 00:33:16,360
+helped them after that of course there's no repetition that was the problem so just go into
+
+357
+00:33:16,360 --> 00:33:21,820
+with your eyes open. It can be a great thing. It can also be a very bad thing. And be informed.
+
+358
+00:33:21,820 --> 00:33:28,900
+Read this Quora article if you can find it. And I'm happy to answer questions. So I'm going to
+
+359
+00:33:28,900 --> 00:33:35,160
+read here. It says, I really don't like to think that putting time limits on things like that is a
+
+360
+00:33:35,160 --> 00:33:38,760
+good idea because most people can't perform while being watched under pressure. And actually, I'm
+
+361
+00:33:38,760 --> 00:33:42,880
+glad you brought that up because I actually believe that this is illegal and it's just yet to be
+
+362
+00:33:42,880 --> 00:33:48,480
+tested in court there are certain people on the spectrum of which i work with many
+
+363
+00:33:48,480 --> 00:33:56,300
+and there there are certain psychological conditions that legally you're not required
+
+364
+00:33:56,300 --> 00:34:02,180
+to disclose but that would be put on test if you were to stick them in front of a whiteboard they
+
+365
+00:34:02,180 --> 00:34:06,620
+would collapse but there are some of your best hires and the most brilliant by the way to give
+
+366
+00:34:06,620 --> 00:34:12,660
+ibm kudos on this ibm is really well versed in dealing with these type of people um and they
+
+367
+00:34:12,660 --> 00:34:19,320
+have um over the years my i don't have a lot of specific references most of it's anecdotal but
+
+368
+00:34:19,320 --> 00:34:23,620
+i just get the sense they've been around them so they know what to do for example they don't
+
+369
+00:34:23,620 --> 00:34:30,080
+like open floor plan for god's sake you know um the nicest recruiter experiments i've
+
+370
+00:34:30,080 --> 00:34:40,720
+when they let me work with the team for a week then they decided if I were a good candidate or
+
+371
+00:34:40,720 --> 00:34:47,640
+not that is exactly exactly god you're like my favorite person today that is exactly what should
+
+372
+00:34:47,640 --> 00:34:52,240
+be done and I actually told that to a hiring manager or somebody at Google it wasn't a hiring
+
+373
+00:34:52,240 --> 00:34:55,860
+manager and they said well unfortunately not everybody can fly out for a week or a month
+
+374
+00:34:55,860 --> 00:34:59,320
+from their current country or location to be tested.
+
+375
+00:34:59,320 --> 00:35:01,080
+And that's unfortunate.
+
+376
+00:35:01,080 --> 00:35:02,000
+That's true, right?
+
+377
+00:35:02,000 --> 00:35:03,380
+So if you want to hire somebody internationally
+
+378
+00:35:03,380 --> 00:35:04,840
+and you want to test them out
+
+379
+00:35:04,840 --> 00:35:07,360
+and you don't have something there in their region,
+
+380
+00:35:07,360 --> 00:35:07,940
+what do you do?
+
+381
+00:35:07,940 --> 00:35:10,440
+Do you pay the money to fly them out?
+
+382
+00:35:10,440 --> 00:35:12,640
+I think it would still be cheaper than a bad hire.
+
+383
+00:35:12,640 --> 00:35:15,460
+You cannot guarantee a good hire better
+
+384
+00:35:15,460 --> 00:35:17,160
+than bringing someone saying,
+
+385
+00:35:17,160 --> 00:35:18,520
+you have two weeks to perform.
+
+386
+00:35:18,520 --> 00:35:19,820
+Show us what you got.
+
+387
+00:35:19,820 --> 00:35:21,820
+And it's all on our dime
+
+388
+00:35:21,820 --> 00:35:23,120
+and we will pay for you to be here.
+
+389
+00:35:23,120 --> 00:35:25,460
+I think these companies,
+
+390
+00:35:25,660 --> 00:35:26,420
+the big ones in particular,
+
+391
+00:35:26,420 --> 00:35:28,180
+who have the money to do that kind of thing,
+
+392
+00:35:28,180 --> 00:35:31,280
+it would be in their best interest to do so.
+
+393
+00:35:31,280 --> 00:35:35,820
+And they would have other relatively modest versions of screening.
+
+394
+00:35:35,820 --> 00:35:38,120
+And then, you know, not the whiteboard thing.
+
+395
+00:35:38,120 --> 00:35:40,960
+And then go and see how they work with a team.
+
+396
+00:35:40,960 --> 00:35:42,880
+There's so many things you need to test about this person
+
+397
+00:35:42,880 --> 00:35:45,500
+besides whether they can answer how to jump out of a blunder.
+
+398
+00:35:45,500 --> 00:35:49,460
+So, yeah, that prevents you from recruiting anyone
+
+399
+00:35:49,460 --> 00:35:51,440
+that isn't Cape compatible, right?
+
+400
+00:35:51,440 --> 00:35:52,560
+And I completely agree.
+
+401
+00:35:52,560 --> 00:35:54,860
+You can have somebody who's a total, total match.
+
+402
+00:35:55,660 --> 00:36:00,140
+on paper and they just don't work with your team dynamic and i we had to deal with this
+
+403
+00:36:00,140 --> 00:36:04,140
+with one person at ibm unfortunately and i i don't want to get into detail it was kind of negative
+
+404
+00:36:04,140 --> 00:36:12,220
+um we had to remove him and i know of another person who i i can't talk about who had somebody
+
+405
+00:36:12,220 --> 00:36:16,460
+dig them their roots they're called technocrats and they'd really dug themselves into the
+
+406
+00:36:16,460 --> 00:36:19,980
+organization so that they were indispensable and everything would collapse without them and they
+
+407
+00:36:19,980 --> 00:36:24,300
+did on a purpose and so yeah you want to identify these kind of people they might be really smart
+
+408
+00:36:24,300 --> 00:36:26,920
+but you want to identify those personal practices
+
+409
+00:36:26,920 --> 00:36:28,640
+to decide if you want to.
+
+410
+00:36:28,640 --> 00:36:30,100
+And they might have 1,000 certificates.
+
+411
+00:36:30,100 --> 00:36:30,620
+Who cares?
+
+412
+00:36:30,620 --> 00:36:32,020
+You need the trust, right?
+
+413
+00:36:32,020 --> 00:36:33,320
+You need the trust.
+
+414
+00:36:33,320 --> 00:36:37,100
+And you can't test trust until you observe them.
+
+415
+00:36:37,100 --> 00:36:39,800
+And that goes for any hire.
+
+416
+00:36:39,800 --> 00:36:42,040
+Steve Jobs and Bill Gates both said
+
+417
+00:36:42,040 --> 00:36:43,360
+the best thing that they ever did
+
+418
+00:36:43,360 --> 00:36:44,720
+is figure out how to hire the right people.
+
+419
+00:36:44,720 --> 00:36:48,580
+So, you know, be the right people.
+
+420
+00:36:48,580 --> 00:36:50,380
+I'll end with that.
+
+421
+00:36:50,380 --> 00:36:51,480
+Be the right people.
+
+422
+00:36:51,480 --> 00:36:53,260
+Make sure if you get a certificate
+
+423
+00:36:53,260 --> 00:36:57,840
+get that you work on ways to demonstrate trust and responsibility and all that other jazz but
+
+424
+00:36:57,840 --> 00:37:02,760
+don't shy away from them if you think it'll help you out i hope this helps somebody out there i'm
+
+425
+00:37:02,760 --> 00:37:09,580
+gonna sign off for now um i have a session here waiting and um so do that whatever that thing is
+
+426
+00:37:09,580 --> 00:37:11,920
+like and subscribe if if you want to hear more
+

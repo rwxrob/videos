@@ -1,0 +1,64 @@
+1
+00:00:00,000 --> 00:00:07,340
+So, we did a video about the web, and somebody made the comment that they took what I was saying to mean the internet.
+
+2
+00:00:07,340 --> 00:00:15,180
+And so I want to clarify, the internet and the web are not the same thing, the interwebs, right?
+
+3
+00:00:15,180 --> 00:00:22,220
+The internet, without getting deep into that, we will get into it in another video about what networking is and how it works.
+
+4
+00:00:22,220 --> 00:00:26,160
+The internet is a method of connecting computers, generally.
+
+5
+00:00:27,000 --> 00:00:42,140
+And the World Wide Web is a specific usage of those connected computers, just like email, just like streaming, just like IRC messaging, gaming, gaming, you know, uses the Internet.
+
+6
+00:00:42,140 --> 00:00:48,920
+So, you know, it's fair to say that Minecraft, which is having an anniversary coming up, is a Internet technology.
+
+7
+00:00:48,920 --> 00:00:54,380
+It can be played over the Internet, but the Minecraft doesn't have anything to do with the World Wide Web at all.
+
+8
+00:00:54,380 --> 00:01:03,400
+right so the web uses the internet uh as a method of communicating and there are many other
+
+9
+00:01:03,400 --> 00:01:09,320
+similar technologies when the web came out such as gopher uh well at least one other technology
+
+10
+00:01:09,320 --> 00:01:16,340
+that tried to do the same thing right that collaborative way of storing uh data documents
+
+11
+00:01:16,340 --> 00:01:21,920
+in particular and allowing them to be shared um so there have been other approaches in the past
+
+12
+00:01:21,920 --> 00:01:27,920
+I've actually tried to invent something called the knowledge exchange grid, which is was I'm not going to do that anymore.
+
+13
+00:01:27,920 --> 00:01:30,900
+But it would be an attempt to make a better World Wide Web.
+
+14
+00:01:30,900 --> 00:01:37,260
+That's not so cluttered with all of the different things that are in it, which create problems today.
+
+15
+00:01:37,260 --> 00:01:43,940
+So the Web is not the Web requires the Internet, but the Web is not the Internet.
+
+16
+00:01:43,940 --> 00:01:47,420
+They are not synonyms. OK.
+

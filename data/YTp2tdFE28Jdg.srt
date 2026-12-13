@@ -1,0 +1,368 @@
+1
+00:00:00,000 --> 00:00:01,380
+I mean, another one off the cuff here.
+
+2
+00:00:01,380 --> 00:00:03,280
+How do you maintain a large code base?
+
+3
+00:00:03,280 --> 00:00:05,800
+I mean, this is a really broad question,
+
+4
+00:00:05,800 --> 00:00:08,460
+but obviously you have to have
+
+5
+00:00:08,460 --> 00:00:09,400
+some kind of source management.
+
+6
+00:00:09,400 --> 00:00:10,120
+I'll tell you a story.
+
+7
+00:00:10,120 --> 00:00:12,700
+So I came onto an operations team.
+
+8
+00:00:12,700 --> 00:00:16,720
+It was kind of a dream team that I got invited to.
+
+9
+00:00:16,720 --> 00:00:17,960
+It was really nice being invited.
+
+10
+00:00:17,960 --> 00:00:22,740
+And I was actually referred from a friend
+
+11
+00:00:22,740 --> 00:00:24,100
+and they said, you should go for this position.
+
+12
+00:00:24,100 --> 00:00:24,560
+I said, okay.
+
+13
+00:00:24,560 --> 00:00:25,740
+So I did.
+
+14
+00:00:25,740 --> 00:00:28,560
+And when I was in the design meeting,
+
+15
+00:00:29,100 --> 00:00:52,620
+And one of the things that they asked was, you know, how are we going to organize this content and everything? And these were all operations people, they were admins and stuff. And that's what we call them back then. And I, so I mean, I asked simple, silly questions, like, how are we going to uniquely identify all of our, you know, machines in here and everything?
+
+16
+00:00:53,180 --> 00:00:56,940
+and one of the things that i i brought to the table in addition to that i remember that meeting
+
+17
+00:00:56,940 --> 00:01:01,260
+was well how are we going to you know where's your source code and it was all in a bunch of tarballs
+
+18
+00:01:01,260 --> 00:01:07,660
+and if you don't know what a tarball is i'm not even kidding their entire code base
+
+19
+00:01:07,660 --> 00:01:15,260
+was a ton of scripts that were all in tar and and gzip and they were just mixed over and their
+
+20
+00:01:15,260 --> 00:01:19,900
+backup process was like having it in two different shared drives and i mean they had no point they
+
+21
+00:01:19,900 --> 00:01:24,700
+they hadn't done any software development on this is a huge project I mean they they they it was a
+
+22
+00:01:24,700 --> 00:01:29,000
+bunch of system administrators who really really really knew their system administrative stuff
+
+23
+00:01:29,000 --> 00:01:32,280
+and they knew what they wanted they knew what they wanted to make but they had no software
+
+24
+00:01:32,280 --> 00:01:36,720
+background at all almost none and it made me look really good because I as I've said to other people
+
+25
+00:01:36,720 --> 00:01:41,960
+you know if you're in an operations role and you are like the only person who codes you're a star
+
+26
+00:01:41,960 --> 00:01:46,800
+because you know but whereas if you're in a you know in a room with a bunch of other lead coders
+
+27
+00:01:46,800 --> 00:01:52,880
+and you're just an operations programmer you're you're like bottom of the totem pole and so i kind
+
+28
+00:01:52,880 --> 00:01:58,320
+of you know have learned to code and stuff going going up that that that ladder there but i would
+
+29
+00:01:58,320 --> 00:02:05,520
+just say that you have to have source management and the story goes they had none and so i said
+
+30
+00:02:05,520 --> 00:02:12,240
+hey let's try this and so i set up cbs if you remember that does anybody remember that i don't
+
+31
+00:02:12,240 --> 00:02:18,240
+think anybody remembers it it was in source management system uh and then i set up subversion
+
+32
+00:02:18,240 --> 00:02:23,840
+after that that was like two or three layers after that and then right right before i left that team
+
+33
+00:02:23,840 --> 00:02:28,240
+uh i set everything up on git and we started putting everything into git git was crazy hard
+
+34
+00:02:28,240 --> 00:02:33,360
+converges to cbn by the way or subversion i hated it i hated it when i first started using i still
+
+35
+00:02:33,360 --> 00:02:38,000
+think it's overly complicated i don't think it needs to be as complicated as it is um it's just
+
+36
+00:02:38,000 --> 00:02:45,480
+over-engineered because they came from Torvalds. And that's fine. But anyway, so you've got to have
+
+37
+00:02:45,480 --> 00:02:50,700
+source management in there. How do you organize your code? Maybe that's another question you're
+
+38
+00:02:50,700 --> 00:03:01,940
+asking. So make sure you have some sort of source management. I don't know if that's the question,
+
+39
+00:03:01,940 --> 00:03:09,360
+though i mean i feel like i feel like it is uh you know there's a couple other things here
+
+40
+00:03:09,360 --> 00:03:19,100
+um yeah make sure you synchronize your git repos which is kind of get
+
+41
+00:03:19,100 --> 00:03:22,900
+does you know make sure you have backups
+
+42
+00:03:22,900 --> 00:03:31,640
+i mean that's obvious right you get that with git kind of um what else uh
+
+43
+00:03:31,640 --> 00:03:34,520
+Let me see where we are here.
+
+44
+00:03:34,520 --> 00:03:38,960
+But, yeah, git is pretty verbose, yeah.
+
+45
+00:03:38,960 --> 00:03:43,140
+I see some other questions coming in here.
+
+46
+00:03:43,140 --> 00:03:43,660
+Let me go back.
+
+47
+00:03:43,660 --> 00:03:46,980
+Let's see if anybody's trying to talk about this particular question.
+
+48
+00:03:46,980 --> 00:03:51,820
+So, I don't really manage huge code bases.
+
+49
+00:03:51,820 --> 00:03:57,060
+The big question is, ask yourself this.
+
+50
+00:03:58,240 --> 00:04:10,940
+ask yourself, uh, does this need its own version? Uh, does this need its own version for tracking?
+
+51
+00:04:10,940 --> 00:04:18,200
+And this is a huge question because that, that is really going to help you decide whether to
+
+52
+00:04:18,200 --> 00:04:22,840
+break your code base up or not. Uh, I've gone back and forth on this over the years. Sometimes
+
+53
+00:04:22,840 --> 00:04:27,960
+I break it out too much. Sometimes I'm not enough. Uh, depending on who you talk to,
+
+54
+00:04:28,020 --> 00:04:31,040
+For example, the entire Node NPM community is very, very small.
+
+55
+00:04:31,040 --> 00:04:35,900
+The Perl CPAN community, moderately sized, kind of all over the place.
+
+56
+00:04:35,900 --> 00:04:45,160
+Go community tends to be larger packages or to have multiple packages in a single module that can be imported independently.
+
+57
+00:04:45,160 --> 00:04:47,160
+So it's kind of the best of both of those things.
+
+58
+00:04:47,160 --> 00:04:53,000
+Rush has got cargo, but I don't know what idiomatic packages look like.
+
+59
+00:04:53,000 --> 00:04:55,220
+I don't know if they tend to make them big or small or whatever.
+
+60
+00:04:56,020 --> 00:05:07,680
+But the one thing that really helps drive home the decision is if I change something in this code and my version gets bumped up, what will happen?
+
+61
+00:05:07,680 --> 00:05:14,340
+So am I going to screw up everybody who is using it?
+
+62
+00:05:14,340 --> 00:05:25,340
+If I go in here and I change the documentation on one of my functions, is it going to force a somatic version upgrade on my entire massive monolith package?
+
+63
+00:05:26,020 --> 00:05:32,260
+So, so I think that that's, that that's one of the, the ways to go about that.
+
+64
+00:05:32,260 --> 00:05:41,620
+Um, I, another thing too, is I would use, uh, uh, consider, I would consider more powerful,
+
+65
+00:05:41,620 --> 00:05:47,820
+uh, IDEs for large codebases, uh, and Emacs.
+
+66
+00:05:47,820 --> 00:05:49,820
+So I am not an Emacs user.
+
+67
+00:05:50,600 --> 00:05:56,760
+uh so for example if i had if i was using a symbol and it was used you know 10 000 times
+
+68
+00:05:56,760 --> 00:06:04,280
+and my entire huge code base uh i i don't i think it's a bad practice anyway first of all
+
+69
+00:06:04,280 --> 00:06:09,560
+i don't i don't think you should do that but you know if if you do those kind of things i
+
+70
+00:06:09,560 --> 00:06:14,840
+i think you might be if you have a monolithic thing you might want to consider a more powerful
+
+71
+00:06:14,840 --> 00:06:19,960
+idea remix the only real justification people hear me you know say that i like them and you
+
+72
+00:06:19,960 --> 00:06:24,660
+you can do everything with it and there are the entire the most of the Linux kernel developers do
+
+73
+00:06:24,660 --> 00:06:29,780
+not use Emacs most of them use vim there's a lot of them use Emacs including Torvalds uses a slim
+
+74
+00:06:29,780 --> 00:06:35,080
+down tiny version of Emacs so but when you're dealing with a large code base things like that
+
+75
+00:06:35,080 --> 00:06:40,180
+things that have intelligent knowledge about all the code like you know you know you whatever you
+
+76
+00:06:40,180 --> 00:06:46,180
+know um what's the one that's the big old one there's another big one Eclipse you know things
+
+77
+00:06:46,180 --> 00:06:50,140
+like that that makes sense right so i i don't like it but if you're going to use a bigger that's
+
+78
+00:06:50,140 --> 00:06:54,600
+probably i think ask a software developer though they'll tell you uh because they need to make like
+
+79
+00:06:54,600 --> 00:07:00,020
+really massive changes across the whole code bases like that personally i don't ever like my code
+
+80
+00:07:00,020 --> 00:07:09,080
+bases to get that unwieldy uh i would rather have a bunch of go modules in their own git repos that
+
+81
+00:07:09,080 --> 00:07:17,280
+are independently managed uh and and end up with like 50 60 70 dependencies then then to have a big
+
+82
+00:07:17,280 --> 00:07:25,120
+ass single project that has symbols that go across the whole board um in go there's actually the
+
+83
+00:07:25,120 --> 00:07:33,680
+replace directive in go.mod so that if uh some sort of symbol name does change uh you can deal
+
+84
+00:07:33,680 --> 00:07:37,980
+with it that way in fact and you can also do a symbol reassignment with var which is really nice
+
+85
+00:07:37,980 --> 00:07:42,960
+I've used that a lot, so if somebody actually changes the name of a symbol, you can set
+
+86
+00:07:42,960 --> 00:07:48,460
+a variable in your package that equals the old name to the new name, and as long as the
+
+87
+00:07:48,460 --> 00:07:52,260
+signatures and stuff on the function haven't changed, or whatever it's referring to hasn't
+
+88
+00:07:52,260 --> 00:07:54,860
+changed, it's 100% okay to do that.
+
+89
+00:07:54,860 --> 00:07:58,220
+And I've seen them use that a lot when they've been migrating through Unicode and stuff in
+
+90
+00:07:58,220 --> 00:07:59,220
+the Go code base.
+
+91
+00:07:59,220 --> 00:08:01,520
+So, those are some methods for doing it.
+
+92
+00:08:01,520 --> 00:08:05,220
+That's just kind of off the cuff, so I don't know if that answered the question, but...
+

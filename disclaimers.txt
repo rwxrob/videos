@@ -8,3 +8,19 @@ zH3CH6zXTew  # Do NOT Use Vim Pane Splitting (Use TMUX Instead)
 krXhsb1FSDU  # My Window Manager is TMUX
 BzenSt9Hxgc  # 🤷🏻‍♂️ "Why don't you like GitLab?"
 8Q_C_bsHd-U  # 🤣 Chatgpt is like that one friend who says "trust me bro"
+uvCOvUINtag  # Vim or Graphic Editor (IDE, VSCODE) with Vim Key Bindings? Vi is Firefighter's Choice
+9GXoXgUTOcA  # 🤷‍♂️ "What about HackTheBox and CTF games?"
+htfy4I99guM  # 💀 What THEY won't tell you about cybersecurity/hacker careers
+Hu6r1AXJ7IE  # Be Careful of Packt Publishing
+OERihoSKFqk  # 🤷‍♂️"OMG! AI TOOK MY JOB!"
+7CaSZtkUeWE  # 😲 Another Python vs Go video ...
+MSH_gJtqBSg  # 🔒 Why aren't you using ProtonMail?!
+aEDDTHj70II  # 2000% increase in go malware
+Fy3M7p36lBQ  # Browser Comparisons. W3M vs Lynx. Vivaldi is Chromium. Lie About User-Agent. Bookmarks in YAML.
+fCxbcVrFzls  # What do you think of language servers (LSPs)?
+nC_IPA7mFKc  # Why don't you use Arch Linux?
+Zgu9brxg7Ew  # 💀 Beware of bootcamps!
+b1e7usVMCe8  # Use Go if err != nil Idiom
+JCx8KJCo9VI  # Type Dot (.) from Any GitHub Repo to Open Full IDE
+LqijNY_Ju30  # Avoid “Whiteboard” Interview Companies
+_eJERvFTiJQ  # Electron, Lessons Not Learned from Bloated Java and Eclipse Applications

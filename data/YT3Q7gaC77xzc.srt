@@ -1,0 +1,732 @@
+1
+00:00:00,000 --> 00:00:07,620
+what is an autodidact? I've talked about this a lot. There's lots of videos on this,
+
+2
+00:00:07,620 --> 00:00:15,040
+but let's actually do a search for what it is. What, uh, whoops, if I could type,
+
+3
+00:00:15,040 --> 00:00:21,000
+what is an autodidact? I know I have my ideas about what it is, but you guys go look it up.
+
+4
+00:00:21,000 --> 00:00:26,120
+An autodidact is a self-taught person who learns without formal education or instruction.
+
+5
+00:00:26,600 --> 00:00:32,780
+learn the etymology. I always confuse that with entomology, which is the study of bugs,
+
+6
+00:00:32,780 --> 00:00:37,620
+not the same thing. Learn the etymology history and examples of this word from the Merriam-Webster
+
+7
+00:00:37,620 --> 00:00:44,980
+Dictionary. All right, so there's another good one. Tado Ando is a famous autodotic architect
+
+8
+00:00:44,980 --> 00:00:51,220
+of the 21st century. Many successful influential architects, blah, blah, blah, were self-taught.
+
+9
+00:00:52,400 --> 00:00:54,960
+So I guess I turned that off, but here you go.
+
+10
+00:00:54,960 --> 00:00:57,860
+There's where the information comes from.
+
+11
+00:00:57,860 --> 00:01:03,400
+An autodidact is more than a self-taught learner.
+
+12
+00:01:03,400 --> 00:01:06,620
+And really the takeaway from this video is that
+
+13
+00:01:06,620 --> 00:01:12,220
+an autodidact is someone who goes the extra length of time,
+
+14
+00:01:12,220 --> 00:01:13,060
+extra mile, whatever,
+
+15
+00:01:13,060 --> 00:01:15,960
+and rather than just learning on their own,
+
+16
+00:01:15,960 --> 00:01:18,960
+they make a plan.
+
+17
+00:01:18,960 --> 00:01:25,840
+So the difference between, oh, I am an independent learner and an autodidact is an autodidact
+
+18
+00:01:25,840 --> 00:01:27,540
+has a plan.
+
+19
+00:01:27,540 --> 00:01:30,620
+That means that they have set aside time for themselves.
+
+20
+00:01:30,620 --> 00:01:33,580
+They've considered what it is they need to learn.
+
+21
+00:01:33,580 --> 00:01:36,980
+They potentially use time-backed boxing techniques to focus.
+
+22
+00:01:36,980 --> 00:01:42,280
+They have taken on the task of learning.
+
+23
+00:01:42,280 --> 00:01:45,400
+And why should you become an autodidact?
+
+24
+00:01:46,120 --> 00:01:53,280
+Because the entire tech industry is driven by autodidactic engineers.
+
+25
+00:01:53,280 --> 00:01:58,980
+These are people who fundamentally, you could argue that you really can't be a good engineer
+
+26
+00:01:58,980 --> 00:02:02,700
+without being someone who's constantly controlling their own learning.
+
+27
+00:02:02,700 --> 00:02:08,120
+And when you go back far enough, you start to see that some of the early autodidactic engineers
+
+28
+00:02:08,120 --> 00:02:14,740
+that created, you know, scientists in general, there was nothing, there was no other way to
+
+29
+00:02:14,740 --> 00:02:15,360
+learn the things.
+
+30
+00:02:15,360 --> 00:02:21,280
+It's not like you could go open a book or do an internet search or go, you know, go even to somebody else.
+
+31
+00:02:21,280 --> 00:02:25,520
+You couldn't even cross the sea and talk to a specialist about a thing because it didn't exist.
+
+32
+00:02:25,520 --> 00:02:36,600
+So, you know, whether it's, you know, quantum theory, you know, Niels Bohr, or it's like, you know, it's electricity with Tesla or any of these people.
+
+33
+00:02:36,600 --> 00:02:42,600
+They invented these things because there was no other way to learn about them.
+
+34
+00:02:42,600 --> 00:02:49,640
+They had to set up, so autodidacticism, I think that's a word, goes hand in hand with
+
+35
+00:02:49,640 --> 00:02:59,460
+that scientific entrepreneurialism, which, yes, I do think that they go together, where you're
+
+36
+00:02:59,460 --> 00:03:06,300
+constantly finding a new way. We talked about the virtues of IT, and you can go watch that video,
+
+37
+00:03:06,300 --> 00:03:11,820
+but they are in sync with all of this, right? People want a thing, and they want their life
+
+38
+00:03:11,820 --> 00:03:18,220
+to be easier. They want to fix a problem that they have. And so they set about the work of
+
+39
+00:03:18,220 --> 00:03:23,820
+making a plan to make the thing and to doing it what it takes to get it. That is what it means to
+
+40
+00:03:23,820 --> 00:03:30,500
+be an autodidact. There is another way of saying this, and I use it all the time, learn to think
+
+41
+00:03:30,500 --> 00:03:36,580
+like a hacker. And I've talked about that in another video, but autodidact hackers are just
+
+42
+00:03:36,580 --> 00:03:41,420
+engineers out of there's some of the most autodidactic people in the world they they take
+
+43
+00:03:41,420 --> 00:03:46,920
+the idea of a thing and not only do they say okay i want to master that idea but they look at the
+
+44
+00:03:46,920 --> 00:03:51,300
+idea from different angles it's like think outside the box if you want to use a cliche
+
+45
+00:03:51,300 --> 00:03:54,840
+you know they're they're like so far out of the box they're going to make a new box
+
+46
+00:03:54,840 --> 00:04:01,940
+i'm going to make a new box here's my box use my box instead or i'm going to you know make it use
+
+47
+00:04:01,940 --> 00:04:09,220
+it for a thing they are naturally autodidactic individuals um quick little story uh if you if
+
+48
+00:04:09,220 --> 00:04:13,400
+you if you've ever been with somebody who's not an idea so i had somebody that i used to work with
+
+49
+00:04:13,400 --> 00:04:16,840
+let me let me tell you so i'm going to tell you two stories about people who are autodidactic and
+
+50
+00:04:16,840 --> 00:04:21,640
+people who are not okay one of them is my wife and the other one is somebody who shall not be named
+
+51
+00:04:21,640 --> 00:04:28,740
+okay and this is why i hate cubicles so i was i was working uh in a cubicle at a particular company
+
+52
+00:04:28,740 --> 00:04:40,180
+i will not say which one and there was this person um who was always asking me questions they were
+
+53
+00:04:40,180 --> 00:04:45,500
+like i mean seriously sometimes they would even ask hey man what time is it or hey man what's the
+
+54
+00:04:45,500 --> 00:04:49,980
+weather like i'm like literally you can google let me google that for you which by the way is a
+
+55
+00:04:49,980 --> 00:04:58,060
+really funny website i'm not going to do it now but um so you know they could they could go about
+
+56
+00:04:58,060 --> 00:05:04,960
+the business of doing all their own research but they didn't you know and they had no desire to do
+
+57
+00:05:04,960 --> 00:05:12,660
+so they were constantly in my cubicle all the time haunting my cubicle door going what am i going to
+
+58
+00:05:12,660 --> 00:05:18,540
+do uh how am i going to get help with this and but you know when i tell this story i have to be
+
+59
+00:05:18,540 --> 00:05:25,780
+careful because sometimes being a responsible it person is owning the fact that you do not know
+
+60
+00:05:25,780 --> 00:05:31,680
+the answer right and you need to get help and you need to go to your learning community your
+
+61
+00:05:31,680 --> 00:05:35,640
+professional learning community which we'll talk about in another video and you need to build up
+
+62
+00:05:35,640 --> 00:05:40,480
+that community to go to them and say look i this is the work i have done to try to answer this myself
+
+63
+00:05:40,480 --> 00:05:46,600
+make sure you do that work first and the research and here's where what i'm still missing or maybe
+
+64
+00:05:46,600 --> 00:05:50,880
+you make a conclusion and then you get it validated again all of that is going to be discussed in the
+
+65
+00:05:50,880 --> 00:05:56,600
+personal professional learning network. That's a really important conversation. I don't want to
+
+66
+00:05:56,600 --> 00:06:01,540
+take away from that. So if, you know, I don't want to say whatever, thou shalt not leave your cubicle
+
+67
+00:06:01,540 --> 00:06:06,800
+and go talk to other people. That's not what I'm saying. What I'm saying is don't be intellectually
+
+68
+00:06:06,800 --> 00:06:12,660
+lazy. And I was going to make, it might be, actually, that might be the, that might be the
+
+69
+00:06:12,660 --> 00:06:18,340
+thumbnail. Intellectual laziness. I have no time for intellectual laziness. Intellectual laziness
+
+70
+00:06:18,340 --> 00:06:23,920
+there are people who are not dumb they're just lazy and they're not lazy in a good way they're
+
+71
+00:06:23,920 --> 00:06:27,780
+lazy in the way that they want somebody else to do just the thinking for them because they're just
+
+72
+00:06:27,780 --> 00:06:33,140
+too lazy to do it they can write their own tool and do the like so an autodidactic doesn't another
+
+73
+00:06:33,140 --> 00:06:39,680
+didactic person not only does their own research and leans on their own understanding first before
+
+74
+00:06:39,680 --> 00:06:46,040
+they go lean on somebody else uh but you know they they have a sort of an you know they have
+
+75
+00:06:46,040 --> 00:06:50,780
+sort of an aversion for the kind of person who's going to haunt your door and ask you really stupid
+
+76
+00:06:50,780 --> 00:06:56,500
+things. And, Hey, I got this thing, you know, and, uh, if you, if you work in technology for any
+
+77
+00:06:56,500 --> 00:07:02,700
+amount of time, you'll know that there are people who have like lesser social skills who will not
+
+78
+00:07:02,700 --> 00:07:08,380
+put up with that. And, um, so one of the reasons I want to teach you about this autodidactic thing
+
+79
+00:07:08,380 --> 00:07:13,320
+is I want to save you from, and this, and I'm going to, I have another story to tell you all
+
+80
+00:07:13,320 --> 00:07:18,000
+on a positive note but i have another story to tell you about people who are not autodidactic
+
+81
+00:07:18,000 --> 00:07:23,600
+people who do not set up set about to to learn their own to answer their own problems and and
+
+82
+00:07:23,600 --> 00:07:28,160
+and you know let alone a plan for how to learn you know an entire technology or language or something
+
+83
+00:07:28,160 --> 00:07:34,420
+another place is in the chat rooms in the chat rooms uh and i specifically have had experience
+
+84
+00:07:34,420 --> 00:07:41,260
+with irc but people who the equivalent of that they they go from you know one cubicle to another
+
+85
+00:07:41,260 --> 00:07:46,640
+they go into an irc room that's got a fact about all the answers and they ask the question anyway
+
+86
+00:07:46,640 --> 00:07:52,520
+and they get roasted by the people that are in there and and they really let them have it and
+
+87
+00:07:52,520 --> 00:07:56,560
+then like you guys suck you guys are all mean why we could have just answered the question why didn't
+
+88
+00:07:56,560 --> 00:08:00,560
+you just answer it instead of letting me have it you know it could it take you 10 minutes and by
+
+89
+00:08:00,560 --> 00:08:06,520
+the way i'm guilty of this so four years ago in 2020 when i started streaming to twitch i have a
+
+90
+00:08:06,520 --> 00:08:13,920
+personal habit with the people that I mentor of shaming them a little bit when they ask me a
+
+91
+00:08:13,920 --> 00:08:16,480
+question they could have answered themselves because I have no tolerance for intellectual
+
+92
+00:08:16,480 --> 00:08:23,500
+laziness and frankly smacking down somebody that I'm helping to learn and grow a little bit so that
+
+93
+00:08:23,500 --> 00:08:28,480
+it stings not not too much but so that it stings enough for them to realize damn you know what
+
+94
+00:08:28,480 --> 00:08:33,240
+you're right I could have got my answer this myself I need to do that you need to do that
+
+95
+00:08:33,240 --> 00:08:38,100
+Because people have become, particularly entitled people, people who have a lot of money.
+
+96
+00:08:38,100 --> 00:08:41,900
+It's not just rich people hate.
+
+97
+00:08:41,900 --> 00:08:42,760
+That's not what I'm doing.
+
+98
+00:08:42,760 --> 00:08:46,260
+But I have dealt with people who've come to me and like, you're the teacher.
+
+99
+00:08:46,260 --> 00:08:46,920
+You're supposed to know.
+
+100
+00:08:46,920 --> 00:08:47,780
+Tell me what I'm supposed to know.
+
+101
+00:08:47,780 --> 00:08:49,100
+It's like, you can figure this out.
+
+102
+00:08:49,100 --> 00:08:52,000
+Have you even attempted to figure it out on your own?
+
+103
+00:08:52,000 --> 00:08:54,180
+Well, no, because I don't know how.
+
+104
+00:08:54,180 --> 00:08:56,280
+Yeah, but how are you going to find out how?
+
+105
+00:08:56,280 --> 00:08:57,500
+Well, you're the teacher.
+
+106
+00:08:57,500 --> 00:08:58,320
+You're supposed to tell me.
+
+107
+00:08:59,020 --> 00:09:08,460
+that kind of attitude does not apply in it or science the idea that you cannot learn for yourself
+
+108
+00:09:08,460 --> 00:09:15,820
+it's just unsustainable it's completely unsustainable so you need to train yourself
+
+109
+00:09:15,820 --> 00:09:22,620
+to be able to get that answer and by the way the next time somebody comes to you about this you
+
+110
+00:09:22,620 --> 00:09:29,320
+you don't need to be sorry for my bad language a dick about it but and i have been i definitely
+
+111
+00:09:29,320 --> 00:09:38,420
+have been i i i got a reputation on twitch as being just an asshole because random twitch people
+
+112
+00:09:38,420 --> 00:09:43,540
+who are so full of dopamine addiction and instant gratification they would come in this is a true
+
+113
+00:09:43,540 --> 00:09:50,720
+story they would come into my streams they still do it to this day there is big white letters on
+
+114
+00:09:50,720 --> 00:09:57,700
+the top of the screen that tell my location on the bike down to the city with the exact temperature
+
+115
+00:09:57,700 --> 00:10:04,260
+and everything you know what they ask me in the chat where is he where is he writing does somebody
+
+116
+00:10:04,260 --> 00:10:10,840
+know where he is and then my mods are like please look in the upper left corner of the screen and
+
+117
+00:10:10,840 --> 00:10:18,520
+they're like oh i'm not kidding that is like that is like the epitome of the opposite of
+
+118
+00:10:18,520 --> 00:10:25,880
+autodidactic thinking not even spending a second to think about how could I answer this question for
+
+119
+00:10:25,880 --> 00:10:32,940
+myself right and I'm telling you right now whether or not you get smacked down and sent to let me
+
+120
+00:10:32,940 --> 00:10:37,860
+google that for you which is hilarious by the way you can if somebody posts the thing you can go to
+
+121
+00:10:37,860 --> 00:10:43,420
+let me google that for you and put the question and then send it to them as the answer and it will
+
+122
+00:10:43,420 --> 00:10:48,280
+actually animate them using google to get their own answer if somebody was too lazy to google it
+
+123
+00:10:48,280 --> 00:10:58,640
+for themselves. So don't be the person who's too lazy. Don't be the person who walks across
+
+124
+00:10:58,640 --> 00:11:03,360
+the entire building in some cases, just to ask you a stupid question that they could have
+
+125
+00:11:03,360 --> 00:11:08,900
+researched on their own or that they could have figured out. Don't be that person and understand
+
+126
+00:11:08,900 --> 00:11:14,840
+that those persons exist. And then we'll end on the happy note. So let me tell you a story about
+
+127
+00:11:14,840 --> 00:11:22,520
+one of the most intelligent, most dedicated autodidacts I have ever known. I happen to marry
+
+128
+00:11:22,520 --> 00:11:29,940
+her. In fact, I think that it might be that she is such an autodidactic human being that I have
+
+129
+00:11:29,940 --> 00:11:36,120
+come to just really appreciate her at a core level. And there's something to be said about
+
+130
+00:11:36,120 --> 00:11:41,680
+this. So my wife is an artist and my wife, my wife's brain is not in one category. She,
+
+131
+00:11:41,680 --> 00:11:46,080
+she does sculpture she does fine art she's been called the greatest figure dryer and
+
+132
+00:11:46,080 --> 00:11:52,400
+drawing drawing artist in our region by another highly acclaimed artist she's extremely talented
+
+133
+00:11:52,400 --> 00:11:57,360
+she's just she's in her third book she's got she's got art in austria showing she had her own gallery
+
+134
+00:11:57,360 --> 00:12:02,720
+show with the ambassador to germany or the german ambassador to america attending i mean she she's
+
+135
+00:12:02,720 --> 00:12:09,440
+the real deal and and i really appreciate art i'm i i like to do graphic art things like that myself
+
+136
+00:12:09,440 --> 00:12:20,620
+But something about artists that they have figured out, and this is where the clicking in connection between creativity and autodidactic nature comes in, right?
+
+137
+00:12:20,620 --> 00:12:24,960
+Because science at the core is a creative pursuit as well.
+
+138
+00:12:24,960 --> 00:12:36,480
+Because the formulation of a hypothesis, a theory, and the execution and the imagination and the visualization of that thing, those are all highly creative processes.
+
+139
+00:12:36,480 --> 00:12:43,100
+And as we all know, most people who pursue art as a career, they are already highly creative.
+
+140
+00:12:43,100 --> 00:12:49,140
+And so they learn, you know, my wife is particularly good at that because she's regularly mixing.
+
+141
+00:12:49,140 --> 00:12:55,300
+She's not a mixed media artist, but she's regularly mixing influences from one area into another one.
+
+142
+00:12:55,300 --> 00:13:00,640
+So she's seeing, you know, she's doing something with printmaking and line cut and stuff.
+
+143
+00:13:00,640 --> 00:13:04,120
+And she sees that she can add that an element of sculpture to it or something.
+
+144
+00:13:04,120 --> 00:13:09,980
+and she just regularly finds it well so here's the best part of the story so she was making a
+
+145
+00:13:09,980 --> 00:13:16,820
+piece where it was a it was a sculpture of a bunny and it was like supposed to be um all messed up
+
+146
+00:13:16,820 --> 00:13:24,400
+and stuff and when you touched it she wanted it to say something so my wife said about learning
+
+147
+00:13:24,400 --> 00:13:25,400
+C programming
+
+148
+00:13:25,400 --> 00:13:29,560
+for herself
+
+149
+00:13:29,560 --> 00:13:32,500
+on her own
+
+150
+00:13:32,500 --> 00:13:34,280
+in her own way
+
+151
+00:13:34,280 --> 00:13:36,100
+and she coded
+
+152
+00:13:36,100 --> 00:13:38,300
+the hardware device
+
+153
+00:13:38,300 --> 00:13:40,580
+to play
+
+154
+00:13:40,580 --> 00:13:41,880
+upon touching it and everything
+
+155
+00:13:41,880 --> 00:13:43,920
+it ended up being an Arduino
+
+156
+00:13:43,920 --> 00:13:46,280
+and the details are irrelevant
+
+157
+00:13:46,280 --> 00:13:47,680
+but she
+
+158
+00:13:47,680 --> 00:13:50,200
+took it on and it was so funny because
+
+159
+00:13:50,200 --> 00:13:50,860
+I remember
+
+160
+00:13:50,860 --> 00:13:54,120
+her going through it and she's like man some of these
+
+161
+00:13:54,120 --> 00:14:02,020
+youtube tutorials on c are really bad and i'm like you think and so i mean so here's this artist you
+
+162
+00:14:02,020 --> 00:14:08,120
+know who took it upon herself to teach herself c i mean she learned it so well that she was actually
+
+163
+00:14:08,120 --> 00:14:15,060
+able to use her thing to do a demonstration to a class that i was having where um uh she and and
+
+164
+00:14:15,060 --> 00:14:20,300
+and her her partner in crime was working on it they actually had alligator clips tied to a piece
+
+165
+00:14:20,300 --> 00:14:26,860
+of aluminum foil and and they had written this code that changed the frequency coming through
+
+166
+00:14:26,860 --> 00:14:31,820
+the speaker so that these kids could like you know play different things by just moving their finger
+
+167
+00:14:31,820 --> 00:14:38,940
+on on the aluminum foil and and she learned all of that herself she learned the electronics herself
+
+168
+00:14:38,940 --> 00:14:44,080
+she learned the coding part herself she made the sculpture herself you know to contain the thing
+
+169
+00:14:44,080 --> 00:14:51,460
+and i am just blown away to the to this day i am blown away by my wife and as busy as we are and
+
+170
+00:14:51,460 --> 00:14:55,300
+and all the things that might happen to somebody who's been married for you know almost 10 more
+
+171
+00:14:55,300 --> 00:15:01,120
+than 10 years um you know we i always have that and and i one of the things about her that i really
+
+172
+00:15:01,120 --> 00:15:07,620
+love is that she's just so completely totally autodidactic by how about how she approaches
+
+173
+00:15:07,620 --> 00:15:12,320
+everything and we'll sit there and sip coffee and we'll complain about all the people in the world
+
+174
+00:15:12,320 --> 00:15:14,260
+who are not autodidactic.
+
+175
+00:15:14,260 --> 00:15:18,160
+We try not to be too negative,
+
+176
+00:15:18,160 --> 00:15:18,800
+but we're like,
+
+177
+00:15:18,800 --> 00:15:20,060
+yeah, can you imagine
+
+178
+00:15:20,060 --> 00:15:21,080
+not being able to answer
+
+179
+00:15:21,080 --> 00:15:21,860
+your own questions?
+
+180
+00:15:21,860 --> 00:15:23,380
+Can you imagine having to, like,
+
+181
+00:15:23,380 --> 00:15:24,320
+depend on someone else
+
+182
+00:15:24,320 --> 00:15:25,440
+to teach you something?
+
+183
+00:15:25,440 --> 00:15:29,100
+Oh, it must be so exhausting.
+

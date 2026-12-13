@@ -1,0 +1,460 @@
+1
+00:00:00,000 --> 00:00:06,160
+all right so the question is what is a closure and how do i know how to use them so um with that
+
+2
+00:00:06,160 --> 00:00:10,720
+example you like that i'm glad i hope that example helps you let me go ahead and re-explain it for
+
+3
+00:00:10,720 --> 00:00:17,680
+youtube so stick around so a friend here is asking about closers and it's actually easier to start
+
+4
+00:00:17,680 --> 00:00:22,240
+out with building up to a closure okay so we're going to do this i'm going to do this over again
+
+5
+00:00:22,240 --> 00:00:26,080
+just one more time for everybody so we have a variable and it's in package it's in package
+
+6
+00:00:26,080 --> 00:00:32,480
+scope closures are all about scope right and they're generally speaking they're usually thought
+
+7
+00:00:32,480 --> 00:00:38,560
+of as a way to get around privately scoped things and let me show you what i mean so first we have
+
+8
+00:00:38,560 --> 00:00:46,240
+a function called say you know like um we say h right and it returns an integer and it just
+
+9
+00:00:46,240 --> 00:00:54,000
+returns in my age all right now and then down here we have our main function i'm gonna put this back
+
+10
+00:00:54,000 --> 00:00:55,200
+Actually, we already have an age here.
+
+11
+00:00:55,200 --> 00:00:56,960
+I'm going to have to comment that out.
+
+12
+00:00:56,960 --> 00:00:57,900
+We'll get to that one.
+
+13
+00:00:57,900 --> 00:00:59,540
+That's the more advanced one.
+
+14
+00:00:59,540 --> 00:01:00,540
+All right.
+
+15
+00:01:00,540 --> 00:01:11,240
+So the first thing here we have is, okay, so we have age, fmt, parental, and you can do
+
+16
+00:01:11,240 --> 00:01:11,900
+this with any language.
+
+17
+00:01:11,900 --> 00:01:12,880
+Any language is the same thing.
+
+18
+00:01:12,880 --> 00:01:16,500
+We're going to print the output of age.
+
+19
+00:01:16,500 --> 00:01:17,920
+All right.
+
+20
+00:01:17,920 --> 00:01:22,160
+Now, there will be somebody out there in the YouTube comments who's going to complain and
+
+21
+00:01:22,160 --> 00:01:23,080
+say, no, that's not a closure.
+
+22
+00:01:23,360 --> 00:01:25,800
+And I'd appreciate hearing why they think so.
+
+23
+00:01:25,800 --> 00:01:30,540
+But to my way of thinking, this is a closure.
+
+24
+00:01:30,540 --> 00:01:32,420
+Age is a closure.
+
+25
+00:01:32,420 --> 00:01:38,980
+Now, most of the time when people think of closures, they think about it in closing something that's private.
+
+26
+00:01:38,980 --> 00:01:44,080
+But in this case, it's in closing a value that's public that can be changed.
+
+27
+00:01:44,080 --> 00:01:46,160
+It's still a closure.
+
+28
+00:01:46,160 --> 00:01:52,880
+A closure just means there is something, a function or something wrapped around the scope of the thing.
+
+29
+00:01:53,240 --> 00:01:59,720
+so so this says print age as far as i know so that so if i run this i get we get 20 right
+
+30
+00:01:59,720 --> 00:02:07,480
+now if i now that that's so basically we're pulling this is bad functional programming by
+
+31
+00:02:07,480 --> 00:02:13,880
+the way right we're pulling this variable into our function and the thing is the reason that
+
+32
+00:02:13,880 --> 00:02:17,720
+some people have problems with this being a closure is that if i if i change the value
+
+33
+00:02:18,920 --> 00:02:23,640
+you know it can change and i i'm pretty sure there's some people out there that are going
+
+34
+00:02:23,640 --> 00:02:29,240
+to say well and that makes it not a closure right somebody out there is going to say well that that
+
+35
+00:02:29,240 --> 00:02:33,240
+there you go that makes it so it's not a closure because a closure is supposed to
+
+36
+00:02:33,240 --> 00:02:37,880
+kind of encapsulate something away it can't ever be changed hey how are you uh
+
+37
+00:02:37,880 --> 00:02:42,600
+also stated in go to a closure is a function value that references a variable from outside
+
+38
+00:02:42,600 --> 00:02:48,040
+its body does it actually say that thank you for finding that i feel better now i feel validated
+
+39
+00:02:48,920 --> 00:02:54,460
+But, but, usually when people talk about closures, they're going to use this next convoluted
+
+40
+00:02:54,460 --> 00:03:00,140
+example, like it's very people come gets people very confused. Okay, so as we've said, we've got
+
+41
+00:03:00,140 --> 00:03:07,000
+documentation now from the Go development site that says this is a closure. A closure is a
+
+42
+00:03:07,000 --> 00:03:13,980
+function that references a variable outside or potentially inside its scope. So this is enclosing
+
+43
+00:03:13,980 --> 00:03:19,420
+this this variable and it's making a public right now if i here's the thing look at if i make this
+
+44
+00:03:19,420 --> 00:03:25,640
+a public function right if i make this a public function if i export it by making the capital a
+
+45
+00:03:25,640 --> 00:03:33,240
+it's that internal value of 54 is now exported so that anybody who calls this thing gets this value
+
+46
+00:03:33,240 --> 00:03:38,880
+they can't change this value because it's private so and that's one of the usual properties of a
+
+47
+00:03:38,880 --> 00:03:43,560
+closure is you can't get to it, right? But strictly speaking, I think it doesn't matter.
+
+48
+00:03:43,560 --> 00:03:48,200
+I think you could do it with it without it. All right. So let's get back to the more traditional
+
+49
+00:03:48,200 --> 00:03:56,740
+example. So, I mean, I mean, these are all in the same file, so it's actually hard to emphasize. I
+
+50
+00:03:56,740 --> 00:04:02,660
+mean, it's actually hard to show you the scope changes. But so let's do the next thing, right?
+
+51
+00:04:02,660 --> 00:04:13,540
+So another way that you more commonly will hear about a closure is that the number itself will be inside of here, right?
+
+52
+00:04:13,540 --> 00:04:19,900
+And they'll have my age equals 54, and it'll return my age, right?
+
+53
+00:04:19,900 --> 00:04:21,880
+Actually, let's leave my age out here, right?
+
+54
+00:04:21,880 --> 00:04:25,300
+And we'll say, well, let's say we want to have our own age here.
+
+55
+00:04:25,300 --> 00:04:26,840
+First of all, you know about this, right?
+
+56
+00:04:26,840 --> 00:04:31,200
+If I do this, my age equals 20 now, what's the number going to be?
+
+57
+00:04:31,200 --> 00:04:32,600
+It's going to be 20 because of the scope.
+
+58
+00:04:32,660 --> 00:04:38,140
+right? So now my age, it's not really a closure, it's just a local variable. It is, sort of,
+
+59
+00:04:38,140 --> 00:04:45,640
+but here's where it becomes a closure in the textbook sense. Let's say, instead of returning
+
+60
+00:04:45,640 --> 00:04:54,420
+my age, we want to make a function. So we could say some age equals function that returns an int,
+
+61
+00:04:54,420 --> 00:05:01,260
+and we're going to make it return my age, okay? Once again, here we have a closure, except for
+
+62
+00:05:01,260 --> 00:05:06,640
+this time, it's not enclosing something outside of the function. It's including something inside
+
+63
+00:05:06,640 --> 00:05:13,180
+of the function, right? And then here you could just return some age, right? And we should get
+
+64
+00:05:13,180 --> 00:05:18,900
+the same result there. That should be 20, right? And I want you to just notice here that my age
+
+65
+00:05:18,900 --> 00:05:24,800
+clobbers this guy, and it gets hard-coded into this, right? Well, here it gets even more fun.
+
+66
+00:05:24,800 --> 00:05:29,720
+If you use a first-class function, then we return the reference to the function instead of the
+
+67
+00:05:29,720 --> 00:05:35,400
+function itself, right? We don't actually call it. We return itself. We return a function,
+
+68
+00:05:35,400 --> 00:05:42,680
+first class function. And so now we return a func int, right? And now to get the value down here,
+
+69
+00:05:42,680 --> 00:05:48,160
+we have to do this because we have to call age that returns the function and then we have to
+
+70
+00:05:48,160 --> 00:05:54,100
+grab the value from the function. And that is also, I think this is one of the reasons people
+
+71
+00:05:54,100 --> 00:05:59,020
+get confused by closures because people, when they usually talk about closures, this is what
+
+72
+00:05:59,020 --> 00:06:04,240
+they usually what i've read anyway the simple definition was the first one we did but but this
+
+73
+00:06:04,240 --> 00:06:08,760
+is usually what you'll see you'll see usually when someone's talking about a closure first of all
+
+74
+00:06:08,760 --> 00:06:12,460
+they're not talking about a variable they're almost i don't know when the python world when
+
+75
+00:06:12,460 --> 00:06:17,000
+i was doing it when i was teaching kids a lot of times this is this function is enclosed it's a
+
+76
+00:06:17,000 --> 00:06:22,580
+first class function that's enclosed inside of here by the way in go you can't do this you can't
+
+77
+00:06:22,580 --> 00:06:29,940
+do... I can't do it this way. So in Python, you can. Python, you can, actually. In Python, you can do
+
+78
+00:06:29,940 --> 00:06:34,240
+this. You can do some age like this, right? In fact, you have to do it this way. Python's a little
+
+79
+00:06:34,240 --> 00:06:40,340
+weird. Python will let you do this. Go will not. It's like, no, sorry, buddy. It's like, no, sorry,
+
+80
+00:06:40,340 --> 00:06:45,880
+buddy. You cannot declare functions in the same way inside of functions. And I actually really,
+
+81
+00:06:45,880 --> 00:06:51,340
+really like that. In Python, you can totally do that. In fact, you have to do that. Python does
+
+82
+00:06:51,340 --> 00:06:58,520
+not let you assign anonymous functions to values. It's one of the greatest hindrances of Python,
+
+83
+00:06:58,520 --> 00:07:05,400
+in my opinion. In my opinion, Python is very, very remedial when it comes to first-class functions
+
+84
+00:07:05,400 --> 00:07:09,880
+because you cannot do them. You have to give every function in Python a name before, you know,
+
+85
+00:07:09,880 --> 00:07:14,580
+you can assign that name as a symbol, but you can't, but you have to define it in this like
+
+86
+00:07:14,580 --> 00:07:21,620
+lame-ass way you can't do the javascript and go and see way where you assign it an anonymous
+
+87
+00:07:21,620 --> 00:07:27,060
+function and this symbol over here becomes the name of the function i really love that because
+
+88
+00:07:27,060 --> 00:07:31,860
+that emphasizes that a function is just any other data type you can throw it around and
+
+89
+00:07:31,860 --> 00:07:36,020
+you know pass it around and do whatever it's just like anything else like integers or strings or
+
+90
+00:07:36,020 --> 00:07:46,280
+anything um and the variable b it's supposed to be the same so but it's not and go it's go see go
+
+91
+00:07:46,280 --> 00:07:54,100
+see rust javascript all allow you to do this um in python you can't by then you cannot do that
+
+92
+00:07:54,100 --> 00:08:01,720
+so in fact in in go go is so sticklery about this that that it's that's yeah but that's just
+
+93
+00:08:01,720 --> 00:08:07,120
+that's a single line function. It's not the same. Yeah. A single line function in lambdas are not
+
+94
+00:08:07,120 --> 00:08:12,140
+the same as anonymous functions. They are anonymous functions, but they are, as soon as you add three
+
+95
+00:08:12,140 --> 00:08:16,000
+lines to it, you can't do it anymore. It's actually one of my biggest complaints about Python.
+
+96
+00:08:16,000 --> 00:08:21,760
+Python cannot do multi-line anonymous functions. In fact, if you, if you want to get a good laugh,
+
+97
+00:08:21,760 --> 00:08:27,440
+go read, go look, go dig through the news group, the mailing lists of emails, you know, news,
+
+98
+00:08:27,440 --> 00:08:33,380
+is newsgroups the email thread go go look for the archive at when they tried to add that they tried
+
+99
+00:08:33,380 --> 00:08:37,880
+to add multi-line anonymous functions and they they got really tripped up on on white space and
+
+100
+00:08:37,880 --> 00:08:41,900
+at the end there's this huge long thread between Guido and everybody and then they finally at the
+
+101
+00:08:41,900 --> 00:08:48,140
+end of it they just went huh and they realized that they didn't ever actually say it but because
+
+102
+00:08:48,140 --> 00:08:53,600
+I actually found it I would I gotta go find a link again it would be really fun to post because they
+
+103
+00:08:53,600 --> 00:08:59,120
+realized that lambda that there's absolutely no way with the way python it does significant white
+
+104
+00:08:59,120 --> 00:09:05,840
+space that they could ever add meaningful anonymous functions would have more than one line and and
+
+105
+00:09:05,840 --> 00:09:09,760
+when they realized it they just kind of like walked away from the thread and didn't talk about it
+
+106
+00:09:09,760 --> 00:09:17,920
+anymore we agreed to never talk about it again i just thought it was so funny because the entire
+
+107
+00:09:17,920 --> 00:09:22,960
+language had been designed around other principles and anonymous functions were never a core priority
+
+108
+00:09:22,960 --> 00:09:29,200
+for python which is really sad because python is so good at so many other things and you know but
+
+109
+00:09:29,200 --> 00:09:36,480
+anonymous anybody who's done any c uh or anything related to c they know i mean javascript is lisp
+
+110
+00:09:36,480 --> 00:09:41,680
+you know or scheme basically so you know how important anonymous functions are they're super
+
+111
+00:09:41,680 --> 00:09:47,760
+duper duper important and i use them all the time i i'm so glad that i can use them through anonymous
+
+112
+00:09:47,760 --> 00:09:53,620
+functions, you can actually change the behavior of something dynamically. And that, for the most
+
+113
+00:09:53,620 --> 00:09:59,980
+part, is not possible as easily. I mean, you can do it, but you have to declare the function. You
+
+114
+00:09:59,980 --> 00:10:05,520
+can't, you know. So anyway, I kind of went overboard on the whole closure thing, but that's
+
+115
+00:10:05,520 --> 00:10:07,920
+a closure. Hopefully that will help you out a little bit.
+

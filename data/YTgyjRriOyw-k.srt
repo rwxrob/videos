@@ -1,0 +1,824 @@
+1
+00:00:00,000 --> 00:00:06,520
+All right, I'm going to do a video here that somebody just asked the question,
+
+2
+00:00:06,520 --> 00:00:15,540
+what is the difference between demops and cloud native, which is another term. I'm on the beach
+
+3
+00:00:15,540 --> 00:00:20,600
+today. I'm not even caring about what it looks like, so forgive me. But I want to answer this
+
+4
+00:00:20,600 --> 00:00:25,160
+question really quickly, because I was really confused about this too. And I could probably
+
+5
+00:00:25,160 --> 00:00:28,520
+have some big fancy graphic right here. Instead, I have just a sunset for you to look at.
+
+6
+00:00:29,860 --> 00:00:31,440
+And we'll talk about this really quickly.
+
+7
+00:00:31,440 --> 00:00:42,860
+So, the short answer is that Cloud Native encapsulates, let me send you to a site that's really great.
+
+8
+00:00:42,860 --> 00:00:46,680
+If you open up a site, this will help you understand it.
+
+9
+00:00:46,680 --> 00:00:50,340
+So, if you go ACS, I think, what's it called?
+
+10
+00:00:50,340 --> 00:00:52,420
+Is it Roadmap?
+
+11
+00:00:52,420 --> 00:00:53,900
+I see the Roadmap for Landscape.
+
+12
+00:00:53,900 --> 00:00:57,720
+Is it Landscape?
+
+13
+00:00:57,720 --> 00:00:58,800
+I think it might be Landscape.
+
+14
+00:00:59,860 --> 00:01:11,740
+landscape dot cn cloud native uh cf dot org i don't even remember this is how you know i'm
+
+15
+00:01:11,740 --> 00:01:18,280
+doing like authentic videos because i have no idea where i'm going it's a cloud native
+
+16
+00:01:18,280 --> 00:01:28,200
+where is it uh cn cloud native foundation there it is there it is yay all right roadmap.sh is
+
+17
+00:01:28,200 --> 00:01:33,220
+another one uh no that's a different one i think so i'm sorry apologize for the white here that
+
+18
+00:01:33,220 --> 00:01:41,540
+that's them so so this is cloud native and if you really want a definition of cloud native you can
+
+19
+00:01:41,540 --> 00:01:48,600
+go to the cloud native foundation uh the which is under the linux foundation by the way which i
+
+20
+00:01:48,600 --> 00:01:52,160
+found out which is i love that that means linux is bigger than cloud believe it or not
+
+21
+00:01:52,160 --> 00:01:56,560
+this is crazy somebody that grew up in the night or you know lived through the 90s of linux when
+
+22
+00:01:56,560 --> 00:02:01,940
+first came up to know that Linux is now so big that all of cloud is included under Linux. It just
+
+23
+00:02:01,940 --> 00:02:07,220
+blows my mind to this day. So that's how big cloud is. So, and it's not cloud. So I should probably
+
+24
+00:02:07,220 --> 00:02:11,900
+put that in the video. What's the difference between cloud and cloud native and DevOps? What
+
+25
+00:02:11,900 --> 00:02:15,640
+are all these terms about? And God knows I'm obsessed with terminology. That's just the way I
+
+26
+00:02:15,640 --> 00:02:26,400
+am. Well, let's try this. Okay. So cloud to me means primarily cloud services like Amazon. So
+
+27
+00:02:26,400 --> 00:02:32,020
+Amazon was really the first AWS, you know, was really the, really the first cloud provider to
+
+28
+00:02:32,020 --> 00:02:39,120
+get credit for the term cloud. It was, you know, really, and then of course, Azure and, uh, Google,
+
+29
+00:02:39,120 --> 00:02:47,700
+compute platform or Google Cloud, which are sort of different. By the way, pay attention to Google
+
+30
+00:02:47,700 --> 00:02:51,720
+Cloud Platform and to Google Compute Engine. There's some really interesting things coming
+
+31
+00:02:51,720 --> 00:02:55,760
+out this year. It's 2020. There's some really interesting things coming up that I can't talk
+
+32
+00:02:55,760 --> 00:03:01,020
+about, but that are coming out and that are going to give Amazon a reference. So that's cloud. So
+
+33
+00:03:01,020 --> 00:03:07,480
+cloud has come to mean the outside cloud, you know, like the external cloud, the we're getting
+
+34
+00:03:07,480 --> 00:03:11,880
+our server buying our services you know something as a service because the service is in the cloud
+
+35
+00:03:11,880 --> 00:03:16,040
+right anytime you have as a service it almost always means there's a cloud involved there's
+
+36
+00:03:16,040 --> 00:03:22,360
+some something out there that's just giving us what we need and so that's usually usually synonymous
+
+37
+00:03:22,360 --> 00:03:28,120
+with amazon azure or google uh but there's lots of other cloud or ibm open shift and all that too
+
+38
+00:03:28,120 --> 00:03:34,520
+we've got to mention them but so that's cloud and then so cloud native uh to me has come to mean
+
+39
+00:03:36,040 --> 00:03:45,800
+all of that technology itself the technology used to do those things as well as other technologies
+
+40
+00:03:45,800 --> 00:03:51,480
+that are independent of those services so it's even bigger so cloud native is bigger than just
+
+41
+00:03:51,480 --> 00:03:56,200
+any one service provider and that's why they have to have a thing like landscape like this right
+
+42
+00:03:56,200 --> 00:04:02,120
+so you have databases that are that are here and if there's one thing if there's one word
+
+43
+00:04:02,120 --> 00:04:10,440
+that is synonymous with cloud native today thank god in 2021 on april 10th 2021 that you can say
+
+44
+00:04:10,440 --> 00:04:19,240
+kubernetes is the clear winner over orchestration of containers and so kubernetes has become 100
+
+45
+00:04:19,240 --> 00:04:25,320
+in my mind synonymous with cloud native there's there's another thing that's become synonymous
+
+46
+00:04:25,320 --> 00:04:31,560
+with cloud native and that's almost always docker or container d for the really pedantic people out
+
+47
+00:04:31,560 --> 00:04:38,240
+there so just everybody knows docker became the standard adopted for all of cloud and got a new
+
+48
+00:04:38,240 --> 00:04:44,360
+name called container d and even though docker people people panic all the time say oh docker's
+
+49
+00:04:44,360 --> 00:04:48,920
+going no it's not docker was always there it's just got a different name and now it's you know
+
+50
+00:04:48,920 --> 00:04:53,960
+the docker company itself is using container d it's all the open container initiative stuff oci
+
+51
+00:04:53,960 --> 00:04:58,380
+stuff so don't get too caught up in that all you really want to know is what's the difference and
+
+52
+00:04:58,380 --> 00:05:05,000
+then DevOps comes in, right? So, well, where is DevOps? So DevOps very specifically means
+
+53
+00:05:05,000 --> 00:05:15,960
+the integration cycle, and you can watch Nana on YouTube talk about this. DevOps is very,
+
+54
+00:05:15,960 --> 00:05:24,080
+very specific. There are a number of things that use the cloud, but this is just one tiny piece of
+
+55
+00:05:24,080 --> 00:05:30,480
+cloud and cloud native. It uses the cloud, primarily Git, GitOps, they call it, but it
+
+56
+00:05:30,480 --> 00:05:35,740
+doesn't necessarily depend on the cloud. It's not cloud native by any means. So if you were to draw
+
+57
+00:05:35,740 --> 00:05:41,160
+a picture of DevOps and the cloud and cloud native, you'd have cloud native would be this big old
+
+58
+00:05:41,160 --> 00:05:49,260
+picture, right? And then you'd have cloud be a big piece of the cloud native. And then you would
+
+59
+00:05:49,260 --> 00:05:57,120
+have DevOps be a smaller piece down in the corner. And that's like, well, what else is in this big
+
+60
+00:05:57,120 --> 00:06:01,560
+old thing here, right? There's tons of other stuff in there. And one of the things is the thing I do
+
+61
+00:06:01,560 --> 00:06:09,020
+every day now to maintain my new full-time job. I am now employed to be a cloud native engineer
+
+62
+00:06:09,020 --> 00:06:14,580
+slash infrastructure engineer for a high-performance computing machine learning
+
+63
+00:06:14,580 --> 00:06:21,720
+Kubernetes cluster. Okay. And that, that is Kubernetes. And that is a massive platform as
+
+64
+00:06:21,720 --> 00:06:25,640
+over, you know, there's lots of nodes. I won't say how many, but it has lots and lots of nodes
+
+65
+00:06:25,640 --> 00:06:32,960
+and it has nothing to do with DevOps. The scale of this operation to do the machine learning
+
+66
+00:06:32,960 --> 00:06:38,180
+from a team of like 200 plus machine learning people that are crunching, crunching numbers on,
+
+67
+00:06:38,180 --> 00:06:43,220
+on, on their dev jobs that are running on 857 cores at a time that run over five days.
+
+68
+00:06:43,580 --> 00:06:50,380
+none of that has anything to do with DevOps. So saying cloud native is the same as DevOps
+
+69
+00:06:50,380 --> 00:06:59,100
+is totally wrong. DevOps is one piece of what can be done. The process of DevOps can be the
+
+70
+00:06:59,100 --> 00:07:05,580
+methodology of DevOps can be done in the cloud. It must be done in the cloud, but it is one tiny
+
+71
+00:07:05,580 --> 00:07:11,260
+piece compared to this piece or other pieces. There's lots of others. So edge computing,
+
+72
+00:07:11,260 --> 00:07:15,980
+Edge computing, just in a nutshell, what edge is, is, so say you have a target or something,
+
+73
+00:07:15,980 --> 00:07:19,920
+and there's many examples of this, and I'm looking at edge for education myself,
+
+74
+00:07:19,920 --> 00:07:20,940
+which I think is really interesting.
+
+75
+00:07:20,940 --> 00:07:29,520
+But so edge, edge just means putting containers on the endpoints of, like, so instead of typing
+
+76
+00:07:29,520 --> 00:07:34,840
+into a, you know, your point of sale when you type in stuff, having, instead of having it phone
+
+77
+00:07:34,840 --> 00:07:39,540
+home all the way up to the mothership and over a modem or something and have the modem line go
+
+78
+00:07:39,540 --> 00:07:45,240
+down and nobody can buy anything instead of that having you know a cloud on site and that's called
+
+79
+00:07:45,240 --> 00:07:48,820
+the edge on the edge and then that cloud answers all the questions and takes care of it's like
+
+80
+00:07:48,820 --> 00:07:53,680
+a little inner it's like basically taking what used to be just considered amazon cloud or something
+
+81
+00:07:53,680 --> 00:07:59,400
+like that reproducing that whole thing and putting it on prem which you then put on prem means okay
+
+82
+00:07:59,400 --> 00:08:06,500
+that cloud that usually kubernetes cloud is running on a computer at that particular target store and
+
+83
+00:08:06,500 --> 00:08:13,600
+And then it deals with all of the internal infrastructure, and there's no problem because it's all about the local Wi-Fi stuff.
+
+84
+00:08:13,600 --> 00:08:17,700
+And so that stuff talks and talks and talks, and it gets all done.
+
+85
+00:08:17,700 --> 00:08:25,060
+And then when it needs to phone home to the mothership, there's a process for that, but nothing gets taken out.
+
+86
+00:08:25,060 --> 00:08:26,160
+That's edge computing.
+
+87
+00:08:26,160 --> 00:08:35,460
+The reason I described edge computing really quickly to you is because edge computing is a massive piece of cloud native that has nothing to do with DevOps.
+
+88
+00:08:36,080 --> 00:08:43,000
+So imagine DevOps being one piece of this much, much, much larger cloud grouping.
+
+89
+00:08:43,000 --> 00:08:47,460
+So the greatest size of scale of the grouping is cloud native.
+
+90
+00:08:47,460 --> 00:08:54,920
+There's cloud, which has come to mean Amazon, Azure, and Google mostly.
+
+91
+00:08:54,920 --> 00:08:56,840
+I mean, traditional cloud services.
+
+92
+00:08:56,840 --> 00:08:58,240
+It inspired all of this, basically.
+
+93
+00:08:58,240 --> 00:09:00,700
+And then you have DevOps down here in a corner.
+
+94
+00:09:00,700 --> 00:09:04,640
+You have things like high-performance computing over Kubernetes, which is another corner.
+
+95
+00:09:04,640 --> 00:09:09,200
+you have edge computing, which is a piece, and you have all of the other pieces that make up
+
+96
+00:09:09,200 --> 00:09:15,320
+cloud natives. You have people deploying Kubernetes clusters that run robots with
+
+97
+00:09:15,320 --> 00:09:20,560
+all the little sensors are all their own little containers. So all of that is cloud native
+
+98
+00:09:20,560 --> 00:09:26,640
+computing. It's all cloud native. The cloud native encapsulates all of the technologies
+
+99
+00:09:26,640 --> 00:09:31,440
+that are involved with containerization of work
+
+100
+00:09:31,440 --> 00:09:33,020
+and jobs and nodes,
+
+101
+00:09:33,020 --> 00:09:37,580
+the deployment of computing resources as nodes.
+
+102
+00:09:37,580 --> 00:09:39,180
+So a computer isn't a computer anymore.
+
+103
+00:09:39,180 --> 00:09:40,580
+A computer is a node.
+
+104
+00:09:40,580 --> 00:09:41,960
+That means, as far as,
+
+105
+00:09:41,960 --> 00:09:45,040
+and this is why it was called Borg, by the way, at Google.
+
+106
+00:09:45,040 --> 00:09:47,460
+So before Kubernetes became a thing publicly,
+
+107
+00:09:47,460 --> 00:09:49,260
+internally at Google, it's called Borg.
+
+108
+00:09:49,260 --> 00:09:51,880
+Because all the computers just became drones.
+
+109
+00:09:51,880 --> 00:09:53,660
+We don't care about them.
+
+110
+00:09:53,660 --> 00:09:56,120
+We care about, we're going to reuse them for their CPU,
+
+111
+00:09:56,120 --> 00:10:01,380
+They're sometimes their storage, but usually not, and use them for their CPU and their memory mostly.
+
+112
+00:10:01,380 --> 00:10:11,220
+And we're going to put all of those resources into the collective called, you know, the collective is all of these nodes combined.
+
+113
+00:10:11,220 --> 00:10:19,140
+And Kubernetes is the Borg, you know, that orchestrates everything and says, okay, I need five computers.
+
+114
+00:10:19,140 --> 00:10:22,720
+This computer has 16 resource CPUs I can use.
+
+115
+00:10:22,720 --> 00:10:23,660
+I'm going to run the job over there.
+
+116
+00:10:23,660 --> 00:10:30,000
+And it does this thing in almost an artificial intelligence sort of way, not particularly, but that's how it runs everything.
+
+117
+00:10:30,000 --> 00:10:35,640
+So when you talk about cloud native, it's really important that you understand that it's really big.
+
+118
+00:10:35,640 --> 00:10:47,220
+And almost always when someone says cloud native, the next thing that they're going to say is that they work with Kubernetes and they work with Docker files and containers all the time.
+
+119
+00:10:47,220 --> 00:10:51,940
+and and and all the core technologies that go with that which include i've come to find out the most
+
+120
+00:10:51,940 --> 00:10:57,780
+important technologies so far i've been doing this relatively recently so far the most important
+
+121
+00:10:57,780 --> 00:11:03,940
+technologies to understand are obviously docker not docker composed it's not as important but
+
+122
+00:11:03,940 --> 00:11:09,060
+docker files is mandatory learning docker is mandatory learning period and then learning
+
+123
+00:11:09,060 --> 00:11:12,100
+kubernetes if you want to get into the infrastructure to the cloud native kind of
+
+124
+00:11:12,100 --> 00:11:17,260
+of engineering kubernetes is the most important thing to learn and helm is the most important of
+
+125
+00:11:17,260 --> 00:11:21,420
+the ways of getting stuff around in kubernetes there's a number of other technologies related
+
+126
+00:11:21,420 --> 00:11:27,220
+to this like monitoring uh and and i'm just going to let you look through them uh there's your edge
+
+127
+00:11:27,220 --> 00:11:31,580
+stuff i'm trying to think if there's anything else harbor is the big one we're looking at now there's
+
+128
+00:11:31,580 --> 00:11:36,000
+there's registries so you have to have instead of using everybody using docker hub to put their
+
+129
+00:11:36,000 --> 00:11:41,360
+containers there's like registry offerings and harbor is the leader right now harbor and quay
+
+130
+00:11:41,360 --> 00:11:46,320
+we've been evaluating those two actually looks like looks like i want to go with harbor personally
+
+131
+00:11:46,320 --> 00:11:54,200
+kraken and potus protus is dead pretty much anyway so so so kubernetes has won the game
+
+132
+00:11:54,200 --> 00:12:00,040
+pretty much kubernetes i'm going to personally say that kubernetes and helm and docker have won
+
+133
+00:12:00,040 --> 00:12:04,620
+the game there's no reason to learn any of the other stuff in that in that space these other
+
+134
+00:12:04,620 --> 00:12:10,380
+spaces though are still up for grabs so like you know the container runtime so they have docker
+
+135
+00:12:10,380 --> 00:12:15,700
+agree on it. This space for container registries is still up for grabs. There's a lot of this is
+
+136
+00:12:15,700 --> 00:12:20,840
+up for grabs. But at least now you'll know what the terms mean when you go into this. It's really,
+
+137
+00:12:20,840 --> 00:12:28,620
+really daunting. And even for a hardened veteran like myself to do it. What is Kubernetes? In a
+
+138
+00:12:28,620 --> 00:12:34,900
+nutshell, Kubernetes is slash proc for the cloud. And if you know Linux, that will help you
+
+139
+00:12:34,900 --> 00:12:39,880
+understand what it is. It's a bunch of objects that communicate over REST that do lots of
+
+140
+00:12:39,880 --> 00:12:47,020
+different things. And that's it. So hopefully that'll help you get some sense of it. I'll talk
+
+141
+00:12:47,020 --> 00:12:51,440
+about other things later. But if you want to get into this, as I said, the first thing you need to
+
+142
+00:12:51,440 --> 00:12:57,460
+do is install Docker. I did videos on this. You need to install Docker. You need to Docker pull
+
+143
+00:12:57,460 --> 00:13:02,140
+Ubuntu. You need to learn the bash command line. You need to learn how to operate from the command
+
+144
+00:13:02,140 --> 00:13:05,960
+line and terminal. You need to learn how to do POSIX shell scripts. POSIX shell scripts. Very
+
+145
+00:13:05,960 --> 00:13:13,240
+important. POSIX, shell scripts. At some point, if you want to take it beyond that, Python is the
+
+146
+00:13:13,240 --> 00:13:20,200
+language for all of this right now, even though I hate it. And if you want to get into the
+
+147
+00:13:20,200 --> 00:13:25,160
+infrastructure applications development space, that's all go. Now, there's a lot of room for
+
+148
+00:13:25,160 --> 00:13:29,420
+lots of different languages in the containerized world of cloud native because each container can
+
+149
+00:13:29,420 --> 00:13:33,300
+run whatever language you want to put in there, and it doesn't really matter. Microservices gave
+
+150
+00:13:33,300 --> 00:13:37,400
+us that because that meant we don't really care as long as it's in a container and it's talking
+
+151
+00:13:37,400 --> 00:13:41,160
+over a port we don't we don't care what what's running it on the back end and so languages are
+
+152
+00:13:41,160 --> 00:13:49,820
+less important but in the container world size matters again thank god and so the smallest size
+
+153
+00:13:49,820 --> 00:13:55,080
+containers that you can create the the more your infrastructure is fast and uh because one of these
+
+154
+00:13:55,080 --> 00:13:58,060
+containers might be spun off it might have a hundred different ones spun off you don't want
+
+155
+00:13:58,060 --> 00:14:04,480
+to have 100 different Python versions right now. That's not completely true because it does reuse
+
+156
+00:14:04,480 --> 00:14:09,300
+and share resources sometimes. But the bottom line is what language should you learn? And that's a
+
+157
+00:14:09,300 --> 00:14:14,080
+different video. I'll talk about that a lot. But before I end this video, I'll say if you want to
+
+158
+00:14:14,080 --> 00:14:18,860
+get into the DevOps thing. So once again, DevOps, let me talk about DevOps just a bit. I didn't talk
+
+159
+00:14:18,860 --> 00:14:25,640
+about it very much. So DevOps is how you write software. So DevOps is very, very closely associated
+
+160
+00:14:25,640 --> 00:14:29,660
+with applications development continuous integration and continuous deployment that
+
+161
+00:14:29,660 --> 00:14:36,320
+means devops is there to get your software out i mean to get it to release it and that devops cycle
+
+162
+00:14:36,320 --> 00:14:40,860
+could be to release your software to the public through an aws cloud it could be to release your
+
+163
+00:14:40,860 --> 00:14:46,100
+software internally and there are a lot of devops operations the platforms get lab made a big name
+
+164
+00:14:46,100 --> 00:14:52,240
+for themselves by making all of these steps combined into a single platform kind of monolithic
+
+165
+00:14:52,240 --> 00:14:59,060
+style and the industry is still trying to decide whether that's a good thing or not uh i i kind of
+
+166
+00:14:59,060 --> 00:15:03,900
+haven't decided myself but i i feel like more of the industry is going with github because they can
+
+167
+00:15:03,900 --> 00:15:08,600
+plug in their own modular pieces instead of saying hey i have to use git lab for all this
+
+168
+00:15:08,600 --> 00:15:14,440
+you know the one-stop shopping idea seems like a good thing at the first but but but businesses are
+
+169
+00:15:14,440 --> 00:15:19,100
+like well i want to plug in jenkins here which sucks but i want to plug in this here this here
+
+170
+00:15:19,100 --> 00:15:24,100
+this here and so that that's what that's what get them github action yeah github actions really
+
+171
+00:15:24,100 --> 00:15:31,540
+really caught github up with git lab so what is the purpose of devops the purpose of devops is for
+
+172
+00:15:31,540 --> 00:15:37,420
+you to write software and get it published fast and high quality so that it's being it's being
+
+173
+00:15:37,420 --> 00:15:42,440
+tested continuously it's getting continuous feedback it's getting committed through git
+
+174
+00:15:42,440 --> 00:15:48,520
+git is a foundational element of devops is githubs you know it's it's the triggering of issues
+
+175
+00:15:48,520 --> 00:15:55,280
+it's learning how to do proper branching, it's pull requests, it's having actions that plug in
+
+176
+00:15:55,280 --> 00:16:00,560
+and that are triggered when a piece of code gets committed, it gets checked over to make sure it's
+
+177
+00:16:00,560 --> 00:16:06,200
+all good, and then it says, fine, you go here, and you go here is the part where it ties into
+
+178
+00:16:06,200 --> 00:16:12,740
+Kubernetes or something like that, because that process of pushing that software out is largely
+
+179
+00:16:12,740 --> 00:16:19,400
+tied to something like kubernetes to do the deployment usually and so so devops is as the
+
+180
+00:16:19,400 --> 00:16:27,320
+one big there's a piece of this that is that is tied to the cloud but it's just one piece of it
+
+181
+00:16:27,320 --> 00:16:33,440
+you know all the infrastructure for devops is in you know cloud native but at but in terms of like
+
+182
+00:16:33,440 --> 00:16:40,000
+using the kubernetes cluster the devops cycle is like pushing stuff into the cloud and and using
+
+183
+00:16:40,000 --> 00:16:45,340
+the cloud resources to do all of the checking and everything. So that's, so that's hopefully
+
+184
+00:16:45,340 --> 00:16:50,500
+that gives you a lay of the land. I know that's a pretty big, uh, bit of information to bite up,
+
+185
+00:16:50,500 --> 00:16:54,020
+but I got to tell you up until this month, I didn't, I couldn't have told you the difference
+
+186
+00:16:54,020 --> 00:17:00,360
+either. It's very confusing. It's very confusing. It's like, okay, well, what piece goes where,
+
+187
+00:17:00,360 --> 00:17:04,100
+you know, everything. So thank you for that. Somebody asked the question about the languages.
+
+188
+00:17:05,000 --> 00:17:10,920
+And I think I already mentioned, the languages for all of this are, if you want to do applications
+
+189
+00:17:10,920 --> 00:17:11,880
+development, it's Go.
+
+190
+00:17:11,880 --> 00:17:16,780
+If you want to do any of the orchestration and stuff that's largely in Python still today,
+
+191
+00:17:16,780 --> 00:17:18,140
+I think that's going to change over time.
+
+192
+00:17:18,140 --> 00:17:24,680
+But Python is still the language people use to orchestrate a lot of it.
+
+193
+00:17:24,680 --> 00:17:28,320
+And so those are languages to learn.
+
+194
+00:17:28,320 --> 00:17:29,460
+I already told you that.
+
+195
+00:17:31,360 --> 00:17:37,180
+And if you want to play around with this stuff, I'm just going to plug Beginner Boost beginning on May the 4th.
+
+196
+00:17:37,180 --> 00:17:38,580
+We're kind of getting ready for that.
+
+197
+00:17:38,580 --> 00:17:44,740
+May the 4th be with you, rwx.gg slash boost.
+
+198
+00:17:44,740 --> 00:17:49,200
+That might actually move to skillstack.io slash boost, but I don't know.
+
+199
+00:17:49,200 --> 00:17:51,180
+Please don't forget about security.
+
+200
+00:17:51,180 --> 00:17:53,720
+Otherwise, DevOps playing together could be a major pain.
+
+201
+00:17:53,720 --> 00:17:54,460
+It really can.
+
+202
+00:17:54,460 --> 00:18:00,820
+So one of the problems with all this containerization thing is that people are containers by default run as root.
+
+203
+00:18:00,820 --> 00:18:05,820
+And so people are not taking a moment to do basic things like don't run things as root
+
+204
+00:18:05,820 --> 00:18:06,820
+and stuff.
+
+205
+00:18:06,820 --> 00:18:10,140
+And so different topic, but I'm going to close up this video for now.
+
+206
+00:18:10,140 --> 00:18:14,000
+Hopefully that gives you some sense of what's going on and we'll.
+

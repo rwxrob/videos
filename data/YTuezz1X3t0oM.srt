@@ -1,0 +1,104 @@
+1
+00:00:00,000 --> 00:00:16,580
+I have to make this video. After last week, it's become really clear to me that dual booting, which was already a bad idea before, has become irresponsible in 2026 and 2027.
+
+2
+00:00:16,580 --> 00:00:23,680
+and this is why. The main reason is that that powerful GPU that's on my machine right now
+
+3
+00:00:23,680 --> 00:00:30,580
+can be fully accessed with Ubuntu or Kali Linux or any number of other Linux images that run under
+
+4
+00:00:30,580 --> 00:00:38,460
+WSL2, which is now WSL3, without any performance penalty. I'm doing transcriptions of 2.8 gigabyte
+
+5
+00:00:38,460 --> 00:00:46,460
+video files for 2.3 hours, 50 times faster under Ubuntu Linux using pass-through GPU access and
+
+6
+00:00:46,460 --> 00:00:54,920
+transcription with my agent. There is no reason to dual boot. There's zero reason. You can run an
+
+7
+00:00:54,920 --> 00:01:02,620
+entire graphical environment on Ubuntu if you want to run Waylander X under WSL2 Ubuntu with no
+
+8
+00:01:02,620 --> 00:01:09,560
+penalty. In fact, this was such a big revelation to me, I actually bought a two terabyte NVMe
+
+9
+00:01:09,560 --> 00:01:14,280
+because I wanted to do machine learning, language modeling, and stuff like that. And so I bought it
+
+10
+00:01:14,280 --> 00:01:18,720
+and mounted it in here, assuming I was going to have to dual boot into Ubuntu to use all that
+
+11
+00:01:18,720 --> 00:01:23,380
+stuff, and it turns out I didn't need any of it. And I'm going to give full credit to the people
+
+12
+00:01:23,380 --> 00:01:27,740
+on my streamers like, what are you doing? That's like crazy. You don't need any of that. But here's
+
+13
+00:01:27,740 --> 00:01:35,480
+the real kicker, right? The other advantage of WSL2 is that it can fully integrate with Windows,
+
+14
+00:01:35,480 --> 00:01:42,880
+and I mean fully integrate. I have used it to use Unix Find on the Windows file system to do things
+
+15
+00:01:42,880 --> 00:01:48,420
+that I could ever do on Windows without installing Git Bash or something. I have used it to pop up
+
+16
+00:01:48,420 --> 00:01:54,440
+graphic applications, including Burp Suite while hacking, that are running under X and are
+
+17
+00:01:54,440 --> 00:01:58,720
+indistinguishable from the Windows stuff that's there. You can hate on the Windows user interface
+
+18
+00:01:58,720 --> 00:02:05,240
+all you want, but the fact that you get all of the power of Ubuntu Linux and you get all of the
+
+19
+00:02:05,240 --> 00:02:09,820
+power of Windows, which includes things like, I don't know, playing your favorite games like Zwift,
+
+20
+00:02:09,820 --> 00:02:14,520
+which everybody told me to do, and it took 24 hours. And after that, I had to fail over and not
+
+21
+00:02:14,520 --> 00:02:19,900
+do it because you can't do it on Linux desktop. I'm telling you, I know I'm going to get a lot
+
+22
+00:02:19,900 --> 00:02:24,500
+of hate in the comments. And if I do, if you hate what I'm saying, hit me with it. Hit me with it
+
+23
+00:02:24,500 --> 00:02:29,320
+in the comments. Tell me I'm full of crap. Tell me that I don't need to do this, that I can't
+
+24
+00:02:29,320 --> 00:02:33,700
+believe you're pushing Microsoft. I want to hear all about it. But while you're doing that, I'll be
+
+25
+00:02:33,700 --> 00:02:39,740
+getting shit done by having both of those things on my computer, and I'll be having more fun doing
+
+26
+00:02:39,740 --> 00:02:43,360
+it because I can play Dota 2 anytime I want without rebooting. Goodbye.
+

@@ -1,0 +1,1352 @@
+1
+00:00:00,000 --> 00:00:28,680
+Here's a video. What are we going to do? I'm going to show you my GitHub workflow using the GitHub command line tool, which is awesome. I mean, it's just awesome. It's awesome. In fact, I hate saying this because I used to really like GitLab too, but there's the GitHub command line tool. You can hate on Microsoft and get it all you want. The GitHub command line tool. I mean, let's be real. This thing is amazing. Everybody knows that I rant when I don't like something.
+
+2
+00:00:28,680 --> 00:00:34,660
+So this is a good chance for me to share something that I really love, really, really deeply love this.
+
+3
+00:00:34,660 --> 00:00:42,440
+So as usual, I'm going to show it to you from the perspective of something that I need.
+
+4
+00:00:42,440 --> 00:00:47,220
+All right. So we'll put the fishies to sleep. Goodbye, fishies.
+
+5
+00:00:47,220 --> 00:00:51,680
+And here I am working on Skillstack.
+
+6
+00:00:51,680 --> 00:00:54,000
+And so I'll take an opportunity to plug it right now.
+
+7
+00:00:54,000 --> 00:00:57,900
+If you go to Skillstack.io, you can see the website out here.
+
+8
+00:00:58,680 --> 00:01:02,460
+And I have this thing called Nice Comments.
+
+9
+00:01:02,460 --> 00:01:04,600
+You can click on Nice Comments, all these really nice things
+
+10
+00:01:04,600 --> 00:01:07,860
+that happy people have told me, which keeps me going.
+
+11
+00:01:07,860 --> 00:01:13,600
+And recently, somebody told me something nice in Discord,
+
+12
+00:01:13,600 --> 00:01:15,780
+and I want to go at it.
+
+13
+00:01:15,780 --> 00:01:18,800
+So I went ahead and I made the change.
+
+14
+00:01:18,800 --> 00:01:24,320
+This is me in my github.com slash dot com slash rvx rob skill stack.
+
+15
+00:01:24,320 --> 00:01:29,800
+And we are here under skill stack docs.
+
+16
+00:01:29,800 --> 00:01:33,220
+This is using markdown, uh, make docs, which I'll talk about in other videos.
+
+17
+00:01:33,220 --> 00:01:40,620
+And here you see this nice.md file, which I have already added a new nice comment.
+
+18
+00:01:40,620 --> 00:01:43,900
+Hey, Rob, I want to thank you personally for putting out a number of years that actually
+
+19
+00:01:43,900 --> 00:01:46,340
+helped me get a Linux job as a peppermint year in London.
+
+20
+00:01:47,280 --> 00:01:53,920
+yay team i love it um so i added this and then you go i mean this is not about git this is just
+
+21
+00:01:53,920 --> 00:02:00,160
+about you know how github command line tool can help you with this so this is my own personal
+
+22
+00:02:00,160 --> 00:02:05,920
+uh docs repo this is something that is just me there's not a lot of people here
+
+23
+00:02:05,920 --> 00:02:14,960
+but i actually think following the same uh development git workflow if you will uh is
+
+24
+00:02:14,960 --> 00:02:20,560
+is a valuable thing and we're going to talk about what what that is and how to do it so the first
+
+25
+00:02:20,560 --> 00:02:30,500
+rule the first law of development at least in the circles that i hang out in is thou shalt not
+
+26
+00:02:30,500 --> 00:02:37,920
+commit to maine why we're not going to talk about why you can go ask and get the debate about that
+
+27
+00:02:37,920 --> 00:02:44,000
+and ask other people why but at the end of the day committing to maine is a bad idea so you should
+
+28
+00:02:44,000 --> 00:02:49,420
+lock that down. So let's first of all, start by how do you lock a repo down? And I haven't figured
+
+29
+00:02:49,420 --> 00:02:52,200
+out a way to make this by default. I promise we're going to get to the command line, but there's
+
+30
+00:02:52,200 --> 00:02:55,660
+some other things we kind of got to do in the process. I probably can make a separate video,
+
+31
+00:02:55,660 --> 00:03:00,360
+but I'm going to go ahead and try to do that really quickly right now. So if you go to
+
+32
+00:03:00,360 --> 00:03:07,360
+this, this skill stack repo, rvickshop slash skill stack, and I click on settings here,
+
+33
+00:03:07,920 --> 00:03:16,200
+under branches under branches is main and you probably don't have any protection rules set up
+
+34
+00:03:16,200 --> 00:03:22,480
+so you might want to add a rule and i am not and i'm gonna say it again you know disclosure i am
+
+35
+00:03:22,480 --> 00:03:30,260
+not an expert on branch protection rules um you need to be you know talk to a better devops person
+
+36
+00:03:30,260 --> 00:03:36,520
+than i am this is just me sharing you my settings and how you know in fact i got them wrong i made
+
+37
+00:03:36,520 --> 00:03:41,400
+video and i got the settings wrong i had to redo the video that's how bad i am but let me show you
+
+38
+00:03:41,400 --> 00:03:48,760
+what i have so i first of all i had to set main here right applies to one branch main and then
+
+39
+00:03:48,760 --> 00:03:54,760
+the first thing is require a pull request before merging this is the most basic thing um if you
+
+40
+00:03:54,760 --> 00:03:58,120
+don't know what a pull request is and you know what merging is then this video is not for you
+
+41
+00:03:58,120 --> 00:04:06,200
+you need to go back and learn that from git first um require approvals normally um i'll have that on
+
+42
+00:04:06,200 --> 00:04:13,880
+normally i'll have request review uh uh that's that require approval of the most recent review
+
+43
+00:04:13,880 --> 00:04:20,760
+i've taken approvals and reviews off um this is actually really good to have on on every team
+
+44
+00:04:20,760 --> 00:04:26,600
+that i've been in that's usually the git process uh we have this on even if it's documentation
+
+45
+00:04:26,600 --> 00:04:31,960
+because that means at least one other set of eyes have looked at it and you might think that it's
+
+46
+00:04:31,960 --> 00:04:37,480
+annoying but i'm telling you right now it is not annoying it is not annoying even if you think it's
+
+47
+00:04:37,480 --> 00:04:44,120
+just a typo change um a couple of things by doing the review by enabling reviews for your whole team
+
+48
+00:04:44,120 --> 00:04:55,320
+um will give you and but but the main thing that it gives you is the safety of numbers and also
+
+49
+00:04:55,320 --> 00:05:00,520
+causes it gives you cause you to pause and say do i really need is this is there enough
+
+50
+00:05:00,520 --> 00:05:08,760
+in this pr to justify bothering my buddy over here to get them to review it and if not maybe i should
+
+51
+00:05:08,760 --> 00:05:13,480
+put more things into it you know you don't want to get too big of a pr right you want to keep the
+
+52
+00:05:13,480 --> 00:05:18,280
+pr relatively small and reviewable so that it doesn't take you know two days for somebody to
+
+53
+00:05:18,280 --> 00:05:25,320
+review your pr but at the same time it does cause you to think about it like okay well what else can
+
+54
+00:05:25,320 --> 00:05:29,560
+i put in here even if it's just one or one line that's great right just tell them hey go look at
+
+55
+00:05:29,560 --> 00:05:33,980
+i get this one line approved boom you're good to go somebody's backed you up and you've made sure
+
+56
+00:05:33,980 --> 00:05:38,200
+to follow your process so so i think having at least one approver is a good thing the only reason
+
+57
+00:05:38,200 --> 00:05:43,280
+i'm turning this off right now is because it's just me it's just me in here if i were to have
+
+58
+00:05:43,280 --> 00:05:48,860
+other people in here uh other collaborators in here i would turn that on uh require status
+
+59
+00:05:48,860 --> 00:05:56,040
+checks to pass before merge um this is super important because a status check uh includes
+
+60
+00:05:56,040 --> 00:06:02,200
+in action where it's if it doesn't build uh or any of those things so i turn that on uh the rest of
+
+61
+00:06:02,200 --> 00:06:05,960
+the stuff i have off uh there's probably a reason to turn some of that on i don't have it on right
+
+62
+00:06:05,960 --> 00:06:12,200
+now uh this one is important do not allow bypassing the above settings not even for me i actually had
+
+63
+00:06:12,200 --> 00:06:16,520
+this off uh when i first did this and it said the above settings will apply to administrators with
+
+64
+00:06:16,520 --> 00:06:21,400
+custom roles with bypass branch protections which i believe is the default for the owner of the repo
+
+65
+00:06:21,400 --> 00:06:25,480
+which is why i was like hey i'm supposed to be blocked and i went to go come in and said
+
+66
+00:06:25,480 --> 00:06:31,240
+bypassing rule blah blah blah and i was like i didn't want to bypass it i didn't force it and
+
+67
+00:06:31,240 --> 00:06:35,080
+i thought a lot of force pushes was gonna was gonna make it so that i could get by it but i
+
+68
+00:06:35,080 --> 00:06:39,880
+would have to do a dash f to force it turns out no because i'm apparently an administrator or
+
+69
+00:06:39,880 --> 00:06:45,320
+customer role with bypass brass bypass branch protections on bottom line turn this on and then
+
+70
+00:06:45,320 --> 00:06:50,280
+even if you're the owner it'll keep you honest and and you can go ahead and save changes on that
+
+71
+00:06:50,280 --> 00:06:56,680
+um and let me show you what happens when you try to commit with that on so normally i would do get
+
+72
+00:06:56,680 --> 00:07:02,600
+add actually because nice is already committed i don't have to do that i can just do commit nice
+
+73
+00:07:02,600 --> 00:07:13,160
+dash m uh add nice thing um and then you know get status uh get status get push
+
+74
+00:07:14,520 --> 00:07:21,340
+and boom, denied. I am totally denied. Genied. I am pronouncing things so interestingly today.
+
+75
+00:07:21,340 --> 00:07:27,860
+All day I've been. There you go. So can't do it. It's like, well, what the hell? Oh, that's right.
+
+76
+00:07:27,860 --> 00:07:34,280
+I'm supposed to follow my own PR process. I forgot. Silly me. Now you might, this is actually
+
+77
+00:07:34,280 --> 00:07:40,400
+kind of annoying because I have done this so many times and I'm like, but I want my change back.
+
+78
+00:07:40,400 --> 00:07:45,760
+how do i get it back right i can't it can't undo it because i already committed it how do i do it
+
+79
+00:07:45,760 --> 00:07:53,120
+anybody else out there in video land know it's actually not that hard uh it's get reset
+
+80
+00:07:53,120 --> 00:07:59,200
+head tilde and you can tell the one if you wanted to that says head minus one
+
+81
+00:07:59,200 --> 00:08:06,460
+and that will take you back one night one and if you've already done just the one and now it's back
+
+82
+00:08:06,460 --> 00:08:11,720
+to as if I hadn't committed it. And that's important because you, you know, that can be,
+
+83
+00:08:11,720 --> 00:08:17,100
+otherwise if I might, I would have a hard time getting it back. Um, so I I'm showing you that
+
+84
+00:08:17,100 --> 00:08:21,680
+because it's a very common thing to do. You go into Maine and you forgot to, you know, do the
+
+85
+00:08:21,680 --> 00:08:29,120
+thing I'm about to show you and you can, you can go back. Yep. Um, you could also amend the last
+
+86
+00:08:29,120 --> 00:08:32,180
+commit. I suppose I haven't tried that. I just liked the rolling it back and that's what that
+
+87
+00:08:32,180 --> 00:08:39,860
+does. Um, uh, so, so yeah. And, but so this is the real guts of this video, what I'm about to do.
+
+88
+00:08:39,860 --> 00:08:48,200
+So when I have a change, my personal preference is to always have an issue for everything. Um,
+
+89
+00:08:48,200 --> 00:08:53,220
+and the reason for that is because the issue can be the thread. It can be the thread. It can be
+
+90
+00:08:53,220 --> 00:08:58,660
+used as a thread of conversation about the thing that was changed. Um, and the issue can be closed
+
+91
+00:08:58,660 --> 00:09:01,020
+before it even turns into something else.
+
+92
+00:09:01,020 --> 00:09:04,920
+But by having an issue, you've got something to refer to
+
+93
+00:09:04,920 --> 00:09:06,800
+before you even start the conversation
+
+94
+00:09:06,800 --> 00:09:08,080
+about whether the work is gonna be done.
+
+95
+00:09:08,080 --> 00:09:10,740
+And then you can use the issue as the anchor
+
+96
+00:09:10,740 --> 00:09:14,380
+for the branch and the PR and everything to come after that.
+
+97
+00:09:14,380 --> 00:09:20,280
+And again, this is only for repos
+
+98
+00:09:20,280 --> 00:09:22,740
+where everybody's a collaborator on the repo already.
+
+99
+00:09:22,740 --> 00:09:25,420
+This isn't for forking somebody else's repo
+
+100
+00:09:25,420 --> 00:09:26,280
+and merging that in.
+
+101
+00:09:26,280 --> 00:09:27,720
+It's sort of a different process for that.
+
+102
+00:09:28,660 --> 00:09:35,180
+and so so what is the thing here so in this case it seems like overkill but it's actually not too
+
+103
+00:09:35,180 --> 00:09:41,020
+hard to make an issue and again issues include enhancements right so hey this is something new
+
+104
+00:09:41,020 --> 00:09:46,360
+that i'm adding it's not a break fix or whatever so i tend to do this now this is some place where
+
+105
+00:09:46,360 --> 00:09:51,680
+i diverge from some of my peers they don't they would rather just create a branch and then a pr
+
+106
+00:09:51,680 --> 00:09:57,440
+and then go they don't they don't create an issue uh that kind of roots all of that and i that's
+
+107
+00:09:57,440 --> 00:10:04,120
+totally fine, but I, I like to have an issue. So, uh, issue create is the way to do this.
+
+108
+00:10:04,120 --> 00:10:12,480
+Um, but I actually have a command, uh, that I use for issues, uh, as exit, uh, get a GH issue
+
+109
+00:10:12,480 --> 00:10:17,980
+edit. So it edits the issue if it already exists. And if not, it makes a new one. Um, so I'm going
+
+110
+00:10:17,980 --> 00:10:32,820
+to do issue enter. And, uh, I'm going to say, uh, add a nice, uh, comment, um, uh, about person who
+
+111
+00:10:32,820 --> 00:10:39,560
+got a job. And I mean, if I wanted to, I could put a full long markdown, you know, body in there
+
+112
+00:10:39,560 --> 00:10:44,740
+if I really wanted to, I'm going to go ahead and submit that. Um, oh no, I didn't make it an
+
+113
+00:10:44,740 --> 00:10:52,940
+enhancement let's do that issue 28 uh opens it up let's go label it and let's label it as an
+
+114
+00:10:52,940 --> 00:10:58,100
+enhancement i mean you don't have to do this if you don't want but uh that's what i'm going to do
+
+115
+00:10:58,100 --> 00:11:05,560
+so and you know issue uh so that that's going to do it um gh uh issue view i mean there's so many
+
+116
+00:11:05,560 --> 00:11:13,740
+cool things you can see here um uh whoops 28 and that'll show you that's all charm bracelet by the
+
+117
+00:11:13,740 --> 00:11:19,680
+way that stuff all that really great markdown rendering is coming from charm bracelet bash
+
+118
+00:11:19,680 --> 00:11:25,920
+bunny who is a twitch streamer works for charm and actually helped with an issue that i submitted
+
+119
+00:11:25,920 --> 00:11:30,340
+about tar bombs that they were creating so i really love charm by the way that's one of my
+
+120
+00:11:30,340 --> 00:11:34,700
+i'm just going to put a note out here if you if you want to look at a project several projects
+
+121
+00:11:34,700 --> 00:11:40,320
+you can look at i recently did a video about how can i learn go what projects should i do and you
+
+122
+00:11:40,320 --> 00:11:44,780
+know, I also added what projects you could study to understand Go. And one of the projects that I
+
+123
+00:11:44,780 --> 00:11:49,560
+feel very strongly that you should study is the GitHub command line tool. It has, it's really well
+
+124
+00:11:49,560 --> 00:11:54,900
+done. Um, I believe it's one of the better command line tools and it uses really standard tooling.
+
+125
+00:11:54,900 --> 00:12:00,440
+I may have, I may take exception with what Cobra has done. Um, but you know, the use of Cobra and
+
+126
+00:12:00,440 --> 00:12:04,620
+the use of charm and all of those kinds of things, I really feel like the GitHub command line tool
+
+127
+00:12:04,620 --> 00:12:09,540
+has been well done, uh, from internally, uh, as well as the overall design of the product.
+
+128
+00:12:09,540 --> 00:12:16,780
+So have a look at that. Uh, so there's my issue. So how do we, okay, Rob, we got an issue now,
+
+129
+00:12:16,780 --> 00:12:21,700
+what, right? I also have an issues command that shows me all my issues on this particular command.
+
+130
+00:12:21,700 --> 00:12:30,520
+Uh, so you can look at this V I B I C issue, V I C issue, uh, exec issue lists. Uh, what is V I C
+
+131
+00:12:30,520 --> 00:12:37,900
+vic is uh is a vi that that opens it with which check to see where the command is and then it
+
+132
+00:12:37,900 --> 00:12:42,520
+exists vi and opens it up at that location so i don't have to know where it is i can just if it's
+
+133
+00:12:42,520 --> 00:12:49,300
+if it's a command in my path i can open it uh so that's what's going on there um and then we have
+
+134
+00:12:49,300 --> 00:12:54,480
+so there's the issues the enhancement is there and it's ready to go now here comes the cool thing and
+
+135
+00:12:54,480 --> 00:13:01,980
+this is this only works with a relatively new version of the github canline tool um in fact
+
+136
+00:13:01,980 --> 00:13:09,200
+i think it was added last year uh and it's kind of in the you know often this sort of this you
+
+137
+00:13:09,200 --> 00:13:15,160
+know by waters and sort of this the dark corners of github that's why i'm making a video so once
+
+138
+00:13:15,160 --> 00:13:19,780
+you have an issue you can do this and believe me this just takes a take care of a lot of steps all
+
+139
+00:13:19,780 --> 00:13:29,720
+ones gh issue create no develop dash c um and you can read all about that but uh let's do
+
+140
+00:13:29,720 --> 00:13:37,100
+dash h for you to see what it is so what does develop do uh develop will go out and build a
+
+141
+00:13:37,100 --> 00:13:44,720
+branch for you uh get you into the branch properly check the branch out and get you ready to start
+
+142
+00:13:44,720 --> 00:13:49,300
+editing all in one shot and these are things you should probably know how to do from the command
+
+143
+00:13:49,300 --> 00:13:55,780
+using git as individually but this tool is so great for that that i just i honestly don't do
+
+144
+00:13:55,780 --> 00:14:03,440
+that i just use the github tool uh so github issue uh this is a whip issues i need to see what one
+
+145
+00:14:03,440 --> 00:14:16,140
+is the 26 8 okay uh gh issue develop dash c 28 and when you do that it creates this branch for you
+
+146
+00:14:16,140 --> 00:14:23,800
+it pushes the branch up uh and everything so it's all ready to go you can actually go uh check your
+
+147
+00:14:23,800 --> 00:14:29,280
+branch up here it's not a pr yet it's just a branch but we're gonna get there so right now
+
+148
+00:14:29,280 --> 00:14:34,800
+it's a branch it should be a branch did i push a branch yet oh i haven't pushed a branch yet
+
+149
+00:14:34,800 --> 00:14:40,100
+silly me of course i have to push the branch i thought i pushed the branch for you i guess not
+
+150
+00:14:40,100 --> 00:14:43,900
+i guess it didn't push a branch for you probably shouldn't that's probably a good thing i've got
+
+151
+00:14:43,900 --> 00:14:49,500
+it checked. Huh. All right. Anyway, so now we can do our change. Let's actually go ahead and
+
+152
+00:14:49,500 --> 00:14:53,620
+make our change. Oh, it already had the change from the other one, right? So now I can do my
+
+153
+00:14:53,620 --> 00:14:59,640
+commit, uh, get commit. I already have a commit, so I'm going to find it in my history. Uh, by the
+
+154
+00:14:59,640 --> 00:15:04,140
+way, I'm using set dash OVI. I don't believe in all the stupid stuff that people use with Z shell,
+
+155
+00:15:04,140 --> 00:15:07,340
+but we don't want, we don't want to talk about that right now. Get commit. You see how fast I
+
+156
+00:15:07,340 --> 00:15:12,880
+found the firmware thing. I didn't have to have it, you know, AI assistance. Add nice thing, same
+
+157
+00:15:12,880 --> 00:15:23,060
+commit, uh, get, uh, push, right? We could get pushed that. Let's do that. All right. So now
+
+158
+00:15:23,060 --> 00:15:30,220
+we should have, did I click on the wrong thing? Where's skill stack branches? Well, I think it
+
+159
+00:15:30,220 --> 00:15:34,920
+was already there. I think it was already there. I think it was already there. And then I just
+
+160
+00:15:34,920 --> 00:15:41,260
+pushed it to it, but it doesn't matter because now it's really there. Um, so here is the branch,
+
+161
+00:15:41,260 --> 00:15:47,760
+um you know you can tell the compare and pull request if you want to do it that way but i don't
+
+162
+00:15:47,760 --> 00:15:53,020
+so so i want to pull request so maybe there's several things that i in this particular issue
+
+163
+00:15:53,020 --> 00:15:56,700
+i don't okay so on this particular issue there's not a lot of things that i'm going to be adding to
+
+164
+00:15:56,700 --> 00:16:03,480
+it um but what i wanted what i do want to show you is a way for you to use the pr process
+
+165
+00:16:03,480 --> 00:16:10,820
+as a draft so you can make multiple commits uh under a single pr and monitor them as a team and
+
+166
+00:16:10,820 --> 00:16:14,460
+this is really valuable. I should probably do a video just on this part, but I still want to show
+
+167
+00:16:14,460 --> 00:16:22,460
+you. So how do I make a PR? GHPR create dash D for draft. Why would I create a draft? Because
+
+168
+00:16:22,460 --> 00:16:27,120
+I want to be able to do real time. You can actually, it pulls a title in for you,
+
+169
+00:16:27,120 --> 00:16:35,180
+which is totally fine for me. I do a lot of times edit this stuff for the draft here.
+
+170
+00:16:35,900 --> 00:16:39,240
+Like, for example, something like this, I will generally do like this.
+
+171
+00:16:39,240 --> 00:16:44,200
+This is, you know, using one of those things, you know.
+
+172
+00:16:44,200 --> 00:16:53,980
+And so if you had a bigger PR, you know, I could say add another nice thing, you know.
+
+173
+00:16:53,980 --> 00:16:57,000
+And assume that that is a draft.
+
+174
+00:16:57,000 --> 00:17:00,180
+And we can go open up this pull request.
+
+175
+00:17:00,180 --> 00:17:03,440
+And you can see here, it's got these little things.
+
+176
+00:17:03,440 --> 00:17:04,160
+Here's something cool.
+
+177
+00:17:04,460 --> 00:17:10,540
+when you click on this, it actually commits it. Isn't that neat? That actually makes a change by
+
+178
+00:17:10,540 --> 00:17:15,760
+clicking on those things. It actually changes it. Add another nice thing. What I'm trying to say is
+
+179
+00:17:15,760 --> 00:17:25,780
+you can use the PR as kind of an umbrella for all of the work. And that's obviously regularly used
+
+180
+00:17:25,780 --> 00:17:31,160
+by people. And something else that's kind of cool, this is something I noticed yesterday when I did
+
+181
+00:17:31,160 --> 00:17:37,100
+it is because this is an, I deploy this using Netlify, um, Netlify and make docs is already,
+
+182
+00:17:37,100 --> 00:17:43,200
+already has a bot that's built in. So I can actually preview my deployment through Netlify.
+
+183
+00:17:43,200 --> 00:17:50,400
+How cool is that? Right. Uh, and I can watch the deployment to Netlify. Now this is kind of bonus
+
+184
+00:17:50,400 --> 00:17:55,960
+content for this particular video. Um, but as you can see, because I, because I followed the PR
+
+185
+00:17:55,960 --> 00:18:04,980
+process, Netlify is happy. And the thing that's really great about that is that if you follow the
+
+186
+00:18:04,980 --> 00:18:11,020
+PR process, like I've been demonstrating, then everybody, everybody else is expecting that kind
+
+187
+00:18:11,020 --> 00:18:15,600
+of thing. So it's pretty normal. And I can click on the preview thing. And so here's an actually,
+
+188
+00:18:15,600 --> 00:18:21,840
+this is previewing my website using this. And I can go to the nice comments section. I can scroll
+
+189
+00:18:21,840 --> 00:18:30,280
+down and I can see a preview of Mehmet's comment here. So, I mean, it goes without saying that
+
+190
+00:18:30,280 --> 00:18:33,640
+following the APR process is going to help you because that's what people are used to doing.
+
+191
+00:18:33,640 --> 00:18:40,200
+It's so much so that even Netlify's automated process of previewing has it built in and that
+
+192
+00:18:40,200 --> 00:18:43,740
+will get covered again when we do, when we do how to use MakeDocs and why you would want to use
+
+193
+00:18:43,740 --> 00:18:51,160
+MakeDocs. But here's the official site where it hasn't been, it hasn't been done there. So back to
+
+194
+00:18:51,160 --> 00:18:57,340
+the pull request. Now we have a pull request here, and it shows that it is a draft. It should say that
+
+195
+00:18:57,340 --> 00:19:01,920
+it's a draft. There it goes. That means it's not ready yet, but you can click on it, and then you
+
+196
+00:19:01,920 --> 00:19:07,660
+can actually have dialogue. You can add reviewers. People can look at the files. They can click on
+
+197
+00:19:07,660 --> 00:19:16,100
+the files, and they can say, oh, that is a really nice comment, right? So you can have your whole
+
+198
+00:19:16,100 --> 00:19:24,980
+team, you know, making threaded conversations about it. And this is really phenomenal because
+
+199
+00:19:24,980 --> 00:19:29,900
+as people are making actual code changes, other people can comment on it without cutting and
+
+200
+00:19:29,900 --> 00:19:34,840
+pasting into Slack or something, you know, where the conversation is going on. They can actually,
+
+201
+00:19:34,840 --> 00:19:38,700
+you know, come in here and they can like write down right where the comment is and you can have
+
+202
+00:19:38,700 --> 00:19:42,420
+a threaded conversation that's relevant to that particular section of code. It's super cool.
+
+203
+00:19:43,320 --> 00:19:58,640
+And if you do it as a draft, one of the things that's really great, especially if you're a remote employee or you're working with a remote team, everybody can watch your development on your PR in pseudo real time as long as you regularly commit.
+
+204
+00:19:58,640 --> 00:20:04,940
+so if i wanted to make another change here i could make another commit i could say another
+
+205
+00:20:04,940 --> 00:20:18,240
+nice thing right and i don't know uh name uh rando uh text uh um i don't know
+
+206
+00:20:18,240 --> 00:20:23,980
+ah i can't i can't i can't do it i'm trying to think but nothing happens
+
+207
+00:20:23,980 --> 00:20:36,880
+uh something else something else right and then i can do get commit uh nice uh add add another nice
+
+208
+00:20:36,880 --> 00:20:42,220
+thing uh but i promise you that whole creating an issue thing the issue is actually going to
+
+209
+00:20:42,220 --> 00:20:47,040
+automatically close as well as the pr we're going to get there so stay tuned so get push
+
+210
+00:20:47,040 --> 00:20:52,940
+and again it's still a draft pr it's still a draft pr now if i had started a review it would
+
+211
+00:20:52,940 --> 00:20:57,880
+have been negated automatically based on our settings. Um, and you click on files change and
+
+212
+00:20:57,880 --> 00:21:02,680
+then we see, Oh, Hey, that's a nice comment. And then after the comment, something else changed
+
+213
+00:21:02,680 --> 00:21:10,980
+like, Oh, uh, Oh, wow. Another one or something. Right. Um, and you can start a review if you want
+
+214
+00:21:10,980 --> 00:21:19,400
+to, uh, repending owner, author reply and, and, um, finish your review. So if you're doing reviews,
+
+215
+00:21:19,400 --> 00:21:27,560
+you can do that it's like um uh amazing or something you know and you can preview
+
+216
+00:21:27,560 --> 00:21:33,400
+and click on approve you can request changes which i have done at work many times
+
+217
+00:21:33,400 --> 00:21:42,320
+um what am i missing basically drop comment approve pull requests uh oh wait because i
+
+218
+00:21:42,320 --> 00:21:48,380
+don't need i don't i don't need approval so this is like an unsolicited review i think that's why
+
+219
+00:21:48,380 --> 00:21:53,100
+doing that normally that i would have to click on the approve but since i don't have approvers on
+
+220
+00:21:53,100 --> 00:21:57,940
+i think that that that i think that's i think that's what happened i don't know i think that's
+
+221
+00:21:57,940 --> 00:22:02,940
+probably related to the fact that i don't have um oh we have we have checks that have not completed
+
+222
+00:22:02,940 --> 00:22:09,500
+yet oh all the checks have passed oh my god okay so now it's ready for review oh okay oh no no no
+
+223
+00:22:09,500 --> 00:22:15,060
+no that click that i just did oh i'm too bad i did that okay so you can click on that that thing
+
+224
+00:22:15,060 --> 00:22:18,920
+that i just clicked on and that'll make your change it from a draft into ready but another
+
+225
+00:22:18,920 --> 00:22:25,500
+way to do that from the command line is to do ghpr ready and that just changes it is ready to be
+
+226
+00:22:25,500 --> 00:22:32,480
+reviewed and and you know then people can go okay yeah all these things are done and i should
+
+227
+00:22:32,480 --> 00:22:35,440
+actually be able to review i think the reason it blocked the review before because the checks
+
+228
+00:22:35,440 --> 00:22:41,480
+weren't done um is resolve this conversation you got to resolve the conversations in mine
+
+229
+00:22:41,480 --> 00:22:48,400
+uh mine requires you to resolve the conversations before you can submit a review uh it does say
+
+230
+00:22:48,400 --> 00:22:57,600
+squash emerge there's no thing there um i'm gonna go ahead i don't think uh request i can request
+
+231
+00:22:57,600 --> 00:23:01,800
+reviews from other people if they want to see it if they're collaborators i think you can request
+
+232
+00:23:01,800 --> 00:23:09,280
+other people that are not collaborators as well but um anyway so so now what right well generally
+
+233
+00:23:09,280 --> 00:23:15,500
+speaking at this point i would usually hit squash and merge and we could get into a huge debate
+
+234
+00:23:15,500 --> 00:23:20,180
+about whether you should squash and merge or not uh that is my general preference to do that you
+
+235
+00:23:20,180 --> 00:23:28,320
+can do this from the command line but i generally don't do it so you can do ghpr uh merge a pull
+
+236
+00:23:28,320 --> 00:23:36,000
+request um honestly i i almost always click on because i'm usually looking at all the input from
+
+237
+00:23:36,000 --> 00:23:40,480
+everybody, which is actually easier to do. There are so many cool things you can do with the GA.
+
+238
+00:23:40,480 --> 00:23:45,840
+So for example, if you are reviewing a PR, you can actually do GHPR clone or checkout,
+
+239
+00:23:45,840 --> 00:23:50,380
+and that will check out the PR. You can go through and look at the code as code. But the reason I
+
+240
+00:23:50,380 --> 00:23:55,900
+don't do that generally is because it's not as easy to read and isolate the changes and to have
+
+241
+00:23:55,900 --> 00:24:00,180
+a conversation thread from the command line. That's one of the cases where a GUI actually
+
+242
+00:24:00,180 --> 00:24:05,360
+really helps. And usually when I'm going through this, just clicking on squash and merge is so
+
+243
+00:24:05,360 --> 00:24:09,200
+easy that I tend to do that instead of doing it from the command line, but I'm pretty sure you
+
+244
+00:24:09,200 --> 00:24:14,160
+can do it from the command line as well. Uh, create a merge, commit rebase or squash emerge.
+
+245
+00:24:14,160 --> 00:24:19,540
+Um, so again, I'm attempting to do this instead of just clicking right here. Um, and we're going
+
+246
+00:24:19,540 --> 00:24:24,800
+to click squash emerge, delete the branch locally on GitHub. This is cool. Um, this, if you do it
+
+247
+00:24:24,800 --> 00:24:31,880
+on the, in the web UI, it will actually ask you, um, thank you for that. Um, if you do it on the
+
+248
+00:24:31,880 --> 00:24:38,880
+web UI, it will also show that you are, you know, that it'll ask you, do you want to delete the
+
+249
+00:24:38,880 --> 00:24:45,600
+branch? And so either place it will ask you. So we're going to say yes. Um, and we'll say edit,
+
+250
+00:24:45,600 --> 00:24:51,140
+submit, uh, submit comment, subject message. Nope. Just go ahead and submit it and squash
+
+251
+00:24:51,140 --> 00:24:58,000
+emerge and pull that all down. And it also updated my main all in one shot. I mean, that's pretty
+
+252
+00:24:58,000 --> 00:25:03,800
+damn cool did you see all that stuff it did it's pretty cool okie dokie it's got it all the way
+
+253
+00:25:03,800 --> 00:25:10,720
+set up you know and i don't have to do a get pull uh i'm back to main again and my changes have been
+
+254
+00:25:10,720 --> 00:25:18,440
+have been made um and if you go here see it says it shows that uh that they got merged and committed
+
+255
+00:25:18,440 --> 00:25:21,920
+and then the branch got restored you can actually restore the branch to github i never do
+
+256
+00:25:21,920 --> 00:25:29,980
+but you can and now it's the new site is up and it will just be a few minutes before the actual
+
+257
+00:25:29,980 --> 00:25:38,740
+changes are in the official site in fact because I am using let's see how long it takes actually if
+
+258
+00:25:38,740 --> 00:25:43,680
+we click on deployment we should be able to see the site overview this is more of a there it goes
+
+259
+00:25:43,680 --> 00:25:49,820
+published so this triggered the webhook for Netlify to automatically publish my site and now
+
+260
+00:25:49,820 --> 00:25:55,660
+when I, when I hit enter, uh, uh, rando is still there. So I'm definitely going to have
+
+261
+00:25:55,660 --> 00:26:02,800
+to remove the rando from my production site, but you get the point. Hopefully that's been
+
+262
+00:26:02,800 --> 00:26:06,880
+fun for you. If you have questions or comments, the best way to take care of that is coming
+
+263
+00:26:06,880 --> 00:26:14,220
+on the discord. Uh, you know, talk, you start a thread on the skill stack, GitHub, uh, wiki
+
+264
+00:26:14,220 --> 00:26:20,560
+or whatever it is or you know come on into twitch and ask us um and hopefully you'll have fun using
+
+265
+00:26:20,560 --> 00:26:25,960
+the github command line tool i i love it and i i think it's the way to go i think everybody should
+
+266
+00:26:25,960 --> 00:26:31,520
+do it i think following the pr process will help keep you uh safe and by the way one last thing
+
+267
+00:26:31,520 --> 00:26:37,120
+before we leave um you can actually start multiple prs for different things so let me give you an
+
+268
+00:26:37,120 --> 00:26:42,160
+example of where that's going to be useful for me um in the skill stack beginner boost i have
+
+269
+00:26:42,160 --> 00:26:51,120
+created subdivided uh the content based on so the subdivision of job web linux bash code c go and
+
+270
+00:26:51,120 --> 00:26:57,760
+containers and each one of these is going to be content that i'm sort of developing on the fly as
+
+271
+00:26:57,760 --> 00:27:05,040
+i go um that i don't necessarily want to commit to the main tree but i would really like to be able
+
+272
+00:27:05,040 --> 00:27:10,400
+to preview just like i showed you right on netlify so one of the great advantages of using this pr
+
+273
+00:27:10,400 --> 00:27:18,180
+driven development like this using draft mode is I can actually create a PR for each one of these
+
+274
+00:27:18,180 --> 00:27:24,780
+and I can have development on each of those branches and I can switch back and forth through
+
+275
+00:27:24,780 --> 00:27:29,100
+those branches when I want to work on one thing and not the other one. And because I know for a
+
+276
+00:27:29,100 --> 00:27:33,220
+fact that there's not going to be overlap in the documentation or the code, I know that they'll
+
+277
+00:27:33,220 --> 00:27:39,500
+eventually merge cleanly. So why is that valuable? In this particular case, that means that I can
+
+278
+00:27:39,500 --> 00:27:45,980
+actually develop for you know things that i am not going to be finishing for a very long time
+
+279
+00:27:45,980 --> 00:27:51,160
+but i can work on that in that pr on that draft and i can see my history of development on that
+
+280
+00:27:51,160 --> 00:27:55,740
+and other people can watch my development if they want to see well what has he been working on for
+
+281
+00:27:55,740 --> 00:28:00,660
+the c-step they want to preview it they can kind of look ahead and see in the pr um but it doesn't
+
+282
+00:28:00,660 --> 00:28:05,240
+bother the people that are seeing the main site and this is something i have struggled with in the
+
+283
+00:28:05,240 --> 00:28:11,440
+past uh those of you who know me know that i tend to like push stuff out that's unfinished uh rather
+
+284
+00:28:11,440 --> 00:28:16,460
+than wait around for everything to be perfectly clean and pretty i mean just look at i got just
+
+285
+00:28:16,460 --> 00:28:22,080
+my laundry like right there i mean i am i would rather produce something than nothing and wait
+
+286
+00:28:22,080 --> 00:28:26,780
+around for it to be perfect um and sometimes that works against me but most of the time it's an
+
+287
+00:28:26,780 --> 00:28:31,980
+advantage because people can see the processes is happening and i believe in it so the pr process
+
+288
+00:28:31,980 --> 00:28:37,140
+The PR branch, uh, get process that I just showed you actually plays really nicely with
+
+289
+00:28:37,140 --> 00:28:43,080
+that because it's kind of this middle ground between, uh, finished content that's been,
+
+290
+00:28:43,080 --> 00:28:48,820
+you know, published, you know, behold my content or, or the, you know, Hey, this is what's
+
+291
+00:28:48,820 --> 00:28:49,760
+coming kind of stuff.
+
+292
+00:28:49,760 --> 00:28:50,260
+Right.
+
+293
+00:28:50,260 --> 00:28:55,540
+So it doesn't show up in Maine unless it's, you know, it's been really vetted.
+
+294
+00:28:55,540 --> 00:28:59,460
+And if I had another teammate, I would have them review it and make sure it's, that's
+
+295
+00:28:59,460 --> 00:29:00,440
+what we really want to do.
+
+296
+00:29:00,440 --> 00:29:08,440
+So basically, it's a different level of editing and finishedness, if you will, for that content.
+
+297
+00:29:08,440 --> 00:29:12,600
+So that means probably the first one that you're going to see here is going to be job.
+
+298
+00:29:12,600 --> 00:29:14,900
+So job will be the first one that will show up.
+
+299
+00:29:14,900 --> 00:29:23,840
+And I'm not going to commit job until all of the development on everything that I want in that particular module is done.
+
+300
+00:29:23,840 --> 00:29:29,780
+Until all of those videos are done, until all of the initial content is done.
+
+301
+00:29:29,780 --> 00:29:46,940
+So people can go read ahead and do that module as they wish and prepare in sort of a flipped classroom environment, which I'll do another video on, so that when we have a conversation about what they should have been watching and reading and doing before we do it, they're all going to be ready to do that.
+
+302
+00:29:46,940 --> 00:29:51,080
+So, and then web and Linux, but, but, but when I have those tangential thoughts about
+
+303
+00:29:51,080 --> 00:29:56,120
+Linux and Bash and coding, um, I can capture that right away, even make a video about it.
+
+304
+00:29:56,120 --> 00:30:01,340
+And, and I can actually put it into the PR for that thing without it affecting the main
+
+305
+00:30:01,340 --> 00:30:05,820
+site and without, without people following the site, this is something that's particularly
+
+306
+00:30:05,820 --> 00:30:06,240
+important.
+
+307
+00:30:06,240 --> 00:30:11,120
+So if people are over here following Skillstack, which I suggest you do maybe take a moment
+
+308
+00:30:11,120 --> 00:30:18,120
+right now um when they're following skill stack they're gonna they'll see in my in there you know
+
+309
+00:30:18,120 --> 00:30:21,780
+if they want to see oh is there anything new on skill stack or anything new going on
+
+310
+00:30:21,780 --> 00:30:27,680
+then they're not going to be overwhelmed with a bunch of tiny little inconsequential edits to
+
+311
+00:30:27,680 --> 00:30:32,400
+stuff that's not immediately relevant so when they see you know in this particular case when
+
+312
+00:30:32,400 --> 00:30:39,460
+they see web drop uh or sorry job drop that whole thing they'll be like oh okay it's ready to go and
+
+313
+00:30:39,460 --> 00:30:45,760
+the thing that's so cool about that is that people can follow my GitHub and they can be notified when
+
+314
+00:30:45,760 --> 00:30:50,420
+there's new content for them to read. And I don't have to build a system for that. I don't have to
+
+315
+00:30:50,420 --> 00:30:55,900
+plug in a bot to discord to tell everybody, Hey, I can just say, you know, plug in the regular get
+
+316
+00:30:55,900 --> 00:31:01,480
+kind of commit bots that already exist in Meepo and other places for people to know that there's
+
+317
+00:31:01,480 --> 00:31:08,640
+been a change because the PR, the PR thread, isn't going to ever hit the radar of the main site.
+
+318
+00:31:09,240 --> 00:31:15,660
+And so in the past, I've been making random changes all through the stuff, all into the main branch.
+
+319
+00:31:15,660 --> 00:31:21,140
+And that could confuse somebody trying to follow, but going, why is he committing stuff for the Go Enterprise?
+
+320
+00:31:21,140 --> 00:31:23,700
+We don't even start that until January.
+
+321
+00:31:23,700 --> 00:31:31,700
+And they might get sucked down a rabbit hole, and it would be better for them to pay attention to the stuff that's going to be discussed in the coming weeks, in this case, the job.
+
+322
+00:31:32,380 --> 00:31:39,300
+So there are a lot of advantages to following, um, the branched PR development, uh, process,
+
+323
+00:31:39,300 --> 00:31:46,460
+whether it's for documentation or it's for, um, you know, just regular, uh, you know, code. I mean,
+
+324
+00:31:46,460 --> 00:31:53,080
+there's a million reasons, but the main reasons are it organizes your work. It creates a linear
+
+325
+00:31:53,080 --> 00:31:57,980
+history that is shareable and publishable with everybody. It creates an opportunity for people
+
+326
+00:31:57,980 --> 00:32:03,240
+to have threaded conversations that are tied to two specific line numbers. It gives opportunities
+
+327
+00:32:03,240 --> 00:32:08,340
+for people to submit issues and feedback and for you to request feedback from particular people.
+
+328
+00:32:08,340 --> 00:32:12,920
+And it allows many, many other people to come in and collaboratively develop on whatever it is,
+
+329
+00:32:12,920 --> 00:32:24,420
+whether it's a static website or it's a document, a PDF, a potential e-book, or a more complicated,
+
+330
+00:32:25,300 --> 00:32:30,520
+you know, complete, uh, example, maybe a Twitch bot or whatever the hell you want to work on with
+
+331
+00:32:30,520 --> 00:32:34,900
+somebody else. So, so hopefully that's been a good introduction to the GitHub command line tool,
+
+332
+00:32:34,900 --> 00:32:41,740
+uh, and the issue driven PR process, uh, as a, as a method of development, it's my favorite. And,
+
+333
+00:32:41,740 --> 00:32:47,140
+and, uh, I imagine it will remain my favorite for some time. Uh, I'll be putting tweaks out there
+
+334
+00:32:47,140 --> 00:32:52,020
+to it. And when I do, I'll make another video for that, but this video will become a part of the
+
+335
+00:32:52,020 --> 00:32:57,880
+boost uh to to go through uh sort of the deep dive about how to do development using the github
+
+336
+00:32:57,880 --> 00:33:03,140
+command line tool um because we're only going to really touch on using the tool and getting it set
+
+337
+00:33:03,140 --> 00:33:09,480
+up um and then this is kind of the the extra uh meat for those who want to learn how to use that
+
+338
+00:33:09,480 --> 00:33:12,800
+right away so thank you for watching talk to you soon
+

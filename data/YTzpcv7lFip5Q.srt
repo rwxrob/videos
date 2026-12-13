@@ -1,0 +1,544 @@
+1
+00:00:00,000 --> 00:00:11,360
+All right, so somebody asked in the chat, what is the best way to learn data structures and
+
+2
+00:00:11,360 --> 00:00:18,640
+algorithms? Data structures and algorithms. Now, first of all, before I get too far into this video,
+
+3
+00:00:18,640 --> 00:00:26,020
+I don't know data structures and algorithms formally. I've written code, my pegan.dev,
+
+4
+00:00:26,020 --> 00:00:36,180
+I've used rooted node trees to write my own compilers and parsers and stuff, and I know what a linked list is, and I've done bubble sorts, and I was in CS101.
+
+5
+00:00:36,180 --> 00:00:37,780
+I was a Russian major.
+
+6
+00:00:37,780 --> 00:00:40,820
+So I am not formally trained in data structures and algorithms.
+
+7
+00:00:40,820 --> 00:00:41,900
+I'm going to start with that.
+
+8
+00:00:41,900 --> 00:00:43,520
+I never learned it.
+
+9
+00:00:43,520 --> 00:00:49,320
+I never needed it until I needed it, in which case then I bought the following books, which I'm going to talk about.
+
+10
+00:00:49,320 --> 00:00:51,100
+And then I went through and I learned them.
+
+11
+00:00:51,100 --> 00:00:54,720
+So I get the question all the time, do I need to learn data structures and algorithms?
+
+12
+00:00:55,480 --> 00:00:59,780
+and where can I learn them and all that? And the answer to that is definitely if you're going to go
+
+13
+00:00:59,780 --> 00:01:07,520
+into kind of high-end software engineering where your job all day is writing code for low-level
+
+14
+00:01:07,520 --> 00:01:13,460
+things and the system level or bigger things. A lot of the data structures and algorithms,
+
+15
+00:01:13,460 --> 00:01:17,840
+some of the ones that I know of, are just common sense principles. Once you get into them, you're
+
+16
+00:01:17,840 --> 00:01:21,800
+like, well, duh, of course that's how you would do it. But you need to arrive at that point. And
+
+17
+00:01:21,800 --> 00:01:35,040
+And actually, that point is best made, in my opinion, at the beginning of my favorite book on this topic, which is called Mastering Algorithms with C by Kyle Ludon.
+
+18
+00:01:35,040 --> 00:01:37,000
+Now, this is a really old book.
+
+19
+00:01:37,000 --> 00:01:37,680
+It's very dated.
+
+20
+00:01:37,680 --> 00:01:51,660
+The reason that I love this book, and it's not the standard recommendation here, the reason I really love this particular book is because this book starts out from the very beginning in a very,
+
+21
+00:01:51,660 --> 00:01:55,360
+It starts out from the very beginning in a very practical way.
+
+22
+00:01:55,360 --> 00:02:05,360
+The guy worked for, I believe it was one of the astronomical laboratories in California.
+
+23
+00:02:05,360 --> 00:02:09,120
+And he spent a lot of his time writing C code.
+
+24
+00:02:09,120 --> 00:02:16,340
+But he was, so another book, another book, I mean, I spent a long time since I've written C, to tell you the truth.
+
+25
+00:02:16,340 --> 00:02:19,180
+I almost don't remember any of it in over 10 years at this point.
+
+26
+00:02:19,180 --> 00:02:23,820
+But I really think that C is the language that you should learn data structures and algorithms in.
+
+27
+00:02:23,820 --> 00:02:27,080
+And a lot of people disagree with me, and they think you should learn it in Python, which is totally fine, too.
+
+28
+00:02:27,080 --> 00:02:32,580
+Python is a phenomenal language for data structures and algorithms because, I mean, it's the language of R.
+
+29
+00:02:32,580 --> 00:02:33,700
+I've been reading all about that.
+
+30
+00:02:33,700 --> 00:02:38,020
+I mean, it's the language that goes along with R and all the other ones in terms of data science.
+
+31
+00:02:38,020 --> 00:02:45,020
+And I've been working a lot with JupyterHub the last couple of days for my job and setting it up for other people, not so much so I can use it.
+
+32
+00:02:45,420 --> 00:02:49,340
+And I got to tell you, Python's really good for that as well.
+
+33
+00:02:49,340 --> 00:02:49,980
+There's nothing wrong with that.
+
+34
+00:02:49,980 --> 00:02:52,700
+Python, if you're going to go in for an interview,
+
+35
+00:02:52,700 --> 00:02:54,720
+the reason people learn data science structures and algorithms
+
+36
+00:02:54,720 --> 00:02:56,400
+is a lot of times they're going to go for a computer interview
+
+37
+00:02:56,400 --> 00:02:58,380
+that's going to force somebody on a whiteboard or something.
+
+38
+00:02:58,380 --> 00:03:03,240
+First of all, I do not advocate for those kind of interviews.
+
+39
+00:03:03,240 --> 00:03:06,960
+And in fact, I actually actively campaign for you to go away
+
+40
+00:03:06,960 --> 00:03:10,760
+from any company that would require you to do a high-pressure whiteboard
+
+41
+00:03:10,760 --> 00:03:12,060
+data structures and algorithms interview.
+
+42
+00:03:12,620 --> 00:03:17,560
+I think that they are archaic, if not illegal, and you shouldn't do them.
+
+43
+00:03:17,560 --> 00:03:22,160
+So if you're learning to do data structures and algorithms because you want to pass the
+
+44
+00:03:22,160 --> 00:03:26,460
+test in the first round of interviews, first of all, consider the kind of company that
+
+45
+00:03:26,460 --> 00:03:27,580
+you're going for that's requiring you to do that.
+
+46
+00:03:27,580 --> 00:03:30,280
+Secondly, maybe consider the career that you're doing.
+
+47
+00:03:30,280 --> 00:03:34,860
+If you're going for a software engineering job, you may want a script, and you may not
+
+48
+00:03:34,860 --> 00:03:37,420
+necessarily want to have that level.
+
+49
+00:03:37,420 --> 00:03:38,860
+You might not want to be a Dinesh.
+
+50
+00:03:38,860 --> 00:03:40,660
+You might want to be a Guilfoyle.
+
+51
+00:03:40,660 --> 00:03:41,900
+That's up to you to decide.
+
+52
+00:03:41,900 --> 00:03:46,540
+But I just want to warn you right now that when you're making the decision to go headlong into
+
+53
+00:03:46,540 --> 00:03:49,100
+learning leak code and data structures and algorithms because you think it's going to
+
+54
+00:03:49,100 --> 00:03:53,740
+get you that really phenomenal job, make sure you know what job you're looking for and that
+
+55
+00:03:53,740 --> 00:04:00,540
+that job requires that. Because there is a lot of jobs that don't, including doing cloud-native
+
+56
+00:04:00,540 --> 00:04:04,140
+engineering and software applications development, which is what I do, and I don't require any of
+
+57
+00:04:04,140 --> 00:04:09,100
+this. It's helpful, but it's not required. So there's lots and lots of opportunities to write
+
+58
+00:04:09,100 --> 00:04:13,900
+code to do things in technology that have nothing to do with data structures and algorithms. But
+
+59
+00:04:13,900 --> 00:04:17,820
+if you're going to be writing, you know, kernels, if you're going to be writing like low-level
+
+60
+00:04:17,820 --> 00:04:21,460
+systems, hardware, you're going to be doing, you know, I actually think there's another book called
+
+61
+00:04:21,460 --> 00:04:26,120
+Enterprise Business Patterns from Martin Fowler, which is more important than some of these books
+
+62
+00:04:26,120 --> 00:04:31,480
+for getting work done because the patterns that are explored in there are regularly used from a
+
+63
+00:04:31,480 --> 00:04:35,740
+technology perspective to make your infrastructure really work well and make your applications work
+
+64
+00:04:35,740 --> 00:04:41,280
+well. All right. All that being said, the actual book that is, they call this the Bible.
+
+65
+00:04:41,280 --> 00:04:47,280
+And the thing is funny about my copy of it, like all $140 of it or whatever it is,
+
+66
+00:04:47,280 --> 00:04:56,200
+as mine has like one or three pages that are like really worn out and the rest of it is untouched,
+
+67
+00:04:56,200 --> 00:05:03,660
+you know, and I hate this book. I hate it. I know it's the Bible. It's, it's, this is the standard
+
+68
+00:05:03,660 --> 00:05:09,000
+book, you know, it's like the standard one. I hate everything about this thing. I hate how heavy it
+
+69
+00:05:09,000 --> 00:05:14,540
+is. I hate how overwhelmingly academic it is. I hate how disconnected from any practical application
+
+70
+00:05:14,540 --> 00:05:18,940
+it is. You know, in the academic world, calling someone pragmatic or practical is an insult
+
+71
+00:05:18,940 --> 00:05:24,760
+because, you know, they're so full of, and we have to have somebody do those academic things.
+
+72
+00:05:24,760 --> 00:05:28,140
+And if you're that person, I don't mean, you know, personal offense, but I got to tell you,
+
+73
+00:05:28,140 --> 00:05:32,540
+it's just annoying as hell when you're trying to get something done. And I'm a very, very,
+
+74
+00:05:32,540 --> 00:05:37,180
+very feet-on-the-ground practical person. I learn by experimenting with the thing until it works.
+
+75
+00:05:37,180 --> 00:05:42,060
+And it's basically the difference between the practical physicists and the theoretical
+
+76
+00:05:42,060 --> 00:05:46,300
+physicists. You have the ones that are blowing stuff up and see what happens, and you have the
+
+77
+00:05:46,300 --> 00:05:50,460
+other ones that are thinking about what's going to happen when you blow the thing up. And we need
+
+78
+00:05:50,460 --> 00:05:56,380
+both, but I am not the overly thinker person. I want to go try it out and blow something up until
+
+79
+00:05:56,380 --> 00:06:02,220
+I get it so it doesn't blow up. And based on that, knowing that about me, I like algorithms with C
+
+80
+00:06:02,220 --> 00:06:09,800
+better because I'm going to be blowing all kinds of things up with algorithms in C. One of the
+
+81
+00:06:09,800 --> 00:06:13,240
+reasons I really like the idea of doing data structures and algorithms in C is because you
+
+82
+00:06:13,240 --> 00:06:17,740
+don't get them. Now, there's lots of C coders here that are better than me embedded. We have
+
+83
+00:06:17,740 --> 00:06:24,280
+several in the community who would tell you that embedded programmers are regularly not writing
+
+84
+00:06:24,280 --> 00:06:29,080
+their own linked list algorithms in node trees. They already exist. There's already libraries for
+
+85
+00:06:29,080 --> 00:06:35,020
+there and they would tell you it's bad practice for you to write your own from scratch. So in the
+
+86
+00:06:35,020 --> 00:06:39,900
+case of going to school, learning these things, it is an academic exercise to see if you can
+
+87
+00:06:39,900 --> 00:06:44,620
+understand what they're doing and how they work. And it's a thought experiment, but you can test
+
+88
+00:06:44,620 --> 00:06:50,140
+your brain just as easily on other math concepts as well. It's just, I really, really, really think
+
+89
+00:06:50,140 --> 00:06:55,460
+you need to learn rooted node trees because everything is built that way. I mean, you look
+
+90
+00:06:55,460 --> 00:07:00,260
+at DOM inside your web browser. It's a rooted node tree. Linkless, you know, being able to
+
+91
+00:07:00,260 --> 00:07:03,600
+have things that are linked together and be able to come along and stick something in the middle
+
+92
+00:07:03,600 --> 00:07:08,640
+without it messing the rest of the linked up. These are like really, really basic, important
+
+93
+00:07:08,640 --> 00:07:14,000
+data structures. And the algorithm for traversing those things is really, really important and key
+
+94
+00:07:14,000 --> 00:07:19,840
+to understanding just how computers work in general. So doing those things in C to me is
+
+95
+00:07:19,840 --> 00:07:24,760
+far more compelling because the language doesn't come with them by default. It's not built into C.
+
+96
+00:07:24,760 --> 00:07:41,440
+So, you know, and plus you're more likely to write, to write really, if you're going to write your own data structure algorithm in C, it's likely going to be in C because it's going to be, you're going to be really, really, really, really close to the hardware and you're not going to have very much space at all to do something.
+
+97
+00:07:41,440 --> 00:07:45,440
+And you're going to be writing, you know, even if you have C, maybe you only have assembly, right?
+
+98
+00:07:45,440 --> 00:07:50,880
+Now, I know that's really, really tiny these days and everything's ARM and things don't get that small even in the IoT world.
+
+99
+00:07:50,880 --> 00:08:06,000
+But when you're talking about getting to use C because the Microsoft Pick 8 doesn't have enough space for the binaries that result, at that point, you're starting to think about what's the most optimal way to implement this linked list.
+
+100
+00:08:06,000 --> 00:08:14,080
+And you might be shaving off the stuff that might be unnecessary, bloat in one of the standard libraries to do that.
+
+101
+00:08:14,080 --> 00:08:15,420
+So you might be writing your own library.
+
+102
+00:08:15,420 --> 00:08:28,240
+So in other words, it's the people who are practical are more likely to end up needing to write data structures and algorithms in C or assembly, frankly, at the lowest possible level.
+
+103
+00:08:28,240 --> 00:08:41,640
+And to me, that's that's I have no basis in that I'm neither an embedded engineer nor am I, you know, a high, high end software engineer that does nothing but, you know, code in C and code linked list and stuff like that all day.
+
+104
+00:08:42,260 --> 00:08:46,000
+All of the code I write is very, very, very practical, and it's all about getting me to
+
+105
+00:08:46,000 --> 00:08:53,040
+someplace I want to be. And to that end, I do like coding, but I only like coding when it's
+
+106
+00:08:53,040 --> 00:08:57,540
+taking me somewhere. If the coding is just to code, just because it's fun, I can't get into
+
+107
+00:08:57,540 --> 00:09:03,220
+that. It's a waste of time to me. A lot of people love it. Not me. I don't. I mean, people who do
+
+108
+00:09:03,220 --> 00:09:07,400
+leak coding and all that stuff, I'm like, more power to you. Just show me how to get the thing
+
+109
+00:09:07,400 --> 00:09:12,240
+done so I can make a new version of the internet. Or I can make my own knowledge net transfer you
+
+110
+00:09:12,240 --> 00:09:16,960
+utility. I only care about enough code to make what I want. And that's how come I learned rooted
+
+111
+00:09:16,960 --> 00:09:22,020
+node trees is because rooted node trees were essential for me to rewrite because Pandoc was
+
+112
+00:09:22,020 --> 00:09:28,000
+too slow and messed up for parsing Markdown. So I wanted to make my own Markdown parser,
+
+113
+00:09:28,000 --> 00:09:32,860
+which meant I had to write my own meta language to define the parsing algorithm. And so at that
+
+114
+00:09:32,860 --> 00:09:37,540
+point I needed to know rooted node trees because I was writing my own parser compiler. And as soon
+
+115
+00:09:37,540 --> 00:09:44,440
+as you have that, then you're like, okay, well, what page is this on? Like, oh, okay. I was doing
+
+116
+00:09:44,440 --> 00:09:48,700
+it kind of like that, but this makes a lot more sense. Okay. So now I have a practical need. In
+
+117
+00:09:48,700 --> 00:09:53,000
+fact, all of the way that I do education is all about labs, lab, lab. You know, I'm going to give
+
+118
+00:09:53,000 --> 00:09:57,300
+you a bunch of labs and let you kind of futz your way through it and figure it out because that's how
+
+119
+00:09:57,300 --> 00:10:02,720
+you learn. So that's my take on data structures and algorithms. There are many, many other people
+
+120
+00:10:02,720 --> 00:10:07,820
+have better recommendations. But my personal recommendation, above all, if you just want to
+
+121
+00:10:07,820 --> 00:10:16,680
+learn to think better, is to save that and use the Mastering Algorithms in C book to learn both
+
+122
+00:10:16,680 --> 00:10:21,680
+C. You can learn basic C some other way. There's lots of books on that, but Head for C is a good
+
+123
+00:10:21,680 --> 00:10:29,380
+one. And then use your Mastering Algorithms in C to bring forward your knowledge of C for something
+
+124
+00:10:29,380 --> 00:10:33,800
+that kind of matters, you know, and you learn C and Mastering Ideas, Structure, and Algorithms
+
+125
+00:10:33,800 --> 00:10:40,940
+at the same time. And then the, you know, now you have that knowledge, and if you're doing it for
+
+126
+00:10:40,940 --> 00:10:45,800
+the knowledge versus I need to know how to write a proof. So there's no proofs in this book, and he
+
+127
+00:10:45,800 --> 00:10:49,080
+makes a big point about it. He's like, no, no, no. The reason this book is thin is because I left out
+
+128
+00:10:49,080 --> 00:10:52,660
+all the stupid academic proofs. He didn't say that, but he left out all the academic proofs,
+
+129
+00:10:52,660 --> 00:10:56,940
+and he's just getting you to the meat of the matter so you can talk about why this matters,
+
+130
+00:10:57,160 --> 00:11:01,420
+as opposed to here's how you do it and here's how you overly bombastically describe how to do it
+
+131
+00:11:01,420 --> 00:11:07,320
+in some absolutely essential, you know, but obscure meta language that talks about, you know,
+
+132
+00:11:07,320 --> 00:11:12,460
+proofs. And I hated proofs. And trigonometry and geometry, I hated proofs. It was my least
+
+133
+00:11:12,460 --> 00:11:17,460
+favorite part of mathematics. And so I don't want anything to do with proofs. And I'm really glad I
+
+134
+00:11:17,460 --> 00:11:26,040
+avoided the computer science degree because of that. So if, you know, if you want to stay
+
+135
+00:11:26,040 --> 00:11:34,780
+practical that's the book for you mastering algorithms and see from kyle ludon the scientists
+
+136
+00:11:34,780 --> 00:11:36,220
+all right
+

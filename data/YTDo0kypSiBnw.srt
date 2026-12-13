@@ -1,0 +1,228 @@
+1
+00:00:00,000 --> 00:00:07,720
+environment variables, environment variables. There's other videos for environment variables
+
+2
+00:00:07,720 --> 00:00:12,500
+and why they matter. But with regard to GitHub Actions, I already did a video about this. Go
+
+3
+00:00:12,500 --> 00:00:20,020
+watch that one. It's longer. But I want to emphasize one thing. Environment variables are,
+
+4
+00:00:20,020 --> 00:00:27,700
+I think, the second best way to pass data into anything. The first best way is standard input
+
+5
+00:00:27,700 --> 00:00:34,900
+because that's data and you're in control of parsing it but it's tedious right so if you don't
+
+6
+00:00:34,900 --> 00:00:38,900
+know what an environment variable is let's just go ahead and recap an environment variable is when
+
+7
+00:00:38,900 --> 00:00:46,340
+you might look at this and go where does that user even come from right well right here is
+
+8
+00:00:46,340 --> 00:00:51,540
+where it comes from now this entry point is not meant to be run so i have to run it with shell
+
+9
+00:00:52,500 --> 00:00:57,700
+um directory you see wait no it went ahead and did it it's trying to create a directory
+
+10
+00:00:57,700 --> 00:01:04,500
+uh that's that's my that's other problem in there but did you see this you see here it it looked at
+
+11
+00:01:04,500 --> 00:01:10,340
+my user so i can echo user and i can see what it is right if i wanted to change it you probably
+
+12
+00:01:10,340 --> 00:01:16,260
+already know this but i could say user equals another and and it would say i mean disregard
+
+13
+00:01:16,260 --> 00:01:20,980
+the other error but hello another right so that is what we're talking about we're talking about
+
+14
+00:01:20,980 --> 00:01:29,620
+environment variables we're talking about passing data safely and easily in a named way into anything
+
+15
+00:01:29,620 --> 00:01:35,940
+that can run anything that can execute and well why why does that matter for github actions because
+
+16
+00:01:35,940 --> 00:01:41,620
+when you look at a github action um you see all these environment variables that come across i
+
+17
+00:01:41,620 --> 00:01:47,060
+already did this in another video but i really am going to show it to you again when you use a github
+
+18
+00:01:48,020 --> 00:01:52,260
+uh when when you set up environment variables in a github action you get these nice
+
+19
+00:01:52,260 --> 00:01:58,420
+super duper clean uh methods of import you don't get this ugly crap that comes when you use with
+
+20
+00:01:58,420 --> 00:02:04,260
+uh and you get of course they get up itself uses a bunch of standard environments uh variables as
+
+21
+00:02:04,260 --> 00:02:11,300
+well another reason to use them so but so when we go to how to define an environment variable
+
+22
+00:02:11,860 --> 00:02:19,060
+into an action so here is our action um you can see that the environment variables are passed
+
+23
+00:02:19,060 --> 00:02:24,740
+very cleanly and they're super pretty and they can pass the secrets in and it just it's just
+
+24
+00:02:24,740 --> 00:02:30,900
+absolutely beautiful not only that it's really really secure uh the other video talks about how
+
+25
+00:02:30,900 --> 00:02:36,660
+this avoids the problem you're using with in my opinion you should never use with at all and i
+
+26
+00:02:36,660 --> 00:02:41,540
+made a video about that you can argue with me all you want on that that's fine people have been
+
+27
+00:02:41,540 --> 00:02:48,420
+using environment variables since the cgi days in the you know 90s and it's a really safe convenient
+
+28
+00:02:48,420 --> 00:02:52,820
+way to pass data it's very intuitive because people are already doing it for containers these days
+
+29
+00:02:52,820 --> 00:02:58,500
+but there's actually one last really great reason and if you watched the all the way to the end of
+
+30
+00:02:58,500 --> 00:03:03,220
+this video this is where you're going to be grateful for that one of the things you can do
+
+31
+00:03:03,220 --> 00:03:09,860
+with environment variables that you cannot do with the other stuff is you can move their scope so as
+
+32
+00:03:09,860 --> 00:03:16,580
+it was right there these environment variables are set to only be in the scope of this particular run
+
+33
+00:03:16,580 --> 00:03:22,820
+step but if i wanted to i can bring them up i can bring one or more let's say i want to have
+
+34
+00:03:22,820 --> 00:03:27,940
+essentially managed host key right maybe we don't want the host key to be maybe we bring it up here
+
+35
+00:03:27,940 --> 00:03:33,700
+okay now what i'm trying to say is that because i chose to use environment variables here instead
+
+36
+00:03:33,700 --> 00:03:40,660
+of within some of the other crap i can actually use the same exact environment variable and then
+
+37
+00:03:40,660 --> 00:03:45,300
+have it be visible down here and then i also have the option to overtake it if i wanted to
+
+38
+00:03:45,300 --> 00:03:51,540
+um oops i could i could actually leave it down here and have it be have it be overridden now
+
+39
+00:03:51,540 --> 00:03:57,140
+anybody who's done any kind of coding understands the value of this the the value of overriding
+
+40
+00:03:57,140 --> 00:04:03,540
+variables and having some variable be the default not to mention as i already showed that ultra
+
+41
+00:04:03,540 --> 00:04:11,020
+clean method of input by naming convention so that your entry scripts your whatever your script is
+
+42
+00:04:11,020 --> 00:04:18,540
+actually can very easily be reused all by itself outside the scope of a github environment variable
+
+43
+00:04:18,540 --> 00:04:26,740
+i mean it to think about it if you tried if you tried to make this entry point script uh i mean
+
+44
+00:04:26,740 --> 00:04:32,440
+it's already other than the github underscore output which is kind of annoying this is just a
+
+45
+00:04:32,440 --> 00:04:38,660
+script, right? So you can have the script anywhere and it can make sense to somebody whether or not
+
+46
+00:04:38,660 --> 00:04:47,820
+it's a part of a GitHub action. So my main point here to this video is environment variables buy
+
+47
+00:04:47,820 --> 00:04:53,860
+you the ability to set different scopes of visibility for your environment variables
+
+48
+00:04:53,860 --> 00:05:01,200
+throughout your code, throughout your action, so that you can change it up. And that is just
+
+49
+00:05:01,200 --> 00:05:05,200
+intuitive to anybody who's already been using environment variables. Anybody who knows environment
+
+50
+00:05:05,200 --> 00:05:09,340
+variables will already immediately see the benefit
+
+51
+00:05:09,340 --> 00:05:13,360
+of that, not to mention just the baseline simplicity. So this video
+
+52
+00:05:13,360 --> 00:05:17,100
+is advocating very strongly that when you're using a GitHub
+
+53
+00:05:17,100 --> 00:05:21,260
+action, just default to passing your data through environment variables
+
+54
+00:05:21,260 --> 00:05:25,180
+or into a file, right? And specifically, you know,
+
+55
+00:05:25,180 --> 00:05:29,360
+GitHub output file, which is really the only way to do that for large amounts of data.
+
+56
+00:05:30,220 --> 00:05:42,720
+I'm still relatively new to GitHub Actions, so if you have a better way to do this or you think I'm dead wrong, please let me know in the comments, and I'll try to get to them.
+
+57
+00:05:42,720 --> 00:05:47,740
+But the takeaway is just use environment variables in your GitHub Actions.
+

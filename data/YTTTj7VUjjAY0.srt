@@ -1,0 +1,1180 @@
+1
+00:00:00,000 --> 00:00:18,480
+all right so i got this comment from bdiva from four days ago uh who commented on an old video
+
+2
+00:00:18,480 --> 00:00:23,380
+i did he says ah yes you old you don't need to go to college guy dear sir i have a degree in
+
+3
+00:00:23,380 --> 00:00:29,380
+computing and the people who don't are the ones i find uh let me take off the piano music
+
+4
+00:00:30,000 --> 00:00:36,140
+The people who don't have a degree are the ones I find have giant gaps in their knowledge.
+
+5
+00:00:36,140 --> 00:00:43,400
+95% of them lack the professionalism and can't handle criticism, which are things you learn in a degree.
+
+6
+00:00:43,400 --> 00:00:46,340
+We're going to deconstruct this.
+
+7
+00:00:46,340 --> 00:00:52,560
+Yes, everyone is self-taught, but please don't disregard skills taught in the university that cannot be gained alone in a basement.
+
+8
+00:00:52,560 --> 00:00:54,900
+Things like group projects.
+
+9
+00:00:56,040 --> 00:01:00,100
+Universities teach something deeper than just surface skills like the current tech stacks.
+
+10
+00:01:00,100 --> 00:01:04,440
+People who have never committed to getting a degree have no idea what they are missing,
+
+11
+00:01:04,440 --> 00:01:08,180
+what they missed, and always downplay what it takes to complete the commitment.
+
+12
+00:01:08,180 --> 00:01:11,120
+I promise I'll get to it.
+
+13
+00:01:11,120 --> 00:01:13,300
+Would you go to a doctor without a degree?
+
+14
+00:01:13,300 --> 00:01:13,820
+No.
+
+15
+00:01:13,820 --> 00:01:18,200
+Then don't disregard why we have institutions with credentials and certificates,
+
+16
+00:01:18,200 --> 00:01:21,540
+because incompetence in the tech field is a huge problem.
+
+17
+00:01:21,540 --> 00:01:23,420
+I've seen it firsthand a lot.
+
+18
+00:01:23,680 --> 00:01:27,520
+Self-described senior developers are a huge reason projects fail.
+
+19
+00:01:27,520 --> 00:01:31,100
+On an aside, great videos and great book lists.
+
+20
+00:01:31,100 --> 00:01:34,200
+However, the JavaScript book you were talking about was updated last year.
+
+21
+00:01:34,200 --> 00:01:35,720
+Definitive JavaScript.
+
+22
+00:01:35,720 --> 00:01:36,520
+Yes, it was.
+
+23
+00:01:36,520 --> 00:01:38,740
+All right.
+
+24
+00:01:38,740 --> 00:01:42,120
+So, and I answer, yeah, no, I'll stick with the objective evidence to the contrary.
+
+25
+00:01:42,120 --> 00:01:44,000
+So, I'm just going to recap.
+
+26
+00:01:44,000 --> 00:01:47,280
+I believe, I believe this is my opinion.
+
+27
+00:01:47,280 --> 00:01:49,740
+Some of it, anything that's scientific, I'll throw out there.
+
+28
+00:01:49,740 --> 00:01:51,240
+This is obviously his opinion as well.
+
+29
+00:01:51,920 --> 00:01:54,020
+So I believe you go to college for four things.
+
+30
+00:01:54,020 --> 00:01:56,980
+And I've talked about this before, but I'm going to capture them really quick on this video.
+
+31
+00:01:56,980 --> 00:02:03,640
+You go to college to get a skill that will get you money so you can eat and have a family.
+
+32
+00:02:03,640 --> 00:02:05,820
+Important reason right there.
+
+33
+00:02:05,820 --> 00:02:20,240
+You go to college to find yourself, to learn the skills of learning, to discover what you want to be, how you want to think.
+
+34
+00:02:21,520 --> 00:02:26,720
+what gender preference you have all these things so you go to college to discover yourself
+
+35
+00:02:26,720 --> 00:02:31,200
+you go to college to network with people and to learn to meet those other people
+
+36
+00:02:31,200 --> 00:02:37,700
+and you know and that and then you learn to call it you go to college to like learn how to do
+
+37
+00:02:37,700 --> 00:02:48,100
+your own laundry and cook for yourself okay um the first one getting a skill and getting a job
+
+38
+00:02:48,100 --> 00:02:55,660
+is that's that is actually the area that college fails the most unless you are a doctor
+
+39
+00:02:55,660 --> 00:03:01,060
+and pretty much nobody can pull another example out of their hat for why you should get a degree
+
+40
+00:03:01,060 --> 00:03:08,240
+other than doctor there's very few careers that require a degree a degree a specific degree in
+
+41
+00:03:08,240 --> 00:03:12,120
+that thing maybe a business management i don't know but you don't need that you just need the
+
+42
+00:03:12,120 --> 00:03:16,540
+skills and you need to prove you have the skills getting an employment getting an employment is
+
+43
+00:03:16,540 --> 00:03:22,620
+about establishing trust with your employer it's about establishing trust bottom line that you just
+
+44
+00:03:22,620 --> 00:03:26,840
+have to get the employer to trust you if getting a degree is required for that fine if it's not
+
+45
+00:03:26,840 --> 00:03:33,760
+required for that fine and but but i want to deconstruct a couple of conclusions in the logic
+
+46
+00:03:33,760 --> 00:03:40,780
+here that i totally disagree with he says uh don't be that don't go to college guy well it's not just
+
+47
+00:03:40,780 --> 00:03:46,480
+me being that guy. It's a consortium of organizations, including IBM, Google, and all
+
+48
+00:03:46,480 --> 00:03:52,280
+the other faint companies who signed an official affidavit stating, you do not need to go to
+
+49
+00:03:52,280 --> 00:04:00,980
+college to work for us. That's the science. That's the facts of the matter that IBM and Google and
+
+50
+00:04:00,980 --> 00:04:07,060
+others say definitively, you do not need a degree to work here. And if you have the equivalent
+
+51
+00:04:07,060 --> 00:04:11,460
+and experience and knowledge and social skills to work there, you can work there. It doesn't
+
+52
+00:04:11,460 --> 00:04:16,160
+matter how you get it. It has nothing to do with college. In fact, and sometimes college actually
+
+53
+00:04:16,160 --> 00:04:20,560
+plays against you because you're wasting your time learning things that are irrelevant to what
+
+54
+00:04:20,560 --> 00:04:25,300
+you're going to be doing in your skill at hand. So it depends on the situation. It depends on the
+
+55
+00:04:25,300 --> 00:04:30,240
+college, but don't need to go to college guy. I mean, and then there's the Peter Till situation
+
+56
+00:04:30,240 --> 00:04:36,740
+where he paid $10,000 in anti-scholarship to people deliberately not to go to college.
+
+57
+00:04:37,060 --> 00:04:40,600
+Because it was so important that they get good people that they could train themselves.
+
+58
+00:04:40,600 --> 00:04:45,260
+Bloomberg has reported that they have to train their own people even after they get out of college.
+
+59
+00:04:45,260 --> 00:04:47,100
+Because they're not ready to work.
+
+60
+00:04:47,100 --> 00:04:50,580
+College doesn't prepare them for work.
+
+61
+00:04:50,580 --> 00:04:53,380
+Now, in some cases, college does teach you to work.
+
+62
+00:04:53,380 --> 00:04:54,060
+So let's keep going.
+
+63
+00:04:54,060 --> 00:04:59,560
+Dear sir, I have a degree in computing and the people who don't are the ones I always find who have giant gaps in knowledge.
+
+64
+00:04:59,560 --> 00:05:02,520
+That's 100% anecdotal.
+
+65
+00:05:02,520 --> 00:05:04,440
+That's based on his experience.
+
+66
+00:05:04,680 --> 00:05:10,740
+That's based on him projecting his opinion on how those other people are.
+
+67
+00:05:10,740 --> 00:05:16,000
+95% of them lack professionalism and can't handle criticism, which are things you learn in a degree.
+
+68
+00:05:16,000 --> 00:05:20,700
+Okay, so 95% of them lack professionalism and can't handle criticism.
+
+69
+00:05:20,700 --> 00:05:23,020
+Very, very probable.
+
+70
+00:05:23,020 --> 00:05:24,240
+Very probable.
+
+71
+00:05:24,240 --> 00:05:25,600
+Because they might be young.
+
+72
+00:05:25,600 --> 00:05:27,340
+They might have skipped college.
+
+73
+00:05:27,340 --> 00:05:33,960
+College does beat you to death and teach you how to get grades in on time.
+
+74
+00:05:34,080 --> 00:05:39,620
+It makes you a member of the oppressed system that is a nice good little automaton.
+
+75
+00:05:39,620 --> 00:05:47,760
+And not being able to handle criticism is not directly related to any degree whatsoever.
+
+76
+00:05:47,760 --> 00:06:01,320
+The idea that having a degree creates social skill maturity and emotional intelligence is a non sequitur and a false logical conclusion.
+
+77
+00:06:01,800 --> 00:06:08,520
+that's all i'm going to say about that as nicely as i can i cannot overstate how incorrect this
+
+78
+00:06:08,520 --> 00:06:13,540
+conclusion is um yes everyone is self-taught but please don't disregard skills taught in university
+
+79
+00:06:13,540 --> 00:06:23,040
+this pisses me off okay he basically does lip service to being self-taught yeah yeah everybody's
+
+80
+00:06:23,040 --> 00:06:25,720
+self-taught yeah everybody's self-taught but please don't disregard the university
+
+81
+00:06:25,720 --> 00:06:32,160
+no i'm a fucking disregard the university because it's fucking screwing us up and university
+
+82
+00:06:32,160 --> 00:06:39,540
+graduates are being blackballed by by companies who have said so in our chat because the skills
+
+83
+00:06:39,540 --> 00:06:43,760
+that they learn at the university are so bad their entire college has been blacklisted
+
+84
+00:06:43,760 --> 00:06:49,380
+this has been reported by people in our chat it's happening to at least at least one college
+
+85
+00:06:49,380 --> 00:06:51,960
+and at least one bootcamp that I know of that I won't name.
+
+86
+00:06:51,960 --> 00:07:00,160
+So the importance of being self-taught and becoming an autodidact cannot be overstated.
+
+87
+00:07:00,160 --> 00:07:03,180
+When you get in the job, and I imagine this person would even agree with this,
+
+88
+00:07:03,180 --> 00:07:06,860
+if you go to college and you learn how to learn in college,
+
+89
+00:07:06,860 --> 00:07:10,940
+you basically have to because they're not going to teach you how to learn.
+
+90
+00:07:10,940 --> 00:07:16,340
+They force you into a situation where you either fail or you learn how to learn.
+
+91
+00:07:16,920 --> 00:07:21,680
+And the ones who fail out and don't go to college are the ones that the system just throws on the
+
+92
+00:07:21,680 --> 00:07:27,680
+sides of the street. That's why I hate college. College doesn't give a shit about you. College
+
+93
+00:07:27,680 --> 00:07:34,300
+is there to make money. Why do you think they have sports teams and all the other reasons to
+
+94
+00:07:34,300 --> 00:07:37,520
+attract you to come to the college? Why aren't they picking up esports now? Because they want
+
+95
+00:07:37,520 --> 00:07:43,160
+your money. They want your money. They're a for-profit organization. They are making money
+
+96
+00:07:43,160 --> 00:07:44,800
+and prestige by having more people come there.
+
+97
+00:07:44,800 --> 00:07:46,900
+They do not give a shit about you.
+
+98
+00:07:46,900 --> 00:07:48,680
+They do not care about you.
+
+99
+00:07:48,680 --> 00:07:50,160
+They may say they care about you,
+
+100
+00:07:50,160 --> 00:07:50,860
+but at the end of the day,
+
+101
+00:07:50,860 --> 00:07:51,980
+I can't talk right now.
+
+102
+00:07:51,980 --> 00:07:54,200
+I'm in the middle of the video.
+
+103
+00:07:54,200 --> 00:07:54,480
+I'm listening.
+
+104
+00:07:54,480 --> 00:07:55,420
+Okay, thank you.
+
+105
+00:07:55,420 --> 00:07:57,920
+Did you want to add something to the conversation?
+
+106
+00:07:57,920 --> 00:07:59,280
+No, I was listening to what you were saying.
+
+107
+00:07:59,280 --> 00:08:00,820
+Oh, I thought you were going to break in with something.
+
+108
+00:08:00,820 --> 00:08:03,240
+So, so,
+
+109
+00:08:03,240 --> 00:08:05,400
+and now I can't think what I was going to say.
+
+110
+00:08:05,400 --> 00:08:06,220
+I got to lock the door.
+
+111
+00:08:06,220 --> 00:08:09,980
+God damn it.
+
+112
+00:08:12,120 --> 00:08:15,680
+So, uh, I'll, I'll edit that out apparently.
+
+113
+00:08:15,680 --> 00:08:22,980
+Uh, so the point of it is that the colleges can't cover the basis for you because they
+
+114
+00:08:22,980 --> 00:08:27,960
+are fundamentally tied to making money and producing, uh, papers and all the other things
+
+115
+00:08:27,960 --> 00:08:28,560
+that they have to do.
+
+116
+00:08:28,560 --> 00:08:31,580
+They, their interests are never aligned with yours.
+
+117
+00:08:31,580 --> 00:08:35,620
+They, they say they are because they need your money in order to stay alive.
+
+118
+00:08:35,620 --> 00:08:41,780
+And they continue to, to, you know, just snub their nose at people who go into serious debt
+
+119
+00:08:41,780 --> 00:08:47,260
+to be there and they don't help them they don't they don't place them some colleges do the bottom
+
+120
+00:08:47,260 --> 00:08:55,380
+line is this people the the people who get degrees who survive a degree are people who have had to
+
+121
+00:08:55,380 --> 00:09:01,240
+learn through no with no help from the college about how to learn and how to be a self-taught
+
+122
+00:09:01,240 --> 00:09:06,240
+and how to manage it and survive and so they're the survivors we don't get to see the people who
+
+123
+00:09:06,240 --> 00:09:11,260
+land on the sides of the streets and stuff who didn't make it all the dropouts in college because
+
+124
+00:09:11,260 --> 00:09:17,320
+they don't matter to the system. The system says if you get a degree, you know, fine. The point is
+
+125
+00:09:17,320 --> 00:09:21,240
+getting a degree does help and at every, whether we like it or not, at every stage of their
+
+126
+00:09:21,240 --> 00:09:27,080
+development and their income, according to Adam Runds College, there's 30% greater costs, a greater
+
+127
+00:09:27,080 --> 00:09:34,140
+payment for that. But that's just going to be an issue. That's going to be an issue no matter what.
+
+128
+00:09:34,140 --> 00:09:38,500
+We don't have any control of that. So you do need to go to college, but it's not the college that
+
+129
+00:09:38,500 --> 00:09:43,300
+causes you to be a good learner it's a college that proves that you have learned the skills and
+
+130
+00:09:43,300 --> 00:09:46,640
+forces you to learn those skills but you can learn those skills otherwise yes everyone has
+
+131
+00:09:46,640 --> 00:09:49,140
+slipped up but please don't disregard skills taught in university that cannot be gained
+
+132
+00:09:49,140 --> 00:09:52,920
+alone in a basement the suggestion that
+
+133
+00:09:52,920 --> 00:10:03,000
+the suggestion that you can't learn skills by being alone in a basement uh i'm proving that
+
+134
+00:10:03,000 --> 00:10:07,480
+wrong every day i'm not in a basement but i'm in an apartment and i've learned more by live
+
+135
+00:10:07,480 --> 00:10:11,560
+streaming and participating in open source communities than I would ever have learned
+
+136
+00:10:11,560 --> 00:10:17,340
+in college. In fact, did learn in college. I learned more over the last two years by participating
+
+137
+00:10:17,340 --> 00:10:23,380
+openly with everybody here in this community than being alone in a basement. Nobody's alone
+
+138
+00:10:23,380 --> 00:10:27,260
+in a basement anymore. You have the ability to share. And now with COPA, we've seen it even more.
+
+139
+00:10:27,260 --> 00:10:32,900
+Group projects, open source is literally the definition of a group project. Not only is it,
+
+140
+00:10:32,900 --> 00:10:38,280
+does it more if he's this person is suggesting that you have to go to college to have experience
+
+141
+00:10:38,280 --> 00:10:44,160
+with group projects that is categorically false that is so false i just can't even deal with it
+
+142
+00:10:44,160 --> 00:10:49,300
+every single open source project every single free and open source project has proven this
+
+143
+00:10:49,300 --> 00:10:54,200
+over and over again to be false people regularly contribute to projects together who have no
+
+144
+00:10:54,200 --> 00:11:00,980
+interest in college and they do better a lot of them are better you know who is somebody else who
+
+145
+00:11:00,980 --> 00:11:07,260
+worked alone in their basement? Linus Torvalds wasn't in his basement, but he made Linux and
+
+146
+00:11:07,260 --> 00:11:10,860
+that's his preferred method. And he's very successful. Not everybody is Linus Torvalds,
+
+147
+00:11:10,860 --> 00:11:16,140
+but he had a very awesome college experience that inspired him to learn Linux because of Linux. So
+
+148
+00:11:16,140 --> 00:11:21,180
+you could argue that because of college, he was able to do what he did. And in his particular
+
+149
+00:11:21,180 --> 00:11:25,380
+case, he was very interested in computer science. So computer science was the right thing for him.
+
+150
+00:11:25,380 --> 00:11:30,380
+And that's fine. But to suggest that if you don't go to college, you're going to be alone in your
+
+151
+00:11:30,380 --> 00:11:36,440
+basement unable to learn anything unable to deal with people is not only wrong it's fucking it's
+
+152
+00:11:36,440 --> 00:11:41,820
+you know it's just bad to say it's bad form it's totally rude to say that universities teach
+
+153
+00:11:41,820 --> 00:11:47,380
+something deeper than just surface skills like the current tech stacks okay the current tech stack
+
+154
+00:11:47,380 --> 00:11:53,580
+is not a surface skill that's what you're going to eat that's what's going to give you the money
+
+155
+00:11:53,580 --> 00:12:02,020
+to pay for your family that's a surface skill like tech skills are not surface skills do not
+
+156
+00:12:02,020 --> 00:12:06,960
+put down the skills that will get you a fucking job because guess what colleges aren't giving you
+
+157
+00:12:06,960 --> 00:12:10,740
+those skills very rarely does a college give you that skill and you don't have to ask me
+
+158
+00:12:10,740 --> 00:12:17,680
+ask anybody going to college right now um uh i don't think the fact that look universities don't
+
+159
+00:12:17,680 --> 00:12:23,400
+teach these skills they don't teach you how to get along well with others you can go to college
+
+160
+00:12:23,400 --> 00:12:24,500
+and be stuck in your dorm
+
+161
+00:12:24,500 --> 00:12:26,120
+and never work with another person
+
+162
+00:12:26,120 --> 00:12:26,740
+if you don't want to.
+
+163
+00:12:26,740 --> 00:12:28,280
+I know because I had roommates
+
+164
+00:12:28,280 --> 00:12:29,000
+who were like that.
+
+165
+00:12:29,000 --> 00:12:33,260
+Being in a university doesn't force you.
+
+166
+00:12:33,260 --> 00:12:35,560
+It's not doing anything to teach you to learn,
+
+167
+00:12:35,560 --> 00:12:37,320
+to do something deeper.
+
+168
+00:12:37,320 --> 00:12:39,960
+It fosters the ability for you to do that
+
+169
+00:12:39,960 --> 00:12:41,700
+by making connections with people.
+
+170
+00:12:41,700 --> 00:12:42,560
+And I definitely did.
+
+171
+00:12:42,560 --> 00:12:44,360
+I'm very grateful for my college experience
+
+172
+00:12:44,360 --> 00:12:46,740
+because I was able to be around other people
+
+173
+00:12:46,740 --> 00:12:48,060
+and talk to them about what they thought.
+
+174
+00:12:48,060 --> 00:12:49,560
+In my honors classes,
+
+175
+00:12:49,560 --> 00:12:51,520
+we talked about what life was about.
+
+176
+00:12:51,520 --> 00:12:53,340
+And that's item two on the list, right?
+
+177
+00:12:53,400 --> 00:12:59,640
+who you are what you want to do what other people think it broadens your horizons and university
+
+178
+00:12:59,640 --> 00:13:03,560
+definitely does that i still think that that's the greatest thing you get from university in that
+
+179
+00:13:03,560 --> 00:13:07,940
+sense i do agree with him but do you have to get that by going to university no there was a harvard
+
+180
+00:13:07,940 --> 00:13:15,200
+grad who wrote about her trip and why when she went abroad she went abroad she had this amazing
+
+181
+00:13:15,200 --> 00:13:20,700
+experience abroad and and she said that it was way better than her entire four years at harvard
+
+182
+00:13:20,700 --> 00:13:24,760
+because why because she had been one of these people who was had her nose to the grindstone
+
+183
+00:13:24,760 --> 00:13:30,060
+she was just working so hard that she couldn't do anything else she couldn't do anything else
+
+184
+00:13:30,060 --> 00:13:34,260
+she couldn't actually it was actually the opposite because she was at harvard and she was overworked
+
+185
+00:13:34,260 --> 00:13:38,140
+she didn't have an opportunity to reach out and work with other people she said the greatest thing
+
+186
+00:13:38,140 --> 00:13:44,960
+about her non you know mission oriented no goals or anything trip to europe was she got to meet a
+
+187
+00:13:44,960 --> 00:13:48,800
+lot of people and she got to connect and do all of these things that this person is claiming you
+
+188
+00:13:48,800 --> 00:13:54,500
+only are taught in college. It's total bullshit. Um, people who have never committed to getting a
+
+189
+00:13:54,500 --> 00:13:58,520
+degree have no idea what they missed and are, and always downplay what it takes to complete the
+
+190
+00:13:58,520 --> 00:14:04,980
+commitment. Getting a degree does take commitment. I will not just, I will not, but getting a degree
+
+191
+00:14:04,980 --> 00:14:09,620
+takes not only commitment, it takes survival skills because you have to learn how to learn
+
+192
+00:14:09,620 --> 00:14:13,380
+despite that. And I think that's what's happening. I think that this person is feeling attacked
+
+193
+00:14:13,380 --> 00:14:20,040
+because somebody who's learned most of those skills on their own hasn't survived college and
+
+194
+00:14:20,040 --> 00:14:26,020
+this person has and so for him for other people to say oh you're just as good as me he's he's like
+
+195
+00:14:26,020 --> 00:14:33,480
+or he or she is saying you know how dare you how dare you i've survived college you know and i had
+
+196
+00:14:33,480 --> 00:14:38,000
+to work hard to survive college and you have most of the skills that i have and you're probably
+
+197
+00:14:38,000 --> 00:14:42,760
+making nearly the same money as me how dare you suggest that you are every bit as good as me
+
+198
+00:14:42,760 --> 00:14:46,540
+Because going through college is not fun for some people.
+
+199
+00:14:46,540 --> 00:14:50,500
+It's like a real, particularly if you get a master's or a PhD or something, that's like,
+
+200
+00:14:50,500 --> 00:14:52,140
+it takes a lot of extra work.
+
+201
+00:14:52,140 --> 00:14:52,600
+But you know what?
+
+202
+00:14:52,600 --> 00:14:55,300
+It doesn't make you better than the other people.
+
+203
+00:14:55,300 --> 00:14:56,520
+It doesn't.
+
+204
+00:14:56,520 --> 00:14:57,900
+It doesn't make you better than them.
+
+205
+00:14:57,900 --> 00:14:58,460
+I'm sorry.
+
+206
+00:14:58,460 --> 00:14:59,120
+It doesn't.
+
+207
+00:14:59,120 --> 00:15:01,600
+They can learn those same skills in other ways.
+
+208
+00:15:01,600 --> 00:15:06,660
+For you to suggest that you are better because you have a degree, it's just not only wrong,
+
+209
+00:15:06,660 --> 00:15:08,340
+it's ethically wrong.
+
+210
+00:15:08,340 --> 00:15:10,040
+And it's shitty.
+
+211
+00:15:10,040 --> 00:15:12,420
+You're kind of an asshole if you're going to say that.
+
+212
+00:15:12,760 --> 00:15:18,680
+you just want that to be true because you just dumped $200,000 into a big fucking waste of time.
+
+213
+00:15:18,680 --> 00:15:22,820
+That's what you really want. You want justification for all this debt. You don't want to be told
+
+214
+00:15:22,820 --> 00:15:27,580
+that you are a complete dumbass for doing that because that's what it implies when somebody else
+
+215
+00:15:27,580 --> 00:15:31,760
+says everybody is successful than you, but maybe doesn't work as well with others. And so you
+
+216
+00:15:31,760 --> 00:15:37,460
+pick at them and find ways to rip them down. Because why? Because you just, inside, you don't
+
+217
+00:15:37,460 --> 00:15:42,420
+want to accept the reality that you fucked up, like seriously fucked up by spending. If you're
+
+218
+00:15:42,420 --> 00:15:47,260
+going a hundred thousand dollars into debt for college and and you are now in a job with somebody
+
+219
+00:15:47,260 --> 00:15:50,620
+else who has no debt or very little debt who learned all the same skills on their own because
+
+220
+00:15:50,620 --> 00:15:54,760
+they were an autodidact and they taught themselves the skills and they produced actual value working
+
+221
+00:15:54,760 --> 00:15:58,380
+with others in open source projects and they're like what the fuck how can you possibly be doing
+
+222
+00:15:58,380 --> 00:16:02,700
+the same job as me you can't do that unless you have college you have to go to college if you it's
+
+223
+00:16:02,700 --> 00:16:06,960
+100 cognitive dissonance and so then they're then they're just pissed then they're like oh
+
+224
+00:16:06,960 --> 00:16:10,500
+well obviously i did it the right way and so they start attacking others that's what's happening
+
+225
+00:16:10,500 --> 00:16:14,320
+here um people have never committed to getting a degree have no idea what they missed and are
+
+226
+00:16:14,320 --> 00:16:18,420
+always downplay what it takes uh would a doctor go with that degree this is the this is the example
+
+227
+00:16:18,420 --> 00:16:24,060
+everybody trouts out i 100 agree with it um there are definitely there are definitely careers if you
+
+228
+00:16:24,060 --> 00:16:27,780
+want to go into quantum computing uh a computer science degree from mit is probably the right
+
+229
+00:16:27,780 --> 00:16:32,740
+thing to get phd you know their astronomy you know there's there's a number of careers that
+
+230
+00:16:32,740 --> 00:16:38,960
+absolutely play well with that but they are not required to work in the tech industry and once
+
+231
+00:16:38,960 --> 00:16:46,180
+again, a consortium of huge companies signed an official affidavit stating that fact, that you do
+
+232
+00:16:46,180 --> 00:16:51,160
+not need a degree. You might want a degree to keep up with everybody else financially because they
+
+233
+00:16:51,160 --> 00:16:56,240
+still make 30% more at every stage in their career according to Adam Rubens College, but you don't
+
+234
+00:16:56,240 --> 00:17:02,460
+need it. Then don't disregard why we have institutions that certify with credentials.
+
+235
+00:17:02,460 --> 00:17:07,060
+We have institutions that certify with credentials because people make money off of those credentials,
+
+236
+00:17:07,060 --> 00:17:11,120
+and sometimes we have institutions with credentials that certify in order to actually
+
+237
+00:17:11,120 --> 00:17:15,200
+keep us alive. So you would never go to an EMT or you would have somebody do CPR
+
+238
+00:17:15,200 --> 00:17:19,500
+with you who you're not certified. I actually have a video on this. It's called Why Certify?
+
+239
+00:17:19,500 --> 00:17:22,680
+I suggest you go watch that. I don't believe this person has watched it.
+
+240
+00:17:22,680 --> 00:17:26,840
+There are some times when a credential is useful and sometimes will actually hurt you.
+
+241
+00:17:26,840 --> 00:17:31,080
+And stating categorically that credentials are always the best
+
+242
+00:17:31,080 --> 00:17:35,180
+way to go is, you know, it's not in the best
+
+243
+00:17:35,180 --> 00:17:40,200
+interest of those who are who are seeking out those things again i'm going to put that's all
+
+244
+00:17:40,200 --> 00:17:43,600
+in a video it's an hour-long video called why certify where i talk about i have a graphic i
+
+245
+00:17:43,600 --> 00:17:48,880
+talk about two ends of the spectrum you know an electrician you have to certify you know versus
+
+246
+00:17:48,880 --> 00:17:54,240
+like a ceo would you get a certificate as a ceo probably not maybe a business degree java developer
+
+247
+00:17:54,240 --> 00:17:58,620
+do you need a certificate maybe you need java code so go watch that if you want to watch that
+
+248
+00:17:58,620 --> 00:18:03,920
+um and i've seen from self-described senior developers are a huge region project spell
+
+249
+00:18:03,920 --> 00:18:09,480
+uh that's just that's just that's just sour grapes this person has got sour grapes at that
+
+250
+00:18:09,480 --> 00:18:16,240
+point uh on a side great videos and good book list um yeah well i mean it's a good it's a good
+
+251
+00:18:16,240 --> 00:18:21,660
+he just talked about the definitive i i really like that this person commented and the attack
+
+252
+00:18:21,660 --> 00:18:26,680
+that i'm making is not against the person i've suggested some things about where the person how
+
+253
+00:18:26,680 --> 00:18:32,480
+why the person is making these conclusions it's not a personal attack but he might he or she may
+
+254
+00:18:32,480 --> 00:18:37,480
+take this out I apologize for that but I think the ideas in here actually need to be really
+
+255
+00:18:37,480 --> 00:18:44,500
+seriously attacked because they're the reason the pedagogy of the oppressed from Paulo Freire is so
+
+256
+00:18:44,500 --> 00:18:52,820
+needed because this is spouting the oppressor's line this is what they will tell you this is their
+
+257
+00:18:52,820 --> 00:18:58,920
+propaganda the propaganda is you can't be a successful member of society unless you do what
+
+258
+00:18:58,920 --> 00:19:05,220
+we tell you unless you follow in the system that has been established that we approve and and give
+
+259
+00:19:05,220 --> 00:19:10,820
+us your money and your time and your dedication and become a slave to this particular system that
+
+260
+00:19:10,820 --> 00:19:16,180
+we have built for the benefit of all society blah blah blah blah blah it's it's it's very very
+
+261
+00:19:16,180 --> 00:19:21,260
+oppressive it's not working for everyone for most people it's not working for a few people it is
+
+262
+00:19:21,260 --> 00:19:36,640
+And for most of those people, they are people who have survived the system and consider themselves more, you know, qualified because of their survival skills, not because they have more raw talent or they have more ability that can be learned anywhere else.
+
+263
+00:19:36,640 --> 00:19:50,580
+And I know this because I've seen highly qualified engineers, in fact, one of us in my community right now with no high school degrees, and he probably would put this guy to shame because he's so amazing.
+
+264
+00:19:50,580 --> 00:19:53,660
+And I absolutely know that because I've seen him.
+
+265
+00:19:53,660 --> 00:20:01,980
+So anecdotally saying, hey, I have a degree and the people I work with who don't suck, that I have just as many anecdotes of evidence to the opposite effect.
+
+266
+00:20:01,980 --> 00:20:03,860
+And so do a lot of other people.
+
+267
+00:20:03,860 --> 00:20:07,780
+So if you're going to say these things, let's, you know, these are opinions that first of all,
+
+268
+00:20:07,780 --> 00:20:10,940
+so I'm entitled to my opinions on that too. And then we're going to go for it. All right. I'm
+
+269
+00:20:10,940 --> 00:20:13,420
+going to, I'm going to take a break. I'm going to go ahead and stop this video and take a break.
+
+270
+00:20:13,420 --> 00:20:17,180
+I'm not going to, um, I'm not going to turn to the comments right now just because I just,
+
+271
+00:20:17,180 --> 00:20:23,560
+I need to cool down obviously. And, uh, we'll move, we'll move on. But, um, I had to respond
+
+272
+00:20:23,560 --> 00:20:29,320
+to that. And, um, uh, I still think you should go to college. I had a fantastic college experience.
+
+273
+00:20:29,320 --> 00:20:33,640
+Um, I didn't have any debt because I went to a Mormon school and I was raised Mormon.
+
+274
+00:20:33,860 --> 00:20:36,440
+So I paid like state school prices for my school.
+
+275
+00:20:36,440 --> 00:20:38,800
+Not everybody gets that opportunity.
+
+276
+00:20:38,800 --> 00:20:40,420
+Don't go into debt for college people.
+
+277
+00:20:40,420 --> 00:20:41,940
+Not significantly.
+
+278
+00:20:41,940 --> 00:20:44,060
+If you're going to come out with a massive amount of debt,
+
+279
+00:20:44,060 --> 00:20:45,940
+you'll just be in servitude for the rest of your life
+
+280
+00:20:45,940 --> 00:20:46,900
+because you can't get that debt.
+
+281
+00:20:46,900 --> 00:20:48,300
+You cannot get that debt forgiven.
+
+282
+00:20:48,300 --> 00:20:49,900
+It's not like a bankruptcy.
+
+283
+00:20:49,900 --> 00:20:50,740
+You can't get it forgiven.
+
+284
+00:20:50,740 --> 00:20:52,740
+Be very, very careful how you do this.
+
+285
+00:20:52,740 --> 00:20:53,760
+That's all I'm saying.
+
+286
+00:20:53,760 --> 00:20:55,420
+Find your way.
+
+287
+00:20:55,420 --> 00:20:57,240
+Learn how to learn before you go to college.
+
+288
+00:20:57,240 --> 00:20:59,720
+And then you can decide whether you want to go to college.
+
+289
+00:20:59,720 --> 00:21:01,060
+And you'll be ready for college.
+
+290
+00:21:01,060 --> 00:21:02,820
+And you won't be like everybody else who's like,
+
+291
+00:21:02,820 --> 00:21:03,620
+what the hell?
+
+292
+00:21:03,700 --> 00:21:04,660
+No one's helping me here.
+
+293
+00:21:04,660 --> 00:21:05,560
+How do I do anything?
+
+294
+00:21:05,560 --> 00:21:07,600
+Because that's what college really is.
+
+295
+00:21:07,600 --> 00:21:09,740
+They throw you out there and see if you survive.
+

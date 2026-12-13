@@ -1,0 +1,656 @@
+1
+00:00:00,000 --> 00:00:10,440
+ready check all right so uh as i've been i've been walking around a lot outside more with summer
+
+2
+00:00:10,440 --> 00:00:15,920
+and everything and i've been listening to a lot more podcasts and and such uh i've been listening
+
+3
+00:00:15,920 --> 00:00:21,640
+to go time a lot i like go time i'm good guy good people over there and um i don't i haven't had a
+
+4
+00:00:21,640 --> 00:00:25,100
+lot of time to listen to podcasts before but now that i'm kind of trying to stay healthy and get
+
+5
+00:00:25,100 --> 00:00:30,640
+my 10 000 steps that i've been walking around but you're not here for that what is up with go and i
+
+6
+00:00:30,640 --> 00:00:37,960
+guess this is going to go into my new playlist called i told you so because i i mean i've been
+
+7
+00:00:37,960 --> 00:00:46,800
+predicting that go was going to be a number one pick by hackers since at least 2015 uh i started
+
+8
+00:00:46,800 --> 00:00:52,200
+playing around with go in 2014 when tj holloway check moved away said farewell to node and uh been
+
+9
+00:00:52,200 --> 00:00:56,320
+coding in it ever since. I code in it pretty regularly every day, every weekend. And I love
+
+10
+00:00:56,320 --> 00:01:00,940
+it. It's my beloved language. I love it because it gets stuff done. But more importantly, it's
+
+11
+00:01:00,940 --> 00:01:05,680
+really efficient. It's got a great compiler. It's got a very unusual binary footprint.
+
+12
+00:01:05,680 --> 00:01:14,220
+And for all of those reasons, I opened up my alerts for keyword searching and stuff today.
+
+13
+00:01:14,220 --> 00:01:19,160
+And I was listening to them all. And I was like, this is insane. I mean, it's so insane,
+
+14
+00:01:19,160 --> 00:01:23,400
+i have to make a video about it um so i'm going to do that i'm going to show you all of it
+
+15
+00:01:23,400 --> 00:01:28,040
+so here's the first one so this is ednet these are all you know tech rags
+
+16
+00:01:28,040 --> 00:01:33,960
+so cha-ching go uh goling trojan used in attacks against u.s schools uh it's funny because this
+
+17
+00:01:33,960 --> 00:01:39,320
+just came in but the i i mean i've been hearing a lot about the earliest that i had seen it actually
+
+18
+00:01:39,320 --> 00:01:47,640
+popping up uh in like real use there's like black hat go which is uh kind of funny actually uh there's
+
+19
+00:01:47,640 --> 00:01:51,300
+There's a book out there that I have from NoStarchPress that was a thing.
+
+20
+00:01:51,300 --> 00:01:53,480
+I follow a guy on Twitter, too.
+
+21
+00:01:53,480 --> 00:01:56,780
+I can't remember him offhand, but he's a hacker.
+
+22
+00:01:56,780 --> 00:01:58,480
+He only codes in Go.
+
+23
+00:01:58,480 --> 00:01:59,560
+It's his only thing.
+
+24
+00:01:59,560 --> 00:02:01,760
+And these people still use Python for other things.
+
+25
+00:02:01,760 --> 00:02:05,700
+But the reason they really like Go is it's not that much harder than Python.
+
+26
+00:02:05,700 --> 00:02:11,560
+And it gets cross-compilation, so they can write malware for a Windows machine on a Mac.
+
+27
+00:02:11,560 --> 00:02:16,260
+They can bundle up C and C++ inside of it.
+
+28
+00:02:16,260 --> 00:02:22,760
+In fact, I'm kind of all over the place, but this Go, where is it?
+
+29
+00:02:22,760 --> 00:02:27,340
+Using Go in Unusual Ways, this was a podcast, and one of the speakers was a presenter.
+
+30
+00:02:27,340 --> 00:02:29,800
+I'm sorry if I get the names wrong.
+
+31
+00:02:29,800 --> 00:02:37,040
+So, Joaquin Kennedy is tracking Go and malware, and he talks, he doesn't talk a lot very much
+
+32
+00:02:37,040 --> 00:02:41,820
+in this podcast, but when he does talk, he talks specifically about what they're doing
+
+33
+00:02:41,820 --> 00:02:45,900
+is they're encapsulating, they're using Go because it's statically linked and everything,
+
+34
+00:02:46,260 --> 00:02:54,340
+And they're rebundling old hacks, ransomware and other things, and they're giving it a new digital footprint.
+
+35
+00:02:54,340 --> 00:02:59,840
+And then they're able to kind of like modulate the shields, you know, like randomize the shields like attacking board or something.
+
+36
+00:02:59,840 --> 00:03:01,700
+And so people can't identify it.
+
+37
+00:03:01,700 --> 00:03:04,380
+So they're encapsulating it in this new way.
+
+38
+00:03:04,380 --> 00:03:06,340
+And it's kind of reading all sorts of having.
+
+39
+00:03:06,460 --> 00:03:18,700
+In fact, in this particular blog, it said that there has been a, right here, according to Interzir, there is roughly a 2,000% increase in Go-based malware sample over the past few years.
+
+40
+00:03:18,700 --> 00:03:21,680
+So we already started to see this before.
+
+41
+00:03:21,680 --> 00:03:28,280
+It's super easy to make malware code because it is statically linked, because it is easy to write.
+
+42
+00:03:28,280 --> 00:03:37,160
+I mean, wicked easy to write and fast to write and to wrap up C with because it's 100% C compatible for this kind of thing.
+
+43
+00:03:37,160 --> 00:03:40,840
+And then, you know, you can cross, you can, whatever.
+
+44
+00:03:40,840 --> 00:03:42,140
+It has concurrency.
+
+45
+00:03:42,140 --> 00:03:49,680
+And the other thing that they cited here was all of the, like, native standard library encryption stuff that's in there, like industry-grade encryption.
+
+46
+00:03:49,680 --> 00:03:52,560
+So, you get, it's all the stuff that I really liked when I came to the language.
+
+47
+00:03:52,560 --> 00:03:55,360
+I was like, I want to go do a GBG thing, and it was already there.
+
+48
+00:03:55,360 --> 00:03:56,360
+It was in the standard library.
+
+49
+00:03:56,360 --> 00:04:07,700
+I mean, if you've done any kind of GPD coding, you know that for years it was like you use libgpg or use the GPG binary and you wrapped it up in Python or Perl or whatever, like we all did.
+
+50
+00:04:07,700 --> 00:04:10,920
+But it's all built in to go like at the end, the standard library.
+
+51
+00:04:10,920 --> 00:04:18,040
+And not just that, like every other encryption level, not to mention the high concurrency, the really great built in web server.
+
+52
+00:04:18,040 --> 00:04:24,100
+So, I mean, it is a hacker's dream because they get everything in that one little binary.
+
+53
+00:04:24,100 --> 00:04:30,500
+and with go 1.16 what else did they do with go 1.16 now you can embed payloads automatically
+
+54
+00:04:30,500 --> 00:04:37,140
+they made it even easier so now you can put like actual files to put inside of there that that are
+
+55
+00:04:37,140 --> 00:04:42,660
+you know using using the embed so i just want to report on this uh i've been saying it forever
+
+56
+00:04:42,660 --> 00:04:50,180
+uh right now if you're a hacker you're picking go as your language to write malware and i'm not
+
+57
+00:04:50,180 --> 00:04:55,940
+suggesting you write malware what i'm suggesting is that you understand that that's what hackers
+
+58
+00:04:55,940 --> 00:05:00,980
+are doing and their techniques are changing they're there and for many of the malware packages
+
+59
+00:05:00,980 --> 00:05:05,620
+you know they're not writing they're they're still using cnc plus plus but they're encapsulating it
+
+60
+00:05:05,620 --> 00:05:09,300
+and and they're not picking the other languages they're picking go right now and it's showing up
+
+61
+00:05:09,300 --> 00:05:14,020
+all over the place so this was a big one that was used as trojan uh he talks about another one
+
+62
+00:05:14,980 --> 00:05:20,980
+there was uh chi chi was this one then there was a guy there was there's another few that are
+
+63
+00:05:20,980 --> 00:05:25,940
+talked about in here i'll let you go read about them i uh oh yeah there's the go obfuscate for
+
+64
+00:05:25,940 --> 00:05:32,820
+obfuscation um you know wow look at that the fbi previously warned about the increase in
+
+65
+00:05:32,820 --> 00:05:39,860
+in pysa attacks against both uk and u.s schools uh yeah and and so here's some of the other ones
+
+66
+00:05:39,860 --> 00:05:46,080
+This, these all came in independently in my keyword search this week, this week.
+
+67
+00:05:46,080 --> 00:05:54,040
+So, uh, and it's funny because I just had somebody on Twitter, uh, Greg, easy and profitable
+
+68
+00:05:54,040 --> 00:05:54,360
+malware.
+
+69
+00:05:54,360 --> 00:06:01,400
+Uh, I, I heard, um, that somebody, somebody in my Twitter feed say, Hey, I'm giving, he
+
+70
+00:06:01,400 --> 00:06:04,680
+was a Russ person is like, I'm giving go another look and he's in security.
+
+71
+00:06:04,680 --> 00:06:08,760
+And so I think a lot of security people were kind of turning their, this guy who gave this
+
+72
+00:06:08,760 --> 00:06:11,400
+GoLang Europe talk, which was
+
+73
+00:06:11,400 --> 00:06:12,580
+relatively recently. What was that?
+
+74
+00:06:12,580 --> 00:06:15,340
+He has a lot to say
+
+75
+00:06:15,340 --> 00:06:15,920
+about it.
+
+76
+00:06:15,920 --> 00:06:19,460
+And new ransomware
+
+77
+00:06:19,460 --> 00:06:21,560
+highlights. This is the one we were showing before.
+
+78
+00:06:21,560 --> 00:06:23,340
+Actually, I think this is a different
+
+79
+00:06:23,340 --> 00:06:24,720
+one. This is
+
+80
+00:06:24,720 --> 00:06:27,200
+Crestrike secured a sample, the new ransomware
+
+81
+00:06:27,200 --> 00:06:28,520
+variant known as yet unnamed.
+
+82
+00:06:28,520 --> 00:06:30,920
+I think this is the one that they ended up naming
+
+83
+00:06:30,920 --> 00:06:33,140
+ChaChi later. I don't know.
+
+84
+00:06:33,140 --> 00:06:35,000
+These ransomware strains have been active since
+
+85
+00:06:35,000 --> 00:06:37,040
+2019, attacking
+
+86
+00:06:37,040 --> 00:06:38,260
+Cyberpunk 2077.
+
+87
+00:06:38,760 --> 00:06:40,320
+as well as enterprise organizations.
+
+88
+00:06:40,320 --> 00:06:44,780
+So it seems like they've been using functions like Hello Kitty in five hands
+
+89
+00:06:44,780 --> 00:06:47,580
+with components written in C++, as well as the other way.
+
+90
+00:06:47,580 --> 00:06:50,300
+The malware encrypts files and accepts command line arguments.
+
+91
+00:06:50,300 --> 00:06:52,620
+Good stuff to read there.
+
+92
+00:06:52,620 --> 00:06:56,060
+I found it super fascinating, so I thought I'd just do a little quick thing on it.
+
+93
+00:06:56,060 --> 00:06:58,160
+Here's another one on CyberWire.
+
+94
+00:06:58,160 --> 00:07:01,260
+I think these are complimentary articles.
+
+95
+00:07:01,260 --> 00:07:06,680
+So updates on Bizarre Call, Golang, two diversal stores.
+
+96
+00:07:07,340 --> 00:07:11,660
+This actually talks about, I think it's the same, it's just a different person reporting on the same thing.
+
+97
+00:07:11,660 --> 00:07:15,820
+Microsoft is tracking an active Baza Call campaign CDNet reports.
+
+98
+00:07:15,820 --> 00:07:20,160
+So, yeah, it's the same people that are reporting about this one, about the vulnerabilities.
+
+99
+00:07:20,160 --> 00:07:22,860
+I think that's a different one.
+
+100
+00:07:22,860 --> 00:07:23,860
+No, that's a different one.
+
+101
+00:07:23,860 --> 00:07:24,940
+That's a different one.
+
+102
+00:07:24,940 --> 00:07:26,520
+I'm mixing them up.
+
+103
+00:07:26,520 --> 00:07:27,540
+I didn't read this one as closely.
+
+104
+00:07:27,540 --> 00:07:29,640
+But these all came in.
+
+105
+00:07:29,640 --> 00:07:34,020
+The main reason I'm doing this is because this just came in this week.
+
+106
+00:07:34,020 --> 00:07:35,760
+Like, all of these different ones are coming in.
+
+107
+00:07:37,020 --> 00:07:38,940
+They're attacking, yeah, this is the same one.
+
+108
+00:07:38,940 --> 00:07:46,240
+This is the same attack hitting, you know, this is the same one that ZDNet referred to.
+
+109
+00:07:46,240 --> 00:07:47,480
+I wonder if that's the original article.
+
+110
+00:07:47,480 --> 00:07:50,780
+I'm just trying to find different resources, different sources for all of this.
+
+111
+00:07:50,780 --> 00:07:56,580
+I'll put these links in the show notes on YouTube so you can go look them up if you want and read about it.
+
+112
+00:07:56,580 --> 00:07:59,120
+But if you're insecure, you probably already know this.
+
+113
+00:07:59,120 --> 00:08:04,140
+So this is, the reason I'm doing this video is not just to say I told you so.
+
+114
+00:08:04,260 --> 00:08:12,600
+It's to tell people that if you want to get into security, Go is definitely one of the languages you should put at the top of your list.
+
+115
+00:08:12,600 --> 00:08:19,960
+Because, I mean, particularly forensics and stuff like that, because the PhD was talking about the forensics analysis.
+
+116
+00:08:19,960 --> 00:08:28,940
+He was talking about how confused they all are, basically, because they can't figure out the internals.
+
+117
+00:08:29,860 --> 00:08:33,420
+Go's got, it's like throwing, it's not just throwing software for a loop, it's throwing some
+
+118
+00:08:33,420 --> 00:08:37,960
+of the forensics people for a loop. And in order to not be thrown for a loop, you need to know not
+
+119
+00:08:37,960 --> 00:08:41,480
+only how to code and go, but at the end of the day, you're probably going to need to have how
+
+120
+00:08:41,480 --> 00:08:45,180
+the compiler works and go. And one of the greatest things about Go has always been its compiler.
+
+121
+00:08:45,180 --> 00:08:50,780
+They put an extra amount of effort into making sure it's the fastest compiler on earth. And it
+
+122
+00:08:50,780 --> 00:08:54,480
+is. It's just, it stands down the fastest, I mean, for, you know, a substantial language.
+
+123
+00:08:54,480 --> 00:08:58,780
+And for that reason, there's a lot of optimizations that take place in there that make it
+
+124
+00:08:58,780 --> 00:09:06,160
+very very difficult sounds like to to break apart in forensics um this has got me super interested
+
+125
+00:09:06,160 --> 00:09:10,900
+in and go for cyber security all over again uh i just i just threw this one in here this is another
+
+126
+00:09:10,900 --> 00:09:14,500
+one that came in normally when you see these like really cheap i mean you should never you should
+
+127
+00:09:14,500 --> 00:09:19,400
+take this as a grain of salt like the top languages everybody should learn right uh and i just i thought
+
+128
+00:09:19,400 --> 00:09:22,700
+that was silly i thought for sure go wasn't even going to be there it was going to be like on the
+
+129
+00:09:22,700 --> 00:09:27,940
+bottom someplace right because they never they never do but once a language hits this level of
+
+130
+00:09:27,940 --> 00:09:35,020
+like kind of dumb mainstream then you at least know people know about it so javascript of course
+
+131
+00:09:35,020 --> 00:09:42,720
+is one python is two and go is number three so so there you go uh java is four i thought that
+
+132
+00:09:42,720 --> 00:09:46,540
+was interesting uh probably because of android still i mean it's still the biggest language for
+
+133
+00:09:46,540 --> 00:09:53,220
+that uh kotlin of course for android and uh php 50 of the web still runs on it so yeah it's still
+
+134
+00:09:53,220 --> 00:09:59,900
+there c sharp this is the windows world and gaming uh c plus plus and then that's it it didn't put
+
+135
+00:09:59,900 --> 00:10:04,700
+anything else i just thought that was funny that's all i really wanted to say i'm gonna i'm gonna wrap
+
+136
+00:10:04,700 --> 00:10:09,240
+up this video now but if you're gonna get into forensics or you're gonna get into cyber security
+
+137
+00:10:09,240 --> 00:10:15,480
+you're gonna get into cloud native go is the language for cloud native uh i i mark my words
+
+138
+00:10:15,480 --> 00:10:20,720
+they're gonna it's gonna take them a long time to come around but another prediction i made a long
+
+139
+00:10:20,720 --> 00:10:26,960
+my time back is that eventually, eventually, the machine learning people are going to come around
+
+140
+00:10:26,960 --> 00:10:32,360
+and they're going to let go eventually. It's going to take a very long time because they do not like
+
+141
+00:10:32,360 --> 00:10:36,220
+to let go of their Python, just like most Python people. Python people really have a hard time
+
+142
+00:10:36,220 --> 00:10:40,200
+leaving the language. I don't know what it is. I don't. I've just observed that over the last eight
+
+143
+00:10:40,200 --> 00:10:48,860
+years. But I've already seen some really high-end machine learning kind of people migrate away from
+
+144
+00:10:48,860 --> 00:10:54,740
+Python for performance reasons, and particularly now that they want to start putting their
+
+145
+00:10:54,740 --> 00:11:00,000
+machine learning code into the cloud in some way, and so there's, you know, Python's kind
+
+146
+00:11:00,000 --> 00:11:01,680
+of a pain in the butt to put in the cloud.
+
+147
+00:11:01,680 --> 00:11:06,640
+It's easier nowadays than it would have been to just distribute it, so other reasons to
+
+148
+00:11:06,640 --> 00:11:09,160
+use Go out there besides just forensics, but that's another one, yeah.
+
+149
+00:11:09,160 --> 00:11:11,100
+Yeah, there's just so many libraries in Python.
+
+150
+00:11:11,100 --> 00:11:12,520
+Yeah, Greg, good point.
+
+151
+00:11:12,520 --> 00:11:18,140
+The libraries in Python are phenomenal, and the NumPy stuff, it's all C++ under the hood
+
+152
+00:11:18,140 --> 00:11:23,820
+in there but they don't care and they're married to python and a lot of them are are scientific or
+
+153
+00:11:23,820 --> 00:11:28,080
+they're spreadsheet people you know they got one language on their belt they probably will not be
+
+154
+00:11:28,080 --> 00:11:34,860
+migrating as fast it's it's probably i mean you know it's probably a pretty fair thing to say that
+
+155
+00:11:34,860 --> 00:11:40,800
+the hackers would migrate faster because when they see something that works it's going to get
+
+156
+00:11:40,800 --> 00:11:46,260
+money they're like on it you know it's not it's not about having a retool or anything for them
+
+157
+00:11:46,260 --> 00:11:49,080
+I happen to think Pyline could be
+
+158
+00:11:49,080 --> 00:11:51,200
+I mean Go could be a pretty serious
+
+159
+00:11:51,200 --> 00:11:52,580
+machine learning language but it's going to take
+
+160
+00:11:52,580 --> 00:11:54,960
+a long time for people to come around to that
+
+161
+00:11:54,960 --> 00:11:56,020
+at least the mainstream people
+
+162
+00:11:56,020 --> 00:11:59,280
+that's all I had to say about that
+
+163
+00:11:59,280 --> 00:12:00,560
+have a great night
+
+164
+00:12:00,560 --> 00:12:01,220
+bye
+

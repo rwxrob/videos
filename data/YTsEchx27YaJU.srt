@@ -1,0 +1,2844 @@
+1
+00:00:00,000 --> 00:00:17,940
+All right, so people have been asking me over the years how I started Skillstack, whether they can get private mentored, whether I still do private mentoring, and sometimes how they can promote mentoring, how they can help me mentor people, how they can help other people be mentored by people like me and other people, and they want to know my story.
+
+2
+00:00:17,940 --> 00:00:20,780
+So I'm just going to spit out my story as fast as possible.
+
+3
+00:00:20,780 --> 00:00:27,080
+So back when I was Mormon, this is going back a long ways, I was a Boy Scout leader and a good one, by the way.
+
+4
+00:00:27,080 --> 00:00:33,020
+I mean, I was, you know, and I would we would go out and there was a bunch of nerds that didn't want to really be scouts.
+
+5
+00:00:33,020 --> 00:00:34,560
+They didn't really like the outdoors or anything.
+
+6
+00:00:34,560 --> 00:00:39,700
+And they kept asking me, Mr. Rob, teach us to code, teach us to build computers, teach us to hack, teach us to do all these other things.
+
+7
+00:00:39,700 --> 00:00:41,280
+There are other things that I love to do in the spare time.
+
+8
+00:00:41,280 --> 00:00:45,760
+And I was we'd be out sitting around the campfire about we would be talking about hacking and networking.
+
+9
+00:00:45,760 --> 00:00:57,480
+And in fact, I remember one specific camp where the other scoutmasters, I won't say his name, but he was the leader of the security detail for a huge bank in Charlotte.
+
+10
+00:00:57,480 --> 00:00:59,620
+And I won't say the bank, it would be a violation.
+
+11
+00:00:59,620 --> 00:01:08,820
+And he told us all these great, great stories about cybersecurity and partnering with the FBI to do things that banks can do that the government can't do.
+
+12
+00:01:08,820 --> 00:01:14,160
+And basically, he knew he was with a bunch of Boy Scouts and he was at a camp and that none of that was going to go outside of that,
+
+13
+00:01:14,160 --> 00:01:18,760
+which is why i'm not going to reveal who this person was but all of these kids all these nerds
+
+14
+00:01:18,760 --> 00:01:23,120
+who really didn't want to be out there roasting or mostly burning marshmallows and like killing
+
+15
+00:01:23,120 --> 00:01:27,240
+lizards they didn't really want to be there i mean i love the outdoors but they didn't they
+
+16
+00:01:27,240 --> 00:01:30,120
+didn't really want to be there they wanted to do something more and they wanted to learn
+
+17
+00:01:30,120 --> 00:01:35,380
+coding and it kept and the idea came about back then that oh my god wouldn't it be cool if there
+
+18
+00:01:35,380 --> 00:01:41,000
+was like scouting for for tech there was like a scout program you know that that helped learn
+
+19
+00:01:41,000 --> 00:01:45,880
+technology skills and i was like damn that is a great idea we really need that because the scouting
+
+20
+00:01:45,880 --> 00:01:50,600
+merit badge program is amazing at helping people who don't have any time to mentor people who want
+
+21
+00:01:50,600 --> 00:01:55,400
+to learn that's how the merit badge program works in the boy scouts of america and you all the
+
+22
+00:01:55,400 --> 00:02:02,280
+controversy aside um that pro that process of mentoring and guided learning uh in the scouting
+
+23
+00:02:02,280 --> 00:02:06,920
+program is very solid the idea of giving them a badge and gamifying it you could you can argue
+
+24
+00:02:06,920 --> 00:02:13,360
+you that merit badges were the first gamification of learning period and and it was a great idea and
+
+25
+00:02:13,360 --> 00:02:17,700
+i didn't have the the wherewithal i didn't have the time and the resources to act on it and it
+
+26
+00:02:17,700 --> 00:02:23,460
+was always a dream of mine so that that happened that that idea occurred a lot earlier than that
+
+27
+00:02:23,460 --> 00:02:29,500
+and and then life happened and i i found out the mormons were doing horrible things and behind the
+
+28
+00:02:29,500 --> 00:02:33,880
+scenes and and i i don't have anything against anybody who is mormon i just did not want to be
+
+29
+00:02:33,880 --> 00:02:39,740
+Mormon anymore. I lost my testimony. I fell away from the church. A bunch of bad things,
+
+30
+00:02:39,740 --> 00:02:44,540
+embarrassing things happened that were probably inappropriate for me to tell you now. If you want
+
+31
+00:02:44,540 --> 00:02:48,980
+to talk to me in private Twitch, I'll tell you the whole story. But it was really ugly. And I
+
+32
+00:02:48,980 --> 00:02:53,460
+ended up getting divorced. I got kicked out of the church. I cheated. I'll just say that I cheated
+
+33
+00:02:53,460 --> 00:02:58,440
+with a teacher that I fell in love with. And I wasn't Mormon anymore. And my ex-wife didn't want
+
+34
+00:02:58,440 --> 00:03:02,740
+me anymore because I wasn't Mormon anymore. Blah, blah, blah, blah, blah, blah, blah. Fast forward,
+
+35
+00:03:02,740 --> 00:03:08,540
+now i'm happy again right i went through my whole divorced years my single days which those stories
+
+36
+00:03:08,540 --> 00:03:14,300
+will save for another day oh my god the stories but then i met doris right doris who just got a
+
+37
+00:03:14,300 --> 00:03:19,560
+job as a project manager for the for the uh mccall center which is like one of the premier artist
+
+38
+00:03:19,560 --> 00:03:24,420
+residency programs in charlotte and uh you know we're now we've been married for some time now
+
+39
+00:03:24,420 --> 00:03:28,800
+but when i first met her the first thing the first year that we were together this is how i knew she
+
+40
+00:03:28,800 --> 00:03:34,020
+was my soulmate she said i one day i was we were just working together we were trying to decide
+
+41
+00:03:34,020 --> 00:03:39,120
+where to live and we're living in an apartment just like now strangely and um you know we both
+
+42
+00:03:39,120 --> 00:03:44,540
+lost our homes and finances because of divorce and everything and she said after i told her my my
+
+43
+00:03:44,540 --> 00:03:50,280
+idea for for i said man i wish i could really just retire you know because i was just doing i was
+
+44
+00:03:50,280 --> 00:04:02,920
+finding bugs. Seriously, my task at the time was finding memory leaks in really bad C code that
+
+45
+00:04:02,920 --> 00:04:09,000
+had been written in an application at IBM that ran on everybody's computer at the industry to
+
+46
+00:04:09,000 --> 00:04:15,020
+tattletale on them for not paying them enough for Tivoli software. It literally tattletaled on them
+
+47
+00:04:15,020 --> 00:04:20,780
+and said hey you added three cpus to this machine you owe us more money so not only was i finding
+
+48
+00:04:20,780 --> 00:04:27,740
+bugs and see which made me really great at finding memory buffer overflows and using you know gdb for
+
+49
+00:04:27,740 --> 00:04:33,540
+symbolic debugging and everything uh but it was like i hated my job i hated it i absolutely the
+
+50
+00:04:33,540 --> 00:04:37,440
+only thing i liked about it is i got to use linux and i got to use the terminal and but everything
+
+51
+00:04:37,440 --> 00:04:43,540
+else was like okay i am debugging horrible code written by somebody else that i'm not even writing
+
+52
+00:04:43,540 --> 00:04:47,040
+so that IBM can get better at tattletailing
+
+53
+00:04:47,040 --> 00:04:49,380
+on huge enterprise customers
+
+54
+00:04:49,380 --> 00:04:51,720
+so they can suck more money out of them.
+
+55
+00:04:51,720 --> 00:04:53,620
+It was so bad.
+
+56
+00:04:53,620 --> 00:04:55,260
+And on top of that, I had a Texan,
+
+57
+00:04:55,260 --> 00:05:00,060
+horrible, angry, grumpy manager, Ron.
+
+58
+00:05:00,060 --> 00:05:04,040
+Yeah, Ron's one of the few people
+
+59
+00:05:04,040 --> 00:05:05,540
+who's on the top five on my list,
+
+60
+00:05:05,540 --> 00:05:06,760
+along with Victoria McCollum,
+
+61
+00:05:06,760 --> 00:05:08,260
+the people I hate in life.
+
+62
+00:05:08,260 --> 00:05:11,540
+I hope he died a horrible, painful death.
+
+63
+00:05:11,540 --> 00:05:12,140
+I really do.
+
+64
+00:05:13,540 --> 00:05:18,560
+it's kind of a joke but anyway this person was a horrible horrible person and i had to work for
+
+65
+00:05:18,560 --> 00:05:23,920
+this person on top of the rest of that and and i was like no i did i i didn't feel any meaning in
+
+66
+00:05:23,920 --> 00:05:28,600
+life i was like this sucks and my soulmate i was also going through a horrible divorce
+
+67
+00:05:28,600 --> 00:05:36,560
+i was paying 45 000 a year to my ex-wife and things were bad things were really bad but my
+
+68
+00:05:36,560 --> 00:05:42,240
+and on top of all of that my wife said doris said i told her about my dream and she
+
+69
+00:05:42,240 --> 00:05:53,100
+and she said do it i'm gonna pause the video for a second all right i'm back so she said to do it
+
+70
+00:05:53,100 --> 00:05:58,360
+and i did and she actually even said you know in new york you could they have these townhomes or
+
+71
+00:05:58,360 --> 00:06:02,500
+you could just live above the townhome and you could have your school underneath and i was like
+
+72
+00:06:02,500 --> 00:06:06,120
+damn that's a great idea and we were looking for apartments and so she found the apartment and then
+
+73
+00:06:06,120 --> 00:06:09,760
+we found the apartment we went in there and that's where that's where skill stack happened
+
+74
+00:06:09,760 --> 00:06:14,360
+and you can still go look at the original pictures of skill stack uh they're still out on twitter
+
+75
+00:06:14,360 --> 00:06:22,160
+and on instagram uh twitter.com slash skill stack and you can actually stock the original stuff that
+
+76
+00:06:22,160 --> 00:06:28,300
+was here uh from way back when there's lots of pictures here uh our instagram is probably more
+
+77
+00:06:28,300 --> 00:06:37,140
+fun to watch actually but this is ancient stuff uh instagram instagram has our skill stack um
+
+78
+00:06:37,140 --> 00:06:43,480
+and so that's that's after we moved which is another thing uh that's that's how that's when
+
+79
+00:06:43,480 --> 00:06:49,380
+we got out of it but but so yeah so here's here's skill stack uh there's people there's people in
+
+80
+00:06:49,380 --> 00:06:55,780
+this video who have been in my twitch stream uh that you know and i won't name them uh and then
+
+81
+00:06:55,780 --> 00:07:02,520
+this is it we made this is the place we made uh there's our dog uh sam and we were playing they
+
+82
+00:07:02,520 --> 00:07:07,680
+were playing super hot here we had game nights on the weekend and basically we took the idea of
+
+83
+00:07:07,680 --> 00:07:13,220
+of scouts and just took the scouts out of it and just made it a big club it was just a big
+
+84
+00:07:13,220 --> 00:07:17,900
+learning community a big learning club where we had fun with each other god the memories
+
+85
+00:07:17,900 --> 00:07:23,080
+and every one of these kids is in college now and i could tell you what they're doing now
+
+86
+00:07:23,080 --> 00:07:30,020
+it's crazy that kid right there ran his own school that kid led the security detail uh that other kid
+
+87
+00:07:30,020 --> 00:07:36,000
+yeah, I could just go on and on and on with all the skills that these people have learned. This
+
+88
+00:07:36,000 --> 00:07:43,660
+was a game night, of course. And we did paddleboarding camps. We did yoga camps and fun
+
+89
+00:07:43,660 --> 00:07:50,920
+stuff. And you can go look at that if you want to. This is our lightsaber camp. Is this lightsaber
+
+90
+00:07:50,920 --> 00:07:59,320
+camp? No, this was the back end of skill stack part. We would come into it. And there's Elizabeth.
+
+91
+00:08:00,020 --> 00:08:07,280
+we had we had all kinds of different people in here um uh you know uh we had men we had you know
+
+92
+00:08:07,280 --> 00:08:14,200
+boys girls mbs everybody in fact uh i had more than one person come to me after the fact years
+
+93
+00:08:14,200 --> 00:08:20,360
+later and say skill stack was a safe space for me i could come there and be who i was and they
+
+94
+00:08:20,360 --> 00:08:25,060
+they went on to have extreme some of them had extreme struggles even with their parents
+
+95
+00:08:25,060 --> 00:08:33,980
+that kid on the left there uh his his dad drowned in a swimming accident that year um and so you know
+
+96
+00:08:33,980 --> 00:08:39,300
+that kid right there is homosexual at the time he didn't know it but he came out to his parents who
+
+97
+00:08:39,300 --> 00:08:46,560
+were very very afraid i i could go on and on and on it became it became everything that i ever
+
+98
+00:08:46,560 --> 00:08:53,780
+dreamt of for that while i was sitting there in the boy scout you know circle uh that i wanted to
+
+99
+00:08:53,780 --> 00:08:59,960
+to be and that was that was because of you know people like doris who told me to do it that was
+
+100
+00:08:59,960 --> 00:09:04,920
+because of teacher i had teachers i had when i was a kid uh blaine polson who was a a wounded
+
+101
+00:09:04,920 --> 00:09:11,220
+veteran officer who lost his his ability to walk without a cane uh and decided to be a sixth grade
+
+102
+00:09:11,220 --> 00:09:17,020
+school teacher and teach about the justice system uh it became you know professor lundquist who
+
+103
+00:09:17,020 --> 00:09:23,080
+taught me as a kid uh the the you know bloom's taxonomy and how to learn um it was it was a
+
+104
+00:09:23,080 --> 00:09:27,660
+culmination of of wanting to give back and teach people after having gotten so much from so many
+
+105
+00:09:27,660 --> 00:09:34,040
+other people and also having somebody who believed in me truly not like my ex-wife and uh who didn't
+
+106
+00:09:34,040 --> 00:09:38,760
+just want money who didn't want me to go sell gold so i could make more money seriously my ex-wife
+
+107
+00:09:38,760 --> 00:09:44,760
+wanted me to do that um and i mean we had we had this is our van we actually i've designed these
+
+108
+00:09:44,760 --> 00:09:50,000
+vans we made the we made the logos and everything for it was really fun uh that's another game night
+
+109
+00:09:50,000 --> 00:09:54,660
+actually it's just i tended to video the game nights because they were the most fun and this
+
+110
+00:09:54,660 --> 00:10:00,680
+was you know our our our social media feed um so it's then what came about from that so then
+
+111
+00:10:00,680 --> 00:10:09,100
+then the the rest is is history right so so the the rest is is pretty much history it it we we
+
+112
+00:10:09,100 --> 00:10:18,040
+started to do this um and and then we got kicked out um we got kicked out of our building uh because
+
+113
+00:10:18,040 --> 00:10:23,660
+they this this happened the week that we got kicked out uh this happened on a day of a summer
+
+114
+00:10:23,660 --> 00:10:29,340
+camp they did our landlord didn't tell us this was going to happen and they we had i'm not kidding
+
+115
+00:10:29,340 --> 00:10:34,440
+we were not informed of the close to the front front so i almost had to close my camps my summer
+
+116
+00:10:34,440 --> 00:10:40,080
+camps we were only scraping by because i only charged like 40 50 bucks an hour for this and we
+
+117
+00:10:40,080 --> 00:10:46,280
+um we're really scraping by trying to to do this and we had they this landlord didn't tell us
+
+118
+00:10:46,280 --> 00:10:52,540
+anything and destroyed our summer camps and made them dangerous actually uh there were we found
+
+119
+00:10:52,540 --> 00:10:57,380
+razor blades for two weeks on the on the thing there were nails everywhere and i was supposed
+
+120
+00:10:57,380 --> 00:11:03,140
+to have a business there and i lost it i lost it i got so angry i had to ask doris thank god she
+
+121
+00:11:03,140 --> 00:11:08,060
+helped me again to deal with the landlord over this because i was i was so irate that there's
+
+122
+00:11:08,060 --> 00:11:13,900
+no way that i could talk to the dude i was so upset um and so we had to live through that and
+
+123
+00:11:13,900 --> 00:11:33,860
+And because of the fallout from that, because in fact, this landlord, this piece of shit landlord actually said to my ex-wife, because I said to him, the only thing I ever said to him is I said, look, next time you go through this, I suggest you spend some time to learn to empathize with the people that are paying you money.
+
+124
+00:11:34,160 --> 00:11:40,060
+And he told my ex-wife, and I, this is exact words, I don't do empathy.
+
+125
+00:11:40,060 --> 00:11:48,240
+And on that, I said, and because of that fallout, the next month, we got together with him.
+
+126
+00:11:48,240 --> 00:11:49,460
+We had this nice sit-down.
+
+127
+00:11:49,460 --> 00:11:52,740
+It was all really great and everything because we were trying to decide what to do.
+
+128
+00:11:52,740 --> 00:11:54,920
+We didn't know if we were going to even have a place to have a business.
+
+129
+00:11:54,920 --> 00:11:55,880
+This was my livelihood.
+
+130
+00:11:55,880 --> 00:12:01,020
+And we had a sit-down meeting with him to decide what to do going forward.
+
+131
+00:12:01,300 --> 00:12:06,960
+and at that meeting, he said, yes, I'll renew your lease for five years. I'm so sorry we went
+
+132
+00:12:06,960 --> 00:12:13,640
+through this problem. We shook hands, and we left, and within 30 days, this guy told us that we had
+
+133
+00:12:13,640 --> 00:12:19,660
+30 days to get out of the house, completely against his verbal shake hands agreement that
+
+134
+00:12:19,660 --> 00:12:24,620
+we could stay in the place, because I didn't get into writing, and he kicked us out. I had never
+
+135
+00:12:24,620 --> 00:12:31,060
+once missed any rent. I hadn't missed anything, and he kicked us out, and when we asked why it was,
+
+136
+00:12:31,060 --> 00:12:38,420
+he said he said i want to use this space to do other things it turns out his other things were
+
+137
+00:12:38,420 --> 00:12:43,700
+he wanted to try to run his horrible real estate business and risk management business out of this
+
+138
+00:12:43,700 --> 00:12:50,580
+space and so he originally gave us 30 days and i i almost lost it on him and doris again talked to
+
+139
+00:12:50,580 --> 00:12:57,780
+him and she got 60 days out of him so in the we had scheduled camps we had scheduled everything
+
+140
+00:12:57,780 --> 00:13:03,840
+for that summer. And now we had to move our entire house and our business and our, all of our
+
+141
+00:13:03,840 --> 00:13:10,260
+clientele in a month. And so we, we did that and we pulled it off. We, we moved it in a month.
+
+142
+00:13:10,260 --> 00:13:15,280
+And I, so to this day, I don't know how I did it. We were, we were, we were over the, it's funny
+
+143
+00:13:15,280 --> 00:13:20,180
+because it happened over July 4th, which is coming up right now. So over the week of July 4th, in
+
+144
+00:13:20,180 --> 00:13:26,360
+fact, I bet the date stamps will be, I bet this date stamp is going to be, what is it? Um, when
+
+145
+00:13:26,360 --> 00:13:30,600
+was this date stamp. I'm really curious to see when the date stamp of this is. I wish I could
+
+146
+00:13:30,600 --> 00:13:36,920
+see. I can't see it. So this is me porting all of Skillstack into this house that Doris found
+
+147
+00:13:36,920 --> 00:13:42,940
+in like four days. It was a total miracle that she found it in Davidson. And we rented a U-Haul
+
+148
+00:13:42,940 --> 00:13:49,300
+and we moved our entire house, Doris and I, both, you know, in our 50s. She wasn't quite in her 50s
+
+149
+00:13:49,300 --> 00:13:55,420
+yet. We moved our entire house and our entire business, networking and everything in one week
+
+150
+00:13:55,420 --> 00:14:01,660
+over july 4th and i was up until four i was also teaching camps during the day so we were moving
+
+151
+00:14:01,660 --> 00:14:07,580
+at night and we moved until 4 a.m i remember i was just so exhausted and and you can tell i kind
+
+152
+00:14:07,580 --> 00:14:13,140
+of tell if there's any pictures of me here uh and so we continue we were able to successfully run
+
+153
+00:14:13,140 --> 00:14:20,320
+the game camps we had the lightsaber camp uh here even though it was supposed to be there and
+
+154
+00:14:20,320 --> 00:14:25,960
+there's actually video of lightsaber camp the year before that's much more fun than this uh if you go
+
+155
+00:14:25,960 --> 00:14:31,980
+back and if you go back far enough you can go see the um the lightsaber camp um where you know
+
+156
+00:14:31,980 --> 00:14:36,500
+they're they're this we had outdoors in the background but we still held all our camps and
+
+157
+00:14:36,500 --> 00:14:41,560
+everything and people still came um there's actually a picture of us trying to have a
+
+158
+00:14:41,560 --> 00:14:46,720
+networking camp in the middle of i mean this is this is what they made us do they made us they
+
+159
+00:14:46,720 --> 00:14:53,340
+made us bring in they forced us to bring this is i just i can't even look at this it just makes me
+
+160
+00:14:53,340 --> 00:14:58,000
+so sick those that's where our customers were supposed to come and so we had to bring all of
+
+161
+00:14:58,000 --> 00:15:03,580
+our plants in into the house and that's all the t-shirts and everything and that was like on the
+
+162
+00:15:03,580 --> 00:15:08,000
+like the three days and then after those days were over they didn't that stuff was still there and
+
+163
+00:15:08,000 --> 00:15:11,560
+we were still supposed to have camp and they didn't they didn't clear it out or anything so
+
+164
+00:15:11,560 --> 00:15:15,800
+i was pissed and obviously that probably came across and then we ended up getting canceled i
+
+165
+00:15:15,800 --> 00:15:19,940
+canceled all the activities. And every time I canceled a day of work, I didn't get any money
+
+166
+00:15:19,940 --> 00:15:25,140
+at all. So I couldn't pay my rent. I couldn't pay for food. I did. I paid everything. I never
+
+167
+00:15:25,140 --> 00:15:28,280
+missed a payment. In fact, at the time, I never even missed a payment to my ex-wife,
+
+168
+00:15:28,280 --> 00:15:37,360
+which was a lot. And I pulled that off anyway. So where was I going with this? So then we moved
+
+169
+00:15:37,360 --> 00:15:44,480
+and there's a Raspberry Pi camp that we had. So we did a Raspberry Pi camp. He did that himself,
+
+170
+00:15:44,580 --> 00:15:52,220
+by the way, this exercise was just to get one set of LEDs working. And he took it upon himself to
+
+171
+00:15:52,220 --> 00:15:56,260
+see how many lights he could get on there. And he took everybody else's lights and he made this work
+
+172
+00:15:56,260 --> 00:16:01,600
+on his own. He's a brilliant little autodidact. And I am just so happy to have been a part of
+
+173
+00:16:01,600 --> 00:16:08,300
+that whole thing. It was just so cool. And so then, you know, COVID hits, right? So we get in
+
+174
+00:16:08,300 --> 00:16:14,360
+the apartment, we're in the apartment for a year. It's really hard to meet our minimums because now
+
+175
+00:16:14,360 --> 00:16:19,940
+people are driving up to our driveway. In fact, the Google, the Google, the Google maps thing
+
+176
+00:16:19,940 --> 00:16:25,300
+still has one of my customers out in the driveway, walking in one at a time. And I could only take
+
+177
+00:16:25,300 --> 00:16:29,420
+three or four people at a time. And then eventually I had to take it down to one person at a time.
+
+178
+00:16:29,420 --> 00:16:34,820
+And all along that way, um, I had to let go of people and our income was going down and it was
+
+179
+00:16:34,820 --> 00:16:40,440
+just, and then COVID hit on top of all of that. Uh, and I kept it during going through COVID,
+
+180
+00:16:40,680 --> 00:16:45,220
+but during COVID, we started to do everything remotely. I was already doing stuff remotely
+
+181
+00:16:45,220 --> 00:16:49,100
+because of the situation before COVID hit. So thank God I was ready for that. And I was doing
+
+182
+00:16:49,100 --> 00:16:54,200
+online mentoring one-on-one. So this question that came about, that reminds me, the question is,
+
+183
+00:16:54,200 --> 00:16:59,060
+do you still do one-on-one mentoring? And in order to answer that question, believe it or not,
+
+184
+00:16:59,060 --> 00:17:05,000
+I have to tell you this story because this is where we are now. So back then, it was like,
+
+185
+00:17:05,000 --> 00:17:11,520
+always had one to three. So it was me and three others, or it was a TA and three elders. We never
+
+186
+00:17:11,520 --> 00:17:16,740
+had more than that to deal with because we found out that the dynamic for learning, if you have
+
+187
+00:17:16,740 --> 00:17:21,740
+more than three, it gets kind of messy. And even with three, by the way, three is better than two
+
+188
+00:17:21,740 --> 00:17:26,120
+because if you have two, it's a competition. If you have three, it's not really a competition.
+
+189
+00:17:26,120 --> 00:17:30,760
+It still is, but it's kind of a group, right? If you have two people and they're friends,
+
+190
+00:17:30,760 --> 00:17:36,060
+It's a competition. I actually had one kid introduce another kid to skill stack. The other
+
+191
+00:17:36,060 --> 00:17:40,280
+kid was better. That kid had been here for four years. Notice the other kid was better while we
+
+192
+00:17:40,280 --> 00:17:44,320
+were teaching him one on two and he dropped out because he was sick and tired of being second
+
+193
+00:17:44,320 --> 00:17:48,980
+fiddle to this kid he got, which was really sad. And when that happened, when that happened, I was
+
+194
+00:17:48,980 --> 00:17:53,920
+like, no, we're done. We're doing one-on-one. That's it. And we went to one-on-one. We didn't
+
+195
+00:17:53,920 --> 00:17:58,600
+have to change the rates, but I had to work a lot more. I mean, I was working, you know, 50, 60,
+
+196
+00:17:58,600 --> 00:18:05,480
+70 hours a week every week uh including no no no weekends no nothing uh and and i was at that
+
+197
+00:18:05,480 --> 00:18:08,840
+point we were doing a little bit of it in person and then we went with masks on and then we went
+
+198
+00:18:08,840 --> 00:18:13,160
+fully remote and then i was able to just deal with people that was when i found out that one
+
+199
+00:18:13,160 --> 00:18:19,380
+of the best students um a girl who lives an hour away who'd been coming for five years and i didn't
+
+200
+00:18:19,380 --> 00:18:24,540
+know she lived that far away and she was actually happy because she could now remote do her thing
+
+201
+00:18:24,540 --> 00:18:31,920
+from um i want to say not hickory um what's the other place up there it's up by morganton and
+
+202
+00:18:31,920 --> 00:18:38,360
+asheville that's how far away every week she drove 45 minutes to come to skill stack and i was like
+
+203
+00:18:38,360 --> 00:18:43,780
+damn and she was so good she's got she won all kinds of awards and she was leading the computer
+
+204
+00:18:43,780 --> 00:18:50,420
+science courses up in her area and everything and and she was oh god she was just amazing and
+
+205
+00:18:50,420 --> 00:18:55,480
+i'm just remembering all these individuals that were part of my life for so long and they're still
+
+206
+00:18:55,480 --> 00:19:01,660
+part of my life a lot of them so anyway they they were doing all these things and um then i had to
+
+207
+00:19:01,660 --> 00:19:06,420
+do the online thing and coveted hit and then as luck would have it this this particular apartment
+
+208
+00:19:06,420 --> 00:19:10,280
+one day i was sitting at that table and all of a sudden i was like why are my feet wet during a
+
+209
+00:19:10,280 --> 00:19:16,440
+rainstorm and the bottom the floor was covered in a quarter inch of water and i was looking around
+
+210
+00:19:16,440 --> 00:19:21,080
+to see if I was going to get electrocuted and it turned out that this house was at the bottom of a
+
+211
+00:19:21,080 --> 00:19:26,300
+wash and so it was getting water all over in it and seriously I'm so glad these things are
+
+212
+00:19:26,300 --> 00:19:30,060
+elevated right here because there was like water all over everywhere and I was like oh my god it's
+
+213
+00:19:30,060 --> 00:19:33,980
+stuff's gonna get ruined we had the plugs on the ground and stuff and after that and we talked to
+
+214
+00:19:33,980 --> 00:19:38,080
+the landlord and landlord's like um I'll do see what I can get to and they like a month they did
+
+215
+00:19:38,080 --> 00:19:45,020
+it took him a month to do anything and so my wife spent four thousand dollars and put in a drainage
+
+216
+00:19:45,020 --> 00:19:54,300
+system of her own and refurbished the entire uh yard of this place which and it got it to be this
+
+217
+00:19:54,300 --> 00:19:58,300
+beautiful thing that had the proper water management and everything and the people could
+
+218
+00:19:58,300 --> 00:20:01,660
+drive in and out and drop their kids off and everything and we were doing fine we were doing
+
+219
+00:20:01,660 --> 00:20:08,940
+good and around that time i got offered a job for a quarter million dollars a year uh to work as a
+
+220
+00:20:08,940 --> 00:20:14,300
+consultant for a company and the vice president of a company offered me that job directly because it
+
+221
+00:20:14,300 --> 00:20:19,260
+it was a mother of one of the people that i was mentoring and i seriously i almost took it
+
+222
+00:20:19,260 --> 00:20:26,780
+i almost took it um uh no i no i didn't go the the covet thing was a little bit later
+
+223
+00:20:26,780 --> 00:20:37,060
+and um so uh so yeah i i we i remember sitting outside on the patio that my wife had made it was
+
+224
+00:20:37,060 --> 00:20:40,900
+so beautiful it was we had butter we had butterflies in fact we had butterflies flying
+
+225
+00:20:40,900 --> 00:20:46,820
+around everywhere she had made this amazing butterfly garden out of our of our house and
+
+226
+00:20:46,820 --> 00:20:50,560
+i wish i had a picture of it in fact when they when they eventually rented it out and sold it
+
+227
+00:20:50,560 --> 00:20:55,680
+it said beautiful butterfly garden i'm like yeah because we made it i mean we built the whole thing
+
+228
+00:20:55,680 --> 00:20:59,380
+they didn't spend a dime on that we even had to buy our own refrigerator which we ended up leaving
+
+229
+00:20:59,380 --> 00:21:06,280
+there it's because the story gets worse right so at the at the i didn't take the job because i got
+
+230
+00:21:06,280 --> 00:21:13,520
+offered actually two jobs while i was there uh the leader of of of a huge uh talent uh tech talent
+
+231
+00:21:13,520 --> 00:21:19,820
+uh company that's probably too much of a clue they offered me a job to to create all of their
+
+232
+00:21:19,820 --> 00:21:25,480
+curriculum uh and they told me point blank i met with their cto i met with the their executive and
+
+233
+00:21:25,480 --> 00:21:30,040
+their ceo who is absolutely phenomenal by the way i i would have really loved working with those
+
+234
+00:21:30,040 --> 00:21:34,700
+people they were very very good people and they're very very wealthy um they are running a
+
+235
+00:21:34,700 --> 00:21:40,040
+multinational educational training business for technology and and they contacted me directly
+
+236
+00:21:40,040 --> 00:21:45,820
+and they they said we want you to come teach this and I got contacted by three private schools
+
+237
+00:21:45,820 --> 00:21:50,480
+uh I actually took one of the jobs at Woodlawn and I started teaching at the private school on
+
+238
+00:21:50,480 --> 00:21:56,280
+the side as well to kind of supplement the money um and but I but when I but the tech talent south
+
+239
+00:21:56,280 --> 00:22:01,260
+whoops I'm not supposed to say the name uh when when they offered me the job I asked them point
+
+240
+00:22:01,260 --> 00:22:06,040
+blank I said we want you to be in charge of our curriculum and to make it and guide it and everything
+
+241
+00:22:06,040 --> 00:22:10,760
+and develop new curriculum and they said and I quote I asked them point blank on the phone after
+
+242
+00:22:10,760 --> 00:22:15,280
+we had this great interview I said am I going to be able to share this anywhere else besides here
+
+243
+00:22:15,280 --> 00:22:22,060
+and they said oh no this will all be proprietary and you can tell what I did there right so I mean
+
+244
+00:22:22,060 --> 00:22:28,060
+I could have made triple what I'm making now which is good if I had actually taken that on it would
+
+245
+00:22:28,060 --> 00:22:32,760
+have been one of the highest people in that organization. Not to mention the fact that I
+
+246
+00:22:32,760 --> 00:22:38,240
+could have made, you know, I could have made a quarter to and up, you know, you know, north of
+
+247
+00:22:38,240 --> 00:22:43,500
+$250,000 a year working for this vice president who specifically wrote it in email. I still have
+
+248
+00:22:43,500 --> 00:22:49,660
+the email. She wrote me the amount and everything. And on the spot, she's like, come be a consultant
+
+249
+00:22:49,660 --> 00:22:54,220
+for us. We have customers all over. We have a big French contingency. We want you to come do the
+
+250
+00:22:54,220 --> 00:22:58,860
+training and and run the consulting and by the way she would sit she would sit with she'd make
+
+251
+00:22:58,860 --> 00:23:05,340
+sure her kid was last and she would sit with me after the the session was over for about 30 minutes
+
+252
+00:23:05,340 --> 00:23:10,500
+and i really liked her and she was a good contact to get into what was going on in technology and
+
+253
+00:23:10,500 --> 00:23:16,580
+stuff but she never heard of kit lab and she was about to pitch uh cicd to this big organization
+
+254
+00:23:16,580 --> 00:23:22,440
+she never even heard of it uh so she would sit there and she would just tap me for for knowledge
+
+255
+00:23:22,440 --> 00:23:25,320
+all the time because i was still interested in the stuff i just had to learn on my own time
+
+256
+00:23:25,320 --> 00:23:29,680
+and so i would sit there and i would talk to her and i would i would give her a bunch of stuff and
+
+257
+00:23:29,680 --> 00:23:33,340
+she would tell me stuff that some of which i repeated on twitch streams that's a probably
+
+258
+00:23:33,340 --> 00:23:37,480
+shouldn't have she would tell me stuff behind the scenes that was going on in some of these
+
+259
+00:23:37,480 --> 00:23:42,340
+big companies and i was like oh my god and it was amazing it was a really great relationship i
+
+260
+00:23:42,340 --> 00:23:47,300
+really appreciated it um around that time by the way doris was still there and she was there was
+
+261
+00:23:47,300 --> 00:23:52,100
+always somebody in the room or next to the room because obviously i can't have women uh students
+
+262
+00:23:52,100 --> 00:23:57,360
+in a one-on-one environment without we had a we had a a carpet partition to the kitchen room it's
+
+263
+00:23:57,360 --> 00:24:02,540
+right to the left there and and uh doris or otto were all was always in the next room over we never
+
+264
+00:24:02,540 --> 00:24:08,240
+you know we never violated anything with that um but but and doris was was doing she was teaching
+
+265
+00:24:08,240 --> 00:24:12,780
+yoga she had been trained in yoga and she was teaching it uh pretty religiously uh that's when
+
+266
+00:24:12,780 --> 00:24:17,160
+she actually met katie our best friends now and she met a bunch of other people she also um
+
+267
+00:24:17,160 --> 00:24:22,020
+was doing a lot of art and she was doing art in the room next to us uh right now she had a whole
+
+268
+00:24:22,020 --> 00:24:28,680
+art studio in that other room and that's that was what kicked off her art um career and then um it
+
+269
+00:24:28,680 --> 00:24:34,860
+was um shortly after the next big event that that she actually got accepted to the mccall center and
+
+270
+00:24:34,860 --> 00:24:41,920
+started her residency there so we got kicked out of this building uh this during covid i'm not even
+
+271
+00:24:41,920 --> 00:24:49,100
+kidding. During COVID, while we were struggling and we had taken over this house, put four grand
+
+272
+00:24:49,100 --> 00:24:53,160
+into it. Doris had all of her art up on the walls. You can go look at her Instagram and see
+
+273
+00:24:53,160 --> 00:24:59,140
+everything. We had totally, totally invested in this because the person who, who, who gave us
+
+274
+00:24:59,140 --> 00:25:03,520
+this place to rent said, Oh yeah, we want to support you. We love you. We're so glad you're
+
+275
+00:25:03,520 --> 00:25:10,960
+here in Davidson. It was all a lie. It was all a lie. And when COVID hit, um, and I, the person
+
+276
+00:25:10,960 --> 00:25:14,960
+who was the intermediary the woman in which with whom we'd been communicating with the owner
+
+277
+00:25:14,960 --> 00:25:21,260
+almost was in tears when she told us she said i'm sorry we have to call you have to be out in a month
+
+278
+00:25:21,260 --> 00:25:27,320
+again and we're like what the hell covid is going on we we can't move what's
+
+279
+00:25:27,320 --> 00:25:31,920
+what why why do we have to move she goes the owner wants to liquidate the asset
+
+280
+00:25:31,920 --> 00:25:36,640
+and we're like endorse and i were like because we like the woman who represented him we're like
+
+281
+00:25:36,640 --> 00:25:42,500
+what the hell? We've just invested our own money. We've bought our own fridge here. We love this
+
+282
+00:25:42,500 --> 00:25:46,960
+place. We're totally settled. That was when I started streaming. All the videos with me with
+
+283
+00:25:46,960 --> 00:25:52,340
+an orange face are me streaming from that place. And we thought we'd finally hit our stride. And
+
+284
+00:25:52,340 --> 00:25:58,460
+they said, no, I'm sorry. You need to be out in a month. And she was nearly in tears because she's
+
+285
+00:25:58,460 --> 00:26:04,080
+the one who had been promising this. And she goes, I know he doesn't like it. He's sad too, but he
+
+286
+00:26:04,080 --> 00:26:08,880
+just has to do it and he's being forced to do it. So we had during the middle of COVID, we had to
+
+287
+00:26:08,880 --> 00:26:15,360
+find another apartment to have this whole thing. This is my only income, by the way, not just my
+
+288
+00:26:15,360 --> 00:26:20,920
+only income. This was our family's only income. And so now we were totally told you've got to go
+
+289
+00:26:20,920 --> 00:26:25,640
+work someplace else. We've got to go find a place. And Doris pulled another miracle out of the hat.
+
+290
+00:26:25,640 --> 00:26:31,040
+She's found every place we've ever been. And she found our current place, this beautiful abode
+
+291
+00:26:31,040 --> 00:26:38,000
+with the stucco ceilings the molds the complete frozen pipes flooding on christmas eve
+
+292
+00:26:38,000 --> 00:26:43,840
+the dog shit outside that never gets picked up the stoners the people who stole my bike
+
+293
+00:26:43,840 --> 00:26:50,520
+the met lab two floors up she found this place on it on the last second in the last minute
+
+294
+00:26:50,520 --> 00:26:57,000
+she found this place and we were able to move and once again late at night practically over a
+
+295
+00:26:57,000 --> 00:27:04,840
+weekend. We moved everything out of this place, abandoned the butterfly garden and moved into
+
+296
+00:27:04,840 --> 00:27:10,700
+this apartment as a, just to get through COVID. And at that, that was really the last straw.
+
+297
+00:27:10,700 --> 00:27:15,340
+When that happened, I was like, I felt defeated. I felt like there would never be a skill stack
+
+298
+00:27:15,340 --> 00:27:20,880
+again. It was over. Um, that, and I, I'm going to have a hard time talking about this because
+
+299
+00:27:20,880 --> 00:27:26,760
+I felt like that was it. And I gave in, I was like, we didn't have any insurance. People were
+
+300
+00:27:26,760 --> 00:27:33,580
+getting COVID all around us. My wife is a, is a cancer survivor. Um, there was just, it was the
+
+301
+00:27:33,580 --> 00:27:38,120
+middle of all of that. And, and I was streaming during all of that. And I did try to stream some
+
+302
+00:27:38,120 --> 00:27:43,200
+of the mentorships. I find it tried to do some of them live. Um, I couldn't do anything in person,
+
+303
+00:27:43,200 --> 00:27:47,780
+obviously, uh, especially now because it was in a Parma complex, it was completely forbidden.
+
+304
+00:27:47,780 --> 00:27:53,740
+So I tried my hardest to keep doing online mentoring and that worked for a while. Um,
+
+305
+00:27:54,020 --> 00:27:57,120
+But it took an extremely large amount of time.
+
+306
+00:27:57,120 --> 00:28:00,360
+I couldn't maintain the load of people that I needed to pay my rent.
+
+307
+00:28:00,360 --> 00:28:03,440
+No matter how cheap this place is, I couldn't maintain that.
+
+308
+00:28:03,440 --> 00:28:08,940
+I had accrued some business debt based on handshake promises with my landlord.
+
+309
+00:28:08,940 --> 00:28:11,960
+All those gaming computers you saw, they're right there.
+
+310
+00:28:11,960 --> 00:28:12,940
+You know why?
+
+311
+00:28:12,940 --> 00:28:15,340
+Because he told me I was going to have that place.
+
+312
+00:28:15,500 --> 00:28:23,400
+So I invested $25,000 in hardware upgrades to make this place even better based on a
+
+313
+00:28:23,400 --> 00:28:25,900
+handshake with the landlord to kick me out of the first place.
+
+314
+00:28:25,900 --> 00:28:31,320
+And I also bought $3,000 worth of t-shirts, which I then donated.
+
+315
+00:28:31,320 --> 00:28:36,040
+They're gone now because I invested in the company to grow the company based on that
+
+316
+00:28:36,040 --> 00:28:36,380
+agreement.
+
+317
+00:28:36,380 --> 00:28:38,100
+And then he kicked us out.
+
+318
+00:28:38,100 --> 00:28:40,080
+And then we had the two things.
+
+319
+00:28:40,080 --> 00:28:45,320
+And then I have all of this hardware and debt left over from this business that was producing
+
+320
+00:28:45,320 --> 00:28:51,480
+value. We were a sustainable, profitable business, but life happened and then COVID happened. And
+
+321
+00:28:51,480 --> 00:28:57,540
+I was not, I was not able to get any help from anything because if I took even two seconds out
+
+322
+00:28:57,540 --> 00:29:03,020
+to go apply for aid for whatever, it was just going to take away from my ability to make money
+
+323
+00:29:03,020 --> 00:29:07,340
+every day. So this is the thing you don't tell about entrepreneurs is you don't have time. You
+
+324
+00:29:07,340 --> 00:29:10,860
+don't have time to screw around with everything when you're literally cleaning the toilets and
+
+325
+00:29:10,860 --> 00:29:14,400
+setting up the networking and writing the curriculum and doing it all. And you don't
+
+326
+00:29:14,400 --> 00:29:18,540
+have the money to hire a bunch of people and you don't have a bunch of seed capital. If I had had
+
+327
+00:29:18,540 --> 00:29:23,920
+4 million in seed capital, you'd probably be seeing me instead of code ninjas all over America.
+
+328
+00:29:23,920 --> 00:29:28,440
+But I didn't want to go to seed capital. I didn't want to bow down to that because I knew
+
+329
+00:29:28,440 --> 00:29:33,100
+that it was going to be franchised. It was going to be McLearning and I didn't want to have that.
+
+330
+00:29:33,100 --> 00:29:37,460
+I didn't want that. So I actually considered franchising for a long time and I thought better
+
+331
+00:29:37,460 --> 00:29:42,640
+to put that money in helping other people mentor and finding people that want to build their own
+
+332
+00:29:42,640 --> 00:29:46,500
+mentorship communities and teaching them and letting them go out and do that, that's the right
+
+333
+00:29:46,500 --> 00:29:50,660
+thing to do because that would be promoting more of the Boy Scout original dream that I had of
+
+334
+00:29:50,660 --> 00:29:57,880
+teaching, you know, gamified learning, which is what it always was. And I just wanted to help
+
+335
+00:29:57,880 --> 00:30:01,040
+other people do that. Maybe they'd be willing to pay for it. Turns out they don't give a shit.
+
+336
+00:30:01,040 --> 00:30:10,640
+Seriously, I actually approached several very good academics and educators that were making
+
+337
+00:30:10,640 --> 00:30:16,180
+under 30 grand a year under 40 30 grand a year and i would guess and i approached them and i said
+
+338
+00:30:16,180 --> 00:30:22,800
+how would you feel about if if i were to start a company uh that focused on training people about
+
+339
+00:30:22,800 --> 00:30:27,020
+how to build their own mentorship businesses and you know what they said oh hell no i'm not doing
+
+340
+00:30:27,020 --> 00:30:32,000
+that no way way too much risk i'm not doing that they didn't they didn't want to do it they didn't
+
+341
+00:30:32,000 --> 00:30:36,760
+want to do what i had done and i was like well okay i don't have insurance and i had to bounce
+
+342
+00:30:36,760 --> 00:30:41,180
+around three times and now i have 25k of debt and i had to think about it for a while and i'm like
+
+343
+00:30:41,180 --> 00:30:48,100
+you know what they're right starting starting your own mentorship company without having another job
+
+344
+00:30:48,100 --> 00:30:54,040
+that you know checks all the boxes in no more american capitalism is a bad idea because you
+
+345
+00:30:54,040 --> 00:30:59,780
+can't fall back to insurance from a big cushy company you can't fall back to those perks you
+
+346
+00:30:59,780 --> 00:31:07,180
+don't have dental. You don't have any of that. All you have is you versus the system. And I tell you
+
+347
+00:31:07,180 --> 00:31:14,040
+what, that system doesn't give a shit about small entrepreneurs and educators at all. The only way
+
+348
+00:31:14,040 --> 00:31:20,040
+you can operate in America or anywhere, frankly, is to take advantage of that system and then do it
+
+349
+00:31:20,040 --> 00:31:26,460
+on the side until you get big enough to be able to do it on your own. The only other way to do that
+
+350
+00:31:26,460 --> 00:31:30,800
+is to bow down and do the vulture capital
+
+351
+00:31:30,800 --> 00:31:32,800
+in which case they own you
+
+352
+00:31:32,800 --> 00:31:34,100
+and they own what you produce
+
+353
+00:31:34,100 --> 00:31:36,260
+and they don't care about the learning.
+
+354
+00:31:36,260 --> 00:31:37,540
+They wanna see whether they're gonna get
+
+355
+00:31:37,540 --> 00:31:38,740
+a return on investment.
+
+356
+00:31:38,740 --> 00:31:40,480
+That's not learning, right?
+
+357
+00:31:40,480 --> 00:31:43,300
+Or they're gonna take over what you have to teach
+
+358
+00:31:43,300 --> 00:31:44,020
+and they're gonna say,
+
+359
+00:31:44,020 --> 00:31:46,660
+oh, we're gonna sell our proprietary
+
+360
+00:31:46,660 --> 00:31:50,960
+RWX Rob developed skillset content to everybody
+
+361
+00:31:50,960 --> 00:31:52,340
+and nobody else can have it
+
+362
+00:31:52,340 --> 00:31:53,900
+because you can't make money
+
+363
+00:31:53,900 --> 00:31:55,680
+unless you have exclusivity and stuff like that.
+
+364
+00:31:55,720 --> 00:32:01,860
+it wasn't built in me i didn't do it so now i'm in a shitty apartment with stucco ceilings that i
+
+365
+00:32:01,860 --> 00:32:07,020
+am grateful for i am grateful for you know why because i'm here i am streaming to you i am in
+
+366
+00:32:07,020 --> 00:32:12,620
+nearly my underwear the same uniform every day i am healthy i have this really awesome bike that
+
+367
+00:32:12,620 --> 00:32:17,060
+i'm going to go ride later i have a wife who's kicking ass right now taking names in the art
+
+368
+00:32:17,060 --> 00:32:25,660
+community and we have skill stack but skill stack has now taken the form of a website and a boost
+
+369
+00:32:25,660 --> 00:32:31,980
+that's two hours on Saturdays why did I tell you all of this because I can't I tried I announced
+
+370
+00:32:31,980 --> 00:32:38,900
+I announced um I think probably four months ago I announced that I was going to start taking on
+
+371
+00:32:38,900 --> 00:32:46,020
+new uh potential applications for mentorships and I have I thank you very much for the submissions I
+
+372
+00:32:46,020 --> 00:32:51,640
+have more than a dozen submissions to do personal personalized one-on-one mentoring
+
+373
+00:32:51,640 --> 00:32:58,960
+and uh before i did this version of the boost um i was looking for ways to supplement our income
+
+374
+00:32:58,960 --> 00:33:05,600
+uh since then my wife got a job so she's making really great money for this company uh and so we
+
+375
+00:33:05,600 --> 00:33:11,720
+don't need the money as much uh number two i mean we do need it but not nearly as much um i also got
+
+376
+00:33:11,720 --> 00:33:18,660
+a raise uh i got a merit raise at the current job i'm on so i'm making even more money and um so i
+
+377
+00:33:18,660 --> 00:33:24,140
+don't i didn't i don't need to do the one-on-one mentorship as much uh as i needed to before it was
+
+378
+00:33:24,140 --> 00:33:29,420
+going to be a supplemental form of income because the boost the streaming is not i i make i don't
+
+379
+00:33:29,420 --> 00:33:35,440
+mind telling you on a good month i make 350 from twitch uh through streaming it and that's it
+
+380
+00:33:35,440 --> 00:33:40,400
+you know a big-ass streamer who does and i've never gotten partner every time i've applied
+
+381
+00:33:40,400 --> 00:33:44,480
+because i never go over 75 regular viewers because i stream for 10 fucking hours a day
+
+382
+00:33:44,480 --> 00:33:50,000
+and having over 100 viewers for 10 hours a day ain't happening, but I do have a community of
+
+383
+00:33:50,000 --> 00:33:56,500
+very close friends that I know by name, and that's what I want, so that's why I do it this way.
+
+384
+00:33:56,500 --> 00:34:04,580
+Is that going to be profitable? Probably not, but it pays the bills. As to the personal one-on-one
+
+385
+00:34:04,580 --> 00:34:13,440
+mentoring, I don't need to do that anymore, and I was considering it, but when I take on somebody
+
+386
+00:34:13,440 --> 00:34:20,080
+to mentor it's like taking on a pod one learner in jedi i commit to them for life if they if they
+
+387
+00:34:20,080 --> 00:34:27,460
+commit to me i commit to them and i want to be there for them all the time constantly and so i
+
+388
+00:34:27,460 --> 00:34:33,500
+am very very picky uh about picking people for one-on-one mentoring even and i was only going
+
+389
+00:34:33,500 --> 00:34:39,300
+to take on three people uh at the time because that that would be at least three dedicated hours
+
+390
+00:34:39,300 --> 00:34:45,140
+a week no matter what uh of mentoring for the foreseeable future uh and that would be the only
+
+391
+00:34:45,140 --> 00:34:49,620
+people right and i always have gonna really i learned the hard way to really vet people before
+
+392
+00:34:49,620 --> 00:34:55,940
+i let them into my mentor community because because i just was done uh i've had so many
+
+393
+00:34:55,940 --> 00:34:59,780
+stories i don't want to go negative but the stories i've had of people it's usually the
+
+394
+00:34:59,780 --> 00:35:05,220
+parents actually it's not even the person it's usually the parents um i i i won't get into the
+
+395
+00:35:05,220 --> 00:35:09,820
+the stories. I, I, the, the parents are the problem. 90% of the time, the parents are the
+
+396
+00:35:09,820 --> 00:35:16,640
+problem. Um, I have, I did mentor people through, uh, Twitch live for a while. Many of these people
+
+397
+00:35:16,640 --> 00:35:21,840
+I actually met on Twitch last time I did this. Um, I had built a lot of good friendships there
+
+398
+00:35:21,840 --> 00:35:27,900
+and we got started doing some good things, but, um, I don't feel like the value of the mentoring,
+
+399
+00:35:27,900 --> 00:35:34,780
+uh, one-on-one mentoring is as high unless it's actually in person. For example, I can't help you
+
+400
+00:35:34,780 --> 00:35:40,180
+deal with hardware. Um, I can't, you know, I can't, I just, there's just something about not
+
+401
+00:35:40,180 --> 00:35:45,700
+being in the presence of another person, uh, a physical presence, frankly, that, that makes
+
+402
+00:35:45,700 --> 00:35:52,220
+mentoring hard. Um, and I, I'm a big fan of in-person mentoring when it comes to the one-on-one
+
+403
+00:35:52,220 --> 00:35:57,000
+kind of thing. Um, in particular, just, just for example, just making a USB stick and showing
+
+404
+00:35:57,000 --> 00:36:01,560
+people how to do that, right. Adapting to their style. When I do the beginner boost, the biggest
+
+405
+00:36:01,560 --> 00:36:09,280
+challenge I have for this is that I have to genericize the approach to the, you know, this,
+
+406
+00:36:09,280 --> 00:36:13,380
+I don't like the term, the lowest common denominator, right? I've got to find what is
+
+407
+00:36:13,380 --> 00:36:18,340
+going to appeal to the most people. It's going to be understandable to the most amount of people
+
+408
+00:36:18,340 --> 00:36:24,540
+rather than catering that approach in a one-on-one style. When I was doing one-on-one mentoring,
+
+409
+00:36:24,540 --> 00:36:29,680
+I could go to a person who I knew was capable, like somebody who was like a math whiz,
+
+410
+00:36:30,040 --> 00:36:33,960
+I could use references to algebra and stuff like that while teaching functioning.
+
+411
+00:36:33,960 --> 00:36:36,860
+Somebody else who didn't have it, somebody else who didn't even know how to type,
+
+412
+00:36:36,860 --> 00:36:39,940
+I could focus on their specific needs one-on-one.
+
+413
+00:36:39,940 --> 00:36:47,220
+I still, to this day, believe that the best possible learning is one-on-one guru to apprentice mentoring.
+
+414
+00:36:47,220 --> 00:36:54,080
+And I think it can be done at scale, provided you do it right and you find your right balances for resources and stuff.
+
+415
+00:36:54,560 --> 00:37:06,460
+So as much as I believe in it and want to do it, number one, I'm not really in a position to do it one-on-one because I want to do it in person and we're still in this apartment.
+
+416
+00:37:06,460 --> 00:37:11,060
+If we move into a townhome or if we move into something, I may actually rent a space.
+
+417
+00:37:11,060 --> 00:37:12,160
+I've talked about doing this.
+
+418
+00:37:12,160 --> 00:37:22,840
+I don't know if we're going to do it, but our money is getting to the place where we might be able to actually rent a space in downtown Davidson or something.
+
+419
+00:37:23,540 --> 00:37:29,460
+And in which case, this first time we were talking about actually having retreats where we would sponsor around Christmas time.
+
+420
+00:37:29,460 --> 00:37:32,640
+We would fly everybody in and then they would have a coding retreat.
+
+421
+00:37:32,640 --> 00:37:37,460
+They would have a tech retreat and they can get really immersive, kind of like yoga training.
+
+422
+00:37:37,460 --> 00:37:40,020
+And then we would go about it and have fun.
+
+423
+00:37:40,020 --> 00:37:43,460
+And I'm a big fan of retreat, learning retreats.
+
+424
+00:37:43,460 --> 00:37:50,240
+And that would be a way to do the one-on-one mentoring in a more intense way, as opposed to taking on somebody that you meet with once a week.
+
+425
+00:37:50,900 --> 00:37:55,680
+meeting once a week with somebody that you mentor is the ideal way because then that person can do
+
+426
+00:37:55,680 --> 00:37:59,020
+their learning during the week and they can just save up all their questions for you for that for
+
+427
+00:37:59,020 --> 00:38:05,080
+that one hour session but then you really really have to block out that time every week and
+
+428
+00:38:05,080 --> 00:38:09,300
+otherwise they're going to be lost and I would take holidays and stuff and sometimes we go two
+
+429
+00:38:09,300 --> 00:38:14,740
+weeks without seeing each other so those are all the reasons that I am sort of reconsidering
+
+430
+00:38:14,740 --> 00:38:20,920
+offering one-on-one mentoring uh until i can do it right we still have some some some settling to
+
+431
+00:38:20,920 --> 00:38:26,320
+do i'll say we need to get into a house we don't know when that'll be um and we're just we're okay
+
+432
+00:38:26,320 --> 00:38:32,260
+being here frankly until then um and so that just means i'm going to do the best possible thing that
+
+433
+00:38:32,260 --> 00:38:37,880
+i can do to help people learn on their own uh and be available to ask questions not for me but of
+
+434
+00:38:37,880 --> 00:38:42,440
+other people i can't answer every question obviously i've got on average you know 50 to 100
+
+435
+00:38:42,440 --> 00:38:47,760
+people in the chat i can't answer everybody's question all the time um and you know but i can
+
+436
+00:38:47,760 --> 00:38:52,160
+come close to answering them the way i would for everybody and then in organizing that content so
+
+437
+00:38:52,160 --> 00:39:00,160
+the bottom line is rather than spending time uh on on one-on-one mentoring that hour we'll say
+
+438
+00:39:00,160 --> 00:39:09,000
+uh that hour is better spent uh on investing in creating learning resources uh that i can really
+
+439
+00:39:09,000 --> 00:39:14,840
+get behind and support, uh, and videos and stuff like that so that people, other people can go to
+
+440
+00:39:14,840 --> 00:39:21,500
+it. So the masses can go to that particular piece, uh, of, of education and, and getting better at
+
+441
+00:39:21,500 --> 00:39:25,600
+organizing that content. And over the years, the boost has gotten better. Skillstack has always
+
+442
+00:39:25,600 --> 00:39:30,860
+been pretty loose. It's been kind of a general direction because it's been one-on-one, uh, and
+
+443
+00:39:30,860 --> 00:39:34,580
+people want to learn different things on a given day. And when you're teaching them one-on-one,
+
+444
+00:39:34,580 --> 00:39:37,740
+you can't do that. You don't have to follow a curriculum. You don't have to have a syllabus.
+
+445
+00:39:37,740 --> 00:39:40,900
+You have to have a general idea about what they want to learn.
+
+446
+00:39:40,900 --> 00:39:44,560
+But by doing it that way, the person doing the learning is in charge.
+
+447
+00:39:44,560 --> 00:39:49,360
+And that is the difference between traditional education and mentoring like this and the
+
+448
+00:39:49,360 --> 00:39:50,520
+Boy Scout program, frankly.
+
+449
+00:39:50,520 --> 00:39:52,840
+The Boy Scout is in charge.
+
+450
+00:39:52,840 --> 00:39:55,140
+I know, I'm sorry, you don't like the Scouts, fine.
+
+451
+00:39:55,140 --> 00:39:58,960
+But in the Scouting program, the Scout is in charge of the learning.
+
+452
+00:39:58,960 --> 00:40:06,820
+Not the Scoutmaster, not the parents, as much as they would like to think they are, not
+
+453
+00:40:06,820 --> 00:40:12,280
+the not the merit badge counselor the scout the person the person doing the learning is in charge
+
+454
+00:40:12,280 --> 00:40:16,340
+and when the person doing the learning is in charge it's really hard to have a curriculum
+
+455
+00:40:16,340 --> 00:40:21,400
+right because they can do whatever they want if if and the thing is so great about it is that if
+
+456
+00:40:21,400 --> 00:40:26,400
+you encourage other people to learn that way they they let's say they don't want to learn about
+
+457
+00:40:26,400 --> 00:40:31,680
+for loops this week that's what's on the syllabus so we have to learn it maybe don't give a shit
+
+458
+00:40:31,680 --> 00:40:36,180
+about it maybe they want to maybe they want to learn how to hack with net map with with nmap for
+
+459
+00:40:36,180 --> 00:40:43,120
+today. So you take a break from the other thing and you allow them to do the, you know, ADHD kind
+
+460
+00:40:43,120 --> 00:40:47,420
+of thing, learning. And by the way, that's how your brain works. How many times have you been
+
+461
+00:40:47,420 --> 00:40:51,400
+browsing the internet and found yourselves down some rabbit hole because you were learning
+
+462
+00:40:51,400 --> 00:40:55,440
+something by just following all the clicks? You didn't follow some organized curriculum.
+
+463
+00:40:55,440 --> 00:41:01,160
+You let your brain work the way human brains work, which is organically. Learning is an organic
+
+464
+00:41:01,160 --> 00:41:08,020
+process it's not clean it's not organized it's not formalized syllabuses are counterintuitive
+
+465
+00:41:08,020 --> 00:41:13,960
+because that's not what we want to do we want to just be free to learn whatever we want to
+
+466
+00:41:13,960 --> 00:41:18,100
+whenever we want to but we do want to be able to come back and say okay did i get everything
+
+467
+00:41:18,100 --> 00:41:22,920
+did i learn everything in order did i miss something and people that freeform learn like
+
+468
+00:41:22,920 --> 00:41:28,620
+that and god knows i do we miss shit all the time right because it wasn't down this methodical i have
+
+469
+00:41:28,620 --> 00:41:33,840
+to learn this and this and this and this right so the perfect form of learning is to is to empower
+
+470
+00:41:33,840 --> 00:41:40,120
+free form learning but to supplement it with a guide and that is exactly what the boy scout merit
+
+471
+00:41:40,120 --> 00:41:45,340
+badge program does that it gives them free form learning and it gives them a guide and it says
+
+472
+00:41:45,340 --> 00:41:48,480
+okay you have to do at least one of these things okay you have to do these things so they can do
+
+473
+00:41:48,480 --> 00:41:51,480
+their free form thing they can go all the way around they can do whatever they can knock out
+
+474
+00:41:51,480 --> 00:41:54,780
+the requirements in any order they want to but then they have to come back to those requirements
+
+475
+00:41:54,780 --> 00:41:57,580
+and say, okay, I'm not going to go, oh, I missed this.
+
+476
+00:41:57,580 --> 00:41:58,560
+Oh, I got one other thing here.
+
+477
+00:41:58,560 --> 00:42:01,340
+And then they go to their mentor and their mentor is like, okay, what thing did you work
+
+478
+00:42:01,340 --> 00:42:01,760
+on this week?
+
+479
+00:42:01,760 --> 00:42:04,080
+The mentor does not care what they chose.
+
+480
+00:42:04,080 --> 00:42:06,640
+It doesn't care whether they did the assignment for this week.
+
+481
+00:42:06,640 --> 00:42:08,500
+They come and they say, what did you do?
+
+482
+00:42:08,500 --> 00:42:10,020
+Talk to me about what you did.
+
+483
+00:42:10,020 --> 00:42:11,580
+What do you have left of your requirements?
+
+484
+00:42:11,580 --> 00:42:13,820
+Oh, you might want to think about this when you're looking at this.
+
+485
+00:42:13,820 --> 00:42:15,060
+That is true learning.
+
+486
+00:42:15,060 --> 00:42:20,060
+The Boy Scouts of America, despite everything else that has ever been said about them, have
+
+487
+00:42:20,060 --> 00:42:27,320
+discovered the perfect way to organize learning for freeform autodidactic learners. And that is
+
+488
+00:42:27,320 --> 00:42:33,360
+what I want to enable in the world. That's what I want to make. And that is messy. And so people
+
+489
+00:42:33,360 --> 00:42:37,900
+who come from the college or informal academia, they see my freeform thing. So you don't even
+
+490
+00:42:37,900 --> 00:42:41,680
+have a curriculum. What the hell? You don't have an outline. Where's your website? Why can't I
+
+491
+00:42:41,680 --> 00:42:47,020
+follow you on Udemy? Because that's not what I want. I don't want people to just get in line and
+
+492
+00:42:47,020 --> 00:42:52,660
+learn it with the rest of the lemmings i want them to take control of their learning and i want them
+
+493
+00:42:52,660 --> 00:43:00,340
+to learn what feels right to them in the moment and and that that is not done in a very formalized
+
+494
+00:43:00,340 --> 00:43:07,480
+way just not so if i can come up with a way of creating and i the ocms is the open credential
+
+495
+00:43:07,480 --> 00:43:12,540
+merit system that is the system that i have been working on on the side uh that keeps getting put
+
+496
+00:43:12,540 --> 00:43:19,500
+off is my way to attempt to create that that merit badge booklet if you will for a specific
+
+497
+00:43:19,500 --> 00:43:26,380
+set of tasks that are relevant to technology and if i don't take on a one-on-one person to mentor
+
+498
+00:43:26,380 --> 00:43:31,660
+i can spend time on that back when i did a lot of service and i and i volunteered for the for the
+
+499
+00:43:31,660 --> 00:43:38,220
+mooresville christian mission i went to a big international regional um uh service conference
+
+500
+00:43:38,220 --> 00:43:44,260
+in downtown charlotte which was um which was specifically about how to help become a better
+
+501
+00:43:44,260 --> 00:43:47,980
+person at providing service and at the time i thought i might want to start a non-profit to do
+
+502
+00:43:47,980 --> 00:43:53,120
+service and i worked a lot a lot of times at the soup kitchen and i went to singles meetups to help
+
+503
+00:43:53,120 --> 00:43:59,140
+people and actually run nerf gun wars with the orphanages and stuff like that uh i actually met
+
+504
+00:43:59,140 --> 00:44:04,440
+a girlfriend of mine doing that she's military she was a gunner this is a really fun story on
+
+505
+00:44:04,440 --> 00:44:09,660
+the side, by the way. She wanted to be a part of the Nerf gun thing. And yeah, we ended up hooking
+
+506
+00:44:09,660 --> 00:44:15,840
+up. But it was a great story. I'll tell you that story another day. But anyway, while I was at this
+
+507
+00:44:15,840 --> 00:44:23,080
+conference for service, I was sitting in a room and I'll never forget it because there was all
+
+508
+00:44:23,080 --> 00:44:29,100
+these amazing people, young and old, sitting there, all dedicated to getting better at alleviating
+
+509
+00:44:29,100 --> 00:44:34,140
+suffering and providing service to the community. And we were just there for free. It was 100%
+
+510
+00:44:34,140 --> 00:44:38,460
+free. We were all trying to be better. And the person in front of the room said, okay, I want
+
+511
+00:44:38,460 --> 00:44:42,900
+all of you, all of you here that are sitting here today, I'm going to tell you something that I
+
+512
+00:44:42,900 --> 00:44:49,360
+wouldn't tell other people. And I was like, what? And she goes, I want you to stop going to the
+
+513
+00:44:49,360 --> 00:44:55,860
+soup kitchens. I want you to stop providing the services. I want you to stop organizing shelves.
+
+514
+00:44:55,860 --> 00:45:01,440
+And we were like, what the hell? And because that's obviously, she goes, if you are sitting
+
+515
+00:45:01,440 --> 00:45:07,580
+here today, that means you are motivated enough to help organize those activities for others who
+
+516
+00:45:07,580 --> 00:45:15,240
+don't know how to do it. And this woman said to us, she said, we don't need more people to sit on
+
+517
+00:45:15,240 --> 00:45:22,540
+the soup kitchen line. We need more people to organize the soup kitchen lines. And that just
+
+518
+00:45:22,540 --> 00:45:31,720
+burned through me like nothing it just burned through me i was like oh my god and that that
+
+519
+00:45:31,720 --> 00:45:35,760
+happened that you know that dream that's kind of happened in the interim right i know i had that
+
+520
+00:45:35,760 --> 00:45:40,440
+told you the campfire story so that was during my divorce time and that was way before i met doris
+
+521
+00:45:40,440 --> 00:45:45,900
+but i remember hearing that and i took it to heart i was like if you want to help the world if you
+
+522
+00:45:45,900 --> 00:45:51,560
+want to change the world yeah you can sweep i mean like the the the like the russian uh babushki
+
+523
+00:45:51,560 --> 00:45:56,340
+that i used to see they're out there sweeping the street you know contributing to the society making
+
+524
+00:45:56,340 --> 00:46:01,700
+a better place i i can i don't know how many times i saw an elderly russian woman sweeping
+
+525
+00:46:01,700 --> 00:46:06,980
+the fucking street just for no reason they're just like out there because they wanted to do
+
+526
+00:46:06,980 --> 00:46:13,640
+their part right well what's more valuable sweeping the street or organizing you know
+
+527
+00:46:13,640 --> 00:46:19,520
+cleanliness and pollution we need more organizers we need people who can do the organizing
+
+528
+00:46:19,520 --> 00:46:21,580
+who can take on those extra things
+
+529
+00:46:21,580 --> 00:46:23,820
+and can help educate the other people to do those things.
+
+530
+00:46:23,820 --> 00:46:26,340
+And that's where I want to spend my time.
+
+531
+00:46:26,340 --> 00:46:29,120
+That's why I wanted to start a mentorship training program
+
+532
+00:46:29,120 --> 00:46:30,580
+where I could maybe help other mentors
+
+533
+00:46:30,580 --> 00:46:33,240
+become tech merit badge counselors, if you will.
+
+534
+00:46:33,240 --> 00:46:36,440
+And I tried it, and it didn't work.
+
+535
+00:46:36,440 --> 00:46:37,580
+It didn't work.
+
+536
+00:46:37,580 --> 00:46:40,660
+Some place along there, I met LTN Bob,
+
+537
+00:46:40,660 --> 00:46:41,980
+who may or may not be here.
+
+538
+00:46:41,980 --> 00:46:43,960
+He's actually one of the best educators I've ever met,
+
+539
+00:46:43,960 --> 00:46:45,640
+one of the purest souls I've ever known,
+
+540
+00:46:45,640 --> 00:46:49,340
+an absolute Christ follower in every degree,
+
+541
+00:46:49,520 --> 00:47:03,620
+And I mean, I'm not particularly, you know, I'm a Christ follower. I don't consider myself Christian, but along those lines, you know, this is somebody that we've paired with this kind of dream of being able to do it.
+
+542
+00:47:03,620 --> 00:47:22,240
+So teaching somebody one-on-one is never going to be as effective as organizing content and perhaps helping other people to teach themselves and to a lesser degree, helping other mentors become courageous enough to do it so that they can help other people learn.
+
+543
+00:47:22,240 --> 00:47:24,620
+And that means promoting discussions in the Discord.
+
+544
+00:47:24,620 --> 00:47:26,600
+That means promoting other people.
+
+545
+00:47:26,600 --> 00:47:31,040
+In fact, since I started doing this, I've had more than one person come up to me.
+
+546
+00:47:31,040 --> 00:47:32,340
+I challenged them to it.
+
+547
+00:47:32,340 --> 00:47:36,040
+I said, I challenge you to take on at least one person to mentor and regularly in our
+
+548
+00:47:36,040 --> 00:47:41,160
+Twitch stream, people will come in and they'll report about their cousin or their nephew
+
+549
+00:47:41,160 --> 00:47:46,460
+or their, you know, their niece or, or, or their spouse or anybody else that they are
+
+550
+00:47:46,460 --> 00:47:48,680
+taking on to mentor who asked them for help.
+
+551
+00:47:48,680 --> 00:47:54,440
+And so they are taking it on and they're feeling the call, frankly, to help other people learn
+
+552
+00:47:54,440 --> 00:47:54,960
+what they know.
+
+553
+00:47:54,960 --> 00:47:57,200
+Now, usually that's not going to be your kids.
+
+554
+00:47:57,200 --> 00:48:00,740
+All of my children hate programming.
+
+555
+00:48:02,340 --> 00:48:09,480
+none of them want to do it they don't want to do linux they don't want to do electronics
+
+556
+00:48:09,480 --> 00:48:15,860
+my my second oldest my second in fact my oldest while he was in college this is a funny story
+
+557
+00:48:15,860 --> 00:48:22,640
+my my my oldest while he was in college my oldest while he was in college and he had
+
+558
+00:48:22,640 --> 00:48:28,940
+he he actually called me because he was struggling with his my ex-wife to learn and he called me
+
+559
+00:48:28,940 --> 00:48:31,760
+Because he was having trouble learning how to code in C.
+
+560
+00:48:31,760 --> 00:48:35,560
+And he calls me up and I'm talking through him everything, right?
+
+561
+00:48:35,560 --> 00:48:36,560
+And I was talking through the thing.
+
+562
+00:48:36,560 --> 00:48:39,020
+And I was saying, okay, well, now you do this and this and this.
+
+563
+00:48:39,020 --> 00:48:40,340
+And he goes, wait a second, you know Linux?
+
+564
+00:48:40,340 --> 00:48:45,560
+He actually said that to me.
+
+565
+00:48:45,560 --> 00:48:50,320
+He's a freshman in college struggling with the terminal to program C in college.
+
+566
+00:48:50,320 --> 00:48:54,140
+And he says in that moment, you know Linux, dad?
+
+567
+00:48:54,140 --> 00:48:57,500
+I was like, yeah.
+
+568
+00:48:57,880 --> 00:48:59,540
+It's like, I've been doing it forever.
+
+569
+00:48:59,540 --> 00:49:01,400
+He had no idea.
+
+570
+00:49:01,400 --> 00:49:04,480
+And all of a sudden, he really appreciated it because he was failing his C class.
+
+571
+00:49:04,480 --> 00:49:07,680
+And my ex-wife was like, you need to help him.
+
+572
+00:49:07,680 --> 00:49:08,460
+He's failing C.
+
+573
+00:49:08,460 --> 00:49:09,520
+And I'm like, what?
+
+574
+00:49:09,520 --> 00:49:12,340
+I'm like, I can't have a child fail a C class?
+
+575
+00:49:12,340 --> 00:49:13,260
+Oh, my God.
+
+576
+00:49:13,260 --> 00:49:14,060
+They don't even know Linux.
+
+577
+00:49:14,060 --> 00:49:16,660
+He's like, I mean, his C code was so bad, man.
+
+578
+00:49:16,660 --> 00:49:22,360
+I mean, he had been cutting and pasting stuff out of a book and trying to post it there
+
+579
+00:49:22,360 --> 00:49:24,760
+and get it to work and just trying different combinations.
+
+580
+00:49:24,760 --> 00:49:27,380
+I think he had no structure to his learning.
+
+581
+00:49:27,760 --> 00:49:32,160
+was a brilliant kid this is my oldest he's autistic i don't have any contact with him haven't for more
+
+582
+00:49:32,160 --> 00:49:37,920
+than a decade but he at the time you know he we used to take his homework away from him to punish
+
+583
+00:49:37,920 --> 00:49:42,080
+him that's how good he was a straight a student but he was a straight a student in the academic
+
+584
+00:49:42,080 --> 00:49:46,800
+sense so was my ex-wife by the way straight a's and everything always including the c that she
+
+585
+00:49:46,800 --> 00:49:50,960
+got in spanish until she went and literally cried to her spanish professor and got an a
+
+586
+00:49:50,960 --> 00:49:57,040
+when she came back and she was all happy after that yeah be careful who you marry um so you know
+
+587
+00:49:57,040 --> 00:50:03,360
+i there was a lot of good things that happened uh at skill stack that taught me that the best use
+
+588
+00:50:03,360 --> 00:50:10,640
+of my time is to help others use their time effectively um and as some yes one-on-one is
+
+589
+00:50:10,640 --> 00:50:17,600
+powerful um if i were to take on one-on-one mentors i would only take on three and that
+
+590
+00:50:17,600 --> 00:50:24,520
+would be so that i could help um remember how to help other people take on one or two or three
+
+591
+00:50:24,520 --> 00:50:30,300
+people to mentor and then i would recommend that people not exceed that right even one person is a
+
+592
+00:50:30,300 --> 00:50:35,820
+lot taking on one person and dedicating yourself to them to helping them learn uh and and by the
+
+593
+00:50:35,820 --> 00:50:39,420
+way they should pay you for that and and if you think you're going to get free instruction from
+
+594
+00:50:39,420 --> 00:50:45,220
+your friend who knows tech don't you dare you make sure to not to respect that that time their
+
+595
+00:50:45,220 --> 00:50:50,460
+time and you say, look, I would love to pay you, you know, whatever, you know, 20, 30 bucks is for
+
+596
+00:50:50,460 --> 00:50:55,660
+an hour of your time every month, just so you can help me out. Right. And you approach them and see
+
+597
+00:50:55,660 --> 00:51:01,200
+if you can get them to do it. And if I can get more of these people to accept that it's kind of
+
+598
+00:51:01,200 --> 00:51:05,720
+hard being a mentor, going to somebody and saying, Hey, you want me to mentor you? You know, that's
+
+599
+00:51:05,720 --> 00:51:11,100
+not how it works, right? It usually is someone expresses interest and then you've, you've got it
+
+600
+00:51:11,100 --> 00:51:15,060
+in your head that you, you possibly can do it. And they're like, well, you know, I can help you out.
+
+601
+00:51:15,220 --> 00:51:19,520
+and then figure something out and like really you do that okay that's the best mentorship
+
+602
+00:51:19,520 --> 00:51:24,900
+because you already know each other you can communicate uh you can deal with each other's
+
+603
+00:51:24,900 --> 00:51:30,080
+style so if you call each other a moron to your face uh if that's your style you're okay uh you're
+
+604
+00:51:30,080 --> 00:51:35,300
+okay with it and you can find a good mentor for you and and i am definitely not the right mentor
+
+605
+00:51:35,300 --> 00:51:39,640
+for everybody and i've been the first person to say that there's been a lot of other people who
+
+606
+00:51:39,640 --> 00:51:45,020
+have said that for me that don't don't my god i hope don't ever go to that man for your mentors
+
+607
+00:51:45,020 --> 00:51:47,600
+anything that they learn you is going to make you a horrible
+
+608
+00:51:47,600 --> 00:51:49,500
+person and you're going to end up going to hell
+
+609
+00:51:49,500 --> 00:51:49,820
+and shit
+
+610
+00:51:49,820 --> 00:51:53,520
+I'm not your mentor go someplace else
+
+611
+00:51:53,520 --> 00:51:54,040
+I don't care
+
+612
+00:51:54,040 --> 00:51:57,580
+I'll sweep your leg when we have
+
+613
+00:51:57,580 --> 00:51:58,680
+a martial arts battle though
+
+614
+00:51:58,680 --> 00:52:01,860
+yeah you can go be a Cobra Kai
+
+615
+00:52:01,860 --> 00:52:03,280
+go be a Cobra Kai
+
+616
+00:52:03,280 --> 00:52:05,600
+you go be a Cobra Kai I'm going to make
+
+617
+00:52:05,600 --> 00:52:06,880
+one karate kid
+
+618
+00:52:06,880 --> 00:52:11,700
+bury him finish him
+
+619
+00:52:11,700 --> 00:52:19,700
+i'd rather make one karate kid than a whole clan of cobra kai
+
+620
+00:52:19,700 --> 00:52:23,100
+and get money for it
+
+621
+00:52:23,100 --> 00:52:31,400
+that's just me wax on wax off baby that's what i want so it's a good deal i would mentor people
+
+622
+00:52:31,400 --> 00:52:36,580
+for that i know that's what i'm trying to tell you i'm trying to tell you if you want to be a
+
+623
+00:52:36,580 --> 00:52:42,180
+mentor think about it you the only thing you need to know to know how to mentor is you need to be
+
+624
+00:52:42,180 --> 00:52:47,180
+able to communicate to that person that means if you're autistic and that person's autistic and you
+
+625
+00:52:47,180 --> 00:52:52,240
+have the same communication style you're good you don't have to be a communicator you don't have to
+
+626
+00:52:52,240 --> 00:52:57,100
+be a public speaker you don't have to be like people you just have to be able to take one of
+
+627
+00:52:57,100 --> 00:53:03,840
+the best mentorships i ever had was with an artist who was terrified of human beings and when i was a
+
+628
+00:53:03,840 --> 00:53:09,100
+very young kid my parents saw that i unfortunately i have no drawing ability and i discovered that in
+
+629
+00:53:09,100 --> 00:53:16,620
+that mentorship um i i'm more of a drafter and a logo guy but he he sat down with me next to me
+
+630
+00:53:16,620 --> 00:53:22,960
+like literally next to me and helped me learn how to draw and stuff meanwhile lyle bettis was his
+
+631
+00:53:22,960 --> 00:53:28,700
+name he was a big he was a big painter in the time and so i mean i've been i've been the beneficiary
+
+632
+00:53:28,700 --> 00:53:30,880
+of apprentice style educations forever.
+
+633
+00:53:30,880 --> 00:53:32,740
+Including my parents.
+
+634
+00:53:32,740 --> 00:53:34,200
+I'm estranged from them for now
+
+635
+00:53:34,200 --> 00:53:35,540
+and they want to be friends as I don't.
+
+636
+00:53:35,540 --> 00:53:40,440
+But they did provide a bunch of opportunities
+
+637
+00:53:40,440 --> 00:53:41,240
+for learning growing up.
+
+638
+00:53:41,240 --> 00:53:43,300
+So do that for other people
+
+639
+00:53:43,300 --> 00:53:47,640
+and help them learn to learn for themselves.
+
+640
+00:53:47,640 --> 00:53:49,180
+That's the goal.
+
+641
+00:53:49,180 --> 00:53:52,340
+The goal is not to kick them out of the way
+
+642
+00:53:52,340 --> 00:53:53,500
+and type the answer for them,
+
+643
+00:53:53,500 --> 00:53:55,920
+which I always have to teach the TAs not to do.
+
+644
+00:53:55,920 --> 00:53:57,980
+TAs, when you know something,
+
+645
+00:53:58,180 --> 00:54:03,060
+natural tendency is to flex about how much you know even if you think you're helping the person
+
+646
+00:54:03,060 --> 00:54:09,940
+right i had to see these tas right here this this this picture right here that kid's a ta uh he was
+
+647
+00:54:09,940 --> 00:54:16,500
+a ta he was a ta in fact i think one of these kids is in the stream right now i don't say if you are
+
+648
+00:54:16,500 --> 00:54:23,220
+don't talk to yourself um but when they were when they were tas i had to teach him i had to teach
+
+649
+00:54:23,220 --> 00:54:26,740
+him every one of them i had to say when you're helping they would help somebody i would watch
+
+650
+00:54:26,740 --> 00:54:31,700
+them and monitor them helping somebody and somebody would be struggling and they would like scoot the
+
+651
+00:54:31,700 --> 00:54:36,980
+keyboard away from the kid and start typing for them i was like that's not teaching them that is
+
+652
+00:54:36,980 --> 00:54:42,020
+not mentoring but why do they want to do it that was that's not that hard here you go and they
+
+653
+00:54:42,020 --> 00:54:46,420
+forgot really fast how hard it was when they were learning it you had to remind them you guys can
+
+654
+00:54:46,420 --> 00:54:50,980
+remember you didn't know how to do this i said you are not allowed to touch the keyboard you are not
+
+655
+00:54:50,980 --> 00:54:56,500
+allowed to touch the keyboard if you can't explain to them how to do it then you're not ready to be a
+
+656
+00:54:56,500 --> 00:55:02,960
+TA but if you are if you are able to explain to them what to do and why then that's all you need
+
+657
+00:55:02,960 --> 00:55:11,080
+you don't need a degree you don't need a teaching certificate you can just go do it by the way they
+
+658
+00:55:11,080 --> 00:55:15,860
+learned electronics in the lightsaber camp because they made their own circuit we also made this
+
+659
+00:55:15,860 --> 00:55:22,280
+circuit in minecraft redstone so that they knew what was going on we didn't just put together a
+
+660
+00:55:22,280 --> 00:55:27,340
+lightsaber we learned basic electronics they all made their own and we did it in redstone it was
+
+661
+00:55:27,340 --> 00:55:33,160
+really fun um so that is how you can do about mentoring everybody can do it everybody can be
+
+662
+00:55:33,160 --> 00:55:37,520
+a mentor everybody can be a mentor you can go do it and that's the takeaway so i am not going to
+
+663
+00:55:37,520 --> 00:55:43,300
+take on um any individual people yet as i said i don't want to do it until it's a really firm
+
+664
+00:55:43,300 --> 00:55:48,560
+commitment i know you didn't plan on an hour-long video or two hours or whatever this is but i know
+
+665
+00:55:48,560 --> 00:55:52,220
+you weren't planning on that. I'm sorry, but it's why I recorded it because I don't want to go
+
+666
+00:55:52,220 --> 00:55:57,620
+through this story every time. It seems like a lot to say just to say, no, I don't take on privates
+
+667
+00:55:57,620 --> 00:56:04,000
+anymore. But when I say that, it's not because I don't believe in private mentorship. It's because
+
+668
+00:56:04,000 --> 00:56:10,020
+I believe more in enabling other people to do the same thing. So if that is you,
+
+669
+00:56:10,020 --> 00:56:13,940
+that describes you, please let me know. If you're one of the people who has diligently
+
+670
+00:56:13,940 --> 00:56:19,680
+written your application uh you know there's still hope uh i may actually eventually do that
+
+671
+00:56:19,680 --> 00:56:24,400
+but every time i have to make a decision between whether i want to spend an hour training somebody
+
+672
+00:56:24,400 --> 00:56:30,120
+else or i can spend that hour writing a tutorial or some software to help people learn or keep
+
+673
+00:56:30,120 --> 00:56:37,420
+track of their knowledge like zettelkasten uh you know um i or you know on my own health or
+
+674
+00:56:37,420 --> 00:56:42,980
+whatever i i never i never come around to to wanting to give that that time to the mentorship
+
+675
+00:56:42,980 --> 00:56:56,160
+And I imagine there's other people out there that that that that fits with some of you, however, probably most of you, not everybody listening to me right now is is is streaming for 10 hours a day and creating a beginner boost on the side.
+
+676
+00:56:56,160 --> 00:56:59,800
+Right. I mean, that that burns up a lot of my free time, pretty much all my free time.
+
+677
+00:56:59,800 --> 00:57:04,620
+So if that's not you. Right. So how can you help?
+
+678
+00:57:04,620 --> 00:57:12,960
+At least at least five people from the stream have started streaming since I since they saw me and they directly said I started streaming because Mr.
+
+679
+00:57:12,960 --> 00:57:17,000
+Rob challenged me to start streaming and they have started streaming and they have started helping
+
+680
+00:57:17,000 --> 00:57:23,460
+other people and Tannis I kind of get embarrassed because every time I raid him he has this kind of
+
+681
+00:57:23,460 --> 00:57:30,780
+prepared dialogue to talk about how he's still streaming because I encouraged him to do it and I
+
+682
+00:57:30,780 --> 00:57:36,760
+love that he gives me credit for that but you know he's the one doing it and so if give back
+
+683
+00:57:36,760 --> 00:57:41,740
+you can give back if you know you can share and that can be through twitch that can be through
+
+684
+00:57:41,740 --> 00:57:46,680
+one-on-one. That can be through writing a tutorial. It can be making Udemy that you make
+
+685
+00:57:46,680 --> 00:57:51,900
+money on. It can be whatever, however you want to do it. But I challenge you to do it. I challenge
+
+686
+00:57:51,900 --> 00:57:57,520
+you to try it. And, um, if you don't know how to do it, you know, and I still suck at it. I mean,
+
+687
+00:57:57,520 --> 00:58:01,920
+I'm, I'm, if I write one of the many books I want to write, I'm still taking so long to write
+
+688
+00:58:01,920 --> 00:58:07,500
+everything. I want to write a book about this. I want to write a book about the journey of helping
+
+689
+00:58:07,500 --> 00:58:13,900
+other people mentor uh about how skill set came to be what i learned along the way how you can help
+
+690
+00:58:13,900 --> 00:58:22,020
+people learn how you can fight against the tide of status quo bullshit traditional education that
+
+691
+00:58:22,020 --> 00:58:28,480
+doesn't work it's been proven to not work over and over and over again and we still do it and
+
+692
+00:58:28,480 --> 00:58:33,560
+the only way we're going to win is if we take up arms against it and arms in this case are
+
+693
+00:58:33,560 --> 00:58:40,360
+modern social media, the sharing economy, YouTube, Twitch, you know, our personal friendships,
+
+694
+00:58:40,360 --> 00:58:47,140
+that's the way we're going to force traditional education to reform or supplement it in a way
+
+695
+00:58:47,140 --> 00:58:52,220
+that allows people to succeed in addition to the stuff that they're going to learn through
+
+696
+00:58:52,220 --> 00:58:58,020
+traditional education, which, and I quote Sir Ken Robinson, beats the creativity out of people when
+
+697
+00:58:58,020 --> 00:59:04,100
+they're young. Um, so there you go. That's my spill on, on skill stack. This is a very long
+
+698
+00:59:04,100 --> 00:59:09,180
+video. If you waited till the end, thank you very much. Uh, this is not me fishing for support.
+
+699
+00:59:09,180 --> 00:59:14,040
+All right. I appreciate your likes, your subscribes. I particularly appreciate your
+
+700
+00:59:14,040 --> 00:59:18,380
+GitHub contributions, uh, because you get credit for them too. It shows up on your little thing
+
+701
+00:59:18,380 --> 00:59:22,640
+that you, you, you sponsor open source. So I really, that's my favorite way to get contributions
+
+702
+00:59:22,640 --> 00:59:24,500
+because you get something out of it
+
+703
+00:59:24,500 --> 00:59:28,900
+besides just the nice feeling of giving money.
+
+704
+00:59:28,900 --> 00:59:32,340
+And frankly, that's the only method
+
+705
+00:59:32,340 --> 00:59:33,220
+of supporting me currently
+
+706
+00:59:33,220 --> 00:59:35,000
+other than taking it on
+
+707
+00:59:35,000 --> 00:59:36,880
+and maybe letting me know
+
+708
+00:59:36,880 --> 00:59:38,620
+when you start your own mentorship for somebody.
+
+709
+00:59:38,620 --> 00:59:39,880
+I'd really love to know that
+
+710
+00:59:39,880 --> 00:59:42,700
+because that's worth more of the money to me.
+
+711
+00:59:42,700 --> 00:59:43,920
+Bye.
+

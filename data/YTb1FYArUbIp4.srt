@@ -1,0 +1,64 @@
+1
+00:00:00,000 --> 00:00:05,640
+oh my gosh i was so wrong is this one of those things i could have just looked up
+
+2
+00:00:05,640 --> 00:00:14,160
+maybe i don't know but i don't care because i found it and now my wonderful bonsai project
+
+3
+00:00:14,160 --> 00:00:24,320
+can be used by everyone z shell and bash users alike i'm sorry fish and powershell we haven't
+
+4
+00:00:24,320 --> 00:00:29,900
+got you yet we'll get you check this out check this out my friends this is an official project
+
+5
+00:00:29,900 --> 00:00:36,540
+project before we found this we actually chai one of our community members actually found
+
+6
+00:00:36,540 --> 00:00:42,200
+recreated the exact same script which already existed in the zshell project so under the
+
+7
+00:00:42,200 --> 00:00:48,360
+github.com zshell-user slash zsh here you'll see a directory called completion and there is this
+
+8
+00:00:48,360 --> 00:00:55,900
+really amazing script called bash comp init and if you run this if you put this in your zshell
+
+9
+00:00:55,900 --> 00:00:59,740
+which you know i don't know how to do because i don't use these shall i use bash guess what
+
+10
+00:00:59,740 --> 00:01:06,580
+you can use bash completion so you can use complete dash c foo foo and you can actually
+
+11
+00:01:06,580 --> 00:01:12,140
+let the programs do their own completion not only that but if you want to use bash completion
+
+12
+00:01:12,140 --> 00:01:15,760
+in other ways so say you're having like cobra completion or something like that
+
+13
+00:01:15,760 --> 00:01:21,840
+you can use it you can use bash completion 100 in z shell and there's going to be at least one
+
+14
+00:01:21,840 --> 00:01:27,680
+comment from someone and i will upvote you and pin you if you say so here's like yeah no duh dummy
+
+15
+00:01:27,680 --> 00:01:32,640
+well don't say dummy but you know but if you don't know about this go use this right now this makes
+
+16
+00:01:32,640 --> 00:01:42,320
+me very happy this means there's nothing about bonsai that can't be used by the two most biggest shells
+

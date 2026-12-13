@@ -1,0 +1,136 @@
+1
+00:00:00,000 --> 00:00:07,360
+um so it's going to be go is in that space uh so it's it it's it's yeah it's blocking pipes
+
+2
+00:00:07,360 --> 00:00:13,440
+that's lazy sync that's true it is true it does it it if you get all the way down to the to the
+
+3
+00:00:13,440 --> 00:00:17,760
+actually rob pike wrote a whole thing about that acerbic um rob park rob pike did a whole
+
+4
+00:00:17,760 --> 00:00:24,800
+presentation about why having um uh basically the thing that people bag on python all the time for
+
+5
+00:00:24,800 --> 00:00:33,420
+What is it called? The GIL? The global lock? Yeah, the global lock. So Go has the equivalent
+
+6
+00:00:33,420 --> 00:00:41,520
+of a GIL in it, and Pyke makes a huge video series on, or at least one video, on why that
+
+7
+00:00:41,520 --> 00:00:49,340
+makes sense for a large, for Go and for languages like Python, stuff like that. Rust, of course,
+
+8
+00:00:49,340 --> 00:00:53,660
+doesn't have anything like that. Can't do threads. Python GIL can't do threads. But you know what?
+
+9
+00:00:53,660 --> 00:00:57,200
+Go does have something equivalent to the GIL
+
+10
+00:00:57,200 --> 00:01:00,900
+because you cannot have pipe concurrency and Go routines.
+
+11
+00:01:00,900 --> 00:01:03,040
+You cannot do Go routines without a GIL of some kind.
+
+12
+00:01:03,040 --> 00:01:06,860
+And I don't understand the low-level technicalities of it,
+
+13
+00:01:06,860 --> 00:01:08,600
+but he basically is saying,
+
+14
+00:01:08,600 --> 00:01:11,160
+he's not saying Python's great for having a GIL.
+
+15
+00:01:11,160 --> 00:01:13,100
+He's like saying people who are slamming on,
+
+16
+00:01:13,100 --> 00:01:19,160
+you know, a complete blocking low-level semaphore
+
+17
+00:01:19,160 --> 00:01:20,560
+don't know what they're talking about.
+
+18
+00:01:20,560 --> 00:01:23,000
+And I agree because I don't know what I'm talking about
+
+19
+00:01:23,000 --> 00:01:23,820
+when it comes to that stuff.
+
+20
+00:01:23,820 --> 00:01:25,480
+That's like really low-level stuff.
+
+21
+00:01:25,480 --> 00:01:27,580
+But I will say that if you're going to do threads,
+
+22
+00:01:27,580 --> 00:01:29,240
+see the thing with Rust and C and all that,
+
+23
+00:01:29,240 --> 00:01:32,120
+if you do C, you control your own threading.
+
+24
+00:01:32,120 --> 00:01:34,880
+That means you have to make one of your own, right?
+
+25
+00:01:34,880 --> 00:01:39,480
+So yeah, as everyone said about Java, right?
+
+26
+00:01:39,480 --> 00:01:43,160
+But Amnesty, the final language is better design than Python.
+
+27
+00:01:43,160 --> 00:01:45,180
+I disagree to no end with that statement.
+
+28
+00:01:45,180 --> 00:01:48,220
+I don't know where that would come from,
+
+29
+00:01:48,220 --> 00:01:49,740
+but I know a lot of people have that opinion.
+
+30
+00:01:50,240 --> 00:01:55,840
+understand i coded in python for more than 10 years including including two years writing
+
+31
+00:01:55,840 --> 00:02:01,760
+automations for for ibm across multiple systems and python with its decorators and its fabric
+
+32
+00:02:01,760 --> 00:02:07,760
+interface was fantastic for that i assume i think it's all capistrama now uh but after having taught
+
+33
+00:02:07,760 --> 00:02:11,120
+it to beginners and stuff um and watching the bigotry that comes out of that because they
+
+34
+00:02:11,120 --> 00:02:16,000
+won't learn any other language except python is as completely and totally made me do an about face on
+

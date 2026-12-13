@@ -1,0 +1,4396 @@
+1
+00:00:00,000 --> 00:00:06,140
+I had never seen this, the Unix operating system. God bless the YouTube.
+
+2
+00:00:06,140 --> 00:00:15,980
+I love calling it that. This is the greatest video of all time.
+
+3
+00:00:15,980 --> 00:00:21,800
+That is not hyperbole at all.
+
+4
+00:00:24,680 --> 00:00:35,120
+and and thanks to the wonder of the internet we're able to see watch the
+
+5
+00:00:35,120 --> 00:00:38,960
+pauses as he reads the teleprompter big team of people working in close
+
+6
+00:00:38,960 --> 00:00:44,740
+coordination listen most of the time this works surprisingly well but it does
+
+7
+00:00:44,740 --> 00:00:51,640
+have its problems and large projects tend to get done poorly they take a long
+
+8
+00:00:51,640 --> 00:01:02,040
+time they consume an astonishing amount of money so everybody in the computing
+
+9
+00:01:02,040 --> 00:01:13,080
+business is constantly searching for ways ways like it he's talking like a
+
+10
+00:01:13,080 --> 00:01:18,280
+1970s vt100 terminal over a modem solutions we try even more ambitious
+
+11
+00:01:18,280 --> 00:01:24,240
+objectives but there are some things that can be done to make life easier for everybody on a large
+
+12
+00:01:24,240 --> 00:01:32,440
+programming project a good programming environment helps a lot and in the next few minutes we're
+
+13
+00:01:32,440 --> 00:01:36,100
+going to show you some of the properties of the unix operating system we're going to show you some
+
+14
+00:01:36,100 --> 00:01:43,860
+of the properties of the unix operating system in bell labs as in many industries almost everyone
+
+15
+00:01:43,860 --> 00:01:50,500
+has some kind of involvement with software okay john producing software and that is their job
+
+16
+00:01:50,500 --> 00:01:56,340
+or they are look at those case statements where or they use those bash positive case statements
+
+17
+00:01:56,340 --> 00:02:00,900
+about 50 of the people are actually producing software and everyone else has some kind of
+
+18
+00:02:00,900 --> 00:02:06,820
+involvement with it in fact that's one of our worst problems today there is a crying need for
+
+19
+00:02:06,820 --> 00:02:12,980
+useful software to do effective jobs we just do not have enough people to write all that software
+
+20
+00:02:13,860 --> 00:02:18,320
+Keeping large amounts of software working and keeping it working. But you know, it's crazy
+
+21
+00:02:18,320 --> 00:02:26,620
+What's crazy is how much how much one seat of Unix cost like $300 or something
+
+22
+00:02:26,620 --> 00:02:30,860
+You may have to fix it because it breaks
+
+23
+00:02:30,860 --> 00:02:36,480
+I just love I love these like smug 70s
+
+24
+00:02:36,480 --> 00:02:39,440
+AT&T Bell Labs guys
+
+25
+00:02:40,860 --> 00:02:47,000
+but people do that of software all of the time i'm smarter than you continual demand for changes
+
+26
+00:02:47,000 --> 00:02:52,840
+enhancements new features that people find necessary once they get used to a system
+
+27
+00:02:52,840 --> 00:02:58,640
+in other words we put the system out there people get used to it their jobs change they come back
+
+28
+00:02:58,640 --> 00:03:04,340
+hey look there's paper there's paper on that guy's desk features in the system the result is there's
+
+29
+00:03:04,340 --> 00:03:09,260
+no way to get perfect requirements in the first place and that means that we have to build the
+
+30
+00:03:09,260 --> 00:03:16,080
+software to be very change tolerant agile programming invented in 1970 after we wrote it
+
+31
+00:03:16,080 --> 00:03:23,720
+was it like 900 oh my gosh was it to make the software very clear and easy to read and
+
+32
+00:03:23,720 --> 00:03:29,160
+understand and change and you do that with some of the current popular structured programming
+
+33
+00:03:29,160 --> 00:03:36,900
+techniques another way is to write many many small modules of code that way small modules of code
+
+34
+00:03:36,900 --> 00:03:43,840
+guys. Those commands that we write all the time. I got to do it. This has got to be a
+
+35
+00:03:43,840 --> 00:03:55,340
+tradition. I have to like. Look at the keyboard. Look at the keyboard. I'm like, what is this
+
+36
+00:03:55,340 --> 00:04:06,780
+for? I'm like, what is this for? Thousands of lines of code.
+
+37
+00:04:06,900 --> 00:04:11,880
+months Fred Brooks estimates there you go 5,000 staff years of effort to produce
+
+38
+00:04:11,880 --> 00:04:17,160
+the operating system for IBM's 360 series computers 5,000 man years nobody
+
+39
+00:04:17,160 --> 00:04:20,580
+is going to do that sort of thing very often certainly not for every new type
+
+40
+00:04:20,580 --> 00:04:26,020
+of hardware or for every new class of application so where he is that software
+
+41
+00:04:26,020 --> 00:04:30,120
+is the smartest guy in the whole show and to me this conveys this picture of a
+
+42
+00:04:30,120 --> 00:04:34,620
+great wall of software up there that here he is come to get anything done the
+
+43
+00:04:34,620 --> 00:04:41,020
+god of eunuchs anyway if you stop to look many many operating systems seem to spend at his height
+
+44
+00:04:41,020 --> 00:04:47,180
+fraction of their time and effort not in helping you but in impeding you in making your job
+
+45
+00:04:47,180 --> 00:04:51,820
+difficult sort of providing obstacles to be overcome when ken thompson and dennis ritchie
+
+46
+00:04:51,820 --> 00:04:59,260
+started building the unix system they found a structure which simplified when ken thompson
+
+47
+00:04:59,260 --> 00:05:05,020
+to dennis ritchie between computers and people oh i know richie were aiming to keep their system
+
+48
+00:05:05,020 --> 00:05:10,460
+simple and they found there they are primitives that enabled them to do a great deal with a very
+
+49
+00:05:10,460 --> 00:05:15,740
+few primitives what a bunch of nerds the unix system is made up sort of of three layers if you
+
+50
+00:05:15,740 --> 00:05:21,580
+like the central layer the kernel is the thing that controls the resources of the machine then
+
+51
+00:05:21,580 --> 00:05:26,620
+wrapped around that it is is it not conceptually is something called the shell which is the
+
+52
+00:05:26,620 --> 00:05:31,500
+interface between most users and the kernel part it sits there and waits for you to type commands
+
+53
+00:05:31,500 --> 00:05:35,980
+at it and then it interprets them and then around that sort of a yet another there's the shell guys
+
+54
+00:05:35,980 --> 00:05:41,340
+useful programs this is still a useful video compilers for programming languages and document
+
+55
+00:05:41,340 --> 00:05:48,620
+formatting programs it took two days to render that graphic by the way and what you can do is
+
+56
+00:05:48,620 --> 00:05:54,380
+to think of these unix system programs basically as in some sense the building blocks with which
+
+57
+00:05:54,380 --> 00:05:59,740
+you can create things building blocks the thing that distinguishes commands from many other pipes
+
+58
+00:05:59,740 --> 00:06:04,540
+the degree to which those building blocks can be glued together in a variety of different ways
+
+59
+00:06:04,540 --> 00:06:10,460
+not just obvious ways but in many cases very unobvious ways to get different jobs done that's
+
+60
+00:06:10,460 --> 00:06:15,340
+what made these that's what made units brilliant brilliant it's so funny because it's so common
+
+61
+00:06:15,340 --> 00:06:20,460
+now fundamental contribution that the system is so common now take we take it for granted
+
+62
+00:06:20,460 --> 00:06:27,460
+It's a bunch of programs, two or more programs, and stick them together end-to-end so that the data set would close from the one on the left to the one on the right.
+
+63
+00:06:27,460 --> 00:06:31,460
+And the system itself looks after all of the connections, all of the synchronization.
+
+64
+00:06:31,460 --> 00:06:33,460
+Standard error and standard error.
+
+65
+00:06:33,460 --> 00:06:36,460
+It's a part of every computer ever built since then.
+
+66
+00:06:36,460 --> 00:06:39,460
+And it had to be invented.
+
+67
+00:06:39,460 --> 00:06:43,460
+Let me give you an example of how this works.
+
+68
+00:06:43,460 --> 00:06:46,460
+My favorite quote is coming up.
+
+69
+00:06:46,460 --> 00:06:53,280
+is used a lot for document preparation kinds of things programs for helping you type letters or
+
+70
+00:06:53,280 --> 00:06:58,860
+produce technical papers or write books in all of those things of course people when they're
+
+71
+00:06:58,860 --> 00:07:02,560
+typing into machine make spelling mistakes so let's see how we could use some of these building
+
+72
+00:07:02,560 --> 00:07:07,780
+block notions in practice to help you develop a program for finding spelling mistakes suppose i
+
+73
+00:07:07,780 --> 00:07:13,080
+take a sentence this is a sentence which is in a paper that's going to show us how to do unix
+
+74
+00:07:13,080 --> 00:07:14,800
+with those boots
+
+75
+00:07:14,800 --> 00:07:15,960
+some years ago now
+
+76
+00:07:15,960 --> 00:07:19,220
+all the greatest geeks are like outdoors guys
+
+77
+00:07:19,220 --> 00:07:20,640
+couple of spelling mistakes in there
+
+78
+00:07:20,640 --> 00:07:22,940
+now suppose that we wanted to find
+
+79
+00:07:22,940 --> 00:07:24,140
+the spelling mistakes using
+
+80
+00:07:24,140 --> 00:07:25,360
+we gotta find those spelling mistakes
+
+81
+00:07:25,360 --> 00:07:27,680
+well basically what we would do
+
+82
+00:07:27,680 --> 00:07:29,040
+the simplest thing I can think of
+
+83
+00:07:29,040 --> 00:07:30,100
+is to split
+
+84
+00:07:30,100 --> 00:07:30,900
+Alexa
+
+85
+00:07:30,900 --> 00:07:32,040
+sentence there
+
+86
+00:07:32,040 --> 00:07:33,780
+into words
+
+87
+00:07:33,780 --> 00:07:35,040
+how do I spell
+
+88
+00:07:35,040 --> 00:07:36,720
+the words against a dictionary
+
+89
+00:07:36,720 --> 00:07:37,900
+and every time we find a word
+
+90
+00:07:37,900 --> 00:07:39,200
+which is in that sentence
+
+91
+00:07:39,200 --> 00:07:40,060
+but not in a dictionary
+
+92
+00:07:40,060 --> 00:07:41,520
+it's at least a plausible contender
+
+93
+00:07:41,520 --> 00:07:43,060
+for being a spelling mistake
+
+94
+00:07:43,080 --> 00:07:45,080
+I know he could wheel it out, which is what I'm saying.
+
+95
+00:07:45,080 --> 00:07:52,280
+Gluing together existing Unix programs.
+
+96
+00:07:52,280 --> 00:07:54,120
+He means commands.
+
+97
+00:07:54,120 --> 00:07:57,900
+There's a pipe.
+
+98
+00:07:57,900 --> 00:07:58,720
+Look at that prompt.
+
+99
+00:07:58,720 --> 00:08:00,120
+I want to make a prompt like him.
+
+100
+00:08:00,120 --> 00:08:00,880
+All right, wait.
+
+101
+00:08:00,880 --> 00:08:03,580
+I'm going to make my prompt like his prompt.
+
+102
+00:08:03,580 --> 00:08:07,380
+He simplified his prompt for you guys.
+
+103
+00:08:07,380 --> 00:08:09,160
+He didn't want to confuse you.
+
+104
+00:08:09,160 --> 00:08:11,640
+I for input.
+
+105
+00:08:11,640 --> 00:08:12,900
+There.
+
+106
+00:08:13,080 --> 00:08:18,560
+doesn't have any capitalizations and so words like bell and unix now i have ken richie's which
+
+107
+00:08:18,560 --> 00:08:22,820
+show up as spelling mistakes unless i did this are ken thompson i'm ken thompson's next thing
+
+108
+00:08:22,820 --> 00:08:27,940
+i want to do my dictionary make it blue make it blue yes dictionaries are oh gosh so it's a lot
+
+109
+00:08:27,940 --> 00:08:33,540
+easier for me to compare the words of my document to the words in the dictionary if they're sorted
+
+110
+00:08:33,540 --> 00:08:41,640
+so i'm going to run them into sort all right how's that and finally if you look at it carefully it
+
+111
+00:08:41,640 --> 00:08:47,300
+doesn't show up very easily. Oh man, it's too dark. But there are in fact, there is a duplicate word
+
+112
+00:08:47,300 --> 00:08:52,360
+there. Systems appears twice. And in a real document, words like T-H-E would show up many
+
+113
+00:08:52,360 --> 00:08:56,680
+times. So we'd like to get rid of duplicates. So let's throw that through another program called
+
+114
+00:08:56,680 --> 00:09:01,220
+Unique. That has a U and an E on the end. What we've done so far is we've got the words of my
+
+115
+00:09:01,220 --> 00:09:07,500
+document, in this case the sentence, one word per line, lowercase, neatly sorted, and all of the
+
+116
+00:09:07,500 --> 00:09:11,920
+duplicate words thrown away, so there's only one word, one instance of each different word.
+
+117
+00:09:11,920 --> 00:09:16,420
+And then what I'm going to do is run it into one last program called Mismatch, which will
+
+118
+00:09:16,420 --> 00:09:22,200
+simply print all of the words that came down this pipeline and print out the ones that
+
+119
+00:09:22,200 --> 00:09:23,040
+were in...
+
+120
+00:09:23,040 --> 00:09:24,760
+I'm going to use RGB can, is that okay?
+
+121
+00:09:24,760 --> 00:09:35,120
+So what we have here is five separate programs cooperating to do this job, and in one giant
+
+122
+00:09:35,120 --> 00:09:35,500
+pipeline.
+
+123
+00:09:35,500 --> 00:09:40,980
+Now, if you look at the list that came out, you'll see that, indeed, we got laboratories and provide, which were our two spelling mistakes.
+
+124
+00:09:40,980 --> 00:09:48,200
+Of course, we got two other words as well, and this tells you not only what's good about the approach, but also what's bad about it.
+
+125
+00:09:48,200 --> 00:09:56,520
+Timesharing is not a spelling mistake, but it's a perfectly fine example of technical jargon, the sort of thing that means something to everybody in the computer business.
+
+126
+00:09:56,520 --> 00:09:59,200
+It means nothing whatsoever to people who are not computer types.
+
+127
+00:09:59,200 --> 00:10:04,680
+In other words, Unix is a fine example of something that's not going to be found in a normal dictionary.
+
+128
+00:10:05,060 --> 00:10:05,400
+Uh-oh.
+
+129
+00:10:05,400 --> 00:10:06,460
+So, what do we do?
+
+130
+00:10:06,460 --> 00:10:13,520
+First, we take the misspelled words and we go back to the original document and we correct them so we don't have any spelling mistakes.
+
+131
+00:10:13,520 --> 00:10:19,680
+Secondly, we take the words that, like timesharing and Unix, that are not spelling mistakes but which showed up here,
+
+132
+00:10:19,680 --> 00:10:26,060
+and we put them back into our dictionary so that the next time somebody has a document that contains Unix or timesharing,
+
+133
+00:10:26,060 --> 00:10:27,400
+they don't show up as spelling mistakes.
+
+134
+00:10:27,400 --> 00:10:32,020
+So we've not only done our own job, but we've improved the tool that we're using in the process.
+
+135
+00:10:33,240 --> 00:10:36,660
+So you notice that I did that whole job without writing any programs at all.
+
+136
+00:10:36,660 --> 00:10:39,840
+The whole thing is cobbled together out of programs that already existed.
+
+137
+00:10:39,840 --> 00:10:44,720
+And all I did was to use the fact that the system provides this mechanism of the pipeline
+
+138
+00:10:44,720 --> 00:10:48,800
+so that I can take programs and stick them together one after another to get my job done.
+
+139
+00:10:48,800 --> 00:10:52,420
+And I think this is one of the reasons why the system is so productive,
+
+140
+00:10:52,420 --> 00:10:58,100
+that there's a large collection of things that people have already built that we use.
+
+141
+00:10:58,100 --> 00:11:02,660
+And as we build our new things, then they become part of the repertoire.
+
+142
+00:11:02,660 --> 00:11:04,960
+It's the Unix philosophy, people.
+
+143
+00:11:04,960 --> 00:11:09,420
+Not build some big, massive, piece-of-crap program
+
+144
+00:11:09,420 --> 00:11:11,360
+that can load Node.js plugins.
+
+145
+00:11:11,360 --> 00:11:16,440
+Ooh, pattern-matching, guys.
+
+146
+00:11:16,440 --> 00:11:19,240
+Algorithms.
+
+147
+00:11:19,240 --> 00:11:26,960
+By studying automata and language theory.
+
+148
+00:11:26,960 --> 00:11:29,600
+Automata is a big old word.
+
+149
+00:11:29,600 --> 00:11:30,320
+That'll scare them.
+
+150
+00:11:32,660 --> 00:11:38,980
+take this knowledge and package it in the form of unix programs and we can spread these unix
+
+151
+00:11:38,980 --> 00:11:46,020
+programs the entire community very quickly very quickly yeah they're teletypes
+
+152
+00:11:46,020 --> 00:11:54,500
+man so much money in there serious swagger unix systems has many features which oh here we go
+
+153
+00:11:54,500 --> 00:11:58,900
+make it easier for this is this is my favorite quote coming up these include here's my favorite
+
+154
+00:11:58,900 --> 00:12:06,100
+quote formatless files the hierarchical directory structure the ability to pipeline the output of
+
+155
+00:12:06,100 --> 00:12:13,220
+one command as the input of another creator of c device independent io all of these things
+
+156
+00:12:13,220 --> 00:12:21,220
+considerably easier than on most other systems the heart of the system is really the file system
+
+157
+00:12:21,220 --> 00:12:27,860
+everything's a file in unix and everything's a file one of the reasons the system works
+
+158
+00:12:27,860 --> 00:12:32,980
+as well as it does is yeah you do and by that guy and that guy and many systems you have to
+
+159
+00:12:32,980 --> 00:12:37,700
+say an awful lot about a file he actually can still alive he helped write where it is and how
+
+160
+00:12:37,700 --> 00:12:42,260
+big and unicode what kind of information it's going to he was on the go project all kinds of
+
+161
+00:12:42,260 --> 00:12:48,260
+like and basically completely irrelevant here you don't have to do any of that the file is as big as
+
+162
+00:12:48,260 --> 00:12:53,860
+it is it doesn't matter where it is as long as you know what it's called and so you basically don't
+
+163
+00:12:53,860 --> 00:12:58,020
+have to think of any of those complexities that you have in other systems when you want information
+
+164
+00:12:58,020 --> 00:13:01,220
+in the file you put it there when you want it back you get it out again and you don't have
+
+165
+00:13:01,220 --> 00:13:05,860
+to think about size or number of records or number of fields or anything like that
+
+166
+00:13:05,860 --> 00:13:15,380
+for most purposes it's utterly wrong a file is simply a sequence its main attribute is its size
+
+167
+00:13:15,380 --> 00:13:20,340
+by contrast in more conventional systems i think i got this wrong uh file has dozen or
+
+168
+00:13:20,340 --> 00:13:26,260
+so attributes to specify or create a file it takes endless amounts of chit chat if you want
+
+169
+00:13:26,260 --> 00:13:31,460
+a unix system file you simply ask for a file i'm sorry he looks so scary wherever you want a file
+
+170
+00:13:31,460 --> 00:13:37,700
+yeah i'll give you like the unix system consists of a hierarchy of directories a directory is
+
+171
+00:13:37,700 --> 00:13:43,540
+simply a file that contains the names of either other directories or files and this whole thing
+
+172
+00:13:43,540 --> 00:13:48,980
+goes wrong when you log into a unix system sorry normally you're sitting in a place that's called
+
+173
+00:13:48,980 --> 00:13:53,460
+your home directory or your user's directory and i can say pwd which means print the name of
+
+174
+00:13:53,460 --> 00:13:59,700
+pwd where i am it says at the moment that i'm in user still relevant guys that's where i start when
+
+175
+00:13:59,700 --> 00:14:07,780
+i log in now i can go up a level in that i can change it parent level and now if i print my
+
+176
+00:14:07,780 --> 00:14:12,980
+working directory i'm in slash user and i can go up one more level to the root of the whole file
+
+177
+00:14:12,980 --> 00:14:19,700
+system let me go back down to bwk and i can list the direct the files that i have in that directory
+
+178
+00:14:19,700 --> 00:14:28,500
+and i find there among other things a directory called tv and i can list the files that are there
+
+179
+00:14:28,500 --> 00:14:34,180
+and i'll find among other things the sentence that we printed in the spelling mistake finding program
+
+180
+00:14:34,180 --> 00:14:39,940
+let me look at that and sure enough look at that see look he alias p to echo hierarchy
+
+181
+00:14:39,940 --> 00:14:46,420
+you see that possible for users to organize information into a total grouping and to go up
+
+182
+00:14:46,420 --> 00:14:53,780
+or down quickly and easily the unix system interface for most people is through a program
+
+183
+00:14:53,780 --> 00:14:57,300
+called the shell or the command interpreter basically it's simply a program the command
+
+184
+00:14:57,300 --> 00:15:04,180
+interpreter watches what you type and he does that stuff for his time to run particular programs
+
+185
+00:15:04,180 --> 00:15:08,820
+he's really making sense the way he talks running programs the programs that you run
+
+186
+00:15:08,820 --> 00:15:14,260
+are actually just the names of files in the file system the shell searches in the file system in
+
+187
+00:15:14,260 --> 00:15:19,060
+a particular way to find a file whose name is the name of the program that you think you're running
+
+188
+00:15:19,060 --> 00:15:22,580
+and it yeah come on give me my favorite quote where's my quote i'm gonna have to watch it and
+
+189
+00:15:22,580 --> 00:15:28,180
+i'm gonna like mark it possible for you as a user just by executing a program to tell
+
+190
+00:15:28,180 --> 00:15:32,500
+how that particular program look at that look at that swagger it might have been written in
+
+191
+00:15:32,500 --> 00:15:36,500
+Look, it has a keyboard on his lap.
+
+192
+00:15:36,500 --> 00:15:46,500
+Let's go if you hear the spinners of smoke expression.
+
+193
+00:15:46,500 --> 00:15:48,500
+All put in a single file.
+
+194
+00:15:48,500 --> 00:15:52,500
+Hear yourself.
+
+195
+00:15:52,500 --> 00:15:58,500
+There you go.
+
+196
+00:15:58,500 --> 00:16:00,500
+Ooh, look, here we go.
+
+197
+00:16:02,500 --> 00:16:11,120
+using a pipeline facility using a pipeline facility the number of big
+
+198
+00:16:11,120 --> 00:16:16,340
+words being used all of these commands in a file for simple things we use all
+
+199
+00:16:16,340 --> 00:16:21,040
+the time when I type the name of that file I want you to execute the commands
+
+200
+00:16:21,040 --> 00:16:26,620
+that are inside execute the commands here's an example we have a program
+
+201
+00:16:26,620 --> 00:16:35,220
+called spline which fits uh curves to a set of data points and i've got a set of five data points
+
+202
+00:16:35,220 --> 00:16:41,600
+that we're going to see what the curve looks like i'm going to run spline through a program that
+
+203
+00:16:41,600 --> 00:16:47,900
+turns this is pretty i was impressed by this i'm going to run that through a special program
+
+204
+00:16:47,900 --> 00:16:55,060
+that turns the graphic language into uh something specific for this terminal i only need to type
+
+205
+00:16:55,060 --> 00:17:00,040
+probably blow your terminal today because inside the file plot is this
+
+206
+00:17:00,040 --> 00:17:06,100
+she has a dollar sign check it look at this isn't that cool actually plots it
+
+207
+00:17:06,100 --> 00:17:16,900
+on the terminal everything did you just hear her not the dot sh suffix and you're
+
+208
+00:17:16,900 --> 00:17:22,500
+doing things that are not the interpreter space or Python space
+
+209
+00:17:22,500 --> 00:17:27,260
+makes our life much easier and allows us to tailor our environment for the way we want to work.
+
+210
+00:17:27,260 --> 00:17:29,540
+Yeah. Oh, here we go. Here we go.
+
+211
+00:17:29,540 --> 00:17:33,280
+Another nice feature of the Unix programming environment is the concept of input-output
+
+212
+00:17:33,280 --> 00:17:40,040
+redirection. Normally, when you type a command, the output from it goes to your terminal and the
+
+213
+00:17:40,040 --> 00:17:42,620
+input comes from your keyboard. It's so funny how relevant this is.
+
+214
+00:17:42,620 --> 00:17:47,300
+However, the shell can be told by a simple notation that when you run a program, you wish
+
+215
+00:17:47,300 --> 00:17:52,300
+the output to be directed into a file or that the input be taken from a file for
+
+216
+00:17:52,300 --> 00:17:55,880
+example to print the output of my spelling program this is like this is
+
+217
+00:17:55,880 --> 00:17:58,980
+like high-end corporate training right they probably had a line printer to pay
+
+218
+00:17:58,980 --> 00:18:03,060
+to watch this terminal all I have to do to do shell redirection say my spell
+
+219
+00:18:03,060 --> 00:18:07,220
+my spell sentence greater than greater than device line printer there I'm gonna
+
+220
+00:18:07,220 --> 00:18:11,120
+do it I want to do it sentence and the output goes into a file what looks like a
+
+221
+00:18:11,120 --> 00:18:14,900
+file except that it's actually a file that causes the line printer to spring
+
+222
+00:18:14,900 --> 00:18:21,260
+but I don't have my line printer attached device on the line printer I could send it to my any
+
+223
+00:18:21,260 --> 00:18:27,260
+systems redire audio of input and output is literally impossible because the programs have
+
+224
+00:18:27,260 --> 00:18:32,300
+wired into them the notion that they have to read or write the user's terminal I don't even
+
+225
+00:18:32,300 --> 00:18:39,080
+know way to matter otherwise we don't have to do that here that is not the case here any programs
+
+226
+00:18:39,080 --> 00:18:40,540
+Tmux is my window manager.
+
+227
+00:18:40,540 --> 00:18:46,100
+Because the input and output redirection is handled not by the individual program, but by the shell.
+
+228
+00:18:46,100 --> 00:18:49,880
+And so that way it applies to all programs without any exception at all.
+
+229
+00:18:49,880 --> 00:18:52,940
+And in fact, this goes a little further than you might expect,
+
+230
+00:18:52,940 --> 00:18:58,400
+because not only are parts of the disk files as they are in the system,
+
+231
+00:18:58,400 --> 00:19:06,980
+but in addition, the I.O. devices, the peripheral devices connected to the computer are also files in the file system.
+
+232
+00:19:07,080 --> 00:19:09,100
+For example, the line printer and the tape drive
+
+233
+00:19:09,100 --> 00:19:10,880
+and even the thing that dials telephone numbers
+
+234
+00:19:10,880 --> 00:19:13,480
+are all devices in the file system.
+
+235
+00:19:13,480 --> 00:19:14,100
+Isn't that cool?
+
+236
+00:19:14,100 --> 00:19:16,040
+The same program that will copy information
+
+237
+00:19:16,040 --> 00:19:18,140
+from one disk file to another disk file
+
+238
+00:19:18,140 --> 00:19:20,740
+will also copy information from a disk file
+
+239
+00:19:20,740 --> 00:19:21,720
+to the line printer
+
+240
+00:19:21,720 --> 00:19:23,920
+or from the magnetic tape drive to the printer.
+
+241
+00:19:23,920 --> 00:19:24,820
+Watch.
+
+242
+00:19:24,820 --> 00:19:26,380
+I can use a FIFO.
+
+243
+00:19:26,380 --> 00:19:28,080
+Echo.
+
+244
+00:19:28,080 --> 00:19:33,860
+Comes the guy who reads from the teleprompter.
+
+245
+00:19:37,080 --> 00:19:43,720
+systems development dennis ritchie created the c language c is a very nice high level language with
+
+246
+00:19:43,720 --> 00:19:52,120
+many modern program right there from his own mouth what did he call it c is a very nice this is going
+
+247
+00:19:52,120 --> 00:20:00,760
+in my quotes this is going in my quotes right there c is a very nice high level language
+
+248
+00:20:00,760 --> 00:20:04,520
+in 19
+
+249
+00:20:04,520 --> 00:20:06,380
+sex whatever this is 70
+
+250
+00:20:06,380 --> 00:20:08,820
+okay wait that's gotta go in my
+
+251
+00:20:08,820 --> 00:20:10,220
+quotes where's my quotes
+
+252
+00:20:10,220 --> 00:20:12,160
+I gotta put that in right now
+
+253
+00:20:12,160 --> 00:20:14,640
+I'm like I know
+
+254
+00:20:14,640 --> 00:20:16,340
+for the win
+
+255
+00:20:16,340 --> 00:20:18,620
+quotes Dennis Ritchie
+
+256
+00:20:18,620 --> 00:20:22,780
+wait here we go
+
+257
+00:20:22,780 --> 00:20:26,900
+C is a very nice
+
+258
+00:20:26,900 --> 00:20:28,760
+you heard his own mouth
+
+259
+00:20:28,760 --> 00:20:29,520
+say it
+
+260
+00:20:29,520 --> 00:20:42,780
+it was back then it was like assembly oh yes he did this is like c is a very nice high level language
+
+261
+00:20:42,780 --> 00:20:52,820
+tennis ritchie did i spell his name right i don't want to get it wrong i think i did
+
+262
+00:20:52,820 --> 00:20:59,560
+i think i got it wrong i feel bad i should know i mean no disrespect he's dead now but
+
+263
+00:20:59,560 --> 00:21:07,740
+is it see i you can tell thank you for that jenny
+
+264
+00:21:07,740 --> 00:21:12,860
+you probably know him or somebody probably knows him it's gonna get mad at me
+
+265
+00:21:12,860 --> 00:21:18,260
+there we go dennis ritchie uh they made java to be a higher level language than c
+
+266
+00:21:18,260 --> 00:21:20,940
+yeah it got higher every year
+
+267
+00:21:20,940 --> 00:21:21,940
+I mean you got to understand
+
+268
+00:21:21,940 --> 00:21:24,940
+they wrote C to write
+
+269
+00:21:24,940 --> 00:21:25,540
+Unix
+
+270
+00:21:25,540 --> 00:21:28,880
+yeah that's a
+
+271
+00:21:28,880 --> 00:21:29,820
+fact they
+
+272
+00:21:29,820 --> 00:21:32,860
+wrote the first version of Unix
+
+273
+00:21:32,860 --> 00:21:34,520
+entirely in assembly
+
+274
+00:21:34,520 --> 00:21:36,920
+think about
+
+275
+00:21:36,920 --> 00:21:38,740
+that for a second they wrote the
+
+276
+00:21:38,740 --> 00:21:40,700
+first version of Unix
+
+277
+00:21:40,700 --> 00:21:42,680
+entirely in assembly
+
+278
+00:21:42,680 --> 00:21:44,680
+and they
+
+279
+00:21:44,680 --> 00:21:46,780
+they're like man we can't do this and then
+
+280
+00:21:46,780 --> 00:21:48,420
+they wrote the C language
+
+281
+00:21:48,420 --> 00:21:50,560
+to write Unix
+
+282
+00:21:50,560 --> 00:21:52,480
+and they wrote Unix
+
+283
+00:21:52,480 --> 00:21:54,540
+with C because it was much
+
+284
+00:21:54,540 --> 00:21:56,120
+higher level than assembly.
+
+285
+00:21:56,120 --> 00:22:00,560
+I gotta hear it again though.
+
+286
+00:22:00,560 --> 00:22:02,680
+Here it comes.
+
+287
+00:22:02,680 --> 00:22:06,220
+Magnetic tape drive. We saw those yesterday.
+
+288
+00:22:06,220 --> 00:22:12,040
+Good operating system. Pause.
+
+289
+00:22:12,040 --> 00:22:13,120
+It's easiest.
+
+290
+00:22:16,780 --> 00:22:21,220
+Along the way in the course of the Unix system's development, Dennis Ritchie created the C language.
+
+291
+00:22:21,220 --> 00:22:27,560
+C is a very nice high-level language with many of the modern programming constructs in it.
+
+292
+00:22:27,560 --> 00:22:35,600
+The thing that's very important about it is that it lets you avoid the details of the machine when you want to.
+
+293
+00:22:35,600 --> 00:22:38,460
+I got foiled. I was foiled.
+
+294
+00:22:38,460 --> 00:22:40,600
+Ritchie didn't actually say that.
+
+295
+00:22:40,600 --> 00:22:43,720
+This guy said it, who is probably important that I don't know.
+
+296
+00:22:43,720 --> 00:22:45,240
+Damn it.
+
+297
+00:22:46,640 --> 00:22:49,440
+Oh, I cannot do the quote attribution.
+
+298
+00:22:49,440 --> 00:22:51,820
+My quote attribution is invalid.
+
+299
+00:22:51,820 --> 00:22:55,440
+Who is this dweeb?
+
+300
+00:22:55,440 --> 00:23:01,100
+This pedantic bearded eunuchs looking down at me, dweeb.
+
+301
+00:23:01,100 --> 00:23:04,900
+He has a name.
+
+302
+00:23:04,900 --> 00:23:06,200
+Wait, where are we right now?
+
+303
+00:23:06,200 --> 00:23:07,460
+I'll come back, I promise.
+
+304
+00:23:07,460 --> 00:23:09,400
+1946.
+
+305
+00:23:09,400 --> 00:23:10,780
+Okay, so.
+
+306
+00:23:10,780 --> 00:23:15,800
+John R. Mashie.
+
+307
+00:23:15,800 --> 00:23:17,800
+I should probably know who he is, but I don't.
+
+308
+00:23:17,800 --> 00:23:21,720
+John R.
+
+309
+00:23:21,720 --> 00:23:25,840
+You think Linux users are bad?
+
+310
+00:23:25,840 --> 00:23:28,340
+Talk about 1970s C programmers.
+
+311
+00:23:28,340 --> 00:23:30,600
+You think Arch users are bad?
+
+312
+00:23:30,600 --> 00:23:33,020
+Some poor hairy guys.
+
+313
+00:23:33,020 --> 00:23:40,680
+New Dennis Ritchie.
+
+314
+00:23:40,680 --> 00:23:42,760
+I've been defeated.
+
+315
+00:23:42,760 --> 00:23:44,060
+I was so defeated.
+
+316
+00:23:44,500 --> 00:23:45,920
+John Mashey, he's a big deal.
+
+317
+00:23:45,920 --> 00:23:47,300
+You're going to prove to me that he's a big deal
+
+318
+00:23:47,300 --> 00:23:48,180
+and I'm going to feel like shit.
+
+319
+00:23:48,180 --> 00:23:52,760
+John Mashey, 1946.
+
+320
+00:23:52,760 --> 00:23:55,480
+Director and entrepreneur.
+
+321
+00:23:55,480 --> 00:23:57,600
+PhD in computer science.
+
+322
+00:23:57,600 --> 00:23:58,260
+Of course he does.
+
+323
+00:23:58,260 --> 00:23:59,440
+That's why he talks like that.
+
+324
+00:23:59,440 --> 00:24:02,760
+The assist assembly language teaching software.
+
+325
+00:24:02,760 --> 00:24:04,480
+Does this still exist?
+
+326
+00:24:04,480 --> 00:24:05,260
+I want to use it.
+
+327
+00:24:05,260 --> 00:24:08,760
+He worked at PWB Unix operating system
+
+328
+00:24:08,760 --> 00:24:10,480
+at Bell Labs from 283.
+
+329
+00:24:10,480 --> 00:24:12,840
+Authoring to PWD Shell.
+
+330
+00:24:14,120 --> 00:24:16,240
+mashy shell. There's a mashy shell.
+
+331
+00:24:16,240 --> 00:24:18,340
+Silicon Valley, of course.
+
+332
+00:24:18,340 --> 00:24:20,560
+Jeff
+
+333
+00:24:20,560 --> 00:24:22,060
+Goldblum. He kind of does.
+
+334
+00:24:22,060 --> 00:24:24,020
+He joined MIPS.
+
+335
+00:24:24,020 --> 00:24:25,980
+Oh, wow. He was working for MIPS.
+
+336
+00:24:25,980 --> 00:24:28,220
+Okay. MIPS Risk Architecture. I bet
+
+337
+00:24:28,220 --> 00:24:30,140
+Dennis would know him. We should probably talk to
+
+338
+00:24:30,140 --> 00:24:32,120
+Dennis. He could do similar work for Silicon
+
+339
+00:24:32,120 --> 00:24:34,120
+Graphics. Holy cow. He's a Silicon
+
+340
+00:24:34,120 --> 00:24:36,240
+Graphics guy. A Numa Flex
+
+341
+00:24:36,240 --> 00:24:37,780
+Modular Computer System Numa Link
+
+342
+00:24:37,780 --> 00:24:40,160
+ended as VP and she's scientist.
+
+343
+00:24:40,160 --> 00:24:41,440
+Mash was one of the founders
+
+344
+00:24:41,440 --> 00:24:43,340
+of Spec.
+
+345
+00:24:44,120 --> 00:24:53,120
+AMCM, IEEE Micro, Hotchips Venture Capitalist, of course he did, and a trustee of the Computer
+
+346
+00:24:53,120 --> 00:24:54,980
+History Museum in 2008.
+
+347
+00:24:54,980 --> 00:24:56,620
+Well, that's nice.
+
+348
+00:24:56,620 --> 00:24:59,620
+Lifetime Achievement Award for Musenix.
+
+349
+00:24:59,620 --> 00:25:00,680
+Holy cow.
+
+350
+00:25:00,680 --> 00:25:03,140
+That's awesome.
+
+351
+00:25:03,140 --> 00:25:05,640
+Skeptical Inquirer.
+
+352
+00:25:05,640 --> 00:25:07,480
+He sounds like a skeptical.
+
+353
+00:25:07,480 --> 00:25:10,880
+Global Warming.
+
+354
+00:25:10,880 --> 00:25:14,000
+Man actually blogs on, oh wow, he's still blogging.
+
+355
+00:25:14,120 --> 00:25:15,300
+Hey, let's go read his blog.
+
+356
+00:25:15,300 --> 00:25:17,900
+Wait.
+
+357
+00:25:17,900 --> 00:25:21,280
+Founded him to the blog.
+
+358
+00:25:21,280 --> 00:25:22,460
+Global Warming.
+
+359
+00:25:22,460 --> 00:25:23,780
+Okay, but I want to read it.
+
+360
+00:25:23,780 --> 00:25:24,860
+I want to read the blog.
+
+361
+00:25:24,860 --> 00:25:26,000
+Oh, there it is.
+
+362
+00:25:26,000 --> 00:25:29,660
+Please be up.
+
+363
+00:25:29,660 --> 00:25:30,720
+There it is.
+
+364
+00:25:30,720 --> 00:25:34,500
+Wow, so Mashie is still around.
+
+365
+00:25:34,500 --> 00:25:35,860
+Look at that.
+
+366
+00:25:35,860 --> 00:25:37,120
+Thursday, June 18th.
+
+367
+00:25:37,120 --> 00:25:41,020
+Well, I know because Thompson is in, I mean,
+
+368
+00:25:41,020 --> 00:25:43,100
+still around.
+
+369
+00:25:43,260 --> 00:25:48,800
+i hope they're watching this they're gonna like say bad things about me i don't mean any
+
+370
+00:25:48,800 --> 00:25:55,260
+disrespect guys you have no idea how grateful we are for your work seriously we're just having fun
+
+371
+00:25:55,260 --> 00:26:04,340
+uh so so yeah and then you have so almost everyone has some kind of involvement with software
+
+372
+00:26:04,340 --> 00:26:10,960
+software they are actually producing software and that is their job or they are you can almost use
+
+373
+00:26:10,960 --> 00:26:16,900
+this video as a training video about how to hold your body if you want everybody to think they're
+
+374
+00:26:16,900 --> 00:26:21,800
+looking down on you everyone else has some kind of involvement with it fact that's one of our
+
+375
+00:26:21,800 --> 00:26:27,940
+worst problems today there is a crying need for useful software to do he innovated use of the
+
+376
+00:26:27,940 --> 00:26:34,020
+dollar sign seriously that's pretty that's pretty cool jenny keeping large amounts of software
+
+377
+00:26:34,020 --> 00:26:39,380
+working and keeping it working in the face of change is a big job takes a lot no mouse there
+
+378
+00:26:39,380 --> 00:26:46,240
+to do this now software is different from hardware when you build hardware and send it out
+
+379
+00:26:46,240 --> 00:26:51,600
+seriously seriously seriously do you see it's almost like if you wanted a training video about
+
+380
+00:26:51,600 --> 00:27:00,060
+how to to if you want a condescending body language training video this is it watch how
+
+381
+00:27:00,060 --> 00:27:06,760
+he shakes his shoulders i mean watch this watch how he holds himself takes a lot of skilled people
+
+382
+00:27:06,760 --> 00:27:14,780
+to do this now software is different from hardware when you build hardware and send it out uh you may
+
+383
+00:27:14,780 --> 00:27:21,300
+have to fix it because it breaks but you don't demand every he's like oozing i am smarter than
+
+384
+00:27:21,300 --> 00:27:26,260
+you you don't demand that a piece of hardware suddenly do a completely different function
+
+385
+00:27:26,260 --> 00:27:31,500
+people do that of software all of the time all of the time fully pronounced
+
+386
+00:27:31,500 --> 00:27:38,300
+Changes, enhancements, new features that people find necessary once they get used to a system.
+
+387
+00:27:38,300 --> 00:27:43,220
+In other words, we put the system out there, people get used to it, their jobs change,
+
+388
+00:27:43,220 --> 00:27:48,040
+they come back with more demands for different sorts of features in the system.
+
+389
+00:27:48,040 --> 00:27:52,460
+The result is there's no way to get perfect requirements in the first place.
+
+390
+00:27:52,460 --> 00:27:57,340
+And that means that we have to build the software to be very change-tolerant
+
+391
+00:27:57,340 --> 00:28:02,940
+because we do not want to throw the software away the year after we wrote it i don't i don't know
+
+392
+00:28:02,940 --> 00:28:09,500
+what i like more the the guy who reads like with with literally five second pauses off the unix
+
+393
+00:28:09,500 --> 00:28:16,380
+teleprompter who has like a sort of like a a friendly demeanor the guy who's like talking as
+
+394
+00:28:16,380 --> 00:28:23,660
+fast as he possibly can down to everybody there are a couple ways to do that one is to make the
+
+395
+00:28:23,660 --> 00:28:28,780
+The software is fairly clear and easy to read and understand and change.
+
+396
+00:28:28,780 --> 00:28:33,220
+And you do that with some of the current popular structured programming techniques.
+
+397
+00:28:33,220 --> 00:28:37,540
+Another way is to write many, many small modules.
+
+398
+00:28:37,540 --> 00:28:38,820
+Oh, God, you guys are cracking me up.
+
+399
+00:28:38,820 --> 00:28:48,440
+That way, when you have a change, perhaps you only throw out a few small modules or make changes in a few modules rather than in thousands and thousands of lines of code.
+
+400
+00:28:48,440 --> 00:28:49,960
+Thousands and thousands.
+
+401
+00:28:49,960 --> 00:28:55,560
+in the computing business is trying to raise the level at which we work so that a programmer
+
+402
+00:28:55,560 --> 00:29:03,060
+can write a few lines of code this is this is what i want to do okay if in my in my imaginary
+
+403
+00:29:03,060 --> 00:29:09,720
+fictional science fiction i would take mr mashy and i would have him meet like oh i don't know
+
+404
+00:29:09,720 --> 00:29:15,760
+one of the like one of like the really killer kick-ass coders for for like witcher 3 or
+
+405
+00:29:15,760 --> 00:29:21,240
+something like that who's written like thousands of lines of code and and just have them like talk
+
+406
+00:29:21,240 --> 00:29:34,820
+to each other oh that would be so funny it's like okay who can who can out con let's the
+
+407
+00:29:34,820 --> 00:29:45,540
+condescension it's like okay in this corner we have and over here we have okay oh
+
+408
+00:29:45,540 --> 00:29:47,360
+Oh, the condescension's coming up.
+
+409
+00:29:47,360 --> 00:29:49,560
+The levels are coming up.
+
+410
+00:29:49,560 --> 00:29:52,020
+It's a condescend-off.
+
+411
+00:29:52,020 --> 00:30:00,240
+Oh, Neal Levis, we're fighting about how to figure out calculus.
+
+412
+00:30:00,240 --> 00:30:02,920
+That's how routinely taught to high school kids.
+
+413
+00:30:02,920 --> 00:30:06,900
+Right, you know, but it's the kind of thing.
+
+414
+00:30:06,900 --> 00:30:09,080
+Yeah, we need this kind of stuff.
+
+415
+00:30:09,080 --> 00:30:10,780
+I'm not saying we don't need to make.
+
+416
+00:30:10,780 --> 00:30:16,460
+many instructions in the machine that way when changes need to be made one just changes a few
+
+417
+00:30:16,460 --> 00:30:19,900
+lines of code i meant to go back here and i forgot to do that because i was having so much fun
+
+418
+00:30:19,900 --> 00:30:27,180
+watching them in the mythical man month programmer to use if the programming language fits with the
+
+419
+00:30:27,180 --> 00:30:33,020
+style of the system the pauses so along the way in the course of the pauses okay we're almost done
+
+420
+00:30:33,020 --> 00:30:39,100
+i gotta go to bed c is a very nice high-level language with many very nice high-level language
+
+421
+00:30:39,100 --> 00:30:47,100
+the thing that's very important about it is that it lets you avoid i love new york in a corner
+
+422
+00:30:47,100 --> 00:30:51,900
+when you want to but when you need to and sometimes when you're writing an operating
+
+423
+00:30:51,900 --> 00:30:57,900
+system you really do need to you can get at the because i wrote one and control everything but
+
+424
+00:30:57,900 --> 00:31:02,940
+you're not forced to do that and that's important because that means you can write operating systems
+
+425
+00:31:02,940 --> 00:31:04,940
+in this language and still have
+
+426
+00:31:04,940 --> 00:31:06,840
+something that can be portable
+
+427
+00:31:06,840 --> 00:31:07,880
+to other machines
+
+428
+00:31:07,880 --> 00:31:10,740
+the Unix has been moved to many many
+
+429
+00:31:10,740 --> 00:31:12,060
+different kinds of computers
+
+430
+00:31:12,060 --> 00:31:14,460
+again that means that people
+
+431
+00:31:14,460 --> 00:31:16,300
+can ignore the details
+
+432
+00:31:16,300 --> 00:31:16,840
+port
+
+433
+00:31:16,840 --> 00:31:19,600
+wait wait wait
+
+434
+00:31:19,600 --> 00:31:22,320
+so portable
+
+435
+00:31:22,320 --> 00:31:24,100
+portable cuts to
+
+436
+00:31:24,100 --> 00:31:26,600
+portable cuts to that
+
+437
+00:31:26,600 --> 00:31:28,840
+port
+
+438
+00:31:28,840 --> 00:31:31,280
+port
+
+439
+00:31:31,280 --> 00:31:37,200
+i know no it's not it's like portable cuts to this thing man
+
+440
+00:31:37,200 --> 00:31:47,460
+it's like two-bit color it's got it's green it's got screen burn in
+
+441
+00:31:47,460 --> 00:31:57,320
+but it's portable it's got five cords coming out of it an r a g and a b it's actually no it doesn't
+
+442
+00:31:57,320 --> 00:31:59,280
+even have RGB. Look at the pencil
+
+443
+00:31:59,280 --> 00:32:01,480
+shirt over here. Look at this thing, man.
+
+444
+00:32:01,480 --> 00:32:03,160
+It's like an old-school
+
+445
+00:32:03,160 --> 00:32:05,160
+phone right here. I mean, I'm just having
+
+446
+00:32:05,160 --> 00:32:07,240
+fun, but, you know, I lived through
+
+447
+00:32:07,240 --> 00:32:08,620
+that time, so that's why I can laugh.
+
+448
+00:32:08,620 --> 00:32:11,080
+It's the 80s portable event the size of a large
+
+449
+00:32:11,080 --> 00:32:11,700
+suitcase.
+
+450
+00:32:11,700 --> 00:32:13,960
+Oh, God.
+
+451
+00:32:13,960 --> 00:32:17,340
+Many, many.
+
+452
+00:32:17,340 --> 00:32:19,340
+Again, that means that
+
+453
+00:32:19,340 --> 00:32:21,440
+people can ignore the details
+
+454
+00:32:21,440 --> 00:32:23,840
+of what a machine
+
+455
+00:32:23,840 --> 00:32:25,320
+is underneath and get on with
+
+456
+00:32:25,320 --> 00:32:26,860
+their job. Dude, she's like...
+
+457
+00:32:26,860 --> 00:32:28,760
+No, it's not a spreadsheet.
+
+458
+00:32:28,760 --> 00:32:30,280
+She was writing an assembly.
+
+459
+00:32:30,280 --> 00:32:32,080
+She was writing an assembly.
+
+460
+00:32:32,080 --> 00:32:35,140
+Yes.
+
+461
+00:32:35,140 --> 00:32:38,420
+Cool Retro Term.
+
+462
+00:32:38,420 --> 00:32:42,660
+I actually did a video of all the Cool Retro Terms.
+
+463
+00:32:42,660 --> 00:32:44,120
+They're super fun.
+
+464
+00:32:44,120 --> 00:32:46,120
+I did that in December.
+
+465
+00:32:46,120 --> 00:32:49,880
+You know what you can do with Cool Retro Term?
+
+466
+00:32:49,880 --> 00:32:52,680
+You can run Tmux from another window and nobody will know.
+
+467
+00:32:56,860 --> 00:33:03,860
+Oh my god, look at the monitor!
+
+468
+00:33:03,860 --> 00:33:09,860
+Algol, Lisp, Fortran, Lisp, Basic. Almost every language you can think of exists on some Unix system somewhere.
+
+469
+00:33:09,860 --> 00:33:15,860
+What's important about the Unix system is not so much what Richie and Thompson put into it, as what they were able to leave out of it.
+
+470
+00:33:15,860 --> 00:33:18,860
+I wonder what they're actually saying, because they know I'm being filmed.
+
+471
+00:33:18,860 --> 00:33:25,860
+Rather than produce a large number of primitives, each one complex, they were able to choose a small number of simple primitives,
+
+472
+00:33:25,860 --> 00:33:30,240
+which could be fitted naturally together to accomplish complex tasks.
+
+473
+00:33:30,240 --> 00:33:33,820
+Well, he made C, so he just may be a center of color.
+
+474
+00:33:33,820 --> 00:33:40,080
+The video. Yeah, it is, actually.
+
+475
+00:33:40,080 --> 00:33:42,600
+For example, as the scale of integration...
+
+476
+00:33:42,600 --> 00:33:44,040
+Look at how fast the screen draws.
+
+477
+00:33:44,040 --> 00:33:45,740
+This is...
+
+478
+00:33:45,740 --> 00:33:53,180
+This actually blew me away.
+
+479
+00:33:53,180 --> 00:34:01,180
+Yeah, we're gonna, I'm kind of over this, but, look at how fast it takes the screen to draw.
+
+480
+00:34:01,180 --> 00:34:20,840
+Both invented unix, yeah, top mix, this is actually super cool, so, okay, what did he say?
+
+481
+00:34:21,380 --> 00:34:22,340
+Using shell what?
+
+482
+00:34:22,340 --> 00:34:24,080
+Using shell what?
+
+483
+00:34:24,080 --> 00:34:29,440
+Did he say functions?
+
+484
+00:34:29,440 --> 00:34:35,540
+Procedures.
+
+485
+00:34:35,540 --> 00:34:36,420
+Do you guys even know what one is?
+
+486
+00:34:36,420 --> 00:34:38,300
+Procedures.
+
+487
+00:34:38,300 --> 00:34:45,220
+Pause.
+
+488
+00:34:45,220 --> 00:34:47,720
+Steve Johnson is one of the people who has been involved in this effort.
+
+489
+00:34:48,720 --> 00:34:52,220
+This code is actually pretty cool.
+
+490
+00:34:52,220 --> 00:34:53,060
+How's it going, Cypher?
+
+491
+00:34:53,060 --> 00:34:56,700
+He's doing logic circuit designs.
+
+492
+00:34:56,700 --> 00:35:00,440
+This guy is awesome.
+
+493
+00:35:00,440 --> 00:35:04,220
+He actually...
+
+494
+00:35:04,220 --> 00:35:12,680
+They took a program and they made it so that it would automatically find the best position for the logical circuits on the circuit board.
+
+495
+00:35:12,980 --> 00:35:19,480
+So they wrote code to find the best place to plot where the circuits on the circuit board are going to end up.
+
+496
+00:35:19,480 --> 00:35:20,580
+Like, back then.
+
+497
+00:35:20,580 --> 00:35:23,980
+That's like, that I still think that's, it may have taken forever for the thing to render.
+
+498
+00:35:23,980 --> 00:35:28,540
+But, he doesn't have a beard.
+
+499
+00:35:28,540 --> 00:35:31,320
+Oh, okay, now I figured it out.
+
+500
+00:35:31,320 --> 00:35:33,340
+He's a developer, guys.
+
+501
+00:35:33,340 --> 00:35:37,380
+It's like Ganesh and Guilfoyle.
+
+502
+00:35:37,380 --> 00:35:38,920
+Dinesh and Guilfoyle.
+
+503
+00:35:38,920 --> 00:35:42,400
+Yep, he's Dinesh.
+
+504
+00:35:42,980 --> 00:35:44,260
+This is Dinesh.
+
+505
+00:35:44,260 --> 00:35:46,220
+This is not Guilfoyle.
+
+506
+00:35:46,220 --> 00:35:50,000
+Guilfoyle is the other guys.
+
+507
+00:35:50,000 --> 00:35:52,540
+Except for the guy who made C.
+
+508
+00:35:52,540 --> 00:35:54,880
+But he kind of expands the bar.
+
+509
+00:35:54,880 --> 00:36:00,060
+Because he made C so he could make Unix, you know, with the other guys.
+
+510
+00:36:00,060 --> 00:36:06,140
+He has no tie, though.
+
+511
+00:36:06,140 --> 00:36:09,500
+More's love would be slower without it.
+
+512
+00:36:11,500 --> 00:36:16,580
+Yeah, it's guys. It's pretty. Silicon Valley is pretty rated M. Here we see the
+
+513
+00:36:16,580 --> 00:36:19,620
+Boolean equations
+
+514
+00:36:19,620 --> 00:36:27,980
+Down here we have the equations for the I can't see anything on that screen
+
+515
+00:36:27,980 --> 00:36:36,340
+Some I don't I don't I think he's the least stoned in them all in the middle. We have some
+
+516
+00:36:37,820 --> 00:36:45,880
+No, I don't guys Silicon Valley actually makes me cringe. I love Silicon Valley. Don't get me wrong, but there
+
+517
+00:36:45,880 --> 00:36:51,140
+There are some bits in Silicon Valley that the whole time I'm like going oh my god
+
+518
+00:36:51,140 --> 00:36:55,140
+Do I really have to watch this? It's like so out of bounds. I mean, it's like
+
+519
+00:36:55,140 --> 00:36:58,680
+Not fun to watch so I can't know
+
+520
+00:36:58,680 --> 00:37:01,360
+Now wait till you're in college
+
+521
+00:37:01,360 --> 00:37:04,320
+And then watch it
+
+522
+00:37:04,580 --> 00:37:10,940
+it didn't know he did not blink he definitely did not blink like I mean
+
+523
+00:37:10,940 --> 00:37:14,180
+seriously you'll you'll you'll you'll you'll be happy you waited I mean there
+
+524
+00:37:14,180 --> 00:37:18,940
+is some stuff in that show that it's just so cringy in front of the first
+
+525
+00:37:18,940 --> 00:37:21,820
+scene actually there's there's some dialogue that's not very good you gotta
+
+526
+00:37:21,820 --> 00:37:25,600
+understand the people who wrote Silicon Valley are the same people who wrote
+
+527
+00:37:25,600 --> 00:37:33,800
+Beavis and Butthead for MTV yeah you guys know Beavis and Butthead yeah so
+
+528
+00:37:33,800 --> 00:37:37,160
+So, yeah, yep, yep.
+
+529
+00:37:37,160 --> 00:37:42,180
+Who want to put up the ads of free account?
+
+530
+00:37:42,180 --> 00:37:44,400
+We're almost done.
+
+531
+00:37:44,400 --> 00:37:46,600
+We would like the two inputs on the left side.
+
+532
+00:37:46,600 --> 00:37:48,640
+Oh, yeah, that's true, you could.
+
+533
+00:37:48,640 --> 00:37:49,880
+The carry in on the bottom.
+
+534
+00:37:49,880 --> 00:37:51,360
+I can't see anything.
+
+535
+00:37:51,360 --> 00:37:55,800
+The carry out on the top and the output on the left side.
+
+536
+00:37:55,800 --> 00:37:58,380
+And I'm pretty sure he didn't use Emacs to edit that.
+
+537
+00:37:58,380 --> 00:37:59,960
+The input equations first have to be processed.
+
+538
+00:37:59,960 --> 00:38:01,740
+This just makes me want to learn logic circuits.
+
+539
+00:38:01,740 --> 00:38:03,280
+So that they can be more easily represented.
+
+540
+00:38:03,280 --> 00:38:05,540
+That's the
+
+541
+00:38:05,540 --> 00:38:07,600
+Simpsons guy, right?
+
+542
+00:38:07,600 --> 00:38:10,320
+Nice.
+
+543
+00:38:10,320 --> 00:38:12,980
+See, you guys know this stuff.
+
+544
+00:38:12,980 --> 00:38:13,640
+I don't.
+
+545
+00:38:13,640 --> 00:38:14,680
+Yeah, similar.
+
+546
+00:38:14,680 --> 00:38:18,280
+Yak?
+
+547
+00:38:18,280 --> 00:38:19,860
+Do you guys know Yak?
+
+548
+00:38:19,860 --> 00:38:21,200
+Lex and Yak?
+
+549
+00:38:21,200 --> 00:38:26,320
+Lex and Yak?
+
+550
+00:38:26,320 --> 00:38:29,760
+Lex and Yak.
+
+551
+00:38:29,760 --> 00:38:32,580
+This is why I like peg parsing
+
+552
+00:38:32,580 --> 00:38:33,920
+because it's like the next generation
+
+553
+00:38:33,920 --> 00:38:35,220
+when we actually have memory.
+
+554
+00:38:35,220 --> 00:38:37,200
+It builds a small finite state machine
+
+555
+00:38:37,200 --> 00:38:39,520
+which is able to control
+
+556
+00:38:39,520 --> 00:38:42,180
+the actions of the program
+
+557
+00:38:42,180 --> 00:38:43,140
+which reads the input.
+
+558
+00:38:43,140 --> 00:38:44,720
+That's how they would write languages.
+
+559
+00:38:44,720 --> 00:38:50,140
+He dropped it from the year 2020.
+
+560
+00:38:50,140 --> 00:38:53,260
+Yep, YACC.
+
+561
+00:38:53,260 --> 00:38:54,340
+Yep, Lex and Yak.
+
+562
+00:38:54,340 --> 00:38:58,020
+There's peg and leg now, by the way.
+
+563
+00:38:58,020 --> 00:39:00,700
+It's then necessary to worry
+
+564
+00:39:00,700 --> 00:39:01,600
+about the geometric
+
+565
+00:39:01,600 --> 00:39:03,740
+layout of the circuit.
+
+566
+00:39:03,740 --> 00:39:07,520
+This is done in the next two
+
+567
+00:39:07,520 --> 00:39:09,120
+portions of Elgen.
+
+568
+00:39:09,120 --> 00:39:11,640
+The first program worries
+
+569
+00:39:11,640 --> 00:39:14,080
+about the ordering of these columns.
+
+570
+00:39:14,080 --> 00:39:15,760
+I love this guy, but you can tell
+
+571
+00:39:15,760 --> 00:39:17,800
+he's saying, can I please just go back
+
+572
+00:39:17,800 --> 00:39:18,160
+to coding?
+
+573
+00:39:18,160 --> 00:39:21,620
+Can you
+
+574
+00:39:21,620 --> 00:39:23,700
+please take the camera away?
+
+575
+00:39:23,700 --> 00:39:25,140
+I really just want to code.
+
+576
+00:39:25,140 --> 00:39:27,620
+What is in fact an extremely difficult problem
+
+577
+00:39:27,620 --> 00:39:28,300
+in theory.
+
+578
+00:39:29,940 --> 00:39:36,580
+after the columns have been ordered then the tracks where the signals run are laid out as well
+
+579
+00:39:36,580 --> 00:39:40,580
+it's pretty cool though this program he wrote is pretty cool for the time
+
+580
+00:39:40,580 --> 00:39:46,340
+for the time since we now have the circuit designed and it's simply a question of realizing
+
+581
+00:39:46,340 --> 00:39:53,220
+it with the particular rules for our fabrication process uh and that is done by a fourth program
+
+582
+00:39:53,220 --> 00:39:57,700
+did you see him did you see him he looked off camera we have an example he looked off camera
+
+583
+00:39:57,700 --> 00:39:59,540
+of taking a very complex
+
+584
+00:39:59,540 --> 00:40:01,440
+problem, dividing it into pieces
+
+585
+00:40:01,440 --> 00:40:03,640
+representing each piece
+
+586
+00:40:03,640 --> 00:40:04,940
+with a separate program
+
+587
+00:40:04,940 --> 00:40:07,780
+and then using the facilities
+
+588
+00:40:07,780 --> 00:40:09,800
+of the Unix system to glue the pieces
+
+589
+00:40:09,800 --> 00:40:11,300
+together into a coherent whole.
+
+590
+00:40:11,300 --> 00:40:15,960
+Computing is going to be more and more
+
+591
+00:40:15,960 --> 00:40:17,300
+interwoven with people's lives.
+
+592
+00:40:17,300 --> 00:40:19,620
+That was the greatest comment ever.
+
+593
+00:40:19,620 --> 00:40:25,700
+You guys missed that.
+
+594
+00:40:25,700 --> 00:40:27,680
+That's the best comment ever. I've got to pull that back up.
+
+595
+00:40:27,700 --> 00:40:35,120
+that that perfectly captioned that thought that totally perfectly captioned it where is this was
+
+596
+00:40:35,120 --> 00:40:42,680
+the gym we're not giving your your bonus scotch unless you finish your film for marketing no
+
+597
+00:40:42,680 --> 00:40:51,100
+seriously look look look look at his like watch this watch his like his like his watch him look
+
+598
+00:40:51,100 --> 00:40:57,180
+off camera like he's looking for the dog treat i swear to god he does he pulls a straight up sam
+
+599
+00:40:57,180 --> 00:40:59,220
+our dog when the dog is like looking
+
+600
+00:40:59,220 --> 00:41:00,520
+away is like okay we done now
+
+601
+00:41:00,520 --> 00:41:03,260
+watch just like right here
+
+602
+00:41:03,260 --> 00:41:05,120
+so great here
+
+603
+00:41:05,120 --> 00:41:06,300
+come on come on
+
+604
+00:41:06,300 --> 00:41:09,200
+so once again we have an example
+
+605
+00:41:09,200 --> 00:41:11,160
+of taking a very
+
+606
+00:41:11,160 --> 00:41:13,200
+complex problem dividing
+
+607
+00:41:13,200 --> 00:41:15,020
+it into pieces representing
+
+608
+00:41:15,020 --> 00:41:17,100
+each piece with a separate program
+
+609
+00:41:17,100 --> 00:41:19,280
+and then using
+
+610
+00:41:19,280 --> 00:41:20,880
+the facilities of the unix system
+
+611
+00:41:20,880 --> 00:41:23,180
+to glue the pieces together into a coherent
+
+612
+00:41:23,180 --> 00:41:25,120
+whole again can we stop
+
+613
+00:41:25,120 --> 00:41:27,160
+now computing is
+
+614
+00:41:27,160 --> 00:41:30,560
+It's going to be more and more interwoven with people's lives as the years go by.
+
+615
+00:41:30,560 --> 00:41:32,100
+Oh god, that's so much funny.
+
+616
+00:41:32,100 --> 00:41:35,840
+So computer technology is going to have to evolve to be easier for people to use.
+
+617
+00:41:35,840 --> 00:41:36,920
+Someone's like...
+
+618
+00:41:36,920 --> 00:41:39,600
+The Unix system is not the end of the road in this regard.
+
+619
+00:41:39,600 --> 00:41:41,380
+But I think it's a good step along.
+
+620
+00:41:41,380 --> 00:41:41,780
+Oh.
+
+621
+00:41:41,780 --> 00:41:43,300
+Yeah.
+
+622
+00:41:43,300 --> 00:41:45,140
+Oh, look at this graphics.
+
+623
+00:41:45,140 --> 00:41:48,320
+I mean, this is pretty amazing.
+
+624
+00:41:48,320 --> 00:41:49,780
+3D animations.
+
+625
+00:41:49,780 --> 00:41:51,580
+Dude, this was not CGI.
+
+626
+00:41:51,580 --> 00:41:56,780
+There's no, like, green ping pong balls glued all over people.
+
+627
+00:41:57,160 --> 00:41:59,160
+He's like real 3d
+
+628
+00:41:59,160 --> 00:42:05,400
+He's definitely Carl Sagan. Oh my god. He's such Carl Sagan. So I said you have to watch the beginning when he when he has like a
+
+629
+00:42:05,400 --> 00:42:07,400
+five-second pause
+
+630
+00:42:07,400 --> 00:42:14,940
+In between every line on the on the VT 100 teleprompter that he refuses to like memorize
+
+631
+00:42:14,940 --> 00:42:21,620
+He's like waiting for their text to draw next line. Oh
+
+632
+00:42:24,780 --> 00:42:30,440
+all right well that was fun i'm going to bed because i want to have a nice sunday um
+
+633
+00:42:30,440 --> 00:42:37,600
+uh i stepped away from the mic to breathe i don't i probably should i'm sorry did i breathe
+
+634
+00:42:37,600 --> 00:42:44,220
+in the mic and hurt your ear what are you talking about yeah that guy all right guys that was a lot
+
+635
+00:42:44,220 --> 00:42:50,540
+of fun we made it all the way through the whole movie how long was that 27 minutes wow that's
+
+636
+00:42:50,540 --> 00:42:55,480
+got to be that's got to be a tradition that is definitely got to be a tradition we have to make
+
+637
+00:42:55,480 --> 00:43:00,780
+we have to make more funny jokes for it so like get your jokes ready and we'll like have like some
+
+638
+00:43:00,780 --> 00:43:06,800
+special day you know what you know what when is the anniversary of the creation of of eunuchs so
+
+639
+00:43:06,800 --> 00:43:11,800
+we can do it on that day that would be that would be fun this is a great video too by the way it's
+
+640
+00:43:11,800 --> 00:43:18,700
+not one we're gonna watch right now but and here's uh brian kernigan this is this is the same guy
+
+641
+00:43:18,700 --> 00:43:24,940
+oh my god the theme of today for this silly task so then i turned that's brian kernigan
+
+642
+00:43:24,940 --> 00:43:28,760
+there's an image that's the same guy that was in the video
+
+643
+00:43:28,760 --> 00:43:39,700
+that's him no wait they get that right yeah that was the guy with like the
+
+644
+00:43:39,700 --> 00:43:42,780
+holy cow wait wait wait wait
+
+645
+00:43:42,780 --> 00:43:49,260
+yeah we need to do mystery science i'm telling you we need to do we need to do tech mystery
+
+646
+00:43:49,260 --> 00:43:56,780
+science no londay's londay song good night let me see if i can find
+
+647
+00:43:56,780 --> 00:44:08,320
+wait wait wait wait wait wait wait i want to find i want to find
+
+648
+00:44:08,320 --> 00:44:11,360
+not mashing we don't want to see him
+
+649
+00:44:11,360 --> 00:44:12,240
+anymore wait
+
+650
+00:44:12,240 --> 00:44:15,360
+that's it i think
+
+651
+00:44:15,360 --> 00:44:16,580
+that's him which one is which
+
+652
+00:44:16,580 --> 00:44:19,300
+they don't say
+
+653
+00:44:19,300 --> 00:44:20,920
+anything they don't let the coders talk
+
+654
+00:44:20,920 --> 00:44:23,560
+they don't let the coders
+
+655
+00:44:23,560 --> 00:44:24,340
+talk apparently
+
+656
+00:44:24,340 --> 00:44:31,020
+i think
+
+657
+00:44:31,020 --> 00:44:33,240
+i swear i think that's him
+
+658
+00:44:33,240 --> 00:44:35,420
+i think this is
+
+659
+00:44:35,420 --> 00:44:36,960
+him but i don't know do you guys know
+
+660
+00:44:36,960 --> 00:44:42,720
+Thompson and Ritchie
+
+661
+00:44:42,720 --> 00:44:44,380
+Oh wait that's not
+
+662
+00:44:44,380 --> 00:44:44,980
+That's Kernighan
+
+663
+00:44:44,980 --> 00:44:45,860
+What am I talking about?
+
+664
+00:44:45,860 --> 00:44:49,080
+Ken Thompson
+
+665
+00:44:49,080 --> 00:44:52,180
+No one of them is Kernighan
+
+666
+00:44:52,180 --> 00:44:53,300
+One of these guys is Kernighan
+
+667
+00:44:53,300 --> 00:44:58,560
+I think that's him though
+
+668
+00:44:58,560 --> 00:44:59,440
+I think that's him right there
+
+669
+00:44:59,440 --> 00:45:01,180
+I think that's him
+
+670
+00:45:01,180 --> 00:45:03,260
+Is that Ken?
+
+671
+00:45:03,260 --> 00:45:04,380
+Yeah
+
+672
+00:45:04,380 --> 00:45:07,600
+Many aspects of the interactions between computers and people.
+
+673
+00:45:07,600 --> 00:45:08,600
+Well, that's Ken Ritchie.
+
+674
+00:45:08,600 --> 00:45:09,200
+That one I knew.
+
+675
+00:45:09,200 --> 00:45:10,680
+I don't know why I blew that.
+
+676
+00:45:10,680 --> 00:45:12,420
+So that means he's not Kernighan.
+
+677
+00:45:12,420 --> 00:45:14,280
+That's not Kernighan there.
+
+678
+00:45:14,280 --> 00:45:16,200
+Or is it?
+
+679
+00:45:16,200 --> 00:45:18,720
+This is definitely Ken Ritchie.
+
+680
+00:45:18,720 --> 00:45:21,700
+I recognize him because I remember seeing his kind of thing.
+
+681
+00:45:21,700 --> 00:45:24,560
+Ken Ritchie.
+
+682
+00:45:24,560 --> 00:45:27,260
+I have to use a graphic browser.
+
+683
+00:45:27,260 --> 00:45:28,600
+Kenny Ritchie.
+
+684
+00:45:28,600 --> 00:45:29,940
+Kenneth Thomas Ritchie.
+
+685
+00:45:29,940 --> 00:45:31,700
+This is not who we want.
+
+686
+00:45:32,400 --> 00:45:34,600
+Ken Ritchie, i.e., duh.
+
+687
+00:45:34,600 --> 00:45:38,140
+I know, I'm sorry.
+
+688
+00:45:38,140 --> 00:45:43,660
+I forget.
+
+689
+00:45:43,660 --> 00:45:47,480
+I get these guys all mixed up all the time.
+
+690
+00:45:47,480 --> 00:45:48,920
+I really apologize.
+
+691
+00:45:48,920 --> 00:45:50,620
+He looks like Charles Smith.
+
+692
+00:45:50,620 --> 00:45:53,260
+Brian was earlier in the movie.
+
+693
+00:45:53,260 --> 00:45:54,160
+Oh, Brian was earlier?
+
+694
+00:45:54,160 --> 00:46:00,480
+Which one was Brian?
+
+695
+00:46:02,400 --> 00:46:05,540
+Because I feel like I can get some use out of this.
+
+696
+00:46:05,540 --> 00:46:07,020
+There's Mashie.
+
+697
+00:46:07,020 --> 00:46:09,360
+We don't know who that guy is.
+
+698
+00:46:09,360 --> 00:46:13,840
+That's Ken Thompson right there, is it not?
+
+699
+00:46:13,840 --> 00:46:17,940
+I kind of want to know.
+
+700
+00:46:17,940 --> 00:46:20,720
+It's a Bob Raid.
+
+701
+00:46:20,720 --> 00:46:22,820
+Who's coming?
+
+702
+00:46:22,820 --> 00:46:24,340
+Hi, guys.
+
+703
+00:46:24,340 --> 00:46:26,720
+We're just watching the Unix OS and making fun of it.
+
+704
+00:46:26,720 --> 00:46:28,480
+This is Kearney.
+
+705
+00:46:28,480 --> 00:46:30,000
+Okay, that makes sense.
+
+706
+00:46:30,000 --> 00:46:32,060
+Now, yeah, I definitely recognize him now.
+
+707
+00:46:32,400 --> 00:46:40,080
+i don't know why i mix those guys all up so kernigan so here he is here and here he is here
+
+708
+00:46:40,080 --> 00:46:45,840
+he hasn't changed at all and he's going to tell us why we should all use awk and nothing else ever
+
+709
+00:46:45,840 --> 00:46:53,380
+yeah but he hasn't changed much he's still the same guy and then so that that leaves uh and he
+
+710
+00:46:53,380 --> 00:46:58,260
+yeah he lost weight a little bit i wish i could let some weight myself because he's sitting as
+
+711
+00:46:58,260 --> 00:47:09,140
+stupid oh people okay um what else we got so i i have to i have to put i've i have gotten these
+
+712
+00:47:09,140 --> 00:47:14,320
+guys mixed up so much through my whole life because their names come up all the time so like
+
+713
+00:47:14,320 --> 00:47:24,000
+ken thompson uh ken thompson was one of the guys who helped rob pike uh on go
+
+714
+00:47:24,000 --> 00:47:27,480
+since Ted.
+
+715
+00:47:27,480 --> 00:47:29,460
+I don't know.
+
+716
+00:47:29,460 --> 00:47:30,260
+You're going to get in trouble.
+
+717
+00:47:30,260 --> 00:47:31,360
+Don't say stuff like that.
+
+718
+00:47:31,360 --> 00:47:33,780
+I agree, but...
+
+719
+00:47:33,780 --> 00:47:37,540
+Ken Thompson and Rob Pike
+
+720
+00:47:37,540 --> 00:47:38,500
+and Rob Greismer.
+
+721
+00:47:38,500 --> 00:47:41,240
+So, this is Richie here
+
+722
+00:47:41,240 --> 00:47:43,840
+and this is Thompson.
+
+723
+00:47:43,840 --> 00:47:45,520
+So, Thompson's the serial killer.
+
+724
+00:47:45,520 --> 00:47:52,200
+Ken, we don't mean any disrespect, my friend.
+
+725
+00:47:52,920 --> 00:47:55,900
+We just, it just, I hope you can laugh at that.
+
+726
+00:47:55,900 --> 00:48:02,060
+So, my stream froze?
+
+727
+00:48:02,060 --> 00:48:05,260
+Did my stream freeze?
+
+728
+00:48:05,260 --> 00:48:10,580
+I shouldn't have, I hope I didn't freeze.
+
+729
+00:48:10,580 --> 00:48:11,220
+Did I freeze?
+
+730
+00:48:11,220 --> 00:48:13,560
+I'm sorry if I'm frozen.
+
+731
+00:48:13,560 --> 00:48:17,400
+No, oh, okay.
+
+732
+00:48:22,140 --> 00:48:30,220
+people keep saying that scare me now i'm like all over the place uh all right so so so let's
+
+733
+00:48:30,220 --> 00:48:35,880
+get our guys right let's at least make something educational here the paint had let it back in
+
+734
+00:48:35,880 --> 00:48:45,600
+hey bob how's it going um so kernigan um so brian kernigan who made awk
+
+735
+00:48:45,600 --> 00:48:48,780
+and C. He and Richie
+
+736
+00:48:48,780 --> 00:48:50,720
+made C together, but
+
+737
+00:48:50,720 --> 00:48:52,820
+his claim to fame is Auk and I think
+
+738
+00:48:52,820 --> 00:48:54,740
+said, but actually
+
+739
+00:48:54,740 --> 00:48:56,840
+Kernighan helped with the Unix operating system.
+
+740
+00:48:56,840 --> 00:48:58,940
+So I've always
+
+741
+00:48:58,940 --> 00:49:00,860
+look, I've known about these guys forever
+
+742
+00:49:00,860 --> 00:49:02,700
+but I always mix them up. I
+
+743
+00:49:02,700 --> 00:49:04,720
+always, always mix them up. So I'm trying to get my head
+
+744
+00:49:04,720 --> 00:49:06,760
+around this since we're doing it. We're having fun
+
+745
+00:49:06,760 --> 00:49:08,680
+with them. So here he is. Here's
+
+746
+00:49:08,680 --> 00:49:10,500
+Brian Kernighan and he's very
+
+747
+00:49:10,500 --> 00:49:12,800
+actually there's a really fun video from him about
+
+748
+00:49:12,800 --> 00:49:14,140
+the origin of the word grep.
+
+749
+00:49:15,600 --> 00:49:17,060
+Yeah, about where it came from.
+
+750
+00:49:17,060 --> 00:49:19,920
+It's on ComputerFile, if you want to watch it.
+
+751
+00:49:19,920 --> 00:49:22,720
+And he thinks everybody should still use AUK,
+
+752
+00:49:22,720 --> 00:49:25,060
+and I think AUK is disastrous too bad.
+
+753
+00:49:25,060 --> 00:49:28,340
+The Kernighan.
+
+754
+00:49:28,340 --> 00:49:30,640
+So, okay, so wait, wait, wait.
+
+755
+00:49:30,640 --> 00:49:31,600
+Who are these guys?
+
+756
+00:49:31,600 --> 00:49:33,300
+Who are these guys?
+
+757
+00:49:33,300 --> 00:49:34,100
+These guys.
+
+758
+00:49:34,100 --> 00:49:35,420
+Ding, ding, ding.
+
+759
+00:49:35,420 --> 00:49:39,360
+For 25 points, who is this dude?
+
+760
+00:49:39,360 --> 00:49:44,680
+I'm pretty sure that's Dennis Ritchie.
+
+761
+00:49:45,600 --> 00:49:51,460
+yep in fact i almost know it is now that's ken thompson there because he's a serial killer
+
+762
+00:49:51,460 --> 00:49:58,480
+see there he is right here ken thompson with dennis ritchie so there's ritchie with no glasses
+
+763
+00:49:58,480 --> 00:50:03,440
+here's thompson this is later in the years so thompson actually has done a lot of things
+
+764
+00:50:03,440 --> 00:50:11,880
+including uh known for unix the b programming language the bell chess machine apparently he
+
+765
+00:50:11,880 --> 00:50:17,700
+made a chess machine plan nine so he actually helped do plan nine with Rob
+
+766
+00:50:17,700 --> 00:50:27,820
+Pike and that's Rob Pike did did plan nine if that if that if that thing looks
+
+767
+00:50:27,820 --> 00:50:32,700
+similar that's because that's where the Rene French Rob Pike's wife made the
+
+768
+00:50:32,700 --> 00:50:41,380
+logos for go grep for president yes Ken so this is definitely Ken
+
+769
+00:50:41,380 --> 00:50:50,640
+um and he did uh yeah so he made grep he's the one he made grep and go goes is famous he also
+
+770
+00:50:50,640 --> 00:50:59,000
+uh was really instrumental in utf-8 yep there it is um so yeah he plan i'm from bell labs yep
+
+771
+00:50:59,000 --> 00:51:08,080
+so so richie richie passed on he was i think he was the primary c developer um
+
+772
+00:51:09,400 --> 00:51:16,420
+But yeah, UTF-8, Pike and Thompson had a really big hand in the UTF-8.
+
+773
+00:51:16,420 --> 00:51:22,800
+Actually, there's a fantastic email that was sent to one of the email lists from Rob Pike
+
+774
+00:51:22,800 --> 00:51:27,900
+describing the creation of Unicode, or at least their modification to the IBM spec that
+
+775
+00:51:27,900 --> 00:51:29,000
+they asked for input on.
+
+776
+00:51:29,000 --> 00:51:37,580
+And so, as the story goes, I'm really paraphrasing, but Thompson and Pike came up with the whole
+
+777
+00:51:37,580 --> 00:51:45,900
+idea of, of, uh, variable, uh, length, uh, Unicode code points, which means you have,
+
+778
+00:51:45,900 --> 00:51:52,680
+have like eight, you know, eight bits and then you have like, you know, 16 and so on.
+
+779
+00:51:52,680 --> 00:51:59,000
+Actually the original ASCII only had seven bits because it was unsigned. Uh, and then,
+
+780
+00:51:59,000 --> 00:52:04,080
+and then, but in order to get the full, uh, complement of Unicode characters we have today
+
+781
+00:52:04,080 --> 00:52:10,200
+that include, you know, planes for Klingon and all kinds of things. Uh, they had to have four
+
+782
+00:52:10,200 --> 00:52:18,740
+bytes. So, uh, a Unicode character code point has 32 bits. So is that right? So you have four
+
+783
+00:52:18,740 --> 00:52:29,620
+bytes. And, um, I think I got that right. That's an int 64. I got that right. Anyway, so they
+
+784
+00:52:29,620 --> 00:52:34,600
+actually made it so progressively add more and thanks to them you have your smileys and your
+
+785
+00:52:34,600 --> 00:52:40,820
+emojis and we have the entire Chinese language and things like that so you can thank them for it it's
+
+786
+00:52:40,820 --> 00:52:50,760
+also why go completely dominates uh when it comes to internationalization uh it's got really really
+
+787
+00:52:50,760 --> 00:52:55,680
+great unicode support in fact i am just about to hit that problem in my little rust program
+
+788
+00:52:55,680 --> 00:52:58,400
+because I need to iterate over the characters.
+
+789
+00:52:58,400 --> 00:53:02,520
+And if I cannot iterate over the Unicode code points independently,
+
+790
+00:53:02,520 --> 00:53:06,380
+I'm going to have trouble because I'm going to have to write my own algorithm
+
+791
+00:53:06,380 --> 00:53:09,780
+to detect whether, I'm sure it exists in Rust, it has to.
+
+792
+00:53:09,780 --> 00:53:12,400
+Because if it doesn't, I'm going to have to write my own algorithm
+
+793
+00:53:12,400 --> 00:53:14,360
+by reading each byte,
+
+794
+00:53:14,360 --> 00:53:18,560
+seeing if that byte is a part of a Unicode code point plane
+
+795
+00:53:18,560 --> 00:53:19,620
+that's bigger than that.
+
+796
+00:53:19,620 --> 00:53:22,760
+And if so, read another byte or four.
+
+797
+00:53:22,760 --> 00:53:25,180
+That's how Unicode works.
+
+798
+00:53:25,680 --> 00:53:28,780
+And if you don't have a library, oh God, yeah, it's crazy.
+
+799
+00:53:28,780 --> 00:53:34,260
+If you don't have a library to iterate over it, it's insane.
+
+800
+00:53:34,260 --> 00:53:38,080
+And so one of the greatest advantages, since I'm on this kick,
+
+801
+00:53:38,080 --> 00:53:45,640
+one of the greatest advantages of the Go language is that the fundamental unit in the entire language is what's called a rune.
+
+802
+00:53:45,640 --> 00:53:49,980
+And a rune is automatically Unicode aware.
+
+803
+00:53:50,800 --> 00:53:58,900
+So when you for range over, you know, a text field or something, it automatically is Unicode aware.
+
+804
+00:53:58,900 --> 00:54:04,080
+And so it will increment appropriately based on that.
+
+805
+00:54:04,080 --> 00:54:06,620
+Yeah, or three, right?
+
+806
+00:54:06,620 --> 00:54:20,060
+But you have to, if you don't, if you want to actually use characters instead, you know, bytes, instead of runes, you have to, you can go let you cast them.
+
+807
+00:54:20,260 --> 00:54:24,340
+So you can cast them as bytes, and then it'll just iterate over the bytes itself.
+
+808
+00:54:24,340 --> 00:54:27,120
+And I haven't encountered that in Rust.
+
+809
+00:54:27,120 --> 00:54:34,780
+One of the reasons I wanted to do this slug converter is because I want to see how easy
+
+810
+00:54:34,780 --> 00:54:39,600
+it's going to be to iterate over individual runes in Rust, and if there's a library for
+
+811
+00:54:39,600 --> 00:54:40,480
+that, if it's built in.
+
+812
+00:54:40,480 --> 00:54:45,980
+I know it's kind of jumping into the deep end, but it's really important because if you
+
+813
+00:54:45,980 --> 00:54:51,060
+can't i'm almost positive it'll be fine but it's supposed to be a low level c like language and one
+
+814
+00:54:51,060 --> 00:54:54,900
+of the biggest problems with c c this kind of thing you have to use the library if you don't
+
+815
+00:54:54,900 --> 00:54:59,320
+have a library you're screwed because you have to write that algorithm yourself the thrust you can
+
+816
+00:54:59,320 --> 00:55:04,240
+turn a string into an iterator of shards with shards yeah but can you can you make them unicode
+
+817
+00:55:04,240 --> 00:55:11,840
+aware okay how do you how do you range over a unicode field that's the problem right because
+
+818
+00:55:11,840 --> 00:55:17,920
+a unicode so for example if you have an emoji in the middle of your of your string
+
+819
+00:55:17,920 --> 00:55:27,620
+um you cannot range over your charts it won't work so you have to be able to detect that one
+
+820
+00:55:27,620 --> 00:55:33,840
+of those characters is in it's in a different field because it occupies in fact people don't
+
+821
+00:55:33,840 --> 00:55:39,560
+know this about vi and a little bit of fun stuff to know about vi um if you have trying to find
+
+822
+00:55:39,560 --> 00:55:49,300
+something that has emojis in it. What do I have that has emojis in it? I think I have some stuff
+
+823
+00:55:49,300 --> 00:55:59,480
+here. Give me a second here. I have to set my opacity back. Opacity back to like, I don't know,
+
+824
+00:55:59,480 --> 00:56:07,140
+more than that. Eight. How about that? Oh, seven. All right. So, what am I thinking? I'm just going
+
+825
+00:56:07,140 --> 00:56:14,520
+go back here all right so if you stack I have some emojis I'm gonna go get you
+
+826
+00:56:14,520 --> 00:56:23,120
+guys some emojis here so I have an emoji sheet ancient
+
+827
+00:56:23,120 --> 00:56:26,880
+the people that knows but this is actually one of the nicer parts about
+
+828
+00:56:26,880 --> 00:56:37,560
+Vim and VI. Nope. Emoji. Unicode code segment. Yep. Yep. Yep. Yep. And that's actually really good. So
+
+829
+00:56:37,560 --> 00:56:44,440
+here's a markdown page that I have that has all the emojis in it. By the way, this is why I don't
+
+830
+00:56:44,440 --> 00:56:49,480
+ever use Putty anymore. Putty does not have emoji support. Somebody was saying, we don't need emojis.
+
+831
+00:56:49,480 --> 00:56:56,240
+There's a sad day when they added emojis to the terminal. And you can tell that this font I'm
+
+832
+00:56:56,240 --> 00:57:01,360
+using it's completely the emojis is completely dependent on your font on your system um but they
+
+833
+00:57:01,360 --> 00:57:06,700
+do pretty good uh i don't know i don't know jenny that'd be interesting to find out i haven't i
+
+834
+00:57:06,700 --> 00:57:12,700
+i only got i only had about about an hour and a half i was doing a hack the box no um i was yeah
+
+835
+00:57:12,700 --> 00:57:17,580
+i was doing hack the box and i was i had an ed situation so we learned it like in an hour
+
+836
+00:57:17,580 --> 00:57:25,720
+so i still i need to learn more ed uh you know yeah so what i'm trying to show you here see this
+
+837
+00:57:25,720 --> 00:57:31,680
+code down here check this am i in the way can you see this down here can you see this right here
+
+838
+00:57:31,680 --> 00:57:40,960
+am i covering it up there how's that so you see how um i'm probably right on top of it
+
+839
+00:57:40,960 --> 00:57:45,860
+i think i'm probably right on top of it you know what i can do i can actually here i'll fix that
+
+840
+00:57:45,860 --> 00:57:53,780
+there we go better so so here we are um so look at this you watch that number jump in fact the
+
+841
+00:57:53,780 --> 00:57:59,460
+only time in history that i've ever seen the number jump was when i started editing with emojis
+
+842
+00:57:59,460 --> 00:58:07,220
+this little dash that pops in there you see that dash that jumps in there that's showing you
+
+843
+00:58:07,220 --> 00:58:17,540
+the actual offset in bytes versus code characters so nine is the number of bytes and four is the
+
+844
+00:58:17,540 --> 00:58:27,680
+number of runes so watch position one two three actually three four because and that's another
+
+845
+00:58:27,680 --> 00:58:35,940
+thing about these so emojis take two bytes if I got this right yeah and to display emojis take two
+
+846
+00:58:35,940 --> 00:58:43,260
+bytes to display uh two two positions two cells two curses cells or whatever um which can really
+
+847
+00:58:43,260 --> 00:58:47,800
+missed your terminal by the way i mean i've i've been i've been putting them in blogs before it
+
+848
+00:58:47,800 --> 00:58:52,980
+gets really crazy um and then but yeah and then it's but even that it's actually a lot more in
+
+849
+00:58:52,980 --> 00:59:02,640
+bytes so as you can see it jumped up nine bytes you see that so it goes from byte two to byte nine
+
+850
+00:59:02,640 --> 00:59:12,900
+in one hop in one hop everything else is ten and it all goes up by one after that i wonder how
+
+851
+00:59:12,900 --> 00:59:20,260
+much this one is? Yep, four. So that's another. There are some that aren't as big. I'm trying to,
+
+852
+00:59:20,260 --> 00:59:27,220
+like this one, I think. Yep, two, eight. So that one's only three long. Yeah, this is UTF-8. All
+
+853
+00:59:27,220 --> 00:59:33,800
+this is UTF-8. So you see this one? This one's smaller. See how it's smaller? That one's four.
+
+854
+00:59:33,800 --> 00:59:42,080
+That one's three. Wait, wait, wait. This is fun. I've been wanting to do this. So some of them are
+
+855
+00:59:42,080 --> 00:59:49,200
+on a different plane uh emojis in the terminal is bad were you the one yeah so so if you go to
+
+856
+00:59:49,200 --> 00:59:58,400
+two three you see that look at that it goes from position two to nine that's seven bytes
+
+857
+00:59:58,400 --> 01:00:09,880
+seven bytes how can that be seven but yeah oh right because it's because it because in 64
+
+858
+01:00:11,880 --> 01:00:17,100
+I can't I can't remember this. I think it's I think it's unsigned. It's an you in 64.
+
+859
+01:00:17,100 --> 01:00:21,000
+That's what it is. An unsigned in 64, which is which is.
+
+860
+01:00:21,000 --> 01:00:28,260
+That would be to the eighth, right? Yeah, I think I finally got it.
+
+861
+01:00:28,260 --> 01:00:34,500
+I'm such a bad. I'm so bad. Dennis last miles. He gets this stuff in his sleep.
+
+862
+01:00:34,500 --> 01:00:39,020
+I'm not them. So that just that's interesting because this one is not as big.
+
+863
+01:00:39,020 --> 01:00:47,560
+look you see that that one's not as big this one only goes up that one goes from two to six so
+
+864
+01:00:47,560 --> 01:00:59,260
+that's just four um that's only four four bytes and this one is seven bytes because well yeah
+
+865
+01:00:59,260 --> 01:01:02,980
+well we know that's due to fate but what i find interesting is that this one is different
+
+866
+01:01:02,980 --> 01:01:10,240
+dennis's breathing code he definitely does uh dislike this concept
+
+867
+01:01:10,240 --> 01:01:18,540
+you could segmentation listen um i missed some comments that i'm reading back i'm going to bed
+
+868
+01:01:18,540 --> 01:01:23,540
+um so wait here two five so
+
+869
+01:01:23,540 --> 01:01:32,960
+what why is it on 20 oh that's i spazzed for a second all right so
+
+870
+01:01:32,960 --> 01:01:35,800
+two to five
+
+871
+01:01:35,800 --> 01:01:39,540
+so that's three bytes long
+
+872
+01:01:39,540 --> 01:01:41,380
+so this emoji is three bytes long
+
+873
+01:01:41,380 --> 01:01:43,580
+and if you
+
+874
+01:01:43,580 --> 01:01:45,580
+look at the Wikipedia for Unicode
+
+875
+01:01:45,580 --> 01:01:47,360
+code planes, seriously
+
+876
+01:01:47,360 --> 01:01:49,600
+it's really interesting stuff. I love
+
+877
+01:01:49,600 --> 01:01:51,620
+that stuff. So you can go look
+
+878
+01:01:51,620 --> 01:01:53,360
+at the Unicode code planes and
+
+879
+01:01:53,360 --> 01:01:55,560
+they have different planes based on
+
+880
+01:01:55,560 --> 01:01:57,560
+the number
+
+881
+01:01:57,560 --> 01:01:58,860
+of characters you can use
+
+882
+01:01:58,860 --> 01:02:01,500
+exactly because it used to be
+
+883
+01:02:01,500 --> 01:02:11,200
+variable code length right when we talked about that earlier um oh bakari corona oh gosh which is
+
+884
+01:02:11,200 --> 01:02:21,680
+somehow like python is using emojis uh hi hi bakari como se va so here we go we have so that's
+
+885
+01:02:21,680 --> 01:02:26,220
+five two to five three four five so that's the three bite so the coffee is three bite
+
+886
+01:02:26,220 --> 01:02:33,460
+that's three bite this is the biggest one this wins the cake that means that that ribbon
+
+887
+01:02:33,460 --> 01:02:41,960
+uh yeah yeah i'm sleepy too i'm going to bed so the ribbon is one of the latter additions to the
+
+888
+01:02:41,960 --> 01:02:49,500
+emojis because look at the stuff that's new uses almost all four bites every time i mean that's
+
+889
+01:02:49,500 --> 01:03:01,160
+not right all eight bytes 64 bits all 64 bits so that would be yeah yeah I mean it's really cool
+
+890
+01:03:01,160 --> 01:03:09,500
+hey look at you so that one's six that one's that's four that one's four this one is interesting
+
+891
+01:03:09,500 --> 01:03:18,560
+that one's three it's probably why it's not supported eight no eight is two to eight is seven
+
+892
+01:03:18,560 --> 01:03:36,120
+Wow. So that's four bytes. Another four bytes. Four bytes. Four bytes. Four bytes. Zany is four
+
+893
+01:03:36,120 --> 01:03:40,700
+bytes. These are all going to be 40 because these are like standard ones. Yep. Anyway.
+
+894
+01:03:40,700 --> 01:03:48,020
+Is it in 32? It is in 32. Thank you. I got it wrong. I thought it was a 64. It's a
+
+895
+01:03:48,020 --> 01:03:54,020
+uint32 in Golang. A rune is exactly the same as a uint32, unsigned in a 32-bit integer.
+
+896
+01:03:54,020 --> 01:04:02,440
+And so, yeah, I did a lot of work with that because I was making a language protocol that
+
+897
+01:04:02,440 --> 01:04:13,060
+used Unicode as segment separations, much like vt100 escape sequences, sometimes called
+
+898
+01:04:13,060 --> 01:04:19,220
+and see escape sequences the proper term is vt100 apparently uh the guy got turned into a squirt gun
+
+899
+01:04:19,220 --> 01:04:31,300
+and there is still no official skateboard emoji yeah um yeah unico's 32-bit yep that makes sense
+
+900
+01:04:31,300 --> 01:04:36,560
+that that makes me all right i mean this has been a real fun trip down memory lane uh i still can't
+
+901
+01:04:36,560 --> 01:04:41,700
+tell you who is dennis ritchie and who's brian kernigan uh actually kernigan i'll be able to
+
+902
+01:04:41,700 --> 01:04:50,040
+recognize now but richie i know has passed and so thompson is still kicking and made go uh with
+
+903
+01:04:50,040 --> 01:04:57,280
+pike pike was a was with them uh at bell labs for some time and i don't know i think pike was kind
+
+904
+01:04:57,280 --> 01:05:02,200
+of younger than them if i if i follow their association with each other and that kind of
+
+905
+01:05:02,200 --> 01:05:12,060
+guys that talk about it a lot on on the youtube but but uh but yeah so where's pike there he is
+
+906
+01:05:12,060 --> 01:05:19,020
+and then grissomer it was the young buck and he's the java guy and i don't think he has a thing nope
+
+907
+01:05:19,020 --> 01:05:25,560
+yeah he doesn't have a thing he's pretty young uh he's the java guy grissomer came from the
+
+908
+01:05:25,560 --> 01:05:26,360
+Java background.
+
+909
+01:05:26,360 --> 01:05:29,140
+Of course, Ken Thompson
+
+910
+01:05:29,140 --> 01:05:31,920
+started
+
+911
+01:05:31,920 --> 01:05:32,520
+Unix
+
+912
+01:05:32,520 --> 01:05:35,820
+with the other guys.
+
+913
+01:05:35,820 --> 01:05:39,720
+But Richie invented
+
+914
+01:05:39,720 --> 01:05:40,620
+the C language.
+
+915
+01:05:40,620 --> 01:05:43,840
+Pike's a Canadian programmer and author.
+
+916
+01:05:43,840 --> 01:05:45,660
+He's best known for his work on a Go
+
+917
+01:05:45,660 --> 01:05:47,160
+programming language at Bell Labs
+
+918
+01:05:47,160 --> 01:05:49,320
+and at Bell Labs.
+
+919
+01:05:49,320 --> 01:05:51,620
+He was a member of the Unix team
+
+920
+01:05:51,620 --> 01:05:55,440
+and he was involved in creation plan 9 from Bell Labs.
+
+921
+01:05:55,560 --> 01:06:05,100
+so so yeah and rob's really really great i love listening to him talk his wife is the one who made
+
+922
+01:06:05,100 --> 01:06:14,200
+um the the go-go for he's super you know what's funny is how many really great techs
+
+923
+01:06:14,200 --> 01:06:20,320
+technologists have married artist wives and they just get along i i have there's so many
+
+924
+01:06:20,320 --> 01:06:25,340
+similarities to the relationship between he and my my wife and i my wife's an artist
+
+925
+01:06:25,340 --> 01:06:35,800
+um kernigan didn't work on going no tamp thompson did yeah thompson is it not funny i gotta say
+
+926
+01:06:35,800 --> 01:06:43,580
+for some reason technologists get along really well with artists and so if you can find i don't
+
+927
+01:06:43,580 --> 01:06:50,820
+i can't completely fully explain it but there's some natural pairing uh
+
+928
+01:06:50,820 --> 01:06:53,060
+yeah
+
+929
+01:06:53,060 --> 01:06:55,780
+I think that's what it is
+
+930
+01:06:55,780 --> 01:06:57,920
+I think it's that you don't step
+
+931
+01:06:57,920 --> 01:06:59,000
+on each other's toes
+
+932
+01:06:59,000 --> 01:07:01,200
+but at the same time
+
+933
+01:07:01,200 --> 01:07:03,980
+you are both creative
+
+934
+01:07:03,980 --> 01:07:05,860
+and your brains work kind of
+
+935
+01:07:05,860 --> 01:07:07,700
+in the same way but in different ways
+
+936
+01:07:07,700 --> 01:07:08,900
+enough for it to be interesting
+
+937
+01:07:08,900 --> 01:07:11,580
+or it's just that they're both bipolar
+
+938
+01:07:11,580 --> 01:07:13,860
+could be two sides of the same
+
+939
+01:07:13,860 --> 01:07:16,060
+late night with David Letterman
+
+940
+01:07:16,060 --> 01:07:17,260
+I don't
+
+941
+01:07:17,260 --> 01:07:19,380
+he was actually on the television with late night
+
+942
+01:07:19,380 --> 01:07:22,360
+I remember. Author and illustrator
+
+943
+01:07:22,360 --> 01:07:25,280
+in the U.S. and Australia.
+
+944
+01:07:25,280 --> 01:07:29,260
+Hmm.
+
+945
+01:07:29,260 --> 01:07:32,500
+I think it might be. Hey, there's the midnight
+
+946
+01:07:32,500 --> 01:07:35,700
+hour ringing to go to bed.
+
+947
+01:07:35,700 --> 01:07:39,280
+Tell me to go to bed. Now, Richie's the one that I can never
+
+948
+01:07:39,280 --> 01:07:41,600
+spot, though, in a crowd.
+
+949
+01:07:41,600 --> 01:07:45,100
+I guess I don't.
+
+950
+01:07:48,680 --> 01:07:49,640
+Richie's gone, though.
+
+951
+01:07:49,640 --> 01:07:50,500
+What am I talking about?
+
+952
+01:07:50,500 --> 01:07:52,740
+Ken Thompson's the one you don't see around much.
+
+953
+01:07:52,740 --> 01:07:54,180
+Does he ever get around?
+
+954
+01:07:54,180 --> 01:08:00,940
+Does our friend who looks like a serial killer get around much?
+
+955
+01:08:00,940 --> 01:08:03,600
+Yeah, it is time to go to bed.
+
+956
+01:08:03,600 --> 01:08:04,140
+Hey, Bob.
+
+957
+01:08:04,140 --> 01:08:05,820
+See you later, buddy.
+
+958
+01:08:05,820 --> 01:08:07,340
+I'm going to bed myself.
+
+959
+01:08:07,340 --> 01:08:11,320
+I was searching for Bob because I thought of you.
+
+960
+01:08:11,320 --> 01:08:16,120
+I want to search for Ken Thompson.
+
+961
+01:08:16,820 --> 01:08:22,100
+i've never seen ken thompson speak ever i i've talked i love the youtube because i can
+
+962
+01:08:22,100 --> 01:08:25,220
+he does look like guilfoyle i almost wonder if it's modeled after him
+
+963
+01:08:25,220 --> 01:08:30,740
+because he's like very low-key and everything i mean kernigan's all over the place talking to
+
+964
+01:08:30,740 --> 01:08:36,100
+everybody um ken thompson interview
+
+965
+01:08:41,220 --> 01:08:47,220
+brennan kernigan interviews ken thompson thank you he still looks like a cellular killer
+
+966
+01:08:47,220 --> 01:09:03,460
+the vintage computer federation thank you what a bunch of geeks because of 40 50 60 volunteers
+
+967
+01:09:03,460 --> 01:09:08,020
+year-round that this happens i could do nothing alone i used to and that's like when i did it
+
+968
+01:09:08,020 --> 01:09:14,500
+alone i had hair uh um so our hashtag throughout the weekend is vcf east please use it and that's
+
+969
+01:09:14,500 --> 01:09:21,940
+our website uh hashtag nerd jokes
+
+970
+01:09:21,940 --> 01:09:32,340
+we gotta love it t-shirt touch in the belt classic so dan roganthe was one of our original
+
+971
+01:09:32,340 --> 01:09:37,060
+members of our group like in 2005 uh last year he couldn't make it here because he was fighting
+
+972
+01:09:37,060 --> 01:09:40,820
+stage four cancer and unfortunately he did pass away his daughters are here I
+
+973
+01:09:40,820 --> 01:09:44,680
+know he'd be very proud of that Dan used to design our old t-shirts all the
+
+974
+01:09:44,680 --> 01:09:51,820
+awesome t-shirts oh god my friend Dan interpretive artists not so much this
+
+975
+01:09:51,820 --> 01:10:02,100
+is probably true special thanks to InfoAid Science Center for hosting us
+
+976
+01:10:02,100 --> 01:10:06,900
+hackaday our sponsor a few days we're called a Vax 9000
+
+977
+01:10:06,900 --> 01:10:12,540
+whoo-hoo computationally and physically largest computer deck ever built there
+
+978
+01:10:12,540 --> 01:10:17,940
+were about three dozen ever made and we got the last one it was in service six
+
+979
+01:10:17,940 --> 01:10:20,720
+months ago by an Air Force defense contractor in Colorado
+
+980
+01:10:20,720 --> 01:10:25,500
+holy house what they did with it our policy is we only accept donations we
+
+981
+01:10:25,500 --> 01:10:28,260
+Oh, my God.
+
+982
+01:10:28,260 --> 01:10:31,160
+Because tomorrow is Joe DeCure from Atari.
+
+983
+01:10:31,160 --> 01:10:37,280
+A little, you know, mule log or something like that.
+
+984
+01:10:37,280 --> 01:10:38,280
+Okay.
+
+985
+01:10:38,280 --> 01:10:39,340
+Yeah, we don't need that.
+
+986
+01:10:39,340 --> 01:10:40,660
+They got the last one.
+
+987
+01:10:40,660 --> 01:10:41,660
+Damn.
+
+988
+01:10:41,660 --> 01:10:46,140
+So Ken and I were at Bell Labs together a very, very long time ago.
+
+989
+01:10:46,140 --> 01:10:48,740
+He arrived at Bell Labs in the mid-60s.
+
+990
+01:10:48,740 --> 01:10:50,460
+I'll let him say more about that.
+
+991
+01:10:50,460 --> 01:10:51,460
+That would be fun.
+
+992
+01:10:51,460 --> 01:10:55,140
+He arrived as a summer in a system that we all know and love and have used for a very,
+
+993
+01:10:55,140 --> 01:11:00,920
+very long time um he's been recognized for that with all kinds of awards and i will not embarrass
+
+994
+01:11:00,920 --> 01:11:07,280
+him by going through too many of them uh but it includes things like the uh he's like he's like
+
+995
+01:11:07,280 --> 01:11:12,900
+your original gray beard and yeah he looks like he wants to kill you
+
+996
+01:11:12,900 --> 01:11:21,000
+eat the marrow of your bones to power his eunuch's brain
+
+997
+01:11:21,000 --> 01:11:31,380
+I mean he's he's a wonderful guy probably but I yeah I have no doubt short fire
+
+998
+01:11:31,380 --> 01:11:38,400
+bear with long the collar versus long library Richard so he's literally has
+
+999
+01:11:38,400 --> 01:11:46,860
+exactly the same hairstyle who's judging me somebody's judging me oh yeah t-shirt
+
+1000
+01:11:46,860 --> 01:11:55,760
+oh yeah i i was in school in berkeley and i was uh berkeley of course i don't know can i just say
+
+1001
+01:11:55,760 --> 01:12:00,760
+something people who go to berkeley are automatically like overcharged with condescension
+
+1002
+01:12:00,760 --> 01:12:07,200
+i have no idea why this is i keep running into people from berkeley who all have a similar
+
+1003
+01:12:07,200 --> 01:12:14,140
+attitude it is just insane um still has a a boatload of swagger he really does does he not
+
+1004
+01:12:14,140 --> 01:12:19,900
+applies but i was a professional student yeah i just i just drifted along that's yeah you know
+
+1005
+01:12:19,900 --> 01:12:26,220
+enrolled in class i got a electrical engineering degree but it was easy because uh i was an
+
+1006
+01:12:26,220 --> 01:12:36,300
+electrical hobbyist for essentially 10 years before that and uh but i consumed computers you
+
+1007
+01:12:36,300 --> 01:12:42,220
+know i loved them you know yep uh he we just there it's confirmed right now he just said he
+
+1008
+01:12:42,220 --> 01:12:44,500
+He ate computers and small children.
+
+1009
+01:12:44,500 --> 01:12:48,220
+I'm just having fun.
+
+1010
+01:12:48,220 --> 01:12:49,380
+I'm just having fun.
+
+1011
+01:12:49,380 --> 01:12:52,760
+Oh, boy, please, no.
+
+1012
+01:12:52,760 --> 01:13:02,780
+So it was being invented, and there's big recruiting towards the end of that year where all the companies come.
+
+1013
+01:13:02,780 --> 01:13:04,360
+All right, time for us to go.
+
+1014
+01:13:04,360 --> 01:13:05,940
+I need to watch some more videos.
+
+1015
+01:13:06,420 --> 01:13:14,520
+and somebody just wander over, look in, and choose, you know, any one of the combinatorics
+
+1016
+01:13:14,520 --> 01:13:17,880
+to find out who you're going to fight, and twice over was kind of the budget.
+
+1017
+01:13:17,880 --> 01:13:19,380
+Who you're going to fight, did you hear that?
+
+1018
+01:13:19,380 --> 01:13:25,300
+We got it before, you'd type one, two, plus, and it would say four, you know, whatever it was.
+
+1019
+01:13:25,300 --> 01:13:28,360
+McElroy sat there.
+
+1020
+01:13:28,360 --> 01:13:30,320
+Oh my gosh, I've got to watch this.
+
+1021
+01:13:30,320 --> 01:13:32,320
+Just not tonight, I'm going to post late.
+
+1022
+01:13:34,280 --> 01:13:40,440
+what did you do on your saturday night oh i sat and watched a bunch of old
+
+1023
+01:13:40,440 --> 01:13:44,420
+old farts talking about
+
+1024
+01:13:44,420 --> 01:13:50,900
+i'm not saying anything bad about him i'm just i was just we were just having
+
+1025
+01:13:50,900 --> 01:13:55,280
+bob you need to know it was kind of a running joke because because in the other video in the
+
+1026
+01:13:55,280 --> 01:14:02,960
+70s he looks like scary he's obviously a very kind man and so yeah i can
+
+1027
+01:14:02,960 --> 01:14:04,820
+the post wrote a story on it
+
+1028
+01:14:04,820 --> 01:14:06,320
+it was a very good story
+
+1029
+01:14:06,320 --> 01:14:08,600
+I'm more scared of
+
+1030
+01:14:08,600 --> 01:14:11,480
+I can never say his name
+
+1031
+01:14:11,480 --> 01:14:14,320
+how do you say C++ guy's name
+
+1032
+01:14:14,320 --> 01:14:18,180
+I can never say his name
+
+1033
+01:14:18,180 --> 01:14:19,240
+I try so hard
+
+1034
+01:14:19,240 --> 01:14:23,800
+it's time for me to go to bed
+
+1035
+01:14:23,800 --> 01:14:25,600
+who should we raid
+
+1036
+01:14:25,600 --> 01:14:27,820
+or at least relax
+
+1037
+01:14:27,820 --> 01:14:29,360
+besides being here with you
+
+1038
+01:14:29,360 --> 01:14:30,300
+nut balls
+
+1039
+01:14:30,300 --> 01:14:40,460
+um who should i who should i read i was joking oh right right uh uh me uh i know i'm late too
+
+1040
+01:14:40,460 --> 01:14:43,800
+i we're not watching the c plus plus guy no
+
+1041
+01:14:43,800 --> 01:14:53,940
+jordan he's he's really funny but my god he's exactly like the language
+
+1042
+01:14:53,940 --> 01:15:01,700
+no offense um all right so annular solar eclipse
+
+1043
+01:15:01,700 --> 01:15:10,560
+35 minutes later vikari um all right is there anybody we can uh left worth rate yeah let's
+
+1044
+01:15:10,560 --> 01:15:15,580
+please rate a gamer somebody find us a gamer worth rating i don't even care i don't even care
+
+1045
+01:15:15,580 --> 01:15:21,680
+twitch top these are just all the top gamers i mean all the top oh strager's got a high
+
+1046
+01:15:21,680 --> 01:15:23,340
+watching Raid down there.
+
+1047
+01:15:23,340 --> 01:15:25,940
+Yeah, Strager's much more interesting
+
+1048
+01:15:25,940 --> 01:15:27,180
+than watching a bunch of old farts.
+
+1049
+01:15:27,180 --> 01:15:32,200
+We should rate Strager.
+
+1050
+01:15:32,200 --> 01:15:33,540
+He's like, oh.
+
+1051
+01:15:33,540 --> 01:15:37,080
+Yeah.
+
+1052
+01:15:37,080 --> 01:15:39,060
+Who else we got?
+
+1053
+01:15:39,060 --> 01:15:40,140
+I kind of want to...
+
+1054
+01:15:40,140 --> 01:15:42,080
+I mean, I loved Hikari Knight.
+
+1055
+01:15:42,080 --> 01:15:43,560
+I loved Raiding him the other day.
+
+1056
+01:15:43,560 --> 01:15:45,420
+Can we please not Raid...
+
+1057
+01:15:45,420 --> 01:15:47,700
+Can we Raid somebody not in Science and Tech?
+
+1058
+01:15:47,700 --> 01:15:49,280
+Who is Summit1G?
+
+1059
+01:15:50,780 --> 01:15:52,060
+I don't know who that is.
+
+1060
+01:15:52,060 --> 01:15:56,480
+Summit1g
+
+1061
+01:15:56,480 --> 01:15:59,600
+is...
+
+1062
+01:15:59,600 --> 01:16:00,840
+Oh, God. Really?
+
+1063
+01:16:00,840 --> 01:16:03,000
+You guys won't get to say anything
+
+1064
+01:16:03,000 --> 01:16:03,800
+if you go in there.
+
+1065
+01:16:03,800 --> 01:16:11,060
+I mean, I'm not opposed to it, but...
+
+1066
+01:16:11,060 --> 01:16:14,160
+Who should we raid?
+
+1067
+01:16:14,160 --> 01:16:16,960
+Twitch.tv
+
+1068
+01:16:16,960 --> 01:16:18,120
+to end out this day.
+
+1069
+01:16:19,320 --> 01:16:22,220
+Actually, I kind of want to find some...
+
+1070
+01:16:22,220 --> 01:16:23,960
+I mean, they're just going to go to bed, too.
+
+1071
+01:16:23,960 --> 01:16:27,240
+There's not very many Unix streamers, to tell you the truth.
+
+1072
+01:16:27,240 --> 01:16:29,460
+Just in general.
+
+1073
+01:16:29,460 --> 01:16:31,160
+I've noticed that's a problem.
+
+1074
+01:16:31,160 --> 01:16:35,580
+Following browse.
+
+1075
+01:16:35,580 --> 01:16:37,960
+No, I don't want to browse.
+
+1076
+01:16:37,960 --> 01:16:39,680
+Failed to load module.
+
+1077
+01:16:39,680 --> 01:16:40,720
+What does that mean?
+
+1078
+01:16:40,720 --> 01:16:42,560
+Firefox.
+
+1079
+01:16:42,560 --> 01:16:45,360
+Science and Tech.
+
+1080
+01:16:45,360 --> 01:16:47,860
+Burke Black?
+
+1081
+01:16:47,860 --> 01:16:48,340
+Who's that?
+
+1082
+01:16:49,320 --> 01:16:56,680
+oh wait there's me being silly i'm like laughing and i'm like hey that's me
+
+1083
+01:16:56,680 --> 01:17:06,940
+um who else we got over here uh 1.4 brooke black
+
+1084
+01:17:06,940 --> 01:17:12,900
+all right i trust you since i don't know how to raid from twitch
+
+1085
+01:17:15,040 --> 01:17:16,280
+I'm not kidding.
+
+1086
+01:17:16,280 --> 01:17:19,920
+I have forgotten completely how to raid from Twitch.
+
+1087
+01:17:19,920 --> 01:17:22,540
+Bob Ross.
+
+1088
+01:17:22,540 --> 01:17:24,540
+He's not here anymore, is he?
+
+1089
+01:17:24,540 --> 01:17:29,920
+Ba-ba-ba-ba-boo-bee-boo-boo-doo-doo.
+
+1090
+01:17:29,920 --> 01:17:32,280
+Dresses like a pirate.
+
+1091
+01:17:32,280 --> 01:17:35,720
+Means Twitch devs are bad.
+
+1092
+01:17:35,720 --> 01:17:41,580
+I have to click here so I can do the raid.
+
+1093
+01:17:41,580 --> 01:17:44,760
+43 viewers are ready to go.
+
+1094
+01:17:45,040 --> 01:17:51,340
+hey thanks for joining me for this crazy day i may be back a little bit tomorrow but for the
+
+1095
+01:17:51,340 --> 01:17:56,000
+most part i'm going to be off tomorrow reading books and stuff i'm going to read some more of
+
+1096
+01:17:56,000 --> 01:18:03,620
+my innovators book and uh maybe writing in the morning guys have a great night have a happy day
+
+1097
+01:18:03,620 --> 01:18:09,600
+tomorrow to all the fathers out there happy father's day apparently it's father's day i am
+
+1098
+01:18:09,600 --> 01:18:16,040
+a bad son i need to get to my father tell him hello uh and we'll take care and see you later
+
+1099
+01:18:39,600 --> 01:18:44,580
+He's funny.
+

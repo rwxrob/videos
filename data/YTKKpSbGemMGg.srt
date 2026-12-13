@@ -1,0 +1,5268 @@
+1
+00:00:00,000 --> 00:00:04,800
+All right, so I do want to report, and I'll repeat, some of you have heard this already.
+
+2
+00:00:04,800 --> 00:00:05,840
+I'm going to go ahead and repeat this.
+
+3
+00:00:05,840 --> 00:00:14,040
+I just discovered what a hassle it's going to be to run Talos on my Mac minis, and I
+
+4
+00:00:14,040 --> 00:00:22,040
+have mostly decided not to do it, and to go back to just running Ubuntu server on them.
+
+5
+00:00:22,040 --> 00:00:23,000
+How's it going?
+
+6
+00:00:23,000 --> 00:00:25,560
+And I want to tell you why.
+
+7
+00:00:25,560 --> 00:00:28,560
+I want to justify my thinking on that.
+
+8
+00:00:28,560 --> 00:00:36,120
+and i'm kind of disappointed because i was super excited about talos um but having rethought all
+
+9
+00:00:36,120 --> 00:00:42,760
+of this it's not entirely sour grapes to say i'm kind of glad that i went through this because
+
+10
+00:00:42,760 --> 00:00:51,840
+i think talos is the wrong pick for the hardware and the situation that i have been setting up
+
+11
+00:00:51,840 --> 00:01:00,920
+let me describe why. Let me start by saying that I think I found the optimal Talos deployment.
+
+12
+00:01:00,920 --> 00:01:06,780
+And if you go, if you, by the way, Talos has got, just before I start saying why I don't want to use
+
+13
+00:01:06,780 --> 00:01:17,800
+it, there's still a lot of reasons to use Sidero. And they have a really great, where is it? They
+
+14
+00:01:17,800 --> 00:01:24,820
+have a a really great page called use cases and i if so i am not giving up on scenario and talos i
+
+15
+00:01:24,820 --> 00:01:31,900
+just am not set up to do it right now they have i strongly suggest that you read uh internal
+
+16
+00:01:31,900 --> 00:01:36,640
+kubernetes platforms uh kubernetes at the edge kubernetes for regulated environments which
+
+17
+00:01:36,640 --> 00:01:41,620
+includes the air gapped environment that i'm building at home um in the in the previous video
+
+18
+00:01:41,620 --> 00:01:46,040
+by the way to this one i did an hour-long explanation of why i think air gapped are the
+
+19
+00:01:46,040 --> 00:01:54,200
+only option for a home data center without impacting your entire family. And I strongly am
+
+20
+00:01:54,200 --> 00:01:58,140
+an advocate for AirGap now. In fact, the more I talked myself through it, I was like, oh my God,
+
+21
+00:01:58,140 --> 00:02:01,760
+there's like so many things I didn't even think about that I kind of discovered as I was talking
+
+22
+00:02:01,760 --> 00:02:06,300
+through it. So AirGap environment is where it's at. And that's what they mean by regulated
+
+23
+00:02:06,300 --> 00:02:10,620
+environments. Portable Kubernetes clusters. In other words, you can just move with your cluster
+
+24
+00:02:10,620 --> 00:02:15,900
+and hybrid Kubernetes. So make sure you read all those use cases. There are a lot of good
+
+25
+00:02:15,900 --> 00:02:26,440
+ones there um and so so so yeah so here we have what i had before now i've i've revised all of
+
+26
+00:02:26,440 --> 00:02:32,040
+this uh quite a bit and i'll talk about it later and i i don't i mean i just if you haven't seen
+
+27
+00:02:32,040 --> 00:02:39,280
+this i have the air gap this is the the conceptual air gap data center lab uh which i am going to be
+
+28
+00:02:39,280 --> 00:02:46,000
+including in my uh write-up about you know the path of joy and happiness to it engineering career
+
+29
+00:02:46,000 --> 00:02:51,900
+because this is having one of these having the different components of this maybe not the whole
+
+30
+00:02:51,900 --> 00:02:59,260
+thing but having the server after you know moving progressively evolving your your home lab as you
+
+31
+00:02:59,260 --> 00:03:04,860
+evolve as an it engineer is a part of the the thing it's a part of the path so i think that's
+
+32
+00:03:04,860 --> 00:03:09,680
+what I actually started out streaming about tonight. I'm writing that book, The Path of Joy
+
+33
+00:03:09,680 --> 00:03:14,900
+and Happiness as an IT engineer. And I'm getting ready to write that so I can help people from very
+
+34
+00:03:14,900 --> 00:03:20,520
+early age, as young as 10. And I'm going to go ahead and reread the email that I just got really
+
+35
+00:03:20,520 --> 00:03:24,860
+quick since I wasn't planning on doing this. But since this is going to go on YouTube, I do want
+
+36
+00:03:24,860 --> 00:03:31,660
+to have this on YouTube. And believe me, this relates to the whole Talos thing. Hey, Mr. Rob,
+
+37
+00:03:31,660 --> 00:03:34,700
+how's life with you? I wanted to check in and make sure you're doing well these days. Are you still
+
+38
+00:03:34,700 --> 00:03:39,060
+uh teaching we found a replace we have never found a replacement for you and what you did for dj's
+
+39
+00:03:39,060 --> 00:03:44,300
+uh life as an education you are still his favorite teacher i just i just asked last week he's at
+
+40
+00:03:44,300 --> 00:03:48,340
+unc early college now and still hasn't loved the teacher as much as you if you're doing anything
+
+41
+00:03:48,340 --> 00:03:52,180
+with the kiddos right now please let us know there's nothing good out there the coding programs
+
+42
+00:03:52,180 --> 00:03:56,640
+i've seen for his age are so beneath his potential based on how you taught him they will only bore him
+
+43
+00:03:56,640 --> 00:04:02,660
+and seem like something else he has to do anyone any who thanks for the thanks for uh thanks in
+
+44
+00:04:02,660 --> 00:04:09,540
+advance now this so what i'm trying to say here is that this particular kind of infrastructure
+
+45
+00:04:09,540 --> 00:04:16,160
+building this out is more valuable to help people even you know young people or old people learn
+
+46
+00:04:16,160 --> 00:04:22,780
+than anything else we're heading into the convention stuff and so so i'm i'm getting
+
+47
+00:04:22,780 --> 00:04:26,740
+sidetracked but i want to before i throw this diagram at you i wanted to show you that that's
+
+48
+00:04:26,740 --> 00:04:32,640
+why i was so excited that this was going to be my talus cluster so the the long and short of it is
+
+49
+00:04:32,640 --> 00:04:42,240
+why no talos um these mac minis do not do ipixi very well and even if i i did get it to work it
+
+50
+00:04:42,240 --> 00:04:47,660
+was a pain in the butt it's probably something i could still debug um so let me let me just tell
+
+51
+00:04:47,660 --> 00:04:53,060
+you my story and you can kind of make your own decisions so i i tried it on an optiplex which
+
+52
+00:04:53,060 --> 00:04:57,180
+is one of these guys on the top and then i tried it on these other one of these other mac minis
+
+53
+00:04:57,180 --> 00:05:05,480
+uh, mini one actually. And I had to burn a USB stick from, uh, the Pixie site, which you can go
+
+54
+00:05:05,480 --> 00:05:12,500
+find, um, trying to find where the Pixie site is. I mean, if you search for iPixie, you can find it.
+
+55
+00:05:12,500 --> 00:05:20,720
+Uh, and, and then, uh, so this is a firmware site. And in case you're wondering, iPixie is
+
+56
+00:05:20,720 --> 00:05:25,660
+GPixie. There's lots of blogs out there about GPixie. iPixie is now that you can click on the
+
+57
+00:05:25,660 --> 00:05:31,200
+back. I'll tell you right here. Um, how does it relate to Gpixi? Ipixi is official replacement
+
+58
+00:05:31,200 --> 00:05:40,680
+for Gpixi. So, but as I was reading through this, it became obvious that, that it's, I don't have
+
+59
+00:05:40,680 --> 00:05:46,220
+any very many options on Mac minis. Um, I, in fact, I was super happy that I was able to even
+
+60
+00:05:46,220 --> 00:05:55,100
+install, you know, Ubuntu server on there, uh, which works by the way. And, but so I burned
+
+61
+00:05:55,100 --> 00:06:01,880
+an ipixi to call it a chain booter bios um or firmware onto a usb stick and i booted off the
+
+62
+00:06:01,880 --> 00:06:08,360
+usb stick you know using the option to boot from stick and and it did it but it waited around it
+
+63
+00:06:08,360 --> 00:06:20,280
+took about 10 minutes for it to get off of the checking all devices screen and my best guess on
+
+64
+00:06:20,280 --> 00:06:26,720
+that is that it didn't have a DHCP server to go to. And so it had this like excruciatingly long,
+
+65
+00:06:26,720 --> 00:06:34,140
+uh, timeout pulling, you know, window where it was trying to get DHCP resolution and it couldn't
+
+66
+00:06:34,140 --> 00:06:39,840
+find it. Um, and, and since I went back to this air gap network, there is no DHCP server on this
+
+67
+00:06:39,840 --> 00:06:46,740
+network at all. Uh, however, the last time I did this, uh, when I did it on the Optiplex,
+
+68
+00:06:46,740 --> 00:06:52,220
+it popped up right away and it gave me the ipix command prompt and you can go into there
+
+69
+00:06:52,220 --> 00:06:59,320
+uh what storage use we don't have we don't have any storage yet the storage is just going to be
+
+70
+00:06:59,320 --> 00:07:05,060
+nfs for now and local local attach storage there's no nas in here the plex is an omni is an opti
+
+71
+00:07:05,060 --> 00:07:09,400
+plex still and these these have terabyte drives i'm probably going to put them in a sf cluster
+
+72
+00:07:09,400 --> 00:07:17,780
+or something. We'll talk about that later. So, um, anyway, so, so the mini would not
+
+73
+00:07:17,780 --> 00:07:24,400
+get to the IPICC prompt. The really cool thing about IPICC is when you run it, you can actually
+
+74
+00:07:24,400 --> 00:07:32,520
+interrupt it and you can get a command line and you can get a DHCP lease and you can see all the
+
+75
+00:07:32,520 --> 00:07:39,680
+other stuff and you know you can you can actually pull down uh something from the internet and and
+
+76
+00:07:39,680 --> 00:07:47,740
+run it uh but the minis minis just had no luck um and and i personally believe it's because it's
+
+77
+00:07:47,740 --> 00:07:54,180
+something to do with the hardware um but but i don't know so and and then i mean as i started
+
+78
+00:07:54,180 --> 00:07:58,100
+thinking about what it would take to do this and where i was going and i i was getting ready to set
+
+79
+00:07:58,100 --> 00:08:02,620
+up the DHCP server over here so that I could try it again and see if that slows everything down.
+
+80
+00:08:02,620 --> 00:08:07,280
+I mean, if it speeds it up, that slows it down by having a DHCP server to go to. Maybe if it has
+
+81
+00:08:07,280 --> 00:08:12,880
+a, if it gets this DHCP IP address, maybe it'll get me to the command prompt faster. I don't know.
+
+82
+00:08:12,880 --> 00:08:17,400
+I didn't get there because the thought process I went through as soon as I figured out all these
+
+83
+00:08:17,400 --> 00:08:24,640
+problems was related to, it went something like this. So I was like, well, okay, in a perfect
+
+84
+00:08:24,640 --> 00:08:32,020
+scenario. If I do get this to work, this is what I'm going to have to do to make Talos work. Now
+
+85
+00:08:32,020 --> 00:08:38,260
+Talos, you got to remember, Talos is supposed to make your life easier, right? It's supposed to
+
+86
+00:08:38,260 --> 00:08:48,160
+make your life easier by combining all of the infrastructure management into the cluster API
+
+87
+00:08:48,160 --> 00:08:54,580
+stuff and basically turning your entire machine into a Kubernetes node that can only be
+
+88
+00:08:54,580 --> 00:09:01,300
+managed by cluster CTL and by Talos and all that stuff and hiding you from all those pesky details
+
+89
+00:09:01,300 --> 00:09:07,200
+like, you know, NVIDIA drivers, which only have beta support in Talos and other stuff like that.
+
+90
+00:09:07,200 --> 00:09:13,040
+So that got me thinking about some things. And this is what I want to, this is my thought process
+
+91
+00:09:13,040 --> 00:09:22,080
+as to why I think Talos is a horrible pick for these Mac minis. So when I thought, oh yeah,
+
+92
+00:09:22,080 --> 00:09:33,420
+that would be great so um if i okay so in a best case scenario i would have and i almost did this
+
+93
+00:09:33,420 --> 00:09:38,700
+i almost bought i mean i have a whole bunch of eight gigabyte usb sticks right because there's
+
+94
+00:09:38,700 --> 00:09:42,680
+no cd-rom on these or anything everybody all the ipixie things tell you to burn a cd-rom and have
+
+95
+00:09:42,680 --> 00:09:47,000
+it be permanently in your device so that when it boots it boots off the cd-rom which which tricks
+
+96
+00:09:47,000 --> 00:09:51,160
+it into doing its thing that it should have done anyway if it was a modern device and had to and
+
+97
+00:09:51,160 --> 00:09:56,280
+had netboot right so all of that stuff is to get around the hassle of you're not having netboot
+
+98
+00:09:56,280 --> 00:10:04,360
+because you have old hardware or you know stupid apple hardware and so that's already a huge huge
+
+99
+00:10:04,360 --> 00:10:11,800
+exceptional amount of work just to get pixie even on it so i would have to i would have to burn 20
+
+100
+00:10:11,800 --> 00:10:20,040
+i would have to burn 23 uh usb sticks i would have to permanently have them attached to the devices
+
+101
+00:10:20,040 --> 00:10:24,360
+When I booted the device, every time I booted the device, I would have to go in there and
+
+102
+00:10:24,360 --> 00:10:30,160
+hit B on every device to get it to boot from the Pixie Boot because you can't set that
+
+103
+00:10:30,160 --> 00:10:33,380
+as your default boot path because Mac doesn't let you do that.
+
+104
+00:10:33,380 --> 00:10:36,640
+By default, Mac always boots from the...
+
+105
+00:10:36,640 --> 00:10:37,440
+It's so annoying.
+
+106
+00:10:37,440 --> 00:10:42,320
+But you cannot go in there and say, I want to boot from this USB stick every time.
+
+107
+00:10:42,320 --> 00:10:43,420
+In order to boot from USB...
+
+108
+00:10:43,420 --> 00:10:45,700
+And by the way, there's a lot of Mac...
+
+109
+00:10:45,700 --> 00:10:47,280
+the newer Macs don't even do,
+
+110
+00:10:47,280 --> 00:10:50,800
+they do EFI boot versus this other kind of boot.
+
+111
+00:10:50,800 --> 00:10:53,700
+So there was a whole bunch of people
+
+112
+00:10:53,700 --> 00:10:55,020
+complaining about the modern Mac hardware,
+
+113
+00:10:55,020 --> 00:10:57,900
+not even booting from USB at all, like at all.
+
+114
+00:10:57,900 --> 00:11:03,280
+And then I'm starting to regret my criticism
+
+115
+00:11:03,280 --> 00:11:06,400
+of Red Hat for not supporting Mac Linux stuff.
+
+116
+00:11:06,400 --> 00:11:08,020
+You know, like, hey, how dare you?
+
+117
+00:11:08,020 --> 00:11:10,180
+You should always support Linux
+
+118
+00:11:10,180 --> 00:11:11,220
+no matter where it occurs.
+
+119
+00:11:11,220 --> 00:11:12,340
+And I still agree by that.
+
+120
+00:11:12,340 --> 00:11:13,920
+And Ubuntu runs much more cleanly
+
+121
+00:11:13,920 --> 00:11:15,660
+on these Mac minis than Red Hat.
+
+122
+00:11:15,700 --> 00:11:20,300
+did i had to do a bunch of other crap and extra steps to even get red hat to install and run on
+
+123
+00:11:20,300 --> 00:11:25,640
+their ubuntu server just went right on it worked no problems at all so you know count your lucky
+
+124
+00:11:25,640 --> 00:11:30,160
+stars for that and and because i don't want to throw away these machines these are left over
+
+125
+00:11:30,160 --> 00:11:34,180
+this whole way i have them otherwise i mean it's you know i was like it's it's it's like twenty
+
+126
+00:11:34,180 --> 00:11:38,260
+twenty three thousand dollars with computing hardware i'm not gonna i'm gonna use it for
+
+127
+00:11:38,260 --> 00:11:44,340
+something instead if this is mac minis and they never get recoup the cost so i'm like hmm okay
+
+128
+00:11:44,340 --> 00:11:50,380
+uh boycott apple yes oh i agree i agree with apple apple's very predatory yeah
+
+129
+00:11:50,380 --> 00:11:57,100
+and and i um look i i am not an apple fan i don't know how many times i've had to say that
+
+130
+00:11:57,100 --> 00:12:02,620
+i am not an apple company fan uh i happen to use their hardware because it's i would much rather
+
+131
+00:12:02,620 --> 00:12:11,180
+have a mac pro than a windows machine at work um mostly because they're usually higher better value
+
+132
+00:12:11,180 --> 00:12:15,900
+and and they actually work as opposed to the windows thing they gave me couldn't run a vm on
+
+133
+00:12:15,900 --> 00:12:22,700
+it and anything uh and you know they're they're just amazing devices it's just the company itself
+
+134
+00:12:22,700 --> 00:12:29,980
+is horrible so all what's the reality the reality is if i'm if i even was going to get this hack to
+
+135
+00:12:29,980 --> 00:12:36,300
+work i would have had to purchase 23 8 gigabyte or whatever uh you get this the smallest you can get
+
+136
+00:12:36,300 --> 00:12:43,020
+these days uh usb sticks make them permanently attached i would have to burn all of those
+
+137
+00:12:43,020 --> 00:12:47,740
+have those attached and then every time i had a power outage right now until i get my usb which i
+
+138
+00:12:47,740 --> 00:12:55,420
+i mean my uh my universal power supply ups um and even if i did have a ups in order to boot
+
+139
+00:12:55,420 --> 00:13:00,860
+these again to get them to get the new os which is pretty common by the way right so in order to
+
+140
+00:13:00,860 --> 00:13:06,220
+get the new os on these things what do you have to do you have to reboot them right so what i'm
+
+141
+00:13:06,220 --> 00:13:14,140
+telling you is that based on my interactions with the mac stuff i could not so let's say okay so so
+
+142
+00:13:14,140 --> 00:13:23,740
+talos i know enough about talos to know uh uh not to put to put me to work on a mac of a practice
+
+143
+00:13:23,740 --> 00:13:33,100
+because near zero yeah so um that was our problem too so so the the whole appeal of talos and this
+
+144
+00:13:33,100 --> 00:13:35,440
+This is, I think I really saved myself a lot of time
+
+145
+00:13:35,440 --> 00:13:36,540
+by making this decision early.
+
+146
+00:13:36,540 --> 00:13:39,000
+The whole appeal of Talos is that I'm supposed to be able
+
+147
+00:13:39,000 --> 00:13:42,040
+to reconfigure the hardware,
+
+148
+00:13:42,040 --> 00:13:45,100
+including partition tables and stuff.
+
+149
+00:13:45,100 --> 00:13:47,800
+I mean, Talos will do all that internally
+
+150
+00:13:47,800 --> 00:13:50,620
+by restarting, by just restarting.
+
+151
+00:13:50,620 --> 00:13:53,660
+The whole appeal of it is that you go into the BIOS
+
+152
+00:13:53,660 --> 00:13:55,440
+on these machines and you set them and forget them.
+
+153
+00:13:55,440 --> 00:13:58,420
+And then when they reboot, they automatically get all of their,
+
+154
+00:13:58,420 --> 00:14:00,960
+they get a brand new Pixie boot image
+
+155
+00:14:00,960 --> 00:14:03,180
+that's been customized for that device.
+
+156
+00:14:03,180 --> 00:14:05,880
+That's the whole idea behind the HTTP PIXI server.
+
+157
+00:14:05,880 --> 00:14:08,860
+So you have an HTTP PIXI server for Talos
+
+158
+00:14:08,860 --> 00:14:10,720
+that is managed by Talos.
+
+159
+00:14:10,720 --> 00:14:12,220
+I'm sorry, by Sedaro.
+
+160
+00:14:12,220 --> 00:14:13,580
+It's managed by Sedaro.
+
+161
+00:14:13,580 --> 00:14:15,440
+And while you're setting up Sedaro,
+
+162
+00:14:15,440 --> 00:14:18,560
+then when you boot from the Mac mini,
+
+163
+00:14:18,560 --> 00:14:24,180
+the idea is that you go into Talos CTL or whatever
+
+164
+00:14:24,180 --> 00:14:27,580
+and you reboot and it grabs all the new configuration
+
+165
+00:14:27,580 --> 00:14:36,960
+you know pops your your device and restarts it and it grabs a new version of its os that it then
+
+166
+00:14:36,960 --> 00:14:45,100
+downloads from pixie all in the background now that assumes a lot that assumes that you are able
+
+167
+00:14:45,100 --> 00:14:51,440
+to set tftp booting or pixie booting as a default method for booting for your device in the bios and
+
+168
+00:14:51,440 --> 00:14:58,400
+i can't that means that the very value for talos is completely negated for me because that means
+
+169
+00:14:58,400 --> 00:15:02,260
+that i would have to like let's say i was to go into the talos thing which i didn't get that far
+
+170
+00:15:02,260 --> 00:15:06,880
+but if i were to get into the talos configuration stuff and i was to go change up some some
+
+171
+00:15:06,880 --> 00:15:12,000
+variables or add beta support for nvidia drivers or something like that and then i wanted to start
+
+172
+00:15:12,000 --> 00:15:18,320
+my talos cluster over again i could do a thing that would go to all of my talos hardware nodes
+
+173
+00:15:18,320 --> 00:15:20,400
+but every one of them would be rebooted
+
+174
+00:15:20,400 --> 00:15:22,240
+and it would send them a reboot signal.
+
+175
+00:15:22,240 --> 00:15:23,720
+And so it would reboot
+
+176
+00:15:23,720 --> 00:15:25,840
+and its idea is it's supposed to be rebooting
+
+177
+00:15:25,840 --> 00:15:28,420
+and then pulling down the Pixie OS,
+
+178
+00:15:28,420 --> 00:15:30,460
+the latest Pixie OS.
+
+179
+00:15:30,460 --> 00:15:34,440
+Alpine also tells us, no, it doesn't.
+
+180
+00:15:34,440 --> 00:15:40,520
+So it, I mean, you can,
+
+181
+00:15:40,520 --> 00:15:43,260
+I can probably install Talos on the operating system,
+
+182
+00:15:43,260 --> 00:15:46,740
+but I don't know.
+
+183
+00:15:46,740 --> 00:15:52,220
+maybe that's I don't that still doesn't get past the pixie boot part you know what I mean because
+
+184
+00:15:52,220 --> 00:15:59,620
+you cannot change the operate the whole point the whole entire point of Talos is managing
+
+185
+00:15:59,620 --> 00:16:04,060
+as far as I know and I could have this wrong it's managing all the hardware
+
+186
+00:16:04,060 --> 00:16:09,760
+and you can't manage the hardware unless you've booted from something else that's
+
+187
+00:16:09,760 --> 00:16:14,900
+not dependent on on the underlying hard drive and stuff like that I mean it's very possible
+
+188
+00:16:14,900 --> 00:16:16,720
+that I could just put Talos on all of these things
+
+189
+00:16:16,720 --> 00:16:19,060
+and on all of these machines
+
+190
+00:16:19,060 --> 00:16:20,740
+and then just reboot, right?
+
+191
+00:16:20,740 --> 00:16:22,160
+Because Talos is the OS that
+
+192
+00:16:22,160 --> 00:16:23,920
+Sidero boots into.
+
+193
+00:16:23,920 --> 00:16:25,960
+That's the OS that it puts on there.
+
+194
+00:16:25,960 --> 00:16:29,860
+But the, I don't know.
+
+195
+00:16:29,860 --> 00:16:31,140
+I might be missing something.
+
+196
+00:16:31,140 --> 00:16:31,760
+I hope I am.
+
+197
+00:16:31,760 --> 00:16:34,240
+Because at this moment,
+
+198
+00:16:34,240 --> 00:16:39,200
+I don't think that I can boot.
+
+199
+00:16:42,340 --> 00:16:45,200
+I don't think I can put PixieBoot on here at all.
+
+200
+00:16:45,200 --> 00:16:53,520
+And we know that Talos has a hard, hard, hard requirement on PixieBooting.
+
+201
+00:16:53,520 --> 00:16:55,980
+Very, very hard requirement on that.
+
+202
+00:16:55,980 --> 00:17:01,600
+And so that is enough.
+
+203
+00:17:01,600 --> 00:17:08,520
+You know, all I have to really say is in order to PixieBoot for a Mac Mini,
+
+204
+00:17:08,520 --> 00:17:10,740
+number one, you have to have a USB stick, period.
+
+205
+00:17:10,740 --> 00:17:11,620
+You can't even do it without it.
+
+206
+00:17:11,980 --> 00:17:15,240
+Number two, when you read the reboot, you have to touch a key every time, every time.
+
+207
+00:17:15,240 --> 00:17:18,500
+And you would have to boot into Pixie.
+
+208
+00:17:18,500 --> 00:17:21,780
+And then the rest of the stuff could be done through DHCP or stuff.
+
+209
+00:17:21,780 --> 00:17:27,500
+But the best possible scenario, I would have to physically reboot every machine and touch
+
+210
+00:17:27,500 --> 00:17:31,800
+the keyboard anytime I wanted to make any change to any of the configuration in my cluster.
+
+211
+00:17:31,800 --> 00:17:32,900
+And I'm not doing that.
+
+212
+00:17:32,900 --> 00:17:35,100
+I'm not doing that.
+
+213
+00:17:35,100 --> 00:17:37,540
+That negates the entire point.
+
+214
+00:17:38,220 --> 00:17:40,620
+The whole point of Talos is to get out of your way
+
+215
+00:17:40,620 --> 00:17:43,180
+and just have it be this black box transparent thing.
+
+216
+00:17:43,180 --> 00:17:44,780
+Well, it's not a black box.
+
+217
+00:17:44,780 --> 00:17:47,660
+It's a bunch of Mac minis that are silver
+
+218
+00:17:47,660 --> 00:17:52,060
+that don't want to play nice.
+
+219
+00:17:52,060 --> 00:17:56,400
+So you know what the Mac minis are really great at doing, though?
+
+220
+00:17:56,400 --> 00:17:57,680
+Running a bunch of server.
+
+221
+00:17:57,680 --> 00:17:59,800
+They run a bunch of server.
+
+222
+00:17:59,800 --> 00:18:01,820
+They sing along just no problem.
+
+223
+00:18:01,820 --> 00:18:02,760
+They have no problems at all.
+
+224
+00:18:02,760 --> 00:18:06,480
+And they obviously have been taking a bunch of configurations through Ansible.
+
+225
+00:18:06,620 --> 00:18:14,980
+So my conclusion is that if you want to do Talos, and I probably still will do a Talos
+
+226
+00:18:14,980 --> 00:18:19,560
+cluster, I don't have any room in my rack for it at the moment, but if I were to actually
+
+227
+00:18:19,560 --> 00:18:25,740
+do a Talos cluster, what I would do is I would buy three or four or five Dell Optiplex
+
+228
+00:18:25,740 --> 00:18:33,520
+machines and I would put Talos on those and then I would make them so that they do a TFTP
+
+229
+00:18:33,520 --> 00:18:39,600
+properly. And that's the kind of thing where you would just set them in the corner and you can run
+
+230
+00:18:39,600 --> 00:18:46,300
+the entire three and two talus and you wouldn't have any problems with it at all. So that is an
+
+231
+00:18:46,300 --> 00:18:50,060
+option, but it's not going to be, or if you're doing Raspberry Pis or something like that, but
+
+232
+00:18:50,060 --> 00:18:55,780
+it's hard to get a Raspberry Pi these days. There's no courses. I recommend you do the boost.
+
+233
+00:18:55,780 --> 00:19:00,760
+That's what I recommend. We're going to be, we're going to come back to that in a bit.
+
+234
+00:19:02,340 --> 00:19:03,720
+And we're going to talk about that.
+
+235
+00:19:03,720 --> 00:19:07,200
+I also have a recommendation on my learn thing.
+
+236
+00:19:07,200 --> 00:19:08,520
+That tells you what I would learn.
+
+237
+00:19:08,520 --> 00:19:11,320
+So we're actually going to cover that.
+
+238
+00:19:11,320 --> 00:19:15,940
+But I just wanted to finish this video about why I'm no longer using Talos.
+
+239
+00:19:15,940 --> 00:19:17,240
+And I think that pretty much covers it.
+
+240
+00:19:17,240 --> 00:19:20,220
+So instead, what are we going to do?
+
+241
+00:19:20,220 --> 00:19:24,840
+We're going to put, we're going to keep a bunch of server on here.
+
+242
+00:19:24,840 --> 00:19:26,780
+We're going to manage everything through Ansible.
+
+243
+00:19:28,080 --> 00:19:33,640
+We're going to make HPZ 640 just a regular mainstream server.
+
+244
+00:19:33,640 --> 00:19:37,360
+It's going to have a container engine on it, a Podman container engine, and it's going
+
+245
+00:19:37,360 --> 00:19:38,820
+to have a virtualization engine on it.
+
+246
+00:19:38,820 --> 00:19:41,740
+By the way, this is what got me to wanting to write this book today.
+
+247
+00:19:41,740 --> 00:19:48,760
+This is the most important piece of your home lab after you set up Linux on your first laptop
+
+248
+00:19:48,760 --> 00:19:52,000
+or desktop, but preferably a laptop.
+
+249
+00:19:53,680 --> 00:20:01,120
+And that's going to get me back to what I was writing, the path of geekness as you build up
+
+250
+00:20:01,120 --> 00:20:06,580
+your home lab to something like this. It doesn't have to be this. And what are you going to do and
+
+251
+00:20:06,580 --> 00:20:09,960
+how are you going to learn it? What are you going to put on there? So this includes, so this thing
+
+252
+00:20:09,960 --> 00:20:15,520
+is going to be running Libbert KVM. I'm not going to run Proxmox. Why? Because Proxmox is
+
+253
+00:20:15,520 --> 00:20:19,920
+irrelevant in the industry. It's nice for home labs, but it's irrelevant in the industry. It's
+
+254
+00:20:19,920 --> 00:20:25,060
+actually more important that you learn how to fire up a virtual machine using ansible or terraform
+
+255
+00:20:25,060 --> 00:20:31,860
+than it is the ever learn proxmox so i'm going to get back to that but but this is now so what is
+
+256
+00:20:31,860 --> 00:20:36,120
+going to go on these boxes these minis we're going to be back to doing kubadm init on there
+
+257
+00:20:36,120 --> 00:20:42,260
+uh i haven't decided i'm probably going to keep kubadm init on this and this will be my only
+
+258
+00:20:42,260 --> 00:20:46,960
+kubernetes cluster i am toying with the idea i'm just going to put it out there i'm toying with
+
+259
+00:20:46,960 --> 00:20:53,980
+the idea of actually not putting kubernetes on my other cluster and having this become a pbs batch
+
+260
+00:20:53,980 --> 00:20:59,660
+processing cluster uh because it's designed to run long-running jobs it has they have fantastically
+
+261
+00:20:59,660 --> 00:21:05,780
+huge gpus and that that is not something that lends itself well to kubernetes so these machines
+
+262
+00:21:05,780 --> 00:21:15,700
+with the big old gpus on them are more designed to be you know like part of a batch workflow uh
+
+263
+00:21:15,700 --> 00:21:17,680
+But that's what we have at work, actually, by the way.
+
+264
+00:21:17,680 --> 00:21:22,120
+At work, we have a Kubernetes cluster that does microservices that ephemeral, they come
+
+265
+00:21:22,120 --> 00:21:24,760
+up and down and very little persistence at all in there.
+
+266
+00:21:24,760 --> 00:21:31,080
+And then we have, you know, PBS, which is running all of our really high power machine
+
+267
+00:21:31,080 --> 00:21:31,660
+learning jobs.
+
+268
+00:21:31,660 --> 00:21:33,600
+And they run for a long time.
+
+269
+00:21:33,600 --> 00:21:36,420
+And then you have to chime into them and talk to them and everything.
+
+270
+00:21:36,420 --> 00:21:43,600
+And I actually want to run, I want to write some software that interfaces from Kubernetes
+
+271
+00:21:43,600 --> 00:21:47,480
+into the PBS system to provide a PBS REST API,
+
+272
+00:21:47,480 --> 00:21:50,040
+which is something like what we've been writing at work,
+
+273
+00:21:50,040 --> 00:21:51,600
+but I want to do it in an open source way
+
+274
+00:21:51,600 --> 00:21:53,540
+so that you can manage PBS workflows
+
+275
+00:21:53,540 --> 00:21:54,880
+for larger machine learning jobs
+
+276
+00:21:54,880 --> 00:21:56,140
+from a Kubernetes application,
+
+277
+00:21:56,140 --> 00:21:59,240
+which puts everything doing its right thing.
+
+278
+00:21:59,240 --> 00:22:02,380
+You know, it's actually bad architecture
+
+279
+00:22:02,380 --> 00:22:07,220
+to have long running, highly CPU intensive jobs
+
+280
+00:22:07,220 --> 00:22:08,920
+in Kubernetes cluster.
+
+281
+00:22:08,920 --> 00:22:10,500
+That's not what it's designed for,
+
+282
+00:22:10,500 --> 00:22:12,140
+particularly if there's a lot of persistence
+
+283
+00:22:12,140 --> 00:22:21,060
+And like if something, you know, people are sad if all of a sudden, you know, your terabyte data model is corrupted or something like that.
+
+284
+00:22:21,060 --> 00:22:24,400
+So that's not what Kubernetes is for.
+
+285
+00:22:24,400 --> 00:22:35,460
+Kubernetes is for microservices, which are really, you know, one hit quick running things that are making incremental changes to reads, a lot of REST and GraphQL APIs and stuff like that.
+
+286
+00:22:35,460 --> 00:22:38,980
+It's not designed to do a lot of long running crap.
+
+287
+00:22:38,980 --> 00:22:41,780
+I love stateful sets.
+
+288
+00:22:41,780 --> 00:22:46,220
+I think stateful sets are one of the greatest additions to Kubernetes, but let's admit it.
+
+289
+00:22:46,220 --> 00:22:56,780
+Stateful sets are kind of making up for a bunch of failures in Kubernetes to do what people want.
+
+290
+00:22:56,780 --> 00:23:05,160
+And I think the reason stateful sets were most recently added, I mean, they are absolutely the most recent significant resource added to Kubernetes.
+
+291
+00:23:05,160 --> 00:23:10,600
+The reason they're added is because Kubernetes is kind of waking up and going, oh, state's actually kind of a thing.
+
+292
+00:23:10,600 --> 00:23:15,180
+I mean, storage has been a second class citizen in Kubernetes since the beginning.
+
+293
+00:23:15,180 --> 00:23:23,460
+And persistence and all that stuff, state in general, has been a problem.
+
+294
+00:23:23,460 --> 00:23:26,940
+So I'm not against stateful sets.
+
+295
+00:23:26,940 --> 00:23:28,600
+I think you need to have them for sure, obviously.
+
+296
+00:23:28,600 --> 00:23:31,100
+I think it's going to really change what Kubernetes becomes.
+
+297
+00:23:31,100 --> 00:23:35,600
+But you're never going to turn Kubernetes into a batch processing system.
+
+298
+00:23:35,600 --> 00:23:36,840
+It's just not designed for it.
+
+299
+00:23:36,840 --> 00:23:38,160
+It's not.
+
+300
+00:23:39,620 --> 00:23:43,320
+It's designed to handle lots and lots.
+
+301
+00:23:43,320 --> 00:23:50,680
+It's designed to be highly, highly available, highly, highly concurrent, and serve up lots
+
+302
+00:23:50,680 --> 00:23:56,220
+and lots of requests and answers and the occasional crunch job of some kind.
+
+303
+00:23:56,220 --> 00:23:59,580
+That's not its primary IT purpose.
+
+304
+00:23:59,580 --> 00:24:00,540
+It never has been.
+
+305
+00:24:00,540 --> 00:24:06,340
+I mean, Kubernetes came about because they needed to create some way to make sense of
+
+306
+00:24:06,340 --> 00:24:11,100
+all these microservices that they were independently popping up as daemons in vms all over the place
+
+307
+00:24:11,100 --> 00:24:14,120
+that's what they were doing they were putting them in containers all over the place and they're like
+
+308
+00:24:14,120 --> 00:24:17,720
+god there's so many of these things you know we need these things up and running and answering
+
+309
+00:24:17,720 --> 00:24:21,800
+questions and communicating with each other and this is talking to that and all that so borg when
+
+310
+00:24:21,800 --> 00:24:27,820
+it came about at google that's the purpose in my opinion uh the whole it must it all must be a
+
+311
+00:24:27,820 --> 00:24:33,540
+funeral but it's not true in real life things do need state they do they do need state and so
+
+312
+00:24:33,540 --> 00:24:40,300
+So, you know, and frankly, one of the biggest failures, I don't know if it's a failure of
+
+313
+00:24:40,300 --> 00:24:46,180
+Kubernetes itself as a project, or if it's a failure from the community, thank you for that
+
+314
+00:24:46,180 --> 00:24:53,240
+phone, to understand the purpose of Kubernetes. And the fact that stateful sets were the most
+
+315
+00:24:53,240 --> 00:24:59,320
+recent thing added, it tells you a lot about that, right? Because at some point, it's like,
+
+316
+00:24:59,320 --> 00:25:02,200
+it's all ephemeral, it's just a thing, it's just answering this thing from this database over here
+
+317
+00:25:02,200 --> 00:25:03,820
+that doesn't even live in Kubernetes for a long time.
+
+318
+00:25:03,820 --> 00:25:06,060
+For a long time, all the microservices and everything,
+
+319
+00:25:06,060 --> 00:25:09,240
+the databases and stuff were outside of Kubernetes.
+
+320
+00:25:09,240 --> 00:25:12,020
+So Kubernetes was just a big fancy web server, really.
+
+321
+00:25:12,020 --> 00:25:13,720
+I mean, that's really what it was.
+
+322
+00:25:13,720 --> 00:25:16,160
+It was a big way of dealing with all these containers
+
+323
+00:25:16,160 --> 00:25:18,720
+that are running different bits and pieces of middleware
+
+324
+00:25:18,720 --> 00:25:20,920
+that are all communicating with each other.
+
+325
+00:25:20,920 --> 00:25:23,180
+Oh, did you find the Borg paper?
+
+326
+00:25:23,180 --> 00:25:23,900
+Oh, fantastic.
+
+327
+00:25:23,900 --> 00:25:24,780
+We need to go read that.
+
+328
+00:25:27,200 --> 00:25:37,960
+And so, yeah, I think that Kubernetes is really, really good at keeping stuff around.
+
+329
+00:25:37,960 --> 00:25:41,080
+I mean, it's got lots and lots of my DBs in Kubernetes, too.
+
+330
+00:25:41,080 --> 00:25:41,660
+Everybody does.
+
+331
+00:25:41,660 --> 00:25:47,000
+Now we've got people running virtual machines inside of Kubernetes, which is just so stupid.
+
+332
+00:25:47,000 --> 00:25:49,160
+I think it's so stupid.
+
+333
+00:25:49,160 --> 00:25:50,060
+I'm just going to say it.
+
+334
+00:25:50,060 --> 00:25:51,820
+I'm going to get all kinds of hate mail for saying that.
+
+335
+00:25:51,820 --> 00:25:55,060
+It's absolutely stupid to do that.
+
+336
+00:25:55,060 --> 00:25:59,220
+and frankly I'm going to say something else is going to get me in big big trouble especially
+
+337
+00:25:59,220 --> 00:26:05,600
+with the Talos people I don't think Kubernetes has any business managing your hardware that's
+
+338
+00:26:05,600 --> 00:26:13,320
+not its purpose and could it do it perhaps I mean it does seem like the hardware is just yet another
+
+339
+00:26:13,320 --> 00:26:19,720
+resource but you talk about state an operating system is the most stateful thing I mean you can
+
+340
+00:26:19,720 --> 00:26:24,440
+make the OS kind of ephemeral and do that whole booting and pixie booting thing I don't I don't
+
+341
+00:26:24,440 --> 00:26:34,420
+know i i am i am not convinced at the end of the day kubernetes is a glorified web server that does
+
+342
+00:26:34,420 --> 00:26:39,780
+a bunch of microservice communications between different things it's a big glorified middleware
+
+343
+00:26:39,780 --> 00:26:46,400
+deployment thing and and that's what it should be kept as if you if you try to keep crossing the
+
+344
+00:26:46,400 --> 00:26:52,500
+streams or adding more state or anything with persistence you're going to get burned and uh
+
+345
+00:26:52,500 --> 00:26:57,680
+And so, I mean, yeah, so like, for example, Harbor, let me give you an example.
+
+346
+00:26:57,680 --> 00:27:00,800
+So Harbor is a container registry system, right?
+
+347
+00:27:00,800 --> 00:27:04,360
+So no more AI and ML.
+
+348
+00:27:04,360 --> 00:27:06,120
+Well, I'm definitely going to try it.
+
+349
+00:27:06,120 --> 00:27:09,940
+I'm definitely going to try it, but I don't know.
+
+350
+00:27:09,940 --> 00:27:12,600
+I'm definitely going to try AI and machine learning on Kubernetes.
+
+351
+00:27:12,600 --> 00:27:17,600
+And by the way, this is something that my team at work is in charge of doing.
+
+352
+00:27:17,600 --> 00:27:20,800
+So we have people running machine learning jobs in Kubernetes right now.
+
+353
+00:27:20,800 --> 00:27:24,400
+the fact of the matter is we don't know how many of them are actually doing that i think honestly
+
+354
+00:27:24,400 --> 00:27:27,700
+i don't think they're doing very much of it i haven't been able to prove this yet to my team
+
+355
+00:27:27,700 --> 00:27:32,140
+because we don't know what's running in our cluster at all we have no way we have no visibility into
+
+356
+00:27:32,140 --> 00:27:35,920
+what's running in our cluster at all it's one of my biggest complaints and i can't talk about this
+
+357
+00:27:35,920 --> 00:27:42,340
+because i get really i get in trouble by even saying this uh when you resize your volumes yes
+
+358
+00:27:42,340 --> 00:27:46,420
+yeah there's somebody i just heard about another team that's throwing stuff out on their head
+
+359
+00:27:46,420 --> 00:27:53,980
+uh yeah yeah uh podcasters who i most respect keep wanting to run their post-growth instances
+
+360
+00:27:53,980 --> 00:27:59,040
+in kubernetes he'll say i asked him if he would recommend database dbc he emphatically told them
+
+361
+00:27:59,040 --> 00:28:07,000
+not to do it and to just pay amazon yeah look it's because databases when you have something
+
+362
+00:28:07,000 --> 00:28:14,720
+as stateful as a database it doesn't make sense to put it in kubernetes um now it does make it
+
+363
+00:28:14,720 --> 00:28:17,940
+kind of nice because then you don't have competing Postgres versions, right?
+
+364
+00:28:17,940 --> 00:28:23,800
+So by the way, in my architecture, the way I plan on addressing that, and these things
+
+365
+00:28:23,800 --> 00:28:24,780
+kind of go together, right?
+
+366
+00:28:24,780 --> 00:28:32,760
+So VMs, you can, VMs in containers, containers without Kubernetes, containers without Kubernetes
+
+367
+00:28:32,760 --> 00:28:35,280
+do a pretty good job at databases and stuff like that.
+
+368
+00:28:35,280 --> 00:28:41,120
+But then even more than a VM, running a VM that's got Postgres on it that you've configured
+
+369
+00:28:41,120 --> 00:28:42,200
+and it has stayed in everything.
+
+370
+00:28:42,200 --> 00:28:45,840
+You know, at the end of the day, the database,
+
+371
+00:28:45,840 --> 00:28:47,620
+if you look at most of the early diagrams
+
+372
+00:28:47,620 --> 00:28:49,220
+of like database integration with Kubernetes,
+
+373
+00:28:49,220 --> 00:28:52,440
+the databases are always outside of the scope
+
+374
+00:28:52,440 --> 00:28:53,340
+of the Kubernetes cluster.
+
+375
+00:28:53,340 --> 00:28:56,320
+You're running VM queries with KubeVirge.
+
+376
+00:28:56,320 --> 00:28:57,300
+Yeah, I know, we're not doing that.
+
+377
+00:28:57,300 --> 00:28:58,500
+I just talked about that.
+
+378
+00:28:58,500 --> 00:28:59,120
+I'm never doing that.
+
+379
+00:28:59,120 --> 00:28:59,720
+It's truly stupid.
+
+380
+00:28:59,720 --> 00:29:03,840
+This mania to put everything into Kubernetes
+
+381
+00:29:03,840 --> 00:29:05,060
+is very misguided.
+
+382
+00:29:05,060 --> 00:29:07,380
+And the fact that Hightower says the same thing
+
+383
+00:29:07,380 --> 00:29:10,480
+just increases his cred with me phenomenally
+
+384
+00:29:10,480 --> 00:29:12,840
+because it's not designed to do that.
+
+385
+00:29:12,840 --> 00:29:15,740
+It's like, oh, if it's good, if this is good,
+
+386
+00:29:15,740 --> 00:29:18,280
+we must have to do it for everything.
+
+387
+00:29:18,280 --> 00:29:22,780
+Store my media library has an erasure code pool.
+
+388
+00:29:22,780 --> 00:29:26,020
+Yeah, wires are on, triple-applicated SSDs.
+
+389
+00:29:26,020 --> 00:29:30,500
+Right, okay, so if you, yeah,
+
+390
+00:29:30,500 --> 00:29:34,440
+so the whole storage question is the real thing.
+
+391
+00:29:34,440 --> 00:29:36,340
+So let's go back to the Harbor example.
+
+392
+00:29:36,340 --> 00:29:40,240
+So I am gonna deploy Harbor to Kubernetes
+
+393
+00:29:40,240 --> 00:29:43,960
+because it likes to be in Kubernetes even though Getty has a registry and I don't even know if I
+
+394
+00:29:43,960 --> 00:29:50,620
+need Harbor now. I'm probably going to do Harbor because Harbor has Trivi which does scanning of
+
+395
+00:29:50,620 --> 00:29:55,200
+your containers for security vulnerabilities and I want to get good with that and be able to do some
+
+396
+00:29:55,200 --> 00:30:01,140
+security scanning using Harbor and Trivi which comes with Harbor. But the preferred Harbor
+
+397
+00:30:01,140 --> 00:30:07,340
+deployment, it'll deploy as a standalone NIVM or you can deploy it as a cluster in a Kubernetes
+
+398
+00:30:07,340 --> 00:30:12,480
+cluster. And then the problem though, is that now you have a Kubernetes cluster that's dependent on
+
+399
+00:30:12,480 --> 00:30:20,460
+a registry that runs in the Kubernetes cluster. And then the way that people address that is that
+
+400
+00:30:20,460 --> 00:30:27,020
+they will fire up an infrastructure cluster, which I'm still considering doing. Originally,
+
+401
+00:30:27,020 --> 00:30:32,320
+I was going to have this be the infrastructure cluster and run all my high performance stuff
+
+402
+00:30:32,320 --> 00:30:38,040
+there, right? So that would be Elastisearch and Grafana and, you know, all of those kinds of
+
+403
+00:30:38,040 --> 00:30:45,880
+things. And then to, you know, and then have this, you know, have my other clusters depend
+
+404
+00:30:45,880 --> 00:30:49,360
+on the registry running in there. Well, another thing that I could do for that,
+
+405
+00:30:51,060 --> 00:30:54,540
+I'm going to get a bit of a tank with a person.
+
+406
+00:30:54,540 --> 00:30:55,060
+Yes.
+
+407
+00:30:55,060 --> 00:30:57,680
+So,
+
+408
+00:30:57,680 --> 00:31:06,340
+so one of the things that I'm considering is first of all,
+
+409
+00:31:06,340 --> 00:31:06,720
+I think,
+
+410
+00:31:06,720 --> 00:31:10,940
+I think that the VM thing needs to be re-examined.
+
+411
+00:31:10,940 --> 00:31:15,020
+I think that virtual machines have come a long way,
+
+412
+00:31:15,020 --> 00:31:16,780
+particularly with the KVM technology.
+
+413
+00:31:16,780 --> 00:31:19,880
+And I think it's fair to say that,
+
+414
+00:31:20,020 --> 00:31:26,300
+that the ecosystem for virtual machine management particularly micro virtual machines such as the
+
+415
+00:31:26,300 --> 00:31:31,040
+ones using used to fulfill lambda like firecracker and stuff like that these are super duper
+
+416
+00:31:31,040 --> 00:31:38,080
+tiny instantly booting uh virtual machines not vagrants i didn't say vagrant firecracker
+
+417
+00:31:38,080 --> 00:31:45,480
+so the technology with regard to virtualization yeah the technology with regard to virtualization
+
+418
+00:31:45,480 --> 00:31:50,340
+i i have not read ever i've seen at the beginning of it and it's a rust project and it's really
+
+419
+00:31:50,340 --> 00:31:58,140
+great the the load that the load times that i read about in firecracker are so substantial i
+
+420
+00:31:58,140 --> 00:32:05,200
+mean it can it can bring up an entire vm in less time than it takes kubernetes to allocate a pod
+
+421
+00:32:05,200 --> 00:32:13,980
+that's how fast it is and that technology is going to take a huge chunk out of the kubernetes
+
+422
+00:32:13,980 --> 00:32:19,400
+ecosystem, in my opinion. Because at the end of the day, I don't want a container. I don't want
+
+423
+00:32:19,400 --> 00:32:26,460
+a complicated pod with a bunch of ephemeral shit that has persistent volumes written all over
+
+424
+00:32:26,460 --> 00:32:31,820
+creation. I want a VM that I control, that I know the storage and where it's at. And I want to be
+
+425
+00:32:31,820 --> 00:32:38,640
+able to replicate that VM instantly. And that's exactly what Firecracker is. It's about VM. So
+
+426
+00:32:38,640 --> 00:32:44,480
+this is what i'm going to predict kubernetes is going to see i mean it's already starting to see
+
+427
+00:32:44,480 --> 00:32:52,160
+um kubernetes is already starting to see a a drop in now when you read the firecracker stuff this is
+
+428
+00:32:52,160 --> 00:33:01,040
+the thing i have to keep reminding myself so firecracker is primarily for lambda which means
+
+429
+00:33:01,040 --> 00:33:07,920
+that you're going to read a lot of references to uh serverless computing and all that and
+
+430
+00:33:07,920 --> 00:33:13,920
+serverless has been wildly dismissed as an as an it architecture it's just got too many problems
+
+431
+00:33:13,920 --> 00:33:19,040
+as a fundamental architecture and i don't want to get into that right now but it's it's a fail
+
+432
+00:33:19,040 --> 00:33:26,720
+it's a massive fail for many reasons um that usually have to do uh uh yeah the so if you think
+
+433
+00:33:26,720 --> 00:33:31,200
+of firecracker the the word you should think of when you think of firecracker is micro vms
+
+434
+00:33:31,920 --> 00:33:40,060
+So micro VMs are faster, safer, and more independent than, and you can put BSD or Windows
+
+435
+00:33:40,060 --> 00:33:42,360
+or whatever you want on there, than containers.
+
+436
+00:33:42,360 --> 00:33:48,860
+In fact, one of the other things I like about micro VMs is that micro VMs actually allow
+
+437
+00:33:48,860 --> 00:33:54,180
+the full integration of BSD Unix systems in addition to all the other stuff.
+
+438
+00:33:54,180 --> 00:33:57,840
+The containerized world is 100% dependent on Linux, and I don't like where Linux is going.
+
+439
+00:33:58,440 --> 00:34:06,520
+I think this stuff happening with BSD, with Unix, and other stuff like that is going to go in different places.
+
+440
+00:34:06,520 --> 00:34:12,520
+And I think that the future is going to be micro VMs and VMs, so micro VMs versus containers.
+
+441
+00:34:12,520 --> 00:34:14,100
+And here's the thing.
+
+442
+00:34:14,100 --> 00:34:19,460
+As micro VMs become more powerful, we're talking about, I mean, you can do things with micro VMs.
+
+443
+00:34:19,460 --> 00:34:21,120
+Containers can't even dream of doing.
+
+444
+00:34:21,120 --> 00:34:24,080
+You can virtualize the entire network layer.
+
+445
+00:34:24,080 --> 00:34:26,800
+You can virtualize the entire storage layer.
+
+446
+00:34:27,680 --> 00:34:30,100
+You can Pixie boot and TFTP boot and all that.
+
+447
+00:34:30,100 --> 00:34:33,500
+You can do things that containers can't even dream of doing.
+
+448
+00:34:33,500 --> 00:34:39,040
+And you do it all without the hassle, particularly if you have, they can run as non-root.
+
+449
+00:34:39,040 --> 00:34:40,540
+Yeah, exactly.
+
+450
+00:34:40,540 --> 00:34:46,320
+So to me, the future is actually not Kubernetes.
+
+451
+00:34:46,320 --> 00:34:49,500
+I'm going to say it.
+
+452
+00:34:49,500 --> 00:34:54,100
+The future to me, Kubernetes, I think, is going to fade away.
+
+453
+00:34:55,320 --> 00:34:57,800
+I think it's, I know we're right in the beginning
+
+454
+00:34:57,800 --> 00:34:59,160
+of KubeCon coming up here.
+
+455
+00:34:59,160 --> 00:35:03,480
+And what I'm trying to tell you is that I'm kind of glad
+
+456
+00:35:03,480 --> 00:35:05,620
+that I went through all this hassle with Talos
+
+457
+00:35:05,620 --> 00:35:10,420
+because Talos is in a very convoluted, wonderful way
+
+458
+00:35:10,420 --> 00:35:13,620
+is good for Netflix.
+
+459
+00:35:13,620 --> 00:35:15,600
+It might be good for Netflix for what they want to do
+
+460
+00:35:15,600 --> 00:35:17,040
+if there's lots of microservices, right?
+
+461
+00:35:17,040 --> 00:35:20,120
+There's one thing that Kubernetes is really, really good at.
+
+462
+00:35:20,120 --> 00:35:21,940
+Orchestrating containers.
+
+463
+00:35:21,940 --> 00:35:23,100
+That's it.
+
+464
+00:35:24,020 --> 00:35:26,720
+If you have a bunch of containers and you've chosen...
+
+465
+00:35:26,720 --> 00:35:29,380
+And by the way, most of those containers contain applications.
+
+466
+00:35:29,380 --> 00:35:34,240
+Yeah, there's Fargate using Firecracker.
+
+467
+00:35:34,240 --> 00:35:38,620
+Right, so I think what's going to happen...
+
+468
+00:35:38,620 --> 00:35:40,960
+I like the sound of virtualized networking layer.
+
+469
+00:35:40,960 --> 00:35:42,980
+Oh my God, yeah, it's totally...
+
+470
+00:35:42,980 --> 00:35:44,820
+It's the stuff that you can do...
+
+471
+00:35:44,820 --> 00:35:47,740
+So the virtualized network layer allows you to do VLAN tagging
+
+472
+00:35:47,740 --> 00:35:48,500
+and all kinds of shit.
+
+473
+00:35:48,500 --> 00:35:49,640
+Try that with a container.
+
+474
+00:35:53,640 --> 00:36:00,360
+try try to create try to create if try to create a vlan as a service
+
+475
+00:36:00,360 --> 00:36:10,440
+deployment on containers no just no and by the way the idea of running a vm inside of kubernetes
+
+476
+00:36:10,440 --> 00:36:17,140
+is fucking laughable cube cube vert or cube libium or whatever the fuck that is is the stupidest
+
+477
+00:36:17,140 --> 00:36:22,960
+project that's ever came out of the kubernetes world i hate it i hate it and it flies in the
+
+478
+00:36:22,960 --> 00:36:27,380
+face of practical thinking and i just don't understand why somebody anybody thought that
+
+479
+00:36:27,380 --> 00:36:31,420
+would ever be a good idea the only reason it exists is because somebody was annoyed
+
+480
+00:36:31,420 --> 00:36:35,900
+that they couldn't run their vms because they were only given access to kubernetes
+
+481
+00:36:35,900 --> 00:36:39,660
+and they're like shit what am i going to do here i can only use kubernetes okay
+
+482
+00:36:39,660 --> 00:36:45,720
+well let's see if i can bypass everything run uh you know a vm with privilege mode
+
+483
+00:36:45,720 --> 00:36:52,140
+in a container and get to get to the underlying os it's totally stupid it's absolutely stupid
+
+484
+00:36:52,140 --> 00:36:57,420
+i'm sorry if you know you i think the people are probably wonderful people i'm not attacking you i
+
+485
+00:36:57,420 --> 00:37:05,420
+just think that project is totally brain dead and the the projects uh linux net s maybe already
+
+486
+00:37:05,420 --> 00:37:13,420
+virtual exactly so so i i think uh file does a lot of the ecs like workloads but they already
+
+487
+00:37:13,420 --> 00:37:22,620
+to push a new machine product based on firecracker i i think i think that micro vms uh you know
+
+488
+00:37:22,620 --> 00:37:30,940
+forget about serverless okay micro micro vms all by themselves destroy containers as an
+
+489
+00:37:30,940 --> 00:37:37,580
+architectural deployment model destroy it i like completely destroy it the the what's what we're
+
+490
+00:37:37,580 --> 00:37:44,940
+seeing with firecracker is the beginning of micro vm existence and orchestration and that
+
+491
+00:37:44,940 --> 00:37:51,900
+is going to make kubernetes look like your old decrepit you know
+
+492
+00:37:51,900 --> 00:38:01,500
+1970s uh you know mainframe you're still probably going to need it though you're going to be totally
+
+493
+00:38:01,500 --> 00:38:09,600
+dependent on it so uh uses runc directly in the middle areas yeah well and there's there's a
+
+494
+00:38:09,600 --> 00:38:13,980
+there's a bunch of stuff that's using runc directly these days and i still think containers
+
+495
+00:38:13,980 --> 00:38:23,200
+are a thing obviously uh is eppf is a network layer yeah i don't know about that yeah i mean
+
+496
+00:38:23,200 --> 00:38:29,180
+the real question is whether that all of the hacks to networking that are happening in the
+
+497
+00:38:29,180 --> 00:38:37,700
+eBPF space are going to ever catch up with virtualized networking that already exists
+
+498
+00:38:37,700 --> 00:38:42,720
+in the KVM space because they've already covered, they've already figured this problem
+
+499
+00:38:42,720 --> 00:38:44,460
+out for the virtualization world.
+
+500
+00:38:44,460 --> 00:38:46,360
+They've been doing it for years.
+
+501
+00:38:46,360 --> 00:38:53,360
+So why are we reinventing an entire network layer in eBPF just because we want containers
+
+502
+00:38:53,360 --> 00:38:57,280
+to be able to play because containers are in user space, containers are in user application
+
+503
+00:38:57,280 --> 00:38:57,780
+space?
+
+504
+00:38:58,240 --> 00:39:02,360
+Why not focus our energies on the stuff that we're already good with, which is virtualization?
+
+505
+00:39:02,360 --> 00:39:08,640
+And why don't we turn virtualization into, you know, slim it down, put it on a diet?
+
+506
+00:39:08,640 --> 00:39:13,420
+Because before, you know, ESXi was nowhere near what you're going to get with micro VMs.
+
+507
+00:39:13,420 --> 00:39:19,680
+So I think, bottom line, if you're doing anything with microservices and containers,
+
+508
+00:39:19,680 --> 00:39:23,020
+you need orchestration and high availability, and you want a lot of pieces of middleware
+
+509
+00:39:23,020 --> 00:39:27,120
+and a lot of moving parts, including stuff that has internal databases, then Kubernetes is fine.
+
+510
+00:39:28,060 --> 00:39:31,040
+Kubernetes is not the place to do mainstream machine learning.
+
+511
+00:39:31,040 --> 00:39:36,820
+Most mainstream machine learning is going to need a much longer runtime, a much higher
+
+512
+00:39:36,820 --> 00:39:42,260
+stability in terms of runtime, but not concurrency, right?
+
+513
+00:39:42,260 --> 00:39:47,900
+We don't need a lot of concurrent access to batch jobs that are processing really big
+
+514
+00:39:47,900 --> 00:39:48,740
+machine learning jobs.
+
+515
+00:39:48,740 --> 00:39:55,280
+The architecture doesn't make any sense in Kubernetes to do that kind of thing.
+
+516
+00:39:55,280 --> 00:39:57,160
+You can do it to a degree and we are doing it.
+
+517
+00:39:57,160 --> 00:40:08,740
+I'm currently being paid to help maintain a cluster that that's apparently where we I still, as I said, I don't think there's almost I don't think there's practically any machine learning jobs that are running in our Kubernetes cluster.
+
+518
+00:40:08,740 --> 00:40:16,640
+What they're doing is they're running them in our batch cluster, our big old, big ass PBS, massive 20,000 node.
+
+519
+00:40:16,640 --> 00:40:18,100
+I'm not even exaggerating.
+
+520
+00:40:18,100 --> 00:40:22,960
+One of the top five biggest in the world if it was made public, which I can't talk about.
+
+521
+00:40:22,960 --> 00:40:24,640
+That's why I can't tell you the name of my company.
+
+522
+00:40:26,220 --> 00:40:35,100
+And it is running, almost all of it is running large, large, large batch jobs for machine learning all the time.
+
+523
+00:40:35,100 --> 00:40:44,320
+And then we have Kubernetes that ties into that to get the data to report on what the batch jobs are doing and all of that stuff.
+
+524
+00:40:44,320 --> 00:40:45,800
+And that's what Kubernetes is for.
+
+525
+00:40:45,800 --> 00:40:51,420
+Kubernetes, in that sense, is a great big piece of middleware to the other big, I mean, in the macro sense,
+
+526
+00:40:52,200 --> 00:40:57,540
+The batch processing is like the underlying chugging along hard work of machine learning.
+
+527
+00:40:57,540 --> 00:41:07,380
+And then you've got dealing with the models and testing the models, the output of the machine learning models, the output models, not the input data.
+
+528
+00:41:07,380 --> 00:41:09,500
+They have that stuff.
+
+529
+00:41:09,500 --> 00:41:17,420
+You can use TensorFlow.js and make that available to anybody online, but that's providing a service.
+
+530
+00:41:17,420 --> 00:41:20,000
+And that's like a microservices thing, and that's a Kubernetes thing.
+
+531
+00:41:21,080 --> 00:41:38,800
+So I got to tell you, I've been pretty good at predicting things over the last few years.
+
+532
+00:41:38,800 --> 00:41:44,380
+The only thing I didn't predict well was virtual worlds, which strangely enough kind of failed.
+
+533
+00:41:44,380 --> 00:41:49,060
+And then they came back in the form of online video chat now.
+
+534
+00:41:49,060 --> 00:41:50,260
+So now they're really huge again.
+
+535
+00:41:51,080 --> 00:41:55,320
+and i i soaked like three years into getting into second life and building out worlds there and
+
+536
+00:41:55,320 --> 00:41:59,880
+everything i was really into it but i picked i predicted the internet stuff a good six years
+
+537
+00:41:59,880 --> 00:42:04,920
+before it happened and i got ready and i started learning how to bottom line i know how to pick
+
+538
+00:42:04,920 --> 00:42:12,920
+tech and i'm telling you the core architecture of kubernetes is flourishes when you're dealing
+
+539
+00:42:12,920 --> 00:42:18,120
+with containers and microservices as soon as it's it's just a it's at the end of the day
+
+540
+00:42:18,120 --> 00:42:23,240
+it's just a big middleware engine that's what it is uh and if you're using it at anything other
+
+541
+00:42:23,240 --> 00:42:30,760
+than that you're probably outside of the boundaries of stuff and you should probably look for something
+
+542
+00:42:30,760 --> 00:42:36,760
+else so machine learning should probably be in the be going in the extremely unsexy open pbs
+
+543
+00:42:36,760 --> 00:42:43,800
+uh and i cannot wait to play with this nobody's talking about these big ass batch processing
+
+544
+00:42:43,800 --> 00:42:48,380
+systems right now because they are the workhorses of the world and they're getting shit done all
+
+545
+00:42:48,380 --> 00:42:55,180
+over the place uh as an it engineer i think there is yes so let me get back to that actually uh so
+
+546
+00:42:55,180 --> 00:42:59,580
+let me uh i'm gonna i'm sorry i kind of got on a tangent i was writing here and then i kind of
+
+547
+00:42:59,580 --> 00:43:06,940
+got distracted uh by this explanation of of why i'm moving off talos so let me just wrap up this
+
+548
+00:43:06,940 --> 00:43:13,180
+video so there's several reasons for getting off of talos the the first one is it just doesn't work
+
+549
+00:43:13,180 --> 00:43:20,660
+on the Mac minis is too problematic with Pixie Boots. I mean, that's the main reason, right?
+
+550
+00:43:20,660 --> 00:43:28,320
+And it might work for other things. But the second big reason that I've been really thinking about
+
+551
+00:43:28,320 --> 00:43:32,660
+hard, this is really, this is the whole point of this exercise is it causes you to think about
+
+552
+00:43:32,660 --> 00:43:38,140
+your tech decisions as if you were doing them for a company. So you can really dig into them and
+
+553
+00:43:38,140 --> 00:43:43,060
+and understand why you're doing this and what is going to use it, right?
+
+554
+00:43:43,060 --> 00:43:46,420
+As opposed to just, oh, hey, look, we can run VMs inside of Kubernetes.
+
+555
+00:43:46,420 --> 00:43:47,120
+Isn't that cool?
+
+556
+00:43:47,120 --> 00:43:48,920
+I don't give a shit about cool.
+
+557
+00:43:48,920 --> 00:43:54,980
+I give a shit about productivity for specific types of applications and use cases and case
+
+558
+00:43:54,980 --> 00:43:55,900
+studies and things like that.
+
+559
+00:43:55,900 --> 00:44:03,280
+And I personally do not think that Kubernetes is the best place to do anything but microservices.
+
+560
+00:44:03,280 --> 00:44:04,440
+So that's fine.
+
+561
+00:44:04,440 --> 00:44:06,660
+That means if you're CPU bound, great, right?
+
+562
+00:44:07,120 --> 00:44:13,500
+Do I have the reason I that I'm going through this is I was like, oh, no, I can't do machine learning on these Mac minis because they're just CPUs.
+
+563
+00:44:13,500 --> 00:44:23,100
+They don't have GPUs on them. Right. Well, the more I've been realizing that that, frankly, honestly, I I I am not prepared to do this yet,
+
+564
+00:44:23,100 --> 00:44:35,220
+but I'm on the edge of pulling my recommendation for Talos entirely because I think it's based on a fundamental flaw in architectural meta trends.
+
+565
+00:44:36,000 --> 00:44:47,980
+And I do not think that the industry will ever go for having all of your infrastructure managed by Kubernetes.
+
+566
+00:44:47,980 --> 00:44:52,460
+I do think that there is going to be a niche group of people.
+
+567
+00:44:52,460 --> 00:44:57,680
+And for this, I would be willing to possibly get on board with this.
+
+568
+00:44:57,680 --> 00:45:00,440
+And this is one of the reasons I still like Talos and Sedaro.
+
+569
+00:45:00,440 --> 00:45:04,000
+If you want turnkey Kubernetes, Talos and Sedaro are the way to do it.
+
+570
+00:45:04,000 --> 00:45:31,140
+The problem is that you have to have the hardware to go with it, and I don't mind telling people my business idea that I had before that I was going to maybe throw at Talos is, and if they're not already doing it, is to ship, you know, do an oxide computing and to ship Talos on hardware already or say, okay, here is a preferred list of, you know, hardware devices that you could put a Talos cluster on easily.
+
+571
+00:45:31,140 --> 00:45:39,340
+you know you go turn it on uh the immutable os i think the immutable os promise is i think
+
+572
+00:45:39,340 --> 00:45:45,260
+they're on the right path i still think they're on the right path but i don't know that it is
+
+573
+00:45:45,260 --> 00:45:52,780
+going to be as significant as the micro virtualization is going to be and i it's kind
+
+574
+00:45:52,780 --> 00:45:59,880
+of a race isn't it it's kind of a race because if the micro virtualization it turns out that it's
+
+575
+00:45:59,880 --> 00:46:05,060
+just so easy i mean seconds to fire up a thing then what's the whole point of of all those case
+
+576
+00:46:05,060 --> 00:46:09,260
+studies for the talus and scenario stuff what's the entire point now you've got kubernetes that
+
+577
+00:46:09,260 --> 00:46:15,240
+you can take with you anywhere you want and and and that is really the only way i would use talus
+
+578
+00:46:15,240 --> 00:46:21,080
+now if i was going to do talus again this is what i would do um if i was going to do talus again
+
+579
+00:46:21,080 --> 00:46:26,160
+what i would do is i would say because the whole idea is that everything's taken for you is black
+
+580
+00:46:26,160 --> 00:46:30,640
+box, right? That means whether they want to admit it or not, because they just barely had a beta
+
+581
+00:46:30,640 --> 00:46:34,220
+support for NVIDIA, because they don't do GPUs. They're like, why are you needing a GPU on
+
+582
+00:46:34,220 --> 00:46:37,600
+Kubernetes? It's Kubernetes, it's microservices. It's not, what are you doing, machine learning
+
+583
+00:46:37,600 --> 00:46:41,020
+model? You're probably doing it wrong, right? So the base of that architectural decision in making
+
+584
+00:46:41,020 --> 00:46:45,660
+on Talos and Sideros part is already well-founded. They're like, why are you doing that? It's
+
+585
+00:46:45,660 --> 00:46:50,020
+probably not the place you should be doing that. I think the safety and reduced attack service is
+
+586
+00:46:50,020 --> 00:46:55,940
+fine. So this is where I think Talos could really be interesting. So let's say, and I still want to
+
+587
+00:46:55,940 --> 00:47:01,880
+do this, right? I don't have the money for right now, but I want to buy, I want to do a series on
+
+588
+00:47:01,880 --> 00:47:07,920
+building a Talos cluster where you start by picking the hardware. So I want to buy like,
+
+589
+00:47:07,920 --> 00:47:15,400
+I don't know, maybe six or seven, eight, um, Tal, uh, Optiplex, uh, you know, there you can pay,
+
+590
+00:47:15,400 --> 00:47:22,260
+you can, you can create a really kick-ass, highly performant, uh, Talos cluster on six
+
+591
+00:47:22,260 --> 00:47:27,260
+Optiflex is for under a thousand dollars under a thousand dollars and it would kick butt against
+
+592
+00:47:27,260 --> 00:47:34,480
+the Raspberry Pi equivalent and and then what you do now you have a hardware that already has
+
+593
+00:47:34,480 --> 00:47:37,900
+um god you know what I almost have that
+
+594
+00:47:37,900 --> 00:47:43,640
+I'm just thinking about this
+
+595
+00:47:43,640 --> 00:47:50,280
+I just had a breakthrough I gotta act on this thought before it leaves my brain because because
+
+596
+00:47:50,280 --> 00:48:05,400
+i'm old what if we did this what if we did this oh my god i only need two more
+
+597
+00:48:05,400 --> 00:48:08,600
+i only need two more
+
+598
+00:48:08,600 --> 00:48:15,400
+what if we did this where am i going to put all this hardware though
+
+599
+00:48:17,100 --> 00:48:18,940
+Actually, I know exactly where I'm going to put it.
+
+600
+00:48:18,940 --> 00:48:23,660
+Oh, as I said, I think Talos has a sweet spot
+
+601
+00:48:23,660 --> 00:48:30,680
+and its sweet spot is, you know, turnkey Kubernetes on-prem.
+
+602
+00:48:30,680 --> 00:48:34,640
+And that is its sweet spot, right?
+
+603
+00:48:34,640 --> 00:48:36,640
+Kubernetes is still going to have relevance
+
+604
+00:48:36,640 --> 00:48:38,780
+and having turnkey Kubernetes on-prem
+
+605
+00:48:38,780 --> 00:48:40,340
+is still very, very valid.
+
+606
+00:48:40,340 --> 00:48:44,240
+But check it.
+
+607
+00:48:44,240 --> 00:48:45,120
+What if I did this?
+
+608
+00:48:47,100 --> 00:48:49,840
+What if I did that instead?
+
+609
+00:48:49,840 --> 00:48:52,800
+As my training cluster.
+
+610
+00:48:52,800 --> 00:48:54,700
+As my Talos cluster.
+
+611
+00:48:54,700 --> 00:48:58,600
+I could make a separate Talos cluster out of it.
+
+612
+00:48:58,600 --> 00:49:02,620
+I already dropped the money on these Optiplexes here.
+
+613
+00:49:02,620 --> 00:49:10,040
+And I have the three Optiplexes that I have to have.
+
+614
+00:49:10,040 --> 00:49:12,800
+I bought these to manage the mini Kubernetes cluster
+
+615
+00:49:12,800 --> 00:49:14,420
+because they have 3,600 IOPS.
+
+616
+00:49:14,500 --> 00:49:17,440
+You have to have disk ride speed to do control planes properly.
+
+617
+00:49:17,440 --> 00:49:18,800
+So I have to have those.
+
+618
+00:49:18,800 --> 00:49:24,460
+All I need, if I buy three more Optiplexes, I actually don't even need three.
+
+619
+00:49:24,460 --> 00:49:25,680
+I could get away with two.
+
+620
+00:49:25,680 --> 00:49:28,160
+I like having at least three nodes, though.
+
+621
+00:49:28,160 --> 00:49:31,340
+It's really not useful to have less than three nodes.
+
+622
+00:49:31,340 --> 00:49:35,700
+So, damn.
+
+623
+00:49:35,700 --> 00:49:44,480
+If I bought three nodes, I have the network space over here in this unmanaged
+
+624
+00:49:44,480 --> 00:49:49,800
+switch if i buy three more nodes and i put pbs on here without having it's good pbs doesn't need
+
+625
+00:49:49,800 --> 00:49:58,320
+a control plane holy cow i think i just figured out a way to do this so we can still do talos and
+
+626
+00:49:58,320 --> 00:50:05,320
+do it properly so talos is not going to work on a mac mini no surprise there everyone's like no
+
+627
+00:50:05,320 --> 00:50:19,760
+dummy but i thought i would try because you know so um this would mean that plex 3 would be
+
+628
+00:50:19,760 --> 00:50:24,620
+would just just be trident 1 through 6 and and trident is what they exactly what they sound
+
+629
+00:50:24,620 --> 00:50:29,240
+like big hefty gpu systems with lots of terabyte space they're they're custom made for pbs batch
+
+630
+00:50:29,240 --> 00:50:33,420
+processing that's exactly what those gaming systems are going to be fantastic for and all
+
+631
+00:50:33,420 --> 00:50:40,020
+that GPU can go to go to good use so I can put PBS on there PBS doesn't have a really high
+
+632
+00:50:40,020 --> 00:50:46,280
+performance you know massive HA top front end as far as open EBS as far as open PBS is concerned
+
+633
+00:50:46,280 --> 00:50:50,680
+as far as I know because it's it's it doesn't that it doesn't do that that's what kubernetes
+
+634
+00:50:50,680 --> 00:50:55,740
+is for it so you know I can build interfaces into to kick off my batch jobs and stuff
+
+635
+00:50:55,740 --> 00:51:02,500
+um and talus is a linux distro for uh talus is a special linux distro to run
+
+636
+00:51:02,500 --> 00:51:08,760
+sidero labs which is the thing that's going to run on on a thing so so i i am
+
+637
+00:51:08,760 --> 00:51:16,020
+i'm for my wife's going to kill me i actually have space for that i have space for that because
+
+638
+00:51:16,020 --> 00:51:24,540
+i just need those last three so that might be the read the revival of you know if we do that
+
+639
+00:51:24,540 --> 00:51:27,880
+then we'll actually have two clusters too you know what else we could do with that
+
+640
+00:51:27,880 --> 00:51:35,280
+we could make the talos cluster which is going to be really this is going to be super duper
+
+641
+00:51:35,280 --> 00:51:40,720
+highly performant because it's going to be all on ssd all the disk is going to be ssd if i do
+
+642
+00:51:40,720 --> 00:51:45,880
+local attached storage or if i set up a storage class that combines these we can make this the
+
+643
+00:51:45,880 --> 00:51:52,600
+talos cluster and and then this because i still want to do turnkey okay so let me just cut to the
+
+644
+00:51:52,600 --> 00:52:02,760
+chase again the best possible way to do cedar labs which on metal is is i think on multiple
+
+645
+00:52:02,760 --> 00:52:15,820
+relatively humble uh machines and that have netboot tftp right and if i do these optiplexes
+
+646
+00:52:15,820 --> 00:52:19,500
+this way i can have these things do the netboot and then it gets past the mac mini problem
+
+647
+00:52:19,500 --> 00:52:24,420
+the Mac mini problems, which can't boot up Pixie. So then I, I don't even need to put Pixie on here.
+
+648
+00:52:24,420 --> 00:52:31,000
+That's what's so cool. I don't have to do the, the iPixie chain boot or anything. I just go into
+
+649
+00:52:31,000 --> 00:52:35,280
+the BIOS. What I need to test on this. In fact, I just, I just realized I got to test this like
+
+650
+00:52:35,280 --> 00:52:42,400
+immediately. So before I buy more of them, um, if we put, if I've set up the DHCP server, which
+
+651
+00:52:42,400 --> 00:52:45,260
+is the original plan, that's why I have one of the reasons I have air gaps. So I can run two
+
+652
+00:52:45,260 --> 00:52:50,140
+different DHCP servers, one from OpenSense for my family and then one for my internal lab and then
+
+653
+00:52:50,140 --> 00:52:55,620
+and not have them overlap. If I set up a DHCP server on here, oh, we're going to go, we're going
+
+654
+00:52:55,620 --> 00:53:01,260
+to go, I just, we're going to go back to that. I got kind of double sidetracked on this. So, so we
+
+655
+00:53:01,260 --> 00:53:05,700
+can actually put Talos on here. We can put Talos on these three systems. That'd be my Talos cluster
+
+656
+00:53:05,700 --> 00:53:10,920
+and we can test that out fully. And then we're not, we're not crossing the streams. We're not,
+
+657
+00:53:10,920 --> 00:53:16,200
+we're not pushing talos outside of what it's supposed to be good at another thing about that
+
+658
+00:53:16,200 --> 00:53:24,660
+too is we can you know i can just see already i'm going to need another machine bigger than this
+
+659
+00:53:24,660 --> 00:53:31,840
+i need to add more ram here yeah i have 28 cores here i i should i should probably put more core
+
+660
+00:53:31,840 --> 00:53:38,460
+more ram in here and bump this up so we can put firecracker on here to run micro vms and then we
+
+661
+00:53:38,460 --> 00:53:45,740
+to play around with micro vms versus talos so talos is like turnkey kubernetes um on-prem and and
+
+662
+00:53:45,740 --> 00:53:52,300
+i do have room in this server to add so i'm thinking about how i'm going to grow this server
+
+663
+00:53:52,300 --> 00:53:58,540
+i could put i mean right now it's got 28 cores 120 gigabyte of ram it has up to 26 gigabyte ram
+
+664
+00:53:58,540 --> 00:54:04,140
+so if i double the ram which i think is like 12 bucks it's like old ram if if i added more ram to
+
+665
+00:54:04,140 --> 00:54:11,780
+to it is i could i could probably push that up to i'm guessing like 120 130 uh vms and especially
+
+666
+00:54:11,780 --> 00:54:18,540
+micro vms right and micro vms that have fractional cpu by the way and they're no it's the rr ram
+
+667
+00:54:18,540 --> 00:54:24,840
+actually i take it back um i don't know i need to figure so i'm going to keep building up this
+
+668
+00:54:24,840 --> 00:54:31,080
+vm server and then we'll have a talos server as well uh talos is all about running on you know
+
+669
+00:54:31,080 --> 00:54:36,580
+Kubernetes on Metal. That's the whole point. So, you know, it's like, which one's going to cost us
+
+670
+00:54:36,580 --> 00:54:41,220
+more? This is going to cost more money for sure. In fact, I mean, the $400 it takes for me to get
+
+671
+00:54:41,220 --> 00:54:47,400
+three of these nodes for the Talos server is going to be way more than the RAM and additional CPU to
+
+672
+00:54:47,400 --> 00:54:53,440
+run some VMs from a Firecracker, you know, micro VMs on here. It's going to be way... Again, I'm
+
+673
+00:54:53,440 --> 00:54:59,900
+just coming to a conclusion here that's supported by the facts of my experimentation. And that is
+
+674
+00:54:59,900 --> 00:55:06,260
+that the future is very likely going to be micro VMs over containers they'll be together for sure
+
+675
+00:55:06,260 --> 00:55:13,580
+but um when it comes to architectural deployment for an enterprise uh
+
+676
+00:55:13,580 --> 00:55:25,140
+i mean the entire cloud is based on um yeah i i'm glad you said that i the the entire cloud
+
+677
+00:55:25,140 --> 00:55:36,760
+industry uh is based on um turning extremely performant virtualization and and there's big
+
+678
+00:55:36,760 --> 00:55:42,380
+big money in that technology so that's why you see amazon doing firecracker and things like it it's
+
+679
+00:55:42,380 --> 00:55:49,180
+it's there's a lot of lot of attention on it because because they know it uh also is tracking
+
+680
+00:55:49,180 --> 00:55:54,480
+along those lines i think she is too actually and i think you can hear you can hear i mean i know
+
+681
+00:55:54,480 --> 00:56:00,500
+that she's this way she's into the rust thing lately and firecrackers on rust um my that's the
+
+682
+00:56:00,500 --> 00:56:07,480
+thing so the micro vm concept is relatively new i mean i i don't think firecrackers even been out
+
+683
+00:56:07,480 --> 00:56:14,160
+more than a year but people are seeing i i think the industry has seen that virtualization beats
+
+684
+00:56:14,160 --> 00:56:21,460
+containerization hands down and i mean you you you even see remnants of this architectural
+
+685
+00:56:21,460 --> 00:56:29,220
+actual reality in the fact that podman makes sure to include systemd and a proper system ctl in it
+
+686
+00:56:29,220 --> 00:56:33,700
+to its containerization because as they said and i read this exact thing some people who run
+
+687
+00:56:33,700 --> 00:56:38,740
+containers want to simulate an actual machine well there's nothing better than a microvm to compare
+
+688
+00:56:38,740 --> 00:56:48,660
+that to when you have a microvm you have a fucking machine and so i i could see uh this virtualization
+
+689
+00:56:48,660 --> 00:56:55,060
+going uh you know the fact that amazon's on board with this is is already a huge thing i mean you
+
+690
+00:56:55,060 --> 00:56:59,940
+you definitely will have both i'm not saying it has to be either or i'm saying that it's sometimes
+
+691
+00:56:59,940 --> 00:57:04,420
+containers at the end of the day containers are for applications can we just can we just admit
+
+692
+00:57:04,420 --> 00:57:12,260
+that right containers have been abused so much and turned into so many other things besides what they
+
+693
+00:57:12,260 --> 00:57:18,180
+are the containers are for applications the best possible container you can have is a front from
+
+694
+00:57:18,180 --> 00:57:25,380
+scratch binary that has a very minimal docker file to even make it right that's it and they're
+
+695
+00:57:25,380 --> 00:57:29,860
+they've always been about simplifying applications and bringing together the pieces of an application
+
+696
+00:57:29,860 --> 00:57:34,100
+the fact that it happens to run an operating system and feel like a separate machine
+
+697
+00:57:34,100 --> 00:57:41,460
+has always been an add-on or an extra and i feel like the whole industry has come to depend on that
+
+698
+00:57:41,460 --> 00:57:46,340
+including me i mean last year i was all about making workstation containers and i was teaching
+
+699
+00:57:46,340 --> 00:57:51,700
+the Linux beginner boost from podman and i was saying okay hey look this is your fastest way to
+
+700
+00:57:51,700 --> 00:57:56,340
+get a linux terminal and it is to this day it still is in fact when we do the boost next year
+
+701
+00:57:56,340 --> 00:58:00,580
+that's what we're going to do we're going to do all the four different ways to get kubernetes to
+
+702
+00:58:00,580 --> 00:58:05,780
+get linux i'm sorry to get a to get a unix command line you know from your command line
+
+703
+00:58:05,780 --> 00:58:11,620
+on a mac from a vm from a container or in the cloud ssh those are the main ways to get to get
+
+704
+00:58:11,620 --> 00:58:15,860
+a hold oh and installing on your own machine i think that's five so the five ways to get
+
+705
+00:58:15,860 --> 00:58:23,060
+get linux that's that's going in the boost by the way so um that's going to be uh in next year's
+
+706
+00:58:23,060 --> 00:58:29,460
+beginner boost uh that's we're not going to go programming it we have its own boost so um and
+
+707
+00:58:29,460 --> 00:58:32,860
+this is real this is related to the title this is like where you should you know what you should
+
+708
+00:58:32,860 --> 00:58:41,140
+learn next um and and i do think rust is going to be here to stay um i i think as i've said i've
+
+709
+00:58:41,140 --> 00:58:46,040
+always said i've always said this people are going to say but you hate rust and i do hate rust i
+
+710
+00:58:46,040 --> 00:58:51,160
+mostly hate the rust community because they're just full of liars but there there is definitely
+
+711
+00:58:51,160 --> 00:58:56,880
+going to be something like a vm hub there will be i don't know how i think cloud init is going
+
+712
+00:58:56,880 --> 00:59:04,640
+to be really huge in that space something like cloud init um is already playing in that space
+
+713
+00:59:04,640 --> 00:59:07,700
+it's another reason that i think red hat's going to fall out of favor i still think red hats go
+
+714
+00:59:07,700 --> 00:59:15,460
+there, but Ubuntu, Canonical's cloud in it is huge in the containerization space and virtualization
+
+715
+00:59:15,460 --> 00:59:19,920
+space. And it's entirely, it's, it's, it's whole focus has not been on containers and stuff. It's
+
+716
+00:59:19,920 --> 00:59:25,160
+been on, it's been on how do we get our Ubuntu server up and running the fastest way possible.
+
+717
+00:59:25,160 --> 00:59:28,620
+And, and that's where, I mean, whether you like it or hate it, that's where cloud and it comes
+
+718
+00:59:28,620 --> 00:59:36,100
+from. And I feel like Red Hat has really bought into this whole open shift Kubernetes view of the
+
+719
+00:59:36,100 --> 00:59:42,620
+world perhaps more than they should have frankly uh because the stuff that they're doing with
+
+720
+00:59:42,620 --> 00:59:50,220
+virtualization right now just completely dwarfs what's possible with kubernetes um so so yeah i i
+
+721
+00:59:50,220 --> 00:59:55,600
+kind of see the right and and then you know the machine learning in me guy in me knows that
+
+722
+00:59:55,600 --> 01:00:00,300
+kubernetes can do machine learning but it's not the best place to do it the best place to do it
+
+723
+01:00:00,300 --> 01:00:05,940
+is to put it on a big ass machine and let it run for a long time and that's batch and i think batch
+
+724
+01:00:05,940 --> 01:00:11,060
+processing needs to get some love and and i am going to set up open pbs and i am going to spread
+
+725
+01:00:11,060 --> 01:00:18,120
+the love for open pbs that nobody talks about or knows about uh because it's big and boring nobody
+
+726
+01:00:18,120 --> 01:00:24,040
+cares the biggest the biggest infrastructure in the world and nobody even talks about it
+
+727
+01:00:24,040 --> 01:00:35,340
+uh they don't even talk about this this runs open pbs runs the biggest compute node collections in
+
+728
+01:00:35,340 --> 01:00:37,420
+the fucking world and nobody knows about it.
+
+729
+01:00:37,420 --> 01:00:38,980
+So
+
+730
+01:00:38,980 --> 01:00:41,240
+Scalebit supports millions
+
+731
+01:00:41,240 --> 01:00:43,440
+of cores with fast job
+
+732
+01:00:43,440 --> 01:00:44,900
+and minimal latency tested beyond
+
+733
+01:00:44,900 --> 01:00:46,980
+50,000 nodes.
+
+734
+01:00:46,980 --> 01:00:49,620
+50,000
+
+735
+01:00:49,620 --> 01:00:50,180
+nodes!
+
+736
+01:00:50,180 --> 01:00:55,780
+You can't even run 300
+
+737
+01:00:55,780 --> 01:00:57,320
+Kubernetes nodes without it
+
+738
+01:00:57,320 --> 01:00:58,280
+falling on its face.
+
+739
+01:00:58,280 --> 01:01:01,200
+And everybody reminds me in here all the time that
+
+740
+01:01:01,200 --> 01:01:03,260
+the practical limit for a Kubernetes node
+
+741
+01:01:03,260 --> 01:01:05,140
+is about 300 or 400. And then
+
+742
+01:01:05,140 --> 01:01:10,580
+And even then, if you're doing stupid shit like, you know, Cubevert, you're, you know, who knows?
+
+743
+01:01:10,580 --> 01:01:11,420
+You can't even do that.
+
+744
+01:01:11,420 --> 01:01:19,320
+And the overhead and the complexity of the networking and everything is so high that it's just not really worth it.
+
+745
+01:01:19,320 --> 01:01:21,000
+I think Excalibur, yeah.
+
+746
+01:01:21,000 --> 01:01:23,600
+Yeah, I actually need to make a link to it.
+
+747
+01:01:23,600 --> 01:01:31,240
+I have several, but I'll give you this one.
+
+748
+01:01:31,240 --> 01:01:31,600
+Copy.
+
+749
+01:01:34,340 --> 01:01:37,720
+yeah you can if you go over there by the way you can actually like
+
+750
+01:01:37,720 --> 01:01:41,440
+uh susie has a micro van manager they already have one
+
+751
+01:01:41,440 --> 01:01:48,900
+wait firecracker it's not from susie what is that they have a firecracker manager
+
+752
+01:01:48,900 --> 01:01:56,340
+virtual machine monitor for creating micro bms yeah i'm telling you man i think micro bms are
+
+753
+01:01:56,340 --> 01:02:04,500
+the future I do and I mean by in hey there you are anybody wants it's kind of fun isn't it you
+
+754
+01:02:04,500 --> 01:02:16,300
+kind of look around and see where you are isn't that fun yeah and I um I mean my job my job is to
+
+755
+01:02:16,300 --> 01:02:21,460
+do kubernetes and and I told my manager point blank the other day I know this is going to sound
+
+756
+01:02:21,460 --> 01:02:28,920
+really weird, but I think we should work to get off of Kubernetes. As many of our applications
+
+757
+01:02:28,920 --> 01:02:33,700
+as possible, I think we should push people off of Kubernetes. I think we should push them to go
+
+758
+01:02:33,700 --> 01:02:38,660
+to batch, which they're already using, to go into the cloud. If they want Kubernetes, the cloud is
+
+759
+01:02:38,660 --> 01:02:45,780
+great for that. But we should dissuade them from doing things like Tekton, because Vertex AI and
+
+760
+01:02:45,780 --> 01:02:53,960
+on or better in the cloud anyway. And if they want a truly on-prem cluster, you know, if they
+
+761
+01:02:53,960 --> 01:03:01,100
+want a true on-prem cluster, they should consider Talos for that. It's a turnkey solution. And the
+
+762
+01:03:01,100 --> 01:03:09,940
+business model that I now probably don't want to participate in is, I don't know, I mean, I'll go
+
+763
+01:03:09,940 --> 01:03:15,760
+ahead and say it. Well, at one point recently, I was thinking, man, there is a business model here
+
+764
+01:03:15,760 --> 01:03:27,840
+to sell turnkey talos hardware to anyone so you could take turnkey talos hardware and set it all
+
+765
+01:03:27,840 --> 01:03:34,100
+up so that it net boots and take a rack and get it all set up and sell that rack to companies
+
+766
+01:03:34,100 --> 01:03:38,940
+and sell them an on-prem kubernetes cluster and if but if you look at oxide computing they're doing
+
+767
+01:03:38,940 --> 01:03:44,660
+exactly the same thing but they're doing it with virtualization and i'm pretty sure they're using
+
+768
+01:03:44,660 --> 01:03:49,120
+a firecracker. There's no way to know that. But they're doing the same thing, but they're doing
+
+769
+01:03:49,120 --> 01:03:53,960
+it with virtualization and not Kubernetes. So if you want Kubernetes, and you probably do want
+
+770
+01:03:53,960 --> 01:03:57,900
+Kubernetes, even with all this other virtualization stuff going down, it still does orchestration of
+
+771
+01:03:57,900 --> 01:04:03,860
+containers better than anything else. Then selling a Talos on-prem Kubernetes cluster,
+
+772
+01:04:03,860 --> 01:04:08,720
+I think is a very valid business model. You want Kubernetes? Here we go. We got your Kubernetes in
+
+773
+01:04:08,720 --> 01:04:14,640
+a box. How many nodes do you want? You put all the nodes in there. You build it all up,
+
+774
+01:04:14,660 --> 01:04:18,320
+the hardware for them. You get it all set up so that Talos just runs down there. All they do is
+
+775
+01:04:18,320 --> 01:04:23,060
+turn the key when they get to work, and boom, they got a full on-prem Kubernetes cluster,
+
+776
+01:04:23,060 --> 01:04:32,340
+just like that, with an API already defined. That, to me, is a valid use of it. And that is,
+
+777
+01:04:32,340 --> 01:04:39,380
+by the way, data coming back home as well. Yeah. Well, I think on-prem, I've been saying on-prem,
+
+778
+01:04:39,940 --> 01:04:47,140
+i i think i think on-prem is totally coming back and this has been a huge pendulum in the industry
+
+779
+01:04:47,140 --> 01:04:54,180
+since the 70s you know decentralized centralized decentralized on-site off-site it's it's it's if
+
+780
+01:04:54,180 --> 01:04:59,940
+you've been around the block long enough you've seen this like swing it just it just keeps swinging
+
+781
+01:04:59,940 --> 01:05:04,180
+and everybody has they all a whole bunch of innovators are made and get awards and everything
+
+782
+01:05:04,180 --> 01:05:08,420
+and they blah blah blah and then somebody else gets innovation for saying to go they go back
+
+783
+01:05:08,420 --> 01:05:12,100
+it's like flares coming in style and going out in style every every like 20 years
+
+784
+01:05:12,100 --> 01:05:18,900
+yeah so so and i mean you already see the trends companies have lost control of their
+
+785
+01:05:18,900 --> 01:05:22,820
+cloud billing absolutely they have no idea what they're paying for and now in this tight economy
+
+786
+01:05:22,820 --> 01:05:27,060
+that we're in they're like what the hell are we paying for right and like why can't we just run
+
+787
+01:05:27,060 --> 01:05:34,900
+that on site and then enter a company like oxide oxide's like hey we got you right we got you you
+
+788
+01:05:34,900 --> 01:05:37,180
+Do you want to run that big, fancy, expensive cloud at home
+
+789
+01:05:37,180 --> 01:05:39,420
+where you pay once for the hardware
+
+790
+01:05:39,420 --> 01:05:40,500
+and then you pay for the power?
+
+791
+01:05:40,500 --> 01:05:41,580
+We got you.
+
+792
+01:05:41,580 --> 01:05:44,040
+I mean, this is Brian Cantrell.
+
+793
+01:05:44,040 --> 01:05:45,440
+So Brian, this guy's a fucking genius.
+
+794
+01:05:45,440 --> 01:05:47,800
+I mean, talking about architects who predict the future,
+
+795
+01:05:47,800 --> 01:05:51,680
+he's been tracking history on this thing
+
+796
+01:05:51,680 --> 01:05:52,580
+for a very long time.
+
+797
+01:05:52,580 --> 01:05:54,080
+And he's like, no, it's coming back on-prem.
+
+798
+01:05:54,080 --> 01:05:56,060
+He made a whole company, bet it on it.
+
+799
+01:05:56,060 --> 01:05:58,400
+This is all running off rust internally as far as we know.
+
+800
+01:05:58,400 --> 01:06:01,760
+So I'm kind of interested in on-prem as a service.
+
+801
+01:06:01,760 --> 01:06:04,480
+Actually, Basecamp, you guys know about Basecamp, right?
+
+802
+01:06:04,900 --> 01:06:14,240
+uh yeah just rouse brian oh yeah yeah it's like you know this there's a really great article about
+
+803
+01:06:14,240 --> 01:06:20,340
+oxides formation on i think bloomberg there's a guy out there who said that he literally said
+
+804
+01:06:20,340 --> 01:06:25,280
+i would give brian cantrell money to do venture capital to do whatever he wanted and he took him
+
+805
+01:06:25,280 --> 01:06:30,360
+up on it it was like he said independently and i it's kind of i have to find the article
+
+806
+01:06:30,360 --> 01:06:33,580
+and I said okay this is what I think it's going to do this is where it's going to go
+
+807
+01:06:33,580 --> 01:06:41,440
+so he's like oh it's going back on-prem uh and I'm but we're all watching them with great
+
+808
+01:06:41,440 --> 01:06:45,560
+interest I want them to succeed but look at this man these are all vms do you see any containers
+
+809
+01:06:45,560 --> 01:06:52,400
+in here nope these are all vms my friends and they're probably running micro vms and the key
+
+810
+01:06:52,400 --> 01:06:58,160
+oh I haven't seen it I'm super interested in it so they have the whole networking layer and
+
+811
+01:06:58,160 --> 01:07:02,880
+everything so basically this is like hey you know all those virtualization thingies with storage
+
+812
+01:07:02,880 --> 01:07:08,000
+we're going to give you that in a box here you go here's your box it's nice and pretty uh oh that
+
+813
+01:07:08,000 --> 01:07:19,760
+looks kind of cool too yeah so yeah i i think i think what i'm trying to say is i think that this
+
+814
+01:07:19,760 --> 01:07:27,280
+is a thing oh there's my there's my neck here that's my vlan i did port based vlan um
+
+815
+01:07:28,160 --> 01:07:30,420
+they have a Golang SDK, I know.
+
+816
+01:07:30,420 --> 01:07:33,160
+And Oxide's going to have a Rust and a Golang SDK.
+
+817
+01:07:33,160 --> 01:07:37,240
+So this, I mean, this is where it's going, right?
+
+818
+01:07:37,240 --> 01:07:40,620
+So, and things like Firecracker are designed.
+
+819
+01:07:40,620 --> 01:07:43,520
+In fact, I'm pretty sure Oxide is using Firecracker internally.
+
+820
+01:07:43,520 --> 01:07:47,160
+I can't prove it, but I'm pretty sure that's what they're doing.
+
+821
+01:07:47,160 --> 01:07:51,120
+And because they've been watching the Rust stuff a lot.
+
+822
+01:07:51,120 --> 01:07:55,500
+There's the, and this, the reason that Chris is interested in Rust,
+
+823
+01:07:55,520 --> 01:08:01,040
+my opinion is because of all this activity uh in the micro vm space with with regard to rust and i
+
+824
+01:08:01,040 --> 01:08:08,080
+and i can't fault that that that is the sweet spot for what rust could be doing and just as
+
+825
+01:08:08,080 --> 01:08:12,400
+long as people don't lie about linux being rewritten in rust and like that that's not
+
+826
+01:08:12,400 --> 01:08:17,760
+what's happening what's happening is that they were being able you know rust is enabling uh
+
+827
+01:08:17,760 --> 01:08:22,880
+enterprise scale development in the c space for development of micro vms and virtualization i
+
+828
+01:08:22,880 --> 01:08:31,020
+I think Rust could be a really kick-ass language in the virtualization space because it has everything that it needs.
+
+829
+01:08:31,020 --> 01:08:40,880
+When you're talking about really, really tiny footprints and you're talking about kick-ass speed and low-level management and all the things that Rust people love to talk about,
+
+830
+01:08:40,880 --> 01:08:44,980
+who gives a shit if it's running as WebAssembly in a web browser someplace?
+
+831
+01:08:44,980 --> 01:08:53,140
+i mean that's fine and all but where it really really comes in powerfully is as you know a new
+
+832
+01:08:53,140 --> 01:08:58,340
+virtualization technology when i found out that core os and that kind of thing and that they tried
+
+833
+01:08:58,340 --> 01:09:04,100
+to to rewrite docker and go i was like no no no no no that's a rust space it's very clearly
+
+834
+01:09:04,100 --> 01:09:08,500
+a rust space let the rust people have their fun there let those people who love the over engineer
+
+835
+01:09:08,500 --> 01:09:13,540
+shit and get all crazy let's let them play in that space because they will make us the most
+
+836
+01:09:13,540 --> 01:09:20,080
+tiny and elite kind of micro vm kind of stuff and that's exactly what firecracker is uh see to
+
+837
+01:09:20,080 --> 01:09:28,140
+describe rust enterprise scale c that's what rust is and look i can i can rag on the rust community
+
+838
+01:09:28,140 --> 01:09:34,200
+and and all those other things and they do rub me the wrong way but this is where rust sweet spot
+
+839
+01:09:34,200 --> 01:09:38,360
+is and to see chris jump into that space because of that when she says things like rust is the
+
+840
+01:09:38,360 --> 01:09:43,900
+future. It annoys me because she doesn't qualify that. And so some middleware programmer who's
+
+841
+01:09:43,900 --> 01:09:47,420
+writing Go applications for running containers is going to see that and go, oh, I'm going to write
+
+842
+01:09:47,420 --> 01:09:55,240
+all my containers in Rust instead of Go. That would be a huge mistake, right? So Rust is the
+
+843
+01:09:55,240 --> 01:10:01,780
+right tool for the job. And definitely Rust is absolutely the right tool for the job for this,
+
+844
+01:10:01,780 --> 01:10:07,000
+for Firecracker. It's absolutely the sweet spot. This is why I have been watching the Firecracker
+
+845
+01:10:07,000 --> 01:10:14,640
+project and oxide computing like a hawk because these two areas are the absolute killer apps for
+
+846
+01:10:14,640 --> 01:10:20,240
+rust of all the things that and gamosa's fuzzing gamosa's fuzzing where he writes operating systems
+
+847
+01:10:20,240 --> 01:10:28,000
+really fast uh and rust that he's sure are correct fuzzing like low level low level kernel level
+
+848
+01:10:28,000 --> 01:10:33,860
+fuzzing and stuff like that this is by far the absolute niche sweet spot for rust because you're
+
+849
+01:10:33,860 --> 01:10:37,540
+absolutely guaranteed not to make mistakes while you're doing your phasing fuzzing and getting
+
+850
+01:10:37,540 --> 01:10:42,980
+false positives because you're the one who screwed it up because you wrote nse i i cannot i cannot
+
+851
+01:10:42,980 --> 01:10:49,700
+overstate my support for fuzzing with rust like camoza does that is the in my opinion that is the
+
+852
+01:10:49,700 --> 01:10:56,340
+number one killer app best niche use of rust i have ever seen you want to eliminate you want to
+
+853
+01:10:56,340 --> 01:11:05,380
+absolutely eliminate any possible mistakes that you make um in order to get a solid test
+
+854
+01:11:05,380 --> 01:11:09,380
+of low-level stuff in the kernel and things like that by writing your own operating systems and
+
+855
+01:11:09,380 --> 01:11:13,620
+virtualizing that and that's what he does and by the way that's in the virtualization space as well
+
+856
+01:11:13,620 --> 01:11:17,540
+so if virtualization is going to take over from the container space to back in the it architecture
+
+857
+01:11:17,540 --> 01:11:23,940
+space rust is right there because right rust comes at the nexus of the kernel and the virtualization
+
+858
+01:11:23,940 --> 01:11:30,840
+layer that's that's that's that's why we should be excited about rust being anywhere near the
+
+859
+01:11:30,840 --> 01:11:35,880
+linux kernel because because it fits that and control talks about this in is it time to rewrite
+
+860
+01:11:35,880 --> 01:11:40,940
+the operating system in rush which you know spoiler alert no he says but the layer that
+
+861
+01:11:40,940 --> 01:11:47,760
+integrates with the kernel right there at that layer that boundary and and that you know creates
+
+862
+01:11:47,760 --> 01:11:52,760
+things that are testing the kernel or integrates into the kernel that whole ebf ebpf space probably
+
+863
+01:11:52,760 --> 01:11:56,840
+better to not write eBPF stuff maybe you should write rust stuff instead that's that's still in
+
+864
+01:11:56,840 --> 01:12:02,600
+the kernel space and not in user land eBPF was forced onto the world basically because of
+
+865
+01:12:02,600 --> 01:12:09,000
+containerization in my opinion and you know if we because they're like hey we want access to all
+
+866
+01:12:09,000 --> 01:12:12,920
+this kernel stuff and now they've done it and they've made a huge mistake and i mean just watch
+
+867
+01:12:12,920 --> 01:12:19,720
+chris own how many times has chris done a stream on owning clusters with eBPF vulnerabilities now
+
+868
+01:12:19,720 --> 01:12:25,480
+you know so i yeah i this is this has been a fun thing to talk about for me but if nothing more
+
+869
+01:12:25,480 --> 01:12:33,160
+this um has given me a yeah you can see your your cursor there thanks to our visitors there i see
+
+870
+01:12:33,160 --> 01:12:41,160
+you there um uh i i it does it makes me stoked to killer money because because because here's the
+
+871
+01:12:41,160 --> 01:12:49,160
+thing i have been pegged i'm rather famous for being a rust hater and i just want to say it
+
+872
+01:12:49,160 --> 01:12:55,900
+if rust is synonymous with micro virtualization which i gives me goosebumps to think about it
+
+873
+01:12:55,900 --> 01:13:01,800
+but i think it is i think rust is synonymous with micro virtualization
+
+874
+01:13:01,800 --> 01:13:08,840
+and you know micro vms and that's my very layman's you know terminology for the thing somebody like
+
+875
+01:13:08,840 --> 01:13:16,520
+chris could explain it much better than me but if that's true then one that's very exciting time to
+
+876
+01:13:16,520 --> 01:13:20,680
+be a rust developer if you're gonna if you're gonna be in that space of virtualization and and
+
+877
+01:13:20,680 --> 01:13:27,800
+two we need to be watching these micro vm things like a hawk because they're gonna take a significant
+
+878
+01:13:27,800 --> 01:13:32,520
+chunk out of everything that's being deployed in kubernetes right now because all the that does
+
+879
+01:13:32,520 --> 01:13:38,200
+no business being in kubernetes like cube vert for god's sakes is and all the networking hassles
+
+880
+01:13:38,200 --> 01:13:44,600
+and all that stuff and you know metal will be and and all of that all the load balancing stuff you
+
+881
+01:13:44,600 --> 01:13:54,200
+know by the way i've decided i am not using uh uh cube vert uh cube what is it cube vpn vpn anymore
+
+882
+01:13:54,200 --> 01:13:58,280
+i'm not and craiger is going to really take exception is he listening is craiger there
+
+883
+01:13:58,280 --> 01:14:04,360
+craiger is going to hate me for saying all this stuff because craiger craiger is craiger is hugely
+
+884
+01:14:04,360 --> 01:14:06,540
+into the do all things Kubernetes space,
+
+885
+01:14:06,540 --> 01:14:08,480
+one of the contributors and participants
+
+886
+01:14:08,480 --> 01:14:09,540
+on the cluster CTL.
+
+887
+01:14:09,540 --> 01:14:13,560
+I think the entire cluster CTL movement is misguided.
+
+888
+01:14:13,560 --> 01:14:14,960
+I think the entire thing,
+
+889
+01:14:14,960 --> 01:14:17,280
+I now feel I can safely say,
+
+890
+01:14:17,280 --> 01:14:20,140
+I feel like the entire cluster CTL movement
+
+891
+01:14:20,140 --> 01:14:22,860
+is off the rails on the wrong track.
+
+892
+01:14:22,860 --> 01:14:26,660
+And I still think that it needs to happen
+
+893
+01:14:26,660 --> 01:14:29,860
+because we have these Talos kind of things
+
+894
+01:14:29,860 --> 01:14:30,680
+happening over here.
+
+895
+01:14:30,680 --> 01:14:31,620
+That's what these things are, right?
+
+896
+01:14:32,680 --> 01:14:41,820
+I still think we need to have turnkey Kubernetes solutions that are going to require the management of hardware.
+
+897
+01:14:41,820 --> 01:14:54,520
+And you're going to start to see, I mean, if Talos is not already using eBPF to manage the kernels on the machines that it runs on via Talos Linux, I would be really surprised.
+
+898
+01:14:54,520 --> 01:14:57,060
+And there's going to still be a need for that.
+
+899
+01:14:57,060 --> 01:14:59,160
+There's still going to be a need for that eBPF.
+
+900
+01:14:59,160 --> 01:15:07,800
+So eBPF is probably valid, but I feel like that it's going to remain a niche space.
+
+901
+01:15:07,800 --> 01:15:14,860
+And we're going to actually find out here because we're going to make a decision.
+
+902
+01:15:14,860 --> 01:15:21,680
+Is it easier to do Terraform or Ansible and fire up an entire Kubernetes cluster and
+
+903
+01:15:21,680 --> 01:15:30,880
+pre-configure it through, you know, infrastructure as software from Ansible, or is it faster to set
+
+904
+01:15:30,880 --> 01:15:38,820
+up a Talos cluster? Which one's faster and more likely to be secure? You know, Talos, so we're
+
+905
+01:15:38,820 --> 01:15:43,780
+going to test that. We're going to test that, so stay tuned, I guess. I mean, not tonight, but
+
+906
+01:15:43,780 --> 01:15:51,260
+immutable clusters, immutable clusters are not a bad thing, but in order to have immutable
+
+907
+01:15:51,260 --> 01:15:56,920
+clusters, you have to have the eBPF layer long term. Because how else are they going to deal
+
+908
+01:15:56,920 --> 01:16:00,640
+drivers and stuff? How are they going to communicate with the kernel? How is it going to truly manage
+
+909
+01:16:00,640 --> 01:16:05,080
+that hardware? They've got to manage that hardware and they've got to create driver support
+
+910
+01:16:05,080 --> 01:16:13,160
+and all of that stuff. They've got to do that. Yeah, I think there's a few people that are
+
+911
+01:16:13,160 --> 01:16:18,080
+thinking this way and Tony Faust is one of them. And by the way, I am not like shitting on
+
+912
+01:16:18,080 --> 01:16:22,040
+Kubernetes. I'm just saying, it's like what I do with Rust. It's like, use the right tool for the
+
+913
+01:16:22,040 --> 01:16:29,620
+job. Kubernetes is not the right tool, in my opinion, for large, long-running machine learning
+
+914
+01:16:29,620 --> 01:16:35,120
+jobs and for highly persistent applications. It's just, it never was the right tool for that job.
+
+915
+01:16:35,120 --> 01:16:40,840
+And, you know, there are other tools out there that people have been ignoring and
+
+916
+01:16:40,840 --> 01:16:47,720
+uh, to have the, to have this, well, I, you know, uh, it's funny because when Nova got on the rust
+
+917
+01:16:47,720 --> 01:16:56,420
+thing, I was kind of annoyed and, um, and I, I, it still had not come around to, I don't even know
+
+918
+01:16:56,420 --> 01:17:00,960
+if she's thinking about the micro VM thing. I think she might be though. I haven't seen her say
+
+919
+01:17:00,960 --> 01:17:05,660
+that, but, but just for my own experimentation in a home lab. And so let's like bring this full
+
+920
+01:17:05,660 --> 01:17:14,380
+circle. I wouldn't have had any of these insights myself if I had had really created a diagram and
+
+921
+01:17:14,380 --> 01:17:20,000
+started drawing out my own architecture and thinking as an infrastructure engineer, what
+
+922
+01:17:20,000 --> 01:17:29,520
+makes more sense, right? So what is easier? How can I be lazier? And you don't have those thoughts
+
+923
+01:17:29,520 --> 01:17:35,500
+unless you have a system that you care about. I mean, the whole air gap thing was a huge part of
+
+924
+01:17:35,500 --> 01:17:40,440
+that um you know the tells so as you start to think about these things you're like god why don't
+
+925
+01:17:40,440 --> 01:17:44,560
+i just i mean when i came to the realization it's just easier for me to run an actual kvm with lib
+
+926
+01:17:44,560 --> 01:17:48,980
+vert not even using proxmox or anything and i can do that remotely you guys have seen this right
+
+927
+01:17:48,980 --> 01:17:55,940
+i'm really proud of this but i can go i can go over here and i can run my vert my vert manager
+
+928
+01:17:55,940 --> 01:18:02,360
+from here and it pops up over x11 and i have my liver i didn't need proxmox or anything
+
+929
+01:18:02,360 --> 01:18:08,560
+i can double click on it i can open up this is my my virtual machine over here and now i've got it
+
+930
+01:18:08,560 --> 01:18:16,000
+if i don't want libvert uh over here i can just run uh uh vert uh vision uh viewer and on number
+
+931
+01:18:16,000 --> 01:18:21,800
+eight and just pull up my my thing right away this this kind of stuff that i just did
+
+932
+01:18:21,800 --> 01:18:28,320
+there's no way a container could ever be involved with this so you know i mean
+
+933
+01:18:28,320 --> 01:18:36,080
+no, it's like so much simpler to deal with this kind of thing using these methods. This is a
+
+934
+01:18:36,080 --> 01:18:39,580
+machine that's like four hops away from the Windows machine that I connected to it from.
+
+935
+01:18:39,580 --> 01:18:47,280
+And yet that display was just showing up on XL. Now I could use VNC, support VNC and all those
+
+936
+01:18:47,280 --> 01:18:52,920
+other things. But the reason I brought up that example again is because I would not have seen
+
+937
+01:18:52,920 --> 01:19:00,100
+the laser option had i not tested things so the takeaway there's a lot of things here i've talked
+
+938
+01:19:00,100 --> 01:19:04,220
+about but but the takeaway in terms of being an accompanying infrastructure engineer and i did
+
+939
+01:19:04,220 --> 01:19:07,360
+start writing on that book what i do that i do want to write some more on before i go to bed
+
+940
+01:19:07,360 --> 01:19:16,300
+um is that a big piece in your evolution of of of your engineering education is an investment in
+
+941
+01:19:16,300 --> 01:19:23,380
+your own home lab and an investment in asking questions, uh, about what would be a more efficient
+
+942
+01:19:23,380 --> 01:19:30,940
+way to do it. And the more that you experiment on your jalopy, you know, in your corner over here,
+
+943
+01:19:30,940 --> 01:19:36,500
+um, the more you're going to discover things and you're like, wow, well, why don't I just do that?
+
+944
+01:19:36,500 --> 01:19:44,400
+In fact, I, I told the story before, but I got pegged to be the corporate mail administrator
+
+945
+01:19:44,400 --> 01:19:48,980
+because I was running my own mail server at home in 2000, 2002 or something.
+
+946
+01:19:48,980 --> 01:19:51,180
+And they lost their guy.
+
+947
+01:19:51,180 --> 01:19:53,180
+And they had me, they said,
+
+948
+01:19:53,180 --> 01:19:55,340
+has anybody got any SMTP mail, send mail experience?
+
+949
+01:19:55,340 --> 01:19:57,620
+I said, well, I'm running my own send mail server at home.
+
+950
+01:19:57,620 --> 01:19:59,000
+And I went, you're the guy.
+
+951
+01:19:59,000 --> 01:20:00,760
+And so because I had a home lab
+
+952
+01:20:00,760 --> 01:20:02,860
+and I had been experimenting with these things,
+
+953
+01:20:02,860 --> 01:20:05,160
+I was able to get that job and step up.
+
+954
+01:20:05,160 --> 01:20:08,420
+Honestly, it just meant more responsibility for the same pay.
+
+955
+01:20:08,420 --> 01:20:11,480
+But whatever.
+
+956
+01:20:12,000 --> 01:20:16,040
+I mean, eventually, I want to hope that I got more out of it later, long term.
+
+957
+01:20:16,040 --> 01:20:18,880
+But it definitely meant that I was able to do it.
+
+958
+01:20:18,880 --> 01:20:23,500
+And, you know, I did get, you know, good reviews and stuff at that company.
+
+959
+01:20:23,500 --> 01:20:23,860
+I always did.
+
+960
+01:20:23,860 --> 01:20:27,740
+But so having a home lab is a part of that.
+
+961
+01:20:27,740 --> 01:20:34,080
+And another thing I just want to, before I end the YouTube video here, is, you know,
+
+962
+01:20:34,080 --> 01:20:37,040
+just in the process of talking through this with this community, which is really great.
+
+963
+01:20:37,060 --> 01:20:42,040
+If you haven't found, I used to go to the Linux meetup and we would bring rigs in.
+
+964
+01:20:42,040 --> 01:20:46,240
+We would bring our rigs in to the meetup and talk about them.
+
+965
+01:20:46,240 --> 01:20:47,580
+And we would talk about what we had done and stuff.
+
+966
+01:20:47,580 --> 01:20:54,560
+And we were basically doing what we're doing on Twitch just without the ability, you know, just in person.
+
+967
+01:20:54,560 --> 01:21:01,260
+So if you haven't found a community to run your ideas by, you need to, I would suggest probably finding one.
+
+968
+01:21:01,260 --> 01:21:03,360
+Look at these cute icons from all you guys.
+
+969
+01:21:03,360 --> 01:21:04,580
+It's fantastic.
+
+970
+01:21:04,820 --> 01:21:07,540
+I'm so glad you could come on in here and share your icons there.
+
+971
+01:21:07,540 --> 01:21:11,160
+Whoever, again, whoever gifted me, I don't know who did it,
+
+972
+01:21:11,160 --> 01:21:13,340
+but somebody gifted me a free year of Excalibur.
+
+973
+01:21:13,340 --> 01:21:14,960
+And I just want to really thank you for that.
+
+974
+01:21:14,960 --> 01:21:17,540
+That was like an $80, $70, $80 purchase.
+
+975
+01:21:17,540 --> 01:21:18,500
+And I really appreciate it.
+
+976
+01:21:18,500 --> 01:21:19,860
+I absolutely love this.
+
+977
+01:21:19,860 --> 01:21:21,840
+And I'm actually going to get rid of my whiteboard over here.
+
+978
+01:21:21,840 --> 01:21:22,820
+I am.
+
+979
+01:21:22,820 --> 01:21:29,560
+I'm going to put a fireplace on the TV in the back, in the background or something.
+
+980
+01:21:29,560 --> 01:21:32,240
+And then that whiteboard will go away.
+
+981
+01:21:32,560 --> 01:21:34,720
+We spent all that time out doing an IRL stream
+
+982
+01:21:34,720 --> 01:21:35,520
+to go buy the whiteboard,
+
+983
+01:21:35,520 --> 01:21:36,540
+and then I'm going to get rid of it now.
+
+984
+01:21:36,540 --> 01:21:38,700
+This whiteboard is just so much better.
+
+985
+01:21:38,700 --> 01:21:40,020
+I love it.
+
+986
+01:21:40,020 --> 01:21:41,600
+You can draw things so easily on it.
+
+987
+01:21:41,600 --> 01:21:44,920
+So I know.
+
+988
+01:21:44,920 --> 01:21:48,920
+I have like five tablets someplace.
+
+989
+01:21:48,920 --> 01:21:50,480
+I got to go find them and get it in here.
+
+990
+01:21:50,480 --> 01:21:53,180
+Then I could just do the tapping thing.
+
+991
+01:21:53,180 --> 01:21:56,360
+But you know what's so crazy is these use Bezier curves,
+
+992
+01:21:56,360 --> 01:21:59,160
+so they're not even that hard to administer by yourself
+
+993
+01:21:59,160 --> 01:22:00,660
+just using your mouse.
+
+994
+01:22:00,660 --> 01:22:01,860
+They're really, really easy.
+
+995
+01:22:02,500 --> 01:22:03,340
+I love it.
+
+996
+01:22:03,340 --> 01:22:06,460
+It's one of the greatest tools I've ever seen.
+
+997
+01:22:06,460 --> 01:22:08,120
+And I was a big Drawdio fan,
+
+998
+01:22:08,120 --> 01:22:11,100
+but the reason I like this more is it's more loosey-goosey.
+
+999
+01:22:11,100 --> 01:22:11,680
+It's more artistic.
+
+1000
+01:22:11,680 --> 01:22:14,380
+And I actually really appreciate that personally.
+
+1001
+01:22:14,380 --> 01:22:18,260
+So I think that's probably the end of this video for right now.
+
+1002
+01:22:18,260 --> 01:22:20,600
+Maybe the end of the stream.
+
+1003
+01:22:20,600 --> 01:22:29,180
+But I did want to talk about this some more
+
+1004
+01:22:29,180 --> 01:22:31,700
+and explain why I'm dropping towel.
+
+1005
+01:22:31,740 --> 01:22:35,620
+Actually, by the end of the stream, I'm already concluded I'm going to be adding Talos back.
+
+1006
+01:22:35,620 --> 01:22:37,080
+Let's go ahead and add it on here, shall we?
+
+1007
+01:22:37,080 --> 01:22:42,480
+Yeah, let's add back a Talos cluster.
+
+1008
+01:22:42,480 --> 01:22:46,720
+So, we'll surround this guy.
+
+1009
+01:22:46,720 --> 01:22:53,820
+I mean, I don't know if anybody wants to watch this, but we're going to go add another box.
+
+1010
+01:22:53,820 --> 01:22:56,840
+We'll add another box around this.
+
+1011
+01:22:56,840 --> 01:22:57,840
+This is going to be my Talos cluster.
+
+1012
+01:22:57,840 --> 01:22:59,620
+I'm actually going to do it.
+
+1013
+01:22:59,620 --> 01:23:04,320
+i'm going to drop another 400 bucks just to test talus because i i want the turnkey talus thing to
+
+1014
+01:23:04,320 --> 01:23:09,540
+be a thing actually as i said i still want to be able to make them build a rack of a talus server
+
+1015
+01:23:09,540 --> 01:23:17,760
+if you could like basically duct tape these optiplexes good night jw uh apple sells these
+
+1016
+01:23:17,760 --> 01:23:27,220
+called air tags they no longer lose those devices air tags oh right air tags really that's a thing
+
+1017
+01:23:27,220 --> 01:23:38,620
+um yeah so this is going to be the talus cluster and it will be my final cluster i promise
+
+1018
+01:23:38,620 --> 01:23:47,720
+so i don't know where we're going to put it this is going to be talus so that's cool because then
+
+1019
+01:23:47,720 --> 01:23:53,140
+we could have pre-made icons oh i know they do they have a lot of great icons i just i like
+
+1020
+01:23:53,140 --> 01:24:01,100
+making my own icons that's half the fun so um i don't know where to put this i'll find some ways
+
+1021
+01:24:01,100 --> 01:24:07,360
+to put this later um but this is going to be talos and it's going to be properly managed talos
+
+1022
+01:24:07,360 --> 01:24:11,960
+with like turnkey stuff because i actually do want to go through the process for people that
+
+1023
+01:24:11,960 --> 01:24:16,000
+want to build a kubernetes cluster what i was going to say in the evolution path so let me let
+
+1024
+01:24:16,000 --> 01:24:24,740
+me finish up on the evolution thing so the first thing you should buy so uh you know what uh to get
+
+1025
+01:24:24,740 --> 01:24:29,960
+when and i already wrote this but i'm gonna i'm gonna write it again so the first thing you need
+
+1026
+01:24:29,960 --> 01:24:37,820
+is a computer so the first thing you need is just a regular computer uh you know regular uh
+
+1027
+01:24:37,820 --> 01:24:50,080
+Mac or Windows computer just for, you know, for gaming and, you know, computing and internet and
+
+1028
+01:24:50,080 --> 01:24:57,180
+all your needs. If you don't have that, then with admin, you should have admin access to it, okay?
+
+1029
+01:24:57,180 --> 01:25:02,860
+That's the first thing you should do. And so if you're nine years old, and I told you I read that
+
+1030
+01:25:02,860 --> 01:25:06,100
+thing from that kid who was nine years old when he started, and I had to convince his parents,
+
+1031
+01:25:06,220 --> 01:25:15,060
+hey, he needs a computer. And it can be a laptop. It can be not. And frankly, it should probably be
+
+1032
+01:25:15,060 --> 01:25:23,480
+a Windows machine. And let me tell you why. So this is a true story. I started with this guy
+
+1033
+01:25:23,480 --> 01:25:31,800
+and he had, we put, for the last three years of Skillstack, I made everybody have to have a
+
+1034
+01:25:31,800 --> 01:25:35,320
+computer before they could come to me because we wanted to put Linux on there. So we installed
+
+1035
+01:25:35,320 --> 01:25:41,460
+linux on there by hand and he did it um but eventually uh they would start to get annoyed
+
+1036
+01:25:41,460 --> 01:25:46,540
+they were like i can't play video games except because they're young and another guy actually
+
+1037
+01:25:46,540 --> 01:25:51,860
+got a really expensive gaming system and and then he was like well if i put linux on there i can't
+
+1038
+01:25:51,860 --> 01:25:59,920
+play all these games right so so um so i i truly believe that in order to be a balanced engineer
+
+1039
+01:25:59,920 --> 01:26:08,400
+uh infrastructure engineer you actually need to learn mac windows and linux unix and to some
+
+1040
+01:26:08,400 --> 01:26:15,240
+linux people that is an absolute heresy to say that thank you for that paul um it's an absolute
+
+1041
+01:26:15,240 --> 01:26:20,820
+heresy to say that oh my god all you need is linux and no if you're going to be a successful
+
+1042
+01:26:20,820 --> 01:26:28,120
+it professional today you have to be able to operate a mac or a windows computer and i believe
+
+1043
+01:26:28,120 --> 01:26:35,320
+a unix or linux computer as well now most people in their first years are all mac or all windows
+
+1044
+01:26:35,320 --> 01:26:39,020
+and they have big fights about whether they're a mac person or a windows person which is
+
+1045
+01:26:39,020 --> 01:26:44,120
+completely irrelevant and stupid and they're just a tool and you need to learn the tool
+
+1046
+01:26:44,120 --> 01:26:49,000
+and the best tool for gaming and streaming is windows i'm sorry solidworks you want to do any
+
+1047
+01:26:49,000 --> 01:26:56,680
+3d sort of thing windows um you know it just is it just is and and i i'm not going to debate that
+
+1048
+01:26:56,680 --> 01:27:03,160
+with anybody. There's overwhelming evidence of that. So the best possible tool for, I believe,
+
+1049
+01:27:03,160 --> 01:27:09,880
+for particularly software development and sound engineering is a Mac and for engineering. If all
+
+1050
+01:27:09,880 --> 01:27:15,120
+you're doing is software development, if all you're doing is like straight up 24-7 software
+
+1051
+01:27:15,120 --> 01:27:19,660
+development, particularly in the front end and in the front end world. So for example, Rob Pike,
+
+1052
+01:27:19,660 --> 01:27:25,740
+who invented Go, big Mac user, been a big Mac user forever. Do you think he cares that
+
+1053
+01:27:25,740 --> 01:27:28,460
+about Apple, no. It's just BSD
+
+1054
+01:27:28,460 --> 01:27:30,440
+and he's used to Unix and it's got, you know,
+
+1055
+01:27:30,440 --> 01:27:32,480
+Mac is, like it
+
+1056
+01:27:32,480 --> 01:27:33,940
+or not, Mac
+
+1057
+01:27:33,940 --> 01:27:36,340
+computers are the number one Unix
+
+1058
+01:27:36,340 --> 01:27:37,340
+distribution in the world.
+
+1059
+01:27:37,340 --> 01:27:39,900
+Far outstretching Linux.
+
+1060
+01:27:39,900 --> 01:27:40,840
+Привет!
+
+1061
+01:27:40,840 --> 01:27:44,600
+Я должна переключать на русский
+
+1062
+01:27:44,600 --> 01:27:46,860
+при разговоре
+
+1063
+01:27:46,860 --> 01:27:48,120
+or better speak English.
+
+1064
+01:27:48,120 --> 01:27:50,620
+Вы можете на русском
+
+1065
+01:27:50,620 --> 01:27:52,520
+если вы хотите, мне все равно
+
+1066
+01:27:52,520 --> 01:27:53,100
+оно, все равно.
+
+1067
+01:27:54,320 --> 01:28:02,320
+Okay, so somebody's just asking if it's okay to talk with anybody in Russian here.
+
+1068
+01:28:02,320 --> 01:28:03,800
+And I'm just saying, yeah, that's fine.
+
+1069
+01:28:03,800 --> 01:28:05,600
+But maybe they won't understand you.
+
+1070
+01:28:05,600 --> 01:28:09,820
+In the consumer space anyway, yeah, it is.
+
+1071
+01:28:09,820 --> 01:28:12,700
+Yeah, I mean, it's not even counting AIX or Solaris or anything.
+
+1072
+01:28:12,700 --> 01:28:14,300
+But the point is, right tool for the job, right?
+
+1073
+01:28:14,300 --> 01:28:17,240
+So, yeah, you start with a Mac.
+
+1074
+01:28:17,240 --> 01:28:35,920
+Now, then I think you should get, personally, I think you should acquire an old or cheap laptop or desktop and install Linux.
+
+1075
+01:28:35,920 --> 01:28:41,540
+Okay, so I've written this before and I'm writing them again.
+
+1076
+01:28:44,700 --> 01:28:57,660
+Before you even get there, though, you could install VMware Player and explore different Unix distros.
+
+1077
+01:28:57,660 --> 01:29:00,440
+I'll put Unix slash Linux.
+
+1078
+01:29:00,440 --> 01:29:03,540
+And you can run VMware.
+
+1079
+01:29:03,540 --> 01:29:07,400
+You can run VSD Unix on VMware and give it a chance to see what it's about.
+
+1080
+01:29:07,400 --> 01:29:09,400
+Very very very.
+
+1081
+01:29:09,400 --> 01:29:13,400
+I have accent.
+
+1082
+01:29:13,400 --> 01:29:19,400
+American accent.
+
+1083
+01:29:19,400 --> 01:29:21,400
+Accent.
+
+1084
+01:29:21,400 --> 01:29:27,400
+I can't say anything.
+
+1085
+01:29:27,400 --> 01:29:29,400
+I can't say anything.
+
+1086
+01:29:29,400 --> 01:29:35,400
+I can't say anything.
+
+1087
+01:29:35,400 --> 01:29:42,780
+it america key america key america key the конечно конечно конечно же уже все это
+
+1088
+01:29:42,780 --> 01:29:50,020
+забыл но было давним давно я каждый день говорил по-русски
+
+1089
+01:29:50,020 --> 01:29:58,620
+в это время нет у меня не такие возможности разговаривать на русском
+
+1090
+01:29:58,620 --> 01:30:03,900
+языке по-русски по-русски или на русском на русском на русском и так он
+
+1091
+01:30:03,900 --> 01:30:10,220
+he says in Russian, when it's written.
+
+1092
+01:30:10,220 --> 01:30:24,400
+In Russian, he says so, when he says, "When you're writing some guidebook, yeah."
+
+1093
+01:30:24,400 --> 01:30:27,340
+So we're writing a guidebook, yeah, and I'm about to wrap it up.
+
+1094
+01:30:27,340 --> 01:30:30,900
+So acquire, okay, so install VMware player and export different Linux distros, acquire
+
+1095
+01:30:30,900 --> 01:30:33,460
+and older, cheap laptop and desktop install Linux.
+
+1096
+01:30:33,460 --> 01:30:37,500
+Invest, and then this is the last one.
+
+1097
+01:30:37,500 --> 01:30:39,260
+These are all ones because reasons.
+
+1098
+01:30:39,260 --> 01:30:42,180
+Use the devil, there's BSD.
+
+1099
+01:30:42,180 --> 01:30:43,300
+Absolutely, I love BSD.
+
+1100
+01:30:43,300 --> 01:30:45,260
+I absolutely love BSD.
+
+1101
+01:30:45,260 --> 01:30:46,520
+I do.
+
+1102
+01:30:46,520 --> 01:30:51,760
+And I was actually really enjoying reliving BSD
+
+1103
+01:30:51,760 --> 01:30:54,560
+on my ISSH into my OpenSense router.
+
+1104
+01:30:54,560 --> 01:30:56,920
+Yeah, my OpenSense router is running BSD.
+
+1105
+01:30:56,920 --> 01:30:59,500
+And so that's actually why, I don't know if you saw,
+
+1106
+01:30:59,560 --> 01:31:00,460
+but I changed the boost.
+
+1107
+01:31:00,460 --> 01:31:02,520
+The boost is now the Unix boost.
+
+1108
+01:31:02,520 --> 01:31:06,920
+It's no longer this Unix beginner boost.
+
+1109
+01:31:06,920 --> 01:31:08,960
+It's no longer the Linux beginner boost.
+
+1110
+01:31:08,960 --> 01:31:12,040
+And that's specific because of that.
+
+1111
+01:31:12,040 --> 01:31:14,560
+Because I think you should learn all Unix,
+
+1112
+01:31:14,560 --> 01:31:15,700
+especially now.
+
+1113
+01:31:15,700 --> 01:31:17,600
+Because here's the thing with virtualization.
+
+1114
+01:31:17,600 --> 01:31:20,260
+The other reason I'm really a big fan of virtualization
+
+1115
+01:31:20,260 --> 01:31:22,280
+is that we won't have to care
+
+1116
+01:31:22,280 --> 01:31:25,300
+about what the OS is anymore at all.
+
+1117
+01:31:25,300 --> 01:31:26,720
+We won't have to care.
+
+1118
+01:31:26,720 --> 01:31:28,520
+So you can run BSD.
+
+1119
+01:31:29,560 --> 01:31:37,880
+and this this whole containerized containerization lock into lxc is a huge problem and i don't like
+
+1120
+01:31:37,880 --> 01:31:45,960
+it i don't like it i i like that virtualization frees us from specific uh distributions and
+
+1121
+01:31:45,960 --> 01:31:52,040
+specific unix types virtualization let's let's the landscape of free and open source
+
+1122
+01:31:52,040 --> 01:32:02,520
+system software flourish to the maximum lxc linux containers do not allow that in fact if the entire
+
+1123
+01:32:02,520 --> 01:32:07,480
+spirit of free and open source software is the promotion of of innovation and ideas across the
+
+1124
+01:32:07,480 --> 01:32:14,120
+board then micro virtualization is a much better future than lxc containerization which is the one
+
+1125
+01:32:14,120 --> 01:32:18,840
+that's winning right now which is linux only you have to learn it it's definitely a positive thing
+
+1126
+01:32:18,840 --> 01:32:24,900
+But can you imagine a world where the next BOS might get involved and might get invented?
+
+1127
+01:32:24,900 --> 01:32:26,500
+People can write their own OSs.
+
+1128
+01:32:26,500 --> 01:32:31,060
+People can experiment with their own OSs if we get into this virtualization space.
+
+1129
+01:32:31,060 --> 01:32:32,720
+Gamoso does it all the time.
+
+1130
+01:32:32,720 --> 01:32:39,120
+And the way we stand right now, unless virtualization continues to move forward, we're going to
+
+1131
+01:32:39,120 --> 01:32:43,060
+be stuck in this containerization world and we're going to be stuck on taking whatever
+
+1132
+01:32:43,060 --> 01:32:48,220
+the people who come after Linus Torvalds gives us and using it because it's the only
+
+1133
+01:32:48,220 --> 01:32:52,940
+thing we'll be able to use. And I do not trust the Linux. The Linux community has done us well
+
+1134
+01:32:52,940 --> 01:33:00,920
+for a long time. But as of this moment, I don't trust the Linux community at all. I think that
+
+1135
+01:33:00,920 --> 01:33:08,380
+the stuff that's coming out now and will be coming out after Torvalds is gone is going to cause a
+
+1136
+01:33:08,380 --> 01:33:15,520
+huge resurgence in BSD and System 5 and all of these other operating systems. And that is going
+
+1137
+01:33:15,520 --> 01:33:22,740
+to drive and be driven by a focus on virtualization over containerization again, a return to it. And
+
+1138
+01:33:22,740 --> 01:33:28,820
+I, I am super happy to be a part of that and I want to be a part of that. So, um, so you should
+
+1139
+01:33:28,820 --> 01:33:34,840
+learn virtualization pretty, pretty early on. Um, Blair stream, I got your life is really fun. Thank
+
+1140
+01:33:34,840 --> 01:33:40,540
+you. Uh, did you have great creative videos? Yeah. I, I, I made some video games. They were
+
+1141
+01:33:40,540 --> 01:33:46,780
+blame i made flappy birds and a bunch of stuff uh for other kids i got um i did uh
+
+1142
+01:33:46,780 --> 01:33:54,300
+uh i i mean i don't make games in general because unless it's to trick somebody into learning how to
+
+1143
+01:33:54,300 --> 01:34:01,740
+code so they can go do something more important i know i just i just alienated the entire software
+
+1144
+01:34:01,740 --> 01:34:07,580
+and game development category by saying that but i have there's i get look when i was young i made
+
+1145
+01:34:07,580 --> 01:34:13,660
+video games i made video games when i was 14 uh on my atari i made these really horrible like missile
+
+1146
+01:34:13,660 --> 01:34:19,420
+command knockoffs and i got that out of my system and now if i'm making something i usually want to
+
+1147
+01:34:19,420 --> 01:34:25,180
+make something more significant than that nothing wrong with making video games um but and i but
+
+1148
+01:34:25,180 --> 01:34:30,380
+you know and and i love them i've been having a lot of fun with overwatch 2 lately actually
+
+1149
+01:34:30,380 --> 01:34:36,700
+i i people hate overwatch 2 i love it i love it i love the escape of it uh dota 2 as well the
+
+1150
+01:34:36,700 --> 01:34:40,840
+international starts next week. I look forward to that. All right. So if you're, what, what should
+
+1151
+01:34:40,840 --> 01:34:46,000
+you get? So this is the last step here. So after you, you've got the old cheap laptop with Linux
+
+1152
+01:34:46,000 --> 01:34:51,820
+on there and you practice installing that, then you should probably invest, uh, invest in a
+
+1153
+01:34:51,820 --> 01:34:53,260
+refurbished
+
+1154
+01:34:53,260 --> 01:34:58,160
+invest in a
+
+1155
+01:34:58,160 --> 01:34:59,160
+refurbished
+
+1156
+01:34:59,160 --> 01:35:01,900
+enterprise grade
+
+1157
+01:35:01,900 --> 01:35:04,120
+server tower
+
+1158
+01:35:04,120 --> 01:35:05,340
+VM
+
+1159
+01:35:05,340 --> 01:35:08,140
+host server
+
+1160
+01:35:08,140 --> 01:35:09,240
+tower
+
+1161
+01:35:09,240 --> 01:35:12,200
+tower server whatever you want
+
+1162
+01:35:12,200 --> 01:35:14,380
+and
+
+1163
+01:35:14,380 --> 01:35:16,320
+this is this piece
+
+1164
+01:35:16,320 --> 01:35:17,980
+right here so
+
+1165
+01:35:17,980 --> 01:35:19,520
+this piece
+
+1166
+01:35:19,520 --> 01:35:30,100
+right here the central piece of my uh system here um is this right here and that's gonna
+
+1167
+01:35:30,100 --> 01:35:33,940
+i'm actually the more i've been looking at investing in virtualization and trying firecracker
+
+1168
+01:35:33,940 --> 01:35:39,760
+and stuff um i don't know if i have to install firecracker as an operating system or not i think
+
+1169
+01:35:39,760 --> 01:35:44,040
+i might have to actually do that and i might end up as a separate firecracker server separate from
+
+1170
+01:35:44,040 --> 01:35:48,860
+this or if i can actually run it on the same system but suffice it to say and i think hit
+
+1171
+01:35:48,860 --> 01:35:58,780
+tennis would agree with me on this um uh to just see the plan what plan this plan or this
+
+1172
+01:35:58,780 --> 01:36:08,840
+uh the unix engineering plan that's no i'm writing it right now that's i'm actually writing it at
+
+1173
+01:36:08,840 --> 01:36:16,960
+this moment this is uh yeah this this is a this repo is in uh if you want to follow the writing
+
+1174
+01:36:16,960 --> 01:36:21,720
+on. This is actually going to be a book. Uh, it's, it's part of the book I've been wanting
+
+1175
+01:36:21,720 --> 01:36:28,660
+to write for a while. So if you go to, um, engineer, that's going to have the plan in
+
+1176
+01:36:28,660 --> 01:36:36,680
+it. Okay. So, uh, and I've just barely started it and I know what's going to go in it. I've,
+
+1177
+01:36:36,680 --> 01:36:40,860
+I've known this for a long time. Um, there's a hint of this. If you go into my home lab
+
+1178
+01:36:40,860 --> 01:36:47,700
+directory already. It's in the README. I actually wrote something about
+
+1179
+01:36:47,700 --> 01:36:57,240
+this in here already. It's at the top here. Hardware summary, planned use cases,
+
+1180
+01:36:57,240 --> 01:37:07,680
+infrastructure stack, design decisions, no free IPA, no Proxmox, no VMs. No, I'm not
+
+1181
+01:37:07,680 --> 01:37:26,380
+doing that, uh, stacked within Kubernetes, so, no, we're, that's, that's completely wrong,
+
+1182
+01:37:26,380 --> 01:37:33,680
+we're using stacked Kubernetes, um, we're not using that either, I need to redo all this,
+
+1183
+01:37:35,400 --> 01:37:37,940
+So quickly log in.
+
+1184
+01:37:37,940 --> 01:37:38,640
+I'm not doing that.
+
+1185
+01:37:38,640 --> 01:37:39,220
+I want to do that.
+
+1186
+01:37:39,220 --> 01:37:40,240
+I'm not doing it yet, though.
+
+1187
+01:37:40,240 --> 01:37:42,900
+No disk encryption.
+
+1188
+01:37:42,900 --> 01:37:44,280
+That's a given.
+
+1189
+01:37:44,280 --> 01:37:49,160
+Anyway, so here's the personal lab with SSH to cloud server.
+
+1190
+01:37:49,160 --> 01:37:54,920
+So actually, I forgot that step.
+
+1191
+01:37:54,920 --> 01:37:58,960
+So that's just learning how to use a computer, right?
+
+1192
+01:37:58,960 --> 01:38:10,720
+Then we can say SSH access to a cloud server running Linux.
+
+1193
+01:38:10,720 --> 01:38:19,200
+So that's actually relatively easy to get and costs you $5 a month and gives you a bunch of immediate access.
+
+1194
+01:38:19,200 --> 01:38:27,240
+Installing a VMware player is also something you can do kind of at the same time as that.
+
+1195
+01:38:27,240 --> 01:38:32,040
+You really need both. Get an old laptop and install it. So, so far that's three
+
+1196
+01:38:32,040 --> 01:38:37,560
+of the five ways to get Linux, right? The SSH new cloud server, locally on a
+
+1197
+01:38:37,560 --> 01:38:45,300
+VMware server, bare metal installed on a machine, and what was the third one? Oh,
+
+1198
+01:38:45,300 --> 01:39:03,220
+Oh, inside of a container. Yeah, install Podman desktop and practice using Linux
+
+1199
+01:39:03,220 --> 01:39:12,620
+from containers. So that's the third way, or the fifth way. Did I get that right?
+
+1200
+01:39:12,620 --> 01:39:24,460
+And getting an old cheap laptop, a desktop, and install Linux, invest in refurbance, enterprise VM, host server, KVM.
+
+1201
+01:39:24,460 --> 01:39:32,520
+So that, and then after that, after this, you probably start wanting to get a switch.
+
+1202
+01:39:32,520 --> 01:39:37,700
+I think you should probably try to do maybe a Talos cluster.
+
+1203
+01:39:39,500 --> 01:39:47,900
+You know, you can set up a cluster, could be, there's many free solutions out there on the cloud.
+
+1204
+01:39:47,900 --> 01:40:03,280
+SSH access to a cloud server, yeah, cloud server, we should probably put obtain, right, free or cheap cloud server running Linux.
+
+1205
+01:40:04,120 --> 01:40:11,020
+Um, this is not really obvious to absolute beginner, but it is something they can do.
+
+1206
+01:40:11,020 --> 01:40:14,560
+It can be careful telling people to do that because it's really easy for them to get the
+
+1207
+01:40:14,560 --> 01:40:18,020
+costs models wrong and end up having to pay all kinds of money and their parents get mad
+
+1208
+01:40:18,020 --> 01:40:18,280
+at them.
+
+1209
+01:40:18,280 --> 01:40:19,820
+I've had that happen before.
+
+1210
+01:40:19,820 --> 01:40:25,980
+I had, I had a kid set up a digital ocean server account and I told his parents and
+
+1211
+01:40:25,980 --> 01:40:27,040
+everything, what it was going to cost.
+
+1212
+01:40:27,040 --> 01:40:34,040
+And, and he bought a, a name, you know, a DNS name that he paid, uh, like, like, I don't
+
+1213
+01:40:34,040 --> 01:40:38,000
+know 50 bucks a year for he got they got a bill and i got a complaint from the parents it's like
+
+1214
+01:40:38,000 --> 01:40:41,700
+you didn't tell me that they were going to charge me 50 bucks every year for this names
+
+1215
+01:40:41,700 --> 01:40:47,980
+this stupid dns name i'm like oh my god woman get the fuck out of my face i was i was done with her
+
+1216
+01:40:47,980 --> 01:40:54,680
+after that i was like i helped your son or daughter i can't remember who get set up you know
+
+1217
+01:40:54,680 --> 01:40:59,600
+with it with a dns name and they have their own website and they're like 12 and you're complaining
+
+1218
+01:40:59,600 --> 01:41:03,840
+because you have to pay a little bit of money every year for them to have their own domain name
+
+1219
+01:41:03,840 --> 01:41:09,840
+really buh-bye um meanwhile you know you get these other amazing parents who send me these emails
+
+1220
+01:41:09,840 --> 01:41:15,180
+saying they wish i was still around for their kid but i'm on twitch now
+
+1221
+01:41:15,180 --> 01:41:20,640
+so anyway uh
+
+1222
+01:41:20,640 --> 01:41:30,000
+random story um invest in refurbish and raise linux vm host server and then after this it's
+
+1223
+01:41:30,000 --> 01:41:33,980
+kind of like, you know, at that, after that point, I think you kind of need to build like a physical
+
+1224
+01:41:33,980 --> 01:41:53,640
+cluster. To consider a cluster of physical machines refurbished. And you notice there's
+
+1225
+01:41:53,640 --> 01:41:58,140
+no Raspberry Pis in here. Raspberry Pis are not worth the money. And frankly, they weren't worth
+
+1226
+01:41:58,140 --> 01:42:05,000
+the money when they were cheaper uh because they don't do anything they're super cool and they're
+
+1227
+01:42:05,000 --> 01:42:09,700
+really great for doing projects and stuff like that and you should they're really really fun to
+
+1228
+01:42:09,700 --> 01:42:16,020
+play with and we had them as a core part of skill stack but you don't get as much as you think out
+
+1229
+01:42:16,020 --> 01:42:23,760
+of them uh mostly because they can't be re-imaged with many different types of linux they're really
+
+1230
+01:42:23,760 --> 01:42:39,000
+locked down to the m1 type of linux so um uh optiplex um so and podman and not docker because
+
+1231
+01:42:39,000 --> 01:42:46,940
+podman desktop runs on all oses including mac m1 and whatever uh docker desktop is proprietary
+
+1232
+01:42:46,940 --> 01:42:53,120
+software that you have to pay for if you use it in any capacity that matters um and they try to
+
+1233
+01:42:53,120 --> 01:42:58,480
+document i am philosophically opposed more to docker these days than i've ever been before
+
+1234
+01:42:58,480 --> 01:43:07,180
+i will not recommend them to anybody uh they their docker did a a pretty nasty bait and switch
+
+1235
+01:43:07,180 --> 01:43:14,420
+they got the entire world hooked on docker desktop and then two years ago they said psych
+
+1236
+01:43:14,420 --> 01:43:20,380
+you have to pay now it was never free and but it's you know it's not everybody we don't want
+
+1237
+01:43:20,380 --> 01:43:25,200
+to get too mad at us engineers and small companies, but it's you big fat cats that have been like
+
+1238
+01:43:25,200 --> 01:43:29,820
+stealing our stuff and using it for free all this time. You have to pay up and you have to pay up
+
+1239
+01:43:29,820 --> 01:43:36,080
+big. Companies, the corporations that had to turn over the money for that were paying in order of
+
+1240
+01:43:36,080 --> 01:43:40,820
+tens of thousands, if not hundreds of thousands of dollars a year in subscription fees overnight.
+
+1241
+01:43:40,820 --> 01:43:46,420
+And overnight being about a year, you know, lead time for them to, to, oh, we'll give you some time.
+
+1242
+01:43:46,420 --> 01:43:48,260
+I'm going to give you a grace period to become compliant.
+
+1243
+01:43:48,260 --> 01:43:51,520
+And they sprung that shit on the corporate world
+
+1244
+01:43:51,520 --> 01:43:52,800
+like at the last minute.
+
+1245
+01:43:52,800 --> 01:43:53,840
+And if you deal with people
+
+1246
+01:43:53,840 --> 01:43:56,220
+in the corporate enterprise architecture space,
+
+1247
+01:43:56,220 --> 01:43:57,820
+you know what a shitty thing it is that they did.
+
+1248
+01:43:57,820 --> 01:43:59,820
+I'll never go there again.
+
+1249
+01:43:59,820 --> 01:44:03,200
+In fact, companies are going to ask the email.
+
+1250
+01:44:03,200 --> 01:44:07,960
+Oh yeah, Docker has just proven
+
+1251
+01:44:07,960 --> 01:44:10,240
+that it's completely lost its way.
+
+1252
+01:44:10,240 --> 01:44:11,820
+It kind of lost its way
+
+1253
+01:44:11,820 --> 01:44:13,040
+when it didn't play nice with Kubernetes
+
+1254
+01:44:13,040 --> 01:44:15,180
+and Kubernetes had to do the Kubernetes shim
+
+1255
+01:44:15,180 --> 01:44:16,380
+all that time.
+
+1256
+01:44:16,420 --> 01:44:20,220
+and then they say well you know because they wanted to build they wanted to enforce everybody
+
+1257
+01:44:20,220 --> 01:44:24,280
+to be dependent on the docker container engine and then red hat everybody's like oh fuck no we're
+
+1258
+01:44:24,280 --> 01:44:28,020
+not doing that and so they come out with the open container initiative and they got rid of it and
+
+1259
+01:44:28,020 --> 01:44:32,800
+now it's completely banished from almost any kubernetes cluster anywhere in fact i don't even
+
+1260
+01:44:32,800 --> 01:44:39,200
+use the word docker anymore people used to say docker containers like they say you know um i
+
+1261
+01:44:39,200 --> 01:44:45,200
+don't know but and i i won't i won't use the word docker anymore ever and and i i am not a huge
+
+1262
+01:44:45,200 --> 01:44:52,120
+red hat fan but the one thing podman does do that i have tested is it works on windows mac
+
+1263
+01:44:52,120 --> 01:44:57,320
+and linux obviously and and it just works out of the box the docker desktop works out of the box
+
+1264
+01:44:57,320 --> 01:45:02,640
+in fact it works so well that and as i understand it rancher desktop does now as well when when i
+
+1265
+01:45:02,640 --> 01:45:07,620
+tested rancher desktop it was a disaster uh but i tested upon my desktop two weeks ago and it worked
+
+1266
+01:45:07,620 --> 01:45:13,320
+on everything it even automatically installs wsl uh on your windows box not wsl2 it doesn't work
+
+1267
+01:45:13,320 --> 01:45:23,760
+WSL2, which is crap. And so having PubMed Desktop is, in my opinion, is a must. So we're actually
+
+1268
+01:45:23,760 --> 01:45:32,220
+going to test this hypothesis because one of the requirements is to, like for Talos CTL,
+
+1269
+01:45:32,220 --> 01:45:40,960
+which I still want to do, as I said, is to run it inside, in the tutorial, is to run a container,
+
+1270
+01:45:41,060 --> 01:45:42,360
+a Docker container engine.
+
+1271
+01:45:42,360 --> 01:45:46,120
+So I'm actually going to install Podman on HPC 640,
+
+1272
+01:45:46,120 --> 01:45:50,180
+my VM server, and it's VM slash container server.
+
+1273
+01:45:50,180 --> 01:45:52,240
+And I'm going to use that.
+
+1274
+01:45:52,240 --> 01:45:55,460
+And I'm going to follow the Talos CTL instructions
+
+1275
+01:45:55,460 --> 01:45:58,380
+and see what it gives me.
+
+1276
+01:45:58,380 --> 01:46:00,000
+I don't know if it's going to work.
+
+1277
+01:46:00,000 --> 01:46:02,100
+We're going to find that out.
+
+1278
+01:46:02,100 --> 01:46:06,200
+OK, so consider a cluster of physical machines.
+
+1279
+01:46:08,760 --> 01:46:15,600
+Yeah, so of Kate's physical machines.
+
+1280
+01:46:15,600 --> 01:46:19,360
+Now, you know, when you get the cluster of physical machines,
+
+1281
+01:46:19,360 --> 01:46:27,380
+you can go ahead and start to experiment with Talos or KubeADM from scratch.
+
+1282
+01:46:27,380 --> 01:46:31,380
+And you have to know how to do that things if you're going to get into the Kubernetes space,
+
+1283
+01:46:31,380 --> 01:46:33,440
+at least until something better comes around.
+
+1284
+01:46:33,440 --> 01:46:35,900
+But, I mean, that's really it.
+
+1285
+01:46:36,140 --> 01:46:41,320
+So I think that that's kind of the, you start out with just a computer, and then you start
+
+1286
+01:46:41,320 --> 01:46:46,480
+out with some free or cheap Linux access through SSH, which doesn't take much.
+
+1287
+01:46:46,480 --> 01:46:47,220
+That's not hard to learn.
+
+1288
+01:46:47,220 --> 01:46:48,480
+And I've done that.
+
+1289
+01:46:48,480 --> 01:46:51,880
+I used to, skillstack.sh used to be free access for people who want to shell access.
+
+1290
+01:46:51,880 --> 01:46:56,140
+And I mean, there's a lot of free access to stuff now.
+
+1291
+01:46:56,140 --> 01:47:16,120
+Install VMware Player. So, I would say DO, AWS, REPLIT. Those are all ways you can get free Linux access if you want in the cloud.
+
+1292
+01:47:16,120 --> 01:47:20,840
+And then you should probably install VMware Player and export different Unix, Linux distros.
+
+1293
+01:47:24,860 --> 01:47:30,420
+install um different linux distros and you should probably maybe play around with podman
+
+1294
+01:47:30,420 --> 01:47:35,160
+desktop and practice using linux from containers then you should get an old laptop and install
+
+1295
+01:47:35,160 --> 01:47:41,680
+linux straight on it uh killer coded stuff is super cool too yeah i had this i didn't really
+
+1296
+01:47:41,680 --> 01:47:46,700
+look into it that much um i do think it's cool we should probably put that on there too
+
+1297
+01:47:46,700 --> 01:47:54,520
+So, yeah, get free, cheap, cloud server running.
+
+1298
+01:47:54,520 --> 01:48:00,840
+Linux cloud access, let's say.
+
+1299
+01:48:00,840 --> 01:48:06,080
+I like it, but the problem I don't like about it is
+
+1300
+01:48:06,080 --> 01:48:10,740
+it's designed for interactive learning
+
+1301
+01:48:10,740 --> 01:48:13,500
+instead of exploration.
+
+1302
+01:48:13,500 --> 01:48:16,360
+I think that's probably my biggest critique of Killer Koda.
+
+1303
+01:48:16,700 --> 01:48:25,380
+uh replit is not a replit is just a machine you just go on there and play with it and it's
+
+1304
+01:48:25,380 --> 01:48:33,060
+designed for coding but you can actually bypass um the the coding interface and go straight to
+
+1305
+01:48:33,060 --> 01:48:40,500
+the shell if you want um but you know digital ocean aws uh or any of those are azure actually
+
+1306
+01:48:40,500 --> 01:48:48,640
+it's got a free wind uh gcp they all have freebies um that are different levels actually
+
+1307
+01:48:48,640 --> 01:48:59,480
+oracle oracle has a um quad core cpu 16 gigabyte free oracle's trying to get people to use their
+
+1308
+01:48:59,480 --> 01:49:07,840
+service and they're giving away a really really big free instance uh being for interactive focus
+
+1309
+01:49:07,840 --> 01:49:15,580
+um yeah i think killer code is is great for teachers but if i were just starting out i don't
+
+1310
+01:49:15,580 --> 01:49:20,060
+know that i would want to it's not the whole point here is that you're gonna go get your hands dirty
+
+1311
+01:49:20,060 --> 01:49:30,420
+so um a bit harder than that to do that you know um so yeah anyway uh that's pretty much it for
+
+1312
+01:49:30,420 --> 01:49:35,160
+tonight i i don't really have much more let's go ahead and just head on let's go raid mr hat
+
+1313
+01:49:35,160 --> 01:49:41,480
+tennis if he's on uh oh the dota ti is on
+
+1314
+01:49:41,480 --> 01:49:47,960
+135 000 people are watching dendy play dota
+
+1315
+01:49:47,960 --> 01:49:54,760
+uh oh uh what's her face is on dial jess is on too
+
+1316
+01:49:54,760 --> 01:49:58,920
+no it's not on right now what are there what are there uh do you guys want to
+
+1317
+01:49:58,920 --> 01:50:04,520
+watch techies or you want to go to the music as to as for youtube goodbye youtube
+

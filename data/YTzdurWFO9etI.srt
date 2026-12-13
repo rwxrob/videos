@@ -1,0 +1,1864 @@
+1
+00:00:00,000 --> 00:00:05,880
+ coming in here. How do I set up links on what is 10? So first of all, what is links? Links
+
+2
+00:00:05,880 --> 00:00:10,960
+ is the thing that I've been using. Every time I do a search on the command line, what is
+
+3
+00:00:10,960 --> 00:00:18,160
+ links? You can see it pulls up this text based thing, and you can go find stuff in and end
+
+4
+00:00:18,160 --> 00:00:24,480
+ such. It's like really, really fast tool for really any kind of research. And if you want
+
+5
+00:00:24,480 --> 00:00:30,720
+ to actually add open for some reason, if you like, here we go. Links the mammal. If we
+
+6
+00:00:30,720 --> 00:00:35,040
+ go look at the mammal, you might look at the actual web page, you just hit comma, and that
+
+7
+00:00:35,040 --> 00:00:40,400
+ will open up the web browser for you. It will open in the current web browser. It's really
+
+8
+00:00:40,400 --> 00:00:45,520
+ great. And I don't want to spend time talking about how to use links right now. The question
+
+9
+00:00:45,520 --> 00:00:50,200
+ is about how to use it on Windows 10 specifically. And I'm going to stick with that answer so
+
+10
+00:00:50,200 --> 00:00:56,680
+ I can give you a quick answer. So first of all, Windows 10 does not support Linux. And
+
+11
+00:00:56,680 --> 00:01:05,120
+ although it's probably it's very possible that it's very possible that links might work,
+
+12
+00:01:05,120 --> 00:01:13,800
+ but Windows 10 is not Linux. So you can't run it unless you have Linux. So the first
+
+13
+00:01:13,800 --> 00:01:20,680
+ thing you're going to have to do is install wsl2. I'll put this way. You got to get Linux
+
+14
+00:01:20,680 --> 00:01:27,680
+ on Windows 10. And there's many ways to do that. I've actually done another series of
+
+15
+00:01:27,680 --> 00:01:35,560
+ videos out there somewhere. You can go find about how to run links and how to run Windows
+
+16
+00:01:35,560 --> 00:01:41,880
+ 10. So in fact, I think I'm going to make a different video about that because it's so
+
+17
+00:01:41,880 --> 00:01:46,480
+ important to get Linux on Windows 10. So why don't you just go look for that other video.
+
+18
+00:01:46,480 --> 00:01:49,240
+ But the answer is you've got to get Linux first. You can't just run it on Windows 10.
+
+19
+00:01:49,240 --> 00:01:53,520
+ As far as I know, as far as I know, it's an ancient, it's an ancient links is an ancient
+
+20
+00:01:53,520 --> 00:01:59,520
+ text based browser. It's been around since, you know, got 80s, late 80s, mid early 90s.
+
+21
+00:01:59,520 --> 00:02:04,480
+ And I still use it a lot. There's another one too that it's called W3M, which is probably
+
+22
+00:02:04,480 --> 00:02:14,720
+ better for beginners. And so, yeah, that's the answer. When you get it, then I'm just
+
+23
+00:02:14,720 --> 00:02:19,640
+ going to say it. So once you get Linux on there, then you just need to do the normal
+
+24
+00:02:19,640 --> 00:02:27,320
+ install of links. So just install links with package manager. I mean, you should know
+
+25
+00:02:27,320 --> 00:02:33,160
+ how to install the software at that point, right? So I think, let me see which package
+
+26
+00:02:33,160 --> 00:02:40,160
+ just belongs to TPKG dash capital as links. Now tell me what it belongs to. Okay. So links
+
+27
+00:02:40,160 --> 00:02:46,580
+ dash common looks like. So that means, you know, like if you would do, you know, if you're
+
+28
+00:02:46,580 --> 00:02:51,840
+ a W and based user, which you should be, you should not be using arch if you're a beginner.
+
+29
+00:02:51,840 --> 00:02:56,400
+ If you want to use arch fine, that's a different video. But you're not going to get a job with
+
+30
+00:02:56,400 --> 00:03:07,680
+ it. So it's fine. Enjoy it as I'm apt. Install links dash common. Once you get on there,
+
+31
+00:03:07,680 --> 00:03:12,880
+ that'll get it on the system. And then then you have to configure the thing. And to tell
+
+32
+00:03:12,880 --> 00:03:20,600
+ you the truth, this is why I recommend W3M. W3M is going to put a note here. You may actually
+
+33
+00:03:20,600 --> 00:03:33,440
+ prefer W3M as a beginner. Because why? Because better, it has better base defaults, better
+
+34
+00:03:33,440 --> 00:03:38,280
+ defaults. It has like, you know, better bindings, has been bindings and everything. So you actually
+
+35
+00:03:38,280 --> 00:03:44,800
+ like VM. They're very, very close to each other. Now I, I tend to tilt towards links
+
+36
+00:03:44,800 --> 00:03:49,640
+ because I know it and because I have a configuration that uses it. And I like how it, it's, let
+
+37
+00:03:49,640 --> 00:04:00,080
+ me show you. So why do you like links browser? So let me just say, so one of the advantages,
+
+38
+00:04:00,080 --> 00:04:05,440
+ you see how it, it, it puts some white space here. You see that? So that's why I like links
+
+39
+00:04:05,440 --> 00:04:11,680
+ better, just in case you're wondering. It seems to slightly better at, at formatting
+
+40
+00:04:11,680 --> 00:04:14,680
+ in a readable way. And the whole point of a text based browser scanning really quickly,
+
+41
+00:04:14,680 --> 00:04:20,280
+ right? So I mean, let's, let's try to do the same thing. Let's try, I can't do that search
+
+42
+00:04:20,280 --> 00:04:29,040
+ there. I'm probably trying to do a terminal. It's W3M. And then we can do trying to think
+
+43
+00:04:29,040 --> 00:04:38,920
+ how I would search with W3M. If you guys see, I might be able to fix it really quick here.
+
+44
+00:04:38,920 --> 00:04:43,600
+ Let me see. This is Knocked.Go. This is the doing thing to do in the searches, right? Oh,
+
+45
+00:04:43,600 --> 00:04:47,200
+ hey, wait, let's do this. Let's change. I don't know what this is going to do. Let's
+
+46
+00:04:47,200 --> 00:04:52,280
+ just try it. Let's change it to W3M to happens. Learn how to show script people telling you,
+
+47
+00:04:52,280 --> 00:04:59,600
+ telling you. Same exact question now using W3M. So here's W3M. A little bit different format,
+
+48
+00:04:59,600 --> 00:05:04,600
+ but you notice how I can use my arrow keys to navigate right out of the box. You can't
+
+49
+00:05:04,600 --> 00:05:08,600
+ do that with links. All right. And you can, you can like, you can, it's more intuitive.
+
+50
+00:05:08,600 --> 00:05:12,000
+ Like you could go right on a thing and you could just click, hey, you know, right, what
+
+51
+00:05:12,000 --> 00:05:16,000
+ is it? You can enter and it follows it. You know what I mean? To go back though is annoying.
+
+52
+00:05:16,000 --> 00:05:20,640
+ I like using the back arrow. You have to do something else. I don't know even what it
+
+53
+00:05:20,640 --> 00:05:28,720
+ is as a B. I don't fucking, I'm sorry, whoops, I swear. I don't know. I'm stuck. I can't
+
+54
+00:05:28,720 --> 00:05:34,760
+ exit links. But anyway, you might find it more intuitive. But I have to mention it because
+
+55
+00:05:34,760 --> 00:05:41,240
+ reasons, I don't even know how to quit it. Is it Q? Okay, it's Q. I do control C, control
+
+56
+00:05:41,240 --> 00:05:49,240
+ D. It's just Q. So let's put that back before I forget. Yeah. So anyway, that's something
+
+57
+00:05:49,240 --> 00:05:55,920
+ you can do. But so what I'm trying to get at is, is you really, links is pretty much virtually
+
+58
+00:05:55,920 --> 00:06:07,760
+ unusable with default configs. Okay. So I'm going to say, I just put that here. Links is
+
+59
+00:06:07,760 --> 00:06:18,720
+ virtually unusable without, without with the default config. Because it has like all this
+
+60
+00:06:18,720 --> 00:06:24,120
+ cookie stuff, it was made at a time when people really, really, why is every number one? Because
+
+61
+00:06:24,120 --> 00:06:32,160
+ it's marked down. So, so links is virtually unusable with default config. The reason for
+
+62
+00:06:32,160 --> 00:06:37,080
+ that is because, because it was made at a different time when people didn't like cookies, cookies
+
+63
+00:06:37,080 --> 00:06:43,520
+ were like the devil. And so, you know, approving sites that weren't compliant with, you know,
+
+64
+00:06:43,520 --> 00:06:47,880
+ security, it's like that. So they, it wasn't used. It just wasn't allowed kind of thing.
+
+65
+00:06:47,880 --> 00:06:56,800
+ So, so, so why, why do you care? Well, because it's actually really hard to use links, you
+
+66
+00:06:56,800 --> 00:07:00,080
+ know, in any use of mention, well, in fact, I'm trying to give you a, I probably don't
+
+67
+00:07:00,080 --> 00:07:04,640
+ want to do this, but let me try this. So, so I have a batch for C. And I don't want you
+
+68
+00:07:04,640 --> 00:07:15,520
+ feeling any shame doing this. But the answer is find, find someone else's config and use
+
+69
+00:07:15,520 --> 00:07:19,600
+ it. And this is, there's no shame in doing this. This has been a standard thing in the
+
+70
+00:07:19,600 --> 00:07:25,800
+ Unix community since dawn of time. You just, this is why people maintain a dot files repo
+
+71
+00:07:25,800 --> 00:07:29,360
+ on GitHub, usually, because they put all their customizations, configurations, these kind
+
+72
+00:07:29,360 --> 00:07:33,200
+ of things, by the way, you know, drive people like Linus does tech crazy, because there's,
+
+73
+00:07:33,200 --> 00:07:38,120
+ you know, there's so many options. But still people's dot files is kind of a mantra in
+
+74
+00:07:38,120 --> 00:07:44,680
+ the Unix in the Linux and Unix world. It doesn't sit well with mainstream computer users who
+
+75
+00:07:44,680 --> 00:07:49,320
+ will tell you dumb things like, Oh, why would anybody ever use a terminal? You know, it's
+
+76
+00:07:49,320 --> 00:07:58,840
+ 2021. You know, we've got actual graphics browsers now dummy. The entire community on
+
+77
+00:07:58,840 --> 00:08:06,360
+ Linus does tech was screaming at us the other night for that. Well, that's another story.
+
+78
+00:08:06,360 --> 00:08:10,960
+ And so still the dot files. And in my case, there's another, there's another frustration
+
+79
+00:08:10,960 --> 00:08:14,960
+ I have with links to so I kept saying w3m if you're a beginner, right? The other frustration
+
+80
+00:08:14,960 --> 00:08:21,480
+ I have with links for beginners is that it doesn't have it's, it's not, it's, it's not
+
+81
+00:08:21,480 --> 00:08:30,960
+ an intuitive configuration configuration set up. There's no JSON files, you know, not
+
+82
+00:08:30,960 --> 00:08:37,880
+ in two configuration set. And it was also was originally designed, was originally designed
+
+83
+00:08:37,880 --> 00:08:43,200
+ to be like for multi user systems. And I know, I know you guys don't know what that is,
+
+84
+00:08:43,200 --> 00:08:50,400
+ but some of you might has there is anybody in the university right now that that anybody
+
+85
+00:08:50,400 --> 00:08:57,680
+ at the university who might be using a single unique system for the whole school or something
+
+86
+00:08:57,680 --> 00:09:02,480
+ like that. Right. So I know that Pico CTF does this, you know, at Carnegie Mellon, which
+
+87
+00:09:02,480 --> 00:09:10,120
+ is famous for their security training, whatever. But, but yeah, so it's not, it's not, it's
+
+88
+00:09:10,120 --> 00:09:14,280
+ not an intuitively configured. So when you use it, you're like, well, why does it have
+
+89
+00:09:14,280 --> 00:09:17,600
+ this thing, you know, because because it was really designed to not allow people to do
+
+90
+00:09:17,600 --> 00:09:22,680
+ the customization. In fact, we did a project in the 90s to set up, you know, bus schedules
+
+91
+00:09:22,680 --> 00:09:28,140
+ in different teleport in Portland, Oregon. And people would log into a unique system with
+
+92
+00:09:28,140 --> 00:09:33,760
+ no password using telnet, which if you know, it's fun. And then it would run it, right?
+
+93
+00:09:33,760 --> 00:09:41,880
+ Yeah. So, so anyway, so when you knowing that it's going to be frustrating, right? I'm actually
+
+94
+00:09:41,880 --> 00:09:47,520
+ going to give you a direct link to my files here. I did another video on this too. So
+
+95
+00:09:47,520 --> 00:09:50,440
+ I don't remember how relevant the other videos are, but I have probably at least two other
+
+96
+00:09:50,440 --> 00:09:55,740
+ videos on, on, on YouTube, you could do a search for links on all my videos, some of
+
+97
+00:09:55,740 --> 00:09:58,840
+ them are really old, but they might, they might show you a little bit more about how
+
+98
+00:09:58,840 --> 00:10:03,600
+ to navigate it. So, so, but, but what I was going to try to get through you is the actual
+
+99
+00:10:03,600 --> 00:10:14,160
+ bash or C file. So again, it's in my dot files. So let's do that. Let's do, I'm trying to
+
+100
+00:10:14,160 --> 00:10:20,640
+ figure out how I can do it. I'll give us do that for you. Giver, you're done. So there's,
+
+101
+00:10:20,640 --> 00:10:30,200
+ this is a link to my dot files. And let's go ahead and do this. So we'll do this here.
+
+102
+00:10:30,200 --> 00:10:34,560
+ Oh, lots of good questions coming in. This is great. Thanks guys. Welcome. We'll get
+
+103
+00:10:34,560 --> 00:10:40,800
+ to my promise. So, so, so, so this is my dot files, but you know, there's lots of dot files
+
+104
+00:10:40,800 --> 00:10:46,520
+ out there. You might want to look around as other peoples. The dot file that you're specifically
+
+105
+00:10:46,520 --> 00:10:55,000
+ looking for. In my case, I have a script called links, and it's a little bit tricky
+
+106
+00:10:55,000 --> 00:10:59,960
+ because, and this is why I don't tell beginners how to use my links because it there's, you
+
+107
+00:10:59,960 --> 00:11:03,320
+ have to understand a lot of basic things about bash scripting in order to understand why
+
+108
+00:11:03,320 --> 00:11:07,600
+ I do this. So first of all, I keep all my dot files in a GitHub directory, right? My
+
+109
+00:11:07,600 --> 00:11:12,920
+ dot files directory. Secondly, I actually take over the links command with my own version
+
+110
+00:11:12,920 --> 00:11:16,960
+ of it. So it's kind of like, you know, a dream within a dream, kind of like, you know, like
+
+111
+00:11:16,960 --> 00:11:22,880
+ anything. So, and this is, this is my links. This is what actually gets run. And you have
+
+112
+00:11:22,880 --> 00:11:28,040
+ to know shell. This is a plain old positive shell. But what this does is it says it takes
+
+113
+00:11:28,040 --> 00:11:32,760
+ over the links path. It changes the user agent. And I can't tell you how important this is
+
+114
+00:11:32,760 --> 00:11:37,080
+ again, once again, w3m, if you're a beginner, if you're a beginner, and all of this like
+
+115
+00:11:37,080 --> 00:11:41,960
+ freaks you out and your eyes glaze over, try w3m first. And then when you get brave and
+
+116
+00:11:41,960 --> 00:11:46,520
+ you know how to shell script and link, I mean, you actually know Linux, maybe give it a shot,
+
+117
+00:11:46,520 --> 00:11:51,160
+ maybe give this a shot. This is a really great, tiny little, you know, scripting project.
+
+118
+00:11:51,160 --> 00:11:54,600
+ So you have to set the user agent. The user agent is the thing that is communicated from
+
+119
+00:11:54,600 --> 00:12:01,760
+ the web browser to the service to tell it how to draw and whether to draw and all that.
+
+120
+00:12:01,760 --> 00:12:06,520
+ And if you don't add this, things like dev.to, which is the site probably shouldn't really
+
+121
+00:12:06,520 --> 00:12:11,720
+ read a lot on. But Encore, Encore are actually still broken. But there's a number of sites
+
+122
+00:12:11,720 --> 00:12:19,880
+ that actually block links because they call it. And this is true. They call a hacker tool.
+
+123
+00:12:19,880 --> 00:12:25,400
+ Because you can actually download an entire website and do all these fancy things with
+
+124
+00:12:25,400 --> 00:12:29,800
+ it because links can be scripted. And it has always been. So it's kind of been categorized
+
+125
+00:12:29,800 --> 00:12:34,440
+ in the, you know, dangerous things category. So if you have to kind of tell it, Hey, I'm
+
+126
+00:12:34,440 --> 00:12:40,640
+ not really links. Actually, I'm Safari. This is me pretending to be a Mac. Because everybody
+
+127
+00:12:40,640 --> 00:12:53,000
+ knows Macs are very innocuous. You never get hurt by a Mac. Okay. But I put a little links
+
+128
+00:12:53,000 --> 00:12:57,800
+ here just to, you know, just to have my kind of an inside joke to all the people who actually
+
+129
+00:12:57,800 --> 00:13:03,560
+ know. Anyway, so what does the script do? This script says, if there if there's a links file
+
+130
+00:13:03,560 --> 00:13:08,040
+ in dot config links, which is following the desktop open desktop foundation standard for
+
+131
+00:13:08,040 --> 00:13:11,320
+ how you should manage your config files, one of the best things about new of them, by the
+
+132
+00:13:11,320 --> 00:13:14,520
+ way, I say a lot of bad things about new of them. But I really like the new of them started
+
+133
+00:13:14,520 --> 00:13:18,680
+ following this and putting stuff where they belong. There's a lot of Kubernetes projects
+
+134
+00:13:18,680 --> 00:13:25,080
+ that don't do that. So dot config links, it says, Hey, if I have a config file, go use
+
+135
+00:13:25,080 --> 00:13:29,480
+ it. And the way it uses it is says, okay, make this into an environment variable, export
+
+136
+00:13:29,480 --> 00:13:35,000
+ it. And this is where links gets a little bit weird and old, because it in order to be configured,
+
+137
+00:13:35,000 --> 00:13:40,760
+ you have to set an environment variable before you run the program. Now you can do that from
+
+138
+00:13:40,760 --> 00:13:43,480
+ a single command line, if you know what I'm talking about, you can you can set a commit,
+
+139
+00:13:43,480 --> 00:13:46,600
+ you can set an environment variable and then run the code with that environment variable
+
+140
+00:13:46,600 --> 00:13:51,480
+ instead of passing an argument. If all of that's totally Greek to you w3m or stick with a graphic
+
+141
+00:13:51,480 --> 00:13:56,520
+ browser for now, you're not a bad person, you're not stupid. It just just, you know, small
+
+142
+00:13:56,520 --> 00:14:03,720
+ moves, small moves. That's a quote, by the way. So we've been doing movies on ArtivexRob.tv.
+
+143
+00:14:04,600 --> 00:14:09,320
+ We've been doing fast movies. It's been fun. So if you want to do it, hey morning, battlefields,
+
+144
+00:14:09,320 --> 00:14:13,640
+ my bad about bills. So this is what this is. So this this this first configuration file right
+
+145
+00:14:13,640 --> 00:14:19,240
+ here is general configuration, when they do cookies and stuff like that, to auto accept them,
+
+146
+00:14:19,240 --> 00:14:25,800
+ etc, etc. And I can, I do think there's a video where I went through all of the configuration.
+
+147
+00:14:25,800 --> 00:14:30,040
+ I'm not going to do that in this video, right? Because it's pretty involved and I'll show you
+
+148
+00:14:30,040 --> 00:14:34,840
+ in a second. So right here, we have the config. This is links that has LSS. This is like the
+
+149
+00:14:34,840 --> 00:14:40,280
+ predecessor to CSS. This is this is setting all the styles for links. This is all your colors.
+
+150
+00:14:40,280 --> 00:14:44,280
+ This is where I actually, if you don't set the colors, you use default colors, you'll see they're
+
+151
+00:14:44,280 --> 00:14:53,240
+ not very pretty w3m. Again, better default colors for beginners. And so yeah, so that sets that.
+
+152
+00:14:53,240 --> 00:14:58,280
+ And then it says, Hey, do I have a binary links? Let me see if I do. And that's what this is.
+
+153
+00:14:58,280 --> 00:15:02,200
+ That's what X is. Does this exist? Does it fit not exist? How about that? If it doesn't exist,
+
+154
+00:15:02,200 --> 00:15:06,280
+ say, Hey, man, I cannot find the links binary. I don't know what you're talking about. And this
+
+155
+00:15:06,280 --> 00:15:09,960
+ was hard coded in here. I probably could have done it differently with like, like which links
+
+156
+00:15:09,960 --> 00:15:13,800
+ is like you can't actually do which links here, because it with what is it going to do? It's going
+
+157
+00:15:13,800 --> 00:15:19,640
+ to find my my script, right? So if you know about pathing, the executable pathing. And then we have
+
+158
+00:15:19,640 --> 00:15:23,800
+ an exec down here, why isn't an exec instead of just running the program? Well, the reason for that
+
+159
+00:15:23,800 --> 00:15:31,800
+ is because I want it to take over the the memory space and events of the current running pro script,
+
+160
+00:15:31,800 --> 00:15:36,600
+ in this case, program, that's what exec does. And you should always do that, by the way, if you are
+
+161
+00:15:37,480 --> 00:15:43,000
+ going to transfer, if your if your whole program is just setting another program up to run in any way,
+
+162
+00:15:43,960 --> 00:15:49,000
+ then you should always do an exec, because that will throw away the memory and and resources and
+
+163
+00:15:49,000 --> 00:15:53,560
+ stuff like that, of the previous one, and give them to the new program. So it takes over the name and
+
+164
+00:15:53,560 --> 00:15:57,400
+ identity and events and everything. If you don't do that, when you try to, when you're running links,
+
+165
+00:15:57,400 --> 00:16:01,560
+ you try to quit it or something like that, the control C or something, those events will never
+
+166
+00:16:01,560 --> 00:16:08,520
+ make it to it, because they're buried underneath it in a child process. So so this is this is the way
+
+167
+00:16:08,520 --> 00:16:14,600
+ to, uh, and then you set the user agent, that's the new thing I wrote to this is send all of the
+
+168
+00:16:14,600 --> 00:16:19,320
+ command line arguments. That's a standard way to pass all of the command line arguments of this
+
+169
+00:16:19,320 --> 00:16:25,160
+ script onto the next script. And that's that could probably get its own video. So, so again, this is
+
+170
+00:16:25,160 --> 00:16:30,120
+ this is my config. I'm briefly going to show you the actual configs, which are also stored in my,
+
+171
+00:16:30,680 --> 00:16:37,160
+ in my, my, my, my doc files. And again, if your eyes are glazing over w3m, right? So,
+
+172
+00:16:37,880 --> 00:16:41,240
+ or, you know, stick with your graphic browser, you know, there's other ways to do it. People
+
+173
+00:16:41,240 --> 00:16:46,280
+ tell me they can search just as quickly with their graphic browser. I disagree, but I had some
+
+174
+00:16:46,280 --> 00:16:51,160
+ pretty damn mouse video. I haven't seen him in a while. He does have a young child now. So he's
+
+175
+00:16:51,160 --> 00:16:54,760
+ kind of busy, but he's, he's regularly challenging me. Oh man, I can, I could browse this vest as
+
+176
+00:16:54,760 --> 00:16:59,080
+ you with my own text. My, my, my graphic browser. I find fine. Fine. I don't care. We're not going
+
+177
+00:16:59,080 --> 00:17:03,880
+ to fight about it. All right. So, but let me just show you what this file looks like. So, uh, hi,
+
+178
+00:17:03,880 --> 00:17:10,360
+ Z shell bunny. And, uh, we got lots of people joining in the chat this morning. Uh, all right. So,
+
+179
+00:17:10,360 --> 00:17:18,200
+ so here we go. We got, um, links.cfg. I mean, this file is so 1990s, even though it, look at it
+
+180
+00:17:18,200 --> 00:17:22,120
+ shows they've been having modern commits to it and stuff. It's not insecure, anything. But see,
+
+181
+00:17:22,120 --> 00:17:28,200
+ look, the default file is like an user local lib links.cfg. No. If you want to, actually,
+
+182
+00:17:28,200 --> 00:17:32,440
+ you can try to sim link or change the master configuration file. That's how I made this,
+
+183
+00:17:33,000 --> 00:17:37,400
+ is like copied it. And I didn't remove all the comments. It probably could. It probably,
+
+184
+00:17:37,400 --> 00:17:41,320
+ I probably could simplify this file one day. Maybe I'll do that. Just like remove all this
+
+185
+00:17:41,320 --> 00:17:46,440
+ extra crap in here. But this is the only place the configurations, uh, are configured. Yeah,
+
+186
+00:17:46,440 --> 00:17:50,920
+ we've been talking about that. You missed it. You're late. Z shows us, Z shell bunnies asking about
+
+187
+00:17:50,920 --> 00:17:59,080
+ W3M. We just covered it. Rewind. Be kind. Rewind. Um, we're going to, we're going to bring that
+
+188
+00:17:59,080 --> 00:18:03,480
+ slaying back. I tell you. All right. So items may be coming. It's out by putting out blah, blah.
+
+189
+00:18:04,040 --> 00:18:09,640
+ So anyway, if you actually want to understand and links, you, you kind of have to read this
+
+190
+00:18:09,640 --> 00:18:14,840
+ long ass file that has its own format and everything. Again, if you don't like doing that,
+
+191
+00:18:14,840 --> 00:18:20,760
+ W3M, right? So, um, but because it's a little bit harder to do, you can, it has included files
+
+192
+00:18:20,760 --> 00:18:27,160
+ and all kinds of stuff. Um, and, and I just set my defaults. That's my, that's my website,
+
+193
+00:18:27,160 --> 00:18:31,240
+ or the extra gg, at least the old one. I haven't updated it in a long time. I'm updating my
+
+194
+00:18:31,240 --> 00:18:36,920
+ Zodelcast, but not that in videos, but my, my website's kind of, eventually it's going to be
+
+195
+00:18:36,920 --> 00:18:43,000
+ the static generated copy of my, my, my Zodelcast in just case you want to do. So here we go. We
+
+196
+00:18:43,000 --> 00:18:49,000
+ got, uh, links help here. It sets the default help files. It says you can, you can put the default
+
+197
+00:18:49,000 --> 00:18:54,760
+ index file. That's the one it'll go to if you just open it with no arguments. Uh, this is a whirlwind
+
+198
+00:18:54,760 --> 00:18:59,800
+ tour here. I'm sorry. I'm trying to keep the video relatively short. Um, template files and
+
+199
+00:18:59,800 --> 00:19:06,360
+ shit. I mean, I don't do any of this. Um, but you might, you might, but it supports everything.
+
+200
+00:19:06,360 --> 00:19:09,800
+ It supports all this different. Oh wait, URL. Oh God.
+
+201
+00:19:14,760 --> 00:19:19,400
+ Ooh, local char set. Yeah, that's important. So this inherits the char set of your local computer.
+
+202
+00:19:20,200 --> 00:19:26,040
+ Um, links, I would not use lnks. So well, let's, let's talk about that at the end.
+
+203
+00:19:26,040 --> 00:19:32,280
+ Ask me that question again. If it gets curled up, I don't think it will, but so, uh, you know,
+
+204
+00:19:32,280 --> 00:19:37,160
+ read it, read it. You can read, right? I mean, I know you can. You just don't want to, but you
+
+205
+00:19:37,160 --> 00:19:43,080
+ have to, because it's Linux and Linux you read, you have to read people or TFM. So this is the
+
+206
+00:19:43,080 --> 00:19:49,240
+ craziest one. This, this, then they even has, them even has special rules for this because it's
+
+207
+00:19:49,240 --> 00:19:53,400
+ been around for so long. So it'll actually will show you the color based on what the color is,
+
+208
+00:19:54,600 --> 00:19:58,520
+ which is cool because you can kind of get a sense of how it's going to appear when links
+
+209
+00:19:58,520 --> 00:20:03,240
+ actually encounters that thing. Um, I, this is super important because some of the base colors
+
+210
+00:20:03,240 --> 00:20:08,360
+ are like completely unreadable, particularly like Wikipedia and other things like that. So you
+
+211
+00:20:08,360 --> 00:20:12,680
+ might want to come here and customize it. Now, if you would rather not spend any time at all
+
+212
+00:20:12,680 --> 00:20:19,080
+ screwing around with a configuration, just copy mine, just copy mine. So, uh, or a friends or
+
+213
+00:20:19,080 --> 00:20:24,600
+ someone else's who's got a cool one. It doesn't have to be mine. Um, so, you know, you know,
+
+214
+00:20:24,600 --> 00:20:33,640
+ sharing is caring in, in Linux. So, so here we go. This is, this is the file, right? Uh,
+
+215
+00:20:34,200 --> 00:20:38,280
+ it looks like it got copied there and it's not a symbolic link. Uh, and that's because I have a
+
+216
+00:20:38,280 --> 00:20:43,320
+ setup file. And you asked, and so I'm to answering the question, you might not like my answer, but
+
+217
+00:20:43,320 --> 00:20:48,200
+ this is my answer. I know it's longer than you wanted. Again, what, what's the answer if it's too
+
+218
+00:20:48,200 --> 00:20:55,800
+ long a complicated use? W3M by default and just be happy. Uh, the majority of my passion is sponsored
+
+219
+00:20:55,800 --> 00:21:03,080
+ by, uh, yeah. Um, well, we got, we got random people playing steam games on my Linux machine.
+
+220
+00:21:03,080 --> 00:21:07,640
+ Not on mine, but so I actually wrote a little read me here in my setup. New and approved. Now
+
+221
+00:21:07,640 --> 00:21:14,440
+ you can test it as a container. Oh, I forgot about this. I'm so glad I made a read me because
+
+222
+00:21:14,440 --> 00:21:20,280
+ I forgot. I totally forgot. If you want to try out my links config, just do docker run dot it
+
+223
+00:21:20,280 --> 00:21:25,240
+ dash dash RM artifacts, Rob slash links. You can actually try it and get used to using it.
+
+224
+00:21:25,240 --> 00:21:31,720
+ It does take my links is designed. Okay. Watch this. My links is optimized for V.I.
+
+225
+00:21:31,720 --> 00:21:35,880
+ and for a single hand browsing. And I know that sounds really crazy. Like, why would you ever
+
+226
+00:21:35,880 --> 00:21:43,560
+ browse with one hand with a text browser? Think about that for a second. Um,
+
+227
+00:21:44,360 --> 00:21:58,920
+ uh, why browse, uh, with links? Right. So the search, uh, my browser with links. So, you know,
+
+228
+00:21:58,920 --> 00:22:09,080
+ watch coffee. Coffee. I'm reading, I'm reading, I'm going back. I'm going down. I'm reading my
+
+229
+00:22:09,080 --> 00:22:17,640
+ has not even leaving home row. I'm reading, I'm reading, I'm reading, I'm reading,
+
+230
+00:22:18,920 --> 00:22:23,240
+ like, there's less stuff there. Let's go back. Go down here, browse links for website. Still reading.
+
+231
+00:22:27,880 --> 00:22:33,640
+ This has been a simulation of how to browse with one hand and read stuff while drinking your coffee.
+
+232
+00:22:35,080 --> 00:22:38,600
+ Yeah, it's definitely in the ASCII prom port category. I agree.
+
+233
+00:22:42,040 --> 00:22:49,000
+ Rom has, oh, I have. I love my computer mouse. Don't you say that? All right. Uh, where's the
+
+234
+00:22:49,000 --> 00:22:56,120
+ Docker link? You don't need a Docker link, you know. Uh, uh, no, here I'll show you. Uh,
+
+235
+00:22:57,720 --> 00:23:03,080
+ oh boy, my, my, my, my, my screen key died. I killed my screen key somehow.
+
+236
+00:23:04,920 --> 00:23:10,920
+ Oh boy, I, I've, I've failed on multiple levels. I've failed. My screen keys did. I don't know why.
+
+237
+00:23:11,800 --> 00:23:18,760
+ I, it died. I'll, I'll bring it back. So, uh, because links, because Linux, so you, you get the
+
+238
+00:23:18,760 --> 00:23:24,120
+ point, right? Um, so it's in my doc files. What I was trying to show you is that in my doc files,
+
+239
+00:23:24,680 --> 00:23:31,960
+ there is a links directory and it has my configurations in it. All right. So here's the,
+
+240
+00:23:31,960 --> 00:23:37,240
+ here's where if you go to get him robbed at the, uh, artifact shrub slash dot and then you can go,
+
+241
+00:23:37,240 --> 00:23:42,440
+ which is actually linked from my main page. If you forget it, um, they can't hit my mouse.
+
+242
+00:23:44,040 --> 00:23:52,520
+ Frank, the king of stale trolling dad jokes. Wonderful. That was wonderful. Uh, so the links
+
+243
+00:23:52,520 --> 00:23:59,400
+ is right here. If you get it, case, cats are command. Well, I mean, I love it. I want to make
+
+244
+00:23:59,400 --> 00:24:05,880
+ a t-shirt about it. Frank, you should make that t-shirt. So, um, so links is, uh, is a thing that
+
+245
+00:24:05,880 --> 00:24:12,040
+ is here and it has a read me and the read me has my doctor file in it. I don't know if it works.
+
+246
+00:24:12,680 --> 00:24:16,120
+ So you can just do Docker run. And this will actually just run a standard links. The other
+
+247
+00:24:16,120 --> 00:24:21,000
+ thing about this too, is you can actually, you can go into it and poke around without ruining
+
+248
+00:24:21,000 --> 00:24:25,400
+ your computer and, and look at stuff about how, you know, where things live. By the way,
+
+249
+00:24:25,400 --> 00:24:30,120
+ we're going to cover Docker when we talk about link on Linux on Windows. Yeah, we're going to,
+
+250
+00:24:30,120 --> 00:24:33,880
+ I'm going to answer another questions related to this question called how do I get Linux on Windows.
+
+251
+00:24:33,880 --> 00:24:38,360
+ In other words, how do I get links on Windows 10, which is a question. Yeah, it's the first answer,
+
+252
+00:24:38,360 --> 00:24:43,240
+ the answer that is get Linux and how do you get Linux on Windows 10. So there's kind of another
+
+253
+00:24:43,240 --> 00:24:46,280
+ question going on here. I'm going to get to that. So make sure you watch the show notes for that.
+
+254
+00:24:46,280 --> 00:24:51,240
+ If you want to link out or do that, uh, the shortest answer is actually not WCL 2 in my opinion.
+
+255
+00:24:51,240 --> 00:24:55,320
+ It's Docker. So, uh, and maybe the oldest web browser currently under active maintenance, but
+
+256
+00:24:55,320 --> 00:25:01,160
+ it still stands down the single best browser route research. Links does not even, uh, look at bloated
+
+257
+00:25:01,160 --> 00:25:06,760
+ image CSS JavaScript when loading and including tracking. There's no tracking. This is why I
+
+258
+00:25:06,760 --> 00:25:11,480
+ not, I'm not, I don't give a crap. Everybody's like, yeah, being tracked on Google. I'm like,
+
+259
+00:25:11,480 --> 00:25:17,080
+ I don't care because I do all my research using links. And then if I get to a page that has a
+
+260
+00:25:17,080 --> 00:25:22,840
+ graphic in it or some shit, the JavaScript that I have to do, I, I, I tap comma and it opens the
+
+261
+00:25:22,840 --> 00:25:27,400
+ whole thing in my graphic browser. And now I'm there. So I will navigate myself around the web
+
+262
+00:25:27,400 --> 00:25:32,840
+ as fast as possible using a text based browser links in this case. And then, and then, and then,
+
+263
+00:25:32,840 --> 00:25:38,120
+ and then when I get to something that has a really fancy chart. Oh, I don't know, like landscape.cncf.io,
+
+264
+00:25:38,120 --> 00:25:42,760
+ crazy ass site, by the way. And yeah, I have to pull that up with a graphic browser and who cares,
+
+265
+00:25:42,760 --> 00:25:53,960
+ right? So I do, I'm not against graphic browsers. No, and then no, and then this is, oh, that's going
+
+266
+00:25:53,960 --> 00:26:01,080
+ to get me banned on YouTube. Okay. So, uh, the fastest possible way to browse the text of websites.
+
+267
+00:26:01,080 --> 00:26:05,480
+ And when combined with, with duck or Google, this is my command line stuff, which is in another video.
+
+268
+00:26:05,480 --> 00:26:11,160
+ I've already done videos on that. Uh, command you, you, you feel fined, uh, find resources,
+
+269
+00:26:11,160 --> 00:26:14,840
+ documentation queries, and technical documentation as fast as it takes to open a local man page.
+
+270
+00:26:14,840 --> 00:26:19,880
+ You really can. So this has to run setup. So you can get away with just running my setup script,
+
+271
+00:26:19,880 --> 00:26:24,760
+ as long as you have binaries in the right places, blah, blah, blah. So again, you should learn,
+
+272
+00:26:24,760 --> 00:26:30,840
+ you know, Linux before you jump into links personally. Otherwise, just use W3M app to install W3M,
+
+273
+00:26:30,840 --> 00:26:36,760
+ the end, you know, uh, and just works. Otherwise, you got to do some customizations, uh, to ask you
+
+274
+00:26:36,760 --> 00:26:40,680
+ video. You, there's already, I think there's already one. There's already an ask if you want.
+
+275
+00:26:40,680 --> 00:26:43,640
+ Yeah, you can play doom and ask you to. There's like crazy things you can do.
+
+276
+00:26:44,760 --> 00:26:49,560
+ Separate conversation completely. Uh, I, I'm sorry to think that we are the polar opposite
+
+277
+00:26:49,560 --> 00:26:56,920
+ channel of Linus does tech. We represent the point zero one percent of people who actually like
+
+278
+00:26:56,920 --> 00:27:03,800
+ the terminal. Uh, I just, I'm still, I'm still filling beat up over that. They were like ripping
+
+279
+00:27:03,800 --> 00:27:08,760
+ on us, man. They were ripping on the Linux people on that Twitch chest. They're like those Linux,
+
+280
+00:27:09,560 --> 00:27:15,080
+ they're all mean. They think they're so smart. Mm. Mm. Mm. Mm. Winey, winey, winey, winey graphics
+
+281
+00:27:15,080 --> 00:27:23,400
+ user on idiocracy. Um, okay, never mind. So, uh, also have a look at blah, blah, blah. Uh, and
+
+282
+00:27:24,120 --> 00:27:27,880
+ yeah. So this is, this is how it's installed. It's making a, in this particular case, it's just
+
+283
+00:27:27,880 --> 00:27:32,440
+ making a same link. Oh, I see what happened. It's symbolically linking the entire config directory
+
+284
+00:27:33,160 --> 00:27:38,440
+ uh, for links, uh, to, to hear. And this is a common practice. This is a separate video as well.
+
+285
+00:27:39,080 --> 00:27:43,320
+ Uh, I don't know if I have one on this yet, but you know, put all of your configurations,
+
+286
+00:27:43,320 --> 00:27:46,520
+ your customizations. And if you don't like customizing things and configuring things,
+
+287
+00:27:46,520 --> 00:27:53,400
+ don't fucking use Linux. Use anything else. Use, I mean, why are you, okay, I'm stopped.
+
+288
+00:27:54,440 --> 00:28:00,920
+ Breathe Rob. Breathe Rob. Linux is for choice and configuration and, and, and, and, and opportunity.
+
+289
+00:28:00,920 --> 00:28:05,640
+ That's why you use it. You don't use it because you want some consistent thing that's always going
+
+290
+00:28:05,640 --> 00:28:10,040
+ to play the games the way you want every single game from every single era. If you want something
+
+291
+00:28:10,040 --> 00:28:14,680
+ like that, get windows. Oh my God. Get windows. Of course it's the windows. All right, a little
+
+292
+00:28:14,680 --> 00:28:20,280
+ rant over. Um, so home, art of actual without config links. And it creates a symbolic link. If
+
+293
+00:28:20,280 --> 00:28:24,440
+ you don't know what a symbolic link is, learn it. If you don't want to learn it, don't use Linux.
+
+294
+00:28:25,320 --> 00:28:33,080
+ Okay. Am I done now? Did I do that right? Uh, it's my mouse in danger. If I see links,
+
+295
+00:28:33,080 --> 00:28:38,920
+ uh, links. Oh, because links is a cat. Yeah. Yeah. Yeah. Watch. A lot of people didn't know this.
+
+296
+00:28:38,920 --> 00:28:41,160
+ Yeah. How many of you knew that links is actually an animal?
+
+297
+00:28:44,360 --> 00:28:50,760
+ Links the animal. It happens to be a mammal. People search up for links like what? What?
+
+298
+00:28:51,400 --> 00:28:57,560
+ There's a, there's three, there's three different forms of links, including Bobcat.
+
+299
+00:28:57,560 --> 00:29:08,520
+ Ooh. I think this video's over. So can I end it now? Uh, if I'm able to use her, uh,
+
+300
+00:29:09,640 --> 00:29:20,840
+ complicated, uh, but worth it, in my opinion, uh, or just use W3M, uh, or your graphic browser and
+
+301
+00:29:20,840 --> 00:29:27,800
+ don't let anybody make you feel bad. If you like the grant that you like. Um, so then we can go back.
+
+302
+00:29:28,600 --> 00:29:34,600
+ So really designed for multi user, uh, I know, while, while according to the, you know, the
+
+303
+00:29:34,600 --> 00:29:41,720
+ source of all truth Wikipedia, originally designed for multi user. So, so, so there you go. That's
+
+304
+00:29:41,720 --> 00:29:46,680
+ it. I don't know how much more to say about that. Uh, did I say still from dog files? I find
+
+305
+00:29:46,680 --> 00:29:54,600
+ someone else can take and use it. Yeah. I did. There you go. Um, what else? So W3M would be a thing
+
+306
+00:29:54,600 --> 00:30:00,440
+ that you might want to do instead. Um, I'm trying to think, I'm trying to think, but I'm trying to
+
+307
+00:30:00,440 --> 00:30:10,520
+ think, I'm trying to think. I'm trying to think, um, all right. So complicated, but worth it.
+
+308
+00:30:12,360 --> 00:30:16,680
+ Not an intuitive configuration. I mean, what does anything else we should say about this? I am live.
+
+309
+00:30:16,680 --> 00:30:22,280
+ Yes. We are very alive. I, at least I should be. I'm not, I'm not, I don't stream to YouTube
+
+310
+00:30:22,280 --> 00:30:28,680
+ anymore. That's what you're asking. Uh, uh, done doing that. Um, this video is going to YouTube,
+
+311
+00:30:28,680 --> 00:30:33,080
+ though. So you can go find it. I don't think there's anything else we have to say about this.
+
+312
+00:30:33,080 --> 00:30:39,480
+ There's obviously, uh, I mean, you know, there's, there's obviously a, a, a bunch of configuration
+
+313
+00:30:39,480 --> 00:30:44,920
+ questions like that. Um, and it takes, it takes getting used to, you know, it just be patient.
+
+314
+00:30:44,920 --> 00:30:51,320
+ All, all of this stuff, you know, it takes patience. Uh, be patient, be past, y'all past, y'all,
+
+315
+00:30:51,880 --> 00:30:59,000
+ swaggy past, y'all super big. And, and then you can wait around for that. Uh, I really don't have
+
+316
+00:30:59,000 --> 00:31:02,600
+ anything else to think about that. Oh, we need to do, we do, we need to do another video on,
+
+317
+00:31:03,160 --> 00:31:09,080
+ on Windows 10. So actually let me make another one right now. Uh, actually, I'll wait for that.
+
+318
+00:31:09,080 --> 00:31:12,600
+ We'll make it open. I'll, I'll edit this one after it gets done. All right. So that,
+
+319
+00:31:12,600 --> 00:31:20,680
+ that's all in that video. Come back and hang out with us and, and practice. Uh, so, you know, come,
+
+320
+00:31:20,680 --> 00:31:25,720
+ come back and, and practice with us if you have any questions and you can't do something. Uh,
+
+321
+00:31:25,720 --> 00:31:29,800
+ if you need moral support, cause you're having a hard time trying to search for the terminal,
+
+322
+00:31:30,520 --> 00:31:36,200
+ CLI, the cool links interface. Oh, oh, oh, oh, oh. Uh, thank you for that. That's what I was
+
+323
+00:31:36,200 --> 00:31:44,680
+ wondering. Yeah. Do not confuse, uh, with links, uh, which is shit.
+
+324
+00:31:48,040 --> 00:31:53,640
+ Or, and there's, okay. So I'm going to put it out there. There's links, there's e-links, there's,
+
+325
+00:31:54,280 --> 00:32:01,560
+ uh, LYNX, the original, there's W3M. There are a ton of them in before. I haven't tried that before.
+
+326
+00:32:02,440 --> 00:32:10,360
+ Uh, or e-links. Yeah. There's, e-links. Everybody has their, their favorite and you, you, this thing,
+
+327
+00:32:10,360 --> 00:32:14,440
+ there's choice. You can pick your own favorite. I hate all of those other ones. I, I warmed up to
+
+328
+00:32:14,440 --> 00:32:18,760
+ W3M. Okay. Another thing that I should probably talk about W3M. When first time I used W3M,
+
+329
+00:32:19,320 --> 00:32:25,960
+ I activated inline, uh, inline image, uh, simulation and as a plugin, people keep telling me to use
+
+330
+00:32:25,960 --> 00:32:32,200
+ W3M because you want your pictures. So, so, so, so let me just, I'm going to put a note here.
+
+331
+00:32:32,200 --> 00:32:42,680
+ It's not about the graphics, right? It's about scanning rapidly. Okay. So if you're going to use
+
+332
+00:32:42,680 --> 00:32:49,080
+ a text-based browser, I'm going to, I'm going to end with this. It's about rapid scanning in, uh,
+
+333
+00:32:49,080 --> 00:32:56,120
+ visually consistent, uh, consistent way. When you use a text-based browser, you are throwing
+
+334
+00:32:56,120 --> 00:33:00,360
+ all of the advantages of a graphics browser out the window, but you're gaining an advantage.
+
+335
+00:33:00,360 --> 00:33:03,480
+ One of the advantages is, is your eyes, I don't know if you saw what I was browsing,
+
+336
+00:33:03,480 --> 00:33:07,400
+ but your eyes can like glaze over things. You learn how many times to click space to tab down,
+
+337
+00:33:07,400 --> 00:33:12,120
+ turn me to go down. You, you, you start your, and all the font is the same size. Oh my God. I cannot
+
+338
+00:33:12,120 --> 00:33:18,840
+ tell you. I cannot tell you. This is like, uh, uh, massive reduction, uh, in cognitive overhead,
+
+339
+00:33:19,720 --> 00:33:28,200
+ uh, in, in cognitive, uh, browsing overhead. This is amazing. I mean, one of the things I hate about
+
+340
+00:33:28,200 --> 00:33:34,040
+ the web is that you're browsing it all and everybody's like, hey, do you have to do this font here and
+
+341
+00:33:34,040 --> 00:33:37,320
+ that font there and people are using artistic creativity, which by the way, it was not part of
+
+342
+00:33:37,320 --> 00:33:41,880
+ the original web. The original web, the power to, to maintain was more like a Kindle. The, the
+
+343
+00:33:41,880 --> 00:33:47,080
+ original power for how to represent a page, a web page was entirely in the hands of the user,
+
+344
+00:33:47,640 --> 00:33:50,840
+ uh, not the person creating the content and a long-come Netscape and everybody like,
+
+345
+00:33:50,840 --> 00:33:55,080
+ nah, we're going to give content creators more power. And now you got to sit through like a
+
+346
+00:33:55,080 --> 00:34:00,520
+ 25 page, click next and watch all these fucking ads in order to even get basic content. And that's
+
+347
+00:34:00,520 --> 00:34:05,400
+ the web we have today because of it, because we gave all the power to the creators and not to the
+
+348
+00:34:05,400 --> 00:34:09,640
+ readers, which I think was a massive fail, but it was bound to happen because that's where all the
+
+349
+00:34:09,640 --> 00:34:16,680
+ money was. Um, so the reason that I like links is because it, it levels the playing field when it
+
+350
+00:34:16,680 --> 00:34:23,800
+ comes to content, all of the content, it might be, it might be, uh, it, uh, run Twitch, no, and
+
+351
+00:34:23,800 --> 00:34:28,280
+ obviously graphics applications don't, but for data data, yes, it will do data mining stuff like
+
+352
+00:34:28,280 --> 00:34:33,000
+ that. So anytime you want to research really quickly and you want your paragraphs to look
+
+353
+00:34:33,000 --> 00:34:37,160
+ similarly, and you know, all of that kind of thing, the other really great thing is adding
+
+354
+00:34:37,160 --> 00:34:42,120
+ search to it. So I actually have to do this a lot when I do Kubernetes. So if I'm going to do like
+
+355
+00:34:42,120 --> 00:34:48,840
+ control, uh, plane components in, in Kubernetes, you know, I do control plane components, computer
+
+356
+00:34:48,840 --> 00:34:53,960
+ and aids. Kubernetes.io is one of these sites that it's actually good. Part, part of the problem
+
+357
+00:34:53,960 --> 00:34:58,680
+ is it has a menu at the beginning, right? So let's count how many times, how many pages I have to
+
+358
+00:34:58,680 --> 00:35:03,320
+ hit space, right? So I have to do, you know, I have to do spaces. So I think it's like 16. I've
+
+359
+00:35:03,320 --> 00:35:07,480
+ almost got it memorized because I have to go all the way down, but you should start to practice
+
+360
+00:35:07,480 --> 00:35:14,760
+ search centricity. This is the principle of searching, defaulting to search for navigation because
+
+361
+00:35:14,760 --> 00:35:19,960
+ it's everywhere, right? And to do the default searching here, I could type slash components
+
+362
+00:35:20,520 --> 00:35:23,960
+ and it will jump in right to that and it highlights it everywhere. And I can look for every
+
+363
+00:35:23,960 --> 00:35:28,280
+ occurrence of the word component. And if you know what you're looking for, even within the thing,
+
+364
+00:35:28,280 --> 00:35:32,200
+ that kind of function, the thing I just did, try that in your graphics browser. You can do it with
+
+365
+00:35:32,200 --> 00:35:37,400
+ control F or with your Vimeo or whatever you're going to modify with, but it's not nearly as fast.
+
+366
+00:35:37,400 --> 00:35:41,880
+ And so now I can like, I can just scan everything, but you see how my eyes can just glaze over because
+
+367
+00:35:41,880 --> 00:35:46,040
+ the fonts are all the same. If I go on a different site, now I'm on a completely different site,
+
+368
+00:35:46,040 --> 00:35:53,480
+ right? Font is the same. Links are the same color. So this cognitive browsing overhead,
+
+369
+00:35:53,480 --> 00:35:58,840
+ the reduction in cognitive browsing overhead, is I cannot overstate the value of that. And you
+
+370
+00:35:58,840 --> 00:36:04,760
+ won't appreciate this just listening to me talk about it. You as soon as you start doing research,
+
+371
+00:36:04,760 --> 00:36:09,320
+ and you start being able to just find things and to do a search, you're like, you just hit your
+
+372
+00:36:09,320 --> 00:36:16,280
+ pinky on the slash, and you've got that now, right? And you can scroll down to all the results
+
+373
+00:36:17,400 --> 00:36:23,880
+ and look at things differently. I mean, as you can see, my eyes don't even move. I position my
+
+374
+00:36:23,880 --> 00:36:28,600
+ eyes on the center of the screen, and I take in everything while I'm scanning. And if you've
+
+375
+00:36:28,600 --> 00:36:32,280
+ done any kind of graphics browsing, you know that searching for documentation and shit like that
+
+376
+00:36:32,280 --> 00:36:35,960
+ is tough. It's tough because you have to go to this, and then you have to go to Stack Overflow,
+
+377
+00:36:35,960 --> 00:36:38,600
+ you have to scroll down, and you're back and forth through your mouse and everything,
+
+378
+00:36:38,600 --> 00:36:43,800
+ whereas when you're doing this, your eyes just glaze over everything, and you scan with wicked
+
+379
+00:36:43,800 --> 00:36:50,520
+ fast efficiency. And to me, there's no faster way to do research at all. So I think it's the fastest
+
+380
+00:36:50,520 --> 00:36:55,960
+ possible way to do research personally, particularly when you couple it with a command line history,
+
+381
+00:36:55,960 --> 00:37:00,280
+ that this is now in my command. So my search history is now combined with my command line
+
+382
+00:37:00,280 --> 00:37:04,680
+ history. How's that for cool? Right? So this is my command line history now,
+
+383
+00:37:04,680 --> 00:37:08,760
+ because I added a cool little thing, and you can look up how I did that in my doubt files.
+
+384
+00:37:08,760 --> 00:37:11,800
+ And this is the color palette. This is a group box. I did a video on it.
+
+385
+00:37:12,680 --> 00:37:18,280
+ So if I want to modify my search parameters, I actually just modify, you know, control plane,
+
+386
+00:37:18,280 --> 00:37:24,120
+ and worker nodes, and I can just enter that. And I don't know if you noticed, but in the
+
+387
+00:37:24,120 --> 00:37:28,840
+ Twitch every time I do the search, it's sending the link to the search to the Twitch chat so they
+
+388
+00:37:28,840 --> 00:37:33,400
+ can click on it and follow along in their graphic browser. But you can tell that the results are
+
+389
+00:37:33,400 --> 00:37:38,760
+ totally different. And so I mean, this is not what you asked. Yes, the person originally asked,
+
+390
+00:37:38,760 --> 00:37:43,160
+ how do I set up links on Windows 10? This is if you're setting it up on Windows 10, then you've
+
+391
+00:37:43,160 --> 00:37:47,000
+ got to ask yourself, well, why am I doing this? The first place. So another thing too is it actually
+
+392
+00:37:47,000 --> 00:37:54,440
+ links has it has a really intense, awesome bookmarking. So and the book already is very, very, very
+
+393
+00:37:54,440 --> 00:37:58,680
+ simple. It's text based and simple. It's actually a little bit too simple. So you can go to
+
+394
+00:38:00,840 --> 00:38:06,600
+ links bookmarks. This is not and it's just HTML file, right? And so it's like really old HTML.
+
+395
+00:38:06,600 --> 00:38:10,440
+ Look at this. But what's really cool about this, I don't know if you've ever seen me do this,
+
+396
+00:38:11,080 --> 00:38:16,120
+ but so they're like the last one was the malware discovered in NPM, right? So I can actually be
+
+397
+00:38:16,120 --> 00:38:19,960
+ in the middle of this and I can use a filter command in Vim, which is if you're not learning,
+
+398
+00:38:19,960 --> 00:38:24,760
+ if you're not using filters in Vim, you're not using Vim period. Okay, so I made a filter command,
+
+399
+00:38:24,760 --> 00:38:30,760
+ so I can go grab that last entry and and I can go bang bang. That's the filter and type links A
+
+400
+00:38:31,480 --> 00:38:36,040
+ and that will grab my last that will grab my last URL from my bookmarks list because it's
+
+401
+00:38:36,040 --> 00:38:43,000
+ just text people, Linux philosophy, and then it drops it in there, right? So so this method of
+
+402
+00:38:43,000 --> 00:38:50,840
+ bookmarking allows me to like save bookmarks so easy to save bookmarks to watch. Why should I use
+
+403
+00:38:50,840 --> 00:38:57,160
+ links? I spelled it wrong. Sorry. Oh, that's good. Let's do this one instead. So why should I use
+
+404
+00:38:57,160 --> 00:39:01,640
+ Linux? How about that 2020? So let's follow this, right? It's like, oh my god, this is such a great
+
+405
+00:39:01,640 --> 00:39:09,240
+ thread. I want a copy of it in my notes. So you type as a D, I can't ever remember my fingers have
+
+406
+00:39:09,240 --> 00:39:15,320
+ got it memorized. You ever had that happen? A. So a a adds a new link and I want I can either add
+
+407
+00:39:15,320 --> 00:39:19,160
+ to the current highlighted link or I can add to the current document. Usually I want document D.
+
+408
+00:39:19,160 --> 00:39:23,880
+ It gives this thing here and that adds it to my bookmarks list. I go over to my stuff here
+
+409
+00:39:23,880 --> 00:39:29,800
+ and now I can bang bang links A, which is a filter command that I wrote and and you can just
+
+410
+00:39:29,800 --> 00:39:34,200
+ pull it in and now I've got the link. This is the advantage. I mean, how fast did I do that?
+
+411
+00:39:34,200 --> 00:39:37,320
+ If you were doing that in a graphics browser, you'd be cutting and pasting and trying to decide what
+
+412
+00:39:37,320 --> 00:39:43,240
+ to do and blah, blah, and and and I just I really love that. So that's all part of this wrap up
+
+413
+00:39:43,240 --> 00:39:48,600
+ conversation about reduction and cognitive overhead. It's just a massive reduction of cognitive
+
+414
+00:39:48,600 --> 00:40:03,560
+ overhead and and then just use when bailing when you want to open in graphic in GUI browser.
+
+415
+00:40:04,440 --> 00:40:08,920
+ So that's some really important that you do that. You just use comma if you want to do that. Let's
+
+416
+00:40:08,920 --> 00:40:13,800
+ try our example again. So let's say this has got quite a thread on it. So I kind of want to read it
+
+417
+00:40:13,800 --> 00:40:19,160
+ in the graphic browser. So I push again, I push comma and it opens it up in my graphic browser
+
+418
+00:40:19,160 --> 00:40:27,080
+ and here is is impossible to read website. Look at how tiny the font is. God, if I had to do this,
+
+419
+00:40:27,080 --> 00:40:40,920
+ I would like shoot myself. I'm sorry. I mean, no offense, but I go insane watching people browse
+
+420
+00:40:40,920 --> 00:40:46,360
+ for especially for coding documentation. And people ask me all the time, why don't you use like tab
+
+421
+00:40:46,360 --> 00:40:52,280
+ completion in VIM and and go or whatever. And I'm like, because I can find an answer using links
+
+422
+00:40:53,000 --> 00:41:00,200
+ with full context faster than most people can get the answer they want in VIM. So for example,
+
+423
+00:41:00,200 --> 00:41:07,560
+ I could say, could say, go laying FMT, right? So I jump right to the FMT package, I click on it,
+
+424
+00:41:07,560 --> 00:41:11,880
+ I'm into it. Boom, I got my answers right here. Or I have a stack exchange answer or anything like
+
+425
+00:41:11,880 --> 00:41:16,760
+ that. If I had just clicked on their tap tab for tab completion, because I wanted to have completion
+
+426
+00:41:16,760 --> 00:41:22,200
+ of my so this is another reason it's like really fast. And I can also cut and paste everything from
+
+427
+00:41:22,200 --> 00:41:25,560
+ here. And it's direct and go right in my code. I mean, you can do that in the other ones, but you
+
+428
+00:41:25,560 --> 00:41:28,600
+ know, you know what I'm talking about if you couldn't paste from a graphic browser, a lot of times you
+
+429
+00:41:28,600 --> 00:41:35,320
+ get like the art rich text crap, like the bold and end up pasting XML or some crap. No, none of that
+
+430
+00:41:35,320 --> 00:41:40,440
+ exists here when you're using text based browsing. So, so I mean, it takes getting used to, I'm not
+
+431
+00:41:40,440 --> 00:41:46,200
+ gonna lie. But it's worth it. And Windows 10. So watch for the video. I'm going to do this next
+
+432
+00:41:46,200 --> 00:41:51,000
+ video. We're going to do how to run Linux on Windows 10. I'm going to do a really fast overview.
+
+433
+00:41:51,000 --> 00:41:55,000
+ And then if you want to jump in, dive into setting it up for yourself, you can follow those other
+
+434
+00:41:55,000 --> 00:42:01,000
+ videos on how to do it. Yeah, since you know what I'm talking about with, with like, with Z shell
+
+435
+00:42:01,000 --> 00:42:05,240
+ buddy, that's what I'm talking about. The bad thing using links if we do not have HTML style and maybe
+
+436
+00:42:05,240 --> 00:42:12,280
+ is a bad read. No, it gets it gets around. No, you don't have you don't have styles. No, the only
+
+437
+00:42:12,280 --> 00:42:17,160
+ time I've ever been burned by that was when someone didn't follow HTML that happened on Kubernetes
+
+438
+00:42:17,160 --> 00:42:22,600
+ site, actually, the only time I've ever been burned by links. And this happened like last week,
+
+439
+00:42:22,600 --> 00:42:32,120
+ actually, Peter, I I was on a Kubernetes site that had a code segment that that appeared right
+
+440
+00:42:32,120 --> 00:42:38,120
+ after another code segment. And it was because the HTML of the web page was bad. And the way they
+
+441
+00:42:38,120 --> 00:42:42,200
+ had done it, they were hiding the one it was a tab. So you click on one tab and get the Linux
+
+442
+00:42:42,200 --> 00:42:46,040
+ version, you click it was a, oh, you know, like, apt install or something. And you go back and forth
+
+443
+00:42:46,040 --> 00:42:50,360
+ between the two. And they were both right next to each other. But one was being hidden through the
+
+444
+00:42:50,360 --> 00:42:55,160
+ use of JavaScript. And so it didn't flag it as JavaScript and say, Hey, you can't do this. It
+
+445
+00:42:55,160 --> 00:43:00,600
+ still tried to show it. And it looked like the code was a continuation of them. It's the only time
+
+446
+00:43:00,600 --> 00:43:04,920
+ I've ever been burned by links in all the history I've been using. The other things like the most
+
+447
+00:43:04,920 --> 00:43:07,960
+ of the time when you're using links, you're going to run into shit like this. So you're going to go
+
+448
+00:43:07,960 --> 00:43:13,880
+ to core it calm and you're going to realize what is fucking idiot. I did a whole video on this. They
+
+449
+00:43:13,880 --> 00:43:20,120
+ are idiots. They are for doing this. They made a text based question and answer site completely
+
+450
+00:43:20,120 --> 00:43:26,680
+ depend on JavaScript. You can't even open it without it. Who is that stupid? Do they not
+
+451
+00:43:26,680 --> 00:43:29,720
+ understand progressive web design? And everybody's like, no, they're doing purpose because they
+
+452
+00:43:29,720 --> 00:43:32,840
+ want money and they can make money if they don't have JavaScript. And so they're forcing you to use
+
+453
+00:43:32,840 --> 00:43:37,320
+ JavaScript. Okay, fine. But I don't have to use it. I've actually, I actually kind of got a shit
+
+454
+00:43:37,320 --> 00:43:43,240
+ that's collected of sites that just are such shit. They're they're like blogs that have been made
+
+455
+00:43:43,240 --> 00:43:47,160
+ to have JavaScript that are unreadable and are not being archived in the web archive,
+
+456
+00:43:47,720 --> 00:43:59,560
+ because they wanted to put JavaScript in there. I feel better. Hello, I'm still streaming and
+
+457
+00:43:59,560 --> 00:44:04,040
+ I'm almost done. My wife just burst in. So I have to wrap up this video. I'm done. I'm recording.
+
+458
+00:44:04,040 --> 00:44:07,960
+ I actually have to wrap up a video that I'm recording. I'll be right there. Okay. Hey,
+
+459
+00:44:07,960 --> 00:44:12,200
+ okay. Just use comma when you want to use a group resume. All right, I'm done now. You got
+
+460
+00:44:12,200 --> 00:44:15,160
+ to you guys answer almost done with this question. Does anybody else have a question about this
+
+461
+00:44:15,160 --> 00:44:22,280
+ specific thing so I can end the video? Yeah. Anyway, so, so growing right about links, you got to
+
+462
+00:44:22,280 --> 00:44:26,040
+ practice it. It's not for everybody. I'm not saying you have to use it. No one's making you use it.
+
+463
+00:44:27,000 --> 00:44:32,680
+ Don't be angry. If I use it, don't yell at me for using it. Don't don't don't say that I'm some
+
+464
+00:44:32,680 --> 00:44:37,240
+ old foggy because I use an old text based browser. Most of the time people say that I accept my
+
+465
+00:44:37,240 --> 00:44:47,400
+ coffee. Okay. Let me search another 20 pages while you like fuck around with your mouse.
+
+466
+00:44:49,960 --> 00:44:52,520
+ That's all I have to say about that. Bye.
+

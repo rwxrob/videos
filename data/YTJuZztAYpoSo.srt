@@ -1,0 +1,308 @@
+1
+00:00:00,000 --> 00:00:06,920
+uh here's another question all right so i have a question let's say you need to review a lot of
+
+2
+00:00:06,920 --> 00:00:11,880
+material while you're searching for a job and there's a window where you need to put these
+
+3
+00:00:11,880 --> 00:00:18,680
+materials on your resume and you're still learning them what would you recommend to do in this
+
+4
+00:00:18,680 --> 00:00:26,140
+scenario do you put them on your resume or not um the short answer is yes put them on your resume
+
+5
+00:00:26,140 --> 00:00:34,920
+um and the way that you put them on your resume is really key right i mean the short answer for
+
+6
+00:00:34,920 --> 00:00:39,700
+how to what to put on your resume is to put authentic things on your resume don't pad your
+
+7
+00:00:39,700 --> 00:00:44,300
+resume but don't undersell yourself and we'll talk about this when we talk about resumes in general
+
+8
+00:00:44,300 --> 00:00:55,580
+uh the resume is the primary instrument of trust with one sole purpose get an interview that means
+
+9
+00:00:55,580 --> 00:01:02,180
+don't give up too much information on your resume your resume is supposed to troll them it's supposed
+
+10
+00:01:02,180 --> 00:01:08,040
+to tease them right and it's supposed to get them to want to talk to you more it's like oh my god
+
+11
+00:01:08,040 --> 00:01:12,760
+that sounds so amazing but i want to know more how am i ever going to know more we'll talk about
+
+12
+00:01:12,760 --> 00:01:17,420
+that's a whole separate video about resumes i'll probably repeat it again the the raise the reason
+
+13
+00:01:17,420 --> 00:01:23,080
+the resume is this unless you're a very experienced person you got a cv curriculum vt you you're not
+
+14
+00:01:23,080 --> 00:01:25,740
+It's not an exhaustive list of everything you've ever done.
+
+15
+00:01:25,740 --> 00:01:29,080
+The goal of the resume is to get an interview
+
+16
+00:01:29,080 --> 00:01:32,880
+or to get past HR because you've already got the interview
+
+17
+00:01:32,880 --> 00:01:35,220
+because you made a professional network connection
+
+18
+00:01:35,220 --> 00:01:37,560
+and they want you to interview and they'll say,
+
+19
+00:01:37,560 --> 00:01:39,520
+you just need to submit a resume to HR
+
+20
+00:01:39,520 --> 00:01:42,440
+to get past that requirement, right?
+
+21
+00:01:42,440 --> 00:01:47,060
+But if you're, so again, but the resume is like,
+
+22
+00:01:47,060 --> 00:01:49,500
+damn, I got to hear more about this person.
+
+23
+00:01:49,500 --> 00:01:50,940
+You know, why do they have this thing on there?
+
+24
+00:01:51,320 --> 00:01:56,440
+so based on that and when you ask the question well should you put the technologies that you
+
+25
+00:01:56,440 --> 00:02:03,560
+want to learn on there my answer is yes right and you can put that however you want i i don't
+
+26
+00:02:03,560 --> 00:02:11,720
+have a strong opinion about how you do that um i personally think having a small section saying
+
+27
+00:02:11,720 --> 00:02:18,600
+actively pursuing or actively learning or you know under your education section there's some
+
+28
+00:02:18,600 --> 00:02:23,320
+debate about whether you should have an education section at all but under the education section
+
+29
+00:02:23,320 --> 00:02:31,960
+i would put actively pursuing certification in kubernetes actively seeking blah blah under your
+
+30
+00:02:31,960 --> 00:02:37,800
+education section if you're enrolled in a course which some people put more credence in than other
+
+31
+00:02:37,800 --> 00:02:44,360
+things i don't then you know that kind of thing um and it doesn't it's not lying to say that you're
+
+32
+00:02:44,360 --> 00:02:51,720
+actively pursuing uh mastery of cyber security you know as specific as you can get pen testing
+
+33
+00:02:51,720 --> 00:02:58,520
+the more precise the better in general on your resume and so if you put a bullet point or a line
+
+34
+00:02:58,520 --> 00:03:04,600
+item in your education section that says that you are actively pursuing your mcsc certification
+
+35
+00:03:04,600 --> 00:03:10,520
+you haven't got it yet that shows that you have got the commitment you that shows that you have
+
+36
+00:03:10,520 --> 00:03:13,480
+i mean if they ask you about it you can say yeah i'm paying for this out of my own money because i
+
+37
+00:03:13,480 --> 00:03:18,440
+believe in staying current i mean it just makes you look awesome right because you're you're going
+
+38
+00:03:18,440 --> 00:03:23,320
+to be able to to talk about why you think that this is the right thing and that goes back to
+
+39
+00:03:23,320 --> 00:03:31,000
+another video i made already about knowing what you want to do down to the precise job if you know
+
+40
+00:03:31,000 --> 00:03:39,960
+you shouldn't even embark on your tech career journey without knowing what tech job you are
+
+41
+00:03:39,960 --> 00:03:45,620
+training for. And I've covered this in lots of videos. Go to skills.io. You can go look at the
+
+42
+00:03:45,620 --> 00:03:50,760
+outline. But if you haven't got that answered, you need to back up. You need to back up because
+
+43
+00:03:50,760 --> 00:03:55,440
+you could be potentially wasting time like I did. So I have a story about this. I'm going to give
+
+44
+00:03:55,440 --> 00:04:00,440
+me a quick story about this. So in 2020, I thought I wanted to change careers. I wanted to be in
+
+45
+00:04:00,440 --> 00:04:06,360
+cybersecurity. I started going down that path. I made a hard autodidactic plan. I'm going to go
+
+46
+00:04:06,360 --> 00:04:11,720
+at the oscp i waited against all the other certs that i wanted to get at wwgu i did all the research
+
+47
+00:04:11,720 --> 00:04:16,740
+all the time i started streaming about it got really popular at like four or five hundred people
+
+48
+00:04:16,740 --> 00:04:20,000
+on average because they wanted to learn all hacking and they thought i was some sort of crazy
+
+49
+00:04:20,000 --> 00:04:26,520
+ass hacker but they were all disappointed when they learned and then i stopped because the more
+
+50
+00:04:26,520 --> 00:04:30,560
+i got into it the more i realized the hacking was not about breaking i've talked about some other
+
+51
+00:04:30,560 --> 00:04:34,840
+videos but i learned it wasn't about breaking into things that's pen testing and bug bounty which you
+
+52
+00:04:34,840 --> 00:04:40,300
+can do without having it be your career um but what i really wanted to do was operations and you
+
+53
+00:04:40,300 --> 00:04:45,120
+know with a security focus and if you watch my github action videos recently you'll see why
+
+54
+00:04:45,120 --> 00:04:51,900
+you know like like you know publishing artifacts over associations like that you security applies
+
+55
+00:04:51,900 --> 00:04:56,580
+to all the things so the bottom line i realized i didn't want to do cyber security analyst i wanted
+
+56
+00:04:56,580 --> 00:05:00,940
+to be an infrastructure engineer which i kind of already was just wanted to do the better and have
+
+57
+00:05:00,940 --> 00:05:07,820
+be a security focus and so i stayed on that path um and you know when i was hired and this is this
+
+58
+00:05:07,820 --> 00:05:13,500
+is this is relevant to the resume question so when i was hired i had zero experience for kubernetes
+
+59
+00:05:13,500 --> 00:05:18,460
+and i was hired as a kubernetes engineer and they knew that i was going to be able to learn it
+
+60
+00:05:18,460 --> 00:05:25,580
+and one of the things on my resume was pursuing kubernetes i i said you know actively maintain
+
+61
+00:05:25,580 --> 00:05:31,500
+a kubernetes lab at home working on building a kubernetes lab at home and if if you want to put
+
+62
+00:05:31,500 --> 00:05:38,060
+that under a project section which i think is a strong thing to do i i particularly in technology
+
+63
+00:05:38,060 --> 00:05:44,220
+in technology having a projects section that has your current active projects both professionally
+
+64
+00:05:44,220 --> 00:05:50,780
+uh non-profit or even on the job i think you should make because the whole point again is to
+
+65
+00:05:50,780 --> 00:05:55,340
+get you in the door and they want to you want to wow them and under your project section is where
+
+66
+00:05:55,340 --> 00:05:58,620
+your passion projects are going to be and if you don't have a place to put your passion project
+
+67
+00:05:58,620 --> 00:06:04,620
+and a lot of your passion projects are going to be such as building your own lab kubernetes cluster
+
+68
+00:06:04,620 --> 00:06:12,140
+at home that passion project is also going to be doing double duty to teach you how to do it by
+
+69
+00:06:12,140 --> 00:06:17,580
+knowing how to set up a cni you know uh or set up your own storage classes and things like that you
+
+70
+00:06:17,580 --> 00:06:23,420
+cannot do in the cloud by being able to articulate why you're doing that in your own home lab in an
+
+71
+00:06:23,420 --> 00:06:27,900
+an interview and even put a bullet point so they'll ask about it in the resume and you know
+
+72
+00:06:27,900 --> 00:06:33,480
+on your resume so they ask about it i think that's the way to go so a project section saying
+
+73
+00:06:33,480 --> 00:06:39,980
+education if it's more formal like pursuing as blah blah blah and under uh under the project
+
+74
+00:06:39,980 --> 00:06:46,340
+section is say uh building uh building kubernetes lab to better understand hardware noise deployment
+
+75
+00:06:46,340 --> 00:06:50,960
+look at that look at that right so that's like that's like a line item on your projects
+
+76
+00:06:50,960 --> 00:07:02,500
+It shows dedication to doing things, to learning on your own, and it shows that you're willing to literally put your money where your mouth is by building out a lab in your own house that you can then use indirectly as an asset for the company.
+
+77
+00:07:02,500 --> 00:07:04,960
+Okie dokie.
+

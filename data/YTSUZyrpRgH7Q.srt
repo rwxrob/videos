@@ -1,0 +1,1724 @@
+1
+00:00:00,000 --> 00:00:06,120
+related to shell environment variables and all kinds of things and security and what not to do
+
+2
+00:00:06,120 --> 00:00:11,520
+and and how shell check can save you and all that stuff and while we were doing that we came across
+
+3
+00:00:11,520 --> 00:00:18,200
+another thing that we really need to talk about this is not something they'll talk about i try
+
+4
+00:00:18,200 --> 00:00:24,080
+to make videos about things that are not going to be commonly discussed and in this case uh i want
+
+5
+00:00:24,080 --> 00:00:30,480
+to talk about the olden days back way back when when the unix guys taught me at teleport and they
+
+6
+00:00:30,480 --> 00:00:35,720
+were all guys there were women there in other industries but not in that particular take and
+
+7
+00:00:35,720 --> 00:00:42,580
+they taught me how to write a secure shell script and they had a couple things that they would have
+
+8
+00:00:42,580 --> 00:00:49,280
+us do that are not done at all today they're completely ignored and i want to talk about them
+
+9
+00:00:49,280 --> 00:00:53,000
+So the first thing is, typically they would write a shell script like this.
+
+10
+00:00:53,000 --> 00:00:56,340
+This is the one we were using before from another program.
+
+11
+00:00:56,340 --> 00:00:58,780
+I'm kind of giving away the secret there if you saw.
+
+12
+00:00:58,780 --> 00:01:01,960
+But we do bin bash or bin sh, doesn't matter, right?
+
+13
+00:01:01,960 --> 00:01:02,700
+We'll say bash.
+
+14
+00:01:02,700 --> 00:01:07,900
+And they would say, the first thing would be, you know, you do ls or whatever.
+
+15
+00:01:07,900 --> 00:01:12,080
+And they would say, use the actual explicit path.
+
+16
+00:01:12,080 --> 00:01:13,540
+That was one of the rule number one.
+
+17
+00:01:13,540 --> 00:01:19,160
+So the first rule is, this is from them, not me.
+
+18
+00:01:19,280 --> 00:01:24,000
+Okay, so always use an explicit path.
+
+19
+00:01:24,000 --> 00:01:27,560
+And I know that people cheat on this constantly.
+
+20
+00:01:27,560 --> 00:01:29,140
+I blame the Ruby people.
+
+21
+00:01:29,140 --> 00:01:31,520
+The Ruby people were the first people
+
+22
+00:01:31,520 --> 00:01:32,920
+who started to do this.
+
+23
+00:01:32,920 --> 00:01:38,820
+User bin envbash, envbash, right?
+
+24
+00:01:38,820 --> 00:01:41,240
+And the reason they do that
+
+25
+00:01:41,240 --> 00:01:43,280
+is because it's more convenient to send to somebody.
+
+26
+00:01:43,280 --> 00:01:45,140
+So they write a program or Ruby or Python or whatever.
+
+27
+00:01:45,140 --> 00:01:46,900
+They send that program to anyone
+
+28
+00:01:46,900 --> 00:01:49,200
+and because user bin env is really established
+
+29
+00:01:49,200 --> 00:01:54,120
+and it's not going to move around, it's a binary, by the way, that will run.
+
+30
+00:01:54,120 --> 00:01:58,100
+This is exactly the functional equivalent of just putting bin bash.
+
+31
+00:01:58,100 --> 00:02:00,000
+However, it's much different.
+
+32
+00:02:00,000 --> 00:02:03,960
+What user bin env does when you do this is it actually looks.
+
+33
+00:02:03,960 --> 00:02:07,200
+When you run env, it prints out your entire environment.
+
+34
+00:02:07,200 --> 00:02:09,060
+And mine's messed up because they've got colors in there and stuff.
+
+35
+00:02:09,060 --> 00:02:12,920
+But it prints out everything in your environment.
+
+36
+00:02:12,920 --> 00:02:17,200
+But if you use env with an executable, it will run the executable.
+
+37
+00:02:17,480 --> 00:02:23,380
+And what it does is it does an implicit which LS and then runs the full path on that.
+
+38
+00:02:23,380 --> 00:02:29,220
+So when you do ENV LS, you can't see it, but it's actually the same as running user bin LS.
+
+39
+00:02:29,220 --> 00:02:31,120
+It's the same thing.
+
+40
+00:02:31,120 --> 00:02:38,820
+And it's one of the kind of esoteric, weird, you know, things about the ENV program, run
+
+41
+00:02:38,820 --> 00:02:40,700
+a program in a modified environment.
+
+42
+00:02:40,700 --> 00:02:42,780
+And that's what it was designed to do.
+
+43
+00:02:42,780 --> 00:02:49,220
+so the fact that people are using user b and env to to search through the path and find the right
+
+44
+00:02:49,220 --> 00:02:52,840
+thing to run or at least the first thing to run and we're going to get to why that's bad in a
+
+45
+00:02:52,840 --> 00:02:58,680
+second is they do it because they're lazy and they don't they want to send out their program to their
+
+46
+00:02:58,680 --> 00:03:02,260
+friends and stuff and they have max and it's user local bin and other here it's over here and like
+
+47
+00:03:02,260 --> 00:03:06,120
+you know what i just want the script to work for these people i want them to be able to curl it
+
+48
+00:03:06,120 --> 00:03:10,920
+down and run it straight from bash which is a fucking disaster if you're doing that it's so
+
+49
+00:03:10,920 --> 00:03:17,420
+insecure um then so so they put it in there and it's stuck and now it's infected the rest of the
+
+50
+00:03:17,420 --> 00:03:21,000
+world everybody wants to do this because it's convenient it's a nice way to share your scripts
+
+51
+00:03:21,000 --> 00:03:26,120
+it runs anywhere i can put everything that's just wrong and in the old days we actually cared about
+
+52
+00:03:26,120 --> 00:03:30,700
+security and specificity and if somebody wanted to change something like that what would they do
+
+53
+00:03:30,700 --> 00:03:37,740
+they would come in and change the first line of the script how hard is that how hard is that
+
+54
+00:03:37,740 --> 00:03:44,540
+so rule number one use an explicit path for your shebang line if you want to write secure code
+
+55
+00:03:44,540 --> 00:03:50,060
+and why is that how does the envy find it how does the envy find ls or bash or anything else
+
+56
+00:03:50,060 --> 00:03:56,400
+how does it find it as i said it does effectively it doesn't do it but it does an effective which
+
+57
+00:03:56,400 --> 00:04:05,120
+which bash right and what does which do which finds locates a command and again this is it's
+
+58
+00:04:05,120 --> 00:04:06,140
+It doesn't do a which.
+
+59
+00:04:06,140 --> 00:04:07,580
+It does effectively the same thing.
+
+60
+00:04:07,580 --> 00:04:10,420
+But it goes through the path, and it looks through every path,
+
+61
+00:04:10,420 --> 00:04:13,600
+and it looks into that path to see if that thing exists.
+
+62
+00:04:13,600 --> 00:04:17,220
+And if you don't know what a path is, that's this thing.
+
+63
+00:04:17,220 --> 00:04:20,660
+And I have a nice, happy way to see it.
+
+64
+00:04:20,660 --> 00:04:23,040
+So this is a path.
+
+65
+00:04:23,040 --> 00:04:26,400
+A path says, okay, whatever executable files,
+
+66
+00:04:26,400 --> 00:04:28,520
+it can be scripts, it can be commands, it can be whatever.
+
+67
+00:04:28,520 --> 00:04:33,780
+Compile code, it will check in each of these things as you go.
+
+68
+00:04:34,380 --> 00:04:38,460
+That's the way it does. And it looks at each one. It's like, okay. And the first one it finds,
+
+69
+00:04:38,460 --> 00:04:46,280
+anv returns that one and it runs it. Anytime you type ls or anything like that, it's doing that
+
+70
+00:04:46,280 --> 00:04:51,380
+every time. Every single time you type a command, it looks at the beginning of the command to see,
+
+71
+00:04:51,380 --> 00:04:55,620
+okay, is this a binary? First of all, it has to find it. It's like, well, which ls are you talking
+
+72
+00:04:55,620 --> 00:04:59,980
+about? And then it goes, which ls? And then it goes, oh, okay, yeah. And then the kernel or the
+
+73
+00:04:59,980 --> 00:05:03,760
+file system, or it opens a file system, that file, and looks at the beginning of the file,
+
+74
+00:05:03,760 --> 00:05:05,420
+which you can actually do if you really want to know.
+
+75
+00:05:05,420 --> 00:05:07,560
+You can look at the beginning.
+
+76
+00:05:07,560 --> 00:05:08,880
+These have been ls.
+
+77
+00:05:08,880 --> 00:05:10,040
+You can see it's an elf binary.
+
+78
+00:05:10,040 --> 00:05:12,920
+And that's the same number of bytes, by the way, as the shebang line.
+
+79
+00:05:12,920 --> 00:05:14,100
+So this says, hey, I'm a binary.
+
+80
+00:05:14,100 --> 00:05:16,280
+I'm just going to jam you right into memory and run you.
+
+81
+00:05:16,280 --> 00:05:20,460
+But if it's not a binary, so like my zet program, right?
+
+82
+00:05:20,460 --> 00:05:27,020
+Which zet, this is a nice tricky way to get to the right program, right?
+
+83
+00:05:27,020 --> 00:05:28,620
+Without having to go to that directory.
+
+84
+00:05:28,620 --> 00:05:32,500
+And people do like completion and shit with zshell
+
+85
+00:05:32,500 --> 00:05:34,200
+because they don't know that simple thing.
+
+86
+00:05:34,200 --> 00:05:34,940
+It drives me nuts.
+
+87
+00:05:34,940 --> 00:05:39,660
+So there's like, you can see the shebang line, right?
+
+88
+00:05:39,660 --> 00:05:43,940
+The shebang line takes up exactly the same number of bits
+
+89
+00:05:43,940 --> 00:05:45,860
+that the elf header does.
+
+90
+00:05:45,860 --> 00:05:48,760
+And so your program looks at those first bits
+
+91
+00:05:48,760 --> 00:05:49,760
+and it decides what to do.
+
+92
+00:05:49,760 --> 00:05:52,780
+It's like, oh, I have an interpreted script file.
+
+93
+00:05:52,780 --> 00:05:54,640
+And then it reads the rest of this line
+
+94
+00:05:54,640 --> 00:05:59,380
+as the binary to send the rest of the file to.
+
+95
+00:05:59,380 --> 00:06:01,120
+And then every single line of this file
+
+96
+00:06:01,120 --> 00:06:07,960
+is sent to magic numbers yes every single line of this file is sent straight to whatever this
+
+97
+00:06:07,960 --> 00:06:15,480
+program is right but in the case of user bin env bash i mean it evaluates this line it actually
+
+98
+00:06:15,480 --> 00:06:22,560
+runs it so the first reason that you shouldn't do that is because it's inefficient right i mean i
+
+99
+00:06:22,560 --> 00:06:28,300
+i feel like why am i running an extra program to go tell me where the program is when i already
+
+100
+00:06:28,300 --> 00:06:31,940
+know where it is on 90% of the machines it's going to be on. There's going to be that one
+
+101
+00:06:31,940 --> 00:06:35,880
+Mac user that has his user local, whatever, because they didn't run GNU utilities and set
+
+102
+00:06:35,880 --> 00:06:42,640
+up all their paths properly. Why are we cating to the like 0.01% of people who have shit in the
+
+103
+00:06:42,640 --> 00:06:48,460
+wrong place and, or people who want to put things in different places and stuff like that. I think
+
+104
+00:06:48,460 --> 00:06:54,620
+it's a bad idea. I don't do it. I don't, I don't hate people that do it, but I just, I don't do it.
+
+105
+00:06:54,620 --> 00:06:58,960
+think it's a bad idea. And so, and by the way, that was taught to me by the benantic security
+
+106
+00:06:58,960 --> 00:07:06,860
+people that I was raised by. Now, the second part of this is the path itself, right? In the old days,
+
+107
+00:07:06,860 --> 00:07:15,700
+when you wrote a program, the first thing you put in the program was this, user bin and user
+
+108
+00:07:15,700 --> 00:07:22,300
+local bin. And if you are doing any kind of systems Unix scripting, the first thing you did
+
+109
+00:07:22,300 --> 00:07:23,880
+to ensure that your script was safe.
+
+110
+00:07:23,880 --> 00:07:25,160
+You didn't have shell check back then.
+
+111
+00:07:25,160 --> 00:07:27,260
+And a lot of times you're using POSIX show,
+
+112
+00:07:27,260 --> 00:07:28,660
+which is really crazy insecure.
+
+113
+00:07:28,660 --> 00:07:30,520
+And the first thing you would do
+
+114
+00:07:30,520 --> 00:07:33,700
+is you would export and chop down the path.
+
+115
+00:07:33,700 --> 00:07:36,080
+Because by doing this,
+
+116
+00:07:36,080 --> 00:07:37,920
+even if somebody manages to hack your path,
+
+117
+00:07:37,920 --> 00:07:39,360
+and if you don't know what I'm talking about,
+
+118
+00:07:39,360 --> 00:07:44,680
+do any number of hacker challenges that talk about this.
+
+119
+00:07:44,680 --> 00:07:46,080
+You can go do a hacker challenge
+
+120
+00:07:46,080 --> 00:07:46,940
+and in the hacker challenge,
+
+121
+00:07:46,940 --> 00:07:50,220
+they will say, break into somebody,
+
+122
+00:07:50,220 --> 00:07:52,140
+get permissions for this program, because why?
+
+123
+00:07:52,260 --> 00:07:54,520
+because it will look in the path.
+
+124
+00:07:54,520 --> 00:07:56,880
+And by the way, never, never,
+
+125
+00:07:56,880 --> 00:07:59,540
+I'm just gonna put this, never ever do this.
+
+126
+00:07:59,540 --> 00:08:01,700
+I did this as an idiot when I was a kid,
+
+127
+00:08:01,700 --> 00:08:04,460
+and I figured out why never to do it.
+
+128
+00:08:04,460 --> 00:08:07,720
+Never, ever, ever put dot slash in your path.
+
+129
+00:08:07,720 --> 00:08:11,020
+I don't care how annoying it is to type dot slash
+
+130
+00:08:11,020 --> 00:08:13,420
+every time you wanna run something in that same directory.
+
+131
+00:08:13,420 --> 00:08:17,320
+Putting dot slash in your path is a recipe for disaster
+
+132
+00:08:17,320 --> 00:08:18,900
+on a multi-user system.
+
+133
+00:08:18,900 --> 00:08:20,600
+But Mr. Rob, we don't use multi-user systems.
+
+134
+00:08:20,600 --> 00:08:22,180
+It's all containers and it's just one system.
+
+135
+00:08:22,180 --> 00:08:26,760
+I just do everything as root now. I know. I know. I don't like it, but you know, it doesn't mean you
+
+136
+00:08:26,760 --> 00:08:30,620
+should just like throw security out the window. Okay. Because hackers are going to look for it
+
+137
+00:08:30,620 --> 00:08:35,900
+and they're going to use it. And so what I'm suggesting you do instead is you actually are
+
+138
+00:08:35,900 --> 00:08:41,820
+aware of this. So don't put dot slash in your path. CD path. Yes. Regular path. No. If you
+
+139
+00:08:41,820 --> 00:08:46,780
+don't know what CD path is, that's another video. But so this path here, if you put dot slash in
+
+140
+00:08:46,780 --> 00:08:52,520
+there. If I run LS and there's an LS in this directory or a PWD or a pass PASSWD to change
+
+141
+00:08:52,520 --> 00:08:58,420
+the password or anything else, SSH, it will run the one that's in that directory, no matter where
+
+142
+00:08:58,420 --> 00:09:03,280
+it is, no matter where I am. And so, I mean, if you want to hack somebody, this is what you do.
+
+143
+00:09:03,280 --> 00:09:08,400
+You get on a system like that, you know, with a dumb admin who doesn't know better. And you'd
+
+144
+00:09:08,400 --> 00:09:11,800
+have to have a really stupid admin and you get a multi-user system and say, Hey, I need something
+
+145
+00:09:11,800 --> 00:09:14,900
+to do something there. So you have them do it as root permissions. You have them go into that
+
+146
+00:09:14,900 --> 00:09:18,000
+directory and you have them run password or something say i need to change my password and
+
+147
+00:09:18,000 --> 00:09:21,420
+then you make sure it changes the password and like calls the thing but in the medium you like
+
+148
+00:09:21,420 --> 00:09:25,420
+you you build yourself like a backdoor while they run it and you boom you just trolled them you got
+
+149
+00:09:25,420 --> 00:09:32,020
+full right word access to the system super easy way to troll a really dumb admin and the reason
+
+150
+00:09:32,020 --> 00:09:39,880
+for doing that is because uh yeah go go over dot slash uh you go over dot slash so dot slash is the
+
+151
+00:09:39,880 --> 00:09:47,220
+current directory right so if i if i have an ls right if i put an ls in here i we're not supposed
+
+152
+00:09:47,220 --> 00:09:50,520
+this is i'm trying to show you the dangers of path this is one of them so it's kind of related
+
+153
+00:09:50,520 --> 00:09:54,840
+to the conversation so i'm trying to keep it fast though so let's make let's make a file in here
+
+154
+00:09:54,840 --> 00:09:58,760
+this is this is my my boost directory i don't know why i'm here let's make a temp directory
+
+155
+00:09:58,760 --> 00:10:04,880
+make uh make temp let's just make a temp directory actually make temp dash d how about that so let's
+
+156
+00:10:04,880 --> 00:10:07,000
+cd into here. I don't want to screw anything
+
+157
+00:10:07,000 --> 00:10:09,000
+up. So I'm in a temp directory
+
+158
+00:10:09,000 --> 00:10:10,720
+and I'm going to make a file.
+
+159
+00:10:10,720 --> 00:10:11,660
+So
+
+160
+00:10:11,660 --> 00:10:14,920
+I'm going to make an ls file
+
+161
+00:10:14,920 --> 00:10:17,040
+and I'm going to schmod plus exit
+
+162
+00:10:17,040 --> 00:10:18,940
+I'm too lazy
+
+163
+00:10:18,940 --> 00:10:20,520
+to type it. So that's what it is.
+
+164
+00:10:20,520 --> 00:10:22,820
+ls-shell. Now I've got this runnable file.
+
+165
+00:10:22,820 --> 00:10:24,760
+When I run ls, it runs that one, right?
+
+166
+00:10:24,760 --> 00:10:26,960
+When I run .sls, it runs this one. There's an init.
+
+167
+00:10:26,960 --> 00:10:28,940
+Which is a valid file
+
+168
+00:10:28,940 --> 00:10:30,720
+by the way. It ran without any errors because
+
+169
+00:10:30,720 --> 00:10:32,860
+an empty file is a valid bash script
+
+170
+00:10:32,860 --> 00:10:35,040
+and use the default shell and kind of fold.
+
+171
+00:10:35,040 --> 00:10:38,440
+So if I do bin sh, I don't know, bin bash, right?
+
+172
+00:10:38,440 --> 00:10:41,680
+So echo mua ha ha ha.
+
+173
+00:10:41,680 --> 00:10:46,600
+And then I do exec ls, right?
+
+174
+00:10:46,600 --> 00:10:50,120
+Indistinguishable from not it, right?
+
+175
+00:10:50,120 --> 00:10:51,280
+Bin ls.
+
+176
+00:10:51,280 --> 00:10:53,260
+Is it user bin ls?
+
+177
+00:10:53,260 --> 00:10:55,520
+I don't know.
+
+178
+00:10:55,520 --> 00:10:56,460
+Which ls?
+
+179
+00:10:56,460 --> 00:10:57,100
+Yeah, okay.
+
+180
+00:10:57,100 --> 00:10:58,140
+Oops.
+
+181
+00:10:58,140 --> 00:11:00,540
+So now we have user bin ls, right?
+
+182
+00:11:00,820 --> 00:11:04,020
+So, so now I run an LS and it's fine.
+
+183
+00:11:04,020 --> 00:11:07,200
+I run dot LS and I, I can do something evil with the muhaha.
+
+184
+00:11:07,200 --> 00:11:08,040
+You know what I'm saying?
+
+185
+00:11:08,040 --> 00:11:13,900
+So then I say, uh, and I could like grant, uh, create a file.
+
+186
+00:11:13,900 --> 00:11:16,600
+I could put anything in muhaha that I want to.
+
+187
+00:11:16,600 --> 00:11:21,020
+I'm not going to put something evil there because I'll get terms of service shut down
+
+188
+00:11:21,020 --> 00:11:22,920
+because I'm showing you literally how to hack by doing that.
+
+189
+00:11:22,920 --> 00:11:26,020
+But you can put anything in that line you want to.
+
+190
+00:11:26,180 --> 00:11:31,680
+And then if the idiot admin has .slash in their path,
+
+191
+00:11:31,680 --> 00:11:34,480
+then when they come in here to do an ls,
+
+192
+00:11:34,480 --> 00:11:36,380
+they're not going to get that ls.
+
+193
+00:11:36,380 --> 00:11:37,240
+What are they going to get?
+
+194
+00:11:37,240 --> 00:11:40,340
+Now, my ls is not running this .slash ls
+
+195
+00:11:40,340 --> 00:11:41,360
+because they have to do it explicitly.
+
+196
+00:11:41,360 --> 00:11:43,820
+But if this stupid admin comes in, let's do it.
+
+197
+00:11:43,820 --> 00:11:44,420
+Let's do this.
+
+198
+00:11:44,420 --> 00:11:49,740
+Let's say path prepend.slash.
+
+199
+00:11:49,740 --> 00:11:51,880
+That's a little program I have now.
+
+200
+00:11:51,880 --> 00:11:53,340
+If you run my path, you can see that.
+
+201
+00:11:53,340 --> 00:11:55,580
+If you want that program, by the way, here it is.
+
+202
+00:11:56,180 --> 00:12:00,500
+Oh, wait.
+
+203
+00:12:00,500 --> 00:12:01,820
+That's a script.
+
+204
+00:12:01,820 --> 00:12:02,480
+There you go.
+
+205
+00:12:02,480 --> 00:12:03,000
+There's a script.
+
+206
+00:12:03,000 --> 00:12:04,460
+Here, I'll send it to chat.
+
+207
+00:12:04,460 --> 00:12:08,620
+Yeah, cut that to chat.
+
+208
+00:12:08,620 --> 00:12:10,280
+Did it go?
+
+209
+00:12:10,280 --> 00:12:11,260
+It's going to take forever.
+
+210
+00:12:11,260 --> 00:12:12,080
+That was stupid.
+
+211
+00:12:12,080 --> 00:12:13,020
+I should have eeked it to you.
+
+212
+00:12:13,020 --> 00:12:14,220
+I'm sorry.
+
+213
+00:12:14,220 --> 00:12:15,180
+That was kind of stupid.
+
+214
+00:12:15,180 --> 00:12:16,500
+I'm so sorry.
+
+215
+00:12:16,500 --> 00:12:17,640
+Let me eeked it.
+
+216
+00:12:17,640 --> 00:12:18,620
+Let me eeked it.
+
+217
+00:12:18,620 --> 00:12:20,160
+I know you all are watching.
+
+218
+00:12:20,160 --> 00:12:20,780
+You want to see it.
+
+219
+00:12:20,780 --> 00:12:23,940
+Let's pipe it to eeked.
+
+220
+00:12:23,940 --> 00:12:25,740
+Eeked is like a paste bin.
+
+221
+00:12:26,180 --> 00:12:28,140
+that's a much smarter thing to do
+
+222
+00:12:28,140 --> 00:12:29,140
+I'm really sorry I didn't do that
+
+223
+00:12:29,140 --> 00:12:31,040
+there you go there's the link
+
+224
+00:12:31,040 --> 00:12:32,800
+it won't be there by the time you watch the YouTube video
+
+225
+00:12:32,800 --> 00:12:34,120
+but you know what to do
+
+226
+00:12:34,120 --> 00:12:35,920
+being an evan
+
+227
+00:12:35,920 --> 00:12:38,060
+okay so
+
+228
+00:12:38,060 --> 00:12:41,340
+so if you were to do this
+
+229
+00:12:41,340 --> 00:12:43,860
+I'm really sorry for that spam
+
+230
+00:12:43,860 --> 00:12:46,080
+so now what
+
+231
+00:12:46,080 --> 00:12:46,940
+when I run ls
+
+232
+00:12:46,940 --> 00:12:48,060
+which one is it running
+
+233
+00:12:48,060 --> 00:12:50,540
+which ls
+
+234
+00:12:50,540 --> 00:12:54,240
+you see what it did
+
+235
+00:12:54,240 --> 00:12:56,700
+I just realized something
+
+236
+00:12:56,700 --> 00:13:00,300
+ban spammer
+
+237
+00:13:00,300 --> 00:13:01,380
+ban streamer
+
+238
+00:13:01,380 --> 00:13:03,080
+is running the evil one
+
+239
+00:13:03,080 --> 00:13:03,720
+right
+
+240
+00:13:03,720 --> 00:13:07,720
+if I didn't print
+
+241
+00:13:07,720 --> 00:13:09,520
+moohaha would the admin
+
+242
+00:13:09,520 --> 00:13:11,080
+have any indication that they run
+
+243
+00:13:11,080 --> 00:13:12,520
+the hacked version of it
+
+244
+00:13:12,520 --> 00:13:13,580
+no
+
+245
+00:13:13,580 --> 00:13:17,460
+the only reason that we know is because
+
+246
+00:13:17,460 --> 00:13:19,220
+I actually said something moohaha
+
+247
+00:13:19,220 --> 00:13:23,220
+run the one from user bin
+
+248
+00:13:23,220 --> 00:13:30,120
+no it won't oh yeah so if you okay so if yeah i see what you're saying if you do dots
+
+249
+00:13:30,120 --> 00:13:40,100
+yes but it's still dangerous i see what you're saying yes so so let's do that let's um
+
+250
+00:13:40,100 --> 00:13:50,520
+let's fix our path first of all so uh i don't know how to do that i i don't have a path take
+
+251
+00:13:50,520 --> 00:13:58,540
+off a path thing just have a path here uh echo dollar path if you don't have that command you
+
+252
+00:13:58,540 --> 00:14:08,020
+can just do this you do echo path you can say export uh path equals um i don't know i'd have
+
+253
+00:14:08,020 --> 00:14:12,020
+to go do it all again i don't want to i could walk off the front of it or something i don't
+
+254
+00:14:12,020 --> 00:14:15,960
+actually no let's do this oh i just realized something i can do i can do a
+
+255
+00:14:15,960 --> 00:14:23,140
+we can do yes we can do this we can do this i can do this there that should take rid of it um
+
+256
+00:14:23,140 --> 00:14:33,220
+echo yeah you could do that too actually no that would inherit the path yeah i'm pretty sure that
+
+257
+00:14:33,220 --> 00:14:38,440
+yeah exec inherits it all that's why you do it so and we could test that if you want but there
+
+258
+00:14:38,440 --> 00:14:42,740
+that was it so just a little bit of a just a little parameter expansion and boom we got the
+
+259
+00:14:42,740 --> 00:14:51,760
+path back to where it needs to be um so let's take a look at at this now so if i do ls um
+
+260
+00:14:51,760 --> 00:15:01,040
+and we don't have that okay so and we're good we're good to go um and it's the right one so
+
+261
+00:15:01,040 --> 00:15:07,800
+but let's try it by putting it at the end so i have an append path append pretty sure
+
+262
+00:15:07,800 --> 00:15:18,180
+yep path appen dot slash you don't actually need the slash um so and we are we are tricking the
+
+263
+00:15:18,180 --> 00:15:22,740
+advent why wouldn't he look in the directory because look it's just too dangerous to do it's
+
+264
+00:15:22,740 --> 00:15:27,620
+not just an admin it's it could be an admin it could be a script it could be anything right it
+
+265
+00:15:27,620 --> 00:15:33,000
+could be a script that was written by somebody else any anything that this is this is a surefire
+
+266
+00:15:33,000 --> 00:15:40,040
+way if you if you want to look at ways to break into a system look for things that have dot slash
+
+267
+00:15:40,040 --> 00:15:46,860
+in the path because it what it does is it is it allows people to put things in in the path that's
+
+268
+00:15:46,860 --> 00:15:50,420
+in the wrong place and so it ends up running running the one they don't expect that's the
+
+269
+00:15:50,420 --> 00:15:54,380
+that's the takeaway from this that's the takeaway and i can kind of leave that to rest that's the
+
+270
+00:15:54,380 --> 00:15:59,500
+takeaway and that is the fundamental reason for number two thing that the admins would always tell
+
+271
+00:15:59,500 --> 00:16:05,980
+me to do. They would say, look, if you want to be protected from any kind of tomfoolery or
+
+272
+00:16:05,980 --> 00:16:12,640
+Tammy foolery, you know, if you want to be protected from people trying to screw with you,
+
+273
+00:16:12,640 --> 00:16:18,420
+either through messing with your script, you know, how it's getting called or by them just,
+
+274
+00:16:18,420 --> 00:16:25,480
+you know, owning you as a bad admin, expressly, if you want to make yourself safe at the cost of
+
+275
+00:16:25,480 --> 00:16:31,940
+flexibility. We already paid flexibility by doing an explicit path instead of the user bin env shit.
+
+276
+00:16:31,940 --> 00:16:39,160
+So we've already paid for that by doing that, right? There's supposed to be no shebang line
+
+277
+00:16:39,160 --> 00:16:43,900
+in prepend. No, you should never have dot slash. You should never have dot period in your path
+
+278
+00:16:43,900 --> 00:16:47,200
+ever. You should never have dot. You really shouldn't have dot dot in your path either.
+
+279
+00:16:47,200 --> 00:16:52,740
+You should always be forced to run things that are in unexpected locations by using dot slash.
+
+280
+00:16:53,380 --> 00:16:56,020
+And it's a pain in the butt to type those extra dot slashes.
+
+281
+00:16:56,020 --> 00:16:58,760
+I know if you want to do it for a single session, fine.
+
+282
+00:16:58,760 --> 00:17:02,780
+Maybe put it in your session and you're running interactive session so that you can do that.
+
+283
+00:17:02,780 --> 00:17:05,420
+But don't put it permanently in your path.
+
+284
+00:17:05,420 --> 00:17:05,920
+It's a bad idea.
+
+285
+00:17:05,920 --> 00:17:14,320
+And but if you want to be protected from this and you want to make your shell scripts protected from the rest of the world, you can go attempts.
+
+286
+00:17:14,320 --> 00:17:20,980
+You can explicitly define the path and say, yeah, so you can say the path is this.
+
+287
+00:17:20,980 --> 00:17:23,100
+And now it will only run stuff that's there.
+
+288
+00:17:23,380 --> 00:17:29,480
+So let's try this. I'm going to actually run my Z command using this. My Z command is in my own
+
+289
+00:17:29,480 --> 00:17:35,640
+home path, and it's not there. Let's see if it runs. Will it run? What do you think? Will it run?
+
+290
+00:17:35,640 --> 00:17:41,400
+Will it run? Will it blend? No, because it can't find it. So I can go here, which is that,
+
+291
+00:17:41,400 --> 00:17:47,920
+and I can incrementally add all the places that I would support Z. Now, Z is in a local directory,
+
+292
+00:17:48,540 --> 00:17:53,680
+So, and you know, I have, I've taken liberties with, with that, um, with, I've added to my
+
+293
+00:17:53,680 --> 00:17:57,440
+rather lengthy, you know, interactive path, but, but if this, this is specifically for
+
+294
+00:17:57,440 --> 00:18:02,600
+things like, like system scripts and stuff, you know, so, uh, you wouldn't want to do
+
+295
+00:18:02,600 --> 00:18:02,920
+that.
+
+296
+00:18:02,920 --> 00:18:03,260
+Right.
+
+297
+00:18:03,260 --> 00:18:09,860
+Um, so like if you're writing like a system script that needs to run and you're in it
+
+298
+00:18:09,860 --> 00:18:12,220
+is going to run as root and it needs to have high security.
+
+299
+00:18:12,220 --> 00:18:16,560
+Uh, this is the way, the thing to do, but, but you know, a lot of the people that are
+
+300
+00:18:16,560 --> 00:18:20,140
+writing shell scripts and stuff, they, a lot of times when they get asked to write like a system
+
+301
+00:18:20,140 --> 00:18:25,200
+level, like shell script, um, that's running as root or some advanced permissions, they don't
+
+302
+00:18:25,200 --> 00:18:28,880
+think about these things because they're used to writing their quick and dirty shell scripts for
+
+303
+00:18:28,880 --> 00:18:32,980
+whatever thing that they do at home. And that's, that's, that's how I am. I, I, you know, I have
+
+304
+00:18:32,980 --> 00:18:37,440
+to kind of switch modes and say, okay, I'm writing secure scripts now. Uh, and this is the kind of
+
+305
+00:18:37,440 --> 00:18:41,720
+thing that shell check won't check for you. Shell check, isn't going to say your path is insecure.
+
+306
+00:18:41,720 --> 00:18:46,080
+It's not going to say that to you. Uh, so this is one of those things that's not going to be caught.
+
+307
+00:18:46,380 --> 00:18:53,280
+Um, but this is cool. And so to the, to the, to the extent that we can, this is actually going
+
+308
+00:18:53,280 --> 00:18:58,660
+to protect this, but here's, what's really cool. Um, it's going to make sure it runs, but if you
+
+309
+00:18:58,660 --> 00:19:03,200
+can actually write a script that checks the safety and dependencies of your other scripts,
+
+310
+00:19:03,200 --> 00:19:07,260
+because sometimes you don't know. So like, what if you did this like echo, right? Is it going to
+
+311
+00:19:07,260 --> 00:19:14,420
+work? Well, is echo a script? There is a script called echo, right? But what script, what, what
+
+312
+00:19:14,420 --> 00:19:19,880
+echo is going to be used when you're running well echo is a shell built-in but there's also an echo
+
+313
+00:19:19,880 --> 00:19:25,180
+command because shell right this is the difference between bash and positive shell compliance right
+
+314
+00:19:25,180 --> 00:19:32,700
+like how about this one this guy that's actually a shell built-in in bash but guess what in positive
+
+315
+00:19:32,700 --> 00:19:41,040
+shell it's a command it's actually a command you can edit it it's an elf binary and and you can
+
+316
+00:19:41,040 --> 00:19:45,880
+read about it it's actually the the documentation on it is man test and you read about it and this
+
+317
+00:19:45,880 --> 00:19:50,980
+is the thing all of this stuff was incorporated into bash as a built-in and that's why bash is
+
+318
+00:19:50,980 --> 00:19:55,800
+more safe than posix it's not even using the path for half the stuff anymore it's got it all built
+
+319
+00:19:55,800 --> 00:20:00,600
+in such as echo uh conditions the double brackets all those things have been built into bash it's
+
+320
+00:20:00,600 --> 00:20:07,100
+why bash is more secure than z shell than fish than posix and people will tell you opposite and
+
+321
+00:20:07,100 --> 00:20:10,920
+they'll cite shell shock or some shit like that and they don't know what they're talking about
+
+322
+00:20:10,920 --> 00:20:20,740
+um so so you go like um yeah and boy yeah man test is like i'm i'm reading man test constantly
+
+323
+00:20:20,740 --> 00:20:25,820
+because this tells you this is the fastest way to get to all your commands now frankly i don't
+
+324
+00:20:25,820 --> 00:20:28,820
+use a lot of these like if i want to check for the distance of a file or something i might check
+
+325
+00:20:28,820 --> 00:20:36,680
+it but that stuff is also in uh yeah it's also in help test help when you use help from the command
+
+326
+00:20:36,680 --> 00:20:42,200
+line in bash it it runs through the man page and gives you the section that that matches it it's
+
+327
+00:20:42,200 --> 00:20:49,080
+different than the man page so and it's manual it's by the way not women right um so so you can
+
+328
+00:20:49,080 --> 00:20:54,120
+do help test and you'll get the you'll get the section from the bass man page that's accurate
+
+329
+00:20:54,120 --> 00:20:59,320
+uh man test is looking at the command test which is a different thing they're compatible but it's
+
+330
+00:20:59,320 --> 00:21:03,240
+a different thing in fact there's a lot of extra checks that you're going to not see if you do a
+
+331
+00:21:03,240 --> 00:21:10,960
+a help if you do the help one. So use help. Help is literally the bash help. And you can look up
+
+332
+00:21:10,960 --> 00:21:17,120
+any command using this, including double brackets. It'll tell you about the expression and it jumps
+
+333
+00:21:17,120 --> 00:21:22,360
+right to it. So you don't have to scroll through the like 600 pages of bash man page. All right.
+
+334
+00:21:22,360 --> 00:21:28,660
+So that's one thing. But here's something cool. So what happens if we get rid of our path
+
+335
+00:21:28,660 --> 00:21:35,420
+completely. What happens if we get rid of our path completely? What's going to happen? Well,
+
+336
+00:21:35,420 --> 00:21:39,160
+kind of a fun thing happens that I just discovered. This got me wanting to make this video.
+
+337
+00:21:39,160 --> 00:21:42,220
+And I actually made a script for this, and I'm going to show you in a bit.
+
+338
+00:21:42,220 --> 00:21:49,840
+So you can actually do this. You can say temp foo, right? And you're like, oh, what?
+
+339
+00:21:51,580 --> 00:22:00,040
+there's no such file or directory for ls hmm so you can actually identify every subshell in your
+
+340
+00:22:00,040 --> 00:22:05,160
+program by and we talked about subshells before and how they they can mess you up particularly
+
+341
+00:22:05,160 --> 00:22:10,160
+when you use them with cat never cat a pipe never cat anything and piped it into anything else
+
+342
+00:22:10,160 --> 00:22:14,280
+because it shadows variables it's very early subtle and i made a whole video on it but but
+
+343
+00:22:14,280 --> 00:22:19,100
+when you're doing this right when you're doing this when you're when you're doing this kind of
+
+344
+00:22:19,100 --> 00:22:24,280
+thing sometimes you just might want to say what kind of subshell dependencies do i have how
+
+345
+00:22:24,280 --> 00:22:30,460
+efficient is my program do i have 65 000 subshells because i'm using set octr and cut and all this
+
+346
+00:22:30,460 --> 00:22:33,700
+shit that i don't need because i could use them for bash parameter expansion as god intended
+
+347
+00:22:33,700 --> 00:22:40,020
+or or you know how much dependencies do i have well one of the cool little tricks you can do is
+
+348
+00:22:40,020 --> 00:22:45,960
+just set path to nothing and your program probably won't run but it won't run but but here's the
+
+349
+00:22:45,960 --> 00:22:53,880
+here's the thing. When it doesn't run, actually, cat and cut, they're both subshells. So watch,
+
+350
+00:22:53,880 --> 00:22:58,700
+if I do cat here, is it going to work? Let's see if it has a subshell. Nope, can't find cat,
+
+351
+00:22:58,700 --> 00:23:04,560
+doesn't exist, right? So I was able to, now, if you want to, if you want to get really,
+
+352
+00:23:04,560 --> 00:23:10,940
+really pedantic, and I don't know if I would even do this. Some people do, though. I've seen code
+
+353
+00:23:10,940 --> 00:23:18,000
+that does this. It's so security focused. It has hard coded paths to the places that stuff is
+
+354
+00:23:18,000 --> 00:23:22,760
+supposed to live. And that shell script is very specifically for a very specific systems. It has
+
+355
+00:23:22,760 --> 00:23:30,900
+fully qualified calls to any binary in the script. And that is kind of a third level of real intense
+
+356
+00:23:30,900 --> 00:23:38,900
+paranoia where you don't have a path at all. You know, you explicitly say you're going to go to
+
+357
+00:23:38,900 --> 00:23:46,040
+those things, right? And I myself, that's a little bit too much for me even, right? But that does get
+
+358
+00:23:46,040 --> 00:23:50,520
+by the empty path. And the other thing you can do with that too is it's like, well, where are my
+
+359
+00:23:50,520 --> 00:23:54,460
+dependencies? If you just go into your script, you're concerned about security, go to the top
+
+360
+00:23:54,460 --> 00:23:58,820
+of your script and export paths and make it blank. And if you can run the thing in a test-driven
+
+361
+00:23:58,820 --> 00:24:02,360
+environment on a container or something, it's not going to blow stuff up because your script is so
+
+362
+00:24:02,360 --> 00:24:08,400
+important. You can just do this and then you can incrementally come back and add user bin. You can
+
+363
+00:24:08,400 --> 00:24:13,700
+add user bin here. It can say, okay, now I can take cat. Now cat will work, right? It'll work
+
+364
+00:24:13,700 --> 00:24:19,020
+because it can find it. And you can slowly and quickly add those back. Now, the next stage of
+
+365
+00:24:19,020 --> 00:24:25,880
+this is, I wrote this in a script, in a Zet, which I think I have still up. Nope, no. So I wrote this
+
+366
+00:24:25,880 --> 00:24:32,000
+in a Zet post. So this is going to go in the description. And I'm just restating here the
+
+367
+00:24:32,000 --> 00:24:37,700
+stuff I've been doing. Set path to nothing to distinguish built-ins. And then I was like
+
+368
+00:24:37,700 --> 00:24:42,160
+thinking, you know what? You can actually put this little trick in a script. You can put it in a
+
+369
+00:24:42,160 --> 00:24:47,060
+script and call it no path. And you can, this is cheating. It says, Hey, I'm going to look up the
+
+370
+00:24:47,060 --> 00:24:51,440
+full path to the first argument, right? I'm going to look up the full path to the first argument,
+
+371
+00:24:51,440 --> 00:24:56,180
+and then I'm going to completely zero out the path. And then I'm going to run the program.
+
+372
+00:24:56,180 --> 00:25:03,900
+And exec says, replace my current environment. I, you know, I octal everything, all the environment
+
+373
+00:25:03,900 --> 00:25:07,860
+variables, everything. Replace my current environment running command with this command.
+
+374
+00:25:07,860 --> 00:25:11,660
+That's what exec does, and that's why you want to use exec a lot of time when you can. It's usually,
+
+375
+00:25:11,660 --> 00:25:16,600
+it's always the last thing your script will ever do, because it discards everything it was using
+
+376
+00:25:16,600 --> 00:25:21,560
+previously, all the memory, and replaces it with all of the same environment variables and hooks
+
+377
+00:25:21,560 --> 00:25:27,740
+and everything that came, including open file descriptors, which is really cool, with the new
+
+378
+00:25:27,740 --> 00:25:34,020
+thing. And so it opens a new thing, and it runs it. But this time, the child that is just exec
+
+379
+00:25:34,020 --> 00:25:39,180
+off doesn't have a path. So the cool thing about this is that when you try this out,
+
+380
+00:25:39,180 --> 00:25:44,360
+you can run it on ls and different things. And you can actually just, without modifying your
+
+381
+00:25:44,360 --> 00:25:49,820
+program at all, you can just kind of see what it depends on. You can see how many subshells it has.
+
+382
+00:25:49,820 --> 00:25:54,120
+And if you want to eliminate the subshells, you can take time to do that. So you can say,
+
+383
+00:25:54,200 --> 00:26:01,280
+and I actually wrote this, it's called no path, right? So I can say no path LS. Oops. Did I,
+
+384
+00:26:01,280 --> 00:26:05,220
+did I delete it already? I guess I did. I deleted it because I was going to write it together with
+
+385
+00:26:05,220 --> 00:26:10,900
+y'all. In fact, let's, let's do that. Let's just go write it. It's not that hard. So I'm going to,
+
+386
+00:26:10,900 --> 00:26:15,640
+I have a, I have a program called, I have a program called new X that makes a new command
+
+387
+00:26:15,640 --> 00:26:20,440
+in the place that I like to make commands. And I'm going to call it no path and it gets it all
+
+388
+00:26:20,440 --> 00:26:25,000
+set up for me. So the first thing is we're going to say, so the actual command, let's say this,
+
+389
+00:26:25,000 --> 00:26:31,440
+let's say cmd. So there's a cmd equals, you can use which, use command-v, whatever. And it looks
+
+390
+00:26:31,440 --> 00:26:37,520
+up $1. And there's really no reason to do anything else here because there's nothing they can really
+
+391
+00:26:37,520 --> 00:26:42,800
+do fancy if you want to put quotes fine. And then what? Then we're going to export path equals and
+
+392
+00:26:42,800 --> 00:26:48,460
+zero the path out. And then we're going to exec the command. And that's going to just run the
+
+393
+00:26:48,460 --> 00:26:55,880
+command uh truth be told um you know what if we were going to do this right let's oh let's make
+
+394
+00:26:55,880 --> 00:27:00,720
+sure to pass it all of the environment variable i forgot to do that into the one i just caught that
+
+395
+00:27:00,720 --> 00:27:06,040
+so you make that's how you pass all the arguments on to the next thing that that means all of the
+
+396
+00:27:06,040 --> 00:27:12,280
+arguments actually um that were sent to the original um instead of backtick yes you're right
+
+397
+00:27:12,280 --> 00:27:20,820
+it is a shell script so good point um so you're right you're absolutely right um and so let's do
+
+398
+00:27:20,820 --> 00:27:28,660
+exec command and then and then this is all the arguments that were passed um i think we're going
+
+399
+00:27:28,660 --> 00:27:33,120
+to need to shift that though now that i think about it this is new i didn't do this one because
+
+400
+00:27:33,120 --> 00:27:40,600
+the first argument is the uh is the the actual command so uh we need to get that off of there
+
+401
+00:27:40,600 --> 00:27:43,220
+and pass those, we've already got the command out there.
+
+402
+00:27:43,220 --> 00:27:45,740
+We adapted and made the command place come out again.
+
+403
+00:27:45,740 --> 00:27:50,020
+We could have done a nifty parameter expansion there,
+
+404
+00:27:50,020 --> 00:27:50,560
+but whatever.
+
+405
+00:27:50,560 --> 00:27:51,880
+So that should work.
+
+406
+00:27:51,880 --> 00:27:52,460
+Let's try that.
+
+407
+00:27:52,460 --> 00:27:54,880
+So if I've got that, now I should be able to do no path,
+
+408
+00:27:54,880 --> 00:27:57,760
+no path ls and run it just fine.
+
+409
+00:27:57,760 --> 00:28:01,280
+I should be able to no path dash l and do that just fine.
+
+410
+00:28:01,280 --> 00:28:03,980
+And again, you see that it's working just fine
+
+411
+00:28:03,980 --> 00:28:06,220
+because the ls command doesn't need
+
+412
+00:28:06,220 --> 00:28:08,640
+a path environment variables at all.
+
+413
+00:28:08,640 --> 00:28:13,520
+It's completely independent, right? Another thing you could do is you do no env. You can actually
+
+414
+00:28:13,520 --> 00:28:17,360
+eliminate all the env variables and see if it still works. That'd be cool.
+
+415
+00:28:17,360 --> 00:28:21,040
+If I try to do this with my ZettleCaster script, it will fail. Why?
+
+416
+00:28:21,040 --> 00:28:26,000
+Because I've got dependencies on things like sort and make directory and stuff like that.
+
+417
+00:28:26,000 --> 00:28:30,720
+So just by looking at all the ways that it fails, I can count how many subshell
+
+418
+00:28:30,720 --> 00:28:34,320
+dependencies I have and I can see where I can maybe make some efficiencies.
+
+419
+00:28:34,320 --> 00:28:38,560
+Could I rewrite sort as an internal function in bash and then get rid of that dependency?
+
+420
+00:28:38,640 --> 00:28:43,260
+can I make a directory from, from, uh, make directory is, that would be a hard one to replace
+
+421
+00:28:43,260 --> 00:28:49,480
+with bash only, but I'm sure it can be done. Uh, I don't know. So, but you may not even know. And
+
+422
+00:28:49,480 --> 00:28:53,160
+that's what I'm talking about. If you look at my set script, there's so much code in here. What
+
+423
+00:28:53,160 --> 00:28:59,240
+stuff in here is, is actual shell code and what stuff is a dependency. And by the way, if you're
+
+424
+00:28:59,240 --> 00:29:02,080
+using a lot of pipes in there, set oc and stuff, you're going to, every one of them is going to
+
+425
+00:29:02,080 --> 00:29:07,600
+blow up because it's, it's a, it's a different subshell. So the takeaway from this is if you
+
+426
+00:29:07,600 --> 00:29:12,040
+want to count your number of subshells and you want to be able to look start using like highly
+
+427
+00:29:12,040 --> 00:29:16,900
+secure shell scripts you need to be able to manipulate your path and you need to be able
+
+428
+00:29:16,900 --> 00:29:22,900
+to run some sort of script to test what your dependencies actually are and that's it my dog
+
+429
+00:29:22,900 --> 00:29:28,340
+wants to go out for a walk I think I can hear her barking so I'm gonna I'm gonna stop the stream I
+
+430
+00:29:28,340 --> 00:29:35,400
+will be back in uh five ten minutes or so and we will we'll we'll keep going with this but uh
+
+431
+00:29:35,400 --> 00:29:40,040
+youtube videos should be up um do all the things make sure you come hang out with us
+

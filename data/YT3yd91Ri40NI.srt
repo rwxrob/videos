@@ -1,0 +1,116 @@
+1
+00:00:00,000 --> 00:00:11,340
+So today, I went on Twitter, and I was looking for just stuff, and I found this New York
+
+2
+00:00:11,340 --> 00:00:12,780
+Times article on Coffee is Good for You.
+
+3
+00:00:12,780 --> 00:00:15,080
+I'm like, okay, I want to read that.
+
+4
+00:00:15,080 --> 00:00:18,020
+And I click on it, and I get the New York Times article.
+
+5
+00:00:18,020 --> 00:00:19,600
+Boom, blocked.
+
+6
+00:00:19,600 --> 00:00:21,660
+I cannot even use it.
+
+7
+00:00:21,660 --> 00:00:23,760
+And that's super annoying.
+
+8
+00:00:23,760 --> 00:00:28,880
+I mean, I didn't want to have that, so I wanted to at least read something about what
+
+9
+00:00:28,880 --> 00:00:29,220
+it was about.
+
+10
+00:00:29,300 --> 00:00:34,640
+super annoying. So I wonder if this URL here will work in links and so I copied
+
+11
+00:00:34,640 --> 00:00:40,880
+out this thing right here and you copy it like this and then you go to your
+
+12
+00:00:40,880 --> 00:00:47,480
+links browser which I covered in another video and do links space and then the
+
+13
+00:00:47,480 --> 00:00:55,040
+URL enter and I get 16 pages of New York Times article. Now it turns out I can't
+
+14
+00:00:55,040 --> 00:01:02,640
+read the whole article but i can read most of the article so here i am uh scrolling down is coffee
+
+15
+00:01:02,640 --> 00:01:08,400
+good for me blah blah blah does the coffee prepare blah blah blah blah i need to go read it i mean
+
+16
+00:01:08,400 --> 00:01:16,080
+this is usually more than i would ever read anyway so you know i'm fine and then uh what's the coffee
+
+17
+00:01:16,080 --> 00:01:20,400
+bean about blah blah so here's where here's what we see right when i try to continue they finally
+
+18
+00:01:20,400 --> 00:01:26,720
+actually do put a JavaScript barrier that keeps me from going to anything. I'm just pushing space
+
+19
+00:01:26,720 --> 00:01:31,360
+and there's the iframe and the iframe will block me. That won't let me go there at all. So,
+
+20
+00:01:31,360 --> 00:01:36,080
+uh, I don't even know if that's really a thing actually. That might just be a way of tracking you.
+
+21
+00:01:36,080 --> 00:01:46,800
+Um, so yeah, I mean that, wait, this is, uh, wait a second. Maybe it did work. Maybe it did work.
+
+22
+00:01:46,800 --> 00:01:56,100
+Nope, go to the home page, where does it say, go to more, let's see, advertisement, continue
+
+23
+00:01:56,100 --> 00:02:06,480
+reading the main story, go to home page, video opinion, option, oh, looks like they've blocked
+
+24
+00:02:06,480 --> 00:02:13,280
+me, but anyway, so I got most of the article for free, the contrast is so much better on
+
+25
+00:02:13,280 --> 00:02:19,100
+the eyes so you're a big dark and you don't like the light I don't like the
+
+26
+00:02:19,100 --> 00:02:24,600
+light either in fact I am I had dark mode on for a long time so that's just a
+
+27
+00:02:24,600 --> 00:02:28,240
+fun way to go back and if you want dark mode you can get dark reader by the way
+
+28
+00:02:28,240 --> 00:02:32,780
+and turn that on I'll turn it back on there you go that's much easier to read
+
+29
+00:02:32,780 --> 00:02:38,000
+and so yeah give it
+

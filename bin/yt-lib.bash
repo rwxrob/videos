@@ -77,19 +77,26 @@ ensure_access() {
 }
 
 # selected_ids: IDs we are allowed to process, newest first, plus include.txt.
+# Shorts (#shorts in the description or 60 seconds or less) are left out unless
+# YT_SHORTS_ONLY is set, which selects only them; yt-sync keeps those in shorts/.
 # Needs $manifest.
 # Only public videos by default (YT_PRIVACY="public,unlisted" to widen; private
 # is never processed); YT_MAX_MINUTES skips longer videos.
 selected_ids() {
   if [[ -n ${YT_ONLY_INCLUDE:-} ]]; then include_ids; return; fi
-  jq -r --arg p "${YT_PRIVACY:-public}" --argjson max "${YT_MAX_MINUTES:-0}" '
+  jq -r --arg shorts "${YT_SHORTS_ONLY:+1}" --arg p "${YT_PRIVACY:-public}" --argjson max "${YT_MAX_MINUTES:-0}" '
     def secs: capture("PT(?:(?<h>[0-9]+)H)?(?:(?<m>[0-9]+)M)?(?:(?<s>[0-9]+)S)?")
       | ((.h // "0" | tonumber) * 3600 + (.m // "0" | tonumber) * 60 + (.s // "0" | tonumber));
     ($p | split(",") | map(select(. != "private"))) as $ok
     | .[] | select(.live == "none" and (.privacy as $x | $ok | index($x))
+                   and (((.description | test("#shorts"; "i")) or (.duration | secs) <= 60) == ($shorts == "1"))
                    and ($max == 0 or (.duration | secs) <= $max * 60)) | .id' "$manifest" \
-    | cat - <(include_ids) \
-    | awk '!seen[$0]++'
+    | cat - <([[ -n ${YT_SHORTS_ONLY:-} ]] || include_ids) \
+    | awk '!seen[$0]++' \
+    | while IFS= read -r id; do
+        # a Short whose files already live in shorts/ is not processed again into data/
+        [[ -n ${YT_SHORTS_ONLY:-} || ! -f $_yt_lib_dir/../shorts/YT$id.md ]] && printf '%s\n' "$id"
+      done
 }
 
 _yt_lib_dir=$(CDPATH= cd -- "$(dirname "${BASH_SOURCE[0]}")" && pwd)

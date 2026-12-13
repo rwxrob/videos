@@ -1,0 +1,484 @@
+1
+00:00:00,000 --> 00:00:02,780
+This video here is understanding the history and purpose of Markdown.
+
+2
+00:00:02,780 --> 00:00:04,560
+Why would you even need Markdown?
+
+3
+00:00:04,560 --> 00:00:08,220
+And somebody, as somebody, Ronnie, very wisely said,
+
+4
+00:00:08,220 --> 00:00:11,880
+why not just stick to the thing that's the most common and the most popular?
+
+5
+00:00:11,880 --> 00:00:13,680
+That's exactly what we're going to do.
+
+6
+00:00:13,680 --> 00:00:19,500
+And it's very important that you understand that about this approach to learning Markdown,
+
+7
+00:00:19,500 --> 00:00:23,540
+because Markdown is one of these technologies that started out as a good idea
+
+8
+00:00:23,540 --> 00:00:27,760
+and then went freak in it, like expanded like crazy.
+
+9
+00:00:27,760 --> 00:00:34,160
+And there's so many fractions, factions, sorry, and splitted and forks and everything of the
+
+10
+00:00:34,160 --> 00:00:38,720
+language that for a beginner, they can get very confused, not to mention the fact that Markdown
+
+11
+00:00:38,720 --> 00:00:44,520
+isn't even taught anywhere. Raise your hand if you've been taught Markdown.
+
+12
+00:00:44,520 --> 00:00:49,960
+Raise your hand if you've been taught officially, you've been taught Markdown in any course
+
+13
+00:00:49,960 --> 00:00:56,680
+whatsoever. They do not cover it. They do not cover Markdown. It's one of these things that
+
+14
+00:00:56,680 --> 00:01:03,620
+you're expected to just pick up. And yet it's the critical way of writing in pretty much every
+
+15
+00:01:03,620 --> 00:01:09,460
+single technical role whatsoever. And let's talk about that for a second. Let's talk about how
+
+16
+00:01:09,460 --> 00:01:17,240
+Markdown has permeated the whole world. Okay. So Markdown at this current time, we'll talk about
+
+17
+00:01:17,240 --> 00:01:22,180
+the history, but at this current time, Markdown is used everywhere. If you're writing Slack messages,
+
+18
+00:01:22,780 --> 00:01:26,740
+you use Slack, right? When you want to put italics around something, you're using Markdown.
+
+19
+00:01:26,740 --> 00:01:31,820
+Unfortunately, WebEx and some of the other technologies decided not to use Markdown and
+
+20
+00:01:31,820 --> 00:01:39,340
+invent their own syntax or way of doing highlighting and stuff. So let's do a little
+
+21
+00:01:39,340 --> 00:01:44,780
+bit about the history of Markdown. In fact, let's go ahead and ask ChatGPT what ChatGPT says.
+
+22
+00:01:44,780 --> 00:01:47,440
+And so this is ChatGPT.
+
+23
+00:01:47,440 --> 00:01:50,100
+Let's do a clear here.
+
+24
+00:01:50,100 --> 00:01:54,680
+What is the history of Markdown?
+
+25
+00:01:54,680 --> 00:01:57,580
+Actually, let's use capital M, which is the official.
+
+26
+00:01:57,580 --> 00:01:58,900
+Oh, gosh.
+
+27
+00:01:58,900 --> 00:02:04,140
+Mark1, Markdown.
+
+28
+00:02:04,140 --> 00:02:07,560
+You took CS203 Markdown?
+
+29
+00:02:07,560 --> 00:02:10,120
+CS203.
+
+30
+00:02:10,120 --> 00:02:13,640
+And why are we not learning restructured tests, right?
+
+31
+00:02:14,280 --> 00:02:14,840
+All right.
+
+32
+00:02:14,840 --> 00:02:16,140
+These are all good questions.
+
+33
+00:02:16,140 --> 00:02:18,280
+Okay.
+
+34
+00:02:18,280 --> 00:02:20,560
+So let's see what ChatGPT says.
+
+35
+00:02:20,560 --> 00:02:21,280
+Let's see if it's right.
+
+36
+00:02:21,280 --> 00:02:24,300
+Markdown is a lightweight markup language
+
+37
+00:02:24,300 --> 00:02:25,580
+used for formatting plain text.
+
+38
+00:02:25,580 --> 00:02:26,240
+Okay.
+
+39
+00:02:26,240 --> 00:02:29,440
+By the way, what is a markup language?
+
+40
+00:02:29,440 --> 00:02:32,340
+A markup language is a language
+
+41
+00:02:32,340 --> 00:02:35,880
+that uses other symbols or words
+
+42
+00:02:35,880 --> 00:02:40,960
+to change the presentation of the language.
+
+43
+00:02:40,960 --> 00:02:43,440
+And some of you are really, really old.
+
+44
+00:02:43,500 --> 00:02:50,820
+if you want to date yourself here, if you go back to, uh, ancient times, uh, I'm going to say it
+
+45
+00:02:50,820 --> 00:02:56,640
+text mate. So when computers first came out, we, all we had was the terminal, right? And if you
+
+46
+00:02:56,640 --> 00:03:01,540
+wanted to emphasize something, you put stars around it, right? A little asterisk stars around
+
+47
+00:03:01,540 --> 00:03:06,900
+it. Uh, if you wanted to underline something, you put a little, you know, underline symbols around
+
+48
+00:03:06,900 --> 00:03:14,060
+it. Not SGML. Hell no. This is way before that was even invented. But, you know, we're processors
+
+49
+00:03:14,060 --> 00:03:20,300
+back in the day. We're perfect. It included, I'm really dating myself here, but at the time,
+
+50
+00:03:20,300 --> 00:03:26,100
+if you wanted that kind of thing before it even made it to your printer, you would, you know,
+
+51
+00:03:26,100 --> 00:03:29,960
+to have italics, you would do a thing to it. It wasn't, it wasn't, at the time, you couldn't even
+
+52
+00:03:29,960 --> 00:03:35,780
+use a mouse. I know that's how I'm really dating myself, right? But Markdown in many ways is that.
+
+53
+00:03:35,940 --> 00:03:42,180
+you go all the way back to marking up text so you mix text with something else back let me just show
+
+54
+00:03:42,180 --> 00:03:47,540
+you as you can see where this is actually the text of the skill stack website right now and this is
+
+55
+00:03:47,540 --> 00:03:51,860
+an example of what we mean by this so by putting we're going to go through all the syntax here but
+
+56
+00:03:51,860 --> 00:03:59,940
+by putting a hashtag here or formally an octothorp we can say that this thing here is a title and so
+
+57
+00:03:59,940 --> 00:04:07,820
+when we go to the website, we can go see the title. So here it is rendered. This is the same
+
+58
+00:04:07,820 --> 00:04:11,500
+document I'm working on right now. You can see it's been rendered as a title. And then you put
+
+59
+00:04:11,500 --> 00:04:16,440
+Octothorpe there. And you can see the first thing here. You can see these bullet points. And then
+
+60
+00:04:16,440 --> 00:04:22,060
+look, it's actually automatically numbering them. So this is an example of markdown. And it's also
+
+61
+00:04:22,060 --> 00:04:29,880
+an example of a markup language. A markup language is a language that is textual that allows
+
+62
+00:04:29,880 --> 00:04:35,560
+the use of other symbols to create special meaning what are what's up with all the ones over here we're
+
+63
+00:04:35,560 --> 00:04:40,920
+going to talk about that right that symbolizes the beginning of an ordered list and and not a
+
+64
+00:04:40,920 --> 00:04:47,000
+numbered list an ordered list so these brackets around this indicate that this is a a link and
+
+65
+00:04:47,000 --> 00:04:52,680
+this here is the url that would that'll be you know your web browser would use when you click
+
+66
+00:04:52,680 --> 00:04:58,520
+on it okay so this here this this that's what we mean by markup languages so let's continue to read
+
+67
+00:04:59,080 --> 00:05:08,280
+So Markdown, which is obviously a play on the term markup, was created by John Gruber and Aaron
+
+68
+00:05:08,280 --> 00:05:15,140
+Schwartz in 2004 with the goal of allowing people, oh, thank you for that, allowing people to write
+
+69
+00:05:15,140 --> 00:05:21,220
+using an easy to read and easy to write plain text format, optionally convert, optionally convert it
+
+70
+00:05:21,220 --> 00:05:27,240
+to structured valid XML, HTML, which we're going to learn. You're like, why aren't we learning HTML
+
+71
+00:05:27,240 --> 00:05:31,760
+first, because Markdown's easier, and we'll talk about this. John Gruber, a writer and tech blogger.
+
+72
+00:05:31,760 --> 00:05:40,940
+This is so important, my friends. Markdown was invented by a writer. HTML was invented by a
+
+73
+00:05:40,940 --> 00:05:52,420
+scientist, okay? And it becomes really obvious, right? Because, so Markdown was invented by John
+
+74
+00:05:52,420 --> 00:05:58,040
+Gruber who wanted basically a language to be as readable as possible, arguing that users should
+
+75
+00:05:58,040 --> 00:06:01,920
+be able to understand the language without the help of tags and other formatting features found
+
+76
+00:06:01,920 --> 00:06:08,180
+in more complex languages like HTML, which somebody mentioned. SGML was the original scientific,
+
+77
+00:06:08,180 --> 00:06:14,080
+very crazy language that only, you know, scientists with a certain degree could understand.
+
+78
+00:06:14,080 --> 00:06:20,520
+And to this day, HTML is still pretty hard to understand. Let me show you, just to inspect
+
+79
+00:06:20,520 --> 00:06:26,600
+element on your web page this is html my friends do you think the average person could come in here
+
+80
+00:06:26,600 --> 00:06:34,120
+and read this and understand it nope they cannot so what can they understand this this is what they
+
+81
+00:06:34,120 --> 00:06:38,920
+can understand and they can write even with a text-based editor okay so that was the purpose
+
+82
+00:06:38,920 --> 00:06:44,040
+behind john gruber and here's good old aaron schwartz the vinegar boost is dedicated in part
+
+83
+00:06:44,040 --> 00:06:48,680
+to aaron schwartz who at 15 has done many amazing things there's a whole video about him
+
+84
+00:06:49,240 --> 00:06:54,440
+john gruber coordinated with aaron schwartz a renowned computer programmer for co-founding
+
+85
+00:06:54,440 --> 00:07:00,280
+social media and reddit thank you for that follow um contributing to the development of rss his
+
+86
+00:07:00,280 --> 00:07:04,680
+activism is everything aaron was also involved with the gruber with john gruber in the creating
+
+87
+00:07:04,680 --> 00:07:11,800
+of these people the bottom line these writers wanted a way to write quickly and that could
+
+88
+00:07:11,800 --> 00:07:19,000
+easily be translated into a web page and they did not want to write html and this year this is the
+
+89
+00:07:19,000 --> 00:07:24,520
+first year we're going to learn markdown first before we learn html and then we're going to learn
+
+90
+00:07:24,520 --> 00:07:30,840
+html from the conversion of markdown into html which you'll then be able to see in fact markdown
+
+91
+00:07:30,840 --> 00:07:39,080
+is a really great way to get the idea of mixing markup you know using markup in a in a human
+
+92
+00:07:39,080 --> 00:07:45,320
+friendly way before you jump into the much more complicated world of html not many people do it
+
+93
+00:07:45,320 --> 00:07:50,200
+this way i'm glad we're doing it this way so markdown has been adopted by many platforms
+
+94
+00:07:50,200 --> 00:07:55,160
+as a text to html conversion tool it's used by writers and developers of websites like github
+
+95
+00:07:55,160 --> 00:08:03,480
+stack overflow reddit slack in fact oh damn party of three welcome okay so in fact the markdown
+
+96
+00:08:03,480 --> 00:08:07,160
+very i'm making a video right now so i'm just going to keep going in fact the markdown variant
+
+97
+00:08:07,160 --> 00:08:13,960
+used by github known as github flavored markdown introduced syntax for task lists tables as well as
+
+98
+00:08:13,960 --> 00:08:19,720
+many other features useful in software documentation. I regularly use these task lists
+
+99
+00:08:19,720 --> 00:08:26,000
+in my pull requests for GitHub. And as you can see, they're known for GitHub as GitHub Flavored
+
+100
+00:08:26,000 --> 00:08:31,480
+Markdown. We mentioned in the overview video that we will be getting into specifically GitHub
+
+101
+00:08:31,480 --> 00:08:38,220
+Flavored Markdown because it is the most useful. It is the most widely adopted, even though it is
+
+102
+00:08:38,220 --> 00:08:42,960
+an extension to the common mark standard, which we will get to. We're going to talk about all of
+
+103
+00:08:42,960 --> 00:08:47,700
+that very soon. Right now, we're just talking about the history. So the simplicity of Markdown
+
+104
+00:08:47,700 --> 00:08:52,760
+has contributed to its increasing popularity as many web writers and developers integrate into
+
+105
+00:08:52,760 --> 00:08:57,280
+the workflow. However, as usage has grown, so too have a number of Markdown flavors,
+
+106
+00:08:57,280 --> 00:09:01,980
+often leading to issues with consistency and compatibility. Despite this, Markdown remains
+
+107
+00:09:01,980 --> 00:09:08,900
+widely used and a well-loved tool. And I can attest to this. I have deployed lots and lots
+
+108
+00:09:08,900 --> 00:09:14,780
+documentation in my day, including our current enterprise. I deployed both of our enterprise
+
+109
+00:09:14,780 --> 00:09:22,380
+internal and external facing user documentation for the company, for the job. And I got accolades
+
+110
+00:09:22,380 --> 00:09:29,420
+from people at senior levels of management for promoting the use of a very easy to use
+
+111
+00:09:29,420 --> 00:09:37,780
+documentation platform at work. Documentation is at the core of any technical job. And knowing
+
+112
+00:09:37,780 --> 00:09:44,100
+markdown is a critical skill i would say for being able to do anything else uh from the beginning
+
+113
+00:09:44,100 --> 00:09:50,660
+from just even communicating um with emphasis um using tools like slack and and other other tools
+
+114
+00:09:50,660 --> 00:09:57,320
+and um uh what's what's the other one besides slack i can't remember um what's the one besides
+
+115
+00:09:57,320 --> 00:10:03,580
+slack discord discord does it too discord and slack both do the same thing um yeah and we'll
+
+116
+00:10:03,580 --> 00:10:09,460
+talk about there been other definitely other markup markdown Markov yeah funny
+
+117
+00:10:09,460 --> 00:10:14,820
+okay so so that's the history the history is mr. Gruber wanted to make
+
+118
+00:10:14,820 --> 00:10:18,020
+something that he could write really easily and a lot of times he was
+
+119
+00:10:18,020 --> 00:10:22,900
+converting an email into a website and you will notice that when we get into
+
+120
+00:10:22,900 --> 00:10:28,480
+markdown you'll see remnants of email old-school 1980s email inside of markdown
+
+121
+00:10:28,480 --> 00:10:32,040
+so that's what we'll do next
+

@@ -1,0 +1,324 @@
+1
+00:00:00,000 --> 00:00:03,500
+Ready to go. A couple questions here I want to answer really quick. So a question came up about
+
+2
+00:00:03,500 --> 00:00:08,740
+using Control-C. I've talked about this a lot before. It's actually one of the original sources
+
+3
+00:00:08,740 --> 00:00:16,000
+of drama between the Prime Engine and I. The Prime Engine is a huge fan of using Control-C
+
+4
+00:00:16,000 --> 00:00:22,460
+when doing VI to edit things. And I find that to be a disastrously bad idea. Here's why.
+
+5
+00:00:23,740 --> 00:00:31,860
+Uh, you see that I just typed, uh, control C. Yeah. Uh, okay. So the, look at that. It's
+
+6
+00:00:31,860 --> 00:00:37,700
+been mapped all over to different things. It's, it's, it's, it's just a really, really
+
+7
+00:00:37,700 --> 00:00:43,920
+bad idea. Okay. Depending on the terminal you're using and stuff like that. And so my
+
+8
+00:00:43,920 --> 00:00:52,660
+short answer is, um, uh, control C is used for escape sequences. In fact, it is specifically
+
+9
+00:00:52,660 --> 00:00:56,500
+is to send an interrupt. And if you don't know what I'm talking about, you kill that shell and
+
+10
+00:00:56,500 --> 00:01:05,200
+you'll see that to send a sig int to a program, uh, you do control C. Um, now the person that
+
+11
+00:01:05,200 --> 00:01:09,440
+say, so, I mean, really, this is like, well, what's the alternative to escape? Now, nobody
+
+12
+00:01:09,440 --> 00:01:13,120
+goes up there and hits escape. And if you're doing that, you, you haven't been around long
+
+13
+00:01:13,120 --> 00:01:18,220
+enough and you need to like look at an alternative, but it's not control C. Okay. So just please
+
+14
+00:01:18,220 --> 00:01:24,060
+promise me you at least consider not using control c uh control c will send an interrupt it'll cause
+
+15
+00:01:24,060 --> 00:01:29,100
+all kinds of problems it doesn't work on all versions of vi and vim uh it's just it's a
+
+16
+00:01:29,100 --> 00:01:35,900
+completely bad idea uh if you want to be good with vi every place that vi exists which i assume you
+
+17
+00:01:35,900 --> 00:01:42,940
+do uh if not fine use whatever uh a lot of people didn't know it was a thing thank god uh somebody
+
+18
+00:01:42,940 --> 00:01:46,540
+discovered this on accident so what are the alternatives using escape because escape is
+
+19
+00:01:46,540 --> 00:01:52,160
+like going to give you carpal tunnel on your pinky or something. So the most obvious alternative is
+
+20
+00:01:52,160 --> 00:01:58,480
+control left bracket. Control left bracket, which takes two pinkies. They don't have to stretch as
+
+21
+00:01:58,480 --> 00:02:04,200
+far. Control left bracket gives you everything you need. And there's actually, I learned on the
+
+22
+00:02:04,200 --> 00:02:08,420
+stream, there's actually Europeans who have a keyboard that makes it very hard to control
+
+23
+00:02:08,420 --> 00:02:13,640
+a bracket. And they'll actually use Americanized keyboards for control left bracket. And that
+
+24
+00:02:13,640 --> 00:02:20,000
+is that literally sends the exact equivalent of pressing the escape key, which unnecessarily has
+
+25
+00:02:20,000 --> 00:02:24,400
+been banished up into the far left. And on a Mac for years, it wasn't even, or at least a year,
+
+26
+00:02:24,400 --> 00:02:30,060
+it wasn't even on the keyboard anymore. And that's really sad considering that the escape key,
+
+27
+00:02:30,060 --> 00:02:37,920
+and this is another option, used to be where the caps lock key is. So unless you're a lawyer,
+
+28
+00:02:37,920 --> 00:02:42,780
+an accountant, or an angry Trump supporter on Twitter, you don't need caps lock.
+
+29
+00:02:43,640 --> 00:02:50,160
+you just don't need it so remap caps lock preferably in your hardware there are keyboards
+
+30
+00:02:50,160 --> 00:02:54,860
+now that you can get that will let you do a little thing you have software firmware everything so
+
+31
+00:02:54,860 --> 00:03:01,000
+modern keyboards are really cool and they will let you remap uh your caps lock in any place that you
+
+32
+00:03:01,000 --> 00:03:05,400
+use that keyboard uh to be escaped that is the same thing your pinky would normally do so if
+
+33
+00:03:05,400 --> 00:03:09,000
+you're already used to escape your pinky just doesn't have to travel as far it's already right
+
+34
+00:03:09,000 --> 00:03:12,860
+there on it and then you know you got that great option and that can you can build it into your
+
+35
+00:03:12,860 --> 00:03:16,040
+muscle memory. Just make sure you have that keyboard with you everywhere, which is more of
+
+36
+00:03:16,040 --> 00:03:19,820
+an option these days. There was a time when I wouldn't recommend doing anything, any kind of
+
+37
+00:03:19,820 --> 00:03:24,400
+remapping. People remap, for example, JK really quickly on Vim, which only works in Vim and
+
+38
+00:03:24,400 --> 00:03:28,980
+creates horrible muscle memory that doesn't work anywhere else, but your very customized version of
+
+39
+00:03:28,980 --> 00:03:33,620
+Vim. And that defeats the whole purpose of Vim, at least the purpose to me, which is to be good
+
+40
+00:03:33,620 --> 00:03:38,960
+anywhere that there's VI. And it's also, you know, I mean, my main argument against NeoVim,
+
+41
+00:03:39,320 --> 00:03:43,080
+I'm not against the, if you want to use even fine, just make sure that you can still use
+
+42
+00:03:43,080 --> 00:03:48,160
+what you burn into your fingers, muscle memory, when you get on a system that doesn't have Neo
+
+43
+00:03:48,160 --> 00:03:52,720
+of M like VI, that is my main contention. People say, I'm a Neo of M hater. I'm really not.
+
+44
+00:03:52,720 --> 00:03:58,220
+I'm just the people that use Neo of M haven't considered all the needs of the people who have,
+
+45
+00:03:58,220 --> 00:04:01,420
+you know, more than one computer who have to be on all the time. And in the containerized world
+
+46
+00:04:01,420 --> 00:04:04,860
+today, you know, you're constantly going to be doing that. You're going to, they're going to
+
+47
+00:04:04,860 --> 00:04:10,140
+install NeoVim on your, you know, Octeta container in Kubernetes, like what we did yesterday,
+
+48
+00:04:10,140 --> 00:04:15,340
+you're going to do sudo apt install Vim, right? Or Vim, whatever. Uh, you know, so it's good to
+
+49
+00:04:15,340 --> 00:04:18,980
+get, I think you should progressively get good in the first letter you should learn is Vim. Even if
+
+50
+00:04:18,980 --> 00:04:24,380
+you decide to use Emacs or NeoVim or all of those other things later, those are the ways to go to
+
+51
+00:04:24,380 --> 00:04:30,560
+do all that thing. So, so that is the answer to that question. Don't use control C. Uh, you don't
+
+52
+00:04:30,560 --> 00:04:34,740
+have to give people shit for it. If they use it, I've stopped doing that. I used to go, oh my God,
+
+53
+00:04:34,740 --> 00:04:40,620
+that's so unprofessional. And I still consider it very unprofessional. Uh, when I, at one point,
+
+54
+00:04:40,620 --> 00:04:44,700
+I think I even said, God, I would, you can get fired for using control C. I mean, you can get
+
+55
+00:04:44,700 --> 00:04:49,100
+fired for using control C because, oh no, I use control C for everything. And I automatically
+
+56
+00:04:49,100 --> 00:04:52,800
+interrupted a core process while I was in the middle of it because I use control C instead of
+
+57
+00:04:52,800 --> 00:04:59,140
+escape. Bad idea, right? Also not, uh, also the same reason to not use nano. Nano teaches you very
+
+58
+00:04:59,140 --> 00:05:03,400
+bad habits. It teaches you to use control for everything, control this, control that, control
+
+59
+00:05:03,400 --> 00:05:08,080
+that to get out to save to do everything and and so you get out there i've seen i've seen beginners
+
+60
+00:05:08,080 --> 00:05:13,700
+do this i've seen beginners go out and try to edit something and they're like they get stuck
+
+61
+00:05:13,700 --> 00:05:17,640
+they get stuck in an infinite loop or something like that and then they end up totally freezing
+
+62
+00:05:17,640 --> 00:05:21,940
+their terminal and everything because they they experiment around and they do control s or control
+
+63
+00:05:21,940 --> 00:05:25,980
+q which we you know know is a horrible thing i'll let you go figure out what that does on your own
+
+64
+00:05:25,980 --> 00:05:30,780
+that's usually when people get stuck in vi that's usually because they did control s and they've
+
+65
+00:05:30,780 --> 00:05:34,020
+totally frozen their terminal and they they've suspended the terminal they have no idea how to
+
+66
+00:05:34,020 --> 00:05:37,520
+get out of it they can't even type anymore and so they turn their computer off that that's where
+
+67
+00:05:37,520 --> 00:05:42,740
+that joke comes from because and by the way that is made worse by nano because nano gets you the
+
+68
+00:05:42,740 --> 00:05:48,920
+habit of doing that uh yeah control control s is it's not it is is control s is suspend actually
+
+69
+00:05:48,920 --> 00:05:57,820
+pretty sure right watch me do it now yeah no control uh i can't remember is it z it might be
+
+70
+00:05:57,820 --> 00:06:04,820
+z it's c yeah and then it's control q to get it back it's z it's control z control s is your
+
+71
+00:06:04,820 --> 00:06:10,180
+interrupt yeah i would never remap that that's a horrible idea i can't overstress how bad that
+
+72
+00:06:10,180 --> 00:06:14,980
+idea is if you want to do it that's fine you're a free agent you can do whatever you want the best
+
+73
+00:06:14,980 --> 00:06:19,240
+thing to do is to remap caps lock in my opinion or to use control up bracket which takes no
+
+74
+00:06:19,240 --> 00:06:25,920
+modification whatsoever uh but if you're you know a european who has to do crazy gymnastics to even
+
+75
+00:06:25,920 --> 00:06:30,100
+hit control F bracket, which, you know, is a thing, then you might want to just do the whole
+
+76
+00:06:30,100 --> 00:06:34,740
+thing or, you know, find what works for you and your specific case. Maybe you don't care.
+
+77
+00:06:34,740 --> 00:06:38,020
+You're just on the same computer all the time, in which case you might want to think about Emacs
+
+78
+00:06:38,020 --> 00:06:42,860
+or something like that. But, you know, you know, make your own decision, but, but just do not use
+
+79
+00:06:42,860 --> 00:06:49,460
+control C because it's dangerous. I mean, it's, it's downright dangerous to use it. So that's my
+
+80
+00:06:49,460 --> 00:06:52,680
+piece there. I'm going to get, I'm going to get crap for this in the comments, but leave your
+
+81
+00:06:52,680 --> 00:06:55,560
+comment yeah trash comment below uh that's fine
+

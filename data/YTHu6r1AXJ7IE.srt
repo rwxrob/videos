@@ -1,0 +1,1136 @@
+1
+00:00:00,000 --> 00:00:12,560
+ Um, so every time, every time somebody recommended pack publishing for some books about kernel development and discord channel, and which is cool.
+
+2
+00:00:13,400 --> 00:00:18,680
+ So it says currently watching a couple months, Rob mentioned one of the best ways to learn C would be to write your own Linux kernel modules.
+
+3
+00:00:19,040 --> 00:00:20,040
+ I still stand by that.
+
+4
+00:00:20,120 --> 00:00:29,600
+ Um, I wrote a whole world kernel module like in 96, I want to say I felt so proud.
+
+5
+00:00:30,000 --> 00:00:31,840
+ Uh, I could never do it again.
+
+6
+00:00:31,840 --> 00:00:32,880
+ I have to study.
+
+7
+00:00:33,440 --> 00:00:38,000
+ So I looked around on Amazon recently because so there it looks like a Senate was looking for resources here.
+
+8
+00:00:38,880 --> 00:00:42,960
+ And Linux kernel programming accounts to the guy that wanted kernels writing kernel modules.
+
+9
+00:00:42,960 --> 00:00:46,320
+ I have a number of really big still on it because I keep saying to myself, I'm going to do it someday.
+
+10
+00:00:47,200 --> 00:00:51,840
+ Uh, kernel internals writing kernel modules, kernel synchronization might be a good book on the topic.
+
+11
+00:00:52,480 --> 00:00:56,160
+ If you really hate yourself, there's even another book part two, Linux kernel programming part two.
+
+12
+00:00:56,800 --> 00:00:59,080
+ Uh, character device drivers and kernel synchronization.
+
+13
+00:00:59,080 --> 00:01:04,280
+ I mean, this stuff is, is deep and fun and awesome and I really love it.
+
+14
+00:01:04,360 --> 00:01:09,920
+ Uh, and then I saw this packed publishing all the code for the book can be found here.
+
+15
+00:01:10,600 --> 00:01:14,560
+ Now, I need to give a video about this without it being an endorsement.
+
+16
+00:01:14,560 --> 00:01:16,240
+ So I had to tell you a story.
+
+17
+00:01:16,440 --> 00:01:16,740
+ Okay.
+
+18
+00:01:16,740 --> 00:01:24,880
+ So once upon a time, I mean, I've been writing a lot of in different forms through the last 20 something years.
+
+19
+00:01:25,400 --> 00:01:34,480
+ Uh, and one day, uh, I was writing a blog, you know, regular writing, but I was just saying this was 2014 is after I started skill stack.
+
+20
+00:01:35,000 --> 00:01:38,960
+ I took some retirement money out and started my own mentor community, private mentor community.
+
+21
+00:01:38,960 --> 00:01:41,840
+ Um, and it started writing a lot.
+
+22
+00:01:41,840 --> 00:01:42,800
+ I started writing blogs.
+
+23
+00:01:42,800 --> 00:01:44,920
+ Um, it was this is pre-medium even.
+
+24
+00:01:44,920 --> 00:01:46,360
+ This was back when I was writing a Jekyll blog.
+
+25
+00:01:46,360 --> 00:01:48,600
+ I had discovered Jekyll and get a pretty fun way to do it.
+
+26
+00:01:49,000 --> 00:01:54,720
+ Anyway, so, uh, and I had, you know, taught summer camps and stuff like that for game programming at,
+
+27
+00:01:54,720 --> 00:01:56,480
+ at, um, at, at, uh, community college and et cetera.
+
+28
+00:01:57,120 --> 00:02:07,320
+ And, and, um, all of a sudden somebody from pack publishing, uh, contacts me on, I remember if it was an email or a LinkedIn, but they, they contacted me.
+
+29
+00:02:08,000 --> 00:02:14,880
+ And they said, we've read your blog and your writing and we really, really, really want you to write a book for us.
+
+30
+00:02:15,360 --> 00:02:16,720
+ And I was like, well, what's the book?
+
+31
+00:02:16,720 --> 00:02:17,800
+ And I said, that doesn't matter.
+
+32
+00:02:17,800 --> 00:02:18,800
+ What book do you want to write?
+
+33
+00:02:20,920 --> 00:02:27,360
+ And I was like, what? And, and immediately all kinds of alarm bells went off.
+
+34
+00:02:27,360 --> 00:02:33,560
+ And I was like, and actually at the time I had some packed publishing books, right?
+
+35
+00:02:34,080 --> 00:02:38,520
+ Uh, the one book that I had was, it was Game Maker Language, actually.
+
+36
+00:02:38,520 --> 00:02:43,960
+ I remember right, uh, which was, if you don't know game development, Game Maker is really great to get, get started.
+
+37
+00:02:44,320 --> 00:02:46,280
+ Even though it's a proprietary language, I don't use anymore.
+
+38
+00:02:46,280 --> 00:02:52,640
+ I'd rather use, you know, something like, Oh God, I don't know, anything else, uh, phaser or three or something.
+
+39
+00:02:53,240 --> 00:02:56,840
+ Anyway, so I'm reading through the book and I'm like, okay, this is good.
+
+40
+00:02:56,840 --> 00:03:02,080
+ And then I, but, and I, I don't remember what I did.
+
+41
+00:03:02,080 --> 00:03:02,840
+ I don't remember what it is.
+
+42
+00:03:02,840 --> 00:03:04,000
+ A horrible story because I can't remember.
+
+43
+00:03:04,680 --> 00:03:08,720
+ But, but the bottom line is then I started looking at packed publishing in general.
+
+44
+00:03:08,720 --> 00:03:10,560
+ I was like, what's going on with this company?
+
+45
+00:03:11,200 --> 00:03:23,600
+ And I quickly became obvious, uh, and every year since then, this has been confirmed that packed publishing has a very specific business model.
+
+46
+00:03:24,120 --> 00:03:37,200
+ Their model is, uh, flatter as many techies with basic writing skills as we can.
+
+47
+00:03:40,400 --> 00:03:55,520
+ Get them to write books as fast as possible, uh, beat other edited, uh, publications to print.
+
+48
+00:03:56,360 --> 00:03:58,720
+ This is their business model.
+
+49
+00:03:58,720 --> 00:04:04,280
+ I am a hundred percent convinced at this point that this is packed publishing's business model.
+
+50
+00:04:05,080 --> 00:04:10,520
+ They are the fraudsters of the publishing world who will rush.
+
+51
+00:04:10,600 --> 00:04:14,480
+ First of all, they are constantly spamming people on LinkedIn.
+
+52
+00:04:14,480 --> 00:04:23,960
+ I, when I, I should have shared this story with, uh, some other people and they had shared with me, uh, I wish I could remember the name of the person on LinkedIn.
+
+53
+00:04:23,960 --> 00:04:34,200
+ And this is before I drop Lincoln and, um, I'm thinking here, but they had been approached and they had been approached to do the same thing.
+
+54
+00:04:34,200 --> 00:04:35,320
+ And they're like, yeah, it's kind of weird.
+
+55
+00:04:35,320 --> 00:04:36,840
+ They just said they wanted me to write a book.
+
+56
+00:04:37,520 --> 00:04:57,320
+ So they're kind of like this sleazy, uh, uh, kind, kind of like the sleazy recruiters, uh, from LinkedIn, uh, but for authors.
+
+57
+00:04:58,080 --> 00:05:02,520
+ So, so, you know, they, they, they, they spam everybody.
+
+58
+00:05:02,520 --> 00:05:05,440
+ They, they say, Hey, we got this great job for you.
+
+59
+00:05:05,440 --> 00:05:07,080
+ It doesn't have anything to do with your resume.
+
+60
+00:05:07,080 --> 00:05:07,960
+ You know what I'm talking about?
+
+61
+00:05:07,960 --> 00:05:09,080
+ That's why I'm off LinkedIn.
+
+62
+00:05:09,840 --> 00:05:12,400
+ And there's great recruiters out there.
+
+63
+00:05:12,400 --> 00:05:15,440
+ Believe me, I don't want to disparage the whole recruiting community.
+
+64
+00:05:15,440 --> 00:05:17,760
+ There's the one that's helped me get my job currently.
+
+65
+00:05:17,760 --> 00:05:22,560
+ I love him and I wouldn't happily send anybody to him, but, but it's hard.
+
+66
+00:05:22,560 --> 00:05:27,960
+ And so there's like a lot of sleazy recruiters out there and there's a lot of sleazy, uh, publishers out there.
+
+67
+00:05:27,960 --> 00:05:30,000
+ And packed is probably the sleaziest.
+
+68
+00:05:30,280 --> 00:05:34,240
+ Now, does that mean that there's all the material that's from Slack is bad?
+
+69
+00:05:34,240 --> 00:05:34,720
+ No.
+
+70
+00:05:35,080 --> 00:05:40,720
+ In fact, uh, you know, occasionally, occasionally something good comes from Slack.
+
+71
+00:05:41,520 --> 00:05:43,800
+ Uh, and it's usually because they got lucky.
+
+72
+00:05:46,080 --> 00:05:47,440
+ Oh, hey, yeah, we got it.
+
+73
+00:05:47,440 --> 00:05:56,320
+ We got, uh, we got some good publisher, uh, uh, from an author, not packed.
+
+74
+00:05:56,320 --> 00:05:57,560
+ And so it's not packed.
+
+75
+00:05:57,560 --> 00:05:58,640
+ They don't get the credit for it.
+
+76
+00:05:59,160 --> 00:06:05,280
+ Uh, but so I'm just telling you right now when you're going to reach for a book.
+
+77
+00:06:05,280 --> 00:06:07,520
+ And so, you know, prefer other publishers.
+
+78
+00:06:07,520 --> 00:06:07,880
+ Okay.
+
+79
+00:06:07,880 --> 00:06:11,040
+ So there are many other more reputable publishers.
+
+80
+00:06:11,040 --> 00:06:25,840
+ Even though O'Reilly has really gone downhill, in my opinion, O'Reilly has gone crazy, crazy downhill since the, since when I started in the 90s, they don't have nearly the level of editing, uh, focus that they used to have before.
+
+81
+00:06:26,280 --> 00:06:34,080
+ Um, and, and I think that they're probably getting, you know, pulled into the mud by these other publishers or beating everybody to market by doing stuff really quickly.
+
+82
+00:06:34,360 --> 00:06:37,800
+ And they're still fighting in a game where, you know, there's a lot of open content now, right?
+
+83
+00:06:38,080 --> 00:06:49,920
+ So prefer, uh, more established publishers, uh, the more established publishers who actually, uh, edit books, uh, have editors.
+
+84
+00:06:50,920 --> 00:07:14,120
+ So one of the things that I noticed was packed, um, and, uh, uh, beat other, uh, yeah, uh, let's see, skip the editing process entirely, uh, skip the, uh, time wasting, uh, editors in the process.
+
+85
+00:07:14,160 --> 00:07:20,160
+ I mean, the, you, if you've read a packed book, you know, I mean, some of the books that I've read from packed have like,
+
+86
+00:07:20,920 --> 00:07:26,560
+ they're just ripe with, like, spelling errors and technical inaccuracies.
+
+87
+00:07:26,560 --> 00:07:30,280
+ Nobody even did minimal vetting of the content at all.
+
+88
+00:07:30,600 --> 00:07:33,720
+ There's nothing, uh, they're not just bigger books.
+
+89
+00:07:33,720 --> 00:07:36,640
+ Hell no, no, they're not, they're not there.
+
+90
+00:07:36,640 --> 00:07:39,720
+ They have, they packed those stuff on every topic.
+
+91
+00:07:40,320 --> 00:07:47,240
+ They write stuff on every possible topic and you can find stuff from a very edgy sort of new thing and then stuff from others and stuff.
+
+92
+00:07:47,560 --> 00:08:01,360
+ So there's other more established publishers, um, so like, like who and I'm going to say, so I've never, I've never, you know, I don't want to even put it.
+
+93
+00:08:01,360 --> 00:08:08,840
+ But usually Addison Wesley, uh, and Riley, um, what's the other one?
+
+94
+00:08:08,880 --> 00:08:18,480
+ Uh, I've actually had no starch press has been, no starch press has been pretty good, uh, from what I've encountered so far.
+
+95
+00:08:19,080 --> 00:08:21,840
+ Um, easy, 100 page reads.
+
+96
+00:08:22,160 --> 00:08:27,120
+ Yeah, but that's, but that's, that's, that's, yeah, it's not everything packed has lots of different stuff.
+
+97
+00:08:27,680 --> 00:08:35,320
+ So, um, the problem with books from like Addison Wesley, Addison Wesley's like, this is like the really, really, really formal books.
+
+98
+00:08:35,320 --> 00:08:38,360
+ They don't take on a book unless it's going to maybe become a textbook or something.
+
+99
+00:08:38,840 --> 00:08:47,320
+ Now, the bad part about that is that you go into it thinking it's going to be a higher quality and then you end up getting somebody like Alan Donovan or somebody writing a book that absolutely sucks.
+
+100
+00:08:47,320 --> 00:08:48,880
+ They have no business writing a book at all.
+
+101
+00:08:49,240 --> 00:08:55,120
+ Like, so the first goling book, uh, that was written as post by Addison Wesley is a disaster.
+
+102
+00:08:55,120 --> 00:08:56,240
+ It's horrible.
+
+103
+00:08:56,480 --> 00:08:56,960
+ It's got it.
+
+104
+00:08:56,960 --> 00:08:57,240
+ What's that?
+
+105
+00:08:57,240 --> 00:09:02,240
+ And I'm actually, I'm going to have somebody throw the book at me after I had some of my beginners learning from it.
+
+106
+00:09:02,280 --> 00:09:06,400
+ Um, people who know are not often the best people to write a book.
+
+107
+00:09:06,880 --> 00:09:10,800
+ And so, you know, it doesn't matter if it had, you know, some big name on it.
+
+108
+00:09:10,800 --> 00:09:13,840
+ It's usually the big name needs to have somebody who knows how to write, help them write the book.
+
+109
+00:09:14,360 --> 00:09:18,320
+ It's disastrously bad that whatever that book is from Addison Wesley, the go book.
+
+110
+00:09:18,880 --> 00:09:21,440
+ Uh, so, so, so that's what's up.
+
+111
+00:09:21,920 --> 00:09:26,440
+ So, uh, I would say go, go elsewhere and look for books.
+
+112
+00:09:26,920 --> 00:09:28,800
+ Um, and that's all I have to say about that.
+
+113
+00:09:28,800 --> 00:09:30,080
+ Be very, very careful with pack.
+
+114
+00:09:30,440 --> 00:09:35,880
+ Uh, I, I am so glad that I didn't buy into their flattery and start writing a book for them.
+
+115
+00:09:36,240 --> 00:09:39,800
+ Uh, I feel bad because I've actually seen people who seem like decent
+
+116
+00:09:39,800 --> 00:09:43,240
+ technologists and I see them with, with pack publishing books to their name.
+
+117
+00:09:43,240 --> 00:09:48,360
+ And I, I kind of cringe because I'm like, Oh, dude, why would you do that?
+
+118
+00:09:48,360 --> 00:09:53,440
+ And then they, because they just want to say that they wrote a book, you know, and I, I have a problem with books in general.
+
+119
+00:09:53,440 --> 00:09:57,520
+ So just know that, uh, I have a problem with books in general.
+
+120
+00:09:57,520 --> 00:10:01,880
+ I, I think Jen, it's, it's kind of a, it's kind of a dilemma, right?
+
+121
+00:10:01,880 --> 00:10:03,560
+ Because books get out of date.
+
+122
+00:10:05,040 --> 00:10:10,000
+ Um, you know, it depends on the book, but books get out of date fast.
+
+123
+00:10:10,920 --> 00:10:17,160
+ Uh, but, but they do have, but they do have like a single voice.
+
+124
+00:10:17,160 --> 00:10:19,120
+ They're not, they're not the same problem as wikis and stuff.
+
+125
+00:10:19,120 --> 00:10:27,320
+ So, so I, I think that there's something else that we need to, to focus on out there that, um, and, and, you know, the knowledge
+
+126
+00:10:27,320 --> 00:10:30,880
+ exchange grid that I've been trying to get time to work on is, is related to that.
+
+127
+00:10:31,360 --> 00:10:39,400
+ Uh, it would be everybody would be publishing sort of in pseudo book form all the time and their content would expire over time as, as they said.
+
+128
+00:10:39,400 --> 00:10:43,440
+ And then, and then you could, everybody could just subscribe to each other and you could weed out.
+
+129
+00:10:43,760 --> 00:10:49,400
+ Uh, you could remove the middleman from publishers and you could remove the, you could, you could go to the authors directly.
+
+130
+00:10:49,400 --> 00:10:54,000
+ And if you wanted to sponsor them, you could, it would be more of an open, an open content approach as opposed.
+
+131
+00:10:54,000 --> 00:10:56,920
+ But some people like to have a book in their hand and that's fine too.
+
+132
+00:10:56,920 --> 00:11:02,720
+ Uh, things like no starch press and, uh, give book, I have a hard time saying it because they hate their platform.
+
+133
+00:11:03,080 --> 00:11:09,520
+ Uh, our ways of publishing books that are, that are, that are, you know, that are a way, a way to do this.
+
+134
+00:11:09,520 --> 00:11:12,360
+ But just, just be really, really careful with pack publishing.
+
+135
+00:11:12,760 --> 00:11:19,360
+ Uh, it's big to if you're thinking about writing for them because I've, I've heard crazy bad things about them.
+
+136
+00:11:19,720 --> 00:11:22,320
+ Uh, you might get good content out of them.
+
+137
+00:11:22,320 --> 00:11:30,240
+ And, and by the way, other books have problems too. Uh, going action is full of errors, like really substantially wrong go errors.
+
+138
+00:11:30,680 --> 00:11:35,920
+ Uh, I can't recommend it to anybody and, uh, not to mention grammar and spelling mistakes.
+
+139
+00:11:35,920 --> 00:11:39,640
+ It's like nobody even edited the thing and it definitely wasn't vetted by somebody who knew go.
+
+140
+00:11:40,160 --> 00:11:43,000
+ So I can't recommend going action at all to anybody.
+
+141
+00:11:43,000 --> 00:11:46,240
+ And that, that was, I don't even remember the publisher, it wasn't packed.
+
+142
+00:11:46,640 --> 00:11:48,080
+ So it happens everywhere.
+
+143
+00:11:48,240 --> 00:11:51,440
+ Um, uh, are you published on LinkedIn?
+
+144
+00:11:52,720 --> 00:11:53,920
+ And you agree with what I'm saying?
+
+145
+00:11:54,240 --> 00:11:54,720
+ Okay.
+
+146
+00:11:54,960 --> 00:12:01,240
+ So somebody who is actually a publisher or who's got an authorship, it would be great to have Q macro sign into this.
+
+147
+00:12:01,240 --> 00:12:05,000
+ He's, he's been, he's, he's a writer for SAP and he's done a lot of educational material.
+
+148
+00:12:05,520 --> 00:12:07,000
+ So I have, I'm not published.
+
+149
+00:12:07,000 --> 00:12:08,200
+ I don't have any, I never will be.
+
+150
+00:12:08,200 --> 00:12:09,720
+ I don't see, I don't plan to do that.
+
+151
+00:12:09,920 --> 00:12:15,040
+ If, if I were to write a book, it wouldn't, it would be a book that, that would like have weight and stay around for a while.
+
+152
+00:12:15,040 --> 00:12:18,400
+ Like lessons learned or something like that, not particularly not a tech book.
+
+153
+00:12:18,400 --> 00:12:20,280
+ I think tech books are a waste of paper.
+
+154
+00:12:22,320 --> 00:12:24,120
+ Because I mean, I love tech books.
+
+155
+00:12:24,120 --> 00:12:29,680
+ Don't get me wrong, I have tons of them, but, but I just, you know, sometimes it's easier to flip through the book.
+
+156
+00:12:29,680 --> 00:12:31,960
+ It's six in your brain, better for me, everything, all of that.
+
+157
+00:12:31,960 --> 00:12:37,200
+ I agree with, you know, the kind of, but if it's still, it's still, it's just, it's just not, you know, like,
+
+158
+00:12:38,280 --> 00:12:40,480
+ Cooper, can you imagine buying a Kubernetes book today?
+
+159
+00:12:41,440 --> 00:12:47,520
+ It would be like this big and it would have like nothing relevant in it because it would be immediately out of date within three months.
+
+160
+00:12:48,200 --> 00:12:50,880
+ Uh, you're also published at the Riley MSFT and a couple of others.
+
+161
+00:12:50,880 --> 00:12:55,000
+ Editors are super important. Yeah, I'm, I'm, I'm, thank you so much for chiming in Dimmer.
+
+162
+00:12:55,280 --> 00:12:59,440
+ So we have, we actually have a published author in our chat right now while I'm, while I'm doing this little video.
+
+163
+00:12:59,880 --> 00:13:02,960
+ And they are confirming this as well and that they would know more than me.
+
+164
+00:13:03,040 --> 00:13:05,720
+ And, uh, I, there's many, many people that have been published.
+
+165
+00:13:05,720 --> 00:13:10,240
+ I've had people, uh, if I were going to publish, I would do no starch or Riley myself.
+
+166
+00:13:10,760 --> 00:13:13,680
+ Um, and I, I don't know what the book would be.
+
+167
+00:13:13,680 --> 00:13:15,880
+ People would suggest that I should use the beginner boost content for that.
+
+168
+00:13:15,880 --> 00:13:20,840
+ But I, that's, that's not the form for that kind of, I think technical content should be managed like software.
+
+169
+00:13:21,040 --> 00:13:28,200
+ It should be, it should be managed in a versioned way that's not, you know, committed to print, uh, permanently, uh, in a publisher way.
+
+170
+00:13:28,200 --> 00:13:43,760
+ If you want to, a version of it at that point of in time, great, but versions and technical content change so much that, uh, I would never be pursuing a book publisher and anything that wasn't like, I mean, you know, like data structures and algorithms and see that's a very solid thing.
+
+171
+00:13:43,760 --> 00:13:44,600
+ It's not going to change.
+
+172
+00:13:44,600 --> 00:13:46,200
+ So that's a good book, right?
+
+173
+00:13:46,600 --> 00:13:53,960
+ Um, but yeah, and Funkman says here, uh, along with all the literature for the going team, there is no need for a book.
+
+174
+00:13:53,960 --> 00:13:57,280
+ Hell even go out of their way to build tools to teach stuff, code walks.
+
+175
+00:13:57,280 --> 00:13:57,760
+ Yes.
+
+176
+00:13:58,440 --> 00:13:59,440
+ Uh, and I agree with that.
+
+177
+00:13:59,560 --> 00:14:00,200
+ I agree with that.
+
+178
+00:14:00,200 --> 00:14:01,960
+ Uh, from eight is that a beginner's guide.
+
+179
+00:14:03,720 --> 00:14:06,240
+ From eight is that you're so good with the puns.
+
+180
+00:14:06,440 --> 00:14:07,120
+ So faric.
+
+181
+00:14:07,160 --> 00:14:08,800
+ I love that your opinion.
+
+182
+00:14:08,800 --> 00:14:16,160
+ What's the best source, uh, for info these days, other than books, uh, the internet and I, but I still think the internet's got lots of problems.
+
+183
+00:14:16,600 --> 00:14:20,680
+ Uh, you guys know, you've seen me search using link space, tech based searches.
+
+184
+00:14:21,200 --> 00:14:33,040
+ And, um, so I, I, I believe the absolute single best source for reliable tech content is individuals who are posting in whatever way they're posting to GitHub.
+
+185
+00:14:33,040 --> 00:14:39,400
+ They're posting to Twitter, uh, and, and following individuals, stack overflow.
+
+186
+00:14:39,400 --> 00:14:42,760
+ Unfortunately is the thing that pulls up in search results.
+
+187
+00:14:42,760 --> 00:14:44,720
+ I have no control over that, but it's always wrong.
+
+188
+00:14:44,720 --> 00:14:47,240
+ It's always like the fifth thing at the bottom that has the answer, right?
+
+189
+00:14:47,880 --> 00:14:56,480
+ Um, but, but sometimes you need a comprehensive text that takes you beginning to end through a topic and, and, and I, I, I think the, the internet is the best place for that.
+
+190
+00:14:56,960 --> 00:15:00,680
+ Um, I have worked a lot to improve on this.
+
+191
+00:15:01,120 --> 00:15:05,760
+ Um, there's an effort I've been working on for some years called the knowledge exchange grid.
+
+192
+00:15:05,760 --> 00:15:13,240
+ It was originally the essential web and it's, uh, it's an entirely different approach to, to exchanging knowledge and subscribing to one another.
+
+193
+00:15:13,560 --> 00:15:19,960
+ And based on what I believe is the best way to get the best knowledge is that you subscribe to a person.
+
+194
+00:15:20,360 --> 00:15:20,680
+ Okay.
+
+195
+00:15:20,840 --> 00:15:38,680
+ So you spend all your time identifying leaders in the field, you know, Rob Hike, TJ Holloway, Chuck, uh, you know, people who have real skill, by the way, not people who pump up their star in by doing conferences and stuff like that and remove themselves entirely from the technology.
+
+196
+00:15:39,040 --> 00:15:46,240
+ And make tutorials that have no relevance to modern, to the modern use of that technology and then don't take them down and confuse the hell out of everybody.
+
+197
+00:15:46,520 --> 00:15:47,560
+ That really annoys me.
+
+198
+00:15:47,920 --> 00:15:53,760
+ Uh, you want to focus on people, build yourself a list and follow those people, right?
+
+199
+00:15:54,040 --> 00:16:03,160
+ And then that's how I learned about go in 2014 when TJ Holloway, Chuck left, he said he wrote his famous blog, Farewell Denode, and, and he went to go and I learned about go in 2014.
+
+200
+00:16:03,160 --> 00:16:11,800
+ I was the head of the curve on everybody because I was following a specific knowledgeable technologist who was constantly putting out stuff, uh, of relevance.
+
+201
+00:16:11,840 --> 00:16:15,400
+ And so I don't think that you should be focusing on books.
+
+202
+00:16:15,640 --> 00:16:23,400
+ I think you should be focusing on people and identifying those people, uh, is same with Shilford and have no actual talent.
+
+203
+00:16:25,080 --> 00:16:26,400
+ Well, you know, join the club.
+
+204
+00:16:26,400 --> 00:16:27,560
+ I mean, everybody else is out there today.
+
+205
+00:16:27,560 --> 00:16:33,760
+ I, I, I don't think print books are simple to, uh, simple to static. I use them for reference for topics. They don't change over time.
+
+206
+00:16:33,760 --> 00:16:35,960
+ Yeah, cryptography, logic, agreed, agreed.
+
+207
+00:16:35,960 --> 00:16:37,400
+ And I totally, I'm totally on board with that.
+
+208
+00:16:37,400 --> 00:16:42,440
+ I have many books that I go to all the time and I love a good tech book, even if it's going to be outdated next week.
+
+209
+00:16:43,000 --> 00:16:49,720
+ Uh, but, um, but so, yeah, just be aware of your publishers and ones you're buying and whether you're going to even use a book at all.
+
+210
+00:16:50,160 --> 00:16:53,840
+ But again, I'm going to say again, so, so we have somebody who's published in our Twitch chat.
+
+211
+00:16:53,840 --> 00:17:04,680
+ I wish we knew who they were, um, because, you know, I, I think you should follow people, uh, follow and sub to people, uh, not books.
+
+212
+00:17:04,680 --> 00:17:07,040
+ And I'm not talking about social media, Twitter, or something like that.
+
+213
+00:17:07,400 --> 00:17:15,320
+ Like you can go read the code posts from a particular user on GitHub and you will learn way more than you would ever learn from any book.
+
+214
+00:17:16,360 --> 00:17:21,760
+ If you just do the research or read about it, if that person also publishes this is why I'm so big into the dental cast and thing.
+
+215
+00:17:22,120 --> 00:17:26,600
+ Because as you guys know, I have, I mean, I have, you know, here's the titles for today.
+
+216
+00:17:27,040 --> 00:17:32,200
+ I maintain a Zettle cast and just like, you know, uh, the close Lumen started back in the day.
+
+217
+00:17:32,680 --> 00:17:36,960
+ And, and I'm doing this because I want to be able to go back and find my notes.
+
+218
+00:17:37,200 --> 00:17:44,040
+ But if somebody else actually wants to go along on the journey with me, uh, there's many things that, you know, I'm an office on and I'm open with it.
+
+219
+00:17:44,040 --> 00:17:46,640
+ I think, I think you want to follow authentic people.
+
+220
+00:17:46,680 --> 00:17:59,400
+ You don't want to follow people that are perception managing and that should. And I think a lot of the reason that you don't see more individuals publishing live content like this is one there have to make a living at it.
+
+221
+00:17:59,400 --> 00:18:02,760
+ Some of them and I've chosen to make my living another way so I can do this for free.
+
+222
+00:18:03,120 --> 00:18:06,440
+ And two, they, they don't know.
+
+223
+00:18:08,440 --> 00:18:13,480
+ I think, I think there's a lot of people with names on their books that have no idea about what's in the book.
+
+224
+00:18:14,160 --> 00:18:19,840
+ So, so by, by following and subbing into authentic people with real skills and merit,
+
+225
+00:18:20,560 --> 00:18:31,600
+ you eliminate all of the middle layers between there, uh, of perception management and, and false, you know, false flag kind of thing, not false, but people take, you know, false authorships, something like that.
+
+226
+00:18:32,520 --> 00:18:34,760
+ Lean pub, I lean pub looks pretty good.
+
+227
+00:18:35,360 --> 00:18:40,440
+ Lean pub, the thing I like, lean pub is, I mean, I like lean pub.
+
+228
+00:18:40,440 --> 00:18:43,680
+ The problem is, is it lean pub is what happens when you then make it too easy.
+
+229
+00:18:44,120 --> 00:18:47,840
+ Uh, to, to, to publish, do you know what I mean?
+
+230
+00:18:49,840 --> 00:18:56,400
+ Because, because if you're making too easy to publish, then you get, see, the, it's because it's a distribution mechanism.
+
+231
+00:18:56,400 --> 00:19:01,120
+ I'm going to repeat what I said earlier, follow people, not books and publishers.
+
+232
+00:19:01,240 --> 00:19:01,640
+ Okay.
+
+233
+00:19:02,240 --> 00:19:03,760
+ And I'm going to make this sound better.
+
+234
+00:19:03,800 --> 00:19:08,560
+ Follow people, uh, not books and publishers, right?
+
+235
+00:19:08,560 --> 00:19:09,920
+ Because you can't go wrong with that.
+
+236
+00:19:09,920 --> 00:19:13,640
+ Wherever the person decides to publish, then, you know, you can listen to what they have to say.
+
+237
+00:19:13,640 --> 00:19:18,600
+ This also means if they're in a conference, you already know them and you might actually meet them, right?
+
+238
+00:19:18,640 --> 00:19:25,400
+ And, and I'm, I'm, whoever the person is, by the way, be aware of people who spend a lot of time.
+
+239
+00:19:26,720 --> 00:19:29,160
+ Talking and not a lot of time doing.
+
+240
+00:19:29,600 --> 00:19:33,520
+ And I find myself in danger of being that person all the time now that I stream.
+
+241
+00:19:33,920 --> 00:19:43,600
+ One of the reasons that my stream has gone back down so much and you don't see me stream as much, particularly live like this, is because I believe, uh, that, uh,
+
+242
+00:19:44,320 --> 00:19:47,160
+ that, yeah, I think most authors would agree with this too, right?
+
+243
+00:19:47,160 --> 00:19:50,200
+ They would rather you follow them and not the, the, the publisher.
+
+244
+00:19:50,760 --> 00:19:53,720
+ Um, but I think, I think it's very easy.
+
+245
+00:19:53,720 --> 00:20:00,400
+ I actually wrote a, uh, a little set on this called avoid, avoid, avoid, um, uh, where is it?
+
+246
+00:20:00,800 --> 00:20:03,040
+ Uh, manager suck.
+
+247
+00:20:04,080 --> 00:20:05,120
+ Oh, it's a video, I guess.
+
+248
+00:20:06,600 --> 00:20:07,600
+ Kind service manager sucks.
+
+249
+00:20:09,000 --> 00:20:09,440
+ Where is it?
+
+250
+00:20:11,840 --> 00:20:12,280
+ Oh, wow.
+
+251
+00:20:12,280 --> 00:20:13,360
+ Is that, that long ago?
+
+252
+00:20:14,560 --> 00:20:17,320
+ Uh, I said avoid, I wrote a thing called avoid manager suck.
+
+253
+00:20:17,320 --> 00:20:23,600
+ What that means is a lot of people get pulled into meetings and stuff and they get pulled away from the technology.
+
+254
+00:20:24,000 --> 00:20:38,720
+ And one of the final forms of that evolution of that, of that SME, you know, you know, know it all is to have them start talking a lot in conferences.
+
+255
+00:20:39,200 --> 00:20:47,480
+ They'll like talk at this conference, this conference, this conference, I'm talking in all these conferences, it's like, seriously, I think it's kind of like the final evolved form of the blow heart.
+
+256
+00:20:47,480 --> 00:20:50,400
+ Know it all who gets removed from the actual technology.
+
+257
+00:20:52,360 --> 00:20:56,160
+ TJ Holloway check said it best and I had actually written this before it.
+
+258
+00:20:56,160 --> 00:21:07,600
+ It was very validating to hear him say it, but he said a paraphrase, but TJ said, the more likely you are to hear from someone, the less likely you are to want to hear what they have to say.
+
+259
+00:21:09,800 --> 00:21:15,080
+ Uh, so that's why you don't strain unless you're doing some fun stuff like code challenges.
+
+260
+00:21:15,080 --> 00:21:16,600
+ Yeah, I agree with that.
+
+261
+00:21:17,040 --> 00:21:22,400
+ Uh, you know, and if it's into the booth and need to shoot, shoot out for the great job.
+
+262
+00:21:22,400 --> 00:21:23,160
+ Oh, that's nice.
+
+263
+00:21:23,160 --> 00:21:23,440
+ Thank you.
+
+264
+00:21:23,440 --> 00:21:27,080
+ I think so in the first tutorial that made me understand the Docker and containers.
+
+265
+00:21:27,120 --> 00:21:28,680
+ Yeah, I appreciate that.
+
+266
+00:21:28,680 --> 00:21:30,400
+ It's super important to, you know, Docker containers.
+
+267
+00:21:30,400 --> 00:21:32,560
+ Oh my God, I did not even get that to last year.
+
+268
+00:21:33,400 --> 00:21:37,320
+ Um, so people, people not books and certainly not packed.
+
+269
+00:21:37,320 --> 00:21:44,680
+ Packed is really good at flattering, uh, people to get a book out really fast and they don't do any editing and then you end up buying it.
+
+270
+00:21:44,720 --> 00:21:51,760
+ And, uh, you know, I noticed this too, because I would search for a topic on Amazon and the books that would pop up are all packed.
+
+271
+00:21:51,760 --> 00:21:52,360
+ I was like, what?
+
+272
+00:21:52,360 --> 00:21:53,640
+ There's nobody written about this yet.
+
+273
+00:21:54,200 --> 00:21:55,280
+ Nobody had written about it yet.
+
+274
+00:21:55,280 --> 00:21:59,480
+ And the people that were willing to write about it prematurely, you know, a lot of times it was wrong.
+
+275
+00:21:59,960 --> 00:22:04,600
+ I'm so, you know, I'll just be aware that's the end of this video.
+
+276
+00:22:04,600 --> 00:22:06,400
+ Let's, let's talk about something else now.
+
+277
+00:22:07,080 --> 00:22:08,840
+ Uh, as seamlessly is my favorite.
+
+278
+00:22:08,840 --> 00:22:09,560
+ Yeah, they're pretty good.
+
+279
+00:22:10,360 --> 00:22:13,760
+ Then books, I need to redrew, drew books from books.
+
+280
+00:22:13,760 --> 00:22:14,560
+ I haven't seen that yet.
+
+281
+00:22:15,200 --> 00:22:16,880
+ Yeah, but they, they do, they're a good publisher.
+
+282
+00:22:16,920 --> 00:22:18,560
+ Yeah, they're pretty good publisher for sure.
+
+283
+00:22:19,120 --> 00:22:20,640
+ Um, what else we got?
+
+284
+00:22:20,640 --> 00:22:26,480
+ We've got, uh, I mean, you know, it's, it's just like anything, but again, people not books all end on that note.
+

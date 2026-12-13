@@ -1,0 +1,712 @@
+1
+00:00:00,000 --> 00:00:02,420
+Let's actually do some markdown.
+
+2
+00:00:02,420 --> 00:00:06,060
+When the video chat starts, it would be great if you could go to the chat.
+
+3
+00:00:06,060 --> 00:00:06,520
+That's true.
+
+4
+00:00:06,520 --> 00:00:09,820
+I asked them to help me keep the chat relevant, so we'll see.
+
+5
+00:00:09,820 --> 00:00:13,720
+That's the hard part about having a studio audience, right?
+
+6
+00:00:13,720 --> 00:00:15,540
+They like to have fun, and they should be able to have fun.
+
+7
+00:00:15,540 --> 00:00:16,520
+And please make a comment.
+
+8
+00:00:16,520 --> 00:00:20,120
+If you have any comments to make about the use of markdown, please make those.
+
+9
+00:00:20,120 --> 00:00:21,480
+Oh, yeah, there we go, Alexander.
+
+10
+00:00:21,480 --> 00:00:22,360
+That's a great comment.
+
+11
+00:00:22,360 --> 00:00:24,720
+All right, so how do we do this?
+
+12
+00:00:24,720 --> 00:00:28,580
+All right, the first thing I need to do is get you on to github.com.
+
+13
+00:00:28,580 --> 00:00:34,340
+there are separate videos about how and why to use github.com i am not going to talk about it now
+
+14
+00:00:34,340 --> 00:00:42,020
+it's just too much information go to your github account and log in and once you log in we're going
+
+15
+00:00:42,020 --> 00:00:46,980
+to make a repository now we already went through how to make a repository you can have one that has
+
+16
+00:00:46,980 --> 00:00:51,460
+notes on there if you want to use that same repository or you can make a new one it's totally
+
+17
+00:00:51,460 --> 00:00:57,700
+up to you feel free experiment you're not going to break anything right so i'm going to go into
+
+18
+00:00:57,700 --> 00:01:02,560
+my notes and I'm going to look at my notes thing. And you're like, there's going to be at least one
+
+19
+00:01:02,560 --> 00:01:06,820
+person out there that's going to be like, why are we using GitHub to take notes and learn Markdown?
+
+20
+00:01:06,820 --> 00:01:12,980
+The answer, my friends, is that you haven't learned the terminal yet. Okay. And I want to go over
+
+21
+00:01:12,980 --> 00:01:18,820
+Markdown and making a basic website before we get too far along in this beginner boost so that you
+
+22
+00:01:18,820 --> 00:01:26,380
+can start taking advantage of using Markdown for why it was invented by a writer to take notes and
+
+23
+00:01:26,380 --> 00:01:32,100
+to share data with others. You can start using Markdown today. There is no textbook for the
+
+24
+00:01:32,100 --> 00:01:39,360
+beginner boost. There is your code book, your notes. And so you are the one writing your own
+
+25
+00:01:39,360 --> 00:01:43,040
+book. You'll be able to remember it better. You'll be able to search it better. You'll know where it
+
+26
+00:01:43,040 --> 00:01:49,740
+is. You can add stuff to it later. I don't think I swore, but okay. You can use it to the fullest
+
+27
+00:01:49,740 --> 00:01:56,280
+extent the way you want to use it. So that's why we are covering this at this time. So we will
+
+28
+00:01:56,280 --> 00:02:00,920
+come back and we'll you'll learn how to do it from the command line or with bscode or whatever way
+
+29
+00:02:00,920 --> 00:02:04,920
+you want to do it so somebody out there's like well why are we using github this is a very
+
+30
+00:02:04,920 --> 00:02:10,360
+inefficient way to do it it actually isn't it's pretty nice so the first thing i want you to see
+
+31
+00:02:10,360 --> 00:02:16,120
+here is that when you open up your repo um let's actually pretend like we don't have this let's go
+
+32
+00:02:16,120 --> 00:02:20,920
+ahead and delete the repo in fact let's go ahead and delete this repo and recreate it there's
+
+33
+00:02:20,920 --> 00:02:25,480
+really nothing wrong with that we're going to go delete it i want to take you all the way through
+
+34
+00:02:25,480 --> 00:02:32,760
+the steps uh it says i want to delete this repo uh and unexpected i have red yes okay so i have
+
+35
+00:02:32,760 --> 00:02:39,720
+to actually type it in rbx rob ghtest one i have just so that i whoops oh do i have to use my
+
+36
+00:02:39,720 --> 00:02:45,000
+security key all right i think i have a security key setup let me go check really quick i want to
+
+37
+00:02:45,000 --> 00:02:56,340
+to make sure um yeah actually use phone tabler security key back use this one here where are you
+
+38
+00:02:56,340 --> 00:03:04,960
+um i use a i use what's called a yubi key uh for security so i have to touch it if you're
+
+39
+00:03:04,960 --> 00:03:10,120
+gonna do a thing okay so here we go so back to main so here here's your empty site
+
+40
+00:03:10,120 --> 00:03:19,320
+Okay, so we're going to click on new, and we're going to make a new one.
+
+41
+00:03:19,320 --> 00:03:23,800
+Let's call it, there you go.
+
+42
+00:03:23,800 --> 00:03:26,920
+You could call it whatever you want here.
+
+43
+00:03:26,920 --> 00:03:32,560
+I mean, if you want to, you could say markdown tutorial, right?
+
+44
+00:03:32,560 --> 00:03:34,300
+Or you could just say notes.
+
+45
+00:03:34,300 --> 00:03:35,920
+Let's do notes.
+
+46
+00:03:35,920 --> 00:03:37,200
+Let's say notes.
+
+47
+00:03:37,820 --> 00:03:45,240
+I say, random notes about stuff I'm learning.
+
+48
+00:03:45,240 --> 00:03:46,540
+Let's actually make it private.
+
+49
+00:03:46,540 --> 00:03:48,000
+I don't really want people to see it.
+
+50
+00:03:48,000 --> 00:03:51,800
+There's another video about why and when you might want to do that.
+
+51
+00:03:51,800 --> 00:03:55,340
+If you do it as a readme, if you add a readme to it,
+
+52
+00:03:55,340 --> 00:03:57,640
+then it automatically makes you the readme file.
+
+53
+00:03:57,640 --> 00:04:00,960
+We don't need a license, so create repository.
+
+54
+00:04:00,960 --> 00:04:03,960
+Rob deletes GitHub by mistake.
+
+55
+00:04:03,960 --> 00:04:06,740
+So here we go.
+
+56
+00:04:06,920 --> 00:04:10,300
+random notes about learning stuff. As you can see, it already added some stuff. We're going to click
+
+57
+00:04:10,300 --> 00:04:16,220
+on the little pencil icon over here, and you see you already have some stuff. This is not really
+
+58
+00:04:16,220 --> 00:04:22,820
+well. I'm going to zoom in 250% so you can see a little bit better. But as you can see, here's the
+
+59
+00:04:22,820 --> 00:04:28,540
+name. You can change the name up here if you want. That's also the way to add a new file, I found out.
+
+60
+00:04:28,540 --> 00:04:34,900
+This is not completely obvious, but if you wanted to add a new thing here, it's like you could say
+
+61
+00:04:34,900 --> 00:04:43,700
+sample md um and if you say something like that you can say um uh you know like headers
+
+62
+00:04:43,700 --> 00:04:53,480
+we're going to do all this get a second here headers here um and and stuff and let's go ahead
+
+63
+00:04:53,480 --> 00:04:59,660
+and scroll down and where's my save where's my oh commit let's commit changes which you would
+
+64
+00:04:59,660 --> 00:05:06,360
+never commit this often my friends um you would never normally do this this is if you're when we
+
+65
+00:05:06,360 --> 00:05:10,360
+get to github this is the kind of committing to main all this stuff there's at least one person
+
+66
+00:05:10,360 --> 00:05:13,440
+who's going to be like oh my god you're encouraging people to commit to main all the time we're just
+
+67
+00:05:13,440 --> 00:05:18,800
+using this as kind of a way to save you don't know about the intricacies of git yet and you
+
+68
+00:05:18,800 --> 00:05:22,160
+don't need to know that right now you're just using it as a way to save you'll notice that it
+
+69
+00:05:22,160 --> 00:05:27,140
+actually shows you the preview and you click on code and you get the actual code um you can see
+
+70
+00:05:27,140 --> 00:05:33,160
+who changed what and when, but those are all things for later. If you want to go back and edit
+
+71
+00:05:33,160 --> 00:05:38,060
+the same file, you can click here. If you click on the notes directory now, you'll see, we're kind
+
+72
+00:05:38,060 --> 00:05:42,980
+of zoomed in too much. Let's go back out a little bit. There we go. Here you can see that there's
+
+73
+00:05:42,980 --> 00:05:47,680
+more than one file. There's the readme, which is automatically, actually I renamed it by changing
+
+74
+00:05:47,680 --> 00:05:55,220
+the name. And, you know, you can add new files. You can add a file here. You can upload a file
+
+75
+00:05:55,220 --> 00:05:59,860
+if you want uh you can actually upload pictures if you take if you take a screenshot for example
+
+76
+00:05:59,860 --> 00:06:04,900
+during your during your you know whatever you're doing here you can take a screenshot you can upload
+
+77
+00:06:04,900 --> 00:06:10,020
+your screenshot in here and we'll show you how to do that um in fact i'm trying to keep this video
+
+78
+00:06:10,020 --> 00:06:15,300
+short we're going to try to do all of basic markdown in one go um there's not a lot you have
+
+79
+00:06:15,300 --> 00:06:20,180
+to really learn here and again i'm not going to give you a link to a book about it i'm going to
+
+80
+00:06:20,180 --> 00:06:27,060
+help you make your own book all right so let's go through the sample and let's click on this little
+
+81
+00:06:27,060 --> 00:06:35,540
+edit the file thing here and we'll go through them all so the first thing is headers so headers
+
+82
+00:06:35,540 --> 00:06:44,660
+if you know markdown you know that there's many ways to do headers and i'm going to help you by
+
+83
+00:06:44,660 --> 00:06:52,180
+simplifying a few things. So, the thing to keep in mind here is that you can use one hashtag
+
+84
+00:06:52,180 --> 00:07:00,560
+for main header. Sorry, heading. They're headings, not headers. They're heading.
+
+85
+00:07:00,560 --> 00:07:07,140
+I'm going to use the terminology that's going to match HTML. Headings. So, one for main heading,
+
+86
+00:07:08,580 --> 00:07:16,980
+and then uh you could do actually let's just do this let's say uh one for main heading
+
+87
+00:07:16,980 --> 00:07:30,440
+and let's just make an example of this um uh two for uh secondary heading um three for uh third
+
+88
+00:07:30,440 --> 00:07:36,820
+level and i'm not using h1 and h3 on purpose you're going to see how these translate later
+
+89
+00:07:36,820 --> 00:07:45,960
+um uh and then let's see you could actually say um i don't know how to do this let's say
+
+90
+00:07:45,960 --> 00:07:55,740
+a four fourth level uh but don't don't use this don't it's not really useful it doesn't
+
+91
+00:07:55,740 --> 00:08:02,200
+really show up differently uh and five uh fifth level there's actually six
+
+92
+00:08:02,200 --> 00:08:10,720
+um seriously past this it there's really very little differentiation
+
+93
+00:08:10,720 --> 00:08:15,340
+um six level
+
+94
+00:08:15,340 --> 00:08:31,100
+um so really the main ones you're going to use is this and this um um uh usually usually it
+
+95
+00:08:31,100 --> 00:08:47,620
+is best to keep the main heading as the first line of the document so that it can be easily
+
+96
+00:08:47,620 --> 00:08:57,880
+parsed out of the file. And I use this all the time. This is a technique that I use. Second,
+
+97
+00:08:57,880 --> 00:09:08,500
+Second, main division of content within a given document.
+
+98
+00:09:08,500 --> 00:09:20,740
+This is usually best to only have a single main heading per document.
+
+99
+00:09:20,740 --> 00:09:23,720
+And this is not required, but it's generally a good idea.
+
+100
+00:09:26,660 --> 00:09:29,460
+And, okay, so second level there, third level,
+
+101
+00:09:29,460 --> 00:09:30,880
+main division of content within a document.
+
+102
+00:09:30,880 --> 00:09:43,240
+Really the smallest heading that is practical in most cases.
+
+103
+00:09:43,240 --> 00:09:51,100
+Down here, not easily distinguishable
+
+104
+00:09:51,100 --> 00:10:06,040
+and in by most uh by most um renderers right renderers uh by the way never
+
+105
+00:10:06,040 --> 00:10:16,840
+never use um headings uh as uh for formatting
+
+106
+00:10:16,840 --> 00:10:25,280
+um so there's something called semantic uh meaning which i'll make a video on separately
+
+107
+00:10:25,280 --> 00:10:33,860
+let me just make a note to make a video about that um uh so let's talk about that let's think
+
+108
+00:10:33,860 --> 00:10:39,340
+about i'm going to make an extra video uh what is semantic
+
+109
+00:10:39,340 --> 00:10:51,000
+uh and why do i care so i'll make a video about that but um in a nutshell semantic is when you use
+
+110
+00:10:51,000 --> 00:10:59,140
+a thing uh to distinguish meaning as opposed to formatting and that is not completely the
+
+111
+00:10:59,140 --> 00:11:05,940
+accurate definition of the word but still um so here we go headings for formatting now we haven't
+
+112
+00:11:05,940 --> 00:11:09,540
+been previewing this while we're going we could just click over here on preview
+
+113
+00:11:09,540 --> 00:11:14,020
+and you can see this stuff changing this is why we're using github so github has got this really
+
+114
+00:11:14,020 --> 00:11:20,420
+amazing um built-in previewer uh so you can go back and forth between the previewer
+
+115
+00:11:20,420 --> 00:11:27,940
+and and you can see um and and i think that that's the way to go um
+
+116
+00:11:27,940 --> 00:11:35,220
+because especially if you're just beginner right but as you can see after the second level things
+
+117
+00:11:35,220 --> 00:11:40,660
+kind of trail off right so the standard github rendering of this and by the way the rendering
+
+118
+00:11:40,660 --> 00:11:47,700
+the rendering of github is completely dependent on the renderer right um i do like to use the github
+
+119
+00:11:47,700 --> 00:11:55,540
+uh rendering as a guide somewhat for my decisions about how this generally going to appear in other
+
+120
+00:11:55,540 --> 00:12:01,940
+documents um but you know there's other places that would render it differently so that is it's
+
+121
+00:12:01,940 --> 00:12:05,860
+github is a pretty good you know this this one of the main reasons i use this previewer because
+
+122
+00:12:05,860 --> 00:12:09,460
+you can get a good sense of what most people think something should look like
+
+123
+00:12:09,460 --> 00:12:18,100
+but the idea of markdown is to disconnect the importance and the meaning of the content you
+
+124
+00:12:18,100 --> 00:12:24,180
+know the different parts of content from its appearance so that if you're you know if you're
+
+125
+00:12:24,180 --> 00:12:29,060
+on a screen like this you know you can make color distinctions where you can't necessarily make size
+
+126
+00:12:29,060 --> 00:12:34,740
+distinctions in the font for example this is one of the main advantages of markdown is because it
+
+127
+00:12:34,740 --> 00:12:42,900
+allows you to provide a way of signaling to the tool that's being used to consume the content
+
+128
+00:12:42,900 --> 00:12:49,220
+a way of to say hey you need to display this part of the content differently depending on how it's
+
+129
+00:12:49,220 --> 00:12:53,540
+being displayed whether it's in a tech terminal that where everything's the same font size or
+
+130
+00:12:53,540 --> 00:13:00,500
+you're you're on a big screen or whatever right um so that's the point so and as you can see the
+
+131
+00:13:00,500 --> 00:13:06,580
+first level heading the second level heading and the third level heading uh are really the only
+
+132
+00:13:06,580 --> 00:13:12,740
+distinctions after that it's like is that a header i can't really tell it absolutely is because you
+
+133
+00:13:12,740 --> 00:13:16,740
+see this little link over here so github automatically makes it so that you can click
+
+134
+00:13:16,740 --> 00:13:21,460
+on this and you can get up here see look at that you get an actual link this is called a local link
+
+135
+00:13:21,460 --> 00:13:27,780
+and it will it will go directly to that part of your notes yet another reason to use markdown on
+
+136
+00:13:27,780 --> 00:13:33,060
+github for your notes is you can refer to other areas in your notes automatically and you can take
+
+137
+00:13:33,060 --> 00:13:38,500
+the immediate advantage of using the world wide web as god you know god being tim berners lee
+
+138
+00:13:38,500 --> 00:13:44,580
+intended um three of the uh third or third level not really the smartest fourth level fifth level
+
+139
+00:13:44,580 --> 00:13:51,140
+sixth level so there are no more than six levels now it's important that i at least mention to you
+
+140
+00:13:51,140 --> 00:13:57,060
+if you're going to do this that there is another way to use headings and i'm just going to tell you
+
+141
+00:13:57,060 --> 00:14:06,580
+don't do it okay so we're going to make a little thing here uh just say just say no to the other
+
+142
+00:14:06,580 --> 00:14:14,020
+types of headings um of headings and this is actually this is one of these times when markdown
+
+143
+00:14:14,020 --> 00:14:19,780
+gives you multiple ways of doing something um so that the writer can exercise artistic license and
+
+144
+00:14:19,780 --> 00:14:24,980
+how they want to write it and you really didn't need that and this is this is we talked about you
+
+145
+00:14:24,980 --> 00:14:29,460
+know html being created by scientists you know there's one specific way for something and then
+
+146
+00:14:29,460 --> 00:14:33,460
+you know markdown is being created by artists and writers and so there's usually multiple ways of
+
+147
+00:14:33,460 --> 00:14:39,300
+doing something and the truth is you really want the middle ground of that you don't want to get
+
+148
+00:14:39,300 --> 00:14:46,900
+into the habit of you know using different ways to do headings because it complicates the parsing
+
+149
+00:14:46,900 --> 00:14:53,940
+it complicates. It's more for you to remember at the very least. And it also can, if you want to
+
+150
+00:14:53,940 --> 00:14:59,080
+write your own parser, which is really fun, you know, it simplifies the parser that you'll end
+
+151
+00:14:59,080 --> 00:15:05,200
+up writing because there's only one way to parse a heading, for example. So when we talk about
+
+152
+00:15:05,200 --> 00:15:10,220
+simplified common mark, we're going to be talking about that specific thing. We are going to simplify
+
+153
+00:15:10,220 --> 00:15:16,120
+some of these decisions. And one of those decisions is headings. So there is another way to do a
+
+154
+00:15:16,120 --> 00:15:21,200
+heading, and I'm going to just show it to you, but I am not going to put it in here. If I wanted to do
+
+155
+00:15:21,200 --> 00:15:27,580
+this heading instead of this, this is 100% valid. This is another way to do this heading. Looks kind
+
+156
+00:15:27,580 --> 00:15:35,120
+of cool, huh? It does, right? Try to parse that, though, man. Let's see if it previews it right.
+
+157
+00:15:35,120 --> 00:15:40,560
+Yep, it previews it right. I forget the name of this. I don't think it's ATX. I think ATX headers
+
+158
+00:15:40,560 --> 00:15:46,240
+are the ones with the hashtag. Just use the hashtag. Don't use that. There's two forms that
+
+159
+00:15:46,240 --> 00:15:54,680
+are supported, that or the single dash, and this is H2. There are some parsers and tools out there
+
+160
+00:15:54,680 --> 00:16:00,760
+that explicitly forbid the use of headings using that method, so I strongly encourage you not to
+
+161
+00:16:00,760 --> 00:16:09,360
+do that. And now you know what types those are. Those, let's see, I'm going to put using
+
+162
+00:16:09,360 --> 00:16:19,500
+or, okay, so just don't use the other ones. Let's preview that. As you can see, we've already got a
+
+163
+00:16:19,500 --> 00:16:23,840
+little bit of mark down there. We're going to get to that. I got to go faster through this though.
+
+164
+00:16:23,840 --> 00:16:29,480
+So let's go ahead and commit these changes. Just go ahead and commit it. And now the notes about
+
+165
+00:16:29,480 --> 00:16:35,300
+headings are done. So we've covered headings. Um, I, I wonder if we should break down this video
+
+166
+00:16:35,300 --> 00:16:42,000
+and have, um, and have these be different and we should have different video on each one of these.
+
+167
+00:16:42,000 --> 00:16:48,900
+What do you guys think? It's probably important to do that. Two, three, four. Let's do that. Um,
+
+168
+00:16:48,900 --> 00:16:59,080
+headings. Um, let's do headings. Uh, yeah. Learn headings. I, this, I don't know.
+
+169
+00:16:59,480 --> 00:17:01,640
+I thought it was going to be like a four-hour video.
+
+170
+00:17:01,640 --> 00:17:07,040
+So, what do you guys think?
+
+171
+00:17:07,040 --> 00:17:10,120
+Learn Markdown.
+
+172
+00:17:10,120 --> 00:17:10,820
+Let's see.
+
+173
+00:17:10,820 --> 00:17:11,660
+Common Mark.
+
+174
+00:17:11,660 --> 00:17:13,800
+Markdown headings.
+
+175
+00:17:13,800 --> 00:17:14,640
+All right.
+
+176
+00:17:14,640 --> 00:17:16,200
+Let's do that.
+
+177
+00:17:16,200 --> 00:17:22,620
+I'm going to end the video there, and we're going to do the next one.
+
+178
+00:17:22,620 --> 00:17:23,820
+So...
+

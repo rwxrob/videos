@@ -1,0 +1,252 @@
+1
+00:00:00,000 --> 00:00:07,500
+how to edit how to edit your code your notes your markdown your html your css
+
+2
+00:00:07,500 --> 00:00:13,680
+your javascript even your python but more particularly how do you edit this
+
+3
+00:00:13,680 --> 00:00:19,500
+stuff that you're gonna make for your website okay so up to now we have been
+
+4
+00:00:19,500 --> 00:00:25,720
+using github we've been using the github tool here and we have been
+
+5
+00:00:25,720 --> 00:00:33,580
+clicking on raw and and not raw but we've been clicking on edit and we've been going here to
+
+6
+00:00:33,580 --> 00:00:40,060
+just use the in-place editor and this is fine there's absolutely nothing wrong with using the
+
+7
+00:00:40,060 --> 00:00:45,340
+the in-place editor and clicking on commit right and for a tiny little change that's probably going
+
+8
+00:00:45,340 --> 00:00:53,980
+to be the thing to do but what about when you need to do something more serious okay so this
+
+9
+00:00:53,980 --> 00:01:01,340
+is the beginning of using a graphical user interface editor and some of you may have
+
+10
+00:01:01,340 --> 00:01:07,620
+already discovered if you click over here and you go to open with github dev in other words dot
+
+11
+00:01:07,620 --> 00:01:13,640
+by the way that means you can push a period let's try that if you click if you tap period on any text
+
+12
+00:01:13,640 --> 00:01:20,160
+any document at all you tap period it will open it in this really crazy awesome editor which for
+
+13
+00:01:20,160 --> 00:01:25,200
+many of you will be the first time seeing it and for others of you like oh my gosh I know what that
+
+14
+00:01:25,200 --> 00:01:31,500
+is that's VS Code spoiler alert it absolutely is and we're also going to talk about that later
+
+15
+00:01:31,500 --> 00:01:38,940
+so as you can see you can go in here and you can see the different things about it it's showing you
+
+16
+00:01:38,940 --> 00:01:46,040
+the readmes and stuff like that but this is really not what we wanted this is like a full-blown
+
+17
+00:01:46,040 --> 00:01:51,120
+editor, if you click on the outline here, you can see that it didn't actually open the thing that we
+
+18
+00:01:51,120 --> 00:01:58,400
+wanted it to, but if you go back, let's see if we can go back here, and let's do this one. Let's say
+
+19
+00:01:58,400 --> 00:02:05,640
+open with GitHub Dev. It actually should do it. Why didn't it do it the last time? Okay, there we go.
+
+20
+00:02:05,640 --> 00:02:11,500
+So there, I guess it must have been because it was the first time, but now you can see here's the same
+
+21
+00:02:11,500 --> 00:02:17,240
+files that we had before. And there's Elliot and all of that. You can even see the picture.
+
+22
+00:02:17,240 --> 00:02:23,820
+It'll show us the pictures and you can go in here and you get this nice pretty thing. In fact,
+
+23
+00:02:23,820 --> 00:02:28,940
+there's some other things too here. And so we did markdown last time, but here's something really
+
+24
+00:02:28,940 --> 00:02:34,160
+good. A lot of people asked last time, how do I preview? Well, there's a little button right here,
+
+25
+00:02:34,160 --> 00:02:40,560
+open preview to this side, split editor. So you can click on open preview and now you can edit
+
+26
+00:02:40,560 --> 00:02:46,600
+your notes and see your notes right next to it a lot of people were suggesting places to do markdown
+
+27
+00:02:46,600 --> 00:02:52,380
+editing on different websites out there and i was kind of putting them off because this is what i
+
+28
+00:02:52,380 --> 00:02:58,380
+knew i was going to go with this eventually um because this is by far the easiest way to preview
+
+29
+00:02:58,380 --> 00:03:07,140
+your notes this is integrated into github already um you can actually test things um you know it
+
+30
+00:03:07,140 --> 00:03:14,300
+could say um um you know uh i don't know i think it's green for ben so you see what i'm saying you
+
+31
+00:03:14,300 --> 00:03:20,580
+get to see live edits now for the for many of you may have already discovered that um and what i
+
+32
+00:03:20,580 --> 00:03:25,120
+don't i mean i don't remember a bunch of things about this like i don't like for example okay
+
+33
+00:03:25,120 --> 00:03:30,220
+look so i obviously i have something to change here so you can click on this source code oh hey
+
+34
+00:03:30,220 --> 00:03:34,740
+remember that commit and push button there it is we click on commit and push you must specify a
+
+35
+00:03:34,740 --> 00:03:42,120
+comment uh added uh ben colors and then this is different though it makes you put a comment see
+
+36
+00:03:42,120 --> 00:03:46,760
+before you didn't have to do that before but that's a good thing my friends because now you're
+
+37
+00:03:46,760 --> 00:03:50,420
+going to start to see commit history and stuff we don't know anything about git at this point
+
+38
+00:03:50,420 --> 00:03:56,320
+and you don't need to all you need to take away from this is that you have now got an editor
+
+39
+00:03:56,320 --> 00:04:03,320
+and you can see things in fact if you make a change to something uh it will tell you see over
+
+40
+00:04:03,320 --> 00:04:10,040
+here see the little x right there that means that um actually that's different it should automatic
+
+41
+00:04:10,040 --> 00:04:15,160
+this does not have auto save i'm confusing it with something else so this does say that you have you
+
+42
+00:04:15,160 --> 00:04:21,400
+have some changes queued up that need to be made um and actually it does show you what has changed
+
+43
+00:04:21,400 --> 00:04:26,440
+though that little green there that's the stuff that hasn't been saved yet okay or committed in
+
+44
+00:04:26,440 --> 00:04:31,640
+this case let's use the proper terminology it hasn't been committed yet right so so that is it
+
+45
+00:04:31,640 --> 00:04:40,440
+that is how you go about editing things um in kind of a better way um and it's an easier way
+
+46
+00:04:40,440 --> 00:04:46,760
+and it does have some other advantages so we're not going to go into all of the different things
+
+47
+00:04:46,760 --> 00:04:51,160
+you can do with that we're actually going to talk about that in the next video but i wanted to make
+
+48
+00:04:51,160 --> 00:04:59,320
+you aware of what we'll use let's use the official terminology github.dev um this is free uh it's
+
+49
+00:04:59,320 --> 00:05:05,160
+It's built into the system, and you can still, you know, use the previewing over here.
+
+50
+00:05:05,160 --> 00:05:10,400
+You can use preview and then change the code here, or you can use the new fancy version
+
+51
+00:05:10,400 --> 00:05:13,080
+over here, github.dev.
+
+52
+00:05:13,080 --> 00:05:16,780
+The other thing, GitHub Desktop requires you to install something.
+
+53
+00:05:16,780 --> 00:05:18,380
+I do not recommend doing that.
+
+54
+00:05:18,380 --> 00:05:23,700
+I do recommend, however, that you go over here and practice messing with your notes.
+
+55
+00:05:23,700 --> 00:05:25,460
+Oh, God, look at all these splits I just made.
+
+56
+00:05:25,460 --> 00:05:26,560
+I don't need that many splits.
+
+57
+00:05:26,560 --> 00:05:27,120
+Let's go here.
+
+58
+00:05:27,120 --> 00:05:27,760
+Let's do this.
+
+59
+00:05:27,760 --> 00:05:28,860
+I got a preview.
+
+60
+00:05:29,120 --> 00:05:32,740
+Okay, so that is all for this video.
+
+61
+00:05:32,740 --> 00:05:36,320
+Watch for other videos about ways to do this
+
+62
+00:05:36,320 --> 00:05:38,020
+without necessarily using GitHub.
+
+63
+00:05:38,020 --> 00:05:39,820
+We'll talk about those next.
+

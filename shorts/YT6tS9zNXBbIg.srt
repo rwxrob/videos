@@ -1,0 +1,12 @@
+1
+00:00:00,000 --> 00:00:08,220
+I'm going to get rain on it, yup.
+
+2
+00:00:08,220 --> 00:00:10,880
+It's going to be one of those drizzly rainstorms though.
+
+3
+00:00:10,880 --> 00:00:14,360
+It's not going to be the kind, like the really bad one.
+

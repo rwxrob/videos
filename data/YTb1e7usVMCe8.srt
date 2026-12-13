@@ -1,0 +1,916 @@
+1
+00:00:00,000 --> 00:00:04,760
+lot of extra questions i leave from go coders which is really great i i love that people are
+
+2
+00:00:04,760 --> 00:00:10,440
+dabbling and they're getting into it and uh i had a question from uh remember the twitch community
+
+3
+00:00:10,440 --> 00:00:21,340
+here about this so if you if you have if you know um you know it's like q equals i don't know
+
+4
+00:00:21,340 --> 00:00:36,260
+I don't know, foo equals, I will say, you know, I don't know, bar, I'm just guessing.
+
+5
+00:00:36,260 --> 00:00:42,300
+So we write a function, func bar, you guys know the pattern here, you've seen it a million
+
+6
+00:00:42,300 --> 00:00:48,740
+times, so bar equals return false, you know, it doesn't really matter, we're just forcing
+
+7
+00:00:48,740 --> 00:01:03,160
+to do dumb things and so then we say this we say if you know if if uh so we'll say um false and nil
+
+8
+00:01:03,160 --> 00:01:11,440
+how about this how about we say how about we say uh bar and nil and then we say i don't know
+
+9
+00:01:11,440 --> 00:01:16,260
+i mean you could do anything here you know and you'd say if some other condition then you would
+
+10
+00:01:16,260 --> 00:01:22,380
+return something besides bar and nail. It's very common to return two things from, from a function.
+
+11
+00:01:22,380 --> 00:01:30,120
+Uh, in fact, it's one of the more common idioms, uh, in all of, uh, oh yeah, right. Funk bar.
+
+12
+00:01:30,120 --> 00:01:36,000
+Sorry. Thank you. So string error. This is, this is really the source of the question. The question
+
+13
+00:01:36,000 --> 00:01:43,980
+is about this, is this common and how do you deal with it? And the answer is very go like,
+
+14
+00:01:44,780 --> 00:01:52,260
+um, and so you would do bar, and then you just say, and then you would say, error, there's two
+
+15
+00:01:52,260 --> 00:01:59,480
+ways to do this, equals nil, and then you do something with foo, so, you know, fmp, println,
+
+16
+00:01:59,480 --> 00:02:05,300
+you know, foo, if there's a foo, uh, actually, no, if you would do this, you would say,
+
+17
+00:02:05,300 --> 00:02:11,000
+I mean, log dot, oh, I got to talk about this, I want to talk, I'm just kind of shooting for the
+
+18
+00:02:11,000 --> 00:02:17,560
+up here but i want to make sure you do this so print alone uh uh and you can just print out the
+
+19
+00:02:17,560 --> 00:02:24,760
+error if you want all right so results make sure this code runs how about that um so
+
+20
+00:02:24,760 --> 00:02:38,260
+um damn it come on rob you better do better uh temp i mean let's just do go run instead so right
+
+21
+00:02:38,260 --> 00:02:47,960
+temp slash food.go one variable return to already right well it's I mean there's lots of ways to do
+
+22
+00:02:47,960 --> 00:02:52,920
+this and we're going to talk about all the different ways that you'll see this and and
+
+23
+00:02:52,920 --> 00:02:57,560
+I'm gonna this will be a kind of a mini lesson for go food declared but not used yeah that's
+
+24
+00:02:57,560 --> 00:03:04,520
+always a problem otherwise okay so if we make it down here and it's another thing too you would
+
+25
+00:03:04,520 --> 00:03:10,800
+just do these like return uh people ask all the time is that idiomatic to do that absolutely is
+
+26
+00:03:10,800 --> 00:03:18,080
+an empty return um it's actually better to do that and have kind of you know descent logic than
+
+27
+00:03:18,080 --> 00:03:27,100
+other things so fmt println and foo we'll print the the value of foo so that now everything should
+
+28
+00:03:27,100 --> 00:03:31,620
+be used and anyway i mean it's just totally contrived i'm just doing it really quick
+
+29
+00:03:31,620 --> 00:03:37,880
+uh oh right right right i forgot about this this is this is sort of the problem okay so
+
+30
+00:03:37,880 --> 00:03:45,120
+uh yeah i don't know about this this is going to be interesting so
+
+31
+00:03:45,120 --> 00:03:54,740
+yeah we could do we could do underscore here and yeah all right so so let's let's actually do it
+
+32
+00:03:54,740 --> 00:03:59,260
+let's do let's do the two ways that i'm kind of getting into the two different things i want to
+
+33
+00:03:59,260 --> 00:04:05,820
+you i'm sorry this is very organized but um so this is working and it doesn't print anything right
+
+34
+00:04:05,820 --> 00:04:15,580
+why because um i mean let me do the full screen here all right so let's let's break it down so
+
+35
+00:04:15,580 --> 00:04:28,700
+first of all what's up with returning to uh what's up with this right uh
+
+36
+00:04:29,260 --> 00:04:46,440
+So what's up with the string error thing? Why are we returning two values? So returning two values is common. It's common in Go. In fact, it's more common than returning something and having to check out what its value is.
+
+37
+00:04:46,440 --> 00:04:48,220
+Now, I know there's lots of other languages that do that.
+
+38
+00:04:48,220 --> 00:04:52,060
+Some of the languages that will allow you to return any different type.
+
+39
+00:04:52,060 --> 00:05:03,440
+There are some languages that will say, you just return one thing and it can either be an array or it can be a tuple or it can be an error condition or whatever.
+
+40
+00:05:03,440 --> 00:05:08,240
+And it's up to the people calling it to decide what it is and to unpack it.
+
+41
+00:05:08,240 --> 00:05:13,020
+And that's very much not the idiomatic go-away as far as I know.
+
+42
+00:05:13,880 --> 00:05:16,440
+So this is very idiomatic go.
+
+43
+00:05:16,440 --> 00:05:19,640
+In fact, I tend to do something else.
+
+44
+00:05:19,640 --> 00:05:30,060
+I'll do, so like, I'll, if I, the only other way of doing this is like, I'll sometimes do this.
+
+45
+00:05:30,060 --> 00:05:32,100
+And this is, I'll return just a string.
+
+46
+00:05:32,100 --> 00:05:36,440
+But if I'm dealing with strings, and then I'll return an empty string as an error.
+
+47
+00:05:37,180 --> 00:05:43,220
+And then if the, if it's a true state, I mean, if you know something there, I'll return something
+
+48
+00:05:43,220 --> 00:05:51,820
+that's not empty. And that is only slightly better than returning two things at once.
+
+49
+00:05:51,820 --> 00:05:57,460
+Right. Because why? Because you, you have to check it. You still can't chain anything. So
+
+50
+00:05:57,460 --> 00:06:02,760
+a lot of people have been raised in, in languages that are, they like functional chaining, you know,
+
+51
+00:06:02,800 --> 00:06:08,880
+call this and then dot like kind of like the date system does for go but that is really not common
+
+52
+00:06:08,880 --> 00:06:15,560
+and go this is much more common so the reason for this is because there are no exceptions and there
+
+53
+00:06:15,560 --> 00:06:20,400
+never will be there have been exceptions have been proposed at least twice that i know of
+
+54
+00:06:20,400 --> 00:06:26,840
+and they've been shot down for good reason idiomatic go said this is idiomatic go idiomatic
+
+55
+00:06:26,840 --> 00:06:34,120
+go says deal with the error where it happens and it makes for code that looks annoying and longer
+
+56
+00:06:34,120 --> 00:06:39,880
+and stuff but it's better code i promise you it's better code because you know what's up you don't
+
+57
+00:06:39,880 --> 00:06:45,000
+have to put off all your hand error handling to the end of the page down in the exception somewhere
+
+58
+00:06:45,000 --> 00:06:51,400
+that you may or may not have trapped and that's really bad code to do that it's also extremely
+
+59
+00:06:51,400 --> 00:06:59,400
+poor practice to do anything that messes with execution inside of your function and this is one
+
+60
+00:06:59,400 --> 00:07:06,360
+of the reasons i want to show you this so uh okay so this is somebody asked about this this is this
+
+61
+00:07:06,360 --> 00:07:11,320
+is pretty common you can put in your if statements you can have initializers in your if statements
+
+62
+00:07:11,320 --> 00:07:16,600
+that means you can have multiple ones separated with semicolon and it's very common to do that
+
+63
+00:07:16,600 --> 00:07:22,180
+One of the reasons for doing that, though, that I want to show you is because that isolates the sort.
+
+64
+00:07:22,180 --> 00:07:25,020
+Some people think it's easier to write it that way, whatever.
+
+65
+00:07:25,020 --> 00:07:32,060
+But it isolates the scope of everything that's on this line into here, right?
+
+66
+00:07:32,060 --> 00:07:36,580
+So I actually don't use this particular way very often.
+
+67
+00:07:36,580 --> 00:07:38,520
+I tend to do this instead.
+
+68
+00:07:38,520 --> 00:07:41,920
+I'll say, you know, val comma error.
+
+69
+00:07:41,920 --> 00:07:46,180
+I mean, I would never use that name, but and I just bar like that, right?
+
+70
+00:07:46,600 --> 00:07:54,020
+and and then i will do uh if i have a macro for this even if error equals nil print the error and
+
+71
+00:07:54,020 --> 00:08:00,120
+do whatever uh this i want to show i want to caution you about something here so rather than
+
+72
+00:08:00,120 --> 00:08:08,020
+do this you will see uh recently for assigning a variable and an expression yeah so and it use
+
+73
+00:08:08,020 --> 00:08:13,820
+walrus operator yeah yeah python's trying to play catch up so so what do you got here so right here
+
+74
+00:08:13,820 --> 00:08:20,840
+we can return this is this is the sort of descent logic thing you know like only the exceptions are
+
+75
+00:08:20,840 --> 00:08:25,240
+the if statements and and you know the end result is what gets returned this is this there's no
+
+76
+00:08:25,240 --> 00:08:30,060
+reason to ever write an else statement almost ever and go if you're writing an l statement and go you
+
+77
+00:08:30,060 --> 00:08:35,460
+got to really stop and think why are you writing an l statement you know if statements yes switch
+
+78
+00:08:35,460 --> 00:08:40,320
+statements yes l statements no i mean if you're writing an l statement you probably came from
+
+79
+00:08:40,320 --> 00:08:44,140
+python because python doesn't have a switch statement but writing a big long if else if
+
+80
+00:08:44,140 --> 00:08:51,580
+else is like totally not idiomatic go people laugh at you so so so do this and after you've
+
+81
+00:08:51,580 --> 00:08:56,700
+seen enough code you'll see it so now in this particular case this return what does this return
+
+82
+00:08:56,700 --> 00:09:02,960
+do uh this seems well it absolutely is i like i don't like putting it on the same line personally
+
+83
+00:09:02,960 --> 00:09:07,000
+and the whole point of forcing you to handle the error up front is to have readability and
+
+84
+00:09:07,000 --> 00:09:12,860
+cleanliness and et cetera, et cetera. And that's why I, this is my kind of way to do it. Now,
+
+85
+00:09:12,860 --> 00:09:16,720
+sometimes I don't care about the error. And if you don't care about the error, you put underscore,
+
+86
+00:09:16,720 --> 00:09:21,200
+right? Everybody knows this. Sometimes I don't care about the value. Sometimes I want to see if
+
+87
+00:09:21,200 --> 00:09:29,000
+there was an error. And you do that, right? So on occasion, you might have to define both of them
+
+88
+00:09:29,000 --> 00:09:35,420
+up front. You might have to declare, if you have multiple errors in your file, it's probably a good
+
+89
+00:09:35,420 --> 00:09:42,160
+idea to define the error up front, right? To say something like this, to say like, to say error,
+
+90
+00:09:42,160 --> 00:09:49,980
+error, and then down here, what is it? Is it a string? So, val or something. And then you could
+
+91
+00:09:49,980 --> 00:09:56,720
+do var val, and then this becomes this. At a certain point, just be very, very careful, because
+
+92
+00:09:56,720 --> 00:10:02,280
+sometimes this, what is this up? What's up here, right? This has, one of these things has been
+
+93
+00:10:02,280 --> 00:10:08,260
+declared and the other one hasn't so this one is going is not going to be a new one it's going to
+
+94
+00:10:08,260 --> 00:10:12,380
+overwrite whatever the other one was and this is going to be a new one that one might not compile
+
+95
+00:10:12,380 --> 00:10:20,000
+if I remember right go uh run temp food I go there's there's one situation oopsie too many
+
+96
+00:10:20,000 --> 00:10:29,600
+return values all right so so here um so here's one here's the oh right right right right sorry
+
+97
+00:10:29,600 --> 00:10:36,460
+uh yeah so we would just do actually we don't need i'm keep thinking it's a regular function
+
+98
+00:10:36,460 --> 00:10:45,440
+so let me do this we do fmt println and val right and that that will that will probably compile let
+
+99
+00:10:45,440 --> 00:10:52,800
+me check yeah so this prince bar right calls bar here uh log dot fatal it seems weird okay so
+
+100
+00:10:52,800 --> 00:10:57,980
+so this okay i'm glad somebody asked and then we'll end this video i don't want to get too long
+
+101
+00:10:57,980 --> 00:11:03,940
+so you will sometimes first of all i have to absolutely tell you banish this from your
+
+102
+00:11:03,940 --> 00:11:09,480
+thinking it is all over in youtube it's all over in the beginner documents it's even in a lot of
+
+103
+00:11:09,480 --> 00:11:16,240
+print books that are really totally good and you should never ever do this i don't know why they
+
+104
+00:11:16,240 --> 00:11:20,760
+write it somebody along the way thought it would be a good idea to write it this way because it
+
+105
+00:11:20,760 --> 00:11:25,520
+made sense just to people who understand go but now we have beginners who've been using this what
+
+106
+00:11:25,520 --> 00:11:32,900
+i'm about to do so what i'm about to do is really really bad they'll put a panic here a panic error
+
+107
+00:11:32,900 --> 00:11:38,660
+if you ever write this code you should be fired on the fucking spot and yes i used an f word in
+
+108
+00:11:38,660 --> 00:11:46,960
+a youtube video seriously don't ever write this code and go ever don't ever write it okay and and
+
+109
+00:11:46,960 --> 00:11:53,960
+people people think that that panic is some sort of like you know simplified version of exceptions
+
+110
+00:11:53,960 --> 00:12:00,000
+and stuff. And there are ways you can do that that are very convoluted and too magical for my taste.
+
+111
+00:12:00,000 --> 00:12:06,580
+I'm just telling you, if you do this, people will yell at you because this, if you write code that
+
+112
+00:12:06,580 --> 00:12:13,620
+has a panic in it, there people, especially in a library, okay, in a library, that code will crash
+
+113
+00:12:13,620 --> 00:12:21,480
+with a huge, ugly, uncontrollable, unreadable, you know, problem. The only time you should be
+
+114
+00:12:21,480 --> 00:12:28,560
+panicking is if you have some sort of like magic going on in the beginning uh if it is with recover
+
+115
+00:12:28,560 --> 00:12:34,760
+hell no people do look i'm just telling you my opinion on that is using panic and recover is a
+
+116
+00:12:34,760 --> 00:12:40,220
+massive fail so it is a way for you to transfer you know processing to different areas of the
+
+117
+00:12:40,220 --> 00:12:46,980
+thing of the program and stuff but in every case it bypasses what you expect especially in a library
+
+118
+00:12:46,980 --> 00:12:51,900
+so if if you if you are writing a library that panics without a trap someplace else in the
+
+119
+00:12:51,900 --> 00:12:58,500
+library seriously shame on you that is like really bad code um because you you you have people
+
+120
+00:12:58,500 --> 00:13:02,300
+are going to be writing like kubernetes operators and stuff with this and all of a sudden boom you
+
+121
+00:13:02,300 --> 00:13:06,940
+got to panic and it blows it all to shit now there's a way that you can you can force there's
+
+122
+00:13:06,940 --> 00:13:11,900
+lots of ways for you to save your code from from dumb people who put panic in shit that shouldn't
+
+123
+00:13:11,900 --> 00:13:18,960
+be there but you just don't do it uh no i mean application if you're if you're in an application
+
+124
+00:13:18,960 --> 00:13:25,660
+so a couple places where panic makes sense to me uh uh yeah don't yeah people will python other
+
+125
+00:13:25,660 --> 00:13:29,600
+size things and think they're propagating an exception all that stuff that that is not a good
+
+126
+00:13:29,600 --> 00:13:35,180
+idea i'm just telling you it's not a good idea it's not just it's just not return an error instead
+
+127
+00:13:35,180 --> 00:13:41,220
+you know or or more importantly with something you can do you can do fmt uh i mean you can do log
+
+128
+00:13:41,220 --> 00:13:47,260
+log dot uh println uh or you can do log dot fatal if you want i don't like log dot fatal either
+
+129
+00:13:47,260 --> 00:13:51,180
+the bottom line you shouldn't be if you're in a library you should not be crashing the application
+
+130
+00:13:51,180 --> 00:13:55,860
+you just shouldn't be the whole point of the library is letting the people using your library
+
+131
+00:13:55,860 --> 00:13:59,720
+make those decisions if you make those decisions before they get a chance to deal with it that's
+
+132
+00:13:59,720 --> 00:14:07,480
+like really evil uh panic in maine i think i don't like panicking i don't panic at all i never panic
+
+133
+00:14:07,480 --> 00:14:14,040
+because why panic doesn't provide good information the only time that i will panic is if i have some
+
+134
+00:14:14,040 --> 00:14:20,840
+really special go code that has created a domain language syntax of some kind a domain so like if
+
+135
+00:14:20,840 --> 00:14:28,200
+i've created my own parser or something right and and and it's it it's the first part of the parser
+
+136
+00:14:28,200 --> 00:14:33,960
+has in main right has to like parse through all this code and it gets to a point it has an error
+
+137
+00:14:34,760 --> 00:14:38,440
+or it's got some sort of fatal thing like at some arguments there's another one so like if an
+
+138
+00:14:38,440 --> 00:14:44,600
+argument if an argument is missing or something that's absolutely mandatory then that you know
+
+139
+00:14:44,600 --> 00:14:51,000
+panic anytime you have a situation in the code that's equivalent to having a null pointer which
+
+140
+00:14:51,000 --> 00:14:54,920
+is one time when you should always panic but that's not your decision that's usually somebody
+
+141
+00:14:54,920 --> 00:15:00,120
+else's decision so so in those cases you know where they you're like checking for making sure
+
+142
+00:15:00,120 --> 00:15:03,120
+Your values are coming in, but I usually code by contract.
+
+143
+00:15:03,120 --> 00:15:05,300
+I mean, this has gotten really deep, really fast.
+
+144
+00:15:05,300 --> 00:15:07,460
+The point is, don't use Panic.
+
+145
+00:15:07,460 --> 00:15:08,560
+When in doubt, don't use it.
+
+146
+00:15:08,560 --> 00:15:12,300
+Use log println or something like that.
+
+147
+00:15:12,300 --> 00:15:15,220
+And by the way, when you use log println, it will print to standard error.
+
+148
+00:15:15,220 --> 00:15:17,900
+So any of the output that comes out, first of all, it's standardized.
+
+149
+00:15:17,900 --> 00:15:19,040
+They can redirect it.
+
+150
+00:15:19,040 --> 00:15:22,540
+The caller of your code can then decide what to do with your output.
+
+151
+00:15:22,540 --> 00:15:26,020
+They can say, I want to queue up this output and make it nice and pretty over here.
+
+152
+00:15:26,020 --> 00:15:29,940
+I just want to let it spew to the screen because it's an error, standard error, not
+
+153
+00:15:29,940 --> 00:15:33,540
+out. I can make them go somewhere else. It's really the standard way to do it. And it really
+
+154
+00:15:33,540 --> 00:15:38,460
+bothers me that that's not included in the beginner documentation, because that's the proper way to do
+
+155
+00:15:38,460 --> 00:15:44,940
+this. The proper way is to, for example, if you're even writing a basic test case, right, if you panic
+
+156
+00:15:44,940 --> 00:15:50,520
+in your test code, you'll have problems because the rest of the test won't run. As far as I know,
+
+157
+00:15:50,520 --> 00:15:55,800
+unless I've added some trap or something I'm unaware of, maybe that's possible. So the standard
+
+158
+00:15:55,800 --> 00:16:03,040
+and fmt goes to standard out yeah so so uh so log dot println is pretty standard it also puts a date
+
+159
+00:16:03,040 --> 00:16:08,200
+stamp on it and everything so if somebody wants to redirect like you can you can easily do this
+
+160
+00:16:08,200 --> 00:16:12,360
+this log println is really nice if you're writing a server or you're writing something that's going
+
+161
+00:16:12,360 --> 00:16:15,960
+to be running for a long time and you don't want to deal with all the logging formatting and stuff
+
+162
+00:16:15,960 --> 00:16:20,520
+in fact when you see a lot of the logs that come out of a lot of the kubernetes and cloud native
+
+163
+00:16:20,520 --> 00:16:25,220
+applications and stuff a lot of them are just using plain old log out just log print out println
+
+164
+00:16:25,220 --> 00:16:29,420
+Because you can tell because it's always got the same date stamp on it and it's got just a string.
+
+165
+00:16:29,420 --> 00:16:33,360
+And then it'll stringify whatever the error is automatically.
+
+166
+00:16:33,360 --> 00:16:34,220
+That's just a go thing.
+
+167
+00:16:34,220 --> 00:16:37,900
+So the moral of the story here is just remember do println.
+
+168
+00:16:37,900 --> 00:16:42,100
+And in my opinion, I think you should break these two down.
+
+169
+00:16:42,100 --> 00:16:53,880
+The only time I will usually that I like to combine a condition and whatever is happening over here is when I'm doing things like looking up key value pairs from a map.
+
+170
+00:16:54,560 --> 00:16:56,360
+Or I want to see if a thing exists.
+
+171
+00:16:56,360 --> 00:16:57,520
+It's a very idiomatic pattern.
+
+172
+00:16:57,520 --> 00:16:58,720
+We'll talk about that another day.
+
+173
+00:16:58,720 --> 00:17:02,260
+But when we're talking about errors, just catching the nil.
+
+174
+00:17:02,260 --> 00:17:06,520
+And the thing I'll leave you with, just get over it.
+
+175
+00:17:06,520 --> 00:17:09,600
+People complain about if error equals nil constantly.
+
+176
+00:17:09,600 --> 00:17:12,100
+It's like one of the number one things people complain about.
+
+177
+00:17:12,100 --> 00:17:13,940
+About, oh, go, you have to like this.
+
+178
+00:17:13,940 --> 00:17:17,460
+They keep bagging on it because it's a bad thing.
+
+179
+00:17:17,460 --> 00:17:20,820
+And then you have more people have been coding you for a year.
+
+180
+00:17:21,060 --> 00:17:27,420
+They come back and they almost always say, oh, man, I remember when I used to bag on if I'm so glad that's in there now.
+
+181
+00:17:27,420 --> 00:17:31,820
+Because, yes, it pushes a lot of the code vertically, you know, it makes your code more.
+
+182
+00:17:31,820 --> 00:17:36,780
+But what this does is it causes your code to be left justified and easy to read.
+
+183
+00:17:36,780 --> 00:17:39,600
+You can scan the main stuff that's happening.
+
+184
+00:17:39,600 --> 00:17:44,780
+And that's actually one of the things that's always been a value in the Go community is good, clean code.
+
+185
+00:17:44,780 --> 00:17:50,860
+And I can name a whole bunch of reasons that other languages have decided to throw that out the window.
+
+186
+00:17:51,060 --> 00:17:53,900
+Their code is completely and totally unreadable.
+
+187
+00:17:53,900 --> 00:17:54,820
+You can't follow it.
+
+188
+00:17:54,820 --> 00:17:58,140
+There's Go coders who make sure that you can't read their code.
+
+189
+00:17:58,140 --> 00:17:59,340
+Believe me, I've seen a ton of it.
+
+190
+00:17:59,340 --> 00:18:05,020
+But usually, if you stick with these idioms, you will write nice, clean, left-justified
+
+191
+00:18:05,020 --> 00:18:08,760
+code with very little nesting that's just easy to grok right away.
+
+192
+00:18:08,760 --> 00:18:10,060
+And that's the Go way.
+
+193
+00:18:10,060 --> 00:18:15,540
+The Go way is to make code easy to write, read, sustain, and to work with.
+
+194
+00:18:15,540 --> 00:18:16,640
+And that's the priority.
+
+195
+00:18:16,640 --> 00:18:25,660
+In fact, that's the priority over other things like, you know, really intense, no garbage collection performance, you know, which you can do that, by the way.
+
+196
+00:18:25,660 --> 00:18:26,720
+You can turn garbage collection off.
+
+197
+00:18:26,720 --> 00:18:28,640
+People don't know this, but you can't.
+
+198
+00:18:28,640 --> 00:18:30,780
+So so that's so that's it.
+
+199
+00:18:30,780 --> 00:18:32,680
+My tab with her set at two.
+
+200
+00:18:32,680 --> 00:18:34,440
+I don't think there's a standard for that.
+
+201
+00:18:34,440 --> 00:18:46,620
+Actually, no, I think the standard tab with this to have with what, you know, you're starting to just tab with his four.
+
+202
+00:18:46,640 --> 00:18:52,420
+i think the go standard is two because i'm i'm not doing anything fancy here i don't think
+
+203
+00:18:52,420 --> 00:18:57,420
+i don't think we should probably look at that up i don't know i think i think two is the standard
+
+204
+00:18:57,420 --> 00:19:02,980
+i think using four is would be good though i i might probably want to start using four again
+
+205
+00:19:02,980 --> 00:19:11,280
+um yeah i don't know oh no it's a tab that's right never mind i take it all back what am i
+
+206
+00:19:11,280 --> 00:19:19,320
+talking about so this is this is another go thing go go uses um go forces you to have tabs if you
+
+207
+00:19:19,320 --> 00:19:27,800
+don't have tabs it's not go it won't compile so uh you have to have tab indentation so you've got
+
+208
+00:19:27,800 --> 00:19:32,960
+to be using an editor that understands how to translate your tabs into into into spaces i
+
+209
+00:19:32,960 --> 00:19:37,560
+totally forgot about that yeah most editors will just do the format so i forgot i forgot i totally
+
+210
+00:19:37,560 --> 00:19:41,520
+forgot about the tab. That's how little it mattered to me, and I've got my tab set here
+
+211
+00:19:41,520 --> 00:19:45,880
+to do the indentation. To tell you the truth, you're probably right. I should probably
+
+212
+00:19:45,880 --> 00:19:53,980
+increase my tabbing in Go to be 2. It's a little tough for me on this 72-inch screen to
+
+213
+00:19:53,980 --> 00:20:00,640
+column, not inch, to pull it up. This has been a pretty long video. Hopefully, this helps you out
+
+214
+00:20:00,640 --> 00:20:06,240
+with the if nil equals nil sort of situation and help you understand it.
+
+215
+00:20:07,560 --> 00:20:09,780
+When in doubt, return the error, bottom line.
+
+216
+00:20:09,780 --> 00:20:13,240
+Sometimes you get away with the string,
+
+217
+00:20:13,240 --> 00:20:15,120
+but usually it's fine.
+
+218
+00:20:15,120 --> 00:20:16,340
+It's a good idea to do that anyway.
+
+219
+00:20:16,340 --> 00:20:18,820
+And then just know that when you do that,
+
+220
+00:20:18,820 --> 00:20:20,520
+I mean, even if you have a string,
+
+221
+00:20:20,520 --> 00:20:22,800
+they're still going to have to check the value.
+
+222
+00:20:22,800 --> 00:20:24,680
+They're going to check if they got a string or not, right?
+
+223
+00:20:24,680 --> 00:20:27,380
+So it's no extra work to return the error,
+
+224
+00:20:27,380 --> 00:20:29,300
+which allows you all kinds of different ways
+
+225
+00:20:29,300 --> 00:20:30,540
+to communicate back to your user.
+
+226
+00:20:30,540 --> 00:20:34,280
+So that's what I would recommend to do there.
+
+227
+00:20:34,280 --> 00:20:35,760
+That's all.
+
+228
+00:20:35,760 --> 00:20:37,060
+I'm going to end this video now.
+
+229
+00:20:37,560 --> 00:20:37,780
+Thank you.
+

@@ -1,0 +1,1988 @@
+1
+00:00:00,000 --> 00:00:17,680
+All right. So we're going to do a long form video today. This is a very simple thing in Go that we're going to try to accomplish. We're going to be parsing a cluster name and a user ID for that cluster. And the concept of a user in Kubernetes is complicated and I don't want to get into it.
+
+2
+00:00:17,940 --> 00:00:30,140
+So as far as we're concerned, all we're looking at doing is taking what looks like basically an email address, say rwxrob at dev, rwxrob at inf, at prod, whatever.
+
+3
+00:00:30,140 --> 00:00:40,480
+And we want the option to be able to also do just dev inf for prod and have it infer or prompt for the username.
+
+4
+00:00:40,480 --> 00:00:43,000
+So we're going to be writing just one of those functions.
+
+5
+00:00:43,000 --> 00:00:47,840
+in today, the first function is going to be is how do we parse, you know, how do we get these,
+
+6
+00:00:47,840 --> 00:00:51,660
+these data fields from this thing? It's a relatively simple thing to do. Anybody that's
+
+7
+00:00:51,660 --> 00:00:56,260
+done any show, um, or said anything to be like, why are you doing a whole video on this? Because
+
+8
+00:00:56,260 --> 00:01:01,360
+some of you who don't know go very well, and this would be a time to talk about how to do that. So,
+
+9
+00:01:01,360 --> 00:01:08,460
+um, let's start by talking about how to set up a, um, a test and a module. We're not going to
+
+10
+00:01:08,460 --> 00:01:12,300
+cover that right now. Just know this is in my lab. You can go back and look at this. Um, I've
+
+11
+00:01:12,300 --> 00:01:18,140
+already got a go module set up. Um, here was a go mod init. And so this is a module in its own
+
+12
+00:01:18,140 --> 00:01:22,900
+subdirectory of a, of a get repo, which is unusual, but it's because we're doing it in the lab. I
+
+13
+00:01:22,900 --> 00:01:28,840
+talk more about that in the lab video. Um, but so here we have util underscore test. So the first
+
+14
+00:01:28,840 --> 00:01:35,460
+thing is underscore test. Go is the idiom used by go to put test code in. So we have these inline
+
+15
+00:01:35,460 --> 00:01:42,160
+inline tests that we can write. And, um, and we're going to use example-based tests, which in a
+
+16
+00:01:42,160 --> 00:01:48,300
+nutshell are very simple. Example-based tests begin with example. They always have an output
+
+17
+00:01:48,300 --> 00:01:54,260
+colon. God, I've forgotten the colon so many times I can't tell you. You can also do unordered
+
+18
+00:01:54,260 --> 00:02:01,400
+space output, in which case each line will just be checked that it exists in any sort of order.
+
+19
+00:02:01,400 --> 00:02:04,960
+So if you have something that's doing randomization or something, a lot of people don't know that.
+
+20
+00:02:04,960 --> 00:02:08,340
+People know about testing and they know about example-based testing and they don't know that
+
+21
+00:02:08,340 --> 00:02:10,800
+There's another option here called unordered underscore output.
+
+22
+00:02:10,800 --> 00:02:16,700
+We're not going to use any of those, but just to know that you have a function, you have
+
+23
+00:02:16,700 --> 00:02:20,740
+an underscore test.go file, you have an example, whatever, and you have this.
+
+24
+00:02:20,740 --> 00:02:23,440
+A lot of people that are getting into GoTesting will see testing here.
+
+25
+00:02:23,440 --> 00:02:26,880
+A lot of people that write Go don't even know ExampleTest exists.
+
+26
+00:02:26,880 --> 00:02:30,340
+I'm not going to make a huge case for it now.
+
+27
+00:02:30,340 --> 00:02:35,120
+Just know that if you're, in my opinion, if your example-based tests also double as documentation
+
+28
+00:02:35,120 --> 00:02:37,120
+and can be run by the end user.
+
+29
+00:02:37,120 --> 00:02:39,540
+And they're very easy to read and understand by everybody.
+
+30
+00:02:39,540 --> 00:02:41,760
+So a lot of people look down on them
+
+31
+00:02:41,760 --> 00:02:43,640
+because they're not, you know, fancy-ass testing.
+
+32
+00:02:43,640 --> 00:02:45,960
+And just consider that.
+
+33
+00:02:45,960 --> 00:02:46,780
+Please consider it.
+
+34
+00:02:46,780 --> 00:02:47,680
+It's so much easier.
+
+35
+00:02:47,680 --> 00:02:50,860
+So this is a leftover test from another lab
+
+36
+00:02:50,860 --> 00:02:51,740
+that I was doing before.
+
+37
+00:02:51,740 --> 00:02:54,940
+And we're going to go ahead and do test-driven development
+
+38
+00:02:54,940 --> 00:02:56,400
+by writing our tests first.
+
+39
+00:02:56,400 --> 00:02:59,640
+So example, what are we going to call it?
+
+40
+00:02:59,640 --> 00:03:02,200
+This second part is the name of the function.
+
+41
+00:03:02,200 --> 00:03:04,440
+I'm going to call mine parse target.
+
+42
+00:03:05,100 --> 00:03:13,800
+And we just have a standard function, and I'm going to add output here, and just put something.
+
+43
+00:03:13,800 --> 00:03:16,160
+And that is a test right there.
+
+44
+00:03:16,160 --> 00:03:19,600
+So as far as tests go, that qualifies.
+
+45
+00:03:19,600 --> 00:03:24,740
+In fact, I can now run the test by doing go tests, and it will add it to the list.
+
+46
+00:03:24,740 --> 00:03:32,120
+This is running, of course, all of the tests in the suite here, which includes anything that begins with the example or the other ones.
+
+47
+00:03:32,580 --> 00:03:37,140
+so it's downloading the dependency the yaml stuff or the other tests if i just want to run the test
+
+48
+00:03:37,140 --> 00:03:43,860
+for that i can do dash run and i can use any valid regular expression to test it usually
+
+49
+00:03:43,860 --> 00:03:50,100
+you can just write the keyword in this case parse target which is scoped to this particular repo
+
+50
+00:03:50,100 --> 00:03:55,060
+and it will only run that test i can do a couple other really cool things
+
+51
+00:03:56,260 --> 00:04:01,760
+with this, uh, when doing, uh, test-based stuff. So one of the things that my favorite thing to do,
+
+52
+00:04:01,760 --> 00:04:07,940
+um, is to start up a new window and type test here for Tmux. Uh, so this is my test window.
+
+53
+00:04:07,940 --> 00:04:16,760
+And then to start up, um, ENT, oh, is it EN, uh, ENTR. And so what does ENTR do? Right. I'm going
+
+54
+00:04:16,760 --> 00:04:24,040
+to, I'm going to show you this. So VIC, I think it's, uh, GOTT. Yeah. Oh no, that's on change.
+
+55
+00:04:24,080 --> 00:04:28,680
+i have a different one okay i actually did a whole video about this um so i'm going to try
+
+56
+00:04:28,680 --> 00:04:34,060
+to remember it offhand but so entr runs whatever the program is that it's detected so we're going
+
+57
+00:04:34,060 --> 00:04:44,160
+to do uh go test dash run um but it it only runs one thing um so one of the the ways to cheat is to
+
+58
+00:04:44,160 --> 00:04:51,260
+put it in bash uh dash c um since it's only going to run the one program so we're going to bash dash
+
+59
+00:04:51,260 --> 00:04:57,600
+I think that's right. I don't remember. We're going to try. So go run and then, was it parse
+
+60
+00:04:57,600 --> 00:05:03,280
+target? Target. Now we run that. It's like, oh, it needs a list of file names, right? So we need to
+
+61
+00:05:03,280 --> 00:05:08,740
+send it some file names. So the easiest way to do this, if you just want to write the name of the
+
+62
+00:05:08,740 --> 00:05:14,720
+file, you can just do three of these and you can just type the file name if you want. And that will
+
+63
+00:05:14,720 --> 00:05:19,560
+only check for the change to that one. But that's not really what we want. We want any change to any
+
+64
+00:05:19,560 --> 00:05:24,800
+file in this directory or below. So we're going to actually do the other case of this. There's
+
+65
+00:05:24,800 --> 00:05:31,700
+lots of ways to do this, but probably the easiest is this. So find dot, and then anything with star
+
+66
+00:05:31,700 --> 00:05:39,600
+dot go, any of the go files change, then we want to rerun our test. So wait, did I do that right?
+
+67
+00:05:39,600 --> 00:05:45,660
+I think I did it wrong. I think it's like this. Yeah. Okay. So, so what is this doing? Actually,
+
+68
+00:05:45,660 --> 00:05:50,080
+it would be really nice if it cleared the screen every time, right? So let's do that. Clear colon.
+
+69
+00:05:50,080 --> 00:05:57,520
+And that's why we put bash-c. And now this test is running anytime anything changes. So we can go
+
+70
+00:05:57,520 --> 00:06:06,340
+into the util test and go make a change. And we can say fmt.parentaln. It has to be standard out.
+
+71
+00:06:08,720 --> 00:06:15,780
+and we can type something, and my test, oops, I'm a huge fan of backticks, just because they're
+
+72
+00:06:15,780 --> 00:06:20,820
+easier to read, they're the same, they're just, and also you can use library, so there's our go
+
+73
+00:06:20,820 --> 00:06:27,780
+test is passing, and we can go back, and we're good to go, so now it's time to start writing
+
+74
+00:06:27,780 --> 00:06:34,940
+some tests, right, so we, let's go ahead and stub a function, the parse target function, right now,
+
+75
+00:06:34,940 --> 00:06:40,460
+there is no parse target um and we're not calling it so it doesn't matter so but let's go ahead and
+
+76
+00:06:40,460 --> 00:06:48,980
+stub it let's do um i mean it could be in its own um file but we'll just put it in util.go anyway
+
+77
+00:06:48,980 --> 00:06:59,900
+it doesn't matter uh so funk uh parse uh target um and it's going to take uh what's it going to
+
+78
+00:06:59,900 --> 00:07:14,940
+return parse target, um, uh, okay. So we want to return, um, we want to return the username and
+
+79
+00:07:14,940 --> 00:07:22,880
+the cluster name. So we'll put you name, CL name, and both of those are strings. This is go, if you
+
+80
+00:07:22,880 --> 00:07:29,820
+don't know, um, and we're going to pass in, we're going to pass in a very simple string, uh,
+
+81
+00:07:29,900 --> 00:07:36,920
+and a lot of times you'll see people will put in a string here. Um, I, I like in a bit better
+
+82
+00:07:36,920 --> 00:07:45,180
+than that's, that's just my style. Um, and so by the way, please don't chat about anything once
+
+83
+00:07:45,180 --> 00:07:49,420
+we're recording, unless it's about the topic at hand just for now, that'd be appreciated. Thank
+
+84
+00:07:49,420 --> 00:07:53,740
+you. Uh, we're going to write some code here, but let's first of all, get this to work. This does
+
+85
+00:07:53,740 --> 00:08:00,980
+not work as it stands. So we're going to return. Now you could, these are, these are, since these
+
+86
+00:08:00,980 --> 00:08:08,680
+are named, I don't have to actually name them. I can just do a return. So that is actually valid
+
+87
+00:08:08,680 --> 00:08:16,180
+code. And we just do this. You name, these are also instantiated by the way. So I could do you
+
+88
+00:08:16,180 --> 00:08:23,720
+name equals user because, because the names are included in the return list. They get,
+
+89
+00:08:23,740 --> 00:08:32,520
+those get in those get defined automatically by go uh so it's a cluster and so now what we get
+
+90
+00:08:32,520 --> 00:08:37,660
+um in our parse target and actually i mean if we wanted to not have to close it and open all the
+
+91
+00:08:37,660 --> 00:08:44,100
+time we can put uh here we can put util.go and we can open up a new one and we can make this one
+
+92
+00:08:44,100 --> 00:08:55,000
+oops is it already 210 damn uh util underscore test dot go okay so then we can do open this up
+
+93
+00:08:55,000 --> 00:09:03,020
+ah all right um all right so so what's up with our test is our test still working okay let's
+
+94
+00:09:03,020 --> 00:09:15,100
+make this actually do it. Um, so let's say, um, uh, you, let's see, you name comma CL name,
+
+95
+00:09:15,100 --> 00:09:22,040
+uh, equals. And because we did util underscore test is our package. We have to qualify the
+
+96
+00:09:22,040 --> 00:09:29,720
+package. So util dot parse target. And I, I could use the, all the L completions is the
+
+97
+00:09:29,720 --> 00:09:34,680
+omni complete if I wanted I'm not I don't always use that but I could I don't even remember a lot
+
+98
+00:09:34,680 --> 00:09:46,040
+of times um parse target um and and then what uh we'll just say blah for now and we'll go check
+
+99
+00:09:46,040 --> 00:09:52,920
+our test okay so uh-oh it's undeclared okay so we got to fix it uh we haven't printed it right
+
+100
+00:09:52,920 --> 00:10:00,480
+so FMT, and we can actually print both of them next to each other. It does need to be println
+
+101
+00:10:00,480 --> 00:10:03,400
+instead of print, because it needs that line return at the end to parse it. The reflection
+
+102
+00:10:03,400 --> 00:10:09,820
+that uses the test suite needs it, so we got user and cluster, all right, so if we wanted to make
+
+103
+00:10:09,820 --> 00:10:19,980
+this pass, we can put user and cluster here, user, cluster, and we got our pass, okay, so,
+
+104
+00:10:19,980 --> 00:10:27,500
+but that's obviously not what we want. Um, uh, you know, if, um, so this is the part where you
+
+105
+00:10:27,500 --> 00:10:32,860
+could actually write several, you know, combinations. Let's do that. So let's start
+
+106
+00:10:32,860 --> 00:10:42,820
+with a simple one. Let's say we want, um, our next Rob at, uh, my cluster, how about prod?
+
+107
+00:10:43,780 --> 00:10:46,540
+All right, so that's one of the options.
+
+108
+00:10:46,540 --> 00:10:50,880
+I mean, we could do it more generically.
+
+109
+00:10:50,880 --> 00:10:54,980
+A user, user one, how about that?
+
+110
+00:10:54,980 --> 00:10:55,820
+User one at prod.
+
+111
+00:10:55,820 --> 00:10:58,520
+Now my test is going to fail.
+
+112
+00:10:58,520 --> 00:11:00,040
+It should fail.
+
+113
+00:11:00,040 --> 00:11:01,920
+It doesn't fail.
+
+114
+00:11:01,920 --> 00:11:02,680
+Oh, no.
+
+115
+00:11:02,680 --> 00:11:09,660
+Okay, so this should be user one at prod, right?
+
+116
+00:11:09,660 --> 00:11:10,700
+So let's force it to fail.
+
+117
+00:11:10,700 --> 00:11:12,340
+All right, now it's failing.
+
+118
+00:11:12,340 --> 00:11:16,900
+okay so so now you know we've got stuff to implement here let's implement this first use
+
+119
+00:11:16,900 --> 00:11:24,180
+case pretty quickly um so we'll go to one and we have these default values but we really don't want
+
+120
+00:11:24,180 --> 00:11:29,360
+those again that value has already been predefined so we really don't need it um and now it's time
+
+121
+00:11:29,360 --> 00:11:30,280
+to split
+
+122
+00:11:30,280 --> 00:11:37,640
+and i'm gonna look it up um but i wanted to remind myself a little bit
+
+123
+00:11:37,640 --> 00:11:47,780
+and we're going to use a switch statement here too okay so um we need to split this string up
+
+124
+00:11:47,780 --> 00:11:54,240
+right so in so we need to split up in right so we could do an internet search i'm going to do
+
+125
+00:11:54,240 --> 00:12:03,180
+the kind of things you would do how do i split a string in golang this is this is uh an internet
+
+126
+00:12:03,180 --> 00:12:09,360
+search. This is not ChatGPT. I don't have that activated right now. ChatGPT would probably show
+
+127
+00:12:09,360 --> 00:12:15,380
+you the same thing. There you go. So a couple of pages and we've got it. Golang splitting a string
+
+128
+00:12:15,380 --> 00:12:20,380
+using, so which split do we want? Do we want to use this one? So strings.split that resplits it
+
+129
+00:12:20,380 --> 00:12:28,020
+on a comma. Do we want to split end functions? So like if there's more stuff in there. So do we
+
+130
+00:12:28,020 --> 00:12:33,160
+want both of those? Let's try them, right? Let's try the easy one first. I'm deliberately
+
+131
+00:12:33,160 --> 00:12:40,580
+doing it this way so let's do uname comma cl name well let's first of all let's see how many
+
+132
+00:12:40,580 --> 00:12:44,980
+how many is this going to return and what does it return right strings dot split well
+
+133
+00:12:44,980 --> 00:12:48,740
+let's try that let's try it let's see if we can do this right i know this is not going to work
+
+134
+00:12:48,740 --> 00:12:57,660
+but let's try it strings dot split and we want an uh the string so in comma and then it's a we
+
+135
+00:12:57,660 --> 00:13:05,200
+want to split on at sign. Um, and I'm using again, backticks. I'm a fan of backticks instead of
+
+136
+00:13:05,200 --> 00:13:10,880
+double quotes. I just don't like reading double quotes. Um, that's a personal thing. So how's our
+
+137
+00:13:10,880 --> 00:13:16,240
+test? Well, okay. No new variables on the left side of blah. Now you can actually put this test
+
+138
+00:13:16,240 --> 00:13:20,820
+output on the same pane. Uh, I tend to have a separate window for it because it usually can
+
+139
+00:13:20,820 --> 00:13:24,980
+fill the whole screen. So especially when I'm doing this, uh, so I'm just, by the way, I'm just
+
+140
+00:13:24,980 --> 00:13:30,860
+control AAing back and forth. Um, and what do we have here? We have, we have, it's, it's not
+
+141
+00:13:30,860 --> 00:13:34,560
+splitting, right? It says, nope, there's no new variables on the left side of blah, assignment
+
+142
+00:13:34,560 --> 00:13:38,680
+variable, two variables, but string returns one variable. What does it return? Well, let's go look
+
+143
+00:13:38,680 --> 00:13:43,540
+and see what it returns. So I hover over it and I'm going to do shift capital. God, I can't even
+
+144
+00:13:43,540 --> 00:13:51,560
+remember K. I do, did I do it right? Uh, that was, that was bad. Oh boy. All right. We're going to
+
+145
+00:13:51,560 --> 00:13:56,000
+have to pause the video i don't have any of the go tools installed because i just installed the
+
+146
+00:13:56,000 --> 00:14:02,460
+stuff so uh we're gonna have to do plug install yeah i need to solve my you guys get a bonus
+
+147
+00:14:02,460 --> 00:14:08,380
+content you get to see me install my vim plugins um so i did colon uh plugin install
+
+148
+00:14:08,380 --> 00:14:14,020
+and unfortunately revive not found installing so we're going to be sitting here for a little
+
+149
+00:14:14,020 --> 00:14:19,780
+bit while installs all the go stuff um and let me let me talk about what that means while that's
+
+150
+00:14:19,780 --> 00:14:27,060
+happening um so this is really separate video content but i'm going to review it again uh if
+
+151
+00:14:27,060 --> 00:14:31,280
+you skip past this if you've already seen this in another video because i will make another video on
+
+152
+00:14:31,280 --> 00:14:39,960
+this so my vim rc has uh the go stuff in it so uh vim go do go install binaries um it's supposed
+
+153
+00:14:39,960 --> 00:14:46,220
+to do all the installation by default um when it when it installs the plugin but and that's what
+
+154
+00:14:46,220 --> 00:14:51,380
+it's doing right now the problem is is that this all these plug lines don't get run until you do
+
+155
+00:14:51,380 --> 00:14:56,900
+install plug for the first time and and i did not do that because i just barely installed my my dot
+
+156
+00:14:56,900 --> 00:15:04,900
+files so it's now in the middle of doing that and these these do take um quite a long time to install
+
+157
+00:15:04,900 --> 00:15:12,760
+uh so we're getting those it's no longer than it would take you to set up like um you know go land
+
+158
+00:15:12,760 --> 00:15:14,640
+or VS Code running Go.
+
+159
+00:15:14,640 --> 00:15:17,040
+So that's what it's doing right now.
+
+160
+00:15:17,040 --> 00:15:20,520
+We'll talk about a lot about how to set up MIM
+
+161
+00:15:20,520 --> 00:15:24,260
+for Go development when we do the 12-week series
+
+162
+00:15:24,260 --> 00:15:26,660
+on getting started with Go for Enterprise
+
+163
+00:15:26,660 --> 00:15:30,060
+beginning in January of next year.
+
+164
+00:15:30,060 --> 00:15:31,380
+So it's still a long ways away,
+
+165
+00:15:31,380 --> 00:15:32,600
+but I'll be doing a lot of programming
+
+166
+00:15:32,600 --> 00:15:36,080
+off and on during co-working days like I'm doing today.
+
+167
+00:15:36,080 --> 00:15:38,840
+But if you want to know why I generally
+
+168
+00:15:38,840 --> 00:15:40,700
+don't do a lot of coding, I made a video about that.
+
+169
+00:15:40,700 --> 00:15:41,320
+You can go watch that.
+
+170
+00:15:42,200 --> 00:15:50,360
+so we're waiting for this stuff to install go link ci linter comes in um there the other thing
+
+171
+00:15:50,360 --> 00:15:56,240
+that you might want to to include since we're doing this is ale uh ale is going to get us the
+
+172
+00:15:56,240 --> 00:16:03,640
+the line uh the course sort of gutter um you know notation that shows us something's wrong with a
+
+173
+00:16:03,640 --> 00:16:11,040
+line in real time um and then you don't necessarily have to run your test um but we're still kind of
+
+174
+00:16:11,040 --> 00:16:17,820
+waiting for all this to finish um some of it might be actually already enough we might be able to go
+
+175
+00:16:17,820 --> 00:16:24,300
+for it um you can always come back by the way if you accidentally error out of here um and it's
+
+176
+00:16:24,300 --> 00:16:30,300
+not completely done doing all this install uh you you can do that um it's still doing more though
+
+177
+00:16:30,300 --> 00:16:35,840
+you can see some of the other ones are coming in um it's putting a bunch of binaries and i'll show
+
+178
+00:16:35,840 --> 00:16:41,660
+the binaries um that it's putting in is putting in uh dot local slash bin it's loading up see all
+
+179
+00:16:41,660 --> 00:16:46,660
+these these are all the binaries that are used by vimgo uh either directly or direct indirectly
+
+180
+00:16:46,660 --> 00:16:50,340
+including the language server people ask all the time does go have a language server the answer is
+
+181
+00:16:50,340 --> 00:16:57,460
+yes it had one way before it was built into neo vim uh it had its own language server and like in
+
+182
+00:16:57,460 --> 00:17:05,060
+2013 it had its own language server so because they people wanted it um looks like it's done
+
+183
+00:17:05,060 --> 00:17:10,800
+okay finishing done okay that didn't take too long but i mean it's not you know it did take a
+
+184
+00:17:10,800 --> 00:17:16,500
+while so all right so now let's let's actually restart here um the reason i did that is because
+
+185
+00:17:16,500 --> 00:17:22,060
+i i caught see now it has a little oh no you have a problem here right see the little the little guy
+
+186
+00:17:22,060 --> 00:17:27,060
+the little it's going crossbones also k you see how down below it tells me what's wrong
+
+187
+00:17:27,060 --> 00:17:32,020
+it wasn't doing that before um it was now it's telling me the exact error i don't even have to
+
+188
+00:17:32,020 --> 00:17:37,000
+look it up right but if i want to look up the syntax of split i get on get my cursor on top of
+
+189
+00:17:37,000 --> 00:17:44,120
+it and i do shift k and i get you know something better right so now it actually the shift k is
+
+190
+00:17:44,120 --> 00:17:50,580
+aware of the syntax that uses go doc and it shows you the doc pretty damn cool right and so now we
+
+191
+00:17:50,580 --> 00:17:54,880
+have the split screen we can see that s is the string and the split is how many and it's going
+
+192
+00:17:54,880 --> 00:18:02,960
+to return a slice of strings. Or you can do equivalent count minus one if you want. So we
+
+193
+00:18:02,960 --> 00:18:08,760
+just push enter, go back out of there. So that's what we're going to get. So we actually have to
+
+194
+00:18:08,760 --> 00:18:16,640
+need to use an array here. So we can say, I don't know, we could say, I don't know, what should we
+
+195
+00:18:16,640 --> 00:18:23,900
+say? Out? We should say, how about F? It's not uncommon to use really small variable names based
+
+196
+00:18:23,900 --> 00:18:30,700
+on the scope um so f it says oh you're not using f uh then you can say you name equals now this
+
+197
+00:18:30,700 --> 00:18:35,180
+this this is the part that gets kind of crazy and i'm just going to write it wrong first so
+
+198
+00:18:35,180 --> 00:18:41,100
+you name is already defined up in the return value so during f zero i mean those of you code already
+
+199
+00:18:41,100 --> 00:18:45,020
+know this is going to have a problem right because what happens if there isn't one it's going to get
+
+200
+00:18:45,020 --> 00:18:52,220
+you an index error right so but let's actually write the test case for that um so so so so where's
+
+201
+00:18:52,220 --> 00:19:01,980
+our test here we go our path our task our passes our thing is passing um okay so this is this is
+
+202
+00:19:01,980 --> 00:19:07,620
+working for our one use case right well we have lots of use cases so let's check our other use
+
+203
+00:19:07,620 --> 00:19:15,460
+cases so let's go back to four go check those out um now you could make and there's many ways to do
+
+204
+00:19:15,460 --> 00:19:20,680
+this one of the ways could be adding so you could just change just yank this whole thing so by the
+
+205
+00:19:20,680 --> 00:19:27,640
+way, once we're now aware of Go, I can do this. I can do Y-A-F, and that'll yank the whole entire
+
+206
+00:19:27,640 --> 00:19:33,840
+function. And then I P, and I can paste that whole function down here. And then I can go to parse
+
+207
+00:19:33,840 --> 00:19:40,080
+target, and now I can qualify it. I can say no user. And you want that to be lowercase, at least
+
+208
+00:19:40,080 --> 00:19:46,060
+the first word, because that's part of the idiom. So now if we do this, we get rid of this, we'll see
+
+209
+00:19:46,060 --> 00:19:53,200
+that um it is not what we want and it'll give us the error that we are trying to get
+
+210
+00:19:53,200 --> 00:19:59,560
+it should get it anyway oh well actually we told it that we wanted only parse target
+
+211
+00:19:59,560 --> 00:20:06,880
+and uh it's passing because it's not running our new one example parse target no user
+
+212
+00:20:06,880 --> 00:20:14,780
+uh is is not working because it's not calling maybe it maybe oh because it's got an ad sign in
+
+213
+00:20:14,780 --> 00:20:22,000
+hmm there we go that's what we want we want that big ass panic there um all right so that's like
+
+214
+00:20:22,000 --> 00:20:26,160
+i can't do it i'm trying to access things that don't exist okay we wanted that error all right
+
+215
+00:20:26,160 --> 00:20:31,040
+so we forced that error now this there's a there's like a design consideration here do we want to
+
+216
+00:20:31,040 --> 00:20:38,000
+have a bunch of independent tiny little you know um you know things or do we want to pass a whole
+
+217
+00:20:38,000 --> 00:20:44,500
+bunch of different possibilities, right? Uh, that's really up to you. I, I tend to like having,
+
+218
+00:20:44,500 --> 00:20:49,600
+even though it's redundant, uh, I like having redundant, um, examples so that they pop, they
+
+219
+00:20:49,600 --> 00:20:53,200
+show up independently in the documentation, but you could put a loop here and then just loop
+
+220
+00:20:53,200 --> 00:21:00,500
+through all the values, right? That's also a possibility. Um, and I mean, if I was going to do
+
+221
+00:21:00,500 --> 00:21:07,260
+more than this, which we kind of need to do, right? Um, so let's actually go ahead and add it right
+
+222
+00:21:07,260 --> 00:21:13,960
+now so yaf we're downloading that whole function i mean we're copying the whole function and we're
+
+223
+00:21:13,960 --> 00:21:17,760
+going to come over here and we're going to do example parts target no user let's do no cluster
+
+224
+00:21:17,760 --> 00:21:24,680
+which is a this is not supposed to happen right this is supposed to crash so we're going to say
+
+225
+00:21:24,680 --> 00:21:36,400
+um uh user uh user one right now that should yeah that is a no cluster sort of situation
+
+226
+00:21:36,400 --> 00:21:44,200
+um so the this actually the proper behavior there is for it to return a user one uh because it
+
+227
+00:21:44,200 --> 00:21:49,000
+thinks that the cluster is there unless it has an at sign right and then we have yet another case
+
+228
+00:21:49,000 --> 00:21:59,280
+uh where we need to get um uh we have actually no cluster let's put these both in the same test
+
+229
+00:21:59,280 --> 00:22:08,460
+let's put a no cluster here um that this is also a no cluster right um and i mean this is kind of
+
+230
+00:22:08,460 --> 00:22:16,820
+two tests in one i don't like it i don't like it you know why because it's yeah why af one thing
+
+231
+00:22:16,820 --> 00:22:23,240
+let's do separation concerns i i would much rather see this kind of stuff than you know no cluster
+
+232
+00:22:23,240 --> 00:22:38,360
+but has at that, but, um, with at sign. I don't know. It doesn't matter. All right. So
+
+233
+00:22:38,360 --> 00:22:45,360
+I'll go to R2. Okay. We still got that other error. Um, let's see if we can fix that error
+
+234
+00:22:45,360 --> 00:22:48,560
+first. Okay. So you can actually individually, all of these are being run because they all have
+
+235
+00:22:48,560 --> 00:22:54,180
+parse target in the name, um, which is good. So we want to get rid of this panic. Uh, the reason
+
+236
+00:22:54,180 --> 00:22:59,140
+the panic is happening, if you know, go at all, you immediately know what's going on here. Um,
+
+237
+00:22:59,140 --> 00:23:07,940
+we are, uh, telling it that we are expecting it to have two fields, but we know for a fact that
+
+238
+00:23:07,940 --> 00:23:15,000
+it does not have two fields. Right. Um, and this gets kind of interesting because if we could use
+
+239
+00:23:15,000 --> 00:23:23,860
+split n here, right? And until we want two fields, let's see what happens there. Does that fix it?
+
+240
+00:23:23,860 --> 00:23:31,140
+Probably not. No, it does not fix it. Error index out of range. So if it has less than two,
+
+241
+00:23:31,140 --> 00:23:35,700
+it's still going to be a problem, right? Split n isolates it down. I'm kind of getting ahead of
+
+242
+00:23:35,700 --> 00:23:41,880
+myself, but that's going to get rid of a problem we haven't hit yet. So we actually need to do a
+
+243
+00:23:41,880 --> 00:23:49,740
+test here, right? So we have to say if, and this is where the switch kind of comes in. So if the
+
+244
+00:23:49,740 --> 00:24:00,300
+length of F is greater than zero, actually, if it's zero, what do we want to do? Do we want to
+
+245
+00:24:00,300 --> 00:24:05,500
+have an error? Or do we want to just return empty values? Probably want to return empty values,
+
+246
+00:24:05,500 --> 00:24:10,840
+right? So we could do this. If the length of value of F is zero, go ahead and bail.
+
+247
+00:24:11,880 --> 00:24:21,520
+and return, uh, just return, right? So, so let's make a test case for that.
+
+248
+00:24:21,520 --> 00:24:29,540
+Uh, what is the test case for that? And you can say no user, uh, you can say, okay, Y-A-F.
+
+249
+00:24:30,440 --> 00:24:43,700
+we could say empty parse target um uh nothing parse target you know nothing at all then what
+
+250
+00:24:43,700 --> 00:24:48,540
+right what would that be actually how do we how can we fix our test so it just tests this one
+
+251
+00:24:48,540 --> 00:24:52,600
+let me go to our three eight we do it looks like it's doing a bunch of tests all at once
+
+252
+00:24:52,600 --> 00:24:59,660
+um all right let's change our test case let's say we only want parse target nothing
+
+253
+00:24:59,660 --> 00:25:06,300
+really to change this back i always forget parse target underscore nothing all right so
+
+254
+00:25:06,300 --> 00:25:15,480
+still not working so let's figure that out uh parse target nothing parse target blah blah so
+
+255
+00:25:15,480 --> 00:25:16,720
+That's blowing up, right?
+
+256
+00:25:16,720 --> 00:25:20,240
+One, sorry, if the length of 0 is return.
+
+257
+00:25:20,240 --> 00:25:26,640
+Oh, sorry, the length of in.
+
+258
+00:25:26,640 --> 00:25:29,020
+Yeah.
+
+259
+00:25:29,020 --> 00:25:33,700
+Actually, you know what we can do?
+
+260
+00:25:33,700 --> 00:25:37,040
+We can put this first, right?
+
+261
+00:25:37,040 --> 00:25:40,580
+We can put that first because that's like, you know,
+
+262
+00:25:40,580 --> 00:25:42,340
+we want to error out really quickly on that one.
+
+263
+00:25:42,340 --> 00:25:44,600
+So I go to 2 here.
+
+264
+00:25:45,480 --> 00:25:53,100
+got nothing user one okay so it should have got it says it wanted users one that's because our
+
+265
+00:25:53,100 --> 00:26:00,900
+test is still wrong so in this case we want it to be empty and that will be a successful test
+
+266
+00:26:00,900 --> 00:26:06,560
+strangely enough so there we go we're passing um let's actually break something else so
+
+267
+00:26:06,560 --> 00:26:14,120
+do we have a specific one we want to break let's see what's next so we have no thing what what if
+
+268
+00:26:14,120 --> 00:26:20,340
+we have, what if we just have, I mean, so everything else is, it has at least one, one character,
+
+269
+00:26:20,340 --> 00:26:26,680
+right? Um, if we have anything at all, we're going to assume it's a, we're going to assume
+
+270
+00:26:26,680 --> 00:26:33,840
+it's a cluster, right? Um, I mean, that's what we're kind of doing. We're assuming it's a cluster.
+
+271
+00:26:33,840 --> 00:26:39,140
+We, it's either, either it has added the front or it's just, or it's just the cluster name. If
+
+272
+00:26:39,140 --> 00:26:45,900
+it's by itself it's a cluster name right because we're going to infer the user uh we're going to
+
+273
+00:26:45,900 --> 00:26:51,440
+infer infer the user we're going to make user i mean it we could if it's by itself we want it to be
+
+274
+00:26:51,440 --> 00:26:59,320
+a user no if it's by itself we want it to be a cluster right okay let me let's just run them all
+
+275
+00:26:59,320 --> 00:27:07,000
+again all right so so where are we um actually we got too many things crashing so this is actually
+
+276
+00:27:07,000 --> 00:27:12,360
+something I always do. Um, I'm going to comment out the test code rather than isolate the tests
+
+277
+00:27:12,360 --> 00:27:17,560
+and, and, and we'll come, come back to it. We had those, these ones are all working. So let's,
+
+278
+00:27:17,560 --> 00:27:21,860
+let's, let's isolate the test. There we go. So everything's working. Now it's like expose our
+
+279
+00:27:21,860 --> 00:27:29,620
+test cases one at a time. So, um, if we just have one thing, then, uh, we want just cluster, right?
+
+280
+00:27:30,220 --> 00:27:33,200
+So we should say, no user, we should say just cluster.
+
+281
+00:27:33,200 --> 00:27:36,420
+And that should be prod.
+
+282
+00:27:36,420 --> 00:27:39,560
+And we know this is going to fail, right?
+
+283
+00:27:39,560 --> 00:27:40,540
+So let's do that.
+
+284
+00:27:40,540 --> 00:27:42,640
+So what does this code look like now?
+
+285
+00:27:42,640 --> 00:27:44,940
+It's getting a little bit ugly.
+
+286
+00:27:44,940 --> 00:27:46,720
+I'll add the right spaces out.
+
+287
+00:27:46,720 --> 00:27:48,020
+So we have the split.
+
+288
+00:27:48,020 --> 00:27:50,680
+So now what?
+
+289
+00:27:50,680 --> 00:28:01,660
+So now we can say if the length of F is greater than 0, is greater than 0, then what?
+
+290
+00:28:01,660 --> 00:28:06,360
+The length is greater than 0, then we have this going on.
+
+291
+00:28:06,360 --> 00:28:07,860
+I got a message I got to go answer.
+
+292
+00:28:07,860 --> 00:28:12,740
+So you name equals F0, and this one equals F1, right?
+
+293
+00:28:12,740 --> 00:28:19,220
+That should cover us, except for this one here, right?
+
+294
+00:28:19,220 --> 00:28:26,800
+so we actually have kind of a sub case um if the length of f which we could actually do this we
+
+295
+00:28:26,800 --> 00:28:34,880
+could say uh fl or lf length of f if you want it's not that expensive to look it up because it gets
+
+296
+00:28:34,880 --> 00:28:41,420
+in line by the compiler but if i mean if you want it to you can do that so you can do lf so if lf is
+
+297
+00:28:41,420 --> 00:28:48,600
+greater than zero there's actually a better way to do this which i'll show you in a bit um lf um
+
+298
+00:28:48,600 --> 00:28:56,640
+is greater than one, then that means we've got enough stuff to do. And that's pretty intuitive
+
+299
+00:28:56,640 --> 00:29:01,620
+just by looking at it. And let's just, let's check our tests. Okay. Our tests pass, right?
+
+300
+00:29:01,620 --> 00:29:08,140
+Okay. So this is pretty ugly though. So let's introduce you to the switch statement where you
+
+301
+00:29:08,140 --> 00:29:13,060
+don't have to write length of F one time. And this is what we're going to do now. So switch
+
+302
+00:29:13,060 --> 00:29:23,040
+length of f. And we're going to put a block here. And we don't need this anymore. And now we can say
+
+303
+00:29:23,040 --> 00:29:33,140
+case is 0. Case the length is 0, do this. Case the length is 1, do this. Case 2, do this.
+
+304
+00:29:33,140 --> 00:29:42,200
+And default, do this. Then is, yeah, there's a couple of weird cases there.
+
+305
+00:29:43,060 --> 00:29:45,460
+This is my particular favorite way to do this.
+
+306
+00:29:45,460 --> 00:29:51,340
+So if it's zero, so for some reason we tried to split
+
+307
+00:29:51,340 --> 00:29:53,380
+and we didn't get anything,
+
+308
+00:29:53,380 --> 00:29:56,360
+the cool thing about this is it actually takes care
+
+309
+00:29:56,360 --> 00:29:57,140
+of this other case.
+
+310
+00:29:57,140 --> 00:30:00,360
+So we could actually just do return here.
+
+311
+00:30:00,360 --> 00:30:03,160
+I just think it makes the code a lot easier to read.
+
+312
+00:30:03,160 --> 00:30:08,900
+And then case one, if there's only one thing,
+
+313
+00:30:09,420 --> 00:30:14,940
+then we have clName equals F0.
+
+314
+00:30:14,940 --> 00:30:21,800
+If there's two, then we have the uname equals F0,
+
+315
+00:30:21,800 --> 00:30:27,440
+and the clName equals F1.
+
+316
+00:30:27,440 --> 00:30:30,500
+And if it has more than that, that's actually an error.
+
+317
+00:30:30,500 --> 00:30:32,460
+So we have to decide what to do with that.
+
+318
+00:30:32,460 --> 00:30:37,900
+And the way to fix that is to get rid of the default, actually.
+
+319
+00:30:39,000 --> 00:30:46,600
+and to say you should never have more than two things and the way to do that is to use split
+
+320
+00:30:46,600 --> 00:30:54,840
+n instead split n is guaranteed and this actually is going to fix a bug um that we might have and
+
+321
+00:30:54,840 --> 00:31:02,440
+this is not this is one of those edge cases um that did you you you would not realize so
+
+322
+00:31:02,440 --> 00:31:06,840
+let me let's actually create a test case for the for the mistake um because i know about it
+
+323
+00:31:07,400 --> 00:31:15,960
+so so here we go so we have just the cluster and our test is working um we could have a yaf grab
+
+324
+00:31:15,960 --> 00:31:23,320
+this function again make another copy let's say um i mean we have the username already uh that one
+
+325
+00:31:23,320 --> 00:31:34,040
+worked um we need a adjust user but let's say um uh cluster uh with this is a very educated right
+
+326
+00:31:34,040 --> 00:31:38,200
+with at sign now i don't know why but what happens if you have a cluster that's got an
+
+327
+00:31:38,200 --> 00:31:49,400
+outside in it prod at location right what do you get now this is a mess this is a weird one right
+
+328
+00:31:49,400 --> 00:31:56,920
+in fact i kind of think that the use of assuming that that this assuming that you have that the
+
+329
+00:31:56,920 --> 00:32:03,160
+the ad sign is the thing it assumes that you can't have at signs in your in your name um so
+
+330
+00:32:03,160 --> 00:32:11,960
+but strictly speaking um this is a case where you would do it so you user one at this is a very edgy
+
+331
+00:32:11,960 --> 00:32:19,480
+case but what would this be right you would get the wrong name so let's say somebody actually um
+
+332
+00:32:20,520 --> 00:32:27,220
+does this kind of thing um you'd see it wanted prod and it got the wrong thing right uh what it
+
+333
+00:32:27,220 --> 00:32:33,880
+really should be the output here should really be uh prod at location and that's not going to work
+
+334
+00:32:33,880 --> 00:32:40,560
+right why because it's not parsing it right it's like first of all we're only parsing two things
+
+335
+00:32:40,560 --> 00:32:48,060
+well there's another case here right uh there's a default here and we can just do println actually
+
+336
+00:32:48,060 --> 00:33:01,340
+let's do log uh if i do log all the time log log dot print ln uh uh made it um and and and and and
+
+337
+00:33:01,340 --> 00:33:08,780
+we can print uh print all of f here and that'll actually log uh let's go to two now if you get
+
+338
+00:33:08,780 --> 00:33:13,340
+there see it says made it so we have user one prod and location that's how you can do some debugging
+
+339
+00:33:13,340 --> 00:33:19,220
+by the way, turn the logger on. Um, and you can see that it, it's overly parsing. It's overly
+
+340
+00:33:19,220 --> 00:33:24,500
+zealous, right? So, so this is the kind of thing that would be mixed, but this is going to be fixed
+
+341
+00:33:24,500 --> 00:33:29,720
+by SprintEd. So it's just, I don't know how, you know, sticklery you want to be about it, but
+
+342
+00:33:29,720 --> 00:33:38,120
+that actually fixes the problem more or less, right? Because it's, uh, you know, it's parsing
+
+343
+00:33:38,120 --> 00:33:43,740
+the right thing it's actually not getting to mated anymore because it's still two it's just
+
+344
+00:33:43,740 --> 00:33:51,040
+parsed two things and it put all of the rest into the single into the one um and and that's it we're
+
+345
+00:33:51,040 --> 00:33:58,700
+done so we can go to four we can come over here we can say uh user one uh and then product location
+
+346
+00:33:58,700 --> 00:34:05,040
+and we should probably that should all of our tests should pass okay so that is a pretty basic
+
+347
+00:34:05,040 --> 00:34:12,980
+thing in go to do um that is all the code you need to do to do a basic parsing um any language
+
+348
+00:34:12,980 --> 00:34:18,540
+will have you you know being able to split a thing is a pretty basic thing um but i figured
+
+349
+00:34:18,540 --> 00:34:24,740
+i'd go ahead and cover it um why not assert why do you use fmp print we covered that already
+
+350
+00:34:24,740 --> 00:34:36,180
+uh assert is not a thing in go we're using example-based testing and uh we're not using
+
+351
+00:34:36,180 --> 00:34:41,120
+any of the third-party libraries which are completely unnecessary um for this kind of thing
+
+352
+00:34:41,120 --> 00:34:48,420
+so that's why uh there's there is no assert in go there is there are stuff you can do with the test
+
+353
+00:34:48,420 --> 00:34:54,720
+with it with the there's two ways to do testing you can use the testing um package uh or you
+
+354
+00:34:54,720 --> 00:35:00,880
+use the uh example you know you can use the example based testing that's built in and uses reflection
+
+355
+00:35:00,880 --> 00:35:05,040
+the advantage of this is that you get automatic documentation for your stuff so let me give you a
+
+356
+00:35:05,040 --> 00:35:13,680
+sense of that go uh doc uh well this one you don't get to see you can see runnable examples if you
+
+357
+00:35:13,680 --> 00:35:18,560
+use example based testing so um that gives you something to go search for if you want to search
+
+358
+00:35:18,560 --> 00:35:24,980
+search for that. So that's what you would be looking for. The difference between you name
+
+359
+00:35:24,980 --> 00:35:31,760
+equals X, you name equals, and you name equals CL name equals X. But you can't tell the difference
+
+360
+00:35:31,760 --> 00:35:40,180
+between you name equals X. Right. This, this particular case has a kind of a flaw with the
+
+361
+00:35:40,180 --> 00:35:48,640
+assumption which is that you if there is only one thing you don't know whether it's a a um if
+
+362
+00:35:48,640 --> 00:35:57,740
+there's only one thing then it's automatically assumed to be uh a cluster name and the username
+
+363
+00:35:57,740 --> 00:36:04,720
+is blank so there this so actually let's let's do that let's let's document it right so uh parse
+
+364
+00:36:04,720 --> 00:36:16,580
+target, um, parse target, uh, parses, uh, an input string containing, containing, uh, the cluster
+
+365
+00:36:16,580 --> 00:36:33,320
+name and optional, uh, user for that cluster, uh, separated by an at sign. And, um, there we go.
+
+366
+00:36:33,320 --> 00:36:46,340
+uh if uh let's see if uh that's it so yeah i mean if you put an add sign in your in your cluster
+
+367
+00:36:46,340 --> 00:36:58,360
+there is a case uh note uh that clusters are generally assumed to not have at signs in their
+
+368
+00:36:58,360 --> 00:37:18,060
+names, but if they do, the username is required to parse them correctly. So that's it. Not the best
+
+369
+00:37:18,060 --> 00:37:28,380
+of all, but how you doing, Micro? Um, so yeah, so that's it. Uh, this is a case where the use case
+
+370
+00:37:28,380 --> 00:37:38,140
+for this is K log in space, uh, prod K log in space user at prod. And that is it. So there is
+
+371
+00:37:38,140 --> 00:37:47,380
+no additional requirement to have that. Now we could, we, if we said user at then, and we wanted
+
+372
+00:37:47,380 --> 00:37:51,480
+to use the default cluster. So the default is the cluster must always be provided, right?
+
+373
+00:37:51,480 --> 00:37:57,700
+The cluster name
+
+374
+00:37:57,700 --> 00:38:02,080
+is always required.
+
+375
+00:38:02,080 --> 00:38:07,540
+And just in case you're wondering, by the way, did you see
+
+376
+00:38:07,540 --> 00:38:11,520
+what I just did there? So GoPLS has built-in
+
+377
+00:38:11,520 --> 00:38:15,340
+support for comment formatting. So if you're on here,
+
+378
+00:38:15,340 --> 00:38:23,120
+you can do gw and then up bracket or whatever left bracket to do that thing so you can get you
+
+379
+00:38:23,120 --> 00:38:27,920
+can get your stuff to look really good and pretty and stuff and you see godoc now it'll show you the
+
+380
+00:38:27,920 --> 00:38:37,300
+godoc for uh for this particular thing uh parse target so you can do godoc-l all will give you
+
+381
+00:38:37,300 --> 00:38:43,380
+the the documentation gets built in automatically um that's all on that one i i gotta go do some
+
+382
+00:38:43,380 --> 00:38:48,580
+other stuff. But if you have any other questions about that, let me know. If you want to put any
+
+383
+00:38:48,580 --> 00:38:54,840
+comments in the stuff below, please let the comments in YouTube. There's always debate
+
+384
+00:38:54,840 --> 00:39:01,200
+about how to do it better. But I just wanted to give people a very easy idea. Before we leave,
+
+385
+00:39:01,200 --> 00:39:06,720
+though, let's actually uncomment these other edge use cases. So this is really important that people
+
+386
+00:39:06,720 --> 00:39:20,420
+see, um, uh, let's see, um, no, no cluster. Uh, so, uh, let's see. Uh, let's see. No cluster
+
+387
+00:39:20,420 --> 00:39:33,460
+interprets, uh, takes, uh, assumes, uh, user is cluster. And the cool thing about this is that
+
+388
+00:39:33,460 --> 00:39:37,340
+would go straight in the documentation example so they would see it and they would know and they
+
+389
+00:39:37,340 --> 00:39:42,380
+would say that's not right that's weird but we want that right we want them to see that that's
+
+390
+00:39:42,380 --> 00:39:49,000
+part of our business logic our business logic is deliberately kind of you know i deliberately made
+
+391
+00:39:49,000 --> 00:39:55,380
+an example where i put um uh the username and it's like it's going to try to find a cluster name
+
+392
+00:39:55,380 --> 00:40:03,120
+my name user right um and actually you know we could say you could even you know do a print app
+
+393
+00:40:03,120 --> 00:40:12,160
+here. Actually, don't even need that, really. We still do println and then do user and then
+
+394
+00:40:12,160 --> 00:40:26,060
+cluster. Whoops. You can do cluster here. Uh-huh. So, and there we go. User, cluster, cluster.
+
+395
+00:40:26,060 --> 00:40:32,620
+Yeah, that's kind of a problem, huh? I mean, or we could do printf here. Let's do printf. That's
+
+396
+00:40:32,620 --> 00:40:41,520
+better yeah you know why because we can actually do quote so yeah let's do q here uh cluster
+
+397
+00:40:41,520 --> 00:40:47,560
+q q is an automatic quoting uh that's built in we do probably if you got to put an end though
+
+398
+00:40:47,560 --> 00:40:53,080
+which means you got to use double quotes instead of single um now we can do you know the standard
+
+399
+00:40:53,080 --> 00:41:02,300
+stuff seal name and there you go now you can see that this that's actually very specific i'm going
+
+400
+00:41:02,300 --> 00:41:09,540
+to go cut and paste this out of there and put this in my test so now my test will pass
+
+401
+00:41:09,540 --> 00:41:18,920
+and we're good so now our last test um what if the user puts an add sign this is an absolute
+
+402
+00:41:18,920 --> 00:41:28,140
+fail this should not work um but i don't i don't know how we should fail this situation let's
+
+403
+00:41:28,140 --> 00:41:33,180
+actually see how it's failing right now it's passing right now it's it's saying that user one
+
+404
+00:41:33,180 --> 00:41:38,800
+and that there is no cluster name the cluster name is actually empty so this this is actually
+
+405
+00:41:38,800 --> 00:41:49,260
+a valid use case um so we're gonna be very explicit here and print this out and the answer
+
+406
+00:41:49,260 --> 00:41:55,200
+should be and by the way you see how much easier just to write the test if i was doing all of this
+
+407
+00:41:55,200 --> 00:41:56,720
+by asserting values and everything,
+
+408
+00:41:56,720 --> 00:41:59,600
+it would be so much harder than to just test the output.
+
+409
+00:41:59,600 --> 00:42:04,760
+So again, user-based testing is so much better in my opinion.
+
+410
+00:42:04,760 --> 00:42:06,520
+You see here it's user one.
+
+411
+00:42:06,520 --> 00:42:10,600
+So we can go in here and can say user one with no cluster name.
+
+412
+00:42:10,600 --> 00:42:14,880
+So this is a very, again, it's super easy to read the test.
+
+413
+00:42:14,880 --> 00:42:15,680
+I'm going to say this again.
+
+414
+00:42:15,680 --> 00:42:19,160
+Use example-based testing first.
+
+415
+00:42:19,160 --> 00:42:21,720
+Default to user-based testing
+
+416
+00:42:21,720 --> 00:42:27,080
+because you get simplified testing that's easy to read that just uses standard out just like
+
+417
+00:42:27,080 --> 00:42:31,480
+you're writing print statements because you are writing print statements you get stuff that
+
+418
+00:42:31,480 --> 00:42:36,140
+automatically gets documented in all your documentation so you tend to write tests that
+
+419
+00:42:36,140 --> 00:42:42,020
+are human readable and understandable instead of these really complicated obfuscated tests that are
+
+420
+00:42:42,020 --> 00:42:48,220
+going to take 20 minutes to figure out what it's even testing so and and three you get you know
+
+421
+00:42:48,220 --> 00:42:56,980
+you get this built-in ability for other people to expand on your tests without having to fully
+
+422
+00:42:56,980 --> 00:43:01,580
+understand your really complicated single test case. They can just go in there and they can
+
+423
+00:43:01,580 --> 00:43:06,940
+modify the one you have, change the expected criteria in the output, and boom, they're good
+
+424
+00:43:06,940 --> 00:43:12,620
+to go. So it's actually easier to expand and add new use cases by other testers. Lots of strong
+
+425
+00:43:12,620 --> 00:43:20,900
+reasons to use that um so here we go so now we pass again and we've got multiple test cases and
+
+426
+00:43:20,900 --> 00:43:25,660
+they're all covered here and they're all included in the documentation uh which you can go look up
+
+427
+00:43:25,660 --> 00:43:30,980
+on go.dev or whatever um the the examples do not show up in the command line because documentation
+
+428
+00:43:30,980 --> 00:43:38,320
+obviously but they do i don't think they do i don't know go doc dash oh yeah they don't is it
+
+429
+00:43:38,320 --> 00:43:40,000
+Does Godoc have something?
+
+430
+00:43:40,000 --> 00:43:40,700
+I don't know.
+
+431
+00:43:40,700 --> 00:43:41,580
+Let's go check.
+
+432
+00:43:41,580 --> 00:43:44,860
+I don't think there's a way to print out the tests.
+
+433
+00:43:44,860 --> 00:43:46,960
+Yeah, we've been doing coding.
+
+434
+00:43:46,960 --> 00:43:50,840
+So command short one line representation source.
+
+435
+00:43:50,840 --> 00:43:52,820
+I'm exploring symbols now.
+
+436
+00:43:52,820 --> 00:43:54,680
+Show all documentation, symbol matching, changes.
+
+437
+00:43:54,680 --> 00:43:57,840
+Yeah, it doesn't show that.
+
+438
+00:43:57,840 --> 00:44:00,600
+So, oh, one other thing I wanted to show you.
+
+439
+00:44:00,600 --> 00:44:01,820
+So while we're doing,
+
+440
+00:44:01,820 --> 00:44:03,860
+you remember when we wrote our documentation on the utility?
+
+441
+00:44:03,860 --> 00:44:07,900
+You see how this document is here?
+
+442
+00:44:08,100 --> 00:44:15,660
+documentation is here when we are in our test code over here whoops right there we go um when
+
+443
+00:44:15,660 --> 00:44:20,840
+we're in here uh we can actually test our documentation in here with yeah you guessed it
+
+444
+00:44:20,840 --> 00:44:28,660
+capital k and it will pull in our documentation in real time and it will show all of that um
+
+445
+00:44:28,660 --> 00:44:34,980
+so so there you go you see you got parses input and stuff and it tells you the exact
+
+446
+00:44:34,980 --> 00:44:41,280
+documentation so that came so you get all that for free right um you can also look up the actual
+
+447
+00:44:41,280 --> 00:44:49,800
+source code that was used uh with um god which one is it i can't remember i can't my my my commands
+
+448
+00:44:49,800 --> 00:44:55,200
+are i can't remember edit which which is the one that looks it's been a while i'm kind of embarrassed
+
+449
+00:44:55,200 --> 00:45:04,240
+um i can't remember it right now is it control is it control o which one is it control l or
+
+450
+00:45:04,240 --> 00:45:09,260
+control gosh dang it i can't remember what's someone that looks up the source code
+
+451
+00:45:09,260 --> 00:45:16,660
+i it's been a long time since i go to go i've been coding good the gpi stuff a lot and i haven't
+
+452
+00:45:16,660 --> 00:45:20,700
+been doing this i need to figure out yet i'm i'm like totally spacing on it but you have to know
+
+453
+00:45:20,700 --> 00:45:25,380
+this is like really important so control capital i can't believe my fingers don't remember it
+
+454
+00:45:25,380 --> 00:45:30,880
+i guess because i'm doing a video of course um what's someone that looks up the source code
+
+455
+00:45:30,880 --> 00:45:33,060
+and jumps around. Go to Definition
+
+456
+00:45:33,060 --> 00:45:33,960
+and BIM. Yeah, what is it?
+
+457
+00:45:33,960 --> 00:45:35,780
+What is it?
+
+458
+00:45:35,780 --> 00:45:38,860
+I can't remember.
+
+459
+00:45:38,860 --> 00:45:40,240
+Is it, is it, uh,
+
+460
+00:45:40,240 --> 00:45:42,740
+I think it's, is it
+
+461
+00:45:42,740 --> 00:45:45,140
+is it, it's not,
+
+462
+00:45:45,140 --> 00:45:46,000
+I don't think it's GH.
+
+463
+00:45:46,000 --> 00:45:49,140
+No, I don't, I don't think that's it.
+
+464
+00:45:49,140 --> 00:45:51,660
+Is that it?
+
+465
+00:45:51,660 --> 00:45:54,340
+No.
+
+466
+00:45:54,340 --> 00:45:57,020
+No, it's, um, it's something else.
+
+467
+00:45:57,020 --> 00:45:59,000
+It's something else. Um, I,
+
+468
+00:45:59,000 --> 00:45:59,760
+it's,
+
+469
+00:45:59,760 --> 00:46:04,140
+and you can, you can, you can, you can, it's, it's O or something.
+
+470
+00:46:04,140 --> 00:46:10,920
+I don't think it's all pester, you know. Oh, that's it. Oh no, that's not it.
+
+471
+00:46:10,920 --> 00:46:16,920
+I can't believe I can't remember it. I'm so embarrassed. Yeah. Well,
+
+472
+00:46:16,920 --> 00:46:20,540
+just goes to show you I've been using, I don't use this very much,
+
+473
+00:46:20,540 --> 00:46:24,600
+but this is how you bounce around between, uh, and it's, it's,
+
+474
+00:46:24,600 --> 00:46:35,240
+it's n and p and o and i oh is it zero yeah is it control left bracket no it's not oh that's it
+
+475
+00:46:35,240 --> 00:46:39,700
+yeah that's it i was i was doing i was doing the left bracket instead of the right
+
+476
+00:46:39,700 --> 00:46:49,460
+yeah and j that's the one yeah thank you yeah um yeah that's definitely it it's actually no
+
+477
+00:46:49,460 --> 00:46:57,640
+what's the one that goes back now it's like is it oh yeah it's oh okay all right all right you know
+
+478
+00:46:57,640 --> 00:47:04,220
+so i i can never remember that one so my i i was pretty damn close it's control it's a vim thing
+
+479
+00:47:04,220 --> 00:47:13,560
+uh i don't use alt for that ever no um yeah uh gd is the other option yeah uh i don't think gd
+
+480
+00:47:13,560 --> 00:47:23,400
+does it oh gd does it i don't use gd i like gd but how do i go back so i have mine i have mindset to
+
+481
+00:47:23,400 --> 00:47:33,400
+to to p no to o o goes to back ctrl o for me goes back ctrl o is the one that will back it'll go back
+
+482
+00:47:33,400 --> 00:47:40,360
+in your list like while you're doing it'll continue to go back to your last thing um gd that's easier
+
+483
+00:47:40,360 --> 00:47:43,840
+to type. I like GDA. I haven't used that a lot. So thank you for telling me about that.
+
+484
+00:47:43,840 --> 00:47:51,200
+So yeah, again, I'm, yeah. All right. So here we are.
+
+485
+00:47:51,200 --> 00:47:59,740
+He's going to quit the whole thing. Anyway, so if you're on here and you want to jump to where
+
+486
+00:47:59,740 --> 00:48:10,240
+that code is, was written, I have control right bracket that goes there. And I totally
+
+487
+00:48:10,240 --> 00:48:13,460
+forgot about that and now i'm probably going to use gd and if you want to go back though that's
+
+488
+00:48:13,460 --> 00:48:18,840
+the part i always remember forget it's control is it control o or is it p it's o control o
+
+489
+00:48:18,840 --> 00:48:25,780
+so control p goes there and control o goes back i i don't know if i even like those options now
+
+490
+00:48:25,780 --> 00:48:31,240
+that i know about gd those of you who are mem pros even more than me are going to be like oh my god
+
+491
+00:48:31,240 --> 00:48:39,540
+um uh control o basically remembers the last buffer you had open no matter what buffer it was
+
+492
+00:48:39,540 --> 00:48:45,540
+and it goes back to it so these are these are bim isms that i have not really been using my
+
+493
+00:48:45,540 --> 00:48:49,780
+whole life that's why they're so hard for me to remember anyway now you know how to do it so you
+
+494
+00:48:49,780 --> 00:48:55,920
+can do shift k to look up what's what's going on there um and you can do a control right bracket
+
+495
+00:48:55,920 --> 00:49:03,460
+to go to its source uh you can do control o uh to go back or you can do now they just learned gd
+
+496
+00:49:03,460 --> 00:49:13,260
+to go to it, and then Control-O to go back, and stuff. So that's all stuff you can do. That's
+
+497
+00:49:13,260 --> 00:49:16,600
+the end of that video. Leave a comment there.
+

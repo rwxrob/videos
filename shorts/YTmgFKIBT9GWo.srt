@@ -1,0 +1,36 @@
+1
+00:00:00,000 --> 00:00:06,960
+all right how much disk space do you need for your linux virtual machine i put 100 gigabytes
+
+2
+00:00:06,960 --> 00:00:14,400
+the default is usually 20. the reason i put 100 is because we are going to be using
+
+3
+00:00:14,400 --> 00:00:19,440
+uh disk storage by the way don't do the one do the one where it incrementally grows
+
+4
+00:00:19,440 --> 00:00:25,520
+um and we'll go through that whole thing but the reason that it's 100 is because we are going to be
+
+5
+00:00:25,520 --> 00:00:31,280
+doing container stuff. The reason we're using a virtual machine at all is so that you can run
+
+6
+00:00:31,280 --> 00:00:37,880
+things like Minikube and Docker and, and, and all, you know, Podman and all of the tools for
+
+7
+00:00:37,880 --> 00:00:42,500
+doing containerization and playing around with containers. As soon as you start doing any amount
+
+8
+00:00:42,500 --> 00:00:52,200
+of containers inside of a virtual machine, you start to run into the disk space limitations.
+
+9
+00:00:52,200 --> 00:00:56,880
+Otherwise, I would normally say 20 gigabytes is plenty for a virtual machine.
+

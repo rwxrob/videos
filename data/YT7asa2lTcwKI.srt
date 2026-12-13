@@ -1,0 +1,360 @@
+1
+00:00:00,000 --> 00:00:06,180
+There we go. So I've been asked a lot what a Linux filter is. This is a word I haven't used
+
+2
+00:00:06,180 --> 00:00:15,400
+in a long time. And basically, a filter is a command that accepts any command that accepts
+
+3
+00:00:15,400 --> 00:00:26,900
+standard input. So that's the main purpose of a filter. Now, I suppose we should say,
+
+4
+00:00:26,900 --> 00:00:40,900
+with the intent to transform or filter the incoming lines or buffer.
+
+5
+00:00:40,900 --> 00:00:44,260
+So there's actually two types of filters.
+
+6
+00:00:44,260 --> 00:00:52,320
+There's line buffer filters, which are like this.
+
+7
+00:00:55,120 --> 00:00:57,880
+And I'm going to show you this, so I'm going to put this in here.
+
+8
+00:00:57,880 --> 00:01:03,200
+So this is actually a pretty fancy trick.
+
+9
+00:01:03,200 --> 00:01:08,560
+I'm going to go ahead and show you this right now.
+
+10
+00:01:08,560 --> 00:01:11,500
+So here's a filter.
+
+11
+00:01:11,500 --> 00:01:13,740
+Oops.
+
+12
+00:01:13,740 --> 00:01:18,380
+I'll put the colors bash.
+
+13
+00:01:18,380 --> 00:01:22,620
+So here is an example of a filter.
+
+14
+00:01:22,620 --> 00:01:30,680
+So I don't think that's going to convey into, it's going to be interesting.
+
+15
+00:01:30,680 --> 00:01:33,440
+I wonder how that's going to go as a description.
+
+16
+00:01:33,440 --> 00:01:39,360
+So this is an example of a filter program, but a simpler filter might be something like
+
+17
+00:01:39,360 --> 00:01:41,080
+this one.
+
+18
+00:01:41,080 --> 00:01:45,800
+So actually, let me go ahead and read it in.
+
+19
+00:01:45,800 --> 00:01:51,080
+Whoops, R temp foo, I already put it in here.
+
+20
+00:01:51,940 --> 00:01:58,780
+So, shell script, as you can see, this just reads in standard input.
+
+21
+00:01:58,780 --> 00:02:02,200
+And IFS, you always want to do that.
+
+22
+00:02:02,200 --> 00:02:07,100
+That changes it to read line returns, not spaces as the separator.
+
+23
+00:02:07,100 --> 00:02:13,000
+And dash R says, ignore any backslash crap that might exist.
+
+24
+00:02:13,000 --> 00:02:13,820
+You always want that.
+
+25
+00:02:13,820 --> 00:02:18,760
+Anytime you do a while line, just always type IFS read dash R.
+
+26
+00:02:18,760 --> 00:02:20,480
+You'll just be so happy you did.
+
+27
+00:02:21,300 --> 00:02:26,300
+And then down here, it says, whatever the first argument to the script is, let's use that.
+
+28
+00:02:26,300 --> 00:02:29,640
+But if it's not there, then let's use hashtag.
+
+29
+00:02:29,640 --> 00:02:35,460
+So I can actually use this right now to comment out these two lines.
+
+30
+00:02:35,460 --> 00:02:38,860
+So I use the magic wand-y kind of things, right?
+
+31
+00:02:38,860 --> 00:02:43,460
+So I type exclamation point and then a right bracket.
+
+32
+00:02:43,460 --> 00:02:51,100
+There's a million combinations to get that to work, which just turns it into an ed command down here, which is an x slash ed command.
+
+33
+00:02:51,220 --> 00:02:59,280
+x is the new ed, and so, and vi is x, so vi is the standard edder. Anyway, and now I say cmt,
+
+34
+00:02:59,280 --> 00:03:08,680
+so that passes the lines one at a time to this program right here, actually, and then what?
+
+35
+00:03:08,680 --> 00:03:15,100
+It prints out each line with its replacement, so it puts a line return in front of it, right?
+
+36
+00:03:15,620 --> 00:03:20,400
+I can do the same thing with another value.
+
+37
+00:03:20,400 --> 00:03:24,740
+I could say I wanted something like this.
+
+38
+00:03:24,740 --> 00:03:26,180
+Now it'll do that.
+
+39
+00:03:26,180 --> 00:03:30,080
+Much easier than visual mode, by the way.
+
+40
+00:03:30,080 --> 00:03:45,320
+Learning to use filters properly is a critical part of mastering Unix.
+
+41
+00:03:45,620 --> 00:03:55,540
+Linux and the Linux philosophy. So in fact, this is specifically mentioned. If you go do some
+
+42
+00:03:55,540 --> 00:04:00,100
+research, you can look at the Unix philosophy and read about it. You will see that the Unix philosophy
+
+43
+00:04:00,100 --> 00:04:06,180
+is full of filters. You should make everything, all your scripts should do one thing really well,
+
+44
+00:04:06,180 --> 00:04:12,580
+integrate with everything else, and be filters if they can be. If you want to happily, if you want
+
+45
+00:04:12,580 --> 00:04:19,940
+to turn your your subroutines into filters you can do that i'm gonna i'm gonna get this code is
+
+46
+00:04:19,940 --> 00:04:25,460
+not i don't believe this code is going to convey we're going to figure it out um so i'm going to
+
+47
+00:04:25,460 --> 00:04:33,540
+leave it in here there's well let's say let's say you wanted to grab all of of the stuff instead of
+
+48
+00:04:33,540 --> 00:04:37,940
+just like if you're using pandoc or something right maybe you don't want to transform each line
+
+49
+00:04:37,940 --> 00:04:43,940
+as you go right maybe you don't want to do that maybe you want to transform like like everything
+
+50
+00:04:43,940 --> 00:04:49,700
+maybe you want to take all of the input lines together and pass that as a single argument or
+
+51
+00:04:49,700 --> 00:04:56,500
+whatever into pandoc or some other program without the line stuff there is another way to do that
+
+52
+00:04:56,500 --> 00:05:05,220
+and i'm going to put that here right now so it's called filter buffer it's actually quite a bit
+
+53
+00:05:05,220 --> 00:05:17,580
+easier to do this. And what this does is this grabs all the lines and puts them in there
+
+54
+00:05:17,580 --> 00:05:23,260
+instead. And we're not going to get into funk name or any of these things. If you want to
+
+55
+00:05:23,260 --> 00:05:30,060
+unpack what this does, I strongly recommend it. But when you use these things, you're going to
+
+56
+00:05:30,060 --> 00:05:40,040
+need to have some sort of function so my func uh you know and then you up here you would have it
+
+57
+00:05:40,040 --> 00:05:49,680
+you'd have it be uh you'd say filter and then you give it you pass all the arguments and it's really
+
+58
+00:05:49,680 --> 00:05:54,740
+important part really important and return uh whatever the filter was so that'll bail out of
+
+59
+00:05:54,740 --> 00:06:01,860
+the filter if it matched. Otherwise, it calls recursively into itself, right? So then you could
+
+60
+00:06:01,860 --> 00:06:11,540
+say, we could actually make this into our filter, right? So instead of having to do all that code
+
+61
+00:06:11,540 --> 00:06:20,140
+up there, we could just do this. You just say echo line line, and this will be called on every item
+
+62
+00:06:20,140 --> 00:06:28,660
+that happens so so that's another way to do it and actually no that doesn't we
+
+63
+00:06:28,660 --> 00:06:35,740
+don't need we don't need line we need we just need we only want to do one line
+
+64
+00:06:35,740 --> 00:06:40,420
+at a time that's what the filter thing is here for so this is a this is kind of
+
+65
+00:06:40,420 --> 00:06:51,020
+nice. You put echo, uh, yeah. And then, oh, and then the rest of whatever is passed in. That's
+
+66
+00:06:51,020 --> 00:06:59,400
+what this is. So that, that passes in all the arguments. So, so, so yeah, there's a lot to
+
+67
+00:06:59,400 --> 00:07:04,000
+unpack there. I mean, you know, stay tuned and keep looking at it. So the answer to the question
+
+68
+00:07:04,000 --> 00:07:11,920
+is what is the unix linux filter command a filter command is just a command that accepts standard
+
+69
+00:07:11,920 --> 00:07:17,680
+input and transforms each line at a time or reads the entire buffer and then transforms that and
+
+70
+00:07:17,680 --> 00:07:27,520
+sends it on its way why are filters better uh filters are superior uh to other plugin approaches
+
+71
+00:07:30,400 --> 00:07:45,760
+because they so easily attach together into pipelines, right? And this is a real nice thing.
+
+72
+00:07:45,760 --> 00:07:51,440
+If I had done all of this in Lua or something, I could not have made it into a pipeline.
+
+73
+00:07:52,320 --> 00:08:06,000
+but because i did i can do this i can say uh i can echo i don't know like blah blah
+
+74
+00:08:06,000 --> 00:08:10,720
+here i mean you know let's pretend that right and then send that to
+
+75
+00:08:10,720 --> 00:08:20,720
+uh temp foo and you can see it comments it out right so i mean i could even do it so i wanted
+
+76
+00:08:20,720 --> 00:08:28,880
+colors the the point of this is that this this script can be combined in any number of unforeseen
+
+77
+00:08:28,880 --> 00:08:33,660
+ways that you might it might even it's probably it's going to fix problems you don't even know
+
+78
+00:08:33,660 --> 00:08:39,080
+you have later that's the reason to use filters is to build these pipeline items and if it takes
+
+79
+00:08:39,080 --> 00:08:47,200
+by the way if if this takes if i do temp foo with with this as an argument it'll do the same thing
+
+80
+00:08:47,200 --> 00:08:51,140
+actually no it won't because that one's hard-coded we didn't put the filter in
+
+81
+00:08:51,140 --> 00:08:55,720
+there but you know what I'm saying so the the filter that's the advantage of
+
+82
+00:08:55,720 --> 00:09:01,000
+that that filter thing so this that filter thing that I showed you the
+
+83
+00:09:01,000 --> 00:09:08,560
+reason it's written that way is so that you can do either or either if you pass
+
+84
+00:09:08,560 --> 00:09:12,040
+an argument it uses the argument otherwise it'll accept what's coming in
+
+85
+00:09:12,040 --> 00:09:19,660
+So that's it. Have fun with that. Take a look at that. You really need to learn how to write a
+
+86
+00:09:19,660 --> 00:09:24,460
+filter in Unix. If you do not know how to write a filter in a shell script, you don't know Unix
+
+87
+00:09:24,460 --> 00:09:29,780
+and you don't know Linux. And it's one of the most basic, basic tenets of the Unix philosophy.
+
+88
+00:09:29,780 --> 00:09:39,020
+So you really, really, really need to learn it. Go play with it. Here comes Eric. Nice to see you,
+
+89
+00:09:39,020 --> 00:09:42,120
+Eric, it comes raining in at the end of our video.
+
+90
+00:09:42,120 --> 00:09:46,800
+Stop.
+

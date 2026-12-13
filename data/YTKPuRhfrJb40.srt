@@ -1,0 +1,616 @@
+1
+00:00:00,000 --> 00:00:07,380
+guys another video all right i got the question what do you think of killer coda and the answer
+
+2
+00:00:07,380 --> 00:00:14,980
+is actually pretty simple it's the same answer i have for most of these webified things
+
+3
+00:00:14,980 --> 00:00:23,860
+it's okay okay so what is killer coda this is killer coda uh those of you know het tanis
+
+4
+00:00:23,860 --> 00:00:29,380
+h-e-t underscore t-a-n-i-s one of my favorite favorite all-time streamers very very capable
+
+5
+00:00:29,380 --> 00:00:37,540
+engineer and technologist uh very selfless constantly helping others learn and het tennis
+
+6
+00:00:37,540 --> 00:00:46,300
+has produced tons of stuff on killer coda um these little containerized um challenges like you know
+
+7
+00:00:46,300 --> 00:00:50,300
+go set up a kubernetes cluster go do this thing go prepare for the certification het has got
+
+8
+00:00:50,300 --> 00:00:57,360
+dozens of certifications i have zero um and that's also for something of the same reason
+
+9
+00:00:57,360 --> 00:01:09,040
+i don't believe in for education uh things as much as i believe in real things so what do i
+
+10
+00:01:09,040 --> 00:01:16,480
+mean by that if you have a chance to practice learning how to set up a kubernetes cluster
+
+11
+00:01:16,480 --> 00:01:21,000
+even though i gave mine i donated all my my clusters i donated about 20 grand worth of
+
+12
+00:01:21,000 --> 00:01:25,960
+computers and kubernetes clusters to a community college um i don't have them here anymore i just
+
+13
+00:01:25,960 --> 00:01:37,740
+have a tower but in my opinion having a true system is always better than an emulated system
+
+14
+00:01:37,740 --> 00:01:43,020
+so and especially when when the when this when education is concerned so when you look at
+
+15
+00:01:43,020 --> 00:01:49,640
+something like killer coda here we have you know a bunch of really great things that we can go
+
+16
+00:01:49,640 --> 00:01:58,240
+through that have throwaway stuff. Um, and the idea is, is that, you know, it's ephemeral and
+
+17
+00:01:58,240 --> 00:02:05,320
+then you do it and then you set it up and then it goes away. Right. And there, there are other
+
+18
+00:02:05,320 --> 00:02:10,100
+systems that are like this. So another one that comes to mind, if you guys know about, um, track
+
+19
+00:02:10,100 --> 00:02:14,840
+me or hack the box, we actually just got raided from somebody who was doing track me a lot. Um,
+
+20
+00:02:14,840 --> 00:02:19,180
+I have like a premium membership on the hack the box and I haven't used it in a long time because
+
+21
+00:02:19,180 --> 00:02:25,020
+they haven't been doing hacking in a while um i really love it but it's the same idea um
+
+22
+00:02:25,020 --> 00:02:31,640
+you know when it comes to security things uh when it comes to security things and cloud things
+
+23
+00:02:31,640 --> 00:02:37,320
+it does make sense to have these kind of turnkey see if you can set it up the way that it's going
+
+24
+00:02:37,320 --> 00:02:41,280
+to pass kind of situation and containers have really really helped with this o'reilly has the
+
+25
+00:02:41,280 --> 00:02:49,960
+same thing. Um, there's a really long thread with REPLIT, R-E-P-L dot I-T. Uh, Amjad and I had
+
+26
+00:02:49,960 --> 00:02:55,420
+quite, uh, the exchange when it first came out like six years ago, three years ago, uh, before
+
+27
+00:02:55,420 --> 00:02:59,800
+it got any of its Series A financing or anything. And this is another site, um, if you don't know
+
+28
+00:02:59,800 --> 00:03:07,400
+about REPLIT, um, but it's the same idea, right? Um, REPL, uh, it, and the reason I'm bringing up
+
+29
+00:03:07,400 --> 00:03:11,940
+the REPLIT thing, because if you search for, I'm just going to show you, if you search
+
+30
+00:03:11,940 --> 00:03:21,580
+for Rob Ma and REPLIT, you will see my thoughts on this, and hopefully, I don't know, it's
+
+31
+00:03:21,580 --> 00:03:27,380
+on Medium, maybe I changed it to Medium, back when I wrote it, I don't maintain my Medium
+
+32
+00:03:27,380 --> 00:03:33,300
+blog at all, I have it in several years, but this is really, really old stuff, I mean,
+
+33
+00:03:33,400 --> 00:03:35,440
+really, really, really old stuff.
+
+34
+00:03:35,440 --> 00:03:40,100
+I'm trying to find it here.
+
+35
+00:03:40,100 --> 00:03:45,180
+I'm sorry if it's taking me so long.
+
+36
+00:03:45,180 --> 00:03:47,380
+This is going into the video.
+
+37
+00:03:47,380 --> 00:03:49,120
+Problem with Repa.
+
+38
+00:03:49,120 --> 00:03:51,120
+Okay, so this was six years ago I wrote this.
+
+39
+00:03:51,120 --> 00:03:53,200
+I'll put a link in the description,
+
+40
+00:03:53,200 --> 00:03:55,780
+but if you search for RWXRob, okay, Repa.
+
+41
+00:03:55,780 --> 00:04:01,920
+If you really care to know my opinion on Killer Coda,
+
+42
+00:04:02,920 --> 00:04:07,120
+The opinion is encapsulated really well in this write-up.
+
+43
+00:04:07,120 --> 00:04:13,320
+And you can read the back and forth that I go through here
+
+44
+00:04:13,320 --> 00:04:18,020
+as I try to come up with, you know,
+
+45
+00:04:18,020 --> 00:04:23,020
+my thoughts and feelings about four education platforms of any kind.
+
+46
+00:04:23,020 --> 00:04:25,240
+And that's it. That's it.
+
+47
+00:04:25,240 --> 00:04:26,560
+You guys can make your own decision.
+
+48
+00:04:26,560 --> 00:04:28,140
+Do I think it helps you?
+
+49
+00:04:28,140 --> 00:04:29,640
+Yes, I do think it helps you.
+
+50
+00:04:29,720 --> 00:04:35,600
+But I think it would help you more to spend the time doing the things that are outlined
+
+51
+00:04:35,600 --> 00:04:42,660
+in these challenges using your own system in your own lab that you've set up.
+
+52
+00:04:42,660 --> 00:04:48,040
+And the fundamental takeaway from that, and we'll wrap the video up here, is that when
+
+53
+00:04:48,040 --> 00:04:53,300
+you do things as if you were doing them on the job in your own personal lab, you end
+
+54
+00:04:53,300 --> 00:05:00,660
+up creating habits and practices that will sustain you through work without a dependency
+
+55
+00:05:00,660 --> 00:05:06,740
+on the educational platform in this case the question is killer coda or replet or you know
+
+56
+00:05:06,740 --> 00:05:13,840
+code spaces or any of these things that people have out there right if you actually create a
+
+57
+00:05:13,840 --> 00:05:20,580
+dependency on your own lab and you take the time to set up your own kubernetes cluster and to spin
+
+58
+00:05:20,580 --> 00:05:25,380
+up you know a sandbox environment for yourself to do the testing of the thing that you want to learn
+
+59
+00:05:25,380 --> 00:05:31,400
+and frankly you can just read the stuff from killer coda or in a book or anything and say
+
+60
+00:05:31,400 --> 00:05:34,380
+here's the thing you need how to do this is what you need how to practice to do this is the task
+
+61
+00:05:34,380 --> 00:05:39,240
+required for this job and then you can go through the things and learn practice doing those things
+
+62
+00:05:39,240 --> 00:05:47,140
+in your own home lab environment or in your own cloud instance right but you're using exactly the
+
+63
+00:05:47,140 --> 00:05:53,860
+same technologies and the same skills that you would use on the job you're not creating an
+
+64
+00:05:53,860 --> 00:06:01,840
+intermediate dependency on an educational platform and i'll end with a very big failure on my part
+
+65
+00:06:01,840 --> 00:06:10,960
+when i started uh skill stack in 2013 uh for the sake of of you know easiness i had
+
+66
+00:06:10,960 --> 00:06:18,460
+you know 150 people or so all logging into a centralized multi-user server because that's
+
+67
+00:06:18,460 --> 00:06:24,720
+how i was raised you know multi-user linux servers was the way to do things and these people
+
+68
+00:06:24,720 --> 00:06:30,920
+from ages 9 to 19 were able to just log in from anywhere any computer anywhere and they could log
+
+69
+00:06:30,920 --> 00:06:36,280
+into the server my server skill stack and they could do their work and stuff and there's lots
+
+70
+00:06:36,280 --> 00:06:40,320
+of fun stories about that we actually had a kid sent to the principal's office for using ssh and
+
+71
+00:06:40,320 --> 00:06:44,360
+logging into a server while he was in another class and he was bored at school. Somebody saw
+
+72
+00:06:44,360 --> 00:06:47,440
+him, reported him to the teacher and sent him to the principal's office because he was hacking,
+
+73
+00:06:47,440 --> 00:06:54,300
+which I love that story. But the point is, is that this entire, my entire group of students
+
+74
+00:06:54,300 --> 00:07:00,360
+and people that I mentored were all, they were all hacking into the server, the same centralized
+
+75
+00:07:00,360 --> 00:07:04,540
+server, which is really fun because they could use end talk with each other and they could try
+
+76
+00:07:04,540 --> 00:07:09,180
+to hack each other on there because it was a multi-user system. But at the end of the day,
+
+77
+00:07:09,180 --> 00:07:17,340
+I realized that my skill stack server was one of these for education things and how did that turn
+
+78
+00:07:17,340 --> 00:07:22,480
+out to be bad because many of those people persisted with me for several years after that
+
+79
+00:07:22,480 --> 00:07:27,900
+but a couple of them had to leave and as soon as they left because they moved or whatever and they
+
+80
+00:07:27,900 --> 00:07:33,200
+changed areas and when they left I had they had to kind of keep my they said can I keep my skill
+
+81
+00:07:33,200 --> 00:07:37,800
+stack account because I have no other way to use Linux do you see do you see the problem here
+
+82
+00:07:37,800 --> 00:07:47,580
+so i'm admitting to you a failure that i had because of the ease of use and this idea of
+
+83
+00:07:47,580 --> 00:07:51,600
+putting an educational or doing something because it's easy and it's going to help the person
+
+84
+00:07:51,600 --> 00:07:55,820
+learning and it's going to overcome some of the steps and problems that they would have to do in
+
+85
+00:07:55,820 --> 00:08:00,020
+this case installing linux on their own machines and learning how to administer and install linux
+
+86
+00:08:00,020 --> 00:08:04,800
+and and use it whether it be in a virtual machine or setting up their own cloud servers or you know
+
+87
+00:08:04,800 --> 00:08:08,960
+and and all the all the security that it takes to do that which is the reason i didn't do it the
+
+88
+00:08:08,960 --> 00:08:14,000
+reason i didn't encourage them to do it at the time was there's just too much to do if i have
+
+89
+00:08:14,000 --> 00:08:17,040
+them set up a minecraft server at home they're going to be opening up their entire home network
+
+90
+00:08:17,040 --> 00:08:21,200
+to the to being hacked if i show them how to punch a hole through their firewall to the minecraft
+
+91
+00:08:21,200 --> 00:08:26,320
+server and they you know these you know children of bank ctos and stuff like that their houses get
+
+92
+00:08:26,320 --> 00:08:29,760
+hacked because i taught them how to run a minecraft server in a home that's a big deal
+
+93
+00:08:29,760 --> 00:08:34,720
+if i teach them how to make a cloud server um you know they got to be able to lock that down
+
+94
+00:08:34,720 --> 00:08:41,360
+yeah pretty scary right so the point the point of it is is that rather than
+
+95
+00:08:41,360 --> 00:08:47,840
+going the extra mile with these with these kids and i you know the fast forward to what actually
+
+96
+00:08:47,840 --> 00:08:52,960
+turned out to be the solution so after that i required everybody to have a laptop or a computer
+
+97
+00:08:52,960 --> 00:08:57,440
+of some kind to even come to skill stack at all it's like if you want to if you want to come here
+
+98
+00:08:58,320 --> 00:09:04,560
+the requirement is that you have a machine that you're comfortable reinstalling an operating
+
+99
+00:09:04,560 --> 00:09:10,240
+system that if it died nobody would would feel any worse right and frankly anybody that's learning
+
+100
+00:09:10,240 --> 00:09:16,720
+linux this is what they should do they should find and you can pay 150 bucks at walmart and get
+
+101
+00:09:16,720 --> 00:09:20,720
+you know the tiniest laptop possible and you can run linux just fine on there and if you break it
+
+102
+00:09:20,720 --> 00:09:26,000
+who cares that's the best way to do that but that's a lot harder as an educator it's a much
+
+103
+00:09:26,000 --> 00:09:31,200
+harder to do thing to do you've got to teach them how to install linux but i found that you can do
+
+104
+00:09:31,200 --> 00:09:37,440
+it i had a nine-year-old remotely install linux on his own laptop not even kidding and he was able
+
+105
+00:09:37,440 --> 00:09:41,520
+to figure it all out and you know he wanted to run his own minecraft server on there all kinds
+
+106
+00:09:41,520 --> 00:09:44,800
+of stuff and i showed him how to do without making it available to the network the point is
+
+107
+00:09:44,800 --> 00:09:52,160
+that having all these you know 150 people log into the same server actually ended up crippling
+
+108
+00:09:52,160 --> 00:10:02,280
+them later when they left because i built uh i built uh for them i built a dependency on my
+
+109
+00:10:02,280 --> 00:10:08,360
+easy to manage educational server system even though it was a real server and even though that's
+
+110
+00:10:08,360 --> 00:10:12,220
+exactly what you would do in a college environment right you would you know they went off to college
+
+111
+00:10:12,220 --> 00:10:16,040
+and then they say hey we got a multi-user you know environment you got 30 000 users on the
+
+112
+00:10:16,040 --> 00:10:23,180
+calgary um what is it uh carnegie mail and servers right for example it's normal it's normal to have
+
+113
+00:10:23,180 --> 00:10:26,860
+a multi-user system and they were prepared for that but what they weren't prepared for is not
+
+114
+00:10:26,860 --> 00:10:30,740
+being able to use linux at all without skill stack because i hadn't taught them how to do it
+
+115
+00:10:30,740 --> 00:10:35,920
+right they hadn't learned how to do it they had it they they learned to become dependent on an
+
+116
+00:10:35,920 --> 00:10:42,200
+educational tool so so while i'm not against killer coda and while i'm not against even having
+
+117
+00:10:42,200 --> 00:10:48,980
+your own server. Well, I'm not against Replit or any of these things. What I am against is what I'm
+
+118
+00:10:48,980 --> 00:10:55,700
+not really against, but what I'm for is helping people be independently successful at whatever it
+
+119
+00:10:55,700 --> 00:11:01,060
+is they're doing. And that means help going the extra mile so that forcing people to do the hard
+
+120
+00:11:01,060 --> 00:11:05,540
+things that are going to create a habit and they're going to add a piece of technology to
+
+121
+00:11:05,540 --> 00:11:11,400
+their environment and to their world that is going to sustain them going forward. Because if they
+
+122
+00:11:11,400 --> 00:11:15,080
+don't have that what happens after they get their certificate on killer coding you stick them in
+
+123
+00:11:15,080 --> 00:11:19,640
+front of a stick them in front of a of a machine you tell them well okay we hired you to build a
+
+124
+00:11:19,640 --> 00:11:25,860
+kubernetes assistant for us on-prem ready go they don't know what a cni is they don't know what an
+
+125
+00:11:25,860 --> 00:11:30,300
+ingress is they don't know there's a million other things this is another reason cloud is not enough
+
+126
+00:11:30,300 --> 00:11:33,960
+for you to know if you want to learn kubernetes because there are a million components of the
+
+127
+00:11:33,960 --> 00:11:37,720
+technology that you will never encounter you'll never even have to make a decision what's your
+
+128
+00:11:41,400 --> 00:11:47,320
+by google and so by you know setting up even a virtualized you know tower cluster and putting a
+
+129
+00:11:47,320 --> 00:11:51,800
+whole bunch of vms on there and then installing kubernetes from scratch not you know really from
+
+130
+00:11:51,800 --> 00:11:56,600
+scratch in the kelsey hightower way but but like you know actually installing it's gonna give you
+
+131
+00:11:56,600 --> 00:12:00,360
+much more advantage not to mention the fact that you're gonna be you're gonna develop your own
+
+132
+00:12:00,360 --> 00:12:04,280
+ansible recipes and things like that like well can i use terraform a home you're gonna ask all
+
+133
+00:12:04,280 --> 00:12:09,960
+the same questions you would ask but you're gonna be doing it in a way that is directly translatable
+
+134
+00:12:09,960 --> 00:12:15,600
+to skills that you would do on the job that is not true for killer coda that is not true for any
+
+135
+00:12:15,600 --> 00:12:20,180
+containerized learning environment so so that's it that's a really long-winded way to answer that
+
+136
+00:12:20,180 --> 00:12:27,060
+question but i think it's really important because um these these concepts uh for some reason
+
+137
+00:12:27,060 --> 00:12:32,020
+everybody's always trying oh my god it was so cool it's so easy so much easier to learn this
+
+138
+00:12:32,020 --> 00:12:39,480
+thing one time where's paul end of this story worst example of this i've ever seen is teaching
+
+139
+00:12:39,480 --> 00:12:47,080
+kids to code with ipads right and while i think it's true that you can learn how to think you know
+
+140
+00:12:47,080 --> 00:12:55,400
+like a programmer uh encode.org or you know using these these games and stuff why you can also learn
+
+141
+00:12:55,400 --> 00:13:01,400
+vim using there's like vim adventures and all these games why not just actually use vim to write code
+
+142
+00:13:01,400 --> 00:13:08,520
+or to write documentation of some kind why do you have to gamify the thing right i mean there's
+
+143
+00:13:08,520 --> 00:13:13,720
+nothing wrong with gamifying the thing except for this is something i noticed like with vim adventures
+
+144
+00:13:13,720 --> 00:13:17,720
+people learned vim adventures they were really good at vim adventures they could go to edit a
+
+145
+00:13:17,720 --> 00:13:22,680
+file in vim or write code in vim no couldn't do it because they weren't familiar with it they had
+
+146
+00:13:22,680 --> 00:13:29,080
+not associated you know the vim terminal with their learning so there was no association there
+
+147
+00:13:29,080 --> 00:13:33,400
+was no memory there's no mnemonics or anything so they were like they knew the keystrokes and
+
+148
+00:13:33,400 --> 00:13:36,200
+that but they'd have to make yet another translation in their head to be able to do it
+
+149
+00:13:36,200 --> 00:13:40,120
+the point is and these kids that are learning how to program on ipads what are they going to do with
+
+150
+00:13:40,120 --> 00:13:44,200
+that there's nothing they can actually do that they want to they want to go write pythagorean
+
+151
+00:13:44,200 --> 00:13:49,800
+theorem like i had a kid want to do the first day who's here it's very strange i know um can't do it
+
+152
+00:13:49,800 --> 00:13:54,440
+python they can do it right they get on the command line they can write it so that's all
+
+153
+00:13:54,440 --> 00:13:59,400
+that's all i have to say about that i guess i should shut up now but yeah do use real
+
+154
+00:13:59,400 --> 00:14:05,320
+technologies and let the for education things kind of slide by that use real technologies
+

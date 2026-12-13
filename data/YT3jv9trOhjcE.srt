@@ -1,0 +1,2360 @@
+1
+00:00:00,000 --> 00:00:06,800
+is this thing on is this thing on like all the chat from the last time i wonder if the chat will
+
+2
+00:00:06,800 --> 00:00:13,380
+just continue to like add on it probably will probably will um when you get here if you get
+
+3
+00:00:13,380 --> 00:00:20,020
+here when you get here uh welcome and i um let me just jump right into this as you know i'm never
+
+4
+00:00:20,020 --> 00:00:25,280
+really very formal on here so i'm just gonna kind of you know stumble my way through a few things
+
+5
+00:00:25,280 --> 00:00:30,920
+that I need to do, and in the process, hopefully, maybe I'll learn something. Something I just
+
+6
+00:00:30,920 --> 00:00:36,740
+wanted to mention before we get going, this is something that has been coming up a lot in my
+
+7
+00:00:36,740 --> 00:00:43,840
+private mentoring sessions. When your Vim skills get pretty good, you might want to go try Vim
+
+8
+00:00:43,840 --> 00:00:49,780
+Genius. I have nothing to do with them. I almost do advertising spots for people for free sometimes
+
+9
+00:00:49,780 --> 00:00:52,800
+because it's stuff I believe in. I'm not being paid, of course, for any of these,
+
+10
+00:00:53,480 --> 00:01:03,960
+But this is a project that the person who makes it, and I don't know who that is actually, I should probably look it up, but I like doing these kind of things when we start out and we're waiting for people to kind of trickle in.
+
+11
+00:01:03,960 --> 00:01:18,580
+So I actually think I'm going to start making this a habit of mine when I start a new video is to start out with some sort of small talk focused on helping you out before we get into the main work of the day.
+
+12
+00:01:20,460 --> 00:01:26,260
+This talks to you about how to do Vim macros, which I, of course, didn't learn until two weeks ago, having done VI for 20-something years.
+
+13
+00:01:26,260 --> 00:01:30,440
+Arglist, Vim intro, it's like, it's just cool.
+
+14
+00:01:30,440 --> 00:01:32,980
+And the other thing is really great.
+
+15
+00:01:32,980 --> 00:01:36,580
+I'm trying to find the guy's name who made it so I can give him proper credit.
+
+16
+00:01:36,580 --> 00:01:40,980
+Developed by Vic, Vic Ramon, and designed by Rye Mason.
+
+17
+00:01:40,980 --> 00:01:45,500
+These guys and girls are, these people are really fantastic.
+
+18
+00:01:45,500 --> 00:01:53,220
+I actually, I believe it was Vic that I reached out to to have them correct a few things some years back.
+
+19
+00:01:53,220 --> 00:01:54,780
+It was probably five years, about five years ago.
+
+20
+00:01:54,780 --> 00:02:04,160
+And because they did not have colon X and they did not have ZZ on their save changes.
+
+21
+00:02:04,160 --> 00:02:07,600
+And so they added that and almost within a week.
+
+22
+00:02:07,600 --> 00:02:09,020
+I mean, it was like they were right on it.
+
+23
+00:02:09,020 --> 00:02:15,240
+I don't know that it's, that this is something that's, and they do recommend Vimter.
+
+24
+00:02:15,500 --> 00:02:19,360
+i don't think this is open source i don't know we'll go find out and the other thing too is they
+
+25
+00:02:19,360 --> 00:02:24,300
+had a control left bracket if you are a non-international keyboard user control left
+
+26
+00:02:24,300 --> 00:02:29,400
+bracket will work for you better than escape usually um anyway so so that was the thing
+
+27
+00:02:29,400 --> 00:02:39,240
+and i wanted to just mention this um do do do do do do do do do where is it here we go
+
+28
+00:02:39,240 --> 00:02:42,860
+at hashrocket let's go let's go talk about what hashrocket is too i want to kind of see
+
+29
+00:02:42,860 --> 00:02:47,600
+tutorials and lessons from goodness hash rocket what's hash rocket i don't remember seeing that
+
+30
+00:02:47,600 --> 00:02:53,120
+last time oh solid user-friendly software built on time within your budget wow i'm giving you a
+
+31
+00:02:53,120 --> 00:02:57,880
+free ad because i love what you did although they're using stuff i would never use elixir
+
+32
+00:02:57,880 --> 00:03:04,180
+yay let's just focus on the good uh yeah i look i know the world is all stuck on react anyway
+
+33
+00:03:04,180 --> 00:03:10,460
+i and i i started learning it i was like can't do jsx i was like hell no yes i know you can do
+
+34
+00:03:10,460 --> 00:03:16,620
+okay back to the main event uh if you're here for the main event i only have about 40 minutes to talk
+
+35
+00:03:16,620 --> 00:03:23,820
+today i'll be probably back online tonight do some more coding but uh but what i want to do is i want
+
+36
+00:03:23,820 --> 00:03:32,300
+to show you uh how to integrate a command into your your package module so so what does that
+
+37
+00:03:32,300 --> 00:03:38,700
+mean so if you generally speaking if you are making a um when you i've talked about this in
+
+38
+00:03:38,700 --> 00:03:42,860
+starting a go project right there's a video out there it's pretty popular you can go watch that
+
+39
+00:03:42,860 --> 00:03:47,320
+one on youtube um that talks about you know setting up modules you go mod in it and all that
+
+40
+00:03:47,320 --> 00:03:52,140
+um but but then the next question is well what do you have you know you either have
+
+41
+00:03:52,140 --> 00:03:57,020
+at the top level some people there's you know i don't want to get sucked into that part of it too
+
+42
+00:03:57,020 --> 00:04:02,460
+much i i talk about how to set the module up and how to decide whether you have a package focus or
+
+43
+00:04:02,460 --> 00:04:08,560
+a command focus or you have like a if you have like a seriously complicated bit of software that
+
+44
+00:04:08,560 --> 00:04:13,760
+writing you might actually want to have both in which case you want a pkg directory and also a
+
+45
+00:04:13,760 --> 00:04:19,360
+cmd directory well what i want to show you today so i have this project out here uh under under
+
+46
+00:04:19,360 --> 00:04:24,720
+pagan that originally i decided to make its own its own command and that's that's that's that was
+
+47
+00:04:24,720 --> 00:04:31,440
+all done for all the right reasons oh gosh come on run um this was done because i didn't want to
+
+48
+00:04:33,680 --> 00:04:40,720
+you know burden the package with you know command code um but it's a tiny enough command it's not
+
+49
+00:04:40,720 --> 00:04:46,160
+going to be have a lot in it it's the only so putting it in the actual core it's not it doesn't
+
+50
+00:04:46,160 --> 00:04:50,320
+qualify as a mono repo so to speak but it it at least gives you something to use so if you don't
+
+51
+00:04:50,320 --> 00:04:54,640
+want to run the tests or something like that let's say you you just wanted to try pegging out uh you
+
+52
+00:04:54,640 --> 00:04:59,440
+could just do go install on the um on the command from pegging and it would it would give you that
+
+53
+00:04:59,440 --> 00:05:04,080
+as well as the library so you can then start writing writing code um using you can try out
+
+54
+00:05:04,080 --> 00:05:09,520
+the library uh you know the package that's included as well as as the um as the command
+
+55
+00:05:09,520 --> 00:05:15,280
+that comes with it uh another reason that i did not want to do that um was because i didn't want
+
+56
+00:05:15,280 --> 00:05:24,320
+to force this package to have a dependency um on an external package which mine does because i i'm
+
+57
+00:05:24,320 --> 00:05:30,400
+currently using tab complete commander which is a which is a package that i've written some time
+
+58
+00:05:30,400 --> 00:05:36,320
+ago for using tab for having dropped that simple tab completion i've since heard that um the rumor
+
+59
+00:05:36,320 --> 00:05:41,840
+is a core cobra which i don't i haven't liked in the past but maybe it's better now another couple
+
+60
+00:05:41,840 --> 00:05:48,000
+other um packages do that but but but i'm probably going to make my commands not have any dependencies
+
+61
+00:05:48,000 --> 00:05:53,760
+on on any external packages whatsoever and um that's kind of a big goal i mean so i'm going to
+
+62
+00:05:53,760 --> 00:05:57,220
+going to be doing that move as well. We'll see if we can do that all in 40 minutes. So the first
+
+63
+00:05:57,220 --> 00:06:09,480
+step to do here, learning C, good job. So the first step for doing this is to make a CMD directory.
+
+64
+00:06:09,480 --> 00:06:14,420
+Okay. Now to me to do this, I actually, first of all, I don't want to be working in the pick and go
+
+65
+00:06:14,420 --> 00:06:18,360
+project. That's the one I've been working in all day, every day. It's on a different branch. So I'm
+
+66
+00:06:18,360 --> 00:06:22,480
+going to close these, this TMUX session down. There's another little, little, little hint for
+
+67
+00:06:22,480 --> 00:06:28,200
+you on Tmux. Just in case you're wondering, I'm running two versions of Tmux here. I'm running a
+
+68
+00:06:28,200 --> 00:06:35,960
+Tmux that's containing our chat down below, which I can operate with control B and then up and down.
+
+69
+00:06:35,960 --> 00:06:41,860
+And then I have another leader key, control A, for my Tmux, which I generally use for everything.
+
+70
+00:06:41,860 --> 00:06:47,380
+So that way I can have two different leader keys or whatever you want to call them for operating
+
+71
+00:06:47,380 --> 00:06:51,220
+the different Tmux sessions. And I actually have one Tmux session nested within another,
+
+72
+00:06:51,220 --> 00:06:55,100
+which in order to do that you have to unset the tmux environment variable it actually tells you
+
+73
+00:06:55,100 --> 00:06:59,220
+that when you try to do it because it's generally not something you want to do and a lot of times
+
+74
+00:06:59,220 --> 00:07:02,180
+you forget you got tmux session running and so you go ahead and do tmux and there's one already
+
+75
+00:07:02,180 --> 00:07:06,920
+there it says you have to unset it well in my case i actually wanted to do that uh for the main
+
+76
+00:07:06,920 --> 00:07:11,820
+reason that um i want to be able to have a tmux session that does not get rid of the the window
+
+77
+00:07:11,820 --> 00:07:19,980
+down here so uh the tip here is to get to where you want to be and then start tmux i know that
+
+78
+00:07:19,980 --> 00:07:27,120
+seems really obvious but to a lot of people but but that is not necessarily always the first thing
+
+79
+00:07:27,120 --> 00:07:32,680
+a beginner thinks about so once you get to the right place then start tmux why because now when
+
+80
+00:07:32,680 --> 00:07:36,780
+i fire off a new window i'm in the right place i don't have to cd into that place it's a small
+
+81
+00:07:36,780 --> 00:07:45,180
+little tip but i tell you what it'll save you gobs of time all right so so here we are we've
+
+82
+00:07:45,180 --> 00:07:54,440
+got, um, we've got our, um, we're all set up, uh, to do this, um, and I think what I'm
+
+83
+00:07:54,440 --> 00:08:01,620
+going to do is, uh, navigate to the command directory over here, which I've already pulled
+
+84
+00:08:01,620 --> 00:08:07,060
+down from Git, and as you can see from the reference here, pagan-go master, this is my
+
+85
+00:08:07,060 --> 00:08:12,280
+master branch, um, and you know what, I should probably have a sub-command for the spec here
+
+86
+00:08:12,280 --> 00:08:16,600
+as well there's a couple things i want to do why am i doing all this if you've been following me
+
+87
+00:08:16,600 --> 00:08:22,280
+through all this craziness um you might want to know why i'm all of a sudden feeling this desire
+
+88
+00:08:22,280 --> 00:08:25,960
+to to do something to the master branch which you know i've talked about a lot is going to get
+
+89
+00:08:25,960 --> 00:08:31,720
+replaced and the main reason for that is because as i'm getting ready to retire the master branch
+
+90
+00:08:31,720 --> 00:08:35,960
+uh it's still always away but as i'm getting ready to do that and switch the master branch over to
+
+91
+00:08:35,960 --> 00:08:41,240
+something else another brand of the branch name uh and then have you know all the new work i'm
+
+92
+00:08:41,240 --> 00:08:50,920
+i'm doing become uh the new the new master branch uh and i don't intend to um to frankly to to break
+
+93
+00:08:50,920 --> 00:08:55,200
+out the repos again i'm just going to keep them together and try to manage my branches properly
+
+94
+00:08:55,200 --> 00:09:03,360
+but the reason so this is what's got me thinking about doing this because because if i as i'm
+
+95
+00:09:03,360 --> 00:09:07,260
+getting ready to like retire the master branch i want to make absolutely sure it's pristine when i
+
+96
+00:09:07,260 --> 00:09:11,280
+say good night you can go not be archived necessarily it'll always be there as a branch
+
+97
+00:09:11,280 --> 00:09:18,080
+so you can come back to i just never ever ever want the pegging command to stop working because
+
+98
+00:09:18,080 --> 00:09:24,660
+why because that is i'm actually going to add a sub module here um because because the the the
+
+99
+00:09:24,660 --> 00:09:33,120
+pegging command currently is the safest way for me to get to the spec and that is really really
+
+100
+00:09:33,120 --> 00:09:38,460
+important. So even through all this development I'm doing right now, the thing that keeps generating
+
+101
+00:09:38,460 --> 00:09:44,820
+my AST for me in JSON format is the original parser that we wrote some time ago. And I must
+
+102
+00:09:44,820 --> 00:09:50,920
+keep that thing working and up at all costs. And it's always a nice backup. Because why? Because
+
+103
+00:09:50,920 --> 00:09:57,580
+this AST is like, this JSON AST is like super important for all the other code generation that's
+
+104
+00:09:57,580 --> 00:10:04,020
+coming and if i mess this up or i mess the ability to create this from the grammar then i'm really
+
+105
+00:10:04,020 --> 00:10:09,560
+messed up because then i can't i can't jump ahead and start writing code that generates from the
+
+106
+00:10:09,560 --> 00:10:13,660
+grammar.pegan which is essential to eventually getting a final version that will generate
+
+107
+00:10:13,660 --> 00:10:19,500
+the ast um you know for any grammar that's specified which which is what we have right now
+
+108
+00:10:19,500 --> 00:10:26,900
+anyway so so yeah let me go back to here and we're gonna so the first step so i'm got two
+
+109
+00:10:26,900 --> 00:10:32,120
+two major to do's here the first to do is i i just remembered i want to make the spec a sub
+
+110
+00:10:32,120 --> 00:10:42,120
+module of this so that um i can refer to it i actually don't need it for any reason um but i
+
+111
+00:10:42,120 --> 00:10:48,400
+want it to be present so somebody comes across this you know they uncover it you know indiana
+
+112
+00:10:48,400 --> 00:10:53,860
+jones uncovers it in like 20 years they'll know what's going on and why this exists and what the
+
+113
+00:10:53,860 --> 00:11:00,820
+original spec was, and so that will all be saved with the sub-module. I almost think I should,
+
+114
+00:11:00,820 --> 00:11:09,940
+I almost think I should copy a version of the spec at that given date as a reference point
+
+115
+00:11:09,940 --> 00:11:18,040
+instead of doing a sub-module. If I do a sub-module, that will, that will progress and
+
+116
+00:11:18,040 --> 00:11:28,320
+update and it's not locking it down particular version so uh so yeah i think i i think i want
+
+117
+00:11:28,320 --> 00:11:33,100
+to do that so uh again this is again this is for archival purposes so i'm going to go ahead and
+
+118
+00:11:33,100 --> 00:11:39,880
+make a directory called spec here which will not be included in anything because it's just a
+
+119
+00:11:39,880 --> 00:11:55,400
+subdirectory. If I had a Go file on it, it would be. And I'm going to, I think I'm going to go ahead
+
+120
+00:11:55,400 --> 00:12:00,800
+and just copy the other one over. Again, I'm trying to, this is important because this is my
+
+121
+00:12:00,800 --> 00:12:05,640
+way of diffing it. So if I change the spec, which I have done in the past and got it out of sync
+
+122
+00:12:05,640 --> 00:12:08,060
+with the actual thing that's been parsed,
+
+123
+00:12:08,060 --> 00:12:09,420
+I'll know about it.
+
+124
+00:12:09,420 --> 00:12:12,760
+So I'm never going to,
+
+125
+00:12:12,760 --> 00:12:15,160
+the main spec is not ever going to be combined with this,
+
+126
+00:12:15,160 --> 00:12:16,280
+but having a copy of it,
+
+127
+00:12:16,280 --> 00:12:17,360
+I'll just put a read me in here
+
+128
+00:12:17,360 --> 00:12:18,560
+and it explains what I'm doing.
+
+129
+00:12:18,560 --> 00:12:21,180
+So grammar goes into spec.
+
+130
+00:12:21,180 --> 00:12:24,860
+I'm also going to copy the two AST files,
+
+131
+00:12:24,860 --> 00:12:29,020
+JSON files, into there.
+
+132
+00:12:29,020 --> 00:12:31,800
+Emitting directory AST.
+
+133
+00:12:31,800 --> 00:12:33,500
+Oh, wait, wait, wait, wait.
+
+134
+00:12:33,500 --> 00:12:35,240
+That's right.
+
+135
+00:12:35,320 --> 00:12:41,760
+we did, we did put them into, oh man, I think I got a problem on this spec, so I, yeah, I
+
+136
+00:12:41,760 --> 00:12:44,920
+got, well, I'll go fix it later, this is not something I'm working on right now, but this
+
+137
+00:12:44,920 --> 00:12:51,320
+is, I forgot that I made a directory for the different specs for the ASTs, and, man, I
+
+138
+00:12:51,320 --> 00:12:53,840
+have them both at the top level, because for a while I was doing that, and this, these
+
+139
+00:12:53,840 --> 00:12:58,200
+two needed, so I'm stuck to that, out of sync there, but I'll, I'll fix this, that's a,
+
+140
+00:12:58,200 --> 00:13:06,540
+that's a different just a different problem so so yeah that didn't copy uh yeah so this is these
+
+141
+00:13:06,540 --> 00:13:13,140
+are all good uh we won't we can we can know that just by by looking at it um and ast.long
+
+142
+00:13:13,140 --> 00:13:20,580
+uh we can see here we have this we could actually let's check or let's check id let's check um
+
+143
+00:13:20,580 --> 00:13:23,280
+That was the one that was not in LL.
+
+144
+00:13:23,280 --> 00:13:24,520
+Right.
+
+145
+00:13:24,520 --> 00:13:26,640
+No, LL arrow.
+
+146
+00:13:26,640 --> 00:13:29,960
+Pardon me.
+
+147
+00:13:29,960 --> 00:13:32,960
+LL arrow.
+
+148
+00:13:32,960 --> 00:13:35,680
+Did I get that right?
+
+149
+00:13:35,680 --> 00:13:39,540
+I mean, here we go.
+
+150
+00:13:39,540 --> 00:13:41,340
+NLine, Walrus, REST token ID.
+
+151
+00:13:41,340 --> 00:13:42,560
+Right now.
+
+152
+00:13:42,560 --> 00:13:43,640
+Yeah, okay, so this is the right.
+
+153
+00:13:43,640 --> 00:13:45,160
+Wait a second.
+
+154
+00:13:45,160 --> 00:13:48,800
+This is not the right one.
+
+155
+00:13:48,800 --> 00:13:49,760
+God damn it.
+
+156
+00:13:50,580 --> 00:14:07,020
+I found a problem, I found a problem that must be rectified immediately, okay, so there's a problem in the spec, that I, oh god, come on Rob, I don't have that much time, I want to get this done, alright, so, we have a situation in Houston,
+
+157
+00:14:09,600 --> 00:14:12,420
+Let's see, this is why I'm doing this.
+
+158
+00:14:12,420 --> 00:14:15,820
+A pagan grammar.
+
+159
+00:14:15,820 --> 00:14:21,480
+And you'll notice this one has the arrows correctly done.
+
+160
+00:14:21,480 --> 00:14:23,820
+Yep, yep, yep, yep.
+
+161
+00:14:23,820 --> 00:14:24,760
+I thought I fixed that.
+
+162
+00:14:24,760 --> 00:14:32,000
+I'm going to say AST long dot.
+
+163
+00:14:32,000 --> 00:14:34,480
+I've got to make sure to get this right.
+
+164
+00:14:34,480 --> 00:14:36,240
+Otherwise, it's because everything else is built on it.
+
+165
+00:14:37,000 --> 00:14:40,260
+I thought json.new.
+
+166
+00:14:40,260 --> 00:14:48,680
+diff ast-long with the ast-long.json.new.
+
+167
+00:14:48,680 --> 00:14:50,300
+Yeah, I thought so.
+
+168
+00:14:50,300 --> 00:14:50,680
+Hmm.
+
+169
+00:14:50,680 --> 00:14:55,140
+It looks like I had not fixed it.
+
+170
+00:14:55,140 --> 00:14:59,200
+You know, but all this is supposed to go away anyway.
+
+171
+00:14:59,200 --> 00:15:02,580
+So, actually, I put these all under the ast.
+
+172
+00:15:02,580 --> 00:15:04,280
+Oh, this is, no, no, no, no, no.
+
+173
+00:15:04,280 --> 00:15:05,380
+I'm confusing something here.
+
+174
+00:15:06,160 --> 00:15:13,120
+So these things here are what the grammar of the AST files is.
+
+175
+00:15:13,120 --> 00:15:14,040
+So that's a different thing.
+
+176
+00:15:14,040 --> 00:15:20,120
+All right, so I just need to move AST-long.new to AST.
+
+177
+00:15:20,120 --> 00:15:27,180
+I'm glad I caught that because that would have made my day bad later.
+
+178
+00:15:28,680 --> 00:15:36,120
+I'm almost positive that the, I think the reason for that is because I already did the short form,
+
+179
+00:15:36,120 --> 00:15:41,380
+which is the one I've been using for creation and stuff, and I'm almost positive of that.
+
+180
+00:15:41,380 --> 00:15:50,840
+So I'm just doing a comparison here, and temp ast.json, let's do that.
+
+181
+00:15:51,900 --> 00:15:57,220
+And then this is just the ast.json from the temp ast.json.
+
+182
+00:15:57,220 --> 00:15:58,580
+This should have no differences.
+
+183
+00:15:58,580 --> 00:16:00,600
+Wait, it does have a difference.
+
+184
+00:16:00,600 --> 00:16:01,260
+That's not good.
+
+185
+00:16:01,260 --> 00:16:03,620
+Why are there differences?
+
+186
+00:16:03,620 --> 00:16:06,580
+Get status.
+
+187
+00:16:06,580 --> 00:16:09,600
+Get pull.
+
+188
+00:16:09,600 --> 00:16:13,260
+I can't.
+
+189
+00:16:13,260 --> 00:16:14,400
+Oh, I know what's going on.
+
+190
+00:16:14,400 --> 00:16:17,460
+I know what's going on.
+
+191
+00:16:17,460 --> 00:16:19,020
+I feel silly.
+
+192
+00:16:20,780 --> 00:16:47,180
+I feel really silly, okay, well, this is the problem, I have two repos, and I forgot to pull down the repo from one, and the other one is a submodule of another project, and that's the one I've been updating, so, yeah, everything was good, the world is rosy, I just have these two copies of this, and I forgot to pull down, watch, it'll fix it,
+
+193
+00:16:48,180 --> 00:16:53,880
+there we go all right so the moral of the story there is do not have two versions of the same
+
+194
+00:16:53,880 --> 00:17:01,020
+repo even if one's a sub-module of another repo so remove rf spec uh you are now permanently
+
+195
+00:17:01,020 --> 00:17:06,780
+banished from my collection of repos because i would rather use the one that's the sub-module
+
+196
+00:17:06,780 --> 00:17:11,500
+of pagan-go because that's where i tend to make more of my errors i don't use sub-modules in
+
+197
+00:17:11,500 --> 00:17:15,720
+general but i and that one i really have because there's a lot of work going on with it and that
+
+198
+00:17:15,720 --> 00:17:24,760
+will play to our benefit later when we start to build from it. But to get back to our command
+
+199
+00:17:24,760 --> 00:17:31,580
+invocation thing, so let's do this. Let's copy those modules over from the right place.
+
+200
+00:17:31,580 --> 00:17:38,560
+We're going to copy them from spec this time. We'll copy them from pagan-go. Not master.
+
+201
+00:17:38,560 --> 00:18:01,300
+so this is the, you know, sort of master branch, um, after spec copy, pegan-go, spec, oh, that didn't go all well, um, to, I don't know, let's see, lst, pegan-go, slash, spec,
+
+202
+00:18:03,560 --> 00:18:05,880
+Wait, oh, I'm in the spec, duh.
+
+203
+00:18:05,880 --> 00:18:09,140
+Oh, God, I feel dumb.
+
+204
+00:18:09,140 --> 00:18:13,900
+There, okay, so we don't want the AST directory.
+
+205
+00:18:13,900 --> 00:18:18,860
+Let's go in the spec, and we should know that first run.
+
+206
+00:18:18,860 --> 00:18:19,820
+What did I check, by the way?
+
+207
+00:18:19,820 --> 00:18:23,560
+So there's our arrow, and there's our res token ID,
+
+208
+00:18:23,560 --> 00:18:25,520
+which is what we're supposed to do, and this is the res token.
+
+209
+00:18:25,520 --> 00:18:30,000
+So that means we have the right one, and that's ready to save.
+
+210
+00:18:30,100 --> 00:18:35,860
+should probably um frankly i should probably add the grammar again because i don't know if i have
+
+211
+00:18:35,860 --> 00:18:41,860
+the right one so we're going to copy the spec grammar over this was not the main event for
+
+212
+00:18:41,860 --> 00:18:48,740
+tonight but this is definitely important so i'm going to do this before this gets saved off once
+
+213
+00:18:48,740 --> 00:18:56,580
+again i'm preparing the master branch for archiving eventually by kind of locking into it a certain
+
+214
+00:18:57,860 --> 00:19:03,860
+state uh that is very reliable i'll just come back to it um
+
+215
+00:19:03,860 --> 00:19:12,340
+ast-json we have that yeah we already checked that all right just double checking
+
+216
+00:19:12,340 --> 00:19:18,580
+okay so here comes the good part this is the part that i wanted to show you how do we make
+
+217
+00:19:18,580 --> 00:19:23,460
+a command that's also a part of a module that's primarily a package right and how do you know
+
+218
+00:19:23,460 --> 00:19:28,820
+know it's a package first of all so there's a pattern it's convention pattern whatever where
+
+219
+00:19:28,820 --> 00:19:35,300
+you you name you don't look if you have a command you generally name it main it's just it's just
+
+220
+00:19:35,300 --> 00:19:41,280
+kind of a convention um there's no rule that says you have to do that but it's kind of a convention
+
+221
+00:19:41,280 --> 00:19:49,640
+the other convention is that if you are a library um generally you have um other files in here in
+
+222
+00:19:49,640 --> 00:19:59,520
+In fact, more specifically in this case, I don't have one, but generally speaking, you should have a pegging, you know, a library, a file that matches the name of the package.
+
+223
+00:19:59,520 --> 00:20:04,980
+I've seen people use lib before, just to kind of tell everybody that they have a lib.
+
+224
+00:20:04,980 --> 00:20:11,120
+I'm missing a couple things here from the package, which is traditionally found here.
+
+225
+00:20:11,120 --> 00:20:12,480
+So one of them is doc.go.
+
+226
+00:20:13,780 --> 00:20:19,000
+This is usually where people document their packages
+
+227
+00:20:19,000 --> 00:20:25,340
+and they'll put, because the convention is that you have a comment that starts before,
+
+228
+00:20:25,340 --> 00:20:29,740
+and then people who have particularly long packages are doing like this,
+
+229
+00:20:29,740 --> 00:20:37,100
+like it always has to start like this, your package pagan is the, is what, you know, blah, blah, blah.
+
+230
+00:20:37,100 --> 00:20:38,880
+And you just write, it's a big old long duck.
+
+231
+00:20:38,880 --> 00:20:42,440
+Okay, so that's something that's usually here.
+
+232
+00:20:42,440 --> 00:20:48,100
+The other one that's not here is usually pagan.go.
+
+233
+00:20:48,100 --> 00:20:53,180
+And this one doesn't have one because we end up separating it out into other things.
+
+234
+00:20:53,180 --> 00:20:55,100
+I'm going to go ahead and make one anyway.
+
+235
+00:20:55,100 --> 00:21:03,560
+You know, if you really want, I could probably just, sometimes people will do, you know,
+
+236
+00:21:03,560 --> 00:21:08,000
+if you don't have a lot of stuff that's going in the main file, it doesn't make sense to
+
+237
+00:21:08,000 --> 00:21:11,480
+put in the main file because it's like Node and Scanner and all this stuff that goes into
+
+238
+00:21:11,480 --> 00:21:17,320
+So in subpackages, you can just use your doc as your pagan.go for the top level.
+
+239
+00:21:17,320 --> 00:21:19,380
+So this is pretty common.
+
+240
+00:21:19,380 --> 00:21:28,560
+Bottom line, when you have a library module, so there's the terms, there's modules, libraries, and commands.
+
+241
+00:21:28,560 --> 00:21:33,900
+And modules can contain one or more packages or commands.
+
+242
+00:21:36,480 --> 00:21:41,900
+So a package has to, you know, they all have to have all the same package name.
+
+243
+00:21:41,900 --> 00:21:44,160
+So all the files in here have the same package.
+
+244
+00:21:44,160 --> 00:21:47,900
+And if you ever move files around between sub packages or something like I have here,
+
+245
+00:21:47,900 --> 00:21:52,440
+you get a problem because, you know, it says, I don't know what you are because I can't infer what package you are.
+
+246
+00:21:52,440 --> 00:21:56,460
+It doesn't look at pega.go to decide what the name of the whole thing,
+
+247
+00:21:56,460 --> 00:21:59,520
+nor does it look at the name of the directory.
+
+248
+00:21:59,520 --> 00:22:01,660
+And you might think it does, but it doesn't.
+
+249
+00:22:01,660 --> 00:22:06,700
+it it would definitely okay but commands on the other hand they do look at the directory name to
+
+250
+00:22:06,700 --> 00:22:13,180
+decide what they will be named when they get compiled so let's move now to commands okay so
+
+251
+00:22:13,180 --> 00:22:20,140
+how do we do commands commands are traditionally in a cmd directory and as i said earlier if you
+
+252
+00:22:20,140 --> 00:22:27,820
+have a big big project that has lots of packages and lots of commands and also a lot of documentation
+
+253
+00:22:27,820 --> 00:22:32,540
+extra stuff at the top level that that that would kind of get confusing as you can see here we have
+
+254
+00:22:32,540 --> 00:22:37,260
+contributing cto license also so you can't you know kind of starts to get noisy in there and
+
+255
+00:22:37,260 --> 00:22:41,420
+you can't really see what's going on in which case you might want to make a pkg directory
+
+256
+00:22:41,420 --> 00:22:46,860
+but when you do that you really make it hard for people to import your thing because now they have
+
+257
+00:22:46,860 --> 00:22:53,100
+to do import blah blah slash pkg and that's just a bad i would say that's even an empty pattern to
+
+258
+00:22:53,100 --> 00:22:59,500
+to do that. So if you plan on having your packages imported by others, the way to do this is to have
+
+259
+00:22:59,500 --> 00:23:05,920
+the package be the top level and just keep it small. People that use PKG are generally making
+
+260
+00:23:05,920 --> 00:23:10,140
+an application and they're just using kind of a monorepro post and all the other packages are in
+
+261
+00:23:10,140 --> 00:23:15,940
+there. All right, so how do you do the commands? And I've covered this before. So I'm going to go
+
+262
+00:23:15,940 --> 00:23:24,880
+how to make one. Under the CMD directory, we will make one directory for each command that we want.
+
+263
+00:23:24,880 --> 00:23:32,020
+So in my case, I'm going to make a pagan command. And if you wanted to have several, you could do
+
+264
+00:23:32,020 --> 00:23:38,740
+that. I've seen people use the command level as a package so that they can put their really,
+
+265
+00:23:38,740 --> 00:23:43,760
+really, really high level user functions at that level. So if other people want to write commands
+
+266
+00:23:43,760 --> 00:23:45,720
+and they want to rearrange the commands in their own way,
+
+267
+00:23:45,720 --> 00:23:50,780
+they can just import the CMD package and then rearrange them
+
+268
+00:23:50,780 --> 00:23:53,580
+so that they, say they want to use a different type of commander or something,
+
+269
+00:23:53,580 --> 00:23:57,220
+then they can still call into the really high level,
+
+270
+00:23:57,220 --> 00:23:59,640
+highest possible level of packages.
+
+271
+00:23:59,640 --> 00:24:02,140
+And so they'll sometimes put all that up here.
+
+272
+00:24:02,140 --> 00:24:04,760
+I tend to put that in the top level of my package,
+
+273
+00:24:04,760 --> 00:24:06,240
+not necessarily in the CMD stuff.
+
+274
+00:24:06,240 --> 00:24:08,680
+But that's just stuff to consider.
+
+275
+00:24:08,680 --> 00:24:10,960
+So we have a pagan directory in here.
+
+276
+00:24:10,960 --> 00:24:11,680
+We're going to go in here.
+
+277
+00:24:12,220 --> 00:24:14,060
+And then we make a file called main.go.
+
+278
+00:24:14,060 --> 00:24:16,220
+And this is really strong convention.
+
+279
+00:24:16,220 --> 00:24:20,220
+That says, I am a command package.
+
+280
+00:24:20,220 --> 00:24:22,560
+And let's go ahead and open it up.
+
+281
+00:24:22,560 --> 00:24:24,640
+Package main.
+
+282
+00:24:24,640 --> 00:24:30,700
+You have to have a package main for a command, which must have a main function.
+
+283
+00:24:30,700 --> 00:24:32,960
+This is must, must, must.
+
+284
+00:24:32,960 --> 00:24:33,840
+This is not optional.
+
+285
+00:24:33,840 --> 00:24:38,340
+And, I mean, we could just do an import here just to prove it's working.
+
+286
+00:24:41,960 --> 00:24:48,580
+hi from pagan now I'm gonna be taking over now you probably know about
+
+287
+00:24:48,580 --> 00:24:51,620
+installing if I just want to just run it you know you can go run main this is I
+
+288
+00:24:51,620 --> 00:24:55,580
+don't recommend doing this very much but you can do that I could just build it
+
+289
+00:24:55,580 --> 00:25:01,240
+right here go build and that will just build me a pagan because it looks at the
+
+290
+00:25:01,240 --> 00:25:05,180
+directory name and I can do that so it's pagan and you'll see that it runs this
+
+291
+00:25:05,180 --> 00:25:11,600
+one if I run pagan without that it will run the pagan from you know my my install
+
+292
+00:25:11,600 --> 00:25:22,800
+And if I want to take over that pagan and throw it out and replace it with the one that I have now, which I'm okay to do with because I'm working on getting this to be the new main one, then you do go install.
+
+293
+00:25:22,800 --> 00:25:29,040
+And when you do that, which pagan, you'll see that it's now the same pagan, but it's running something different.
+
+294
+00:25:29,040 --> 00:25:38,800
+So, moral of the story there, when you make commands, absolutely make sure that you're not installing commands that are the same name.
+
+295
+00:25:38,800 --> 00:25:45,140
+because you cannot use the go method of installing things that even goes for go get so if you do go
+
+296
+00:25:45,140 --> 00:25:51,140
+get actually no that's true if you use go get it will it will go grab the command and put it into
+
+297
+00:25:51,140 --> 00:25:56,100
+your binary your go bin directory wherever you have that defined by the way mine is defined in
+
+298
+00:25:56,100 --> 00:26:03,560
+as it go path or go bin yeah my go bin is here because i have go path set to
+
+299
+00:26:03,560 --> 00:26:11,740
+to here in my in my bash rc let me go show you so if you don't do that the default is going to be
+
+300
+00:26:11,740 --> 00:26:18,340
+the go directory in your top level home directory um i strongly encourage uh creating a dot local
+
+301
+00:26:18,340 --> 00:26:22,980
+for that kind of thing uh it's pretty much the modern convention for unix
+
+302
+00:26:22,980 --> 00:26:32,940
+and let me go see if i can tell you how i set that i don't know if this is in my public or not
+
+303
+00:26:32,940 --> 00:26:40,280
+so we'll find out yep there it is so I have oh there's a number of things to
+
+304
+00:26:40,280 --> 00:26:42,840
+configure for your go I wasn't going to cover this I'm going to cover it in a
+
+305
+00:26:42,840 --> 00:26:50,620
+different video so let's focus here okay so I have my thing makes a go bin
+
+306
+00:26:50,620 --> 00:26:54,360
+directory if it doesn't exist already just ignores the air if there's no error
+
+307
+00:26:54,360 --> 00:26:59,420
+there and I make a go bin directory where to put everything and then I do go
+
+308
+00:26:59,420 --> 00:27:02,540
+ahead and set a go bin if you have a go bin set when you go install it will put
+
+309
+00:27:02,540 --> 00:27:10,300
+into the bin file wherever it is and if you have a go path i also put that under there for extra
+
+310
+00:27:10,300 --> 00:27:13,900
+because i didn't i didn't like having it could have had that be the default and then bin could
+
+311
+00:27:13,900 --> 00:27:18,380
+have been some other place and that's totally fine you don't need this level of granularity
+
+312
+00:27:18,380 --> 00:27:22,700
+um and in these other two settings i won't get into too much detail right now but please take
+
+313
+00:27:22,700 --> 00:27:30,620
+note of them go proxy direct is really important during development um go proxy says i don't want
+
+314
+00:27:30,620 --> 00:27:37,260
+to use the your cached copies of all of the new github and gitlab stuff and that can cause a
+
+315
+00:27:37,260 --> 00:27:41,980
+problem during development when you're trying to import other external packages um you know go
+
+316
+00:27:41,980 --> 00:27:48,540
+modules and they're they're they're not there this this is less secure and slower um and you might
+
+317
+00:27:48,540 --> 00:27:53,660
+want to change it later on in definitely production you would never have that um but it's it's nice
+
+318
+00:27:53,660 --> 00:27:57,180
+when you're doing development there's another setting for development go that's really valuable
+
+319
+00:27:57,740 --> 00:28:06,300
+um go private this i i won't do this is really important um what this says is it says these i
+
+320
+00:28:06,300 --> 00:28:12,060
+want to allow the use of private external repos on these two servers and you could set this to be
+
+321
+00:28:12,060 --> 00:28:15,980
+if you're on inside of an enterprise or something you probably know about this already because you
+
+322
+00:28:15,980 --> 00:28:21,260
+have had to have set these to your internal company corporate servers in order to pull
+
+323
+00:28:21,260 --> 00:28:26,460
+from those repos if you don't have that it won't allow you to pull private ones now they might be
+
+324
+00:28:26,460 --> 00:28:30,800
+public and within your enterprise you wouldn't have to put go private but this this does allow
+
+325
+00:28:30,800 --> 00:28:37,340
+me to use private repos on both of them and um uh which i find is fine sometimes the reason i do
+
+326
+00:28:37,340 --> 00:28:44,300
+that is because i'll have i'll have a private repo that i still want to commit on stuff maybe i want
+
+327
+00:28:44,300 --> 00:28:49,560
+to pull from it uh it's to tell you the truth it's not that essential to have a go private repo
+
+328
+00:28:49,560 --> 00:28:57,060
+because environment variable if you know i did that before i had discovered uh go uh go mod
+
+329
+00:28:57,060 --> 00:29:00,780
+replace and i'm going to come back up from away from this for a bit and show you what i mean
+
+330
+00:29:00,780 --> 00:29:08,400
+uh so there's no go my replace in here but if if you if you wanted to say okay i want to use
+
+331
+00:29:08,400 --> 00:29:13,860
+something you might want to put a replace directive in here and um i actually have a
+
+332
+00:29:13,860 --> 00:29:19,760
+project that uses that uh i can think if i can find one um i think i probably even use it in
+
+333
+00:29:19,760 --> 00:29:28,620
+the old pagan project let's check um yep there it is so this um that what this does is it says
+
+334
+00:29:28,620 --> 00:29:33,680
+these replace lines which this is an open issue on this because this gets saved if this gets
+
+335
+00:29:33,680 --> 00:29:39,840
+saved in your production directory unless every single person who installs using exactly the same
+
+336
+00:29:39,840 --> 00:29:47,580
+repos, it will fail. So, but this is a way to say, Hey, I don't care about even going out to the
+
+337
+00:29:47,580 --> 00:29:53,740
+internet, even for private repos. I don't care this. Anytime you find import gilab rwx command
+
+338
+00:29:53,740 --> 00:29:58,780
+tab, I want you to use my local one. The end. Don't do anything else. You should never, ever,
+
+339
+00:29:58,780 --> 00:30:03,920
+ever, ever, ever have these lines in production code ever. You probably shouldn't even have it in.
+
+340
+00:30:03,920 --> 00:30:08,460
+The only thing it should be really in is in branch code. And the problem is, is you can't
+
+341
+00:30:08,460 --> 00:30:12,760
+set a git ignore on this file because you have to have it in order for the thing to compile
+
+342
+00:30:12,760 --> 00:30:17,320
+so if you add this and you're branching and you're doing some testing or something make
+
+343
+00:30:17,320 --> 00:30:21,000
+absolutely sure you take it out before you commit it or you do your pull request otherwise you're
+
+344
+00:30:21,000 --> 00:30:26,340
+going to break the entire package because it's going to it's going to put those replacements
+
+345
+00:30:26,340 --> 00:30:28,860
+then people can put them on their systems they're not going to have these files and they won't
+
+346
+00:30:28,860 --> 00:30:37,120
+compile won't install it won't work so so be really careful with replace but replace um saves
+
+347
+00:30:37,120 --> 00:30:44,720
+you the hassle of even setting a private like we were just showing. So you don't even need to go
+
+348
+00:30:44,720 --> 00:30:49,300
+private because why? Because it doesn't matter what it is. As long as it's on my system, I'm just
+
+349
+00:30:49,300 --> 00:30:56,100
+going to go use it. All right. So that's really, really valuable. I really like that. All right.
+
+350
+00:30:56,100 --> 00:31:04,300
+So back to our commands. And what do we got here? So that was my sample. Let me close that down.
+
+351
+00:31:07,120 --> 00:31:27,820
+Alright, so back into the cmd directory. We're going to descend into the depths. You don't have to do this, but you can stay up high if you want. So I'm going to make a main command. I am going to try to do this the way that everybody else does instead of using my crutchy command that I come really used to using.
+
+352
+00:31:27,820 --> 00:31:34,180
+My command tab completer does some really, really interesting magic with init, which some people really hate.
+
+353
+00:31:34,180 --> 00:31:36,360
+There's nothing wrong with it. It doesn't slow anything down.
+
+354
+00:31:36,360 --> 00:31:40,120
+And it's a command, for God's sakes. It's not like a high-performance library.
+
+355
+00:31:40,120 --> 00:31:48,060
+But what it did allow was the use of command completion pretty easily and the way to document different subcommands.
+
+356
+00:31:48,060 --> 00:31:50,360
+So that's something I'm going to leave out there.
+
+357
+00:31:51,360 --> 00:32:01,360
+The reason that I'm kind of shying away from using even my own commander is, honestly, I am really, really anti-dependency right now.
+
+358
+00:32:01,360 --> 00:32:09,920
+I am just like, and I finally am kind of adopting the position that the Go culture has in general.
+
+359
+00:32:09,920 --> 00:32:15,500
+And that is, thou shalt not build unnecessary dependencies on anything else.
+
+360
+00:32:16,060 --> 00:32:21,600
+And I just, I want to say that kind of explicitly because that is the antithesis of the node
+
+361
+00:32:21,600 --> 00:32:28,420
+community. The node community makes the, you know, the culture of the node community, the ethos of
+
+362
+00:32:28,420 --> 00:32:34,800
+the node community is small packages and lots of them. And by the way, not check some to any of
+
+363
+00:32:34,800 --> 00:32:42,200
+them. And yeah, that's how you get the Lodash worm. So it's the absolute opposite ethos. You
+
+364
+00:32:42,200 --> 00:32:47,880
+It's more likely to have somebody on a go list tell you, why aren't you just cutting and pasting
+
+365
+00:32:47,880 --> 00:32:51,020
+that particular bit of code and putting it into your own code so you don't have an external
+
+366
+00:32:51,020 --> 00:32:55,640
+dependency? Are you ever going to need it again? And so there's this FUD that you're going to end
+
+367
+00:32:55,640 --> 00:33:00,680
+up missing out on somebody else's update, right? Well, that's the same kind of thinking that got
+
+368
+00:33:00,680 --> 00:33:05,820
+us into the fucking Java object-oriented programming mess, right? So, oh, well, what if
+
+369
+00:33:05,820 --> 00:33:08,740
+somebody updates this class? I want to get the latest one. Yeah, you want to do that, but you
+
+370
+00:33:08,740 --> 00:33:12,560
+want to do it under a controlled circumstance you don't want to have somebody update the package
+
+371
+00:33:12,560 --> 00:33:18,760
+and then have you go update and boom or whatever break everything so so the culture behind go
+
+372
+00:33:18,760 --> 00:33:26,560
+development which is yet another reason i love the go community is to make sure you know what is in
+
+373
+00:33:26,560 --> 00:33:34,840
+the code in your application think about that for a second it's kind of funny that somebody has to
+
+374
+00:33:34,840 --> 00:33:40,920
+tell you that. You should actually know what the lines of code are in your application. It's okay
+
+375
+00:33:40,920 --> 00:33:46,540
+to like, you know, there are certain times when you have to say, no, I'm going to take on this
+
+376
+00:33:46,540 --> 00:33:52,720
+library. But every time you take on a dependency, you are answering for every line of code in that
+
+377
+00:33:52,720 --> 00:33:59,460
+dependency. And when it breaks and kills somebody or something like that, there's just too much code,
+
+378
+00:33:59,460 --> 00:34:06,340
+i know particularly for node but but here's the thing here's the thing you should at least look
+
+379
+00:34:06,340 --> 00:34:11,460
+i i get it right you can't there's millions of lines of code out there and but if it's not in
+
+380
+00:34:11,460 --> 00:34:16,740
+the standard library you better be damn sure it's a well-used package and then and give it some but
+
+381
+00:34:16,740 --> 00:34:23,140
+you know what lodash was so lodash everybody you know they signed off on it millions of people said
+
+382
+00:34:23,140 --> 00:34:30,820
+oh yeah i want to use lodash and it was the source of the greatest worm ever deployed in history from
+
+383
+00:34:30,820 --> 00:34:36,340
+a repo in fact they're still recovering from that error and you know because there's no check something
+
+384
+00:34:36,340 --> 00:34:42,660
+really my point is is that the the the lackadaisical attitude that kind of comes out of this yeah just
+
+385
+00:34:42,660 --> 00:34:46,020
+write a lot of packages and just import them automatically and not have a lot of dependency
+
+386
+00:34:46,580 --> 00:34:53,220
+is is an anti-pattern in the go culture the go culture is like you need to at least try to know
+
+387
+00:34:53,220 --> 00:34:57,380
+what you're putting in here you know at least think about it don't don't don't go out and look
+
+388
+00:34:57,380 --> 00:35:06,580
+at a a 0.8 you know package that i'm on this that you know a 0.8 package you know version in and go
+
+389
+00:35:06,580 --> 00:35:09,780
+that has what you think has in it and you see what it needs and you're ready to read me and
+
+390
+00:35:09,780 --> 00:35:14,180
+now it's massive it's in your it's in your production environment with no testing so i
+
+391
+00:35:14,180 --> 00:35:18,180
+you know look that's all i'm not going to rave on that but but i'm explaining why
+
+392
+00:35:18,180 --> 00:35:23,780
+that i'm going to drop my own dependency on my own library that i love uh and that really provides
+
+393
+00:35:23,780 --> 00:35:28,580
+some awesome command completion automatically but i'm going to drop that and i have only a few
+
+394
+00:35:28,580 --> 00:35:34,740
+minutes to do this so that unfortunately means that i have to do things a hard way and so there
+
+395
+00:35:34,740 --> 00:35:43,780
+there are uh the easiest hard way of the two hard ways is to use flags if you want to do documentation
+
+396
+00:35:43,780 --> 00:35:48,660
+but if you if you really don't care about a lot of extensive documentation so there's two ways to go
+
+397
+00:35:48,660 --> 00:35:54,100
+here my tab complete commander takes the assumption that you should bundle your documentation about
+
+398
+00:35:54,100 --> 00:35:59,060
+your command inside of your command and some instead of as a separate man page you should
+
+399
+00:35:59,060 --> 00:36:04,180
+bundle the code that takes care of tab completion within your command instead of another shell
+
+400
+00:36:04,180 --> 00:36:09,300
+script that you should take make you should really make your commands independent of any other any
+
+401
+00:36:09,300 --> 00:36:13,540
+other messy stuff that they would have to install that would require them to be you know like a full
+
+402
+00:36:13,540 --> 00:36:20,820
+a full uh package you know module like apt install or arch pacman thing because why because you don't
+
+403
+00:36:20,820 --> 00:36:23,460
+you just want to be able to send somebody the command and as long as they check some of the
+
+404
+00:36:23,460 --> 00:36:27,540
+command to make sure they have the right one they got everything they got their documents they got
+
+405
+00:36:27,540 --> 00:36:33,300
+all and i believe in doing that and i still think that there is um there's a better answer than the
+
+406
+00:36:33,300 --> 00:36:38,260
+existing options that are out there um without adding extra external dependencies and and i
+
+407
+00:36:38,260 --> 00:36:42,180
+would like to explore what that is so with the last 15 minutes here i have here i'm going to go
+
+408
+00:36:42,180 --> 00:36:50,580
+try to have when I go ahead and try to port my existing my existing peg command to that so so
+
+409
+00:36:50,580 --> 00:36:58,620
+using my old command I had this is all I had to do I said import from command tab and set up set
+
+410
+00:36:58,620 --> 00:37:04,500
+up the default command as peg and then and then as there's one file name for each one of the main
+
+411
+00:37:04,500 --> 00:37:09,840
+commands pagan is the main command and I do the documentation of the command here and I get this
+
+412
+00:37:09,840 --> 00:37:13,680
+version of the sub command I can set the defaults and I mean I really like this
+
+413
+00:37:13,680 --> 00:37:18,780
+thing I do I just it's just so nice I get I just whoops I just get so much
+
+414
+00:37:18,780 --> 00:37:24,180
+stuff for free from it let me go let me show you this difference here so go
+
+415
+00:37:24,180 --> 00:37:28,680
+build that'll give me a command so I can do pegging help you can see I get all
+
+416
+00:37:28,680 --> 00:37:33,900
+this really awesome documentation for free so it's really hard because I kind
+
+417
+00:37:33,900 --> 00:37:41,960
+in fact um my new no dependencies uh ethos has got me thinking that i might want to re this never
+
+418
+00:37:41,960 --> 00:37:47,040
+made it into an official uh production release i've i've been using a lot for little projects
+
+419
+00:37:47,040 --> 00:37:53,380
+that i have um but i'm i'm actually thinking that because i've been kind of in code generation mode
+
+420
+00:37:53,380 --> 00:37:58,880
+going you know so much with this pegging stuff that i might actually turn this into utility for
+
+421
+00:37:58,880 --> 00:38:06,380
+generating the code um and you know what i'm saying so like like stubbing you know create
+
+422
+00:38:06,380 --> 00:38:11,360
+there's the the use of a generator is a really common thing in the go world you have stringer
+
+423
+00:38:11,360 --> 00:38:18,900
+you have you know a number of other generators um and so creating a generator utility uh i think is
+
+424
+00:38:18,900 --> 00:38:24,480
+is a more you know more in line with the goal culture for dependency management uh in which
+
+425
+00:38:24,480 --> 00:38:29,340
+case rather than having to use my commander and and evoke all that extra overhead for the init
+
+426
+00:38:29,340 --> 00:38:34,560
+when you start up you would actually make uh you know you would you would write maybe write a readme
+
+427
+00:38:34,560 --> 00:38:39,080
+maybe write a yaml file or i'm i'm thinking i'm actually really seriously thinking about doing
+
+428
+00:38:39,080 --> 00:38:42,940
+to readme but anyway there's another there's another possibility out there that that would
+
+429
+00:38:42,940 --> 00:38:50,180
+be better for the world um than forcing everybody to have a dependency on on corba or cobra or
+
+430
+00:38:50,180 --> 00:38:56,260
+whatever. And, um, so, but, and mine and having a dependency on pulling my module and I don't even
+
+431
+00:38:56,260 --> 00:39:01,140
+want you to have that. So, so yeah, I think there's a utility to be made there, but, but, um, and that
+
+432
+00:39:01,140 --> 00:39:04,600
+would include something that it, that helps you do your own bash completion. So, right. So you
+
+433
+00:39:04,600 --> 00:39:09,240
+would run, you would, you would add the tool to your tool chain and you would say, okay, I'm going
+
+434
+00:39:09,240 --> 00:39:14,660
+to run this generator and I'm going to end up with bash completion built into my application without
+
+435
+00:39:14,660 --> 00:39:19,580
+a dependency on external module. And that, that is like really awesome. The other cool thing would
+
+436
+00:39:19,580 --> 00:39:24,100
+be with that is okay this just all makes me want to make pegan an easy mark because if i if you
+
+437
+00:39:24,100 --> 00:39:30,460
+bundle read me with it so one of the biggest complaints i have about go uh when you're getting
+
+438
+00:39:30,460 --> 00:39:36,160
+into the command creation and stuff is where do you put the docs right do you do you put that you
+
+439
+00:39:36,160 --> 00:39:41,360
+can't put it in the main command you can but then who sees it people who do go doc right they don't
+
+440
+00:39:41,360 --> 00:39:45,940
+really need to see it because it's command so do you make a man page for it well then that only
+
+441
+00:39:45,940 --> 00:39:50,720
+addresses half you know the universe that's going to be using your thing do you do you put a really
+
+442
+00:39:50,720 --> 00:39:56,360
+really long-winded um context-based comment inside of your command it well if you're anybody in the
+
+443
+00:39:56,360 --> 00:40:01,340
+standard library all the standard tool chain that's what they do totally ugly you know it's
+
+444
+00:40:01,340 --> 00:40:05,700
+it's it's it's you know it doesn't take any advantage of color or anything this is where
+
+445
+00:40:05,700 --> 00:40:10,380
+rust really kicks ass on on go in terms they really adopted you know this idea of detecting
+
+446
+00:40:10,380 --> 00:40:14,340
+the term same with node any of the node community you guys know this right you know i don't know
+
+447
+00:40:14,340 --> 00:40:20,980
+how many times that SID's like chalk command has been used even though long story there anyway so
+
+448
+00:40:20,980 --> 00:40:26,420
+now and then but I really think there's something waiting out there where you could actually have a
+
+449
+00:40:26,420 --> 00:40:33,060
+readme file that that documents the commands and it just uses a particular structure if not a readme
+
+450
+00:40:33,060 --> 00:40:38,660
+maybe a yaml file and it does have a really nice documented structure for the command that can then
+
+451
+00:40:38,660 --> 00:40:44,580
+be used to generate the front-end interface and the front-end interface code which I'm about to
+
+452
+00:40:44,580 --> 00:40:49,280
+write by hand all right so so I'm glad I kind of uncovered that while I was going through this
+
+453
+00:40:49,280 --> 00:40:54,100
+because I do think there's another option out there but it's going to depend on parsing and
+
+454
+00:40:54,100 --> 00:40:59,960
+some other thing so what I really need to do is get this main function the main the main commands
+
+455
+00:40:59,960 --> 00:41:04,300
+there is a default command I don't know if you saw that but the default command right now is print
+
+456
+00:41:04,300 --> 00:41:12,480
+um and all print does is print just does this all right so we have to copy all this code over
+
+457
+00:41:12,480 --> 00:41:18,500
+uh this is actually also reading the first argument uh from args it gets passed in so
+
+458
+00:41:18,500 --> 00:41:25,680
+i'm going to attempt to do this uh without any um i'm not going to use flags let's put it that way
+
+459
+00:41:25,680 --> 00:41:34,120
+don't like flags um if you guys don't know what flags is flags uh is a it's a package that's
+
+460
+00:41:34,120 --> 00:41:42,120
+they're just sort of help you but it's it's it really forces you to use dashes and and i don't
+
+461
+00:41:42,120 --> 00:41:49,860
+necessarily want to use dashes um so yeah flag int blah and it gives you a little help message here
+
+462
+00:41:49,860 --> 00:41:55,880
+this is a standard library so this doesn't just doesn't invoke any other requirements if you want
+
+463
+00:41:55,880 --> 00:42:03,020
+to do it this way um but you have to use dashes and i maybe i'm reading this let me see if i've
+
+464
+00:42:03,020 --> 00:42:08,860
+missed something someplace along the way um i've never known it to not have dashes the following
+
+465
+00:42:08,860 --> 00:42:15,220
+are permitted um you know see flag dash this and this and the people who made this in the standard
+
+466
+00:42:15,220 --> 00:42:20,720
+library are very much from the era of you know get opt the get up world with you know dashes
+
+467
+00:42:20,720 --> 00:42:24,600
+and then they have the whole terminator it's very common most of the tools have the two dash
+
+468
+00:42:24,600 --> 00:42:31,200
+terminator in it this is very very get out you know um stuff but it's not very sub commandy and
+
+469
+00:42:31,200 --> 00:42:36,260
+you know i prefer a sub command approach um that doesn't necessarily have to have dashes in it so
+
+470
+00:42:36,260 --> 00:42:41,680
+that means i have to take more fine grain control over over how this stuff's being parsed i'm not
+
+471
+00:42:41,680 --> 00:42:47,160
+against dashes for other people they want to use them i just i just don't i'm personally i i'm
+
+472
+00:42:47,160 --> 00:42:52,960
+tired of it and that's why i made tab commander if you want to read about it or um because it it
+
+473
+00:42:52,960 --> 00:42:58,400
+assumes a world where we actually use something closer to natural language which by the way also
+
+474
+00:42:58,400 --> 00:43:01,580
+translates really well the conversational interfaces if you have access to a command
+
+475
+00:43:01,580 --> 00:43:06,600
+line from your phone or something you can actually call these commands just by speaking them to your
+
+476
+00:43:06,600 --> 00:43:10,820
+phone which you cannot do with any of these dashed options which makes me think the time of dashed
+
+477
+00:43:10,820 --> 00:43:17,420
+options um you know is is maybe gonna change a little bit it's not going away obviously since
+
+478
+00:43:17,420 --> 00:43:22,580
+so many people use it um but it could you know some interfaces don't need this and mine certainly
+
+479
+00:43:22,580 --> 00:43:29,120
+doesn't so um that's a rant about flag that's why i don't want to use flag so i'm going to go ahead
+
+480
+00:43:29,120 --> 00:43:36,540
+and um uh attempt to do this which is plain old args and and this is how you would do it so this
+
+481
+00:43:36,540 --> 00:43:41,520
+is the first thing you need to do is go get your args. So we're going to do that. I only have about
+
+482
+00:43:41,520 --> 00:43:46,600
+eight minutes left to do this to get it started. So I'll try to get this one done. So the first
+
+483
+00:43:46,600 --> 00:43:51,780
+thing we need to do is you're going to get the args. So I'm going to do args equals os.args.
+
+484
+00:43:51,780 --> 00:44:00,260
+I'm pretty sure. Is that it? Yep. And then just for fun, we just do fmt println. We can just
+
+485
+00:44:00,260 --> 00:44:06,060
+print all the args out just to see what's going on. And I'm going to split this down here and go
+
+486
+00:44:06,060 --> 00:44:18,020
+ahead and um cmd uh nope yes yes all right so here we are i'm going to go i'm going to go install
+
+487
+00:44:18,020 --> 00:44:23,020
+and and this is a little annoying when you're doing testing against a command you have to set
+
+488
+00:44:23,020 --> 00:44:29,620
+up your own kind of loops to to just keep running the thing um and that's fine you know peg in so it
+
+489
+00:44:29,620 --> 00:44:34,240
+just prints out the arguments that's the first argument uh arg zero is always uh the argument
+
+490
+00:44:34,240 --> 00:44:40,480
+that is the command if i do dot slash pagan um which pagan so this is important so if i
+
+491
+00:44:40,480 --> 00:44:47,600
+if i actually executed the full command um this is more of a unix programming lesson than a go
+
+492
+00:44:47,600 --> 00:44:51,680
+lesson right now but so that shows you the whole thing you can actually do some pretty amazing
+
+493
+00:44:51,680 --> 00:44:56,240
+things with this we used to do this for daemon code uh code that runs all the time and we would
+
+494
+00:44:56,240 --> 00:45:06,080
+change arc one arc zero dynamically in order to change what was being displayed in the ps table
+
+495
+00:45:06,080 --> 00:45:10,820
+to give status when someone did a ps to see what what status the thing is in so they didn't have
+
+496
+00:45:10,820 --> 00:45:14,560
+to send it a hub signal or something like that to get the info from it that's a you don't know
+
+497
+00:45:14,560 --> 00:45:18,540
+what that means don't worry that's more of a unix thing people but it is a cool little thing you can
+
+498
+00:45:18,540 --> 00:45:25,620
+do with the dollar zero or you know the first argument so so as you can see I can put anything
+
+499
+00:45:25,620 --> 00:45:30,800
+here and it'll print out the argument right I can do a dash here and you get the dash argument so
+
+500
+00:45:30,800 --> 00:45:37,700
+this is this is you know where where you're going with this and and that's the first the first thing
+
+501
+00:45:37,700 --> 00:45:43,320
+obviously we're gonna have a lot of switch statements or that kind of thing and thank god
+
+502
+00:45:43,320 --> 00:45:48,520
+we can do that so you can just switch if you don't want to use the method I'm using you can
+
+503
+00:45:48,520 --> 00:45:52,720
+just switch off the first argument so first of all before we do any of that we need to make sure we
+
+504
+00:45:52,720 --> 00:46:02,300
+have enough arguments so if the um if the length of arguments is less than one uh let's see if the
+
+505
+00:46:02,300 --> 00:46:08,920
+length equals one the length of args is less than or equal to one which it should never be less than
+
+506
+00:46:08,920 --> 00:46:19,300
+but whatever then we're just gonna bail right so uh and for now that just means i'm gonna
+
+507
+00:46:19,300 --> 00:46:26,680
+bail and i should probably be printing this to standard error um i have enough time let's go
+
+508
+00:46:26,680 --> 00:46:34,120
+look how to do that um you know i'm ashamed to admit i don't know how to do that right off the
+
+509
+00:46:34,120 --> 00:46:41,800
+bat um go i know it's a print print f but uh i think there might be a faster way uh printing to
+
+510
+00:46:41,800 --> 00:46:50,240
+standard error i'm i'm almost positively going to tell me to use print f but we'll see uh how
+
+511
+00:46:50,240 --> 00:46:53,660
+to print to standard air with go without without there's a question right there good old stack
+
+512
+00:46:53,660 --> 00:47:01,160
+overflow um there it is standard error write string message is this no that's not good that's
+
+513
+00:47:01,160 --> 00:47:07,200
+not a parental n you can't use parental n no that's not even a supported keyword they just
+
+514
+00:47:07,200 --> 00:47:11,720
+left it in is that what it is is it f per nf are you telling me i have to use f per nf
+
+515
+00:47:11,720 --> 00:47:15,600
+arg i was afraid that was the answer i thought there might have been something faster
+
+516
+00:47:15,600 --> 00:47:26,860
+but if you say so um yeah it is f per nf there you go confirmed um all right so i'm gonna do f
+
+517
+00:47:26,860 --> 00:47:30,900
+I, you know, which is what it would be in C, by the way, I don't think, I think,
+
+518
+00:47:30,900 --> 00:47:34,780
+OS dot standard, thank God standard error is already defined for you, right,
+
+519
+00:47:34,780 --> 00:47:42,020
+and you have to use a printf, which is, you know, whatever, so usage, and then I get to
+
+520
+00:47:42,020 --> 00:47:49,320
+pretty colors and all that stuff, we're just going to say, peg in, and then one of a command,
+
+521
+00:47:49,320 --> 00:47:59,380
+and for right now we'll just put the print command and yeah and then what and then you have a
+
+522
+00:47:59,380 --> 00:48:04,380
+mandatory there's a syntax for this by the way and you can actually use that syntax there's a
+
+523
+00:48:04,380 --> 00:48:08,000
+kind of wish I can remember where it is there's a whole project where you can just write your
+
+524
+00:48:08,000 --> 00:48:12,340
+entire usage right that but for this and it'll actually create the thing for you from the usage
+
+525
+00:48:12,340 --> 00:48:17,960
+statement how cool is that maybe that's the thing that needs to be built is a generator that looks
+
+526
+00:48:17,960 --> 00:48:24,240
+at your usage statement. Hmm. That might be nice. So, so then we go here and then what do you have
+
+527
+00:48:24,240 --> 00:48:29,420
+over here? You have, I like to use the brackets. Uh, some people, the old Unix way, sometimes I'll
+
+528
+00:48:29,420 --> 00:48:34,220
+do something like that. They'll do like, they'll like file or something like that. Um, that's more
+
+529
+00:48:34,220 --> 00:48:42,420
+traditional. I, I like this method. Um, I don't know. I just do. Anyway. So we also have to os.exit
+
+530
+00:48:42,420 --> 00:48:51,420
+one to get the proper error message to to play with unix well all right so down here uh go build
+
+531
+00:48:51,420 --> 00:48:59,920
+or go install and we can do uh pegging anything and we do pegging with nothing it should give us
+
+532
+00:48:59,920 --> 00:49:07,640
+an error gives us usage oops i need a line return in there all right and um and yeah
+
+533
+00:49:07,640 --> 00:49:17,400
+i'm gonna do go install peg in yeah yeah whatever all right peg in and it'll say usage and there's
+
+534
+00:49:17,400 --> 00:49:20,860
+no color or anything uh and that of course if you're gonna start adding color you should detect
+
+535
+00:49:20,860 --> 00:49:24,240
+tolerant color you should make sure you should detect you're not in a pipe and all that jazz
+
+536
+00:49:24,240 --> 00:49:29,200
+uh and all that work really makes sense to have a generator for all this to kind of thing because
+
+537
+00:49:29,200 --> 00:49:31,420
+you don't want to have to think about that every time you have to write it
+
+538
+00:49:31,420 --> 00:49:37,200
+um you know if you want those pretty colors so so there what and then and then i have to do
+
+539
+00:49:37,200 --> 00:49:43,540
+and about done today you just need to pick a command and in my case I already have the command
+
+540
+00:49:43,540 --> 00:49:49,480
+I'm going to need to do let's see so if I have standard out here I am doing command usage and
+
+541
+00:49:49,480 --> 00:49:54,720
+everything I'm going to just jump right ahead to the main event I'm checking for suffixes and blah
+
+542
+00:49:54,720 --> 00:50:03,620
+blah blah I'm going to go right into read a file and then go ahead and print it so here's the print
+
+543
+00:50:03,620 --> 00:50:08,160
+command, I can actually include that command in here. This is what gets really hairy, is that
+
+544
+00:50:08,160 --> 00:50:15,960
+your main command can get really long. And so, yeah. So let's do this. Let's say, so now we're
+
+545
+00:50:15,960 --> 00:50:25,580
+going to switch, we're going to switch on the command and we can switch on os.arg, args, wait,
+
+546
+00:50:25,580 --> 00:50:37,980
+i already got it os args ah we can switch on args uh one uh and we can do case actually we could put
+
+547
+00:50:37,980 --> 00:50:45,280
+a default so let's just do usage down here i mean this is the same standard stuff right that you
+
+548
+00:50:45,280 --> 00:50:50,100
+would do even in a shell script i wonder how fast i can do this two minutes i don't know if i can
+
+549
+00:50:50,100 --> 00:50:58,640
+make it we'll see if I don't make it I don't make it all right so length return if nope don't need
+
+550
+00:50:58,640 --> 00:51:17,780
+that just need this um okay get ready here um usage and done yeah usage all right that'll exit
+
+551
+00:51:17,780 --> 00:51:26,260
+the system just fine you know basic stuff you guys probably have done this many times so you
+
+552
+00:51:26,260 --> 00:51:34,900
+go programmers out there uh still have an error here what's going on um switch oh default usage
+
+553
+00:51:34,900 --> 00:51:38,820
+so the default is usage
+
+554
+00:51:40,500 --> 00:52:10,240
+Um, yeah, and, uh, case, so if the first word is, uh, print, actually the default could be the print command, and so I could say print, right, and the problem is, is, is, is, um, I need to call it something else, uh, uh, I don't know what to call it, uh, uh, print, uh, grammar, how about that, print, how about show?
+
+555
+00:52:10,500 --> 00:52:11,980
+I don't know. I don't know.
+
+556
+00:52:11,980 --> 00:52:17,520
+Fine, I'll do this, because I'm almost out of time.
+
+557
+00:52:17,520 --> 00:52:19,220
+Actually, I'm going to get interrupted here.
+
+558
+00:52:19,220 --> 00:52:20,040
+We're going to get a call.
+
+559
+00:52:20,040 --> 00:52:22,620
+I think you guys can probably figure out the rest.
+
+560
+00:52:22,620 --> 00:52:23,980
+It's not hard, right?
+
+561
+00:52:23,980 --> 00:52:27,780
+So all you need to do now is just put the code in here and call it,
+
+562
+00:52:27,780 --> 00:52:28,580
+and you've got your argument.
+
+563
+00:52:28,580 --> 00:52:31,720
+Now, what about documentation and all that stuff?
+
+564
+00:52:31,720 --> 00:52:34,020
+Well, you'd have to make a command for it.
+
+565
+00:52:34,020 --> 00:52:39,320
+But by doing this, we get to the next level.
+
+566
+00:52:40,140 --> 00:52:44,120
+So case print, let's just go ahead and print.
+
+567
+00:52:44,120 --> 00:52:48,960
+I can leave that off and just have it be to default, because why?
+
+568
+00:52:48,960 --> 00:52:53,160
+Because, you know, fall through even if I wanted to.
+
+569
+00:52:53,160 --> 00:52:59,560
+But I can have case help, you know, print help or something.
+
+570
+00:52:59,560 --> 00:53:05,300
+would print help
+
+571
+00:53:05,300 --> 00:53:07,440
+and then print here
+
+572
+00:53:07,440 --> 00:53:09,200
+func print
+
+573
+00:53:09,200 --> 00:53:13,680
+and I'm going to go ahead and do this code
+
+574
+00:53:13,680 --> 00:53:15,820
+so node equals a grammar
+
+575
+00:53:15,820 --> 00:53:17,160
+I'm going to go ahead and print it out
+
+576
+00:53:17,160 --> 00:53:18,980
+I have to parse the whole thing
+
+577
+00:53:18,980 --> 00:53:21,560
+those all have function commands now that I can do better
+
+578
+00:53:21,560 --> 00:53:23,180
+this is why I'm doing this
+
+579
+00:53:23,180 --> 00:53:25,220
+because I realized that I have my external interface
+
+580
+00:53:25,220 --> 00:53:27,420
+for my pagan packages a lot better now
+
+581
+00:53:27,420 --> 00:53:29,460
+I don't have to create an AST grammar
+
+582
+00:53:29,460 --> 00:53:30,200
+and then print it
+
+583
+00:53:30,200 --> 00:53:31,260
+and I can actually just call
+
+584
+00:53:31,260 --> 00:53:32,680
+at the top level of the
+
+585
+00:53:32,680 --> 00:53:34,200
+the top level functions of the API
+
+586
+00:53:34,200 --> 00:53:36,120
+alright so that's what I'm going to be doing
+
+587
+00:53:36,120 --> 00:53:37,940
+I'm going to close out today
+
+588
+00:53:37,940 --> 00:53:39,380
+hopefully that's been helpful
+
+589
+00:53:39,380 --> 00:53:41,080
+if you have questions let me know
+
+590
+00:53:41,080 --> 00:53:44,000
+and we'll talk later
+

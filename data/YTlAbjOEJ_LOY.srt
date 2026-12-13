@@ -1,0 +1,1256 @@
+1
+00:00:00,440 --> 00:00:06,900
+Yeah, I have to write it down. Good evening. We are going to tell you how to get a Linux
+
+2
+00:00:06,900 --> 00:00:17,240
+terminal as fast as possible, actually, depending on how fast you want it. So this is it. Just
+
+3
+00:00:17,240 --> 00:00:27,720
+open it. If you have a Linux box already, because you bought one from System76 or Purism,
+
+4
+00:00:27,720 --> 00:00:35,840
+what is it I think the name or you just making great jokes in the chat I can't read them right
+
+5
+00:00:35,840 --> 00:00:43,540
+now you know if you have Linux you might have Linux already and you can just use it chances
+
+6
+00:00:43,540 --> 00:00:51,600
+are you don't however if you have a Mac you have a terminal however it is not a Linux terminal it
+
+7
+00:00:51,600 --> 00:00:57,060
+is a it's not even a bash terminal anymore it's now a z shell terminal which is not the default
+
+8
+00:00:57,060 --> 00:00:59,380
+on every Linux system on planet Earth.
+
+9
+00:00:59,380 --> 00:01:01,700
+So it's not the same thing.
+
+10
+00:01:01,700 --> 00:01:04,000
+You can make it appear to be the same thing
+
+11
+00:01:04,000 --> 00:01:05,600
+by installing all of those things
+
+12
+00:01:05,600 --> 00:01:06,540
+if you have a Mac terminal.
+
+13
+00:01:06,540 --> 00:01:09,060
+And you can look into how to do that.
+
+14
+00:01:09,060 --> 00:01:11,280
+This is just an overview of what to do.
+
+15
+00:01:11,280 --> 00:01:13,500
+Each one of these methods we'll go through as well.
+
+16
+00:01:13,500 --> 00:01:14,440
+We'll do a video about that.
+
+17
+00:01:14,440 --> 00:01:17,460
+So number one, REPLIT.
+
+18
+00:01:17,460 --> 00:01:20,900
+So every single one of you can go out
+
+19
+00:01:20,900 --> 00:01:23,440
+to Omjot's amazing website that he made.
+
+20
+00:01:23,560 --> 00:01:31,680
+This is a guy who got famous by making code.org pieces of it, the Python stuff, container system.
+
+21
+00:01:31,680 --> 00:01:40,080
+And then he went on to do great things on the Webback team for Facebook and then on the React team.
+
+22
+00:01:40,080 --> 00:01:44,920
+And then he split off and started his own company called REPL.IT, which is now REPL.com.
+
+23
+00:01:44,920 --> 00:01:47,480
+And what else?
+
+24
+00:01:47,480 --> 00:01:53,240
+He said to himself and his friends, and Amjad's a great guy.
+
+25
+00:01:53,560 --> 00:01:59,720
+I've had some exchanges actually consider working there at one point and but now they're you know a
+
+26
+00:01:59,720 --> 00:02:07,700
+big big deal they have you know lots of employees that are funded they have venture capital they
+
+27
+00:02:07,700 --> 00:02:13,300
+went through Y Combinator and all that jazz so Replit and we're not going to go through it in
+
+28
+00:02:13,300 --> 00:02:17,920
+detail but I wanted to show you this one you can go to Replit you can get your account and you can
+
+29
+00:02:17,920 --> 00:02:32,720
+Click on new REPL, and you can go to bash, create REPL, and you got your REPL right there,
+
+30
+00:02:32,720 --> 00:02:35,440
+booting your thing, Echo World.
+
+31
+00:02:35,440 --> 00:02:38,340
+So this is also where you can do shell scripting.
+
+32
+00:02:38,340 --> 00:02:42,500
+I kind of like that they use POSIX shell and not bash, even though this is bash.
+
+33
+00:02:42,500 --> 00:02:44,100
+It's a bash shell.
+
+34
+00:02:44,100 --> 00:02:44,700
+It's kind of weird.
+
+35
+00:02:44,700 --> 00:02:46,800
+And they run bash on the console over here.
+
+36
+00:02:46,880 --> 00:02:54,220
+So you can actually write bash code over here, lspwd, you know, shmain.sh, you got your terminal.
+
+37
+00:02:54,220 --> 00:02:59,700
+Okay, so that is hands down the fastest way for you to get a bash shell running.
+
+38
+00:02:59,700 --> 00:03:07,720
+And you can actually embed your shell scripts and your repls inside of other gists and medium blogs or whatever you want to do.
+
+39
+00:03:07,720 --> 00:03:10,180
+I'm not a fan of medium, but, you know, you can do that.
+
+40
+00:03:10,180 --> 00:03:14,720
+So this is the fastest way to get it if you don't already have it on your computer.
+
+41
+00:03:16,680 --> 00:03:18,500
+And that's pretty awesome.
+
+42
+00:03:18,500 --> 00:03:20,720
+I mean, all things considered, that's pretty awesome.
+
+43
+00:03:20,720 --> 00:03:22,500
+Any questions about that?
+
+44
+00:03:22,500 --> 00:03:22,780
+No?
+
+45
+00:03:22,780 --> 00:03:23,200
+Okay.
+
+46
+00:03:23,200 --> 00:03:27,800
+It also has another 60 or 70 other languages if you want to try out those languages.
+
+47
+00:03:27,800 --> 00:03:30,640
+That's why I highly recommend you take a look at it.
+
+48
+00:03:30,640 --> 00:03:36,180
+If you're an educator, a little caveat here, if you're an educator and you think that you're
+
+49
+00:03:36,180 --> 00:03:40,340
+going to take your class of 40 people and have them all get on Replit because there's
+
+50
+00:03:40,340 --> 00:03:43,840
+this great thing and they can do it on their Chromebooks, that is the reason Replit was
+
+51
+00:03:43,840 --> 00:03:44,240
+created.
+
+52
+00:03:44,740 --> 00:03:50,200
+Omjats told me that directly, but make sure you have enough bandwidth at your school.
+
+53
+00:03:50,200 --> 00:03:56,160
+I tried this and crashed and burned the first week and had to redo it all and have the kids
+
+54
+00:03:56,160 --> 00:04:01,980
+install something else so it could work because we could not do it with Replit.
+
+55
+00:04:01,980 --> 00:04:03,520
+It was just not working.
+
+56
+00:04:03,520 --> 00:04:09,360
+It requires a really, really active, fast, snappy internet connection.
+
+57
+00:04:09,360 --> 00:04:12,780
+But it's available for everybody and you can do it on a Chromebook.
+
+58
+00:04:12,780 --> 00:04:17,500
+hell, you can do it on an iPad. You can use Replen on an iPad, and people do a lot.
+
+59
+00:04:17,500 --> 00:04:22,380
+Some people have really horrible experiences as some are reporting,
+
+60
+00:04:22,380 --> 00:04:30,780
+so, and it does have random problems, and that's the reason that I fundamentally do not recommend
+
+61
+00:04:30,780 --> 00:04:34,540
+that. These are, I'm telling you the ways, and I'll tell you the way that I recommend
+
+62
+00:04:34,540 --> 00:04:40,620
+as we get on to this. So, number two, and this is for Windows. If you have Windows,
+
+63
+00:04:41,660 --> 00:04:50,540
+The fastest way to get a bash shell and the easiest to do is to just install git bash.
+
+64
+00:04:50,540 --> 00:04:57,820
+And this has been, this was the standard way to do this for, was it get scm.org?
+
+65
+00:04:57,820 --> 00:05:06,940
+Get scm.org, there it is, get scm.com. Okay, so get scm.com, go out here, click on download,
+
+66
+00:05:06,940 --> 00:05:13,020
+it'll say download for windows uh you can get you can you can download the windows version and
+
+67
+00:05:13,020 --> 00:05:20,620
+and what this is is this is a bash interactive shell uh that was created for git the source
+
+68
+00:05:20,620 --> 00:05:26,940
+management utility uh that is fully functional and is a full bash version so you can use that
+
+69
+00:05:26,940 --> 00:05:33,180
+for bash now it is it doesn't turn your windows computer into linux uh that's something else that
+
+70
+00:05:33,180 --> 00:05:39,100
+we're going to talk about next but it it makes your windows computer act like linux when you run it
+
+71
+00:05:39,100 --> 00:05:47,180
+so this is still the fastest way to get it you click on an msi installer it downloads you double
+
+72
+00:05:47,180 --> 00:05:52,300
+click on the installation you accept all the defaults boom you have bash and it's on your
+
+73
+00:05:52,300 --> 00:05:57,020
+own computer it'll work in the pub or in the airport when you don't have wi-fi that's fast
+
+74
+00:05:57,020 --> 00:06:05,180
+and easy to do and it will get you a Linux bash terminal experience it's not Linux but it's using
+
+75
+00:06:05,180 --> 00:06:09,740
+the Linux terminal this technically is Linux even though you're running it through a web browser
+
+76
+00:06:09,740 --> 00:06:18,080
+right all right then the third way any comments on that just figured out oh gosh
+
+77
+00:06:18,080 --> 00:06:26,100
+is Git Bash available at the Windows Store I wasn't aware of that that's something to look
+
+78
+00:06:26,100 --> 00:06:37,500
+into the warning is be sure to check off your chosen lined endings uh not linux directly yeah
+
+79
+00:06:37,500 --> 00:06:41,420
+use the git related stuff yeah when you go through installing it we're going to do that we're going
+
+80
+00:06:41,420 --> 00:06:45,500
+to install all of these things okay so we're not going to get into the details of that but there
+
+81
+00:06:45,500 --> 00:06:51,220
+are some gotchas with git bash that relate to being on windows um kind of like crossing the
+
+82
+00:06:51,220 --> 00:06:57,120
+streams in Ghostbusters by putting Bash on Windows. So you've got to watch out for a few
+
+83
+00:06:57,120 --> 00:07:01,320
+things, but we'll go through that. It's still the fastest way to get Bash on Windows as far as I'm
+
+84
+00:07:01,320 --> 00:07:08,660
+concerned. The way that's really popular right now and becoming super mainstream and powerful
+
+85
+00:07:08,660 --> 00:07:18,700
+is to put WSL2 on Windows, which is the standard Windows thing to do. It has quite a few steps.
+
+86
+00:07:18,700 --> 00:07:27,420
+They're trying to get it so that from the command line on Windows, you can type WSL2-install, but they don't have that yet.
+
+87
+00:07:27,420 --> 00:07:41,040
+And there's a good chance that you're going to have to spend a lot of time wrestling with Windows versions and updating your patch level and running this PowerShell script.
+
+88
+00:07:41,040 --> 00:07:45,040
+It's not easy, but it's very rewarding when you get it.
+
+89
+00:07:45,040 --> 00:07:57,260
+This is my number one recommendation for anyone professionally using a Windows system that cannot be rewiped and have Linux put on it.
+
+90
+00:07:57,260 --> 00:08:02,800
+And that right here, this laptop I have right here from the company I work for, that's exactly what I do.
+
+91
+00:08:02,800 --> 00:08:08,900
+And in every sense, after I put the Alacrity terminal on there, it is Rippin.
+
+92
+00:08:08,900 --> 00:08:10,500
+It's a rip-in Linux.
+
+93
+00:08:10,500 --> 00:08:16,360
+It's actually a Linux kernel running under emulation at the hardware level.
+
+94
+00:08:16,360 --> 00:08:18,820
+It's called the Hypervisor's Container.
+
+95
+00:08:18,820 --> 00:08:19,700
+We won't get into that.
+
+96
+00:08:19,700 --> 00:08:20,840
+It's Linux.
+
+97
+00:08:20,840 --> 00:08:22,060
+It's 100% Linux.
+
+98
+00:08:22,060 --> 00:08:30,680
+There are some gotchas with regard to transferring files between Windows and WSL, but they're
+
+99
+00:08:30,680 --> 00:08:33,120
+minor, minor, minor details that you can get through.
+
+100
+00:08:33,120 --> 00:08:39,780
+The hardest barrier for this one is getting through the crap it takes to install it.
+
+101
+00:08:39,780 --> 00:08:43,220
+You have to do lots of extra steps.
+
+102
+00:08:43,220 --> 00:08:46,140
+There's a couple of guides in here, and I have one too.
+
+103
+00:08:46,140 --> 00:08:49,560
+If you follow them kind of by the letter and you don't really know what you're doing and
+
+104
+00:08:49,560 --> 00:08:53,000
+you do it anyway, you'll usually end up with something that works.
+
+105
+00:08:53,000 --> 00:08:55,900
+But this is the kind of thing that a beginner is not going to want to do.
+
+106
+00:08:55,900 --> 00:09:02,600
+If you do the WSO2 method, grab somebody from Discord, from our community, stop by on a
+
+107
+00:09:02,600 --> 00:09:08,380
+mentoring open time and just say, hey, I'm stuck on this one part. By the way, make sure you don't
+
+108
+00:09:08,380 --> 00:09:12,720
+do it on your only computer. Make sure you have another computer running. It can't really hurt
+
+109
+00:09:12,720 --> 00:09:18,320
+your computer per se. I've never had anybody say that it's broken their Windows machine. I've never
+
+110
+00:09:18,320 --> 00:09:23,540
+had that happen. I'm not saying it hasn't happened. It just hasn't happened to me. But it's still a
+
+111
+00:09:23,540 --> 00:09:28,120
+good idea to have another computer around to connect to the internet and ask questions so that
+
+112
+00:09:28,120 --> 00:09:33,360
+you can get the thing back working the way you want it to if something goes wrong. So that's the
+
+113
+00:09:33,360 --> 00:09:38,440
+WSO2. In fact, a lot of the solutions that we're getting into in these upper levels, that idea of
+
+114
+00:09:38,440 --> 00:09:42,980
+having a computer that works, that's connected to the internet while you're working on your other
+
+115
+00:09:42,980 --> 00:09:48,260
+computer is really important because you're going to be, you need a reliable source of information
+
+116
+00:09:48,260 --> 00:09:53,540
+when you get stuck. And you can even have our community up there in IRC or Discord saying,
+
+117
+00:09:53,700 --> 00:10:00,320
+doing a live thing, and they can talk you through it. The fourth way used to be really popular in
+
+118
+00:10:00,320 --> 00:10:06,860
+early 2000s, in the 90s. Actually, early 2000s mostly. In the 90s, it was done from a CD,
+
+119
+00:10:06,860 --> 00:10:12,280
+but in fact, the first one that I know of was a Unix distribution called Nopix,
+
+120
+00:10:12,280 --> 00:10:19,140
+which then went on to become Kali Linux. It was backdoor, and then it became Kali Linux,
+
+121
+00:10:19,140 --> 00:10:26,260
+so you may have heard of that one. But the idea of booting Linux straight off of a thumb drive
+
+122
+00:10:26,260 --> 00:10:32,740
+is still possible. It's still doable. It's also a good way to rescue a computer that is unbootable.
+
+123
+00:10:32,740 --> 00:10:42,020
+This takes a tremendous amount of skill to set up. Most computers today will not boot from USB
+
+124
+00:10:42,580 --> 00:10:50,580
+without a change to how the computer starts up and that means messing with your bios and your bios
+
+125
+00:10:50,580 --> 00:10:57,540
+is the thing that the tiny operating system that runs to start your main operating system it's
+
+126
+00:10:57,540 --> 00:11:03,060
+usually got you know ameritrans or something it's in my slides all red it it's it's this
+
+127
+00:11:03,060 --> 00:11:09,300
+miniature operating system that came with your computer that's you know programmed burned onto
+
+128
+00:11:09,300 --> 00:11:15,220
+the chip. And so you have to mess with that and figure out how to change your boot order.
+
+129
+00:11:15,220 --> 00:11:21,940
+We may or may not be able to cover this here because testing it is really hard,
+
+130
+00:11:21,940 --> 00:11:28,420
+but we can. We could probably emulate it. So this is one of those things where you want to
+
+131
+00:11:28,420 --> 00:11:32,980
+have help. You're going to have to have help to make the thing. You're going to have to have help
+
+132
+00:11:32,980 --> 00:11:38,580
+to change your boot order. And then you're going to have to have help to know when to press the key
+
+133
+00:11:38,580 --> 00:11:46,500
+at the right time to boot into the USB stick. And then you're going to need help knowing how to make
+
+134
+00:11:46,500 --> 00:11:54,100
+that USB stick persistent, which means that you can save stuff onto the USB stick and then just
+
+135
+00:11:54,100 --> 00:11:59,460
+walk away. But if you get that all working, it's very nice. I mean, you can take a little tiny
+
+136
+00:11:59,460 --> 00:12:06,360
+USB stick if you want to be all Elliot Alderson about it. You can take a little USB stick like
+
+137
+00:12:06,360 --> 00:12:16,720
+this, right? And this little teeny tiny 64 gigabyte USB stick could have a very well-packed
+
+138
+00:12:16,720 --> 00:12:24,040
+Linux operating system entirely ready to boot at any moment from any computer. And yes, this is a
+
+139
+00:12:24,040 --> 00:12:30,580
+technique that hackers have used for decades, if not longer, to get immediate access to and bypass
+
+140
+00:12:30,580 --> 00:12:36,860
+security on systems, which is why so many systems today require disk encryption and things like
+
+141
+00:12:36,860 --> 00:12:41,180
+that. And I know that's going down a rabbit hole, but if you want to be Elliot Alderson and you want
+
+142
+00:12:41,180 --> 00:12:48,700
+to boot your Linux anywhere off of a USB stick, including a Mac, by the way, it's pretty damn fun.
+
+143
+00:12:48,700 --> 00:12:55,300
+So that's something to consider. That might actually be higher than just installing Linux
+
+144
+00:12:55,300 --> 00:13:01,040
+on a computer, so I don't know if it's fourth or sixth or whatever. Level five docker containers.
+
+145
+00:13:01,040 --> 00:13:09,540
+So if you don't, these days, everyone on planet Earth that's in technology needs to learn docker,
+
+146
+00:13:09,540 --> 00:13:16,320
+and that includes me, and I'm relatively new to docker because of my time away from enterprise
+
+147
+00:13:16,320 --> 00:13:24,500
+computing, but there is a lot of reasons to learn docker, even if you are not, you don't think that
+
+148
+00:13:24,500 --> 00:13:28,620
+you need it because you're not, you know, you're not interested in it. Man, there's so many weird
+
+149
+00:13:28,620 --> 00:13:32,340
+things in here. You can go look. You can look. There's an entire Minecraft instance installed on
+
+150
+00:13:32,340 --> 00:13:37,220
+Minecraft Proxy. Every one of these things. But you can go get, like, let's say Ubuntu, right?
+
+151
+00:13:37,220 --> 00:13:44,840
+You can go get Ubuntu. There's an entire Ubuntu image. It's very tiny. My favorite image lately
+
+152
+00:13:44,840 --> 00:13:54,280
+is Conan. Conan. Conan the container. And I'll do a whole video about it. Conan IO is
+
+153
+00:13:54,280 --> 00:14:03,960
+so stinking cool it is a version of i believe ubuntu or debian that is fun is designed for
+
+154
+00:14:03,960 --> 00:14:13,780
+building uh software so you can have an entire powerful linux distribution that just runs
+
+155
+00:14:13,780 --> 00:14:19,980
+as an application on your computer any computer um that has docker on it right mac linux or
+
+156
+00:14:19,980 --> 00:14:24,380
+without putting anything else on it except for Docker. And then you can run Docker and it will
+
+157
+00:14:24,380 --> 00:14:30,380
+give you a terminal onto the thing that it remembers as long as it doesn't get deleted
+
+158
+00:14:30,380 --> 00:14:37,980
+from your computer. And you can connect to it and run it. And in this case, I like it because I can
+
+159
+00:14:37,980 --> 00:14:42,300
+build things in it. They have web servers that you can try out. It's a really, really great way
+
+160
+00:14:42,300 --> 00:14:49,140
+to try out Linux. It's also completely harmless because it's all completely separated from your
+
+161
+00:14:49,140 --> 00:14:58,640
+computer. So it's fantastic for doing work projects. In fact, my best advice to a computer
+
+162
+00:14:58,640 --> 00:15:04,600
+science teacher who's trying to build their own lab is to take the lab they already have
+
+163
+00:15:04,600 --> 00:15:11,020
+and install Docker and then install a few Docker images into these systems and allow
+
+164
+00:15:11,020 --> 00:15:17,660
+the kids or the students to come in and to use those images and maybe name them for themselves
+
+165
+00:15:17,660 --> 00:15:19,720
+so they can go in there and mess with them.
+
+166
+00:15:19,720 --> 00:15:22,380
+If they want to snap them back and start all over,
+
+167
+00:15:22,380 --> 00:15:23,620
+they can do that with no problem.
+
+168
+00:15:23,620 --> 00:15:25,780
+Because containers, that's why,
+
+169
+00:15:25,780 --> 00:15:28,000
+containers allow all of that to happen.
+
+170
+00:15:28,000 --> 00:15:29,740
+And we're not going to talk about containers right now,
+
+171
+00:15:29,740 --> 00:15:32,960
+but just understand that this is a very, very powerful way.
+
+172
+00:15:32,960 --> 00:15:36,760
+It's also a fantastic way to test a different Linux distribution.
+
+173
+00:15:36,760 --> 00:15:41,240
+So if you want to see what this distro is going to do,
+
+174
+00:15:41,240 --> 00:15:45,000
+you can install things and play around with them
+
+175
+00:15:45,000 --> 00:15:47,560
+and then throw it away or keep it.
+
+176
+00:15:47,660 --> 00:15:52,640
+make a new image out of it if you want to, and then save it. So learning Docker is an essential
+
+177
+00:15:52,640 --> 00:15:58,660
+skill. It's also a really fast way to get to a Linux terminal. In fact, I might be able to show
+
+178
+00:15:58,660 --> 00:16:02,040
+you. Well, no, I told you I'm going to show you all these things one at a time in another video
+
+179
+00:16:02,040 --> 00:16:08,140
+because we're almost out of time. And then last but least, it's definitely not least, just install
+
+180
+00:16:08,140 --> 00:16:18,860
+linux um there are two ways to install linux actually uh as a vm a virtual machine and uh
+
+181
+00:16:18,860 --> 00:16:27,020
+and seven i guess the golden number seven install linux on your hardware on your computer on your
+
+182
+00:16:27,020 --> 00:16:34,140
+hardware in other words on uh was a bare metal we'll call it bare metal hardware
+
+183
+00:16:35,580 --> 00:16:42,460
+and I'm going to put another note down here a little bit later. So a virtual machine is
+
+184
+00:16:42,460 --> 00:16:49,340
+something like VS Code. So you go to VS Code. Not VS Code, what am I talking about? VMware,
+
+185
+00:16:49,340 --> 00:16:59,180
+or VirtualBox. VirtualBox. All right, so VirtualBox is this free software from a company that was
+
+186
+00:16:59,180 --> 00:17:05,340
+consumed by Oracle. Not Oracle. Oracle could not have made VirtualBox. They're too stupid.
+
+187
+00:17:05,580 --> 00:17:19,120
+So, the VirtualBox was made by a company that was bought out, and you can still use it, and you can download it, and you can put anything on there that you want.
+
+188
+00:17:19,120 --> 00:17:27,820
+Now, just keep in mind, you may have a conflict between WSL2 and VirtualBox, depending on where you're at with your computer.
+
+189
+00:17:27,940 --> 00:17:32,840
+They've resolved those conflicts, but a lot of Windows computers still have conflicts between the two
+
+190
+00:17:32,840 --> 00:17:38,820
+because WSL2 uses, at some level, the same technology as VirtualBox, and they conflict.
+
+191
+00:17:38,820 --> 00:17:40,360
+No surprise there.
+
+192
+00:17:40,360 --> 00:17:46,040
+So this VirtualBox will work on Mac, Linux.
+
+193
+00:17:46,040 --> 00:17:47,360
+You can run it on Linux.
+
+194
+00:17:47,360 --> 00:17:51,300
+You can also run it on Windows, of course.
+
+195
+00:17:51,300 --> 00:17:56,920
+So there is another more mainstream version that's much, much higher quality.
+
+196
+00:17:57,600 --> 00:18:03,980
+but very expensive called VMware, and this is used by industries all over. If you're going to become
+
+197
+00:18:03,980 --> 00:18:13,220
+a cybersecurity hacker, investing in VMware is a good thing to do because you will be regularly
+
+198
+00:18:13,220 --> 00:18:21,020
+breaking computers that are virtual in order to figure out how to hack them. In fact, it's required
+
+199
+00:18:21,020 --> 00:18:30,240
+that you have a pretty hefty laptop to get the OSCP certification for exploit engineer or expert,
+
+200
+00:18:30,240 --> 00:18:36,460
+whatever. Windows exploit expert, I think, is the one. And they require you to do this. So VMware
+
+201
+00:18:36,460 --> 00:18:42,260
+is the other one. Those are the virtual machine technologies we will be installing in one of
+
+202
+00:18:42,260 --> 00:18:48,440
+those and showing you how to do that. I personally used to do this a lot. I don't do it at all
+
+203
+00:18:48,440 --> 00:18:56,140
+anymore. It's way too slow. You can have a phenomenally good computer and running a virtual
+
+204
+00:18:56,140 --> 00:19:04,580
+machine with Linux on it is just abysmally slow to me compared to either WSL2, which runs almost
+
+205
+00:19:04,580 --> 00:19:09,520
+on bare metal, as close as you can get to bare metal, or just running it on bare metal. And that
+
+206
+00:19:09,520 --> 00:19:14,860
+includes a USB stick. When you run it from a USB stick, it doesn't boot the other operating system.
+
+207
+00:19:14,860 --> 00:19:23,820
+it boots Linux on the hardware. So it's wicked fast. And that's that. So what else we got?
+
+208
+00:19:23,820 --> 00:19:33,880
+And finally, I guess, is running Linux on, yeah, Kimu is the thing. People are in the chat are
+
+209
+00:19:33,880 --> 00:19:38,520
+suggesting some other ways to run virtual machines on Linux. But this video is about how to get
+
+210
+00:19:38,520 --> 00:19:43,920
+Linux on the terminal. And if you are using one of the Zen or Kimu, you already have Linux. So
+
+211
+00:19:43,920 --> 00:19:51,000
+that's not relevant for this video. Number seven, if you want to install on bare metal hardware.
+
+212
+00:19:51,000 --> 00:19:57,380
+And the easiest way to do this is, I promise you, if you look hard enough in the attic or you ask
+
+213
+00:19:57,380 --> 00:20:03,220
+around, do we have any old computers that are not being used? Almost everybody can find a relatively
+
+214
+00:20:03,220 --> 00:20:12,580
+usable old computer, you know, sometimes as far back as 2000, that will run Linux with flying
+
+215
+00:20:12,580 --> 00:20:17,520
+colors, particularly with the terminal. So it's not going to be slow. In fact, it's really fun to
+
+216
+00:20:17,520 --> 00:20:24,320
+breathe new life into an old computer that is struggling to run Windows or anything else because
+
+217
+00:20:24,320 --> 00:20:29,400
+they keep putting more stuff in it and bloating it when in fact Linux lets you decide just how
+
+218
+00:20:29,400 --> 00:20:35,200
+much to put on there. You can put a really tiny Linux distribution on a computer from 2000 or 2002
+
+219
+00:20:35,200 --> 00:20:41,640
+and it will fly like the wind, particularly when it comes to the terminal. So don't count out all
+
+220
+00:20:41,640 --> 00:20:46,440
+the old hardware in fact it's so fun i i don't have i'm in the apartment right now but when i
+
+221
+00:20:46,440 --> 00:20:52,080
+was in a place i would collect old hardware from people that would donate it and we would put linux
+
+222
+00:20:52,080 --> 00:20:56,060
+on there and we would use that to help other people learn like sometimes we would give those
+
+223
+00:20:56,060 --> 00:21:00,540
+machines to people who didn't have computers who who thought and then they would become linux
+
+224
+00:21:00,540 --> 00:21:04,680
+experts and probably end up making 10 times more than the people who gave us a computer
+
+225
+00:21:04,680 --> 00:21:16,700
+so so don't don't count out linux um uh install linux on bare metal um do not dual boot and and
+
+226
+00:21:16,700 --> 00:21:22,640
+i should probably do a video all about that it's a very controversial opinion do not dual boot there
+
+227
+00:21:22,640 --> 00:21:27,900
+is no need today with containers and virtualization you think you need to dual boot
+
+228
+00:21:27,900 --> 00:21:34,300
+so that your screaming windows machine can still play your favorite games but you don't you don't
+
+229
+00:21:34,300 --> 00:21:41,540
+need anywhere near that performance for your Linux machine. You don't need it. You don't need it.
+
+230
+00:21:41,540 --> 00:21:47,380
+And frankly, if you try it, there's a good chance you're going to screw up your gaming system.
+
+231
+00:21:47,380 --> 00:21:54,540
+Mark my words, everyone has done it and will do it at some point. Every single different,
+
+232
+00:21:54,540 --> 00:21:58,360
+because what's going to happen is you're going to start doing Linux, and then you're going to get
+
+233
+00:21:58,360 --> 00:22:02,440
+excited, and you're going to go out to the Linux porn Reddit page, and you're going to see all the
+
+234
+00:22:02,440 --> 00:22:07,140
+other linux things you can do and you're going to distro hop for two weeks and you're going to try
+
+235
+00:22:07,140 --> 00:22:10,740
+all the different distros and you're going to notice that those distros don't play well with
+
+236
+00:22:10,740 --> 00:22:15,260
+one another in a dual boot and boom you're going to blow out your windows partition it happens
+
+237
+00:22:15,260 --> 00:22:23,440
+every time so much so many times i just cannot tell you don't do it do not dual boot don't do it
+
+238
+00:22:23,440 --> 00:22:27,120
+if you do it i'm just i'm going to say when you blow yourself up i don't want to hear it
+
+239
+00:22:27,120 --> 00:22:34,980
+don't do it keep your windows machine a windows machine you can if you want a new killer linux
+
+240
+00:22:34,980 --> 00:22:44,180
+machine spend two hundred dollars on some you know used uh dell of any kind and you will have
+
+241
+00:22:44,180 --> 00:22:50,540
+a kick butt linux system okay you don't particularly for the terminal you don't need all the fancy
+
+242
+00:22:50,540 --> 00:22:55,060
+graphics and crap for that you don't need it you can have if you want it if you want to get a little
+
+243
+00:22:55,060 --> 00:22:59,840
+bit heftier. You can get animated windows and all that sort of thing. But it's not about your
+
+244
+00:22:59,840 --> 00:23:07,100
+window manager. It's about the terminal. And that's what my recommendation is. So get Linux
+
+245
+00:23:07,100 --> 00:23:13,760
+on bare metal. This has been a 20 minute video or so. So I'm going to wrap it up there. I've
+
+246
+00:23:13,760 --> 00:23:18,820
+given you the warning about that. I did want to make one other mention of VS Code. A lot of people
+
+247
+00:23:18,820 --> 00:23:25,180
+will tell me that, doesn't VS Code give me a terminal? And the answer is no. The answer is no.
+
+248
+00:23:25,180 --> 00:23:30,100
+VS Code gives you the terminal, a Linux terminal, doesn't give you a Linux terminal. It gives you
+
+249
+00:23:30,100 --> 00:23:36,000
+whatever terminal is on the system already. That means when you install VS Code, the terminal that
+
+250
+00:23:36,000 --> 00:23:44,540
+pops open when you open it up is PowerShell. And PowerShell is not Linux. So it might be fine for
+
+251
+00:23:44,540 --> 00:23:49,400
+some people, but it is not Linux. And I need to tell you that because a lot of
+
+252
+00:23:49,400 --> 00:23:54,220
+people think that. In fact, when you go to use the terminal the first time, VS Code
+
+253
+00:23:54,220 --> 00:24:00,080
+will still prompt you and say, "Would you like to install a real Bash terminal?" And
+
+254
+00:24:00,080 --> 00:24:06,860
+it will, up until very recently, it will tell you, "Go download Git Bash." And when
+
+255
+00:24:06,860 --> 00:24:12,260
+you download Git Bash, VS Code will see it, and it will set it, if you let it, as
+
+256
+00:24:12,260 --> 00:24:15,460
+as the default shell. And every time you open that terminal, you're getting Git Bash.
+
+257
+00:24:15,460 --> 00:24:21,780
+Now, these days, it'll also tell you, do you want WSL? And if it sees WSL on there,
+
+258
+00:24:21,780 --> 00:24:28,500
+Windows, when it uses the terminal, it will pull that up. Okay, so those are the ways to get Linux
+
+259
+00:24:28,500 --> 00:24:34,660
+Terminal on your computer the fastest. Each one needs at least a 20 or 30, 40 minute video by
+
+260
+00:24:34,660 --> 00:24:41,940
+itself. If you were trying to pick the method out of all of this, that's the best long-term solution.
+
+261
+00:24:41,940 --> 00:24:47,780
+I believe that installing on bare metal is absolutely the best thing to do.
+
+262
+00:24:47,780 --> 00:24:50,520
+It's going to take you a lot longer to do it.
+
+263
+00:24:50,520 --> 00:24:56,920
+It's going to put off your satisfaction for using Linux for a while, but you will be better
+
+264
+00:24:56,920 --> 00:24:58,440
+off in the long term for doing that.
+
+265
+00:24:58,440 --> 00:25:04,240
+If you do not have that option and you're in a school environment or you're on a Chromebook,
+
+266
+00:25:04,240 --> 00:25:07,900
+I would be rappling it all the way, even though it's super annoying.
+
+267
+00:25:08,340 --> 00:25:13,540
+if you're on windows and you're not ready to commit then the fastest solution is git bash
+
+268
+00:25:13,540 --> 00:25:20,900
+fastest and easiest solution i recommend is git bash if you are a little bit more windows savvy
+
+269
+00:25:20,900 --> 00:25:26,740
+and you're at the latest windows version maybe you're a windows expert wsl2 if you're a pen
+
+270
+00:25:26,740 --> 00:25:31,380
+tester and a cyber security nut go for the usb thumb drive thing but this is going to require
+
+271
+00:25:31,380 --> 00:25:39,060
+a lot of research and knowledge. The container stuff is fun, but it's not really a sustainable
+
+272
+00:25:39,060 --> 00:25:43,820
+way for you to use Linux. You will be using that all the time after you learn Linux,
+
+273
+00:25:43,820 --> 00:25:49,900
+but it's probably not the best way for you to get started. That's all I have for this video. I'm
+
+274
+00:25:49,900 --> 00:25:55,460
+going to take some comments from the gallery here and read what they have to say. I'm going to bring
+
+275
+00:25:55,460 --> 00:26:05,020
+them in here and scroll back. All right. Tego has taken care. He took off. Popolis. I run Popolis.
+
+276
+00:26:05,020 --> 00:26:10,520
+Yes, I run Popolis as my distro because it's the easiest to install and it's the most stable that
+
+277
+00:26:10,520 --> 00:26:16,080
+I've dealt with. Popolis or Mint. Don't let anybody recommend that you use Arch as a beginner
+
+278
+00:26:16,080 --> 00:26:21,400
+unless you want to go through a lot of unnecessary suffering that does not necessarily teach you
+
+279
+00:26:21,400 --> 00:26:27,360
+Linux. It just makes you suffer. Arch is a fantastic distro, but I believe its relevance
+
+280
+00:26:27,360 --> 00:26:38,000
+is lower than ever because it's not used in any job anywhere at all. So, you know, every job that's
+
+281
+00:26:38,000 --> 00:26:42,560
+out there right now is for something that's not Arch. So if you're going to learn it, learn
+
+282
+00:26:42,560 --> 00:26:46,400
+something that's going to get you a job, not something that someone's going to say is cooler
+
+283
+00:26:46,400 --> 00:26:51,160
+than something else. By the way, I used to think that Arch was really good for people who wanted
+
+284
+00:26:51,160 --> 00:26:56,320
+to build, and I love the AUR, don't get me wrong, which is they have this big repository of software
+
+285
+00:26:56,320 --> 00:26:59,940
+that anybody can contribute to, which is very, very dangerous and wonderful at the same time.
+
+286
+00:26:59,940 --> 00:27:07,080
+CentOS is also good. CentOS has actually been disbanded, so I would recommend something from
+
+287
+00:27:07,080 --> 00:27:12,160
+Red Hat besides CentOS. We need to do a video just on the distro all by itself, and that might be the
+
+288
+00:27:12,160 --> 00:27:16,340
+next video after this. So we're going to close up now. We're going to have a little distro war
+
+289
+00:27:16,340 --> 00:27:25,080
+video after this. So this is how to get Linux Terminal. It's been an overview to give you a
+
+290
+00:27:25,080 --> 00:27:30,660
+sense of what's out there. It's not meant to give you the specifics. Obviously, there's a lot of
+
+291
+00:27:30,660 --> 00:27:35,740
+questions about distros coming up right now. So we will go back to those questions and we'll do
+
+292
+00:27:35,740 --> 00:27:43,900
+those right now. I don't think putting Linux on USB is the easiest right now. Now, compared to
+
+293
+00:27:43,900 --> 00:27:46,260
+Compared to downloading Git Bash and hitting the installer?
+
+294
+00:27:46,260 --> 00:27:47,580
+Mm-mm.
+
+295
+00:27:47,580 --> 00:27:49,580
+No, that's the easiest.
+
+296
+00:27:49,580 --> 00:27:51,800
+No, I think I still have some just somewhere.
+
+297
+00:27:51,800 --> 00:27:52,140
+Yep.
+
+298
+00:27:52,140 --> 00:27:57,260
+WSL2 is using, remember, yes, it is.
+
+299
+00:27:57,260 --> 00:28:00,280
+It's only directly into the trap.
+
+300
+00:28:00,280 --> 00:28:04,060
+One big, it is a lot of RAM sometimes.
+
+301
+00:28:04,060 --> 00:28:04,380
+Maybe.
+
+302
+00:28:04,380 --> 00:28:06,220
+Oh, boy.
+
+303
+00:28:06,220 --> 00:28:07,620
+Back off, man.
+
+304
+00:28:07,620 --> 00:28:08,140
+I'm a scientist.
+
+305
+00:28:08,140 --> 00:28:10,340
+I have Bash.
+
+306
+00:28:10,340 --> 00:28:11,760
+Install Bash for 10 seconds with the goodies.
+
+307
+00:28:11,760 --> 00:28:12,880
+Windows Terminal plus Bash.
+
+308
+00:28:12,880 --> 00:28:13,660
+Yeah.
+
+309
+00:28:13,900 --> 00:28:19,960
+there you go. The Windows Store, you can install Windows from the Windows Store,
+
+310
+00:28:19,960 --> 00:28:25,540
+what, Windows Bash, Git SCM? If there's a Windows Store offering for Bash, I'd love to hear about it.
+
+311
+00:28:25,540 --> 00:28:33,080
+I've never used it. But Git Bash, I think, is what is installed systems talking about bad
+
+312
+00:28:33,080 --> 00:28:38,160
+experiences with the REPLIT. And there you have it. That's my take on how to get a terminal as
+
+313
+00:28:38,160 --> 00:28:43,880
+fast as possible. Arch Linux is for tinkerers who want to explore. So we're going to talk about
+
+314
+00:28:43,880 --> 00:28:45,000
+distros right after this.
+

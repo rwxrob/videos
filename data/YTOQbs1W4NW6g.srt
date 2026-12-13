@@ -1,0 +1,6636 @@
+1
+00:00:00,960 --> 00:00:05,840
+good morning that's right it's morning for me it's 10 o'clock in the morning on a sunday
+
+2
+00:00:05,840 --> 00:00:11,040
+and we're going to do some game dev so this is something that i haven't done in a while
+
+3
+00:00:11,040 --> 00:00:18,000
+uh it'll be really fun i'm really going to be rusty at it and the way we're going to do it is
+
+4
+00:00:18,000 --> 00:00:26,000
+the same way that i did for eight to ten years when i taught at my company uh skill stack which
+
+5
+00:00:26,000 --> 00:00:30,320
+was a learning community designed on helping primarily young people 13 and
+
+6
+00:00:30,320 --> 00:00:35,900
+ages and up learn tech skills kind of indirectly by doing things that were fun
+
+7
+00:00:35,900 --> 00:00:42,320
+so I'm a little groggy I was up last night playing Dota 2 until like 4 o'clock
+
+8
+00:00:42,320 --> 00:00:48,080
+in the morning I'm still very much a gamer I try to deny it sometimes and say
+
+9
+00:00:48,080 --> 00:00:52,760
+I want to do other things but I really do like games we did teach game development
+
+10
+00:00:52,760 --> 00:00:58,240
+for a long time. And short story, I actually got into game development after I got divorced. And
+
+11
+00:00:58,240 --> 00:01:07,300
+my good friend said, you should come help me teach a game camp. So I taught a game maker game
+
+12
+00:01:07,300 --> 00:01:13,720
+development camp that I helped with for about 20 people. And we learned how to make these really
+
+13
+00:01:13,720 --> 00:01:19,760
+fun 2D games following along the tutorials of Game Maker, which is a really fun tool still to use.
+
+14
+00:01:20,080 --> 00:01:35,400
+But since that time, it kind of became clear that it would be more valuable for people to learn how to do HTML5 games, which is a term, I mean, obviously there's very little HTML in these games.
+
+15
+00:01:35,400 --> 00:01:37,720
+I don't know why that has become the way that they're called.
+
+16
+00:01:37,720 --> 00:01:45,720
+They're generally 2D games that run in web browsers, but the search term is HTML5.
+
+17
+00:01:45,720 --> 00:01:47,080
+They call them HTML5 games.
+
+18
+00:01:47,720 --> 00:01:51,420
+So, there are a number of platforms and frameworks to do this.
+
+19
+00:01:51,420 --> 00:01:54,520
+The first one is Phaser.
+
+20
+00:01:54,520 --> 00:01:56,220
+That's the one we'll be using.
+
+21
+00:01:56,220 --> 00:02:03,900
+And then there's also Pixie.js, which is not a full game development platform.
+
+22
+00:02:03,900 --> 00:02:06,520
+It is just the rendering engine.
+
+23
+00:02:06,520 --> 00:02:07,420
+So, there's no physics.
+
+24
+00:02:07,420 --> 00:02:10,880
+There's no handling of events and stuff like that.
+
+25
+00:02:10,880 --> 00:02:14,520
+So, we're going to be using Phaser, even though Pixie is a great thing.
+
+26
+00:02:14,520 --> 00:02:18,520
+that's probably going to be the first comment question i'm going to get down below please
+
+27
+00:02:18,520 --> 00:02:22,280
+make sure to give me all the questions and comments that you want um this video is going
+
+28
+00:02:22,280 --> 00:02:29,320
+to be at least uh at least two hours long probably closer to three it is live all of the errors are
+
+29
+00:02:29,320 --> 00:02:35,640
+going to be included uh i will take breaks on occasion and answer comments and stuff from the
+
+30
+00:02:35,640 --> 00:02:42,920
+people in the chat but if you want to join us live you know please come come join us live on twitch
+
+31
+00:02:43,960 --> 00:02:49,740
+I do not live stream to anything but Twitch for reasons I won't get into, but mostly because
+
+32
+00:02:49,740 --> 00:02:58,200
+of the interactivity of Twitch and which is generally, you know, just an overall much
+
+33
+00:02:58,200 --> 00:03:01,700
+better platform for live streaming, especially game development.
+
+34
+00:03:01,700 --> 00:03:06,840
+And there is a huge community in the software and game development category that I encourage
+
+35
+00:03:06,840 --> 00:03:08,340
+you to come join.
+
+36
+00:03:08,340 --> 00:03:12,140
+So I don't know how old you are or whether you would care if you don't know what Twitch
+
+37
+00:03:12,140 --> 00:03:13,140
+is.
+
+38
+00:03:13,140 --> 00:03:17,780
+to twitch.tv and give it give it a consideration and if you ever talk to anybody on twitch tell
+
+39
+00:03:17,780 --> 00:03:23,620
+them rob sent you so let's get into it we're gonna i know i'm using the youtube terms let's
+
+40
+00:03:23,620 --> 00:03:33,380
+get into it but uh so the first thing you're going to need to get is something to edit the code with
+
+41
+00:03:33,380 --> 00:03:38,340
+okay now this is really great because this is really the only thing you need
+
+42
+00:03:39,140 --> 00:03:42,240
+You need some way to edit the code.
+
+43
+00:03:42,240 --> 00:03:47,240
+You need some place to put the code to save it and host the code.
+
+44
+00:03:47,240 --> 00:03:50,440
+And that's it.
+
+45
+00:03:50,440 --> 00:03:54,540
+You don't need to tell people how to install a game engine
+
+46
+00:03:54,540 --> 00:03:57,540
+because the game engine itself, it runs in the web browser.
+
+47
+00:03:57,540 --> 00:03:59,540
+So we're leveraging the web browser.
+
+48
+00:03:59,540 --> 00:04:02,140
+And you're going to be learning some JavaScript.
+
+49
+00:04:02,140 --> 00:04:07,640
+We're going to specifically learn something called the event paradigm,
+
+50
+00:04:07,640 --> 00:04:15,160
+which means that when this happens then do this right and it's actually one of the biggest
+
+51
+00:04:15,160 --> 00:04:21,800
+advantages of learning game development in general is that when you learn to think in terms of events
+
+52
+00:04:21,800 --> 00:04:30,760
+your brain is already ready to think about problems in that way so that when you become
+
+53
+00:04:30,760 --> 00:04:38,680
+employed you create models that use those things and i know it's a boring topic but there are
+
+54
+00:04:38,680 --> 00:04:46,360
+entire books dedicated to different paradigms that approach different problems in the world
+
+55
+00:04:46,360 --> 00:04:50,520
+and how to solve them how to create systems to solve them and in the event paradigm
+
+56
+00:04:50,520 --> 00:04:56,440
+when this event happens when this thing happens do this and so the way you do that is you have
+
+57
+00:04:57,640 --> 00:05:03,400
+something that subscribes to those events a client and then you have something that generates events
+
+58
+00:05:03,400 --> 00:05:07,720
+it's generating all these events and then you have this other thing listening to those specific
+
+59
+00:05:07,720 --> 00:05:14,120
+events and when that event happens you write code that runs when that event happens a gaming
+
+60
+00:05:14,120 --> 00:05:20,440
+game development is all about events collisions collisions with each other collisions with bullets
+
+61
+00:05:21,720 --> 00:05:26,200
+random things happening changes in the weather changes in the environment so
+
+62
+00:05:26,200 --> 00:05:32,840
+that is the basis of pretty much all gaming is is this this interactivity and frankly
+
+63
+00:05:32,840 --> 00:05:37,880
+it kind of models how the world works right so it's going to be fun to get into that so
+
+64
+00:05:37,880 --> 00:05:46,280
+the first thing let's get started that you need to do is install virtual uh sorry visual studio code
+
+65
+00:05:47,080 --> 00:05:53,560
+and we're gonna go take a look at that uh don't mind the chat that's gonna be on the screen there
+
+66
+00:05:53,560 --> 00:06:02,680
+might be some stuff there so go to your web browser and search for visual studio code
+
+67
+00:06:02,680 --> 00:06:11,880
+and i'm gonna get a lot of comments down below this is when everybody chimes in all of the game
+
+68
+00:06:11,880 --> 00:06:16,280
+developers like why are you doing it this way there's all these other tools there's good odd
+
+69
+00:06:16,280 --> 00:06:21,660
+there's blah blah blah blah just ignore all of that for now if you want to make a recommendation
+
+70
+00:06:21,660 --> 00:06:27,060
+in the comments and tell me why we're dumb for doing it this way please go ahead we would love
+
+71
+00:06:27,060 --> 00:06:37,040
+to have that feedback but visual studio code is without question or debate the most popular
+
+72
+00:06:37,040 --> 00:06:46,880
+editor on the planet for code today. By numbers of people that are using it, it is overwhelmingly
+
+73
+00:06:46,880 --> 00:06:53,320
+the most popular. Do I use it? Is it my most popular thing to use? I made a video about this,
+
+74
+00:06:53,320 --> 00:06:57,660
+about the two years or the year that I used VS Code and nothing but VS Code and what I learned.
+
+75
+00:06:57,660 --> 00:07:04,360
+It is a graphical editor, and for those of you who know me, we do also do have a hacking video
+
+76
+00:07:04,360 --> 00:07:11,100
+series where, you know, we live on the terminal and we do nothing but the terminal. That includes
+
+77
+00:07:11,100 --> 00:07:17,680
+editing code from the terminal. And that is a valuable thing. And it's worth mentioning that
+
+78
+00:07:17,680 --> 00:07:24,640
+at some point you will cross over. You'll stop being somebody who just uses graphic tools
+
+79
+00:07:24,640 --> 00:07:30,580
+and you'll start being somebody who also has to know the terminal, even though you're not a hacker
+
+80
+00:07:30,580 --> 00:07:37,700
+because you can't run a server and maintain it with a GUI.
+
+81
+00:07:37,700 --> 00:07:41,940
+I mean, you can, but it's much, much, much more work.
+
+82
+00:07:41,940 --> 00:07:44,540
+So you'll definitely want to learn the terminal at some point
+
+83
+00:07:44,540 --> 00:07:49,740
+if you want to be serious about creating and hosting
+
+84
+00:07:49,740 --> 00:07:53,880
+and managing 2D games, 2D HTML5 games
+
+85
+00:07:53,880 --> 00:07:55,540
+that are running in web browsers.
+
+86
+00:07:55,540 --> 00:07:57,400
+You can probably get away with it
+
+87
+00:07:57,400 --> 00:07:59,580
+if you want to go down the 3D route
+
+88
+00:07:59,580 --> 00:08:01,120
+with Unreal Engine or something like that,
+
+89
+00:08:01,120 --> 00:08:05,700
+and stay in the visual world.
+
+90
+00:08:05,700 --> 00:08:10,660
+But it's good to learn the terminal stuff anyway.
+
+91
+00:08:10,660 --> 00:08:13,080
+So I'm on a Windows machine.
+
+92
+00:08:13,080 --> 00:08:15,140
+You might be asking, what kind of computer do I have?
+
+93
+00:08:15,140 --> 00:08:16,540
+It doesn't matter.
+
+94
+00:08:16,540 --> 00:08:19,080
+Probably one of the best things about HTML5 game development,
+
+95
+00:08:19,080 --> 00:08:22,800
+it literally doesn't matter what computer you have.
+
+96
+00:08:22,800 --> 00:08:25,580
+I taught this to a private school, after school program.
+
+97
+00:08:25,580 --> 00:08:28,200
+There was 40 people, and they had all kinds of computers.
+
+98
+00:08:28,200 --> 00:08:33,800
+had one guy with a linux machine uh that he built you know himself we had almost all of the people
+
+99
+00:08:33,800 --> 00:08:43,320
+there had laptops that were windows um and i would say maybe maybe 40 of them had max so it really
+
+100
+00:08:43,320 --> 00:08:49,320
+doesn't matter which one you have it really doesn't matter what my preference is the reason that i'm
+
+101
+00:08:49,320 --> 00:08:54,520
+on a windows machine now is because i am also a gamer my favorite game is dota these days it has
+
+102
+00:08:54,520 --> 00:09:03,560
+been since 2012 um so you know playing my favorite video games on it will run on linux and mac but
+
+103
+00:09:03,560 --> 00:09:09,000
+not nearly as well i'm also a big cyclist so i would play swift and swift doesn't work on anything
+
+104
+00:09:09,000 --> 00:09:14,280
+but windows i've spent a day trying to get to work in linux it does work on mac i have a mac
+
+105
+00:09:14,280 --> 00:09:22,040
+laptop at work so i'm a mac and windows guy uh for 25 years no that's wrong that's my whole career
+
+106
+00:09:22,040 --> 00:09:29,400
+but for about let's see 10 years that i was at a specific place that i worked i had linux on the
+
+107
+00:09:29,400 --> 00:09:34,680
+laptop so i've done it all and i'm just telling you that it's okay for you to use whatever you
+
+108
+00:09:34,680 --> 00:09:41,880
+want for 2d game development and you can listen to other people's opinions about about you know
+
+109
+00:09:41,880 --> 00:09:45,480
+operating system stuff i'm not going to fight you about that i'm just going to tell you what i use
+
+110
+00:09:45,480 --> 00:09:49,800
+okay so if you have windows either way you need to download visual studio code
+
+111
+00:09:50,680 --> 00:09:55,160
+once that's on your machine and i don't think mine's even been installed yet so this will be
+
+112
+00:09:55,160 --> 00:10:01,160
+oh yeah i put my nine already okay so once it's installed and you guys know how to install stuff
+
+113
+00:10:01,160 --> 00:10:05,160
+if you don't know how to install stuff and you don't have access to install which i had a problem
+
+114
+00:10:05,160 --> 00:10:10,280
+with that some of these kids in these after school programs did not have admin access rights
+
+115
+00:10:10,280 --> 00:10:15,240
+so they couldn't install anything so i had to have them ask their parents at home to install it so
+
+116
+00:10:15,960 --> 00:10:21,720
+if that's you you want to ask your parents or whoever right now to give you admin rights and
+
+117
+00:10:21,720 --> 00:10:28,600
+so that you can install so it's going to be very painful uh for you to have to go to them all the
+
+118
+00:10:28,600 --> 00:10:36,520
+time uh to install something so once you get it downloaded the way you start vs code is you push
+
+119
+00:10:36,520 --> 00:10:42,200
+the windows key and you type code and it's the first thing that'll come up you don't even have
+
+120
+00:10:42,200 --> 00:10:47,400
+to type the whole thing if you're not using the windows key and on a mac it would be alt space
+
+121
+00:10:47,400 --> 00:10:55,560
+i think it's all space on linux as well you never want to search through menus in this modern era
+
+122
+00:10:55,560 --> 00:11:03,080
+it's it's very cumbersome to do that we live in a search centric world in fact it's worth mentioning
+
+123
+00:11:03,080 --> 00:11:09,720
+besides this once we get virtual studio code going on uh you know i don't use my mouse for much so
+
+124
+00:11:09,720 --> 00:11:14,560
+So the other really quick and dirty thing I'll teach you is Alt-Tab.
+
+125
+00:11:14,560 --> 00:11:17,660
+So Alt-Tab, Alt-Tab, Alt-Tab, Tab, Tab, Tab, Tab.
+
+126
+00:11:17,660 --> 00:11:21,540
+You can go through all your applications really quickly.
+
+127
+00:11:21,540 --> 00:11:24,560
+Everything does that, including iPads.
+
+128
+00:11:24,560 --> 00:11:26,220
+You can do that with an iPad that has a keyboard.
+
+129
+00:11:26,220 --> 00:11:28,360
+So learn the shortcuts.
+
+130
+00:11:28,360 --> 00:11:29,900
+So that's one.
+
+131
+00:11:29,900 --> 00:11:33,460
+And then, obviously, it has gone ahead,
+
+132
+00:11:33,460 --> 00:11:35,880
+and it's opened my last project.
+
+133
+00:11:35,880 --> 00:11:41,640
+so i'm going to try to close down all this stuff uh so that you don't have to see it
+
+134
+00:11:41,640 --> 00:11:46,760
+uh let's see if we can do a new project when you open it i'm trying to simulate what you're
+
+135
+00:11:46,760 --> 00:11:51,320
+going to look what it's going to look like for you i have the terminal running and a bunch of
+
+136
+00:11:51,320 --> 00:11:56,440
+stuff you're not going to need the terminal you're not going to need any of that so there okay you
+
+137
+00:11:56,440 --> 00:12:03,480
+should see something sort of like this and it might give you some things to do it might show
+
+138
+00:12:03,480 --> 00:12:09,640
+you where you can go um one of the things i'll show you right away is the terminal so if you
+
+139
+00:12:09,640 --> 00:12:17,000
+actually do want a terminal you can alt alt back tick it's called or you know whatever the thing is
+
+140
+00:12:17,000 --> 00:12:24,600
+as those are two keys on the far left bottom and far left top and you can go back and run the
+
+141
+00:12:24,600 --> 00:12:31,640
+terminal you will not have this terminal you will have the powershell so this is what you'll see
+
+142
+00:12:32,600 --> 00:12:39,160
+from here you can type ls and you can run different commands here including eventually
+
+143
+00:12:39,160 --> 00:12:44,600
+a command to run a server and to log into your remote system and all kinds of cool stuff
+
+144
+00:12:44,600 --> 00:12:50,600
+if you want to know more about the terminal and how to do this tune in to my other videos or come
+
+145
+00:12:50,600 --> 00:12:57,880
+to twitch.tv or watch my upscaling videos which involve a lot of how to set up your windows
+
+146
+00:12:57,880 --> 00:13:04,360
+terminal we are not going to do any of that that includes installing bash and
+
+147
+00:13:04,360 --> 00:13:09,280
+WSL and talking about Linux we're not going to do any of that in this series
+
+148
+00:13:09,280 --> 00:13:15,520
+we're going to assume all you have is VS code a web browser and eventually a
+
+149
+00:13:15,520 --> 00:13:20,560
+github account so let's talk about that for a second you're gonna need to put
+
+150
+00:13:20,560 --> 00:13:27,460
+stuff somewhere so let's go out to our web browser if you don't have I strongly
+
+151
+00:13:27,460 --> 00:13:33,380
+suggest Chrome for lots of reasons we'll get into. These days if you're using Microsoft,
+
+152
+00:13:33,380 --> 00:13:39,620
+what is it, Internet Explorer, you're using Chrome. It's running off of Chromium. It's
+
+153
+00:13:39,620 --> 00:13:45,060
+the same basic engine underneath. I'm not going to get into a browser war conversation with anybody.
+
+154
+00:13:45,060 --> 00:13:51,700
+If you want to debate browsers down in the chat, that's fine with me. I don't care. I really don't
+
+155
+00:13:51,700 --> 00:13:58,260
+care i have strong opinions about which browser you should use but it doesn't matter okay
+
+156
+00:13:58,260 --> 00:14:06,580
+really you just want to make something so you know go for it um the only thing i'll say about
+
+157
+00:14:06,580 --> 00:14:12,180
+your web browser before we leave that topic though is you really have to have the ability to
+
+158
+00:14:13,700 --> 00:14:22,420
+deal with all of the developer tools so this is really mandatory if you're using microsoft
+
+159
+00:14:22,420 --> 00:14:29,460
+internet explorer or using chrome you're using exactly the same code base so it looks the same
+
+160
+00:14:29,460 --> 00:14:38,260
+if you're on a mac safari will not work i have a hard time talking about safari without yelling
+
+161
+00:14:39,780 --> 00:14:46,180
+it is not compliant with web standards it has chosen a very very it used to be people would
+
+162
+00:14:46,180 --> 00:14:50,660
+complain about internet explorer and that's no longer the true it's now people complaining about
+
+163
+00:14:50,660 --> 00:14:58,820
+safari safari does not support something very specific that we will learn about called progressive
+
+164
+00:14:58,820 --> 00:15:07,060
+web apps and what that does is it allows your web application to appear as an app on your phone
+
+165
+00:15:07,060 --> 00:15:14,020
+without any changes and you can make that and we will get into that it's it's not immediately
+
+166
+00:15:14,020 --> 00:15:18,340
+easy to make a progressive web app that's something it's a more of an advanced topic
+
+167
+00:15:18,340 --> 00:15:25,220
+that we'll cover much later on down the line and these days you can have any kind of web
+
+168
+00:15:25,220 --> 00:15:30,900
+app that you make turn into a progressive web app with one prompt to your ai and while we're on the
+
+169
+00:15:30,900 --> 00:15:38,280
+the topic of AI, let's just talk turkey about that. You can make any of the things that we're
+
+170
+00:15:38,280 --> 00:15:48,120
+going to make today in less than five minutes with AI, including the graphics. So this is not
+
+171
+00:15:48,120 --> 00:15:58,620
+meant to be how to use your AI to make a game. This is meant to be how to learn to understand
+
+172
+00:15:58,620 --> 00:16:05,380
+how the web works and how web applications are built and to have fun making a game learning these
+
+173
+00:16:05,380 --> 00:16:13,400
+things so that when the AI does it for you eventually you can understand what the AI is doing
+
+174
+00:16:13,400 --> 00:16:21,520
+and I'll summarize my position on AI by saying that it's here to stay it doesn't matter what
+
+175
+00:16:21,520 --> 00:16:27,720
+you think it doesn't matter how much it's going to impact the world it's not going anywhere if
+
+176
+00:16:27,720 --> 00:16:32,860
+you don't learn it, you'll be left behind if you care about that. But more importantly, it has
+
+177
+00:16:32,860 --> 00:16:38,740
+actually really enabled a lot of people who normally would not be able to do things. It's
+
+178
+00:16:38,740 --> 00:16:46,080
+lowered the opportunity costs, such as making a game that can compete with a AAA game in the Steam
+
+179
+00:16:46,080 --> 00:16:55,680
+factory or whatever. I mean, in the Steam store. So I'm a huge fan of AI. I don't like what it's
+
+180
+00:16:55,680 --> 00:16:59,840
+to our environment or any of those things, but humanity has gone through problems in the past.
+
+181
+00:16:59,840 --> 00:17:07,360
+That's all I'm going to say about that. You have to learn it eventually. But AI is so good at this
+
+182
+00:17:07,360 --> 00:17:13,400
+stuff, but people still need to drive AI. They need to drive it. And the people that are driving
+
+183
+00:17:13,400 --> 00:17:18,900
+AI still need to understand what it's doing. That means when you read the prompts and stuff that
+
+184
+00:17:18,900 --> 00:17:24,480
+it's doing, you need to be able to understand it. So there's still a very important need
+
+185
+00:17:24,480 --> 00:17:30,160
+to learn how to code, to learn the paradigms, to learn what the different architectures are
+
+186
+00:17:30,160 --> 00:17:35,640
+and the models. The industry isn't going away. It's not that those jobs are being replaced.
+
+187
+00:17:35,640 --> 00:17:42,500
+They're just changing. And the people that are keeping the jobs are the people who know how to
+
+188
+00:17:42,500 --> 00:17:48,060
+control and run the AIs like a bunch of interns. And those people have advanced knowledge of how
+
+189
+00:17:48,060 --> 00:17:52,280
+this stuff works, which means you still have to learn it. And you can use the AI to help you learn
+
+190
+00:17:52,280 --> 00:17:59,200
+So that's my position on AI. We will see when we get to the Phaser page after we go to GitHub
+
+191
+00:17:59,200 --> 00:18:08,560
+that there is something called Phaser AE, where you can pay money and just pay to have any type
+
+192
+00:18:08,560 --> 00:18:14,680
+of game created. And this is about fun. This isn't about getting a job. Some of the beginner
+
+193
+00:18:14,680 --> 00:18:19,440
+boosts I've done in the past have been focused on getting a job. This is focused on having fun.
+
+194
+00:18:19,440 --> 00:18:23,920
+if you happen to get a job because of something you learned here great that's not the purpose
+
+195
+00:18:23,920 --> 00:18:32,400
+if you were just going to get a job making html5 games then the first thing you would want to learn
+
+196
+00:18:32,400 --> 00:18:37,200
+is something like phaser ae and how to guide its development and everything and you could probably
+
+197
+00:18:37,200 --> 00:18:41,760
+get a job doing that before you understand any of the code but we don't want to do that so let's go
+
+198
+00:18:41,760 --> 00:18:49,120
+to github now and switch gears and talk about how to get github installed so we're going to go to
+
+199
+00:18:49,120 --> 00:18:58,080
+github.com and i'm already signed in so you are going to want to sign in for an account here
+
+200
+00:18:58,080 --> 00:19:06,400
+and pick a name that is going to be professional that people are going to know i have people come
+
+201
+00:19:06,400 --> 00:19:14,640
+into my twitch streams often with you know creeper 999 or something else that's totally
+
+202
+00:19:14,640 --> 00:19:22,200
+not suitable for work or even mentioning on a live stream. So, you know, please be careful with
+
+203
+00:19:22,200 --> 00:19:30,760
+your names. You do not want people to use their former boyfriend's names. Just say no, just pick
+
+204
+00:19:30,760 --> 00:19:38,600
+a good name, having a brand and everything. Your name is going to be a part of the URL that people
+
+205
+00:19:38,600 --> 00:19:42,980
+go to, a URL is a web address, that people go to to play your game.
+
+206
+00:19:42,980 --> 00:19:46,080
+Which reminds me, why are we on GitHub?
+
+207
+00:19:46,080 --> 00:19:47,360
+What are we going to do here?
+
+208
+00:19:47,360 --> 00:19:53,580
+GitHub is the world's largest source repository collection.
+
+209
+00:19:53,580 --> 00:20:00,300
+There are over a million, probably a billion at this point, repositories, which repos are
+
+210
+00:20:00,300 --> 00:20:03,580
+called, which contain code about everything.
+
+211
+00:20:03,860 --> 00:20:17,720
+All of the major AI development software engineering tools that exist have stolen the code from GitHub on GitHub repos and put it into their models and use it, in my opinion, illegally.
+
+212
+00:20:17,720 --> 00:20:31,400
+But the courts have disagreed with me and they have overwhelmingly ruled multiple times that what the AI companies have done by taking all the code from these repos and putting it into their models is legal.
+
+213
+00:20:31,640 --> 00:20:38,020
+so that that ship has already sailed doesn't matter what i think i sound kind of defeatist
+
+214
+00:20:38,020 --> 00:20:45,200
+and tired i'm sorry so github is where you put your code and that includes your private code so
+
+215
+00:20:45,200 --> 00:20:53,080
+if you put we're going to make a repository here in a second and just know that anything you put
+
+216
+00:20:53,080 --> 00:21:03,160
+up here can be seen by microsoft so that they can put it into their models they can put it into their
+
+217
+00:21:03,160 --> 00:21:08,840
+different places they will tell you that if it's private that other people can't see it but that's
+
+218
+00:21:08,840 --> 00:21:17,160
+been hacked multiple times the moral of the story is don't put anything on github you don't want
+
+219
+00:21:17,160 --> 00:21:26,960
+the world to see okay that's and that includes private repos so why github we're not going to
+
+220
+00:21:26,960 --> 00:21:33,260
+complain about why github uh there's down in the comments put your little comedy chat you know
+
+221
+00:21:33,260 --> 00:21:38,220
+complaints down in the comments why you think git lab is better which i thought for many many years
+
+222
+00:21:38,220 --> 00:21:43,520
+until get annihilated the competition uh there's other thing called source hut there's all these
+
+223
+00:21:43,520 --> 00:21:49,820
+different things. So why is it called GitHub? So there's a tool that we're going to use indirectly
+
+224
+00:21:49,820 --> 00:21:57,520
+in VS Code. It's actually down here. You can kind of see it. That's called Git. And Git is a
+
+225
+00:21:57,520 --> 00:22:04,560
+tool for managing anything with text in it, primarily source code. And it was created by
+
+226
+00:22:04,560 --> 00:22:10,800
+the creator of the operating system Linux, Linus Torvalds. It's Linus Torvalds' second biggest
+
+227
+00:22:10,800 --> 00:22:16,280
+claim to fame. He made it because he was frustrated with the existence of all of these
+
+228
+00:22:16,280 --> 00:22:22,320
+other tools that did not do what he wanted to do. So he just made one. And it became the world's
+
+229
+00:22:22,320 --> 00:22:28,920
+leading source management tool. And people are continuing to debate whether it should be used
+
+230
+00:22:28,920 --> 00:22:35,320
+the way it is. But it became popular because every copy of a repo, which is basically a collection of
+
+231
+00:22:35,320 --> 00:22:41,320
+is the same so every you can have one somebody else can have a copy of it and
+
+232
+00:22:41,320 --> 00:22:46,700
+you know you can actually what's called cloning or forking it and everybody can
+
+233
+00:22:46,700 --> 00:22:51,840
+have all of these little tiny bits of code it's worth mentioning as a side
+
+234
+00:22:51,840 --> 00:23:00,940
+note that a repo is now kind of the de facto unit of AI development so when
+
+235
+00:23:00,940 --> 00:23:08,940
+you are making a new project or something new and you want to use agentic ai to help you do it
+
+236
+00:23:08,940 --> 00:23:14,940
+the first thing you do is you put you know a repo out there and then you go into the repo
+
+237
+00:23:14,940 --> 00:23:22,860
+in fact you can see it here in mine i'll show you so you can see you can see here whoops
+
+238
+00:23:22,860 --> 00:23:29,660
+you can see here here's all my agents and videos so this is where it's processing i have i have
+
+239
+00:23:29,660 --> 00:23:33,980
+if you go look at my videos the chapter headings and the tags and everything are created by ai
+
+240
+00:23:33,980 --> 00:23:39,660
+and i have a repo that's called videos i have a repo called learning i have a repo called lord pick
+
+241
+00:23:39,660 --> 00:23:47,580
+so the point is is that each one of these repos has got a running open code agent uh which is
+
+242
+00:23:47,580 --> 00:23:54,860
+using cloud cloud agent mode in that case the sonnet model and that is then tied to a github
+
+243
+00:23:54,860 --> 00:24:01,220
+repo, which is why we are adding a GitHub account. This is why you want one. So go add a GitHub
+
+244
+00:24:01,220 --> 00:24:08,060
+account, create it, and now it's going to ask you to make your first repo. So you can go ahead and
+
+245
+00:24:08,060 --> 00:24:12,920
+make your first repo following the prompts, but if you're already there and you don't have any
+
+246
+00:24:12,920 --> 00:24:18,140
+repos, I'm going to show you how to make one right now. So we're going to click on the plus
+
+247
+00:24:18,140 --> 00:24:25,680
+up here and we're going to create a new repository and you'll see here I have
+
+248
+00:24:25,680 --> 00:24:30,500
+multiple owners and stuff but you can put the repo name here and you can call
+
+249
+00:24:30,500 --> 00:24:33,760
+whatever you want you can see that bandit notes that was from the hacker
+
+250
+00:24:33,760 --> 00:24:38,840
+class from yesterday so we're gonna make one I'm just gonna call you call
+
+251
+00:24:38,840 --> 00:24:47,120
+whatever you want I'm gonna call mine game dev game dev notes okay and you are
+
+252
+00:24:47,120 --> 00:24:48,780
+Or you can follow another thing.
+
+253
+00:24:48,780 --> 00:24:52,280
+You can say notes.gamedev.
+
+254
+00:24:52,280 --> 00:24:55,800
+Now, I actually have followed this technique, this naming
+
+255
+00:24:55,800 --> 00:24:57,380
+convention for my different notes.
+
+256
+00:24:57,380 --> 00:25:01,040
+Remember I said about the AI locking on to a single repo,
+
+257
+00:25:01,040 --> 00:25:02,120
+kind of?
+
+258
+00:25:02,120 --> 00:25:06,280
+Well, if you do it this way--
+
+259
+00:25:06,280 --> 00:25:07,060
+there it goes.
+
+260
+00:25:07,060 --> 00:25:09,020
+OK, I created it.
+
+261
+00:25:09,020 --> 00:25:09,980
+And here's what it showed.
+
+262
+00:25:09,980 --> 00:25:13,580
+But if you use some sort of prefix,
+
+263
+00:25:13,580 --> 00:25:15,580
+you'll get the advantage later of being
+
+264
+00:25:15,580 --> 00:25:25,760
+able to browse the repos pretty quickly so if I do gh list let's see pH tell us
+
+265
+00:25:25,760 --> 00:25:32,860
+you tell us so I can list all of my repos I have hundreds of them so you can
+
+266
+00:25:32,860 --> 00:25:38,560
+see all the repos here right but if you you can you can kind of use a naming
+
+267
+00:25:38,560 --> 00:25:46,120
+convention of your own, you know, creation to find stuff easily, right? And you could say,
+
+268
+00:25:46,120 --> 00:25:51,580
+I want all the ones with notes. And, you know, I have lots of notes, notes on streaming, notes on
+
+269
+00:25:51,580 --> 00:25:58,460
+life, notes on the boost, notes on bikepacking. So that's one way that you can continue to create
+
+270
+00:25:58,460 --> 00:26:04,040
+these notebooks. I used to call them code books because we're going to be actually writing snippets
+
+271
+00:26:04,040 --> 00:26:11,380
+of code in there which i'll show you that now so so here we are we've got how to get github
+
+272
+00:26:11,380 --> 00:26:21,120
+this information here is about how to add these repos to your computer so that you can start
+
+273
+00:26:21,120 --> 00:26:28,760
+working in there right um and it's telling you over here how you can download it and get it we're
+
+274
+00:26:28,760 --> 00:26:34,160
+going to do it the easy way so you know you can get you don't need to do any of
+
+275
+00:26:34,160 --> 00:26:41,560
+these other things if you want to you can open this repo in the web in using
+
+276
+00:26:41,560 --> 00:26:46,760
+VS code remember we were using VS code one of VS code's greatest claims to fame
+
+277
+00:26:46,760 --> 00:26:52,100
+is that it runs in the web browser as well so you can click on create a code
+
+278
+00:26:52,100 --> 00:27:00,380
+space for your repo and you can get a entirely web-driven version of VS Code
+
+279
+00:27:00,380 --> 00:27:05,360
+that you don't even have to leave the web browser for that might not seem very
+
+280
+00:27:05,360 --> 00:27:09,220
+valuable right now but if you are an educator in a school that only has web
+
+281
+00:27:09,220 --> 00:27:14,300
+access then this gives you access to virtual server code without installing
+
+282
+00:27:14,300 --> 00:27:19,340
+anything on the system so it's worth mentioning it I think eventually they'll
+
+283
+00:27:19,340 --> 00:27:25,520
+charge you extra for it but by having it even has a terminal down here I mean
+
+284
+00:27:25,520 --> 00:27:31,460
+it's pretty amazing that you can get a fully functional virtual server code
+
+285
+00:27:31,460 --> 00:27:39,580
+environment with a terminal running bash and Linux by just clicking right in fact
+
+286
+00:27:39,580 --> 00:27:43,800
+you know it might be time for me to reconsider the whole development idea
+
+287
+00:27:43,800 --> 00:27:53,240
+here because the other thing that we need to do is host our games on GitHub. So unlike other
+
+288
+00:27:53,240 --> 00:28:01,200
+tracks of videos, we are now going to create another one. Okay. We're going to create another
+
+289
+00:28:01,200 --> 00:28:10,740
+one for our game. And this is hard because we have to pick a name. So I'm going to close this
+
+290
+00:28:10,740 --> 00:28:15,380
+down here now, but I just wanted to show you really quickly. So this is, again, this is the
+
+291
+00:28:15,380 --> 00:28:24,440
+same thing as VS Code locally, right? But we can now change things up. So if we wanted to edit this,
+
+292
+00:28:24,440 --> 00:28:32,580
+this is a preview. So we can go find, where's the editor? I'll click on it and we're going to go,
+
+293
+00:28:32,580 --> 00:28:39,520
+okay, so here's how we're going to edit. So while we're here, before we go to bringing this down
+
+294
+00:28:39,520 --> 00:28:45,220
+to our local computer, let's talk about how to write notes for a second. You're going, I know
+
+295
+00:28:45,220 --> 00:28:49,760
+how to write notes. Well, you might think you know how to write notes, but you need to learn
+
+296
+00:28:49,760 --> 00:28:55,760
+something called markdown. So one of the notes you could put here is like things to learn. So
+
+297
+00:28:55,760 --> 00:29:05,380
+we'll make a header, things to learn, and you can say markdown. Okay. And you, I'm not going to,
+
+298
+00:29:05,380 --> 00:29:08,840
+we're not going to go through markdown. I just want you to understand that you can go learn about
+
+299
+00:29:08,840 --> 00:29:16,200
+it and you can go out here and say where can i learn markdown some of you already know it
+
+300
+00:29:16,200 --> 00:29:22,600
+so there's a markdown tutorial one of them this is a really old tutorial but specifically let's
+
+301
+00:29:22,600 --> 00:29:34,920
+say where can i learn github flavored markdown so this is a totally different thing uh and we're
+
+302
+00:29:34,920 --> 00:29:43,480
+going to go back here and say you want to learn github github flavored markdown otherwise known
+
+303
+00:29:43,480 --> 00:29:52,120
+as gfm i have been really involved in the markdown world for many many years more than a decade
+
+304
+00:29:52,120 --> 00:29:59,400
+and i can tell you that github flavored markdown is the most widely accepted as a standard where
+
+305
+00:29:59,400 --> 00:30:06,280
+no standard exists so it just means that it works on github what does that mean that means that when
+
+306
+00:30:06,280 --> 00:30:16,280
+you make it um you know you can actually make uh you can do lots of fancy things on github that
+
+307
+00:30:16,280 --> 00:30:21,960
+will show so it says here learn github flavor markdown they have courses on it i can't believe
+
+308
+00:30:21,960 --> 00:30:27,880
+that there's actually somebody teaching a youtube course on it uh i probably should do that and put
+
+309
+00:30:27,880 --> 00:30:35,160
+it on Udemy and make some money you can just go read about it y'all so so here it is here's the
+
+310
+00:30:35,160 --> 00:30:41,400
+github docs uh learn how to code with github copilot setup git there's lots and lots of
+
+311
+00:30:41,400 --> 00:30:47,400
+information github has been one of the better companies to educate their users and how to do
+
+312
+00:30:47,400 --> 00:30:55,880
+things you can go learn all about git here you can learn about uh get a flavor markdown and and
+
+313
+00:30:55,880 --> 00:31:02,520
+more i don't see get a flavor markdown popping up though so you know you can find your own resources
+
+314
+00:31:02,520 --> 00:31:09,080
+there a free code camp has a get a flavor markdown i wouldn't suggest free code camp in general
+
+315
+00:31:09,080 --> 00:31:15,240
+but you this is one there's many many online learning tools that's not a part of this
+
+316
+00:31:15,240 --> 00:31:23,560
+you can go find that on your own um so get a flavor mark that has tables and all sorts of fancy things
+
+317
+00:31:25,880 --> 00:31:33,060
+I think I'm going to just send you to I mean here's one of the resources rwx.gg
+
+318
+00:31:33,060 --> 00:31:39,300
+slash markdown and this will take you this is my old this is probably not going to be around
+
+319
+00:31:39,300 --> 00:31:46,640
+forever but there's basic common in pandoc but again just search for your own get a flavored
+
+320
+00:31:46,640 --> 00:31:53,560
+markdown and you'll you'll find something here's the actual specification
+
+321
+00:31:53,560 --> 00:32:01,880
+um i know that they have that github has one so this gives you the basics here
+
+322
+00:32:01,880 --> 00:32:10,140
+uh and there i thought github had one but i'm not fine oh there we go no that's the spec
+
+323
+00:32:10,140 --> 00:32:17,060
+docs writing on github okay here we go there we go basic writing format so
+
+324
+00:32:17,060 --> 00:32:23,260
+what i wanted to show you is that you can find this thing and then you can take notes on it so
+
+325
+00:32:23,260 --> 00:32:28,500
+let's say you want this web address URL universal resource locator you want to
+
+326
+00:32:28,500 --> 00:32:35,260
+copy that and you want to put that into your editor so get a flavor markdown
+
+327
+00:32:35,260 --> 00:32:39,320
+let's say you want to make it into a hot link so you select it it can right
+
+328
+00:32:39,320 --> 00:32:44,620
+click on it and you can do all kinds of things but if you just want to type it
+
+329
+00:32:44,620 --> 00:32:52,360
+in it doesn't look at it this has it so you're gonna have to actually type it so
+
+330
+00:32:52,360 --> 00:32:56,680
+you put this in square brackets this is just we're not gonna learn it right now
+
+331
+00:32:56,680 --> 00:33:00,600
+I'm just going to show you an example of why you would want to learn it and
+
+332
+00:33:00,600 --> 00:33:10,360
+inside of those parentheses we're gonna paste the URL come on Robert what is
+
+333
+00:33:10,360 --> 00:33:22,180
+that block unable to refer the Briscoe part wait what why can't what's going on
+
+334
+00:33:22,180 --> 00:33:37,480
+here basic writing copy paste area so it looks ugly but when you get when you
+
+335
+00:33:37,480 --> 00:33:42,540
+click off of it, you can actually preview this. This little thing here will show you the preview
+
+336
+00:33:42,540 --> 00:33:49,500
+next to it, so you can see that you've got the preview of what the document's going to look like.
+
+337
+00:33:49,500 --> 00:33:55,080
+Okay, so that's really great for taking notes. There's lots of different types of Markdown
+
+338
+00:33:55,080 --> 00:34:04,380
+editors, and here you can put all of your notes as we go about working on this. If you use the
+
+339
+00:34:04,380 --> 00:34:12,960
+built-in web one then you still have to save it but how do you save it right so
+
+340
+00:34:12,960 --> 00:34:19,200
+how do you actually save it this is something that's not completely obvious
+
+341
+00:34:19,200 --> 00:34:31,200
+it looks like we are not even signed in oh here we go so they have this little
+
+342
+00:34:31,200 --> 00:34:35,280
+source control mergey branchy thing we're gonna click on that and we're gonna
+
+343
+00:34:35,280 --> 00:34:46,200
+say first read me and we're gonna click commit so yes always so when we save
+
+344
+00:34:46,200 --> 00:34:51,300
+with github it's usually a two or three stage process what you do is you commit
+
+345
+00:34:51,300 --> 00:34:56,280
+a change and you can actually commit several changes over time and then cue
+
+346
+00:34:56,280 --> 00:35:01,020
+them up and then you can make push all of them at the same time up to the
+
+347
+00:35:01,020 --> 00:35:06,360
+repo. So it copies it between your remote and your local. In this particular case, it just looks like
+
+348
+00:35:06,360 --> 00:35:10,780
+it's all in one place because it's all in your web browser, but it's, strictly speaking, it's
+
+349
+00:35:10,780 --> 00:35:18,220
+happening on a tiny little computer in the cloud that's getting pushed to the main GitHub repo.
+
+350
+00:35:18,220 --> 00:35:25,540
+So we can click Sync Changes. It can say, okay, don't show again. And now it'll synchronize the
+
+351
+00:35:25,540 --> 00:35:31,480
+changes from up there and down and that illustrates the main purpose of git which
+
+352
+00:35:31,480 --> 00:35:37,060
+is to have multiple people working on the code at the same time and as long as
+
+353
+00:35:37,060 --> 00:35:40,540
+their changes don't conflict with one another directly which is called a merge
+
+354
+00:35:40,540 --> 00:35:46,660
+conflict you can make the changes and pull them down at any time so you can
+
+355
+00:35:46,660 --> 00:35:50,260
+make the changes at work if it's something that your work would allow you
+
+356
+00:35:50,260 --> 00:35:53,440
+to change be careful about that you might give away your product if you do
+
+357
+00:35:53,440 --> 00:36:00,440
+that and watch Silicon Valley season the last season so this is how you take notes and stuff
+
+358
+00:36:00,440 --> 00:36:08,440
+if you want to do it in here so mr. Rob how do I do all of this from my computer so that is a
+
+359
+00:36:08,440 --> 00:36:14,440
+little harder to do so for for today we're not going to do that okay for today we're going to
+
+360
+00:36:14,440 --> 00:36:18,580
+stay in the web browser and we're going to continue to use a web browser for all of these changes
+
+361
+00:36:18,580 --> 00:36:28,240
+but just for this this kind of source code but we eventually are also going to pull it down
+
+362
+00:36:28,240 --> 00:36:34,780
+and let's talk about some of the other things we need to do to get started so
+
+363
+00:36:34,780 --> 00:36:43,680
+let's get into the fun stuff let's make a flappy bird clone very first thing we want to do we're
+
+364
+00:36:43,680 --> 00:36:52,160
+to mod an existing application and get something that works today like that you can go in and have
+
+365
+00:36:52,160 --> 00:36:57,840
+fun with and play around with and show your friends and say that you made it even though
+
+366
+00:36:57,840 --> 00:37:03,520
+you're just modding an existing game all gamers know that you can mod a game to death and make it
+
+367
+00:37:03,520 --> 00:37:09,040
+essentially into an entirely different game and so based on that let's actually do that for today
+
+368
+00:37:09,040 --> 00:37:20,720
+So today's goal is going to be let's mod an existing game and play with it and see how it works and look at how the plumbing works of the web to understand that and talk about that.
+
+369
+00:37:20,720 --> 00:37:29,080
+And then by the end of the day, you'll be able to go in and modify that game to your heart's content and own it and all of that.
+
+370
+00:37:29,080 --> 00:37:34,000
+And then we'll begin to make our own game from scratch over time.
+
+371
+00:37:34,000 --> 00:37:35,800
+We've got lots of weeks to go.
+
+372
+00:37:36,320 --> 00:37:41,520
+so and by the way this is a perpetually ongoing sort of thing and we're just going to keep going
+
+373
+00:37:41,520 --> 00:37:49,680
+until we're out of ideas and we'll be making tank games and platformer games and uh multiplayer
+
+374
+00:37:49,680 --> 00:37:58,640
+agario clones and and things that have a server um you know what and then it's basically whatever
+
+375
+00:37:58,640 --> 00:38:07,060
+you can imagine. So let's go to this particular web URL, and this is actually a game that I made
+
+376
+00:38:07,060 --> 00:38:18,160
+some time ago that I made while I was working at Skillstack. So the URL is skillstack.github.io.com
+
+377
+00:38:18,160 --> 00:38:24,560
+slash flappy. And I don't have my headphones on, so I got to put them on. Just give me a second.
+
+378
+00:38:27,320 --> 00:38:35,900
+make sure your sound is on so something about 2d games that does kind of suck is
+
+379
+00:38:35,900 --> 00:38:43,040
+that that sound is disabled by default these days so you have to enable it and
+
+380
+00:38:43,040 --> 00:38:46,700
+the way you enable is by clicking on it for the first time you can actually
+
+381
+00:38:46,700 --> 00:39:01,220
+automate that but it's still really risky hard. So I'm not very good at my own
+
+382
+00:39:01,220 --> 00:39:07,280
+game. It's not my game. See how it plays the sound. To the retro gamers out there
+
+383
+00:39:07,280 --> 00:39:13,540
+who are my age or Gen Xers who understand Ready Player One at their core
+
+384
+00:39:13,540 --> 00:39:20,440
+because that was us our generation invented gaming you're welcome all of
+
+385
+00:39:20,440 --> 00:39:25,560
+these sounds have reference to that
+
+386
+00:39:43,540 --> 00:39:53,920
+Darn it! How far did you get? Okay. So you're like, I want it. I want to make this game. How do I make
+
+387
+00:39:53,920 --> 00:40:01,060
+this game? Okay. So the way that you copy this game, first of all, I want to talk about something.
+
+388
+00:40:01,060 --> 00:40:08,240
+So let's put, let's pretend to do what you would do. Let's go back to our notes and let's make a
+
+389
+00:40:08,240 --> 00:40:18,180
+thing it's like I don't know what do we want to say here references I'm going to
+
+390
+00:40:18,180 --> 00:40:35,480
+say flappy birds mr. Rob flappy bird all right so I think it can probably paste my
+
+391
+00:40:35,480 --> 00:40:40,880
+URL here, and it would actually just do it. You know what? I don't even need that. I can just paste the URL.
+
+392
+00:40:40,880 --> 00:40:44,620
+And it'll hotlink it. Wait, what?
+
+393
+00:40:44,620 --> 00:40:49,420
+Reading over here for retry.
+
+394
+00:40:49,420 --> 00:40:55,120
+Why can't I paste for my clipboard? What is that about, guys? I don't even know what that's about.
+
+395
+00:40:55,120 --> 00:40:57,680
+That's kind of lame.
+
+396
+00:40:57,680 --> 00:41:02,400
+It must be a security measure.
+
+397
+00:41:04,100 --> 00:41:08,560
+So HTTPS still stack dot github dot io
+
+398
+00:41:08,560 --> 00:41:12,860
+And I have time to fix it right now. I just want to make stuff
+
+399
+00:41:12,860 --> 00:41:18,220
+I'll fix it later. You see how it's automatically linked over here, so you can click on it and it'll just go to it
+
+400
+00:41:18,220 --> 00:41:22,920
+Now I haven't saved any of this yet. I'm still building up notes. So let's go ahead and commit it
+
+401
+00:41:22,920 --> 00:41:26,460
+It can put a comment like
+
+402
+00:41:26,460 --> 00:41:30,320
+Added
+
+403
+00:41:30,320 --> 00:41:32,320
+Flappy
+
+404
+00:41:32,320 --> 00:41:38,160
+I know it's like, why can't I just click save? Well, you can.
+
+405
+00:41:38,160 --> 00:41:41,380
+So we're synchronizing the changes. It's up now.
+
+406
+00:41:41,380 --> 00:41:48,660
+But you know, like I want to get a copy of it. Well, you already know by looking at it that that repo exists on GitHub.
+
+407
+00:41:48,660 --> 00:41:55,160
+However, that repo currently isn't public. I forgot that that repo is private. So let me fix that really quick.
+
+408
+00:41:55,160 --> 00:41:59,480
+That repo is private. So if you go to it,
+
+409
+00:42:02,320 --> 00:42:05,200
+It's going to call on github.com
+
+410
+00:42:05,200 --> 00:42:15,360
+All right, Rob no skill stack skill stack slash flapping. It's you get a photo. Oh wait
+
+411
+00:42:15,360 --> 00:42:21,320
+Yeah, okay. It's private. See how it says it's private the little lock up here. That means you can't see it
+
+412
+00:42:21,320 --> 00:42:30,920
+However, I got an I made this ten years ago. I haven't even worked on it for since it's been ten years since I worked on this
+
+413
+00:42:30,920 --> 00:42:40,580
+can you believe that Wow okay so anyway let's go ahead and unlock this so I'm
+
+414
+00:42:40,580 --> 00:42:48,560
+going to go to my settings and I'm going to change it to be visible try to find
+
+415
+00:42:48,560 --> 00:42:56,540
+where that is danger zone transfer ownership archive delete okay change
+
+416
+00:42:56,540 --> 00:43:03,080
+visibility, change to public. I want to make it public. I understand the code will be visible
+
+417
+00:43:03,080 --> 00:43:08,280
+to everyone and they can steal it and fork it. Yes, I understand. If you ever change a repo from
+
+418
+00:43:08,280 --> 00:43:14,480
+public to private, you lose all your stars and everything. So make the repository public. There.
+
+419
+00:43:14,480 --> 00:43:19,880
+It's going to want me to use my pass key. I have a, don't worry, I'm not going to give away any
+
+420
+00:43:19,880 --> 00:43:26,320
+secrets here. I have a YubiKey, which I just have to touch. So I'm going to use that.
+
+421
+00:43:26,540 --> 00:43:32,940
+and here we go so this is the name of my old company this this organization doesn't exist
+
+422
+00:43:32,940 --> 00:43:37,840
+on github anymore but the repos continue to exist which is something interesting that i found out
+
+423
+00:43:37,840 --> 00:43:44,520
+after the fact but this is actually a really good opportunity because i want a copy of flappy bird
+
+424
+00:43:44,520 --> 00:43:55,040
+in my personal github so i'm going to do a fork so i'm going to go back to the web browser
+
+425
+00:43:55,040 --> 00:44:05,080
+and we're going to create a fork so uh here's my flappy over to clone let's let's now try to
+
+426
+00:44:05,080 --> 00:44:13,780
+access the url i seem to have lost it where is it i got so much stuff up here all my over the
+
+427
+00:44:13,780 --> 00:44:18,780
+wire stuff is here i gotta get rid of that just from yesterday's thing
+
+428
+00:44:18,780 --> 00:44:30,460
+so yeah so Saturdays at 10 we do hacking if you want to join for that and I guess it's not there
+
+429
+00:44:30,460 --> 00:44:37,000
+okay well all right so let's go back to get have a calm
+
+430
+00:44:37,000 --> 00:44:49,720
+no skill stack slash flappy okay now wait what i spelled it wrong s-k-i-l-s-t-a-k
+
+431
+00:44:49,720 --> 00:44:55,720
+all right so now i can see it and you can see it over here it tells you the the url
+
+432
+00:44:55,720 --> 00:45:01,960
+uh so let's let's pause for a second and talk about that what is the difference between
+
+433
+00:45:01,960 --> 00:45:08,640
+the URL that hosts your web content and the GitHub repo.
+
+434
+00:45:08,640 --> 00:45:13,960
+The relationship is something GitHub provides.
+
+435
+00:45:13,960 --> 00:45:18,200
+GitHub automatically gives you a web server,
+
+436
+00:45:18,200 --> 00:45:23,120
+a way to host and run anything from your own website
+
+437
+00:45:23,120 --> 00:45:27,120
+based on what's in your Git repo.
+
+438
+00:45:27,120 --> 00:45:46,340
+And the naming convention is when you have a repo such as github.com slash skill stack slash flappy, that the URL, the web address that you tell your friends and family about becomes the name, your name on GitHub.
+
+439
+00:45:46,340 --> 00:45:49,900
+which is why I said to pick a good name, because it's going to become a part of your
+
+440
+00:45:49,900 --> 00:46:01,800
+permanent web address. .github.io instead of com slash the repository name. So in this case,
+
+441
+00:46:01,800 --> 00:46:08,860
+the name is Flappy, so the URL is fieldstack.github.io slash Flappy. And you automatically
+
+442
+00:46:08,860 --> 00:46:16,320
+get a website. Now, I don't know that we're quite ready to show you how to make that website appear,
+
+443
+00:46:16,340 --> 00:46:21,740
+it's pretty obvious by looking at the content of this repo how to do that you
+
+444
+00:46:21,740 --> 00:46:27,200
+can see that I've put the this data in here and that there's really nothing
+
+445
+00:46:27,200 --> 00:46:31,400
+else if you click on the assets directory you can see PNG and WAV files
+
+446
+00:46:31,400 --> 00:46:36,800
+these are the resources of the game in fact you can click on them on github and
+
+447
+00:46:36,800 --> 00:46:44,900
+see them so that you can mess with them and that is the focus of today so I
+
+448
+00:46:44,900 --> 00:46:50,420
+don't know how far i will get into this but what i want to show you is how let's say you don't want
+
+449
+00:46:50,420 --> 00:46:59,300
+to use my flappy png right maybe you want to use a different a different resource if you can see
+
+450
+00:46:59,300 --> 00:47:08,340
+already that the the image has a specific type of layout so that we can use it to create a dynamic
+
+451
+00:47:09,860 --> 00:47:12,580
+Animated thing using a single image and
+
+452
+00:47:12,580 --> 00:47:17,460
+We'll get into how to do all of that by just changing the assets
+
+453
+00:47:17,460 --> 00:47:23,300
+But the goal for now without writing any code at all is to just change these assets
+
+454
+00:47:23,300 --> 00:47:31,060
+To your own assets so that you can make it fun and while we're here. Let me just say I
+
+455
+00:47:31,060 --> 00:47:33,700
+have seen the most
+
+456
+00:47:33,980 --> 00:47:40,220
+entertaining possible mods of this game over the years i've i there's there was a flappy tardis
+
+457
+00:47:40,220 --> 00:47:50,920
+there was a flappy pidgey uh from pokemon uh one rather snarky dude made a flappy trump
+
+458
+00:47:50,920 --> 00:48:00,940
+with his hair his hair was the wings so uh we've had i mean god we've had so many different takes
+
+459
+00:48:00,940 --> 00:48:05,340
+on this. So it's actually really fun. So start thinking about what, how are you going to make
+
+460
+00:48:05,340 --> 00:48:12,800
+it your own? What you're going to put in yours? Um, yeah, so, but how do you do that? Right? So
+
+461
+00:48:12,800 --> 00:48:18,600
+we need to go back to the repo. So again, here's the repo and here's the actual game. So let's go
+
+462
+00:48:18,600 --> 00:48:25,880
+back to the repo itself. We'll go back to the main thing. We'll just click on flappy and we can go
+
+463
+00:48:25,880 --> 00:48:30,860
+ahead and click on fork okay see all the forks of your repo it looks like we've
+
+464
+00:48:30,860 --> 00:48:37,760
+already had ten people fork it and that's interesting because it was not
+
+465
+00:48:37,760 --> 00:48:45,140
+forked before so we're gonna go ahead and click on fork and it's gonna create a
+
+466
+00:48:45,140 --> 00:48:52,620
+new copy in your repo so this works out for me because I created it under the
+
+467
+00:48:52,620 --> 00:48:59,400
+organization, SkillStack. So as I said, I want to have a copy that is mine, that's in my own
+
+468
+00:48:59,400 --> 00:49:05,020
+personal GitHub repo, not my organization. Flapyboard, SkillStack, HTML, game, boilerplate.
+
+469
+00:49:05,020 --> 00:49:17,100
+So copy the GitHub pages branch only. That's a tricky one, but it's kind of like leading us
+
+470
+00:49:17,100 --> 00:49:24,240
+into a conversation we're not ready to have if you put a game into the gh-pages
+
+471
+00:49:24,240 --> 00:49:30,900
+branch that has that specific name it automatically gets published so we're
+
+472
+00:49:30,900 --> 00:49:34,680
+gonna keep that on we're gonna keep that on we haven't talked about branches or
+
+473
+00:49:34,680 --> 00:49:39,960
+anything yet normally with a github repo for example our basic writing
+
+474
+00:49:39,960 --> 00:49:46,920
+formatting repo our notes repo you'll see that this is on the branch main okay
+
+475
+00:49:46,920 --> 00:49:57,040
+main is the default branch but spoiler alert if you name the branch gh - pages
+
+476
+00:49:57,040 --> 00:50:05,080
+for legacy reasons you get a website automatically so when you do this it
+
+477
+00:50:05,080 --> 00:50:08,880
+may actually be published automatically let's go ahead and do it so click on
+
+478
+00:50:08,880 --> 00:50:16,820
+create fork and it's gonna fork you you'll get a copy you'll see I'm
+
+479
+00:50:16,820 --> 00:50:22,660
+now in rfx rob instead of the skill stack account it'll actually say what it was forked from
+
+480
+00:50:22,660 --> 00:50:30,900
+and eventually i may put this into my rfx rob directory since skill stack's not around anymore
+
+481
+00:50:30,900 --> 00:50:38,340
+and make it so that you you when you fork it you'll fork it from mine now you can remove the
+
+482
+00:50:38,340 --> 00:50:46,340
+association with the fork um if you wish but for today uh you can go ahead and do that in fact i'm
+
+483
+00:50:46,340 --> 00:50:51,380
+going to go ahead and do that i'm going to i'm going to drop the fork association so you can
+
+484
+00:50:51,380 --> 00:50:58,340
+fork the rwx one rob one for the next time and i'm going to customize it so it's got my information
+
+485
+00:50:58,340 --> 00:51:03,220
+in it uh not my company information and then you can fork that one and maybe i'll put my
+
+486
+00:51:03,220 --> 00:51:09,700
+you know my gnome emoji in there and then you guys can fork that and start messing with it
+
+487
+00:51:09,700 --> 00:51:15,700
+all right so so what are we doing now we're going to go ahead and see if we have a copy of it so
+
+488
+00:51:16,340 --> 00:51:20,360
+You'll see here the name is skill stack that is the first thing you probably want to change is
+
+489
+00:51:20,360 --> 00:51:24,940
+Where the URL is so let's change this part to
+
+490
+00:51:24,940 --> 00:51:27,520
+our to make rob and
+
+491
+00:51:27,520 --> 00:51:31,000
+That should be
+
+492
+00:51:31,000 --> 00:51:38,140
+I'm going to call it boilerplate because I'm actually going to make mine cloneable
+
+493
+00:51:38,140 --> 00:51:45,620
+So we're going to clone that and now let's see if there's actually something there. Okay, so there's nothing there
+
+494
+00:51:45,740 --> 00:51:51,360
+That's sad. We get a 404. Why are we getting a 404? Because we need to enable the GitHub Pages
+
+495
+00:51:51,360 --> 00:51:58,460
+branch. You'll see it's on GitHub Pages, and we've made that our default branch. If you made it main
+
+496
+00:51:58,460 --> 00:52:03,260
+by default, that's okay. We're going to go change some settings in here that you wouldn't know about
+
+497
+00:52:03,260 --> 00:52:08,280
+without spending a lot of time on GitHub. Please don't be overwhelmed with all the options. There's
+
+498
+00:52:08,280 --> 00:52:15,560
+lots and lots of options on GitHub. It's really easy to get confused, but if you just stick with
+
+499
+00:52:15,560 --> 00:52:21,640
+simple stuff for now you'll be fine so here we have the default branch we have our if i wanted
+
+500
+00:52:21,640 --> 00:52:27,720
+to make my repo a template i click here which i eventually will do that will allow other people
+
+501
+00:52:27,720 --> 00:52:35,400
+to copy it and have it by using a template repo instead of maintaining the fork association with
+
+502
+00:52:35,400 --> 00:52:41,400
+the other one what it does is it turns it into a template so that when people fork it they get a
+
+503
+00:52:41,400 --> 00:52:47,480
+fresh copy that has no forked association with the original. Why would you want to keep a fork?
+
+504
+00:52:47,480 --> 00:52:52,140
+Because if anything in the upstream changes, let's say something, I changed something in the upstream
+
+505
+00:52:52,140 --> 00:52:58,000
+fork, you might want that thing. And so you can actually synchronize the change and pull it down
+
+506
+00:52:58,000 --> 00:53:03,520
+and put it into yours, provided it doesn't conflict with what you've done. So the decision to keep it
+
+507
+00:53:03,520 --> 00:53:09,720
+as a fork or to keep it as a template is up to you. But let's go ahead and figure out how to make
+
+508
+00:53:09,720 --> 00:53:14,580
+this a website. So this comes with a bunch of stuff that you don't need. Issues are nice because
+
+509
+00:53:14,580 --> 00:53:21,440
+if you can open it, you can open an issue on it that basically I want to add this thing. You can
+
+510
+00:53:21,440 --> 00:53:28,100
+track your additional work. That is not a topic for today. You can actually put a sponsor if you
+
+511
+00:53:28,100 --> 00:53:32,300
+want to make something that everybody really loves. And there are a lot of games. There's
+
+512
+00:53:32,300 --> 00:53:36,960
+one student I have who the principal asked him to shut his game down during school hours because
+
+513
+00:53:36,960 --> 00:53:44,160
+was so popular with the people at his school so preserve the repository i don't really need this
+
+514
+00:53:44,160 --> 00:53:49,760
+preserved this is going to add it to the art the github arctic program they get saved in in
+
+515
+00:53:49,760 --> 00:53:55,440
+some vaults in the arctic we don't need discussions or any of that
+
+516
+00:53:55,440 --> 00:54:01,520
+we don't need any of this other stuff let's keep going archives pushes danger zone
+
+517
+00:54:02,240 --> 00:54:08,160
+change visibility we already did that archive delete i don't see anything about making a
+
+518
+00:54:08,160 --> 00:54:17,520
+publish on that page so let's go find where it is um i don't know it's been a while pages there we
+
+519
+00:54:17,520 --> 00:54:23,600
+go github pages i'm going to click on pages github pages is designed to host your personal
+
+520
+00:54:23,600 --> 00:54:29,280
+organization or project pages in github build and deploy there's multiple ways to do this
+
+521
+00:54:29,280 --> 00:54:33,760
+that have evolved over time in fact they added one based on my recommendation
+
+522
+00:54:33,760 --> 00:54:41,120
+once upon a time so we're going to say deploy from a branch so classic pages experience we
+
+523
+00:54:41,120 --> 00:54:47,680
+wanted to play from a branch and what is the branch so right now it says none but we're going
+
+524
+00:54:47,680 --> 00:54:54,960
+to say they get a branch now it used to be in the past in the past that you know pages branch was
+
+525
+00:54:54,960 --> 00:54:59,840
+automatically published but they've changed that they made it so you have to opt in for that now
+
+526
+00:54:59,840 --> 00:55:05,520
+so we're going to go ahead and do that the advantage of this is that if you wanted to have
+
+527
+00:55:05,520 --> 00:55:12,640
+a main branch where you kept information that was unrelated to this you can kind of have two sites
+
+528
+00:55:12,640 --> 00:55:17,680
+in one uh there's some debate about whether that's a thing you should ever do in a git repo
+
+529
+00:55:17,680 --> 00:55:24,720
+the idea of branches originally was that here's some code i want to try out but i don't want to
+
+530
+00:55:24,720 --> 00:55:30,320
+commit it yet, and then I want to merge the branch back in. But people have taken that idea and
+
+531
+00:55:30,320 --> 00:55:38,040
+created branches that are never, ever, ever merged that are used essentially as separate copies of
+
+532
+00:55:38,040 --> 00:55:44,940
+something in the repo or, you know, a way to separate things inside of the repo. So this is
+
+533
+00:55:44,940 --> 00:55:50,680
+why if you didn't do GitHub pages and you kept main, it would be fine because you could just pick
+
+534
+00:55:50,680 --> 00:55:57,520
+main here and you'd be good to go so you pick main and then you change this if you a lot of
+
+535
+00:55:57,520 --> 00:56:04,340
+this slash docs this is what i recommended so if you were to say on slash main you could say i only
+
+536
+00:56:04,340 --> 00:56:11,440
+want anything in the slash docs folder to be published on my website and for most things you
+
+537
+00:56:11,440 --> 00:56:17,980
+will want to do that so by the way if you want to try this on your github notes you can if you want
+
+538
+00:56:17,980 --> 00:56:23,360
+to, if you wanted to make your notes public to the world, which I don't recommend, uh, you could
+
+539
+00:56:23,360 --> 00:56:30,120
+put your notes inside of docs or at root somehow, and then automatically publish them. And by the
+
+540
+00:56:30,120 --> 00:56:36,640
+way, if you put Markdown in there, you don't have to do anything else. It'll just make a website.
+
+541
+00:56:36,640 --> 00:56:43,120
+Yeah. And just like that, it'll make a website for you. So this is a really cheap and easy way
+
+542
+00:56:43,120 --> 00:56:50,140
+to host what I'm going to call static content. So static content, put that in your notes,
+
+543
+00:56:50,140 --> 00:56:58,940
+static content is any web page that has files that don't change. The files themselves don't
+
+544
+00:56:58,940 --> 00:57:04,740
+change. Now the files can be scripts that run that are very dynamic, but the thing that gets
+
+545
+00:57:04,740 --> 00:57:12,440
+saved is static. That means it doesn't change. Okay, so the dynamic content would be,
+
+546
+00:57:12,440 --> 00:57:24,140
+you know, a website that is generated entirely by a program, right? The program runs on the back end
+
+547
+00:57:24,140 --> 00:57:31,900
+of the server, and it sends up stuff that turns into a web page. But as far as you know, there's
+
+548
+00:57:31,900 --> 00:57:37,540
+there's never a copy of that webpage saved anywhere there's no HTML to go to
+
+549
+00:57:37,540 --> 00:57:41,980
+which is the programming language we're going to learn in part four it's not
+
+550
+00:57:41,980 --> 00:57:45,400
+actually a programming language I take it back it's a markdown markup language
+
+551
+00:57:45,400 --> 00:57:50,740
+there's huge debate about whether HTML5 qualifies as programming it definitely
+
+552
+00:57:50,740 --> 00:57:58,720
+qualifies as coding so we'll say that so HTML5 is one of the static resources
+
+553
+00:57:58,720 --> 00:57:59,760
+that we're going to put in here.
+
+554
+00:57:59,760 --> 00:58:04,100
+You've already seen some of the other static files that we're going to put.
+
+555
+00:58:04,100 --> 00:58:14,880
+So graphics files, PNGs, sound files, the markup that contains references to everything,
+
+556
+00:58:14,880 --> 00:58:19,480
+that's HTML5, and then the code of our game, which is going to be in JavaScript.
+
+557
+00:58:19,480 --> 00:58:25,980
+TypeScript, if you've heard of it, is a variation on JavaScript that has stronger types added
+
+558
+00:58:25,980 --> 00:58:26,860
+to the top of it.
+
+559
+00:58:27,860 --> 00:58:30,160
+You may have heard terms like Node.js.
+
+560
+00:58:30,160 --> 00:58:35,480
+We won't be, strictly speaking, using Node.js or any of those things.
+
+561
+00:58:35,480 --> 00:58:37,620
+We're just going to write JavaScript.
+
+562
+00:58:37,620 --> 00:58:46,420
+And we're going to write a particular flavor of JavaScript that allows us to make a game using Phaser.js.
+
+563
+00:58:46,420 --> 00:58:49,280
+So that's all coming later.
+
+564
+00:58:49,280 --> 00:58:52,180
+Let's go back to our Flappy Bird clone.
+
+565
+00:58:52,380 --> 00:58:59,480
+so now that I've turned on hosting I should be able to go to the website and if you don't remember it
+
+566
+00:58:59,480 --> 00:59:06,880
+You can go to flappy and you can click on that and you can click on the actual web address and you should be able to refresh
+
+567
+00:59:06,880 --> 00:59:12,940
+The site is configured. This address does not contain the requested file
+
+568
+00:59:12,940 --> 00:59:20,700
+Sometimes it takes a while for it to push. I remember this being a problem. It can take up to five minutes for it to push your changes
+
+569
+00:59:22,200 --> 00:59:32,520
+and it seems to be taking time right now doing that so it hasn't shown up and this is one reason
+
+570
+00:59:32,520 --> 00:59:40,940
+that we will not be doing live development uh through the web browser on github and there's
+
+571
+00:59:40,940 --> 00:59:47,220
+another reason especially if you're an educator running a class doing this and that is that a lot
+
+572
+00:59:47,220 --> 00:59:54,020
+of people, if you have 40, 50 people and you have a limited internet connection, you may run out of
+
+573
+00:59:54,020 --> 01:00:01,800
+space, right? You won't be able to do all of this. You might, you might not be able to do it and you
+
+574
+01:00:01,800 --> 01:00:07,960
+might have to wait around for the hosted site. So, okay, it finally showed up. Okay. It finally
+
+575
+01:00:07,960 --> 01:00:22,280
+showed up so I'm going to go ahead and try it and make sure it works so so here we go you can see
+
+576
+01:00:22,280 --> 01:00:29,500
+that it's the same exact game it's just now hosted at rwxrob.github.io slash flappy it's
+
+577
+01:00:29,500 --> 01:00:38,980
+very loud. All right, so extra bonus points in the comments if you can name where that theme song
+
+578
+01:00:38,980 --> 01:00:51,240
+comes from. I'm not going to tell you. So yeah, spoiler alert, it's one of the best games of the
+
+579
+01:00:51,240 --> 01:00:58,520
+late 80s ever made, ever made, ever made. It's an amazing, amazing, amazing game. Made in like
+
+580
+01:00:58,520 --> 01:01:08,320
+under like 50 kilobytes of RAM. Okay, so let's go back to how to do all of this on your local
+
+581
+01:01:08,320 --> 01:01:13,940
+computer. Okay, so we've been at this for an hour, so I'm going to go ahead and take a quick break.
+
+582
+01:01:13,940 --> 01:01:21,020
+So go ahead and review all this stuff. I'm also going to read the chat. So again, I encourage you
+
+583
+01:01:21,020 --> 01:01:27,360
+to come join me. Join me on Sundays at 10 a.m. Eastern time. If you have questions, maybe now's
+
+584
+01:01:27,360 --> 01:01:34,000
+good time to go create a twitch account and come join me uh if you didn't see it this first account
+
+585
+01:01:34,000 --> 01:01:38,080
+so you can be with us for the next time and be joining the party um i'm going to turn stream
+
+586
+01:01:38,080 --> 01:01:45,040
+avatars on for a second while i take a break so come on in and play some stream avatars with us
+
+587
+01:01:45,040 --> 01:01:54,240
+and uh i'll talk to you really quick uh we are back time to send the stream avatars away for now
+
+588
+01:01:55,120 --> 01:01:57,540
+And we're gonna go ahead and continue.
+
+589
+01:01:57,540 --> 01:01:59,840
+So, where were we?
+
+590
+01:01:59,840 --> 01:02:04,840
+Well, we were looking at first a page that didn't load
+
+591
+01:02:04,840 --> 01:02:06,420
+and now it does.
+
+592
+01:02:06,420 --> 01:02:08,300
+So there's our skill stack game.
+
+593
+01:02:08,300 --> 01:02:10,340
+I mean, you know, a copy of it.
+
+594
+01:02:10,340 --> 01:02:11,400
+And here's the labby here.
+
+595
+01:02:11,400 --> 01:02:15,360
+So, the next hour, we're gonna try to do all of this
+
+596
+01:02:15,360 --> 01:02:18,220
+without using the internet at all.
+
+597
+01:02:18,220 --> 01:02:23,760
+In fact, the only thing we're gonna do from the internet
+
+598
+01:02:23,760 --> 01:02:26,720
+is install VS Code, which you may have already done
+
+599
+01:02:26,720 --> 01:02:29,160
+because we started with that.
+
+600
+01:02:29,160 --> 01:02:32,680
+And then we discovered we could do VS Code in the web browser,
+
+601
+01:02:32,680 --> 01:02:35,080
+so we spent some time doing that.
+
+602
+01:02:35,080 --> 01:02:37,480
+But you'll see really quickly that it's the same thing.
+
+603
+01:02:37,480 --> 01:02:39,720
+We're just going to do it locally now.
+
+604
+01:02:39,720 --> 01:02:41,400
+So it's time to pay attention if you
+
+605
+01:02:41,400 --> 01:02:43,620
+want to be able to do all of the development
+
+606
+01:02:43,620 --> 01:02:47,900
+to make this game without an internet connection.
+
+607
+01:02:47,900 --> 01:02:53,080
+And I'll tell a short story about how I was forced to do
+
+608
+01:02:53,080 --> 01:02:58,160
+this because of a bad internet connection in a private school. You'd think they would have had
+
+609
+01:02:58,160 --> 01:03:05,240
+the money, but they didn't. And so they, originally we were going to go out to a site called REPLIT,
+
+610
+01:03:05,240 --> 01:03:11,540
+which I'll mention here. So REPLIT, and you could go here and build a website.
+
+611
+01:03:11,540 --> 01:03:19,340
+And I'm not going to sign in. I think you can do this without signing in.
+
+612
+01:03:21,500 --> 01:03:24,540
+Maybe not, but what it does is it actually opens a
+
+613
+01:03:24,540 --> 01:03:34,240
+Fully supported we have the same sort of idea, right? But as a static hosting the difference is you can actually run a server on it and
+
+614
+01:03:34,240 --> 01:03:39,260
+People would do their editing there and they would type and it was way too slow
+
+615
+01:03:39,260 --> 01:03:41,120
+so
+
+616
+01:03:41,120 --> 01:03:44,020
+The conclusion of my story is that I had to
+
+617
+01:03:44,020 --> 01:03:47,960
+redesign this approach entirely
+
+618
+01:03:49,040 --> 01:03:56,080
+Assuming that the people making the games had nothing but their computer, which meant that at home
+
+619
+01:03:56,080 --> 01:03:58,300
+they had to install
+
+620
+01:03:58,300 --> 01:04:00,580
+VS Code and
+
+621
+01:04:00,580 --> 01:04:02,580
+a tool
+
+622
+01:04:02,580 --> 01:04:10,540
+plug-in, I'll show you how to do, that would allow them to run their game in their web browser as if it was on the
+
+623
+01:04:10,540 --> 01:04:17,340
+Internet. And you might be asking why you wouldn't want to do this. The primary reason to do this is
+
+624
+01:04:17,660 --> 01:04:24,660
+simply because you don't have internet. So let's say you're in the backseat coding on your game
+
+625
+01:04:24,660 --> 01:04:30,620
+and you're going to grandma's house in Asheville, which is four hours away and it's in the mountains
+
+626
+01:04:30,620 --> 01:04:35,140
+and there's no way to get there. And you want to do something that's profitable. You want to work
+
+627
+01:04:35,140 --> 01:04:39,480
+on your game, right? You don't always have an internet connection. Your hotspot's not always
+
+628
+01:04:39,480 --> 01:04:47,440
+going to be strong enough to do it. So learning how to bring your tools to you on your computer,
+
+629
+01:04:47,440 --> 01:04:54,560
+on your local computer, your laptop, is a valuable skill. And I feel like this has been lost
+
+630
+01:04:54,560 --> 01:05:03,640
+on current generations and current educators and current product developers because they continue
+
+631
+01:05:03,640 --> 01:05:11,180
+to push this idea of cloud-based development and that you can't do any development unless
+
+632
+01:05:11,180 --> 01:05:12,540
+you have an internet connection.
+
+633
+01:05:12,540 --> 01:05:15,560
+But that's silly to me.
+
+634
+01:05:15,560 --> 01:05:17,260
+And it's not just because I'm old.
+
+635
+01:05:17,260 --> 01:05:20,040
+It's because it doesn't make any practical sense.
+
+636
+01:05:20,040 --> 01:05:26,260
+Why would you limit your ability to develop something to having an internet connection?
+
+637
+01:05:26,260 --> 01:05:32,100
+Linus Torvald is the creator of Linux, the most amazing, most important operating system
+
+638
+01:05:32,100 --> 01:05:32,840
+of our time.
+
+639
+01:05:32,840 --> 01:05:38,860
+also the creator of Git, created Git so that people could work on the Linux kernel
+
+640
+01:05:38,860 --> 01:05:43,240
+without an internet connection. They can be anywhere. They have everything they need. They
+
+641
+01:05:43,240 --> 01:05:48,040
+have the entire Git repo. They don't have to say, oh, I missed a piece. I better go check out that
+
+642
+01:05:48,040 --> 01:05:54,260
+piece from the internet so I can work on it. And then another one, there's no dependency on the
+
+643
+01:05:54,260 --> 01:06:00,160
+internet. And I believe that's a very powerful idea. And if for no other reason, then you don't
+
+644
+01:06:00,160 --> 01:06:07,540
+want to wait around for something to load, which we already talked about. So when doing this
+
+645
+01:06:07,540 --> 01:06:13,180
+development using the static website hosting on GitHub, over the many years that I've done this,
+
+646
+01:06:13,180 --> 01:06:21,220
+the most annoying thing about that was how long you had to wait for the site to update. Because
+
+647
+01:06:21,220 --> 01:06:28,720
+obviously they have a process that looks at all the new stuff and it updates what's being served,
+
+648
+01:06:28,720 --> 01:06:34,660
+but it doesn't do it immediately. And there's a number of ways around that, including not hosting
+
+649
+01:06:34,660 --> 01:06:43,540
+on GitHub, hosting someplace else, which we will talk about later on when eventually we're going
+
+650
+01:06:43,540 --> 01:06:51,720
+to outgrow this idea of static website hosting. And we're going to need something that has a direct,
+
+651
+01:06:51,720 --> 01:06:58,500
+really fast connection to keep everything updated. Maybe it's a tank game and the tanks
+
+652
+01:06:58,500 --> 01:07:03,020
+are moving and two people are at different locations on the internet and they want to
+
+653
+01:07:03,020 --> 01:07:07,780
+fight against each other. Maybe it's a million different Agario snakes that are trying to
+
+654
+01:07:07,780 --> 01:07:14,000
+eat each other. These are, I think I'm mixing up my WebSockets games and that's what they're
+
+655
+01:07:14,000 --> 01:07:19,920
+called by the way. WebSockets games are games that require a server, a dynamic server that's
+
+656
+01:07:19,920 --> 01:07:25,820
+producing, that's constantly sending at light speed the information necessary for the game to
+
+657
+01:07:25,820 --> 01:07:33,360
+render, and then the web browser is only used as a way to show that. Those games completely depend
+
+658
+01:07:33,360 --> 01:07:39,500
+on the internet. And by the way, those games can also be developed without the internet
+
+659
+01:07:39,500 --> 01:07:47,480
+by emulating the same thing, the internet, basically locally. What does that mean for us?
+
+660
+01:07:47,480 --> 01:07:52,520
+That means that we're going to have VS Code to do the editing on our laptop, but we also need
+
+661
+01:07:52,520 --> 01:07:59,100
+the equivalent of whatever GitHub Pages is, right? And that is a web server. So we're going to put a
+
+662
+01:07:59,100 --> 01:08:06,580
+web server on our laptop. And let's talk about servers and clients for a bit. A client and a
+
+663
+01:08:06,580 --> 01:08:12,060
+server. So you can think of this from the restaurant idea. When you go to get food at
+
+664
+01:08:12,060 --> 01:08:18,140
+the restaurant, you are a client and you order some food up and the server brings you your food.
+
+665
+01:08:18,580 --> 01:08:24,980
+That is the model for the internet, for the World Wide Web at least and for much more than that.
+
+666
+01:08:24,980 --> 01:08:30,520
+There's always something requesting and that thing then gets returned.
+
+667
+01:08:30,520 --> 01:08:33,400
+In this case, it's an HTTP request.
+
+668
+01:08:33,400 --> 01:08:46,920
+In fact, every time you type HTTP at the beginning of a URL, a web address, you're indicating what protocol you want, which is the hypertext transfer protocol.
+
+669
+01:08:47,480 --> 01:08:53,040
+So hypertext was a big thing back when Tim Berners-Lee invented the World Wide Web, not
+
+670
+01:08:53,040 --> 01:08:54,640
+gore.
+
+671
+01:08:54,640 --> 01:09:00,900
+And what it is, is hypertext just means that you can click on text and it does something.
+
+672
+01:09:00,900 --> 01:09:06,900
+And I know it's hard to perceive this kind of idea now, but back then, the idea of being
+
+673
+01:09:06,900 --> 01:09:11,360
+able to have text on a screen already was a big thing, but then also being able to click
+
+674
+01:09:11,360 --> 01:09:18,480
+that text and have it do something to to hyperlink to something else was groundbreaking and i know
+
+675
+01:09:18,480 --> 01:09:24,560
+that's very hard to think about but remember that steve jobs had to create presentations to convince
+
+676
+01:09:24,560 --> 01:09:30,560
+people why they might want to connect their two computers together and they're really funny by
+
+677
+01:09:30,560 --> 01:09:36,320
+the way go watch those youtube videos so when it came out it was a very novel idea that you click
+
+678
+01:09:36,320 --> 01:09:41,660
+on this little blue link here and by the way the original hypertext was in blue
+
+679
+01:09:41,660 --> 01:09:44,480
+you would have something underlined and that indicated something you could click
+
+680
+01:09:44,480 --> 01:09:48,080
+on we just call that a link today but that's called a hyperlink and that's
+
+681
+01:09:48,080 --> 01:09:55,660
+where the term h hyper t text comes from hypertext transfer protocol the
+
+682
+01:09:55,660 --> 01:10:01,120
+transfer meaning we're gonna transfer this static asset HTML page you know the
+
+683
+01:10:01,120 --> 01:10:05,240
+document the image or whatever and that's gonna go from the server and it's
+
+684
+01:10:05,240 --> 01:10:08,540
+It's going to come down to your web browser, and your web browser is going to draw it for you.
+
+685
+01:10:08,540 --> 01:10:18,820
+It's called rendering, and that is what's happening millions of times, thousands of times a second or so.
+
+686
+01:10:18,820 --> 01:10:24,440
+You can watch all this happening, by the way, so this is probably worth talking about HTTP
+
+687
+01:10:24,440 --> 01:10:28,840
+because we're about to emulate a server and a client on our computer,
+
+688
+01:10:28,840 --> 01:10:32,940
+but it's important to know this concept about having the two pieces,
+
+689
+01:10:33,000 --> 01:10:36,300
+even though they're on the same computer as opposed to one's on your computer and one's on
+
+690
+01:10:36,300 --> 01:10:41,280
+the internet. The way you can follow this is you can actually go turn your developer tools on in
+
+691
+01:10:41,280 --> 01:10:46,600
+your web browser, which everybody does all the time in web development. And you go down here and
+
+692
+01:10:46,600 --> 01:10:52,940
+find developer tools. You can figure out what your hotkey is if you want to use that. And here we have
+
+693
+01:10:52,940 --> 01:11:01,800
+the source of this page. And I don't know if we're going to do it now. We might do it later. It's
+
+694
+01:11:01,800 --> 01:11:09,360
+actually really fun to hack web pages using this method. But the reason I'm bringing you here is
+
+695
+01:11:09,360 --> 01:11:15,820
+because there's another thing over here called, I think, is it performance? No. Is it network?
+
+696
+01:11:15,820 --> 01:11:28,340
+I don't remember what it's called. Okay. So one of these tabs will show you when you load up a
+
+697
+01:11:28,340 --> 01:11:36,940
+website. So if you go to, um, where should we go? Let's go to twitch.com. No, let's go. Where should
+
+698
+01:11:36,940 --> 01:11:41,940
+we go? Let's just go to, well, I'm trying to figure out a site we should go to. I know bls.gov.
+
+699
+01:11:41,940 --> 01:11:48,360
+That's a fun one. All right. Look at all this stuff happening, right? So bls.gov, by the way,
+
+700
+01:11:48,360 --> 01:11:52,700
+is a great place to go figure out if you want a job, where you want to go and all that. But did
+
+701
+01:11:52,700 --> 01:11:57,840
+you see what happened? You can see all of the things happening at the same time. There's all
+
+702
+01:11:57,840 --> 01:12:02,940
+of the resources being downloaded. So the takeaway here is that the developer
+
+703
+01:12:02,940 --> 01:12:10,680
+tools are extremely powerful and useful for all kinds of things. And we're
+
+704
+01:12:10,680 --> 01:12:16,900
+actually going to use this to hack things. So actually it reminds me of
+
+705
+01:12:16,900 --> 01:12:23,480
+something we used to do as kids. Cookie Clicker. Is Cookie Clicker still a thing?
+
+706
+01:12:23,480 --> 01:12:29,160
+wonder if it's still hackable welcome to cookie cooker is original idle game by blah
+
+707
+01:12:29,160 --> 01:12:34,200
+um i got a website for lots of other games
+
+708
+01:12:34,200 --> 01:12:42,120
+yeah the web is free okay so here's cookie cooker let's do english
+
+709
+01:12:42,120 --> 01:12:52,680
+um i imagine they probably fixed it right now uh this is the thing where you click on it and
+
+710
+01:12:53,480 --> 01:12:55,480
+You can see all the different things happening, right?
+
+711
+01:12:55,480 --> 01:13:03,160
+But I don't want to give it away right now, but you can actually hack this game
+
+712
+01:13:03,160 --> 01:13:06,600
+by changing it.
+
+713
+01:13:06,600 --> 01:13:13,640
+And I encourage you to go really get into the developer tools.
+
+714
+01:13:13,640 --> 01:13:16,680
+I'm not going to get into it in every way that you might want to get into it,
+
+715
+01:13:16,680 --> 01:13:20,280
+but like get curious. This is the best way for you to learn.
+
+716
+01:13:20,280 --> 01:13:22,680
+Go in here and study all the things that are in here.
+
+717
+01:13:22,680 --> 01:13:28,360
+what's this memory tab for example, right? Okay, the heap snapshot, what is that about, right?
+
+718
+01:13:28,360 --> 01:13:35,560
+Allocations and timelines. And this is the best way for you to understand how this stuff works.
+
+719
+01:13:35,560 --> 01:13:43,240
+In fact, you can, there's a famous scene in Mr. Robot where he remembers his first hack was
+
+720
+01:13:43,240 --> 01:13:48,920
+downloading the HTML from a website and owning it and copying it himself. It's not really hacking,
+
+721
+01:13:48,920 --> 01:13:53,900
+is just stealing the source code because it's public and it's on the web well that's what you
+
+722
+01:13:53,900 --> 01:13:59,480
+can see here you can see all the different things this is I might as well just keep going with this
+
+723
+01:13:59,480 --> 01:14:14,420
+idea you can also type things directly in here console tab tab wait I can't even remember my
+
+724
+01:14:14,420 --> 01:14:18,480
+JavaScript is really bad, you guys. It's gonna be really fun for me to do this.
+
+725
+01:14:18,480 --> 01:14:26,540
+There you go, console.log. This is print. Hello, world. Yay! You wrote your first code.
+
+726
+01:14:26,540 --> 01:14:34,140
+So I wanted to show you this because the reason to learn JavaScript is because
+
+727
+01:14:34,140 --> 01:14:38,360
+every person in the world who is on the internet, who's using the web, almost
+
+728
+01:14:38,360 --> 01:14:43,460
+every single one of them has a very powerful language available at their
+
+729
+01:14:43,460 --> 01:14:50,100
+fingertips. In fact, it's so powerful that there are school districts who block the use of the dev
+
+730
+01:14:50,100 --> 01:14:57,560
+tools, period. Because you can go in here and modify stuff, and you know where I'm going with
+
+731
+01:14:57,560 --> 01:15:07,360
+this, right? And you can experiment with things, you can play with things. I may know a person who
+
+732
+01:15:07,360 --> 01:15:13,300
+altered their grades by using Inspect Element and showed them to their parents with them hitting
+
+733
+01:15:13,300 --> 01:15:19,840
+refreshed, which would throw away. That actually happened because I showed them how to do this.
+
+734
+01:15:19,840 --> 01:15:26,660
+So the point is, is that there's this very powerful JavaScript command line, and you can
+
+735
+01:15:26,660 --> 01:15:31,960
+use JavaScript. You can actually write code. You can change everything about it. You have full
+
+736
+01:15:31,960 --> 01:15:37,860
+control of anything running in your web browser. You really do. You have full control of it,
+
+737
+01:15:37,860 --> 01:15:43,280
+and you can see what different things are happening. I will tell you this, unless they've
+
+738
+01:15:43,280 --> 01:15:50,300
+change this, you can give yourself unlimited cookies. So I'm going to give that up, put that
+
+739
+01:15:50,300 --> 01:15:56,420
+up there as a challenge to see if you can figure out how to do it. I've had students discover on
+
+740
+01:15:56,420 --> 01:16:03,060
+Code Combat. They went to codecombat.org and they identified a way to give themselves free armor,
+
+741
+01:16:03,060 --> 01:16:07,820
+like dragon armor, which you'd usually have to pay five bucks for. And they were able to give
+
+742
+01:16:07,820 --> 01:16:12,580
+themselves that armor for free because they learned how to hack the game because the game
+
+743
+01:16:12,580 --> 01:16:21,700
+was written poorly, so that it depended on local storage, which is right here, or storage,
+
+744
+01:16:21,700 --> 01:16:29,880
+memory. It depended on local storage instead of, wait, this is profiling, I haven't seen this
+
+745
+01:16:29,880 --> 01:16:36,300
+before, allocation on, it depended on local storage as opposed to synchronized local storage
+
+746
+01:16:36,300 --> 01:16:41,420
+with what's on the server side, which you control. So this is all relevant because it talks about
+
+747
+01:16:41,420 --> 01:16:47,900
+how you can use your developer tools to learn about static resources and dynamic dynamic resources
+
+748
+01:16:47,900 --> 01:16:57,500
+as well as modify them debug them fix them and own them hack them if you want so
+
+749
+01:16:57,500 --> 01:17:03,320
+one of the most important things you're going to be looking at is inspect element so
+
+750
+01:17:03,320 --> 01:17:12,140
+you know you can go to you know you can actually change anything on this screen
+
+751
+01:17:12,140 --> 01:17:18,140
+with this so delicious sprockets bakery let's right click on that and do inspect
+
+752
+01:17:18,140 --> 01:17:26,640
+okay so you can see here that this element is not created dynamically or if it is by the time
+
+753
+01:17:26,640 --> 01:17:33,300
+it hits our web browser it's a div they call this div soup modern web development has become
+
+754
+01:17:33,300 --> 01:17:39,580
+div soup. Div is just a division, a divider. It's just a way to break up stuff. And the way it gets
+
+755
+01:17:39,580 --> 01:17:45,140
+rendered on the screen at this level is so disconnected from the original idea of HTML,
+
+756
+01:17:45,140 --> 01:17:52,060
+which we will talk about later, that it doesn't even look like HTML anymore. To Tim Berners-Lee's
+
+757
+01:17:52,060 --> 01:17:57,360
+great chagrin, he's written a lot about the downfall of the web. And that does lead me to
+
+758
+01:17:57,360 --> 01:18:06,960
+quick conversation very quickly about the three main types of web usage you have web documents
+
+759
+01:18:06,960 --> 01:18:13,600
+that's they're just basically things you read you and that's the original form of the web which
+
+760
+01:18:13,600 --> 01:18:20,640
+i won't get into but it create was created by the cern supercomputing center to help people avoid
+
+761
+01:18:20,640 --> 01:18:25,920
+using massive emails and basically putting emails all in one place and being able to search them and
+
+762
+01:18:25,920 --> 01:18:30,020
+access them by clicking on them, clicking on a hyperlink and having it go to a different email.
+
+763
+01:18:30,020 --> 01:18:39,240
+And fun fact, the underlying protocol for HTTP, the format of those static files is still email.
+
+764
+01:18:39,240 --> 01:18:45,060
+And so you have these MIME encapsulated files that are email. It's basically when you look at
+
+765
+01:18:45,060 --> 01:18:52,160
+an HTML, if you were to look at an HTTP request, you would see the request for what is basically
+
+766
+01:18:52,160 --> 01:18:57,320
+an email and that's had a lot of stuff added to it over the years and which is
+
+767
+01:18:57,320 --> 01:19:01,940
+kind of cool if you like that kind of spelunking and where stuff came from and
+
+768
+01:19:01,940 --> 01:19:06,260
+you know history but you can right click on this and then you can actually change
+
+769
+01:19:06,260 --> 01:19:11,360
+it so we're gonna say edit you can either edit that to read or edit the
+
+770
+01:19:11,360 --> 01:19:20,360
+HTML we're gonna go actually let's do edit you can add more edit the HTML okay
+
+771
+01:19:20,360 --> 01:19:29,780
+So we can say, a baker can say Mr. Rob's Bakery and click off on it and it will save it.
+
+772
+01:19:29,780 --> 01:19:31,520
+And now you can see I just changed it.
+
+773
+01:19:31,520 --> 01:19:35,840
+Every time I show this to somebody for the first time, they have a lot of fun with this.
+
+774
+01:19:35,840 --> 01:19:40,920
+And we have spent probably more time than we should have playing around with this,
+
+775
+01:19:40,920 --> 01:19:49,920
+including going to news sites and stuff and changing pictures to Barney the dinosaur or something.
+
+776
+01:19:50,360 --> 01:19:56,940
+You can change it to say anything, and that includes, you know, your site for your grades, apparently.
+
+777
+01:19:56,940 --> 01:20:00,740
+So I have discovered a lot.
+
+778
+01:20:00,740 --> 01:20:03,300
+I've had kids discover this, and I've discovered it myself.
+
+779
+01:20:03,300 --> 01:20:06,720
+There have been a couple of sites out there that are designed.
+
+780
+01:20:06,720 --> 01:20:16,880
+Some of these tests, in fact, at the private school that I went to, that I taught at, they use a grading system.
+
+781
+01:20:16,960 --> 01:20:24,500
+They use a test taking system where the answer to the test was embedded in the webpage, which
+
+782
+01:20:24,500 --> 01:20:27,420
+is a cardinal sin of web development.
+
+783
+01:20:27,420 --> 01:20:33,640
+That's like putting a password in your webpage and thinking it's safe just because it can't
+
+784
+01:20:33,640 --> 01:20:34,300
+be seen.
+
+785
+01:20:34,300 --> 01:20:38,900
+Security through obscurity, which never, ever works.
+
+786
+01:20:38,900 --> 01:20:43,380
+So you could go in there and look at the correct answer.
+
+787
+01:20:44,500 --> 01:20:49,020
+So the entire school district, instead of buying a product that wasn't absolute crap,
+
+788
+01:20:49,020 --> 01:20:57,340
+they decided to shut down DevTools from everyone, assuming that nobody would be able to see the
+
+789
+01:20:57,340 --> 01:21:02,500
+answers. But all the people had to do was open the same website at home from a web browser where
+
+790
+01:21:02,500 --> 01:21:05,540
+that was not shut down and they could see all the answers and write them down and go back and take
+
+791
+01:21:05,540 --> 01:21:14,360
+the test. The level of idiocy that I've seen based on not understanding how technology works
+
+792
+01:21:14,360 --> 01:21:19,700
+from people who are spending millions of dollars for software to run in the school district
+
+793
+01:21:19,700 --> 01:21:24,940
+is astounding. It's absolutely astounding. So now you know. Now you know how to hack
+
+794
+01:21:24,940 --> 01:21:31,000
+software by doing Inspect Element. It's not even hacking. It's not illegal. Nothing about it is
+
+795
+01:21:31,000 --> 01:21:37,000
+wrong. So if you happen to find a bug... And by the way, when I told you about those kids who
+
+796
+01:21:37,000 --> 01:21:41,120
+found the Code Combat thing, I immediately... I had regular meetings with the people who created
+
+797
+01:21:41,120 --> 01:21:46,920
+Code Combat. And I went to them and I said, hey, you got a problem here. People are giving
+
+798
+01:21:46,920 --> 01:21:51,440
+themselves, you know, $5 Dragon Armor for free because they know how to go in there and change
+
+799
+01:21:51,440 --> 01:21:56,720
+it. And their decision, instead of fixing it, was, oh, that's okay. If they figure out how to do
+
+800
+01:21:56,720 --> 01:22:01,440
+that, we're fine with that. And I said, so you don't mind if I use this as an opportunity to
+
+801
+01:22:01,440 --> 01:22:07,880
+teach them about Inspect Element? And they went, absolutely, that's fine. So I'm not going to show
+
+802
+01:22:07,880 --> 01:22:13,200
+you how to do it because this is a public internet video. And I really hope they've closed that bug
+
+803
+01:22:13,200 --> 01:22:18,160
+right now. But this goes for larger sites too. There's many sites that you'll find that have
+
+804
+01:22:18,160 --> 01:22:26,580
+got problems with this. And it's probably time right now to push the idea of hacking and security.
+
+805
+01:22:26,580 --> 01:22:35,620
+If this kind of thing makes you happy, if that tickles your fancy, if you like making stuff do
+
+806
+01:22:35,620 --> 01:22:41,180
+things that's not supposed to do. That's the definition of hacking. And I strongly encourage
+
+807
+01:22:41,180 --> 01:22:47,420
+you to join us for the 10 o'clock hacking stuff that we're going to be doing, that we started
+
+808
+01:22:47,420 --> 01:22:54,320
+already on Saturdays. And even though that does not cover web hacking very much, if you were to
+
+809
+01:22:54,320 --> 01:23:02,040
+go to Hack the Box or any number of these hacker sites out there, you'll see that probably 50 to
+
+810
+01:23:02,040 --> 01:23:08,220
+eighty percent of all actual hacking is based on the web so understanding how
+
+811
+01:23:08,220 --> 01:23:12,120
+all of this stuff works is really important and there are really advanced
+
+812
+01:23:12,120 --> 01:23:18,360
+tools that will pretend it to be clients that can come down and do all kinds of
+
+813
+01:23:18,360 --> 01:23:21,600
+amazing things so if that's stuff interests you you can come back for the
+
+814
+01:23:21,600 --> 01:23:24,660
+hacking so back to this we I wanted to show you this because I wanted to show
+
+815
+01:23:24,660 --> 01:23:28,800
+you inspect element I wanted to show you that this stuff can be served up from
+
+816
+01:23:28,800 --> 01:23:34,080
+anywhere. And I showed you a sample page that you can go try to hack if you want to and learn about
+
+817
+01:23:34,080 --> 01:23:39,900
+all of the dev tools. But most importantly, I wanted you to see all of the HTTP transfers
+
+818
+01:23:39,900 --> 01:23:48,360
+happening as they happen by clicking on network and seeing all of these things. So you see every
+
+819
+01:23:48,360 --> 01:23:52,080
+one of these resources is being downloaded. They all have different names. Some of them are kind
+
+820
+01:23:52,080 --> 01:23:59,380
+of obvious. You see the different status messages, 200 being a success. That means it made it down.
+
+821
+01:23:59,380 --> 01:24:05,320
+It'll tell you how fast it came down and what type of thing it is. These are all important
+
+822
+01:24:05,320 --> 01:24:11,540
+things that you're eventually going to need to know. And I hope that was fun. I hope understanding
+
+823
+01:24:11,540 --> 01:24:16,380
+what's going on behind the scenes of any webpage is still fun for you. But let's get on with the
+
+824
+01:24:16,380 --> 01:24:26,080
+fun of modding or hacking our Flappy Birds. Yeah, that's right. So in fact, let's try one right
+
+825
+01:24:26,080 --> 01:24:35,360
+away. Let's see if we can find a resource here. We probably can't. I kind of wanted to open one
+
+826
+01:24:35,360 --> 01:24:43,000
+of these PNG files and use it in my Flappy Birds. If it's on the internet, it can be hacked into
+
+827
+01:24:43,000 --> 01:24:49,720
+your flappy bird i don't see anyone right now though how about this one what's this okay jimmy
+
+828
+01:24:49,720 --> 01:24:59,080
+ruth all right so this is uh this is a static resource that anybody can grab and um let's hack
+
+829
+01:24:59,080 --> 01:25:08,200
+my flappy bird so that's the skill stack one let's do mine let's go here and
+
+830
+01:25:09,320 --> 01:25:15,400
+we're going to right click and inspect image so here you're going to see the same thing
+
+831
+01:25:15,400 --> 01:25:20,360
+we see a very simple web page all this dark reader stuff is coming because it's the black
+
+832
+01:25:20,360 --> 01:25:25,240
+background i can actually get rid of that it might make it white though nope it's good okay
+
+833
+01:25:25,240 --> 01:25:30,280
+so that's good that got rid of a lot of the extra stuff the plugins when you have it when
+
+834
+01:25:30,280 --> 01:25:34,120
+you have an html plugin up here it actually changes what's in here and it was a little
+
+835
+01:25:34,120 --> 01:25:38,760
+that over complicated what's here right and here's something cool if you if you go to the console
+
+836
+01:25:39,320 --> 01:25:47,020
+There's a special message printed out phaser pixie.js web GL, right? So pixie is is being used by phaser
+
+837
+01:25:47,020 --> 01:25:51,240
+And here it says booting the flap compliments of skill stack
+
+838
+01:25:51,240 --> 01:25:56,500
+So this is all generate even tells you the line it was generated on you can go in here
+
+839
+01:25:56,500 --> 01:25:59,340
+There's the flap diversity. Here's our assets. We have the JavaScript here
+
+840
+01:25:59,340 --> 01:26:03,420
+Let's actually open this so we can read it and have some interesting stuff
+
+841
+01:26:03,420 --> 01:26:08,160
+This is the very source code that was used. We're going to be writing this code
+
+842
+01:26:08,540 --> 01:26:10,740
+But for right now, we're just hacking the code.
+
+843
+01:26:10,740 --> 01:26:13,500
+This is where you can see the JavaScript is being written.
+
+844
+01:26:13,500 --> 01:26:19,900
+We're using the old school method of boot prototype for JavaScript, which we'll get into a lot later.
+
+845
+01:26:19,900 --> 01:26:26,820
+This is not going to be a here's how you write JavaScript from scratch class.
+
+846
+01:26:26,820 --> 01:26:33,680
+This is more about using the minimal amount of JavaScript you need to get the game going to make it fun.
+
+847
+01:26:33,680 --> 01:26:38,960
+today and we're just modding it but it's intended to be a way to motivate you to want to go learn it
+
+848
+01:26:38,960 --> 01:26:44,720
+on your own and there's lots of ways to learn it so you know we will we will learn some of it but
+
+849
+01:26:44,720 --> 01:26:49,840
+that's it you can also see that there's this other phaser.js thing here what's that about right well
+
+850
+01:26:49,840 --> 01:26:59,600
+this is the actual game engine so this is the the game engine that is from uh it's pretty long
+
+851
+01:27:00,320 --> 01:27:04,800
+this is the actual game engine that is loaded up that runs your game there's something very
+
+852
+01:27:04,800 --> 01:27:11,760
+important to notice here this is the non-obfuscated version in other words it is
+
+853
+01:27:11,760 --> 01:27:17,360
+very easy to read so you can go understand it there is a occasionally when you run across
+
+854
+01:27:17,360 --> 01:27:22,560
+javascript on here let's let's let's find a cookie clickers one the javascript will be completely
+
+855
+01:27:22,560 --> 01:27:28,000
+unreadable and they do that on purpose they do that so you won't steal it uh but they also do
+
+856
+01:27:28,000 --> 01:27:33,600
+it just to save space because everything that downloads takes time and so they want it to go
+
+857
+01:27:33,600 --> 01:27:39,680
+faster so occasionally you'll run across a piece of javascript that's really long so here's one
+
+858
+01:27:39,680 --> 01:27:46,000
+let's look at this one off-screen document locale uh i don't know if any of these javascript files
+
+859
+01:27:46,000 --> 01:27:54,400
+are going to be long but let's go ahead and look uh and see so uh here's the javascript this is a
+
+860
+01:27:54,400 --> 01:27:58,660
+requests that shows you what the request was made, how it came in. Oh, that's an extension.
+
+861
+01:27:58,660 --> 01:28:05,440
+That's a Chrome extension. Huh. These are vendor Chrome extensions. Where are they coming from?
+
+862
+01:28:05,440 --> 01:28:16,280
+These are, these things are from, uh, my, some of my extensions. I think they might,
+
+863
+01:28:16,280 --> 01:28:23,460
+they might be, some of them might be following me or tattling on me. You got to be careful with
+
+864
+01:28:23,460 --> 01:28:26,940
+plugins because these things run in your browser which means that every single
+
+865
+01:28:26,940 --> 01:28:31,680
+website you visit they have visibility to it. So this is now you kind of
+
+866
+01:28:31,680 --> 01:28:38,760
+understand that. This is interesting it looks like there's an Adobe thing going
+
+867
+01:28:38,760 --> 01:28:43,920
+on here. I mean you want to make a game I know but I'm kind of being pulled into
+
+868
+01:28:43,920 --> 01:28:53,220
+this. Preview yeah so here is some more this looks like this code
+
+869
+01:28:53,220 --> 01:28:59,160
+was was not obfuscated let's see if we can find something that has been
+
+870
+01:28:59,160 --> 01:29:05,880
+obfuscated that's not obfuscated looks like none of it is there might Chrome
+
+871
+01:29:05,880 --> 01:29:09,900
+might have added an automatic deobfuscator which takes really
+
+872
+01:29:09,900 --> 01:29:13,920
+complicated hard-to-read code and makes it so you can read it the only way for
+
+873
+01:29:13,920 --> 01:29:26,400
+us to know that is to actually download that in some other way. And no it's not.
+
+874
+01:29:26,400 --> 01:29:31,080
+Here we go. So here's the sources panel. So this is all this stuff. What is up
+
+875
+01:29:31,080 --> 01:29:37,780
+with all this Adobe Acrobat stuff? Do I have an Acrobat plug-in?
+
+876
+01:29:42,020 --> 01:29:49,820
+I do. Okay. Well, there you go. Let's remove that for right now. Actually, let's just turn it off.
+
+877
+01:29:49,820 --> 01:30:00,000
+I'm going to get rid of it. I don't need it removed. All of that code was from Adobe,
+
+878
+01:30:00,000 --> 01:30:06,640
+and that's like way more than it should have done. I'm going to reload this page and get rid of it.
+
+879
+01:30:06,640 --> 01:30:11,100
+Okay, it's gone now. Dark reader is here now. U block is there, and embed is there.
+
+880
+01:30:12,020 --> 01:30:21,780
+Where's the cookie cooker stuff?
+
+881
+01:30:21,780 --> 01:30:38,600
+Okay, here we go.
+
+882
+01:30:38,600 --> 01:30:40,820
+So that was apparently was just top.
+
+883
+01:30:40,820 --> 01:30:43,560
+There's darkreader, cdn.
+
+884
+01:30:43,560 --> 01:30:46,660
+Okay, so this stuff is, this is probably it.
+
+885
+01:30:46,660 --> 01:30:49,100
+There you go.
+
+886
+01:30:49,100 --> 01:30:50,400
+That's the cookie clicker code.
+
+887
+01:30:50,400 --> 01:30:53,960
+cookieconsent.min.js.
+
+888
+01:30:53,960 --> 01:30:57,820
+Okay, so this is, this looks like they have added,
+
+889
+01:30:57,820 --> 01:30:59,920
+this is interesting to me, really interesting to me.
+
+890
+01:30:59,920 --> 01:31:06,280
+They have added a deobfuscator so that you can read the code.
+
+891
+01:31:07,380 --> 01:31:13,940
+If you were to look at the original code, which is probably this, yeah, there it is.
+
+892
+01:31:13,940 --> 01:31:18,380
+This is what the code actually looks like, okay?
+
+893
+01:31:18,380 --> 01:31:26,760
+And what they've done is they've squished it into something that's completely unreadable
+
+894
+01:31:26,760 --> 01:31:28,660
+so that it downloads as fast as possible.
+
+895
+01:31:28,660 --> 01:31:32,100
+And by clicking this, you can see the actual source code, which is really cool.
+
+896
+01:31:32,100 --> 01:31:35,940
+I don't believe that was in 10 years ago when I was doing this.
+
+897
+01:31:36,300 --> 01:31:40,700
+I think that that view is, I mean, maybe it was, I just didn't know.
+
+898
+01:31:40,700 --> 01:31:42,120
+So now you know.
+
+899
+01:31:42,120 --> 01:31:47,420
+Now you know how to use this, the dev tools to go in and look at everything that's happening.
+
+900
+01:31:47,420 --> 01:31:54,120
+When I first started all of this, I learned really quickly that the best way to learn
+
+901
+01:31:54,120 --> 01:32:00,660
+how to make a thing is to study how something works that already exists and learn from it.
+
+902
+01:32:00,660 --> 01:32:02,740
+It's way better than reading a book about it.
+
+903
+01:32:02,740 --> 01:32:04,800
+So now you know how to do that.
+
+904
+01:32:05,260 --> 01:32:13,240
+Let's take all of that knowledge and put that to the test by, first of all, modifying Flappy,
+
+905
+01:32:13,240 --> 01:32:20,960
+and secondly, getting this to run locally, and then make a change, make a relatively small change.
+
+906
+01:32:20,960 --> 01:32:26,820
+So here's, in fact, this one has, remember I said about being obfuscated?
+
+907
+01:32:26,820 --> 01:32:34,800
+So in this case, the phaser.js that's in the game is not obfuscated because I deliberately put the one that was long form,
+
+908
+01:32:34,800 --> 01:32:36,200
+so people could read it if they wanted.
+
+909
+01:32:36,200 --> 01:32:39,680
+Remember I talked about Pixie being separate from Phaser.
+
+910
+01:32:39,680 --> 01:32:41,600
+Pixie is a rendering engine.
+
+911
+01:32:41,600 --> 01:32:44,080
+It has no physics or any of the other game stuff.
+
+912
+01:32:44,080 --> 01:32:47,060
+That's why Phaser uses it, but Phaser depends on it.
+
+913
+01:32:47,060 --> 01:32:49,480
+So then we're going to go to Flappy.js.
+
+914
+01:32:49,480 --> 01:32:54,940
+This is the code that I actually wrote from scratch by hand with no AI
+
+915
+01:32:54,940 --> 01:32:57,320
+to create the Flappy Bird game.
+
+916
+01:32:57,320 --> 01:32:59,880
+And if you go to the top of it,
+
+917
+01:33:00,460 --> 01:33:05,320
+You can see some stuff that I deliberately made very hackable.
+
+918
+01:33:05,320 --> 01:33:12,280
+So you can immediately go to this page and you can hack all kinds of fun things.
+
+919
+01:33:12,280 --> 01:33:24,740
+So you can start by, I don't know, making him, making the Flappy Bird thing go crazy, crazy fast or jump completely off the map.
+
+920
+01:33:24,740 --> 01:33:27,920
+These are all things that you can play with.
+
+921
+01:33:27,920 --> 01:33:29,300
+We're not going to do all of them.
+
+922
+01:33:29,360 --> 01:33:35,040
+want you to have fun experimenting with this this is why i put this together so you could say stuff
+
+923
+01:33:35,040 --> 01:33:45,120
+like um let's make the gravity uh slightly heavier let's make it let's make there be 1500 i know
+
+924
+01:33:45,120 --> 01:33:56,160
+let's make gravity about let's make gravity 2000. wait why is it not letting me edit it
+
+925
+01:33:59,360 --> 01:34:09,920
+it's not letting me edit it why not if it takes too long I'll I'll pause the video I
+
+926
+01:34:09,920 --> 01:34:23,060
+don't remember how come it's not letting me do that that's interesting that's new
+
+927
+01:34:23,060 --> 01:34:27,160
+they used to let you edit that I wonder if they change that for some security reason
+
+928
+01:34:27,160 --> 01:34:40,480
+I need to turn my chat on in case my chat knows the way to do it and they can help me.
+
+929
+01:34:40,480 --> 01:34:48,700
+Let me pause and I'll look at this for a little bit and I'll let you know what I found.
+
+930
+01:34:48,700 --> 01:34:57,940
+so it appears that they have made it much harder to hack things on the web live particularly
+
+931
+01:34:57,940 --> 01:35:04,200
+javascript sorts of things i was able to change the gravity here and not have it pick up and if
+
+932
+01:35:04,200 --> 01:35:09,440
+you know how to do this easily i'm not talking somebody has already suggested a whole bunch of
+
+933
+01:35:09,440 --> 01:35:15,840
+javascript you can add to your page to make any of these pages editable um i will say that in the
+
+934
+01:35:15,840 --> 01:35:20,620
+past, you could go in here and just type in a number here, and that would get picked up, and
+
+935
+01:35:20,620 --> 01:35:27,160
+then it would immediately work in the web browser. But then as soon as you reload the page, you lose
+
+936
+01:35:27,160 --> 01:35:31,880
+everything, right? You'd reload the page, and you'd lose all your changes, both to the inspect element,
+
+937
+01:35:31,880 --> 01:35:36,700
+which we did change successfully, but it hasn't allowed us to change anything in the JavaScript.
+
+938
+01:35:36,700 --> 01:35:40,760
+There's probably a way to do it that I don't know, but it's kind of a waste of time anyway,
+
+939
+01:35:40,760 --> 01:35:45,760
+because as soon as you hit reload, you're going to lose all that fun work. So let's jump right
+
+940
+01:35:45,760 --> 01:35:53,540
+ahead to show you how to make an actual copy of it that you can change. And it's worth noting that
+
+941
+01:35:53,540 --> 01:35:57,360
+the Chrome web browser, when I went to make the change, it asked me to create an overlay
+
+942
+01:35:57,360 --> 01:36:05,060
+in a different place, which I did. But another way to do that is to copy all of that locally
+
+943
+01:36:05,060 --> 01:36:08,420
+and then make all those changes and then synchronize them so that you actually can
+
+944
+01:36:08,420 --> 01:36:14,020
+keep your changes around. So let's jump ahead to that. So the next task we have is the original
+
+945
+01:36:14,020 --> 01:36:22,420
+task which is to get this game on my computer so we've already installed vs code um and we're
+
+946
+01:36:22,420 --> 01:36:28,340
+going to leave these other things alone for now we're going to go to vs code and to our installation
+
+947
+01:36:28,340 --> 01:36:39,620
+and we're going to find uh it's still logged into my western thing so we are going to get the project
+
+948
+01:36:42,340 --> 01:36:49,460
+and pull it down to our computer. I'm pausing because there's a lot of ways to do this.
+
+949
+01:36:49,460 --> 01:36:53,060
+Some of them are graphical, some of them require the terminal.
+
+950
+01:36:53,060 --> 01:37:01,620
+I feel like introducing the terminal to you at this time might not be a bad idea,
+
+951
+01:37:01,620 --> 01:37:07,700
+but you would have to install some software and stuff. So let's see if we can do the whole thing
+
+952
+01:37:08,420 --> 01:37:18,580
+just using vscode from your computer and let's try that so let's make these workspaces workspaces
+
+953
+01:37:18,580 --> 01:37:21,780
+in vscode are the places where you're doing your thing that's we're going to have a workspace
+
+954
+01:37:21,780 --> 01:37:28,980
+from our game but we need to have that workspace synchronized with something that we made on the
+
+955
+01:37:28,980 --> 01:37:37,380
+web okay so let's actually start there let's go up to our github and here's our flappy clone right
+
+956
+01:37:38,020 --> 01:37:45,940
+we made a flappy cone now we want to make changes to this so how do we do that we need to pull this
+
+957
+01:37:45,940 --> 01:37:54,740
+down and there's actually some hints about this here so here's the code space is saying that we
+
+958
+01:37:54,740 --> 01:38:00,740
+were using before where we're editing the whole thing online but because it's too slow and it's
+
+959
+01:38:00,740 --> 01:38:07,460
+only in the web we want to do it locally so we're going to go back to local and there are three
+
+960
+01:38:07,460 --> 01:38:14,740
+different things you can do here: HDBS, SSH, or GitHub CLI. You can also, if you want to,
+
+961
+01:38:14,740 --> 01:38:22,420
+you can just download the zip file, which is a container of a file that has all the files in it.
+
+962
+01:38:22,420 --> 01:38:29,300
+You can just extract them and start working from that if you want to. That might be the easiest
+
+963
+01:38:29,300 --> 01:38:43,020
+thing to do, but there are a lot of different ways to do it. There is a way, however, to clone
+
+964
+01:38:43,020 --> 01:38:52,600
+this, and I'm pretty sure if we go into VS Code, we can find it under a new project.
+
+965
+01:38:58,100 --> 01:39:00,100
+I am trying to find that
+
+966
+01:39:00,100 --> 01:39:03,820
+right now
+
+967
+01:39:03,820 --> 01:39:11,940
+This is the all this stuff is based on my other project, so it thinks I'm in this current project. I'm trying to find a new project
+
+968
+01:39:11,940 --> 01:39:17,260
+I'm trying to make a new project and I haven't done this in a while
+
+969
+01:39:17,260 --> 01:39:22,540
+the way to do this just that I know how to do is you go to the command line and
+
+970
+01:39:23,160 --> 01:39:29,120
+You do github and you get pull the thing and then you open it with VS code and you work at it that way
+
+971
+01:39:29,120 --> 01:39:32,940
+But you don't know how to do that because we haven't done the terminal stuff yet
+
+972
+01:39:32,940 --> 01:39:37,400
+And I'm looking for a way to do that that doesn't involve the terminal just yet
+
+973
+01:39:37,400 --> 01:39:42,720
+I do want to show you how to do the terminal, but I'm looking for an alternative to that
+
+974
+01:39:42,720 --> 01:39:47,960
+So it starts with me opening up a new project that is not this
+
+975
+01:39:50,060 --> 01:39:54,960
+and if we open up a new window it should it should probably okay all right there we go let's do that
+
+976
+01:39:54,960 --> 01:40:00,760
+let's open a brand new window I think that's probably what you have already uh you've already
+
+977
+01:40:00,760 --> 01:40:08,080
+got a window like this right so that's not going to hurt us at all um it's really small though
+
+978
+01:40:08,080 --> 01:40:17,100
+okay so I'm going to zoom in on it I suspect this is probably what you're seeing uh we don't want
+
+979
+01:40:17,100 --> 01:40:19,660
+to open the terminal. We're not going to use the terminal. That's what I'm trying to say.
+
+980
+01:40:19,660 --> 01:40:24,540
+Okay, here we go. This is what I was looking for. I'm glad, okay, I got confused because I had
+
+981
+01:40:24,540 --> 01:40:28,460
+another project open, but there's a good chance that this is what, you're just open VS Code and
+
+982
+01:40:28,460 --> 01:40:33,100
+you're like, Mr. Rob, this is really easy. It's right there. So click here, right here, it says
+
+983
+01:40:33,100 --> 01:40:39,020
+clone a Git repo. So we're going to click on clone a Git repo, clone the GitHub from GitHub,
+
+984
+01:40:39,020 --> 01:40:49,540
+provide the URL. So we can paste in this URL and clone from URL blah, and it will clone, let's see,
+
+985
+01:40:49,540 --> 01:40:56,680
+choose a folder to clone. No, we don't want to do that. We don't want to do that.
+
+986
+01:40:56,680 --> 01:41:07,440
+Clone a Git repo, clone from GitHub, remote sources. Wants to sign in using GitHub. Okay,
+
+987
+01:41:07,440 --> 01:41:09,820
+So Visual Studio Code wants to sign in using GitHub.
+
+988
+01:41:09,820 --> 01:41:12,120
+We're going to click on Allow.
+
+989
+01:41:12,120 --> 01:41:13,200
+Select this account.
+
+990
+01:41:13,200 --> 01:41:15,360
+This is the account I want to use.
+
+991
+01:41:15,360 --> 01:41:17,060
+OK, let's try it again.
+
+992
+01:41:17,060 --> 01:41:20,280
+This is all new stuff to me because this was not there before.
+
+993
+01:41:20,280 --> 01:41:23,000
+So clone from GitHub.
+
+994
+01:41:23,000 --> 01:41:24,040
+All right, hey, cool.
+
+995
+01:41:24,040 --> 01:41:25,620
+It even tells us what projects are.
+
+996
+01:41:25,620 --> 01:41:28,800
+I knew it was going to be something like that.
+
+997
+01:41:28,800 --> 01:41:29,560
+So there it is.
+
+998
+01:41:29,560 --> 01:41:31,320
+It found our new game.
+
+999
+01:41:31,320 --> 01:41:33,480
+We're going to put that on there.
+
+1000
+01:41:33,480 --> 01:41:40,480
+it's asking us where it wants us to put it and it says select a repository
+
+1001
+01:41:40,480 --> 01:41:48,420
+destination so these are the directories this is my home directory I'm gonna put
+
+1002
+01:41:48,420 --> 01:41:53,760
+it where should we put it if I put on my desktop it's gonna put it in the cloud
+
+1003
+01:41:53,760 --> 01:42:00,840
+which I don't want so I do have a directory called repos that I created
+
+1004
+01:42:00,840 --> 01:42:05,960
+let's go in there i have a directory called github.com which you can make and then i have
+
+1005
+01:42:05,960 --> 01:42:10,680
+a directory called rfx rob i'm going to go into that and then i and here i have another directory
+
+1006
+01:42:10,680 --> 01:42:16,520
+called dot which contains my dot files so that path if you look at it it's kind of hard to see
+
+1007
+01:42:16,520 --> 01:42:23,880
+but if you look at the path repos github.com rfx rob those directories those folders uh match the
+
+1008
+01:42:23,880 --> 01:42:30,200
+url so therefore when you clone different repos over time you don't have conflicts so i'm going
+
+1009
+01:42:30,200 --> 01:42:39,060
+going to say I want to put it in here, and I'm not sure it's going to make the name or not. I don't
+
+1010
+01:42:39,060 --> 01:42:42,240
+know if I need to type the name here, so I'm going to leave it at this level and see what happens.
+
+1011
+01:42:42,240 --> 01:42:49,320
+Select the repo destination. Okay, so it says it's cloning the Git repo, and would you like to open
+
+1012
+01:42:49,320 --> 01:42:58,120
+the repository? Yes, open. So here is our repo. I don't know what the chat's about. This is AI
+
+1013
+01:42:58,120 --> 01:43:03,980
+stuff. We're going to close that for now. You can see we've got all our assets here. And I suspect
+
+1014
+01:43:03,980 --> 01:43:12,720
+if we open up the file, if we open the folder, yes. Okay. So it created a folder next to my other
+
+1015
+01:43:12,720 --> 01:43:17,720
+folder called Flappy. So the only difference between what I did and what you would do here
+
+1016
+01:43:17,720 --> 01:43:23,700
+is you probably need to make these directories, repos, github.com, your name, and then go into
+
+1017
+01:43:23,700 --> 01:43:29,460
+there and boom you can you can have that if you needed to go into that folder for any reason
+
+1018
+01:43:29,460 --> 01:43:36,100
+uh and and open it which there's lots of reasons for this later that we'll talk about for example
+
+1019
+01:43:36,100 --> 01:43:42,980
+adding assets you could go in there and open the stuff in there all right so this is not a an image
+
+1020
+01:43:42,980 --> 01:43:48,660
+editor this is a code editor so we're going to have to deal with images later but for right now
+
+1021
+01:43:48,660 --> 01:43:52,500
+it's a restriction mode is intended for safe code browsing trust this folder and enable users
+
+1022
+01:43:53,700 --> 01:43:55,700
+Is intended for safe code browsing
+
+1023
+01:43:55,700 --> 01:43:58,940
+Trust this folder to enable all features
+
+1024
+01:43:58,940 --> 01:44:02,000
+Yeah, why would I not?
+
+1025
+01:44:02,000 --> 01:44:04,340
+Okay, trust
+
+1026
+01:44:04,340 --> 01:44:10,340
+Add folder
+
+1027
+01:44:10,340 --> 01:44:15,680
+No, it's it's already trusted, right?
+
+1028
+01:44:15,680 --> 01:44:20,000
+Yeah, so
+
+1029
+01:44:20,000 --> 01:44:22,300
+So here we go. We're gonna close this
+
+1030
+01:44:23,700 --> 01:44:32,100
+and we've got all this good stuff here and we see now the html we see the phaser that we saw before
+
+1031
+01:44:32,100 --> 01:44:37,940
+we saw the flappy.js here and as you can probably guess we can change the gravity
+
+1032
+01:44:37,940 --> 01:44:44,420
+to whatever we want now because we it's our own thing okay so we're getting ready to make
+
+1033
+01:44:44,420 --> 01:44:49,780
+all those changes right now but first of all let's get the game to run on our computer locally
+
+1034
+01:44:49,780 --> 01:44:58,020
+Yay. Hi, Tanifa. So we're going to run it on our own and do some fun stuff with it. Okay.
+
+1035
+01:44:58,020 --> 01:45:07,420
+Yeah, this is some other stuff I had from long ago. All right. So what do we, how do we get it
+
+1036
+01:45:07,420 --> 01:45:12,620
+to run, right? You can't just, here's the HTML, but how do I get it to run? There's no run it,
+
+1037
+01:45:12,620 --> 01:45:19,220
+right? So for this, we have to add a plugin. And by the way, there's a number of other plugins that
+
+1038
+01:45:19,220 --> 01:45:22,800
+I already have in VS Code that are providing for the colors.
+
+1039
+01:45:22,800 --> 01:45:24,080
+Somebody's going to ask me right away,
+
+1040
+01:45:24,080 --> 01:45:25,520
+how do I change the colors?
+
+1041
+01:45:25,520 --> 01:45:28,700
+And you can actually change the colors right here
+
+1042
+01:45:28,700 --> 01:45:31,560
+by going to the themes and then picking a color theme
+
+1043
+01:45:31,560 --> 01:45:33,680
+from one of the existing ones.
+
+1044
+01:45:33,680 --> 01:45:35,840
+Or you can add a plugin for themes.
+
+1045
+01:45:35,840 --> 01:45:39,220
+So we're about to open plugins so that we can view our stuff.
+
+1046
+01:45:39,220 --> 01:45:41,460
+But at the same time, you can go see some
+
+1047
+01:45:41,460 --> 01:45:43,120
+of the other plugins that are out there.
+
+1048
+01:45:43,120 --> 01:45:45,160
+One of the reasons VS Code is so popular
+
+1049
+01:45:45,160 --> 01:45:50,980
+because of the huge huge ecosystem of plugins that are out there but you know
+
+1050
+01:45:50,980 --> 01:45:55,600
+be careful out there folks there are a lot of plugins that are hacks I imagine
+
+1051
+01:45:55,600 --> 01:46:01,200
+they vet them somewhat but so here's the different Groovebox themes and if you
+
+1052
+01:46:01,200 --> 01:46:05,280
+were to go to my theme selection you would see that my current theme is
+
+1053
+01:46:05,280 --> 01:46:09,180
+Groovebox dark soft if you wanted to reproduce mine but there's a lot of good
+
+1054
+01:46:09,180 --> 01:46:14,980
+ones in fact the Flappy Bird game itself is based on Solarize oh my gosh I
+
+1055
+01:46:14,980 --> 01:46:22,180
+am so sorry for that. It's based on Solarize Dark, not Solarize Light. Where is Solarize Dark?
+
+1056
+01:46:22,180 --> 01:46:29,860
+There it is. It's based on Solarize Dark. So Solarize Dark is, if it looks familiar,
+
+1057
+01:46:29,860 --> 01:46:35,540
+that's because that is the theme that was used in the game back when the theme was also my color
+
+1058
+01:46:35,540 --> 01:46:40,900
+palette for my work. So I'm going to go back and change my theme back to my Groovebox, which
+
+1059
+01:46:40,900 --> 01:46:48,480
+I prefer, obviously. Uh, oh boy, what is that? Should we do a Christmas one? There's a really
+
+1060
+01:46:48,480 --> 01:46:55,540
+great red one. There is a really, really great all red one. It's just so gaudy, but it's so fun
+
+1061
+01:46:55,540 --> 01:47:01,940
+for Christmas. Probably not a good idea. Let's do a Groovebox dark. Did I do soft? Soft. Yeah,
+
+1062
+01:47:01,940 --> 01:47:09,240
+let's do soft. So, so here's my Groovebox theme. Um, you can add the theme. How did you add it?
+
+1063
+01:47:09,240 --> 01:47:16,100
+right? So you can search the marketplace for things. You can say group box or if you want to
+
+1064
+01:47:16,100 --> 01:47:22,980
+search where you find all the group box themes. But we are going to look for a server. We're looking
+
+1065
+01:47:22,980 --> 01:47:30,500
+for something that acts like a web browsing server. Now, to be fair, there are servers that
+
+1066
+01:47:30,500 --> 01:47:39,520
+will render this HTML as a document, but they are not the same as running a server.
+
+1067
+01:47:39,520 --> 01:47:44,240
+And there's some things in Phaser that you can't do unless you have a server.
+
+1068
+01:47:44,240 --> 01:47:48,960
+For security reasons, it detects whether it's being used as a server or it's being opened
+
+1069
+01:47:48,960 --> 01:47:49,640
+as a file.
+
+1070
+01:47:49,640 --> 01:47:54,700
+So we need to have a server, something that looks like a server, at least on our local
+
+1071
+01:47:54,700 --> 01:47:55,100
+computer.
+
+1072
+01:47:55,100 --> 01:48:02,840
+So we're going to search for HTTP server. How about this? Let's search for web server.
+
+1073
+01:48:02,840 --> 01:48:10,440
+Okay, here we go. Preview web page on web server. Now, somebody in the comments is probably going
+
+1074
+01:48:10,440 --> 01:48:14,340
+to say, they added that years ago. It's built into VS Code. You just don't know about it,
+
+1075
+01:48:14,340 --> 01:48:19,040
+old man. And I want to know. So please write it there and let me know where it is. But in the
+
+1076
+01:48:19,040 --> 01:48:24,580
+old days, we would have to go back and find it 10 years ago. So we're going to go find the best
+
+1077
+01:48:24,580 --> 01:48:32,340
+server html live server this is probably the one that i like uh in my documentation i refer to live
+
+1078
+01:48:32,340 --> 01:48:42,860
+server a lot um this one has 152k uh likes at four stars uh we have jsp previews got 2k downloads
+
+1079
+01:48:42,860 --> 01:48:48,360
+this is how many downloads this is how many stars um i'm pretty sure that's the one that we want but
+
+1080
+01:48:48,360 --> 01:48:52,000
+there are other live servers out there. LiveServerLite
+
+1081
+01:48:52,000 --> 01:48:56,400
+with auto-reloads, HTTPS support, static web server
+
+1082
+01:48:56,400 --> 01:49:00,320
+for development and testing. That looks really good. Five stars,
+
+1083
+01:49:00,320 --> 01:49:04,320
+5k downloads. You can try the different ones and
+
+1084
+01:49:04,320 --> 01:49:08,460
+you can always change them up. I think
+
+1085
+01:49:08,460 --> 01:49:11,520
+this is probably, LiveServerLite's probably the one
+
+1086
+01:49:11,520 --> 01:49:15,160
+I think the reason they use the name, because I remember the name is LiveServer.
+
+1087
+01:49:16,960 --> 01:49:18,960
+Okay, this is clearly the one
+
+1088
+01:49:18,960 --> 01:49:24,900
+This is clearly the one that I used to use. This is 85 million downloads
+
+1089
+01:49:24,900 --> 01:49:30,480
+And it's been around at least for 10 years at that point and it's got 4.5 and so so we're gonna put that on
+
+1090
+01:49:30,480 --> 01:49:34,920
+We're gonna install that plug-in. We're gonna trust the publisher
+
+1091
+01:49:34,920 --> 01:49:38,760
+You know and
+
+1092
+01:49:38,760 --> 01:49:44,480
+We now have it in our system. It has installing
+
+1093
+01:49:44,480 --> 01:49:52,060
+It's all on. It's actually running. We don't have to uninstall it. We can read about it if we want, but here it goes.
+
+1094
+01:49:52,060 --> 01:49:55,700
+It tells you what's up, and it shows you how to preview it. It gives you a preview thing.
+
+1095
+01:49:55,700 --> 01:50:03,660
+And so here's our website. So let's close this plug-in to go back to our editor, and there's Flappy.
+
+1096
+01:50:03,660 --> 01:50:10,240
+So here's JS. This is the main HTML page, HTML5 page. We're raw-dogging HTML, absolutely.
+
+1097
+01:50:10,500 --> 01:50:33,600
+So, we're not doing a lot of HTML. It's mostly JavaScript. So, HTML itself is the language, you know, hypertext. Remember, we talked about HTTP, hypertext HTML, hypertext transfer protocol, and hypertext markup language.
+
+1098
+01:50:33,840 --> 01:50:54,500
+And I talked about markdown before. Markdown is sort of throwing shade at markup because markdown is much easier to read and it was designed to be readable. It was made by a bunch of writers and artists who wanted to make web pages without having to learn HTML or at least not write it every time.
+
+1099
+01:50:54,500 --> 01:51:00,880
+So they made markdown, which then gets converted to markup, because as you can see, markup is pretty complicated.
+
+1100
+01:51:00,880 --> 01:51:03,580
+We've already seen that by inspecting element on other pages.
+
+1101
+01:51:03,580 --> 01:51:09,900
+And you can see that the HTML of our page here is rather simple, which is somewhat ironic,
+
+1102
+01:51:09,900 --> 01:51:16,560
+because the vernacular for referring to these type of web games continues to be HTML5 game.
+
+1103
+01:51:17,620 --> 01:51:26,760
+So, and the reason it's called HTML5 is because HTML5 brought in things called Canvas and these
+
+1104
+01:51:26,760 --> 01:51:33,120
+elements which allow games to be rendered really quickly, even in 3D, and that was enabled
+
+1105
+01:51:33,120 --> 01:51:34,520
+by HTML5.
+
+1106
+01:51:34,520 --> 01:51:42,200
+So, that happened decades ago, but their name still persists.
+
+1107
+01:51:42,200 --> 01:51:46,600
+You could call it a web game, but it's actually called an HTML5 game.
+
+1108
+01:51:46,940 --> 01:51:51,280
+And the reason is because it's using an element called a canvas, which is just a section of
+
+1109
+01:51:51,280 --> 01:51:58,080
+the web page that you then have to set that, and that then becomes a part of the game.
+
+1110
+01:51:58,080 --> 01:52:10,520
+And then HTML5 hands over, yeah, with, yeah, it made, the HTML5 game hands over that section
+
+1111
+01:52:10,520 --> 01:52:14,080
+of the web page to the game engine, and then that does whatever it wants.
+
+1112
+01:52:14,080 --> 01:52:16,400
+And that's all done with Pixie.
+
+1113
+01:52:16,720 --> 01:52:22,660
+that's what pixie.js does. It's the rendering part of the engine for phaser. And then phaser
+
+1114
+01:52:22,660 --> 01:52:30,100
+adds things like physics and mouse clicks and all that. All right, so this is very simple,
+
+1115
+01:52:30,100 --> 01:52:35,460
+HTML, but it's good because it gives you the structure of a document. We have the dog type
+
+1116
+01:52:35,460 --> 01:52:41,580
+declared up above. Any HTML5 game just uses HTML here. It's not even worth mentioning what used to
+
+1117
+01:52:41,580 --> 01:52:50,460
+be there before. So here we have HTML as the overall, the head and the bottom one. And then
+
+1118
+01:52:50,460 --> 01:52:56,940
+we have the head. So there are two parts to any HTML document. There's the head, which is all the
+
+1119
+01:52:56,940 --> 01:53:02,720
+data that goes into the title. That's the only visible part of the head information. The rest of
+
+1120
+01:53:02,720 --> 01:53:08,820
+it is just information about the page, about how to go to get things that are going to be used on
+
+1121
+01:53:08,820 --> 01:53:14,200
+the page. Dependencies, we'll call them. But then usually there's another piece down here
+
+1122
+01:53:14,200 --> 01:53:22,540
+called a doc. And I'm kind of getting ahead of myself. There's the head and then there's the
+
+1123
+01:53:22,540 --> 01:53:28,320
+body. And because we're using VS Code, it's like showing us all kinds of things. But I want to put
+
+1124
+01:53:28,320 --> 01:53:35,740
+this there on purpose. In fact, let's go ahead and comment these out. Let's comment all of those.
+
+1125
+01:53:35,740 --> 01:53:40,740
+And I believe there used to be, isn't there a comment out?
+
+1126
+01:53:40,740 --> 01:53:43,680
+Where's that command palette?
+
+1127
+01:53:43,680 --> 01:53:44,960
+I don't remember it.
+
+1128
+01:53:44,960 --> 01:53:47,780
+We're going to say add line comment.
+
+1129
+01:53:47,780 --> 01:53:50,100
+Okay, so, yeah.
+
+1130
+01:53:50,100 --> 01:53:52,600
+We commented all of that out.
+
+1131
+01:53:52,600 --> 01:53:56,140
+And you can actually, there's probably a hotkey for that.
+
+1132
+01:53:56,140 --> 01:53:56,960
+I didn't look at it.
+
+1133
+01:53:56,960 --> 01:53:59,120
+So that's turned off now, right?
+
+1134
+01:53:59,120 --> 01:54:01,020
+So now we just have a plain old webpage.
+
+1135
+01:54:01,020 --> 01:54:04,720
+And I know we were supposed to be modifying Flappy Bird,
+
+1136
+01:54:04,720 --> 01:54:09,220
+But we're doing this because we want to test our live server in a simple way.
+
+1137
+01:54:09,220 --> 01:54:12,580
+So let's go ahead and start up our...
+
+1138
+01:54:12,580 --> 01:54:15,460
+Now, by the way, you see we have a change queued up here, right?
+
+1139
+01:54:15,460 --> 01:54:17,660
+We're going to come back to that later.
+
+1140
+01:54:17,660 --> 01:54:20,420
+It's waiting for us to commit the change that we just made.
+
+1141
+01:54:20,420 --> 01:54:25,680
+So let's go ahead and show this, and let's see how we would do that.
+
+1142
+01:54:25,680 --> 01:54:26,780
+How would you do that?
+
+1143
+01:54:26,780 --> 01:54:29,260
+Open an integrated browser.
+
+1144
+01:54:29,260 --> 01:54:30,760
+That's interesting.
+
+1145
+01:54:33,620 --> 01:54:37,960
+So there's an integrated web browser, but this is not good enough. I'm so sorry for the flashbang
+
+1146
+01:54:37,960 --> 01:54:40,900
+I am really really sorry, but you're going to be getting a lot of that
+
+1147
+01:54:40,900 --> 01:54:45,360
+The thing is take care into account you see that it says file at the beginning
+
+1148
+01:54:45,360 --> 01:54:47,480
+so
+
+1149
+01:54:47,480 --> 01:54:51,480
+Anything you can this is a URL. Let's see the three slashes
+
+1150
+01:54:51,480 --> 01:54:56,120
+You can have just like a web URL HTTP that just says go out to the web to get it
+
+1151
+01:54:56,120 --> 01:54:59,300
+That means there needs to be a web server, but you don't need a web server
+
+1152
+01:54:59,300 --> 01:55:03,260
+most web browsers you can just put file and it will open it. The problem with
+
+1153
+01:55:03,260 --> 01:55:10,020
+that is that that's not secure enough for Phaser. Phaser sees an open file like
+
+1154
+01:55:10,020 --> 01:55:14,540
+that, it's like, "Nope, nope, you got to have a web server. I'm sorry. If you don't
+
+1155
+01:55:14,540 --> 01:55:19,480
+have a web server, you don't get to play." So I'm gonna jump ahead and we're not
+
+1156
+01:55:19,480 --> 01:55:24,020
+gonna do that. We're gonna look for the plugin that we downloaded so that we
+
+1157
+01:55:24,020 --> 01:55:30,740
+can use that plugin and reopen editor with integrated browser there's
+
+1158
+01:55:30,740 --> 01:55:35,660
+probably something here to do I think if we right-click on it I'm finding it with
+
+1159
+01:55:35,660 --> 01:55:41,660
+you open in the terminal open in the browser open with live server what about
+
+1160
+01:55:41,660 --> 01:55:46,760
+that let's try that open with live server if we'll see what happens oh my
+
+1161
+01:55:46,760 --> 01:55:52,140
+gosh okay so this is really cool because now I don't have to see all the white
+
+1162
+01:55:52,140 --> 01:56:00,000
+because it applied the change in my actual server. And you see here, see the address? I know it's kind
+
+1163
+01:56:00,000 --> 01:56:12,900
+of small, but look closely at the address. 127.0.0.1 colon 5500 slash index.html. Let's talk about
+
+1164
+01:56:12,900 --> 01:56:18,300
+web addresses and URLs for a moment. And I know you want to get on to seeing the game, but let's
+
+1165
+01:56:18,300 --> 01:56:24,260
+just talk about what that is doing, okay? So, there's a saying, there's no place like home,
+
+1166
+01:56:24,260 --> 01:56:32,800
+right? And I used to have a mat at my school that said there's no place like 127.0.0.1.
+
+1167
+01:56:32,800 --> 01:56:45,960
+So, use that to remember that the address for home, in this case your computer, is 127.0.0.1.
+
+1168
+01:56:46,560 --> 01:56:50,680
+That IP address, IP stands for Internet Protocol.
+
+1169
+01:56:50,680 --> 01:56:57,200
+The Internet Protocol is the instructions and the technology that allow things to communicate.
+
+1170
+01:56:57,200 --> 01:57:03,680
+And basically, you can imagine everything that travels over the web is all getting cut into little tiny pieces called packets.
+
+1171
+01:57:03,680 --> 01:57:11,500
+And those things are flying over the Internet, over all kinds of fiber and copper wires at light speed.
+
+1172
+01:57:11,500 --> 01:57:16,260
+And they're landing in your computer and they're getting reassembled to show you your thing.
+
+1173
+01:57:16,560 --> 01:57:18,580
+And that's what IP is.
+
+1174
+01:57:18,580 --> 01:57:23,580
+And if you ever hear about an IP packet, that's what we're talking about.
+
+1175
+01:57:23,580 --> 01:57:27,280
+IP packets are just these little packets that get thrown around.
+
+1176
+01:57:27,280 --> 01:57:29,560
+And just a little bit more networking.
+
+1177
+01:57:29,560 --> 01:57:30,520
+Please don't get too bored.
+
+1178
+01:57:30,520 --> 01:57:34,680
+So, yeah.
+
+1179
+01:57:34,680 --> 01:57:41,980
+So you have all of these packets flying around, and there needs to be some way to control all those packets flying around, right?
+
+1180
+01:57:42,060 --> 01:57:49,140
+So you can think of it sort of like an email, sort of like a postal mail system at Lightspeed.
+
+1181
+01:57:49,140 --> 01:57:53,880
+They all have addresses, they have places they need to go, and not only do they have
+
+1182
+01:57:53,880 --> 01:57:58,240
+places they need to go, but they have doors on the buildings of the places they have to
+
+1183
+01:57:58,240 --> 01:58:00,420
+go, and those doors are called ports.
+
+1184
+01:58:00,420 --> 01:58:04,860
+And ports are, you can think of the French word port, which means door.
+
+1185
+01:58:04,860 --> 01:58:08,220
+So the port in this case is 5500.
+
+1186
+01:58:09,160 --> 01:58:16,140
+So there are, what is this, 10 to the 8th, I think, how many total ports are there on
+
+1187
+01:58:16,140 --> 01:58:17,080
+any given machine?
+
+1188
+01:58:17,080 --> 01:58:22,220
+And specifically, any given internet device is connected to the machine.
+
+1189
+01:58:22,220 --> 01:58:27,820
+So on my computer here, I know you can't see it, but when you have anything that connects
+
+1190
+01:58:27,820 --> 01:58:32,920
+to the internet, that device that connects, so if you're in Wi-Fi, that device connects
+
+1191
+01:58:32,920 --> 01:58:33,440
+to the internet.
+
+1192
+01:58:33,440 --> 01:58:37,340
+That's called a network interface.
+
+1193
+01:58:38,340 --> 01:58:43,000
+You'll sometimes hear the term network interface card or network interface controller card.
+
+1194
+01:58:43,000 --> 01:58:47,740
+There's a great debate about whether NIC means controller or card, and I'm not going to go
+
+1195
+01:58:47,740 --> 01:58:51,940
+there, but all of those things connect to the internet.
+
+1196
+01:58:51,940 --> 01:58:58,560
+And they are basically, those things that connect to the internet have a certain number
+
+1197
+01:58:58,560 --> 01:59:04,220
+of doors based on this particular protocol, IP protocol.
+
+1198
+01:59:04,220 --> 01:59:07,800
+There are other protocols, but IP is the only one that matters.
+
+1199
+01:59:08,340 --> 01:59:14,900
+And IP is traveling over something called the Ethernet, which is the hardware protocol
+
+1200
+01:59:14,900 --> 01:59:23,480
+that says, okay, this is the signals at the electronic level that are sending things back
+
+1201
+01:59:23,480 --> 01:59:23,960
+and forth.
+
+1202
+01:59:23,960 --> 01:59:28,800
+Without leaving this topic, I know I haven't dived too deeply into this already for you,
+
+1203
+01:59:28,800 --> 01:59:33,360
+but it's really important to understand this, not just for gaming, because gaming, you're
+
+1204
+01:59:33,360 --> 01:59:34,720
+like, well, what's your ping, dude?
+
+1205
+01:59:34,720 --> 01:59:35,580
+Right?
+
+1206
+01:59:35,580 --> 01:59:37,320
+It'll say what your ping is.
+
+1207
+01:59:37,320 --> 01:59:38,180
+It'll give you a little number.
+
+1208
+01:59:38,340 --> 01:59:46,700
+that number is how fast it took an ICMP packet, which is a type of IP packet, to travel from your
+
+1209
+01:59:46,700 --> 01:59:50,980
+computer to the server and back, just like a submarine. That's why it's called a ping.
+
+1210
+01:59:50,980 --> 01:59:58,800
+So that number, your latency, if you get like a 62 ping, right, that's really great.
+
+1211
+01:59:58,800 --> 02:00:03,880
+So one little thing I want to kind of entice you here. It's the last thing I'll do, I promise.
+
+1212
+02:00:04,120 --> 02:00:08,340
+But when you get on the terminal, okay, actually you can do this in your VS Code.
+
+1213
+02:00:08,340 --> 02:00:12,700
+So you go into your VS Code, open your terminal, which is control back tick.
+
+1214
+02:00:12,700 --> 02:00:14,160
+You can open this up.
+
+1215
+02:00:14,160 --> 02:00:15,220
+You can do it in PowerShell.
+
+1216
+02:00:15,220 --> 02:00:18,040
+I'm in WSL right now, but let's go ahead and do it in PowerShell.
+
+1217
+02:00:18,040 --> 02:00:22,320
+I'm going to open a PowerShell window so that it looks like you.
+
+1218
+02:00:22,320 --> 02:00:23,880
+So you can do this.
+
+1219
+02:00:23,880 --> 02:00:28,200
+You can say, how fast does it take to get to, say, google.com?
+
+1220
+02:00:28,200 --> 02:00:29,200
+What's the ping rate?
+
+1221
+02:00:29,200 --> 02:00:33,980
+And you can count how fast these packets travel back and forth, right?
+
+1222
+02:00:34,120 --> 02:00:39,780
+And there are a lot of other cool, fun programs that you can use to do this.
+
+1223
+02:00:39,780 --> 02:00:40,960
+So another one is called Curl.
+
+1224
+02:00:40,960 --> 02:00:41,980
+I wonder if Curl's on here.
+
+1225
+02:00:41,980 --> 02:00:42,960
+Nope, it's not.
+
+1226
+02:00:42,960 --> 02:00:43,880
+Okay, it is.
+
+1227
+02:00:43,880 --> 02:00:47,560
+Okay, so we're going to do curlgoogle.com.
+
+1228
+02:00:47,560 --> 02:00:51,460
+Yes to all, A.
+
+1229
+02:00:51,460 --> 02:01:01,060
+All right, so this is all of the content that came back from the,
+
+1230
+02:01:01,060 --> 02:01:06,740
+remember that stuff we were looking at? Packets are layer three. Yep, I know they are, but we're
+
+1231
+02:01:06,740 --> 02:01:10,780
+not going to get into that. So somebody in the chat, I knew they would. Somebody in the comments
+
+1232
+02:01:10,780 --> 02:01:13,980
+is going to say it below. They're like, dude, you're oversimplifying this crap. You can't talk
+
+1233
+02:01:13,980 --> 02:01:18,980
+about it unless you talk about all five or eight or 10 network layers, depending on which
+
+1234
+02:01:18,980 --> 02:01:27,100
+division of the network you have. So I don't want to get people too confused by this. They just want
+
+1235
+02:01:27,100 --> 02:01:31,140
+to make Flappy Bird clone, but I do want to use it as an opportunity to talk about how
+
+1236
+02:01:31,140 --> 02:01:37,680
+the internet works. That's the point. So curl stands for CURL. That means URL, go get that
+
+1237
+02:01:37,680 --> 02:01:42,600
+universal locator. It's basically the same thing that we saw happening in our web browser when we
+
+1238
+02:01:42,600 --> 02:01:46,640
+clicked on the network tab in DevTools, and it had showed all the stuff that was traveling.
+
+1239
+02:01:46,640 --> 02:01:55,200
+You can do that for one single request with the command called curl, and then you, but you also
+
+1240
+02:01:55,200 --> 02:01:59,980
+have ping, and that tells you how fast your response time is. And I'm going to give you
+
+1241
+02:01:59,980 --> 02:02:07,920
+a fun homework assignment. Go try to ping different things all over the world and see
+
+1242
+02:02:07,920 --> 02:02:13,320
+what the different ping times are. You can bet, I mean, Google, the ping time is 7 milliseconds,
+
+1243
+02:02:13,320 --> 02:02:20,060
+and that's because I'm on gigabit ethernet in America, and it's Google, right? So it's a really,
+
+1244
+02:02:20,060 --> 02:02:26,240
+really important thing. Now, so let's go back to that. So you might, the first question you might
+
+1245
+02:02:26,240 --> 02:02:34,480
+be having about this though is, well, where's the name? There's no name there, right? And I have to
+
+1246
+02:02:34,480 --> 02:02:43,100
+talk about that. I have to talk about that. So the 127.0.0.1 is the exact same thing as another name,
+
+1247
+02:02:44,300 --> 02:02:51,920
+host. And in fact you can change it and it will do the same exact thing. So for
+
+1248
+02:02:51,920 --> 02:02:59,600
+every IP there may or may not be one or more names and the names are called
+
+1249
+02:02:59,600 --> 02:03:05,180
+domain names and their subdomain names and all this stuff so that's what github.com
+
+1250
+02:03:05,180 --> 02:03:08,480
+is. You could say if you were going to talk like somebody who knew what they're
+
+1251
+02:03:08,480 --> 02:03:12,740
+talking about you would say oh in order to get the website you have to go to the
+
+1252
+02:03:12,740 --> 02:03:19,460
+github.io subdomain or to the github.io domain instead of the github.com domain with a subdomain
+
+1253
+02:03:19,460 --> 02:03:27,080
+pre-qualified with the name of your user. That's how you would say it in the tech world. So, you
+
+1254
+02:03:27,080 --> 02:03:34,440
+know, like skill stack dot whatever skill stack is a subdomain of dot, you know, it's actually
+
+1255
+02:03:34,440 --> 02:03:40,180
+technically not a subdomain, but it kind of is. The bottom line is it's a naming convention that
+
+1256
+02:03:40,180 --> 02:03:44,380
+layers on top of that. Well, you might be wondering, how can I look all of this up? Well,
+
+1257
+02:03:44,380 --> 02:03:52,320
+localhost is automatically always, always, always resolved to that number. And you don't have to
+
+1258
+02:03:52,320 --> 02:03:59,060
+look this up, but if you wanted to, the way you would look it up is you would go to, here we go.
+
+1259
+02:03:59,060 --> 02:04:04,440
+You could actually, I think, I don't know if there's an Etsy host on here. We're going to find
+
+1260
+02:04:04,440 --> 02:04:12,720
+out nope a lot of time there's an etsy host file that is it contains all of this
+
+1261
+02:04:12,720 --> 02:04:20,160
+kind of stuff so there are you know names out there and there are lots of
+
+1262
+02:04:20,160 --> 02:04:24,380
+ways to look those names up you can look them up from the command line as DNS
+
+1263
+02:04:24,380 --> 02:04:31,800
+look up yeah it doesn't doesn't DNS is not a recognized name of the command
+
+1264
+02:04:31,800 --> 02:04:37,840
+it. So PowerShell doesn't know. Wait, why am I doing DNS lookup? That's not a command. It never
+
+1265
+02:04:37,840 --> 02:04:48,520
+has been a command. NS lookup. Duh. There we go. Okay, so NS lookup. It's a very old command,
+
+1266
+02:04:48,520 --> 02:04:52,820
+so it's supported everywhere. There's lots of new versions of it. But this command will tell you
+
+1267
+02:04:52,820 --> 02:04:55,700
+that that name is registered here.
+
+1268
+02:04:55,700 --> 02:05:00,780
+And it has this-- this is an IPv6 address.
+
+1269
+02:05:00,780 --> 02:05:04,940
+So they ran out of numbers.
+
+1270
+02:05:04,940 --> 02:05:08,320
+This is an IPv4 address.
+
+1271
+02:05:08,320 --> 02:05:11,000
+And there's trillions of devices on the internet.
+
+1272
+02:05:11,000 --> 02:05:13,600
+And they realized they were going to run out.
+
+1273
+02:05:13,600 --> 02:05:16,400
+And they're coming close to running out, by the way.
+
+1274
+02:05:16,400 --> 02:05:19,240
+And so they decided to do an entirely new thing,
+
+1275
+02:05:19,240 --> 02:05:21,540
+where they created this really long, convoluted number
+
+1276
+02:05:21,540 --> 02:05:26,200
+that no one's ever going to remember. And that number allows them to have multiple trillions
+
+1277
+02:05:26,200 --> 02:05:35,760
+apparently for IPv6. Yeah. IPv6 better catch on because we're not going to have enough devices.
+
+1278
+02:05:35,760 --> 02:05:43,900
+So that name addresses to any one of these numbers. Okay. And when there's more than one
+
+1279
+02:05:43,900 --> 02:05:50,280
+number associated with a name, the internet itself routes, there's routers that you can imagine like
+
+1280
+02:05:50,280 --> 02:05:55,180
+little postal offices that decide, oh, this mail doesn't go here. It goes here. They route the mail,
+
+1281
+02:05:55,180 --> 02:06:01,500
+the packets around, and those packets go to where they need to be. And there's lots of rules for how
+
+1282
+02:06:01,500 --> 02:06:06,960
+that happens. And when there's more than one number or one address for a given destination,
+
+1283
+02:06:06,960 --> 02:06:11,040
+it picks one. And it says, I'm just going to put it here. That's called round robin.
+
+1284
+02:06:11,040 --> 02:06:17,980
+And it'll just pick one randomly and put it there. So it's a little bit of networking for you.
+
+1285
+02:06:19,680 --> 02:06:25,360
+and you'll end up figuring out a lot more about this as you go but for right now all you want to
+
+1286
+02:06:25,360 --> 02:06:31,360
+know is why is this why can i use one i don't want to type i don't want to type 127.0.1 on every
+
+1287
+02:06:31,360 --> 02:06:39,760
+time well you can type localhost instead when you use localhost or use 127.1 the packet never leaves
+
+1288
+02:06:39,760 --> 02:06:46,720
+your computer it never leaves your computer it's called the loopback interface and it doesn't even
+
+1289
+02:06:46,720 --> 02:06:52,540
+leave your device it doesn't even hit your device it tells the IP stack that's
+
+1290
+02:06:52,540 --> 02:06:58,600
+the code on your machine that routes all this stuff it's like oh he's not really
+
+1291
+02:06:58,600 --> 02:07:03,440
+using the web here he just wants to to loop back and use it like it's the web
+
+1292
+02:07:03,440 --> 02:07:07,900
+right but phaser doesn't know the difference phaser still thinks it's
+
+1293
+02:07:07,900 --> 02:07:13,180
+being served up from the web therefore it satisfies the security for phaser.js
+
+1294
+02:07:13,180 --> 02:07:20,300
+unlike file colon we can use HTTP I know it's not here because the HTTP gets
+
+1295
+02:07:20,300 --> 02:07:24,900
+omitted from these web addresses these URLs all the time but if you were to type
+
+1296
+02:07:24,900 --> 02:07:34,220
+HTP s even s is not a thing why isn't s a thing why isn't s a thing y'all s isn't
+
+1297
+02:07:34,220 --> 02:07:40,900
+a thing because it's not secure what the s in HTTP s means it's secure and that
+
+1298
+02:07:40,900 --> 02:07:43,240
+What has been used for security has changed over the years.
+
+1299
+02:07:43,240 --> 02:07:44,060
+It's currently TLS.
+
+1300
+02:07:44,060 --> 02:07:47,400
+But what that does is it makes all those packets,
+
+1301
+02:07:47,400 --> 02:07:50,460
+when they're flying around, they're flying around safely
+
+1302
+02:07:50,460 --> 02:07:53,020
+so that they can't be snooped.
+
+1303
+02:07:53,020 --> 02:07:54,660
+They can't be looked inside of.
+
+1304
+02:07:54,660 --> 02:07:57,440
+There's ways to figure out what they are.
+
+1305
+02:07:57,440 --> 02:08:03,380
+But the easy way to think of it is that all this mail is certified
+
+1306
+02:08:03,380 --> 02:08:05,900
+and it can't be opened and it's an obfuscated thing.
+
+1307
+02:08:05,900 --> 02:08:07,180
+Nobody can see what's going on.
+
+1308
+02:08:07,960 --> 02:08:13,120
+If you don't do that, then all those packets are flying around in clear text, which means
+
+1309
+02:08:13,120 --> 02:08:14,620
+everybody can see everything.
+
+1310
+02:08:14,620 --> 02:08:17,000
+And in the old days, there was no HTTPS.
+
+1311
+02:08:17,000 --> 02:08:22,420
+I remember telling my wife from the other room that she would miss the letter and her
+
+1312
+02:08:22,420 --> 02:08:30,600
+password because I had a snoop, I had a packet sniffer on, and I was watching every single
+
+1313
+02:08:30,600 --> 02:08:35,080
+webpage that passed through my computer that had the word password in it.
+
+1314
+02:08:36,500 --> 02:08:41,140
+And at one point, logging into Gmail or something like that was completely open.
+
+1315
+02:08:41,140 --> 02:08:46,420
+Anybody with any computer along the way could watch every single thing coming through there.
+
+1316
+02:08:46,420 --> 02:08:48,200
+I mean, if you had a password, you could sniff it out.
+
+1317
+02:08:48,200 --> 02:08:51,280
+So there is no HTTPS.
+
+1318
+02:08:51,280 --> 02:08:55,700
+Our web browsers hide HTTP and HTTPS from us.
+
+1319
+02:08:55,700 --> 02:08:58,340
+For local hosts, it's kind of a special search circumstance.
+
+1320
+02:08:58,340 --> 02:09:00,020
+But you might have seen this.
+
+1321
+02:09:00,020 --> 02:09:02,140
+This is an unsafe web page or something, right?
+
+1322
+02:09:02,140 --> 02:09:05,900
+That's because something about the S in HTTPS went wrong.
+
+1323
+02:09:06,420 --> 02:09:13,020
+And it's not either, it wasn't a certificate that it likes or something, but we're not going to get into the security of that.
+
+1324
+02:09:13,020 --> 02:09:19,340
+Just know that when you're on localhost, there's no reason to be secure because it is locked down to that computer.
+
+1325
+02:09:19,340 --> 02:09:20,660
+It doesn't even touch the device.
+
+1326
+02:09:20,660 --> 02:09:23,160
+It doesn't even touch the device that's connected to the internet.
+
+1327
+02:09:23,160 --> 02:09:28,940
+So you are safe to use localhost with HTTP colon slash slash.
+
+1328
+02:09:28,940 --> 02:09:32,820
+Or, and I imagine I probably could type that here if I wanted to.
+
+1329
+02:09:32,820 --> 02:09:33,240
+Let's try.
+
+1330
+02:09:33,980 --> 02:09:39,960
+So if I wanted to type HTTP, I could type that, and it would go there just fine, right?
+
+1331
+02:09:39,960 --> 02:09:43,100
+So that's a lot to say about that.
+
+1332
+02:09:43,100 --> 02:09:50,080
+The 5500 we've already talked about is the door on the computer, on the device in the
+
+1333
+02:09:50,080 --> 02:09:55,240
+computer that's connected to the internet, and the door normally is 80.
+
+1334
+02:09:55,240 --> 02:10:01,660
+In fact, some of you, the door has been, these door numbers, these ports have been assigned
+
+1335
+02:10:01,660 --> 02:10:11,060
+years ago, 25, 30 years ago, for these different protocols. And sometimes you're using a port
+
+1336
+02:10:11,060 --> 02:10:19,840
+without knowing it. So for example, HTTP, let's go to google.com. You can go to google.com,
+
+1337
+02:10:19,840 --> 02:10:28,960
+but if you add colon 80 it'll go to something and fail why
+
+1338
+02:10:28,960 --> 02:10:39,360
+because colon 80 is the default http port not the default secure port the default secure port is
+
+1339
+02:10:39,360 --> 02:10:47,680
+443 so we'll go there and now we can see google what i'm trying to say to you is that if you use
+
+1340
+02:10:47,680 --> 02:10:58,660
+HTTPS, it implies that the port is 443. If you use HTTP, it implies that the port is 80.
+
+1341
+02:10:58,660 --> 02:11:06,880
+The problem is that port 80 is privileged. That means that on all computers, anything under 1024
+
+1342
+02:11:06,880 --> 02:11:12,300
+can't be done unless you have really special permissions on your computer. So the way this
+
+1343
+02:11:12,300 --> 02:11:16,540
+plugin author got around that is they said we're going to pick a random port
+
+1344
+02:11:16,540 --> 02:11:22,260
+that we know doesn't conflict with popular things and we're going to give
+
+1345
+02:11:22,260 --> 02:11:26,880
+that number five five zero zero you can probably change the number if you wanted
+
+1346
+02:11:26,880 --> 02:11:32,220
+to in the plugin configuration and that means that we can open up our game all
+
+1347
+02:11:32,220 --> 02:11:38,680
+right so back to the game that's a lot to take in about how the web works but I
+
+1348
+02:11:38,680 --> 02:11:42,240
+promise I'm not going to hit you with a lot more of that until we get to
+
+1349
+02:11:42,240 --> 02:11:47,940
+web sockets where we're going to reopen that can of worms pretty big. All right, so let's go ahead
+
+1350
+02:11:47,940 --> 02:11:56,040
+and close our terminal, and we can go back to our web page, and we can do the things we need to do
+
+1351
+02:11:56,040 --> 02:12:03,760
+here. So we actually commented all of this out. You can see what a comment is. A comment is begins
+
+1352
+02:12:03,760 --> 02:12:11,320
+with an exclamation point, and then two dashes, and then dashes here. To be truthful, this commenting
+
+1353
+02:12:11,320 --> 02:12:20,220
+mechanism comes from something called SGML. I don't even know what it means. But HTML was
+
+1354
+02:12:20,220 --> 02:12:26,960
+developed by Tim Berners-Lee to extend something called SGML. But that is ancient history and no
+
+1355
+02:12:26,960 --> 02:12:34,080
+longer true in the least. But there are little tiny signs that it was true once upon a time.
+
+1356
+02:12:34,080 --> 02:12:40,440
+For example, the use of the open, you know, the angle brackets or the left, you know, the greater
+
+1357
+02:12:40,440 --> 02:12:47,220
+than and by the way greater than and less than signs uh i already did the hyperlink rant so that
+
+1358
+02:12:47,220 --> 02:12:55,100
+greater than and less than signs are also called angle brackets okay you've got square brackets
+
+1359
+02:12:55,100 --> 02:13:03,180
+you've got parentheses you've got curly brackets and then you have angle brackets which are uh
+
+1360
+02:13:03,180 --> 02:13:10,880
+less than greater than. So the use of angle brackets comes from SGML. That's where it
+
+1361
+02:13:10,880 --> 02:13:17,620
+originated. So that's why it's really hard to read. That's why Gruber and Aaron Schwartz made
+
+1362
+02:13:17,620 --> 02:13:23,720
+Markdown because they were tired of it. They wanted to type something much more simply. Speaking
+
+1363
+02:13:23,720 --> 02:13:30,200
+of which, here's a Markdown document, right? You want to see something fun about this? Let me show
+
+1364
+02:13:30,200 --> 02:13:35,240
+you a little trick really quick. Do I have Pandoc on here? I think I do. I'm going to show you. I just
+
+1365
+02:13:35,240 --> 02:13:44,580
+want to, this is kind of fun. So yeah, okay, watch this. All right, see this, this is Markdown, right?
+
+1366
+02:13:44,580 --> 02:13:57,520
+Watch what it looks like when you make it into HTML. Pandoc, and we'll say
+
+1367
+02:14:00,200 --> 02:14:07,200
+All right, so I ran a converter that turns that markdown into HTML.
+
+1368
+02:14:07,200 --> 02:14:08,460
+So here's the HTML.
+
+1369
+02:14:08,460 --> 02:14:13,260
+This is, which one would you rather write?
+
+1370
+02:14:13,260 --> 02:14:18,120
+They're the same.
+
+1371
+02:14:18,120 --> 02:14:20,180
+These are exactly the same.
+
+1372
+02:14:20,180 --> 02:14:24,380
+This turns into this.
+
+1373
+02:14:24,380 --> 02:14:26,820
+Which one do you want to write?
+
+1374
+02:14:30,200 --> 02:14:41,480
+so here you go right braces yep so and by the way we can actually look at this
+
+1375
+02:14:41,480 --> 02:14:48,200
+now on our web page watch open with live server skill stack flappy border plate
+
+1376
+02:14:48,200 --> 02:14:52,640
+make your own thing asset dimensions you can actually click on these and see
+
+1377
+02:14:52,640 --> 02:14:59,000
+them pretty cool huh you can also just change this if you want and go slash
+
+1378
+02:14:59,000 --> 02:15:06,040
+readme.md and you can see the actual text of the markdown so I hope this is
+
+1379
+02:15:06,040 --> 02:15:11,420
+starting to sink in that the idea of a client server and and how you I'm all
+
+1380
+02:15:11,420 --> 02:15:18,120
+tabbing back and forth between my web browser and my editor live reload it's
+
+1381
+02:15:18,120 --> 02:15:24,320
+not possible with that header body that's right I know okay so we're gonna
+
+1382
+02:15:24,320 --> 02:15:27,060
+actually get rid of this one we don't need it I just wanted to show you about
+
+1383
+02:15:27,060 --> 02:15:36,360
+that. Okay, so now this is now uncommented, which means we can now open it. Just for fun,
+
+1384
+02:15:36,360 --> 02:15:40,720
+I'm going to leave this text in here, and you see what happens. I'm going to go to index.html,
+
+1385
+02:15:40,720 --> 02:15:47,060
+open with live server, and you see my game. But there's the text up there, right? Same exact game
+
+1386
+02:15:47,060 --> 02:15:51,980
+as before. But now we can make all kinds of fun changes, and I think that'll probably be the end.
+
+1387
+02:15:51,980 --> 02:15:56,840
+we're running out of time here we only got about 20 minutes left so if we go
+
+1388
+02:15:56,840 --> 02:16:04,340
+back if we go back here we can get rid of this part we don't need this so we're
+
+1389
+02:16:04,340 --> 02:16:09,440
+going to save that now you can see here that it's saving automatically that
+
+1390
+02:16:09,440 --> 02:16:13,580
+doesn't happen by default if you see a circle here where the X is that means
+
+1391
+02:16:13,580 --> 02:16:18,020
+that it's not saving automatically so you click on file and you go to auto
+
+1392
+02:16:18,020 --> 02:16:23,040
+save and click on auto save and now that will save automatically. And anytime it does that,
+
+1393
+02:16:23,040 --> 02:16:27,900
+all you have to do is go over here and this will auto reload for you. You don't even have to hit
+
+1394
+02:16:27,900 --> 02:16:32,720
+reload. You can, but you don't have to. So the thing that's cool about that is now you have full
+
+1395
+02:16:32,720 --> 02:16:38,820
+access to edit things. In fact, because it's on localhost, I think you can probably add it here
+
+1396
+02:16:38,820 --> 02:16:46,860
+and make a change. So we could go to our sources. What the hell? Where's the flapping one?
+
+1397
+02:16:48,020 --> 02:16:51,780
+Super Whisper. Oh, this is on my desktop. What?
+
+1398
+02:16:51,780 --> 02:16:57,540
+There's the canvas. Remember I told you about the canvas?
+
+1399
+02:16:57,540 --> 02:17:01,220
+This stuff, by the way, is all created with Phaser.
+
+1400
+02:17:01,220 --> 02:17:04,460
+Here we go. So we've got some errors here.
+
+1401
+02:17:04,460 --> 02:17:09,360
+We're going to spend a lot of time with the console open because we're going to make changes here.
+
+1402
+02:17:09,360 --> 02:17:13,160
+You can actually do some fun things. You can do config,
+
+1403
+02:17:14,180 --> 02:17:31,200
+Wait, config, big caps config dot, um, score equals, did it change it?
+
+1404
+02:17:31,200 --> 02:17:37,280
+Oh, I can't find my icon, that's fine.
+
+1405
+02:17:37,280 --> 02:17:41,120
+I didn't even get one on that.
+
+1406
+02:17:44,180 --> 02:17:54,900
+also the score is off the screen for some reason did you see yeah it's not it's not
+
+1407
+02:17:54,900 --> 02:17:59,100
+writing this one on the screen the screen is broken it's like off the screen i don't know
+
+1408
+02:17:59,100 --> 02:18:01,780
+that something something broke well as i fix it
+
+1409
+02:18:01,780 --> 02:18:16,540
+Uh, let's do this, config on score, see it's not reach, it's not picking it up.
+
+1410
+02:18:16,540 --> 02:18:20,520
+Anyway, this audio gesture, this is what I was telling you about, you have to have it
+
+1411
+02:18:20,520 --> 02:18:23,120
+moved before it'll do anything.
+
+1412
+02:18:23,120 --> 02:18:29,400
+Uh, learning XNA Game Studio in high school, it kind of does.
+
+1413
+02:18:29,400 --> 02:18:32,640
+So anyway, we've got lots of things open here.
+
+1414
+02:18:32,640 --> 02:18:36,500
+You can see the title is the same.
+
+1415
+02:18:36,500 --> 02:18:38,000
+First of all, let's change some stuff.
+
+1416
+02:18:38,000 --> 02:18:38,720
+Let's change it.
+
+1417
+02:18:38,720 --> 02:18:50,420
+Let's say, let's call it my, let's say, Mr. Rob, let's say my, I don't know what we call
+
+1418
+02:18:50,420 --> 02:18:57,140
+it, my flappy, my flappy, and it's like recommending things, but I don't care.
+
+1419
+02:18:58,480 --> 02:19:00,720
+My Flappy Router. I guess, okay, we'll keep it. I don't care.
+
+1420
+02:19:00,720 --> 02:19:04,300
+Now, it's auto-saved. Oh, there it goes. It hasn't auto-saved yet.
+
+1421
+02:19:04,300 --> 02:19:06,320
+It should auto-save.
+
+1422
+02:19:06,320 --> 02:19:09,360
+Did I turn auto-save off? I did.
+
+1423
+02:19:09,360 --> 02:19:13,340
+When I was showing it to you, I turned it off on accident.
+
+1424
+02:19:13,340 --> 02:19:17,080
+All right, I really don't have to reload it because it's already going to be here, right?
+
+1425
+02:19:17,080 --> 02:19:21,780
+But now, up here in the corner, see there it says My Flappy instead.
+
+1426
+02:19:21,780 --> 02:19:24,560
+Name me things. I know, it's very hard.
+
+1427
+02:19:24,560 --> 02:19:27,940
+So, there's all kinds of things you can do now.
+
+1428
+02:19:28,480 --> 02:19:34,040
+This course that's how you don't need that. Just delete that. Delete, remove the recycle bin, don't show me again.
+
+1429
+02:19:34,040 --> 02:19:42,680
+Yeah, the Flappy.js. Let's do something fun. Let's do something really fun. Let's change the gravity. Now that we can, we can change the gravity.
+
+1430
+02:19:42,680 --> 02:19:48,360
+So let's figure out, you can actually do no rotate. Oh, this is a fun one.
+
+1431
+02:19:48,360 --> 02:19:53,360
+This tells you how fast you're flapping. Let's turn no rotate to true. Let's change it to false.
+
+1432
+02:19:54,400 --> 02:19:56,580
+So I actually know what this one does.
+
+1433
+02:19:56,580 --> 02:19:59,720
+So let's actually play.
+
+1434
+02:19:59,720 --> 02:20:04,640
+Now it makes you, like, actually kind of an animation,
+
+1435
+02:20:04,640 --> 02:20:05,580
+a fly animation.
+
+1436
+02:20:05,580 --> 02:20:12,040
+The 2D graphics are really struggling.
+
+1437
+02:20:12,040 --> 02:20:15,400
+It's so quick-slash.
+
+1438
+02:20:15,400 --> 02:20:17,420
+All right, change that one back.
+
+1439
+02:20:17,420 --> 02:20:19,920
+Let's rotate back to true.
+
+1440
+02:20:19,920 --> 02:20:21,840
+And we're going to-- the reason I want you to do this
+
+1441
+02:20:21,840 --> 02:20:25,240
+is because we're gonna talk about structured content
+
+1442
+02:20:25,240 --> 02:20:27,120
+and when we start next time.
+
+1443
+02:20:27,120 --> 02:20:29,260
+The next time we do this, we're gonna talk about
+
+1444
+02:20:29,260 --> 02:20:30,560
+what is this config file?
+
+1445
+02:20:30,560 --> 02:20:32,300
+What are these key value pairs?
+
+1446
+02:20:32,300 --> 02:20:33,600
+Why are the numbers pink?
+
+1447
+02:20:33,600 --> 02:20:36,180
+Why are some of the things have quotes around them?
+
+1448
+02:20:36,180 --> 02:20:39,680
+We're gonna get into all of that, but not now.
+
+1449
+02:20:39,680 --> 02:20:41,900
+Right now, I just want you to experiment
+
+1450
+02:20:41,900 --> 02:20:44,420
+with playing around and changing stuff,
+
+1451
+02:20:44,420 --> 02:20:47,200
+and then that includes the assets,
+
+1452
+02:20:47,200 --> 02:20:49,600
+which we'll talk about at the very end here.
+
+1453
+02:20:49,600 --> 02:20:51,140
+Down here, by the way, it tells you
+
+1454
+02:20:51,140 --> 02:20:59,220
+that port 5500 the server is running there's copilot if you want it i have a new notification
+
+1455
+02:20:59,220 --> 02:21:04,340
+i don't know what that's about uh okay so we have velocity we have the frame we have rotate
+
+1456
+02:21:04,340 --> 02:21:07,460
+so you can change it okay i was trying to do gravity before but couldn't do it because it
+
+1457
+02:21:07,460 --> 02:21:14,420
+didn't let me change it so let's find the gravity there is gravity let's change the gravity let's
+
+1458
+02:21:14,420 --> 02:21:21,980
+make it 2000 all right now let's go try it so it got auto saved wait what's going
+
+1459
+02:21:21,980 --> 02:21:32,660
+on here why is it doing that what the hell go away oh it's setting it to the
+
+1460
+02:21:32,660 --> 02:21:38,360
+default oh my my AI is trying to tell me to change the default in the code too I
+
+1461
+02:21:38,360 --> 02:21:48,460
+don't care about that. So, oh my god, it's so much harder now. It's like I'm on Mars.
+
+1462
+02:21:48,460 --> 02:21:57,920
+No, Mars has got less gravity, right? It's like I'm on Venus. Goddammit. Has Mars got
+
+1463
+02:21:57,920 --> 02:22:04,400
+less or more gravity? I don't know. Gosh dang it, I can't do it.
+
+1464
+02:22:08,360 --> 02:22:18,320
+I suck all right well so so there you go you can play around with those things you can change the
+
+1465
+02:22:18,320 --> 02:22:24,540
+color you can change the icon let's actually do that let's change it from skill stack png
+
+1466
+02:22:24,540 --> 02:22:33,800
+I want to change this icon to be to be me now we need to figure out what icon is actually being
+
+1467
+02:22:33,800 --> 02:22:47,120
+used there. Uh, yeah. So let's actually go to, we got to go back to FlappyDuchess. I want you to
+
+1468
+02:22:47,120 --> 02:22:50,580
+experiment and look around in here. I'm not going to tell you everything to do here. The point of
+
+1469
+02:22:50,580 --> 02:22:55,660
+this is for you to have fun hacking the game and figuring out all the different things you can do
+
+1470
+02:22:55,660 --> 02:23:01,600
+with it. Um, there's really, one last one we'll do before we leave it. You can change gravity to be
+
+1471
+02:23:01,600 --> 02:23:06,560
+almost non-existent, which is absolutely hilarious if you want to win the game.
+
+1472
+02:23:06,560 --> 02:23:13,440
+In fact, you want to see me win the game like really fast? Change the gravity to like 10.
+
+1473
+02:23:13,440 --> 02:23:24,080
+And you're going to change the gravity to 10, okay? And now watch. So...
+
+1474
+02:23:30,560 --> 02:23:35,320
+Well, watch this now. Okay, ready? All right, here we go. Boom.
+
+1475
+02:23:35,320 --> 02:23:40,960
+Now, it keeps ending. Now, why does it keep ending?
+
+1476
+02:23:40,960 --> 02:23:45,300
+Because I had to put protection in there, because if you go off the screen, it dies.
+
+1477
+02:23:45,300 --> 02:23:48,720
+But that's something else you can hack.
+
+1478
+02:23:48,720 --> 02:23:51,200
+You can actually hack that, too.
+
+1479
+02:23:51,200 --> 02:23:55,680
+You can say, scale height, width, out kill.
+
+1480
+02:23:55,680 --> 02:23:59,040
+If you go outside of the balance, should it kill you? False.
+
+1481
+02:24:00,560 --> 02:24:10,800
+God damn it. Sorry. It keeps changing. I hate graphic editors, okay? I hate them.
+
+1482
+02:24:10,800 --> 02:24:14,440
+I hate graphic editors. There. All right.
+
+1483
+02:24:14,440 --> 02:24:29,260
+It's theest game in the world. Damn, I'm good. I'm so good. I'm gonna make myself better.
+
+1484
+02:24:29,260 --> 02:24:32,760
+I'm going to make myself even better at this awesome game.
+
+1485
+02:24:32,760 --> 02:24:33,620
+Alright?
+
+1486
+02:24:33,620 --> 02:24:36,160
+I'm never going to end at this point.
+
+1487
+02:24:36,160 --> 02:24:44,620
+Alright, see how long it takes for me to fall back down.
+
+1488
+02:24:44,620 --> 02:24:45,500
+Here we go.
+
+1489
+02:24:45,500 --> 02:24:48,860
+No hands.
+
+1490
+02:24:48,860 --> 02:24:50,200
+No hands, Mom.
+
+1491
+02:24:50,200 --> 02:24:53,460
+Here it comes.
+
+1492
+02:24:53,460 --> 02:24:54,060
+It's coming.
+
+1493
+02:24:54,060 --> 02:24:56,160
+It's going to come back.
+
+1494
+02:24:56,160 --> 02:24:56,860
+I know it is.
+
+1495
+02:24:56,860 --> 02:24:59,220
+Maybe it will ever come back.
+
+1496
+02:24:59,260 --> 02:25:04,820
+Oh, no, you know why? Because it's zero. Oh, wait, wait, wait, wait. I know. I got a better one.
+
+1497
+02:25:04,820 --> 02:25:08,340
+All right, where's gravity? Let's take gravity back to something normal, okay?
+
+1498
+02:25:08,340 --> 02:25:12,340
+Let's take gravity back to normal. This is kind of giving away one of the secrets of the game.
+
+1499
+02:25:12,340 --> 02:25:16,480
+The secrets of the game is that the Flappy Bird isn't moving anywhere.
+
+1500
+02:25:16,480 --> 02:25:24,320
+It's the pipes that are moving. Yeah, so when I found that out, it was really easy to make this game.
+
+1501
+02:25:24,320 --> 02:25:26,980
+So just think about that for a second.
+
+1502
+02:25:28,600 --> 02:25:30,160
+And we're running out of battery again.
+
+1503
+02:25:30,160 --> 02:25:32,160
+Okay, let's try this.
+
+1504
+02:25:32,160 --> 02:25:32,940
+This is my watch.
+
+1505
+02:25:32,940 --> 02:25:38,280
+So I'm missing the pipes.
+
+1506
+02:25:38,280 --> 02:25:41,700
+But now I still have gravity before I didn't come back
+
+1507
+02:25:41,700 --> 02:25:44,100
+because it was gravity like 10, so it took forever.
+
+1508
+02:25:44,100 --> 02:25:45,100
+But now I'll fall back.
+
+1509
+02:25:45,100 --> 02:25:56,520
+Can I get myself back up into the window?
+
+1510
+02:25:58,600 --> 02:26:04,380
+I think it's too late for me. Did you see? Did you see me come flying back?
+
+1511
+02:26:04,380 --> 02:26:11,780
+Yeah, I fell back
+
+1512
+02:26:11,780 --> 02:26:14,320
+Yeah
+
+1513
+02:26:14,320 --> 02:26:19,440
+Yep, yep, yep, you're gonna see all that in fact if you if you've changed the canvas
+
+1514
+02:26:19,440 --> 02:26:28,380
+Which is another thing you can do you can change the entire canvas of the whole game and you can see what's actually happening
+
+1515
+02:26:28,600 --> 02:26:36,080
+So, see if you can figure out how to do that, but watch this, it's like if you want to give
+
+1516
+02:26:36,080 --> 02:26:41,120
+yourself like lots of points, the flap is velocity and frame, no rotate.
+
+1517
+02:26:41,120 --> 02:26:47,880
+So, let's change how fast the game is.
+
+1518
+02:26:47,880 --> 02:26:54,140
+There's the animation rate, there's the pipes themselves, this is the size of the pipes.
+
+1519
+02:26:54,140 --> 02:27:04,620
+And then there's the score, high score, game over, all the colors and stuff, I'm trying
+
+1520
+02:27:04,620 --> 02:27:19,440
+to find it, yeah, it's velocity I think, no, this is the velocity of a flap, we need to
+
+1521
+02:27:19,440 --> 02:27:33,420
+find the pipe speed. Where is the pipe speed? Offset 100 duration, 700. Two frame
+
+1522
+02:27:33,420 --> 02:27:40,540
+animation. Oh, that's the thing that's flapping. Let's see, that's a sign. I changed it. There's
+
+1523
+02:27:40,540 --> 02:27:47,280
+still a skill stack left over. So if, let's go see if you can find it. Can we make it harder? You
+
+1524
+02:27:47,280 --> 02:27:54,000
+absolutely can make it harder. I already did. I made the gravity harder. And you can make
+
+1525
+02:27:54,000 --> 02:27:59,480
+it faster. That's what I'm trying to show you. So you can actually make the velocity
+
+1526
+02:27:59,480 --> 02:28:07,660
+of the pipes faster. And I can't remember the... Oh, there is speed. The speed of the
+
+1527
+02:28:07,660 --> 02:28:20,680
+pipes is 170 right now but let's make it oh I don't know 500 okay let's make it 500 ready go
+
+1528
+02:28:37,660 --> 02:28:42,860
+All right, let's make it even harder. Let's make the offset
+
+1529
+02:28:42,860 --> 02:28:57,380
+I don't think we want to make it 150. I think we need to make this smaller. Let's make it a thousand
+
+1530
+02:29:07,660 --> 02:29:14,500
+It's too hard.
+
+1531
+02:29:14,500 --> 02:29:16,800
+Alright, let's make the opposite.
+
+1532
+02:29:16,800 --> 02:29:18,220
+Like, 50.
+
+1533
+02:29:18,220 --> 02:29:23,340
+It crashed immediately.
+
+1534
+02:29:23,340 --> 02:29:24,960
+Untyped error.
+
+1535
+02:29:24,960 --> 02:29:25,480
+Oh, shit.
+
+1536
+02:29:25,480 --> 02:29:26,120
+What did I do?
+
+1537
+02:29:26,120 --> 02:29:27,380
+Oh, I have a space in there.
+
+1538
+02:29:27,380 --> 02:29:31,700
+What?
+
+1539
+02:29:31,700 --> 02:29:35,740
+What did I break?
+
+1540
+02:29:35,740 --> 02:29:37,600
+What did I break?
+
+1541
+02:29:37,660 --> 02:29:45,180
+broke something. Okay, never fear. Let's go see what we modified. Let's go see what we modified.
+
+1542
+02:29:45,180 --> 02:29:53,500
+It'll tell me, if I go to this, it'll tell me what I modified. Flappy.js. Okay, I changed that
+
+1543
+02:29:53,500 --> 02:30:03,260
+to true to false. I broke it already. It's true to false. And then we have, um, all right, 1700
+
+1544
+02:30:03,260 --> 02:30:07,180
+500 changed, 500 changed to 50. I changed to 50.
+
+1545
+02:30:07,180 --> 02:30:15,280
+It doesn't like 50 for some reason. I wonder why. I don't know. I don't know why.
+
+1546
+02:30:15,280 --> 02:30:19,540
+All right, back to it. Let's change it back to 500.
+
+1547
+02:30:19,540 --> 02:30:25,320
+It might be because the division is wrong. It could be a bug, like my bug.
+
+1548
+02:30:25,320 --> 02:30:28,320
+Get it like that, fine.
+
+1549
+02:30:33,260 --> 02:30:59,940
+All right, screw this, screw this, I'm gonna win, I want to win at all costs, so I'm gonna
+
+1550
+02:30:59,940 --> 02:31:08,600
+go. I'm going to go, I'm going to do this the really way. Man builds game, can't game. Very
+
+1551
+02:31:08,600 --> 02:31:19,040
+true. Very, very true. Screw this though. I am going to make gravity 500 and I'll kill
+
+1552
+02:31:19,040 --> 02:31:26,760
+this off and now watch. In fact, I'm just so bad, I'm so good at this, I'm going to turn
+
+1553
+02:31:26,760 --> 02:31:33,940
+it up even faster. Yep, because I can do anything. I can do anything. I can do anything I want.
+
+1554
+02:31:33,940 --> 02:31:44,980
+So there. I'm going to go. Where is it? Pipe speed. 500? Ah, screw that. How about a thousand?
+
+1555
+02:31:44,980 --> 02:31:51,340
+Yeah? You want to see me pro game this? This is how I game. This is how I game, yo.
+
+1556
+02:31:56,760 --> 02:32:03,760
+I can't make it! Can't make it! I can't make it! Dammit, okay, it's just a little bit too hard.
+
+1557
+02:32:03,760 --> 02:32:06,760
+I'm...
+
+1558
+02:32:06,760 --> 02:32:10,760
+Okay, I'm gonna do this, let's say...
+
+1559
+02:32:10,760 --> 02:32:15,760
+The speed is a little too much. I need more power! I need more power!
+
+1560
+02:32:15,760 --> 02:32:19,760
+Where's, where's the gravity? Where's gravity? Gravity...
+
+1561
+02:32:19,760 --> 02:32:24,760
+500. How about, how about, let's see if I can make it with 400 gravity.
+
+1562
+02:32:25,440 --> 02:32:27,440
+Let's see if I can make it with 400 gravity
+
+1563
+02:32:27,440 --> 02:32:35,320
+I don't think it's physically capable of like
+
+1564
+02:32:35,320 --> 02:32:38,340
+4.25 chicken nuggets
+
+1565
+02:32:38,340 --> 02:32:43,020
+Wait, wait, wait, I need more power. I need more power. I need any more than get gravity. I need
+
+1566
+02:32:43,020 --> 02:32:48,440
+Velocity. I need philosophy. I need more philosophy, yo
+
+1567
+02:32:48,440 --> 02:32:53,400
+Let's change it to minus 420. Let's change it to no no no
+
+1568
+02:32:54,240 --> 02:32:58,640
+One of them is okay. Yeah, yeah, yeah, yeah, yeah, yeah, yeah, we need it to be
+
+1569
+02:32:58,640 --> 02:33:07,220
+Minus 720. Yeah
+
+1570
+02:33:24,240 --> 02:33:41,780
+Oh, I finally died.
+
+1571
+02:33:41,780 --> 02:33:44,040
+That's still not good enough.
+
+1572
+02:33:44,040 --> 02:33:47,560
+That is still not good enough, yo.
+
+1573
+02:33:47,560 --> 02:33:48,560
+Where?
+
+1574
+02:33:48,560 --> 02:33:49,560
+Wait.
+
+1575
+02:33:49,560 --> 02:34:02,400
+Minus 2,000, this is now a speed run, minus 2,000, okay, minus 2,000, and oh yeah, we're
+
+1576
+02:34:02,400 --> 02:34:09,180
+going to take this up a notch, we're going to say, where's the pipes, yeah, we're going
+
+1577
+02:34:09,180 --> 02:34:17,340
+to make the pipes 2,000, and we're going to turn the interval down to 300, yeah, now watch,
+
+1578
+02:34:18,780 --> 02:34:20,780
+Ready go
+
+1579
+02:34:20,780 --> 02:34:38,600
+This is a good note. This is not good to know. We need to make it better
+
+1580
+02:34:38,600 --> 02:34:43,540
+5,000 with a 200 interval
+
+1581
+02:34:45,240 --> 02:34:49,620
+But I can see my key. I don't even think I can get it. Okay, ready, go
+
+1582
+02:34:49,620 --> 02:35:02,780
+Wait, wait, wait, wait, I need more power more power
+
+1583
+02:35:02,780 --> 02:35:08,500
+My velocity I have to be I know let's make it let's make it 20,000
+
+1584
+02:35:08,500 --> 02:35:13,480
+20,000 velocity 20,000 velocity. All right, ready
+
+1585
+02:35:15,240 --> 02:35:21,940
+Alright, I'm like, I only jumped once.
+
+1586
+02:35:21,940 --> 02:35:24,740
+I only jumped one time.
+
+1587
+02:35:24,740 --> 02:35:33,140
+Let's see how many points I can get on one jump.
+
+1588
+02:35:33,140 --> 02:35:37,060
+I can be here like all day.
+
+1589
+02:35:37,060 --> 02:35:44,320
+It's loud, I know.
+
+1590
+02:35:45,240 --> 02:36:01,720
+It's still working.
+
+1591
+02:36:01,720 --> 02:36:03,820
+Oh, here we go.
+
+1592
+02:36:03,820 --> 02:36:08,880
+Change the sound location completely off screen.
+
+1593
+02:36:08,880 --> 02:36:10,920
+That's what I should have done.
+
+1594
+02:36:10,920 --> 02:36:11,920
+That sounds funny.
+
+1595
+02:36:11,920 --> 02:36:13,860
+Oh, I died.
+
+1596
+02:36:13,860 --> 02:36:22,820
+Exactly 250 points y'all at exactly 250 points, but if you want to change your high score, it's even easier than that
+
+1597
+02:36:22,820 --> 02:36:28,880
+Yeah, we can change
+
+1598
+02:36:28,880 --> 02:36:33,440
+Where is that memory?
+
+1599
+02:36:33,440 --> 02:36:36,780
+Is it not memory? What is it? I
+
+1600
+02:36:36,780 --> 02:36:40,700
+Don't know what these new things are
+
+1601
+02:36:43,860 --> 02:36:50,760
+Oh, I think it's application actually. Yeah, here we go. So you can go to the application.
+
+1602
+02:36:50,760 --> 02:36:55,400
+Yeah, so if you do that you can say
+
+1603
+02:36:55,400 --> 02:37:04,240
+Local storage. Hey, look look at the high score, yo.
+
+1604
+02:37:04,240 --> 02:37:11,660
+I mean that's too obvious.
+
+1605
+02:37:13,860 --> 02:37:25,480
+high score 200,000 uh session storage oh dark reader yeah we don't care about that
+
+1606
+02:37:25,480 --> 02:37:34,440
+cookies did I save any cookies no cookies all right so that's been fun we're coming up on we're
+
+1607
+02:37:34,440 --> 02:37:40,140
+coming up on one of Glock and I want to stay good with the three-hour mark so my challenge to you is
+
+1608
+02:37:40,140 --> 02:37:46,200
+go in here and change the other stuff I will be changing some of this stuff
+
+1609
+02:37:46,200 --> 02:37:50,300
+myself next week but just have fun hacking on the gameplay and the
+
+1610
+02:37:50,300 --> 02:37:55,660
+different things and reading about how stuff works together these assets in
+
+1611
+02:37:55,660 --> 02:37:59,640
+here you can change we're gonna be doing that some of that stuff we're gonna
+
+1612
+02:37:59,640 --> 02:38:06,520
+actually change this you can put your own games in here and stuff so the idea
+
+1613
+02:38:06,520 --> 02:38:11,540
+is that you just take this game and you make it your own, right? And after you've made all those
+
+1614
+02:38:11,540 --> 02:38:17,420
+changes, any changes that you want to save, you can then go here and you can commit them and save
+
+1615
+02:38:17,420 --> 02:38:22,540
+them as we did earlier in the video and they will appear. They will appear live. Not only will they
+
+1616
+02:38:22,540 --> 02:38:29,280
+appear live, but you can play them immediately. So by next week, if you wanted to, you can post
+
+1617
+02:38:29,280 --> 02:38:35,020
+into the chat before our session links to your version of the game. You can even put links to
+
+1618
+02:38:35,020 --> 02:38:40,780
+version of the game in the YouTube comments below. If you put anything inappropriate that's got nudity
+
+1619
+02:38:40,780 --> 02:38:44,540
+or something like that in it, you better put it in the comments. I don't care if you do that,
+
+1620
+02:38:44,540 --> 02:38:48,620
+you just have to make sure that we know on it about it before we click on it, okay?
+
+1621
+02:38:48,620 --> 02:38:57,740
+So, and yeah, people have done that. So you can make it whatever you want. Yeah,
+
+1622
+02:38:57,740 --> 02:39:03,260
+you can take a Dota. People have done Pidgey, they've done Star Trek, they've done Star Wars,
+
+1623
+02:39:03,260 --> 02:39:04,920
+They've done everything.
+
+1624
+02:39:04,920 --> 02:39:06,800
+I mean, there's just so many different ones.
+
+1625
+02:39:06,800 --> 02:39:08,700
+I think the funniest one was Trump, though.
+
+1626
+02:39:08,700 --> 02:39:12,220
+There was a guy with Trump, and his hair was the flap.
+
+1627
+02:39:12,220 --> 02:39:14,260
+He had one with his hair up and hair down,
+
+1628
+02:39:14,260 --> 02:39:18,620
+and he would flap his hair while he was flying.
+
+1629
+02:39:18,620 --> 02:39:22,880
+So have fun with it, and put the comments in the chat
+
+1630
+02:39:22,880 --> 02:39:24,400
+about to the ones that--
+
+1631
+02:39:24,400 --> 02:39:26,020
+we'll look at the most creative.
+
+1632
+02:39:26,020 --> 02:39:29,420
+And I'll actually, at the beginning of the video next week
+
+1633
+02:39:29,420 --> 02:39:32,660
+or whenever, I will put the most creative modded version
+
+1634
+02:39:32,660 --> 02:39:36,140
+of this up on the stream.
+
+1635
+02:39:36,140 --> 02:39:37,880
+And I'll record that for people to say,
+
+1636
+02:39:37,880 --> 02:39:41,600
+Jose, you win the award for my favorite modded version
+
+1637
+02:39:41,600 --> 02:39:43,100
+of Flappy Bird.
+
+1638
+02:39:43,100 --> 02:39:44,980
+The goal, of course, of this, for those of you
+
+1639
+02:39:44,980 --> 02:39:47,740
+who are wondering why am I doing this, it's just fun.
+
+1640
+02:39:47,740 --> 02:39:48,980
+It's really fun, first of all.
+
+1641
+02:39:48,980 --> 02:39:51,200
+And the second thing is you're learning a lot
+
+1642
+02:39:51,200 --> 02:39:52,640
+about how the web works.
+
+1643
+02:39:52,640 --> 02:39:56,180
+And maybe that'll turn into something else one day.
+
+1644
+02:39:56,180 --> 02:39:58,520
+So go have fun with it.
+
+1645
+02:39:58,520 --> 02:40:00,800
+If you want to commit it, you can, but you don't have to.
+
+1646
+02:40:00,800 --> 02:40:05,000
+And once again, if you've made changes and you're like, I'm afraid, I don't want those changes.
+
+1647
+02:40:05,000 --> 02:40:07,280
+Like, I made a bunch of stupid changes that I don't want, right?
+
+1648
+02:40:07,280 --> 02:40:10,320
+You can go back in here and you can see all the changes.
+
+1649
+02:40:10,320 --> 02:40:12,800
+This is what source management is about.
+
+1650
+02:40:12,800 --> 02:40:13,960
+This is called a diff.
+
+1651
+02:40:13,960 --> 02:40:16,280
+It shows you the differences between the two.
+
+1652
+02:40:16,280 --> 02:40:25,160
+And usually you have an option to throw out those changes, discard changes, open file, stage the changes.
+
+1653
+02:40:25,160 --> 02:40:27,720
+That means that they're going to be pushed up if you want to keep them.
+
+1654
+02:40:28,240 --> 02:40:31,480
+And you can actually individually get rid of changes if you want,
+
+1655
+02:40:31,480 --> 02:40:33,080
+if you don't want to make that specific change.
+
+1656
+02:40:33,080 --> 02:40:36,080
+That's going to be it for me today.
+
+1657
+02:40:36,080 --> 02:40:38,300
+So I had a lot of fun.
+
+1658
+02:40:38,300 --> 02:40:40,100
+I hope you had fun and learned something.
+
+1659
+02:40:40,100 --> 02:40:41,640
+Talk to you later.
+

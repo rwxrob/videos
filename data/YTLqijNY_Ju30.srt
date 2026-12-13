@@ -1,0 +1,336 @@
+1
+00:00:00,000 --> 00:00:07,460
+All right, so this is a follow-on to another question I just had earlier about what language
+
+2
+00:00:07,460 --> 00:00:11,100
+should I use in a coding interview? And it kind of brought out the question of should you do a
+
+3
+00:00:11,100 --> 00:00:14,600
+coding interview? And I'm going to try to do this in under 10 minutes. I'm going to answer this
+
+4
+00:00:14,600 --> 00:00:20,080
+really quickly. If a company is asking you to do a whiteboard interview, don't apply to that
+
+5
+00:00:20,080 --> 00:00:27,160
+company. Don't apply. I'm telling you, if a company asks you to do a whiteboard interview or a live
+
+6
+00:00:27,160 --> 00:00:33,140
+interview or they want you to type out all the stuff and everything it is a huge red flag it's
+
+7
+00:00:33,140 --> 00:00:40,520
+a huge red flag about the company uh and you're gonna say but but but but but but i don't care
+
+8
+00:00:40,520 --> 00:00:51,620
+if the fan companies make you do this they are lazy lazy companies uh uh that don't want to
+
+9
+00:00:51,620 --> 00:00:56,700
+properly evaluate you and they you know what they even come out they've come straight out and said
+
+10
+00:00:56,700 --> 00:01:01,140
+this. I wish I could find the citation. They've come right out and said, we don't care about the
+
+11
+00:01:01,140 --> 00:01:07,400
+people who don't want to do this. It actually is probably illegal, probably illegal and never been
+
+12
+00:01:07,400 --> 00:01:12,280
+tested in court because there are people who cannot perform live in an interview like that
+
+13
+00:01:12,280 --> 00:01:18,720
+because of any number of mental situations which are protected under law. And I've had a lot of
+
+14
+00:01:18,720 --> 00:01:22,980
+them. I've taken a lot of them through my system, through my mentoring program, people with Asperger's
+
+15
+00:01:22,980 --> 00:01:28,680
+or OCD or ADHD, uh, people who can't even get to the interviewing side. I mean, there's a million
+
+16
+00:01:28,680 --> 00:01:33,080
+reasons for this. Let me, let me tell you the companies that you should look for, uh, prefer
+
+17
+00:01:33,080 --> 00:01:42,020
+companies, uh, uh, that look at your work. And so one of these types of companies is, um, one that
+
+18
+00:01:42,020 --> 00:01:46,660
+I've actually had one of my young guys, he got a job coding and see is phenomenally awesome
+
+19
+00:01:46,660 --> 00:01:52,640
+programmer, done himself assembly and a bunch of other stuff. And he went to them on his own. He
+
+20
+00:01:52,640 --> 00:02:01,360
+cold called them and and he said uh you need to you know they they sat down he had a got to know
+
+21
+00:02:01,360 --> 00:02:10,240
+his personality and everything uh good companies will want to get to know you uh to get to know you
+
+22
+00:02:10,240 --> 00:02:17,540
+okay so and and then what they gave him an assignment one of several assignments they
+
+23
+00:02:17,540 --> 00:02:24,900
+have prepared and they said bring this back in a week and they said you can use anything you want
+
+24
+00:02:24,900 --> 00:02:30,900
+you can go to the internet you can get any possible resource so it was a true test of his skill and
+
+25
+00:02:30,900 --> 00:02:37,060
+ability to do it now they they it was a complete honor system thing you know they they said look
+
+26
+00:02:37,060 --> 00:02:42,900
+you you know if the guy if you wanted to go cut and paste that he could but but it it was a company
+
+27
+00:02:42,900 --> 00:02:49,860
+that was prepared to have you come back and to discuss why you coded it this way. Why was this
+
+28
+00:02:49,860 --> 00:03:00,180
+done this way? Why was this done this way? Why was this done this way? These are not an indicator
+
+29
+00:03:00,180 --> 00:03:10,180
+of success or efficiency or even skill. And they are. They're scientifically proven to not be that.
+
+30
+00:03:10,180 --> 00:03:15,860
+Okay. And if you don't believe me, go do your own research on this. But it doesn't matter. It
+
+31
+00:03:15,860 --> 00:03:20,020
+doesn't matter how scientific it is because they do it. And so now everybody thinks you have to do
+
+32
+00:03:20,020 --> 00:03:24,260
+it. There's actually a recruiting company out there. I don't remember the name of it right now.
+
+33
+00:03:24,260 --> 00:03:29,780
+I'm sorry. But there's a recruiting company that specifically does not allow any companies that do
+
+34
+00:03:29,780 --> 00:03:35,140
+whiteboard interviews to be in the mix so they can avoid them because they know how bad it is.
+
+35
+00:03:36,020 --> 00:03:39,780
+but if you want to work for one of these other companies and you think it's just it's not just
+
+36
+00:03:39,780 --> 00:03:47,060
+to write a passage it's it's probably illegal uh that's what they say not just a a necessary evil
+
+37
+00:03:47,060 --> 00:03:51,780
+uh or write a passage or any of that stuff it's none of that if a company starts trying
+
+38
+00:03:51,780 --> 00:04:00,100
+to sell you on that you know to run screaming okay you have money plus time to do free work
+
+39
+00:04:00,100 --> 00:04:05,860
+or it's just uh yeah sometimes they that oh yeah you should probably avoid that too sometimes people
+
+40
+00:04:05,860 --> 00:04:10,260
+have you do this was the skill that i want to be clear on here jenny i know you're having fun with
+
+41
+00:04:10,260 --> 00:04:15,940
+me uh the take-home interview questions are illegal no they're not no they're not not not
+
+42
+00:04:15,940 --> 00:04:19,620
+not if the work you're having you do is going to be contributed back to the code base i think
+
+43
+00:04:19,620 --> 00:04:24,100
+that's what you're reading it as and that's not what it is it's not free work it's not free work
+
+44
+00:04:24,100 --> 00:04:29,380
+because it's from a set of things in fact there's another company the company so last one i'll tell
+
+45
+00:04:29,380 --> 00:04:36,740
+you about uh uh so there's a company that the the the company that does i think hackathons is
+
+46
+00:04:36,740 --> 00:04:43,940
+probably a good thing really the question is is uh coding fast uh coding fast is not indicator
+
+47
+00:04:43,940 --> 00:04:50,420
+of uh producing value that's what i think i i do i you know and i think a lot of other companies
+
+48
+00:04:50,420 --> 00:04:56,260
+agree with that so but there's one company who does who did all the the insurance they saved the
+
+49
+00:04:56,260 --> 00:05:02,000
+insurance uh it stuff for in america and they actually have it's so cool they have a really
+
+50
+00:05:02,000 --> 00:05:05,880
+great culture i wish i could remember the name of it maybe somebody can help me find it i'm just
+
+51
+00:05:05,880 --> 00:05:12,500
+kind of off the cuff and they have um they have like five or six different possible questions
+
+52
+00:05:12,500 --> 00:05:17,240
+and you can study them in advance and then you can take them home and do that but what they're
+
+53
+00:05:17,240 --> 00:05:22,660
+looking for is they're looking for how you talk about your solution after you do your solution
+
+54
+00:05:22,660 --> 00:05:25,360
+so that you can talk about it
+
+55
+00:05:25,360 --> 00:05:27,700
+and see how it's going on and stuff.
+
+56
+00:05:27,700 --> 00:05:29,680
+Working mom and dad's kids,
+
+57
+00:05:29,680 --> 00:05:31,280
+now you're competing against unattached young people
+
+58
+00:05:31,280 --> 00:05:32,000
+with no responsibilities.
+
+59
+00:05:32,000 --> 00:05:32,820
+Yeah.
+
+60
+00:05:32,820 --> 00:05:34,480
+No, it's fine.
+
+61
+00:05:34,480 --> 00:05:36,380
+I think it's totally fine.
+
+62
+00:05:36,380 --> 00:05:38,900
+How is that different than competing against people
+
+63
+00:05:38,900 --> 00:05:39,940
+who have to finish within two hours?
+
+64
+00:05:39,940 --> 00:05:41,220
+We're not going to fight about this.
+
+65
+00:05:41,220 --> 00:05:42,980
+Don't do it.
+
+66
+00:05:42,980 --> 00:05:45,780
+Just say no to people that do whiteboard interviews
+
+67
+00:05:45,780 --> 00:05:47,660
+and let them.
+
+68
+00:05:47,660 --> 00:05:50,200
+There's tons of other people who are hungry to hire you.
+
+69
+00:05:50,960 --> 00:05:52,820
+I got a job, a programming engineering job
+
+70
+00:05:52,820 --> 00:05:54,320
+on an hour and a half interview
+
+71
+00:05:54,320 --> 00:05:55,920
+with the IBM interviewers in Dallas.
+
+72
+00:05:55,920 --> 00:05:58,860
+And all they knew was what they had heard me talk
+
+73
+00:05:58,860 --> 00:06:01,700
+about what I had done for Nike before that.
+
+74
+00:06:01,700 --> 00:06:03,360
+And I was able to discuss what we did
+
+75
+00:06:03,360 --> 00:06:04,760
+in the software I did and how I did it.
+
+76
+00:06:04,760 --> 00:06:06,200
+No job interview questions.
+
+77
+00:06:06,200 --> 00:06:08,580
+So, and I made plenty of good money.
+
+78
+00:06:08,580 --> 00:06:11,120
+You might not be getting a job with Google or Facebook,
+
+79
+00:06:11,120 --> 00:06:12,120
+but you don't care.
+
+80
+00:06:12,120 --> 00:06:13,980
+There's probably tons of other companies
+
+81
+00:06:13,980 --> 00:06:15,400
+that will even pay you more money
+
+82
+00:06:15,400 --> 00:06:17,540
+that know that whatever interview questions
+
+83
+00:06:17,540 --> 00:06:19,200
+and this kind of stuff is a bad idea.
+
+84
+00:06:19,200 --> 00:06:20,300
+So just say no.
+

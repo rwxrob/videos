@@ -1,0 +1,800 @@
+1
+00:00:00,000 --> 00:00:10,300
+All right, it's another video, a lot of little ones here, but so we talked about how to combat
+
+2
+00:00:10,300 --> 00:00:16,440
+imposter syndrome on different times, and this is the general topic of learning how to learn,
+
+3
+00:00:16,440 --> 00:00:22,980
+and know you can. And the single greatest way to combat imposter syndrome, which I don't like the
+
+4
+00:00:22,980 --> 00:00:28,800
+term I talked about before, imposter syndrome implies that you're trying to pretend that you're
+
+5
+00:00:28,800 --> 00:00:34,080
+something that you're not, when in fact, you know, that would be more like a liar. You know,
+
+6
+00:00:34,080 --> 00:00:38,680
+you lied that you didn't know it up front. Imposter syndrome is usually referring to
+
+7
+00:00:38,680 --> 00:00:43,780
+you're being paid to do a thing or whatever, and you don't feel like you know everything
+
+8
+00:00:43,780 --> 00:00:48,960
+necessary to do that job. Well, one of the things that learning how to learn properly does for you
+
+9
+00:00:48,960 --> 00:00:53,840
+is it helps you with that confidence because you know if you're going into a situation,
+
+10
+00:00:53,840 --> 00:00:59,900
+you know how to learn it so and so the reason you need to learn how to learn first and regularly do
+
+11
+00:00:59,900 --> 00:01:03,700
+it is for two reasons two questions that were asked here is so that you can be more confident
+
+12
+00:01:03,700 --> 00:01:07,080
+in your ability to learn and know what you don't know so you're more confident in the interview
+
+13
+00:01:07,080 --> 00:01:13,640
+process and so that you have created ways that you can demonstrate your ability to learn to learn
+
+14
+00:01:13,640 --> 00:01:19,340
+to somebody who's going to have to trust you and pay you so employment is about trust you want to
+
+15
+00:01:19,340 --> 00:01:23,900
+get a job, get someone to trust you to pay you. That's it. Whatever that is. Everybody's different.
+
+16
+00:01:23,900 --> 00:01:28,680
+They all hire based on different ideas about what that trust is, but ultimately getting paid is
+
+17
+00:01:28,680 --> 00:01:34,180
+creating trust. Well, if you're getting hired for a job that's an infrastructure job or a cloud
+
+18
+00:01:34,180 --> 00:01:39,060
+native job, and God knows that, they're hiring you based on your ability to learn and adapt and
+
+19
+00:01:39,060 --> 00:01:42,600
+move quickly with the new technology. So they're going to want to see you do that.
+
+20
+00:01:43,140 --> 00:01:53,720
+So this video is just about one thing, the benefit of learning to learn and having something
+
+21
+00:01:53,720 --> 00:01:58,240
+of a personal method for doing this and being able to kind of follow it consistently.
+
+22
+00:01:58,240 --> 00:01:59,360
+And I'm going to start with a story.
+
+23
+00:01:59,360 --> 00:02:08,420
+So yesterday, I was packaging up some things to put out there for some deliverables.
+
+24
+00:02:08,420 --> 00:02:09,560
+I've been asked to do my new job.
+
+25
+00:02:10,840 --> 00:02:14,820
+And at a moment, it was late at night, and during the middle of the time, I was sitting
+
+26
+00:02:14,820 --> 00:02:18,700
+there on my bed, you know, Indian style, you know, with my legs crossed and writing code
+
+27
+00:02:18,700 --> 00:02:21,120
+on my laptop, and, you know, blending it all together.
+
+28
+00:02:21,120 --> 00:02:29,780
+And I had my links searching set up and everything, and there was a pretty complicated thing
+
+29
+00:02:29,780 --> 00:02:31,700
+that I had to learn very quickly.
+
+30
+00:02:31,700 --> 00:02:42,320
+I had to learn specifically it was role-based access credentials in Kubernetes in order to
+
+31
+00:02:42,320 --> 00:02:46,740
+authorize access. So it's a complicated thing, super complicated thing. I mean, it was when I
+
+32
+00:02:46,740 --> 00:02:51,400
+went into it, I was like, really, I have to set this up? And I had to do a ton of reading and
+
+33
+00:02:51,400 --> 00:02:57,680
+research. And within 40 minutes, I had it all. I had it all because I was able to search really
+
+34
+00:02:57,680 --> 00:03:02,720
+quickly and research it. I was using links-based browsing. I didn't even open a graphic browser for
+
+35
+00:03:02,720 --> 00:03:07,260
+the entire thing. I just did all text-based instantaneous searches. I was like, that's not
+
+36
+00:03:07,260 --> 00:03:10,500
+good enough. Okay, off to this. And I had it open in a window and I was cutting and pasting it back
+
+37
+00:03:10,500 --> 00:03:15,440
+and forth. I wasn't copying and pasting the stuff. I was reading the different angles on it. I was
+
+38
+00:03:15,440 --> 00:03:19,880
+putting up Stack Exchange stuff. And you've seen me do this on the stream. But my ability to research
+
+39
+00:03:19,880 --> 00:03:24,440
+and to learn the thing that needed to be done for that was demonstrated immediately to me. And I was
+
+40
+00:03:24,440 --> 00:03:30,740
+able to do it. And in 30 or 40 minutes, I was able to get that blocker out of the way. And then
+
+41
+00:03:30,740 --> 00:03:35,380
+when I ultimately had the test pass, I was just in hallelujah mode, because I thought that was
+
+42
+00:03:35,380 --> 00:03:41,620
+going to take me a much longer time to do that. So why do I tell you that story? That story,
+
+43
+00:03:41,620 --> 00:03:47,460
+it's not just a brag, but I want to say because at that moment, I was reminded, I remember pausing
+
+44
+00:03:47,460 --> 00:03:53,440
+when I kind of went to take a break, thinking to myself, I had just proven to myself that I can
+
+45
+00:03:53,440 --> 00:03:59,460
+learn anything possible as fast as possible within an hour or two. And then that dovetailed
+
+46
+00:03:59,460 --> 00:04:03,420
+into some thinking and reminding her about, man, I would be a good hacker. I was like, you know,
+
+47
+00:04:03,420 --> 00:04:08,160
+if I was going to do hacking, I would be researching and testing and experimenting
+
+48
+00:04:08,160 --> 00:04:13,860
+and writing about it as I did it, you know, RWX. And then I would end up being able to hack
+
+49
+00:04:13,860 --> 00:04:17,100
+something and have the report and everything. So I was thinking, man, you know, all the same
+
+50
+00:04:17,100 --> 00:04:26,220
+still applies to hacking as well. And so that experience helped me know that I could do that
+
+51
+00:04:26,220 --> 00:04:33,880
+again. And I was reminded that because I had had that experience, that I knew that I could do it
+
+52
+00:04:33,880 --> 00:04:38,020
+again. And I knew that I could do it again. And the more you have these experiences as an individual,
+
+53
+00:04:38,020 --> 00:04:45,280
+the more individual sort of, you know, consumable moments of learning where you're like, wow,
+
+54
+00:04:45,280 --> 00:04:49,640
+I just learned that quickly. Or other times where you're like, I'll tell you what, when I was
+
+55
+00:04:49,640 --> 00:04:54,840
+starting, uh, there was just so much to learn. I think, I think the danger, and this is probably
+
+56
+00:04:54,840 --> 00:04:59,120
+a different video. The danger when there's so much to learn is that you're actually learning a ton,
+
+57
+00:04:59,120 --> 00:05:04,000
+but you're not getting the hit to your confidence as you go, because you're not compartmentalizing
+
+58
+00:05:04,000 --> 00:05:07,920
+the learning and saying, look, I did this. I learned this. Look, I learned this. Look,
+
+59
+00:05:07,920 --> 00:05:13,360
+I learned this. All you see is all the stuff you haven't learned. So, so if you can compartmentalize
+
+60
+00:05:13,360 --> 00:05:18,140
+that. And, and, and if it was going to make draw a distinction between last night and when it
+
+61
+00:05:18,140 --> 00:05:23,100
+happened and, you know, three weeks ago when I was thrown into this stuff, uh, and some of the
+
+62
+00:05:23,100 --> 00:05:27,220
+streams, I was like, I don't know, man, this is like insane and crazy. And I think I was, you know,
+
+63
+00:05:27,220 --> 00:05:32,420
+feeling overwhelmed. Uh, and, and it was actually, it was a code book. That's exactly what I was
+
+64
+00:05:32,420 --> 00:05:40,340
+doing. I had, I had compartmentalized, uh, this particular thing into a code book separate. And,
+
+65
+00:05:40,340 --> 00:05:45,120
+you know, I'm calling them labs these days, but I put it into a little lab and I said,
+
+66
+00:05:45,120 --> 00:05:50,560
+okay, this lab is just focused on this one thing. And so I did a little lab. I read about it. I
+
+67
+00:05:50,560 --> 00:05:55,240
+researched it. I wrote in my logs. Every time I made a quick discovery, I'd rewrite my understanding
+
+68
+00:05:55,240 --> 00:06:00,340
+of it in my own little log. And then I would experiment. I would experiment with my log and
+
+69
+00:06:00,340 --> 00:06:04,900
+I would change it up. And I, sometimes you can read all the documents I found. I found out by,
+
+70
+00:06:04,900 --> 00:06:11,560
+by the way, I found out about kubectl explain today, which is another video. If you're into
+
+71
+00:06:11,560 --> 00:06:17,220
+cloud native, stop right now and make sure the number one command you understand is kubectl
+
+72
+00:06:17,220 --> 00:06:25,560
+explain, because it's basically man for Kubernetes. And I didn't know that it existed until today. I
+
+73
+00:06:25,560 --> 00:06:32,860
+mean, I knew, but I didn't know how good it was. So anyway, so that little code book thing got me
+
+74
+00:06:32,860 --> 00:06:38,720
+into the next phase which was okay i can do that now i'm good to go and so when i had my interview
+
+75
+00:06:38,720 --> 00:06:44,140
+today um you know it's a really great interview actually i my interview i had today was a was a
+
+76
+00:06:44,140 --> 00:06:48,840
+milestones interview to see where i'm going and and and i mean it was a little it was it's a little
+
+77
+00:06:48,840 --> 00:06:53,340
+rough to admit and i did openly about you know the rabbit holes i got and pulled into you know
+
+78
+00:06:53,340 --> 00:06:58,740
+coding the go client which is not required for the deliverable uh you know uh playing around a
+
+79
+00:06:58,740 --> 00:07:02,920
+little bit with Terraform and seeing how that relates, GCP. They're not related to my immediate
+
+80
+00:07:02,920 --> 00:07:08,340
+deliverables, but so I was able to be public about those rabbit holes that I got sucked into that
+
+81
+00:07:08,340 --> 00:07:14,480
+drawn away from the immediate thing. And plus my desire to do everything in my own local lab
+
+82
+00:07:14,480 --> 00:07:23,320
+so that I didn't blow up their infrastructure. And so, but the process of learning how to learn
+
+83
+00:07:23,320 --> 00:07:29,980
+rapidly increased my confidence and it helped me to speak more confidently during that interview
+
+84
+00:07:29,980 --> 00:07:34,200
+as I think it would if you were interviewing for the first time. If you're interviewing for the
+
+85
+00:07:34,200 --> 00:07:37,700
+first time, I think those little learning opportunities are going to help you have that
+
+86
+00:07:37,700 --> 00:07:44,340
+confidence. The question still remains, how do you prove, how do you build trust with your employer,
+
+87
+00:07:44,340 --> 00:07:50,300
+your current employer, or your potential employer? And I'm going to say that the answer to that is
+
+88
+00:07:50,300 --> 00:08:00,140
+deliverables. You have to produce something they can evaluate. I think, you know, fulfilling a
+
+89
+00:08:00,140 --> 00:08:06,040
+certain requirement by a certain date is a form of that. But I think more importantly,
+
+90
+00:08:06,040 --> 00:08:12,840
+try, I don't know how, this is different for everybody. In my particular case, it meant
+
+91
+00:08:12,840 --> 00:08:19,920
+creating a single shell script that did all of this work and included the test in it and set
+
+92
+00:08:19,920 --> 00:08:25,680
+up kind and pulled up, set up the cluster, did it all, right? Was the script overkill for this
+
+93
+00:08:25,680 --> 00:08:32,060
+particular task? Probably, but I wanted to demonstrate in the script, and I don't know
+
+94
+00:08:32,060 --> 00:08:35,960
+if it counted with them or for as much, but it doesn't have to do. Sometimes it's not always
+
+95
+00:08:35,960 --> 00:08:40,780
+about demonstrating the skill to the person who's immediately trying to hire you. Sometimes it's
+
+96
+00:08:40,780 --> 00:08:44,220
+about demonstrating your skill to the people you're going to work with. And I don't know if
+
+97
+00:08:44,220 --> 00:08:48,780
+that's the case, but I at least have an artifact now that someone could go look at and say, wow,
+
+98
+00:08:48,880 --> 00:08:52,800
+didn't know that's how you set up bash code completion. That's cool. Oh, you did that. I
+
+99
+00:08:52,800 --> 00:08:58,880
+didn't know that you needed RBAC. Oh, I was stuck on RBAC for my kind registry. Oh, that's how you
+
+100
+00:08:58,880 --> 00:09:02,640
+set up a local registry. It's all encapsulated in this little script, which I'll be putting out
+
+101
+00:09:02,640 --> 00:09:09,840
+there for the world to see as well. But my point being that sometimes proving that you know how to
+
+102
+00:09:09,840 --> 00:09:15,200
+learn quickly is not just to the person interviewing you, but it's to other people on your team
+
+103
+00:09:15,200 --> 00:09:20,560
+because of meritocracy so you know and i i don't know i i don't know if i want to go hey go look
+
+104
+00:09:20,560 --> 00:09:24,480
+how cool i was go look at my thing but at least i have something out there that they can look at so
+
+105
+00:09:24,480 --> 00:09:32,480
+the answer to that is deliverables and artifacts you have to show the them people they whoever
+
+106
+00:09:32,480 --> 00:09:38,560
+that you can learn and the only way to really prove that is to put something out there that
+
+107
+00:09:38,560 --> 00:09:49,100
+demonstrates that you've learned something. And this reminds me of a case of somebody that I
+
+108
+00:09:49,100 --> 00:09:54,840
+mentored for a long time. He's at Columbia now. A brilliant, brilliant person who really struggled
+
+109
+00:09:54,840 --> 00:09:59,740
+because he had nothing to show for his learning when it came time to do university applications.
+
+110
+00:09:59,740 --> 00:10:05,760
+And he'd been here for four or five years. Absolutely brilliant. And it was a struggle.
+
+111
+00:10:06,140 --> 00:10:06,920
+It was a real struggle.
+
+112
+00:10:06,920 --> 00:10:10,120
+He was the kind of person that's so brilliant
+
+113
+00:10:10,120 --> 00:10:11,900
+they can't be bothered to write anything down.
+
+114
+00:10:11,900 --> 00:10:14,140
+They just write code.
+
+115
+00:10:14,140 --> 00:10:17,240
+Amazing machine learning algorithms.
+
+116
+00:10:17,240 --> 00:10:21,560
+The math brain on this guy was just like over 9,000.
+
+117
+00:10:21,560 --> 00:10:23,460
+And he's still to this day,
+
+118
+00:10:23,460 --> 00:10:25,640
+he's one of the people that I look up the most.
+
+119
+00:10:25,640 --> 00:10:27,460
+I mean, just being able to keep up with the conversation
+
+120
+00:10:27,460 --> 00:10:29,900
+with him was just a constant struggle.
+
+121
+00:10:29,900 --> 00:10:32,200
+And he didn't want to do what he didn't want to do.
+
+122
+00:10:32,200 --> 00:10:34,140
+You know, he just didn't do it.
+
+123
+00:10:34,740 --> 00:10:47,140
+And I remember when it came time to demonstrate learning ability in the form of college applications that he largely failed at that because he had nothing to show for it.
+
+124
+00:10:47,140 --> 00:10:54,300
+And, you know, about a year before the college application thing started to come up, I started harping on him.
+
+125
+00:10:54,300 --> 00:10:56,160
+I'm like, you know, this is really amazing.
+
+126
+00:10:56,160 --> 00:10:57,060
+This is really amazing.
+
+127
+00:10:57,060 --> 00:10:57,600
+Really amazing.
+
+128
+00:10:57,600 --> 00:10:58,680
+He just wanted to do show and tell.
+
+129
+00:10:58,680 --> 00:10:59,160
+That was it.
+
+130
+00:10:59,160 --> 00:11:01,120
+He would do show and tell, show and tell, show and tell.
+
+131
+00:11:01,400 --> 00:11:09,680
+And if I had sat there and written it all down and made him a blog about what he was doing and everything, it might have got him better possibilities.
+
+132
+00:11:09,680 --> 00:11:17,220
+But it was real crunch time when he came to apply because he had been doing all of these really amazing things with me at Skillstack, but he had nothing to show for it.
+
+133
+00:11:17,220 --> 00:11:23,480
+And it does not matter how many times I would say, you need to start capturing these things.
+
+134
+00:11:23,480 --> 00:11:34,740
+And so the reason I tell you this story is because in his case, being able to demonstrate that he knew how to learn quickly, because he knew he had to learn.
+
+135
+00:11:34,740 --> 00:11:36,420
+His confidence was sky high.
+
+136
+00:11:36,420 --> 00:11:37,580
+His confidence was too high.
+
+137
+00:11:37,580 --> 00:11:39,740
+He knew he could learn anything, any time.
+
+138
+00:11:39,740 --> 00:11:42,140
+He didn't need to prove it to anybody else, at least that's what he thought.
+
+139
+00:11:42,140 --> 00:11:45,980
+He didn't need to demonstrate to anybody else that he knew how to learn.
+
+140
+00:11:45,980 --> 00:11:47,300
+But in fact, he did.
+
+141
+00:11:47,300 --> 00:11:52,240
+And when it came time to demonstrate that he knew how to learn quickly, he couldn't do it because he had no artifacts to prove it.
+
+142
+00:11:52,960 --> 00:11:57,460
+And the reason I'm telling you this story specifically, not just to motivate you to do that,
+
+143
+00:11:57,460 --> 00:12:04,680
+but is to help you identify a way to demonstrate your learning, even if it doesn't take the form
+
+144
+00:12:04,680 --> 00:12:12,180
+of a script or program or something like that. Most of the time, this is the W in RWX, okay?
+
+145
+00:12:12,180 --> 00:12:18,920
+If you're following the RWX method, so you're researching, you're writing about your research
+
+146
+00:12:18,920 --> 00:12:22,600
+as you're doing it, your conclusions, the things you're doing, not a lot, but you're taking notes,
+
+147
+00:12:22,860 --> 00:12:27,240
+like, you know, an 18th century scientist or something. And then you're experimenting and
+
+148
+00:12:27,240 --> 00:12:31,240
+exploring, you know, and executing on the stuff you've been learning. You can do all that. So this
+
+149
+00:12:31,240 --> 00:12:35,900
+person was reading a lot and they were experimenting and exploring a lot, but they didn't write
+
+150
+00:12:35,900 --> 00:12:42,840
+anything ever. They didn't write anything. There was no proof. In fact, telling him to write was
+
+151
+00:12:42,840 --> 00:12:46,620
+like, he would like groan and go the other way and go, I don't want to do it. It's boring. I don't
+
+152
+00:12:46,620 --> 00:12:54,520
+want to. But the downside of that is that he never ever produced any ongoing artifacts. And so if
+
+153
+00:12:54,520 --> 00:12:58,700
+you try to ask him later, well, you know, it'd really be great. You remember that project you
+
+154
+00:12:58,700 --> 00:13:01,780
+did a year ago where you did blah, blah, blah. He's like, yeah, that was awesome. Yeah. Could
+
+155
+00:13:01,780 --> 00:13:05,400
+you write down something about it? I don't remember any of it. And so he had nothing to
+
+156
+00:13:05,400 --> 00:13:11,680
+show for his learning. He had no active log of his learning. He had no learning log. So you might
+
+157
+00:13:11,680 --> 00:13:16,460
+groan when I tell you to just take down little notes about the things you learned today or the
+
+158
+00:13:16,460 --> 00:13:19,800
+today I learned this, or this is the thing I did. Here's a link to this little work I did.
+
+159
+00:13:19,800 --> 00:13:26,820
+But I'm telling you, as it goes, but I'm telling you, if you don't do that, you will be in a
+
+160
+00:13:26,820 --> 00:13:34,480
+position where you will know that you can learn, but you can't prove it. And so my answer to that
+
+161
+00:13:34,480 --> 00:13:41,940
+is do the W in RWX. Take a moment, no matter how fleeting you think it is, to write about your
+
+162
+00:13:41,940 --> 00:13:47,660
+learning as you're doing it, to log it, to log your learning really quickly. And, and you might
+
+163
+00:13:47,660 --> 00:13:52,140
+even find that you find other ideas because you've had to congeal an idea into, into words a little
+
+164
+00:13:52,140 --> 00:13:56,280
+bit. And when you do that, you may actually find another angle on it. But most importantly, in
+
+165
+00:13:56,280 --> 00:14:02,060
+terms of this question, you'll have proof that you have been learning and the insights you've had
+
+166
+00:14:02,060 --> 00:14:07,060
+and all of that. So when it comes time, create a knowledge node. Yeah. When it comes time for you
+
+167
+00:14:07,060 --> 00:14:12,660
+to apply for that university or to talk about it in your job or something like that,
+
+168
+00:14:12,660 --> 00:14:18,940
+or to justify your raise or whatever, you've got a lot of data that you can sift through
+
+169
+00:14:18,940 --> 00:14:24,720
+and congeal that out and say, well, here's some specifics of what I did, and here's a write-up
+
+170
+00:14:24,720 --> 00:14:29,820
+of how I did it. And by the way, here's a couple blogs. So if you're doing like logging and
+
+171
+00:14:29,820 --> 00:14:36,080
+Zettelkasten, if you're doing those two together, you probably will have a more publishable
+
+172
+00:14:36,080 --> 00:14:41,680
+artifact out of that as well, which will probably be a polished blog post, maybe a paper if you're
+
+173
+00:14:41,680 --> 00:14:49,100
+an academic type. It'll be a library like Pagan, like I did. You'll have more published artifacts
+
+174
+00:14:49,100 --> 00:14:53,680
+that can speak for themselves about your ability to learn and do research. And if somebody really
+
+175
+00:14:53,680 --> 00:14:57,160
+wants to get into the nitty gritty of how you came to that conclusion, you've got a log you can
+
+176
+00:14:57,160 --> 00:15:04,040
+send them to. So that's my answer for that. Any other things? I thought of blogging on LinkedIn
+
+177
+00:15:04,040 --> 00:15:05,140
+about my Learn to Code path.
+
+178
+00:15:05,140 --> 00:15:05,880
+I hate LinkedIn.
+
+179
+00:15:05,880 --> 00:15:06,740
+I would never use LinkedIn.
+
+180
+00:15:06,740 --> 00:15:07,760
+I got off of it.
+
+181
+00:15:07,760 --> 00:15:09,980
+Elsewhere, LinkedIn on LinkedIn.
+
+182
+00:15:09,980 --> 00:15:10,820
+Absolutely not.
+
+183
+00:15:10,820 --> 00:15:15,200
+So the question about whether you should blog on LinkedIn
+
+184
+00:15:15,200 --> 00:15:15,980
+is a separate question,
+
+185
+00:15:15,980 --> 00:15:20,060
+but I would put all of your learning artifacts on GitHub.
+
+186
+00:15:20,060 --> 00:15:23,720
+That's my current recommendation
+
+187
+00:15:23,720 --> 00:15:27,200
+because GitHub is far more valuable to you.
+
+188
+00:15:27,200 --> 00:15:28,740
+If people discover you on GitHub,
+
+189
+00:15:28,740 --> 00:15:30,240
+you're more likely to get a job
+
+190
+00:15:30,240 --> 00:15:31,700
+than if they discover you on LinkedIn.
+
+191
+00:15:31,700 --> 00:15:33,400
+Just true fact.
+
+192
+00:15:34,040 --> 00:15:43,480
+and a knowledge node. Yeah, a knowledge node is just a way to capture information
+
+193
+00:15:43,480 --> 00:15:50,840
+and post it to Netlify. Yeah, keep a running log. I like to call it a log instead of a blog.
+
+194
+00:15:50,840 --> 00:15:56,520
+People hear blog and they think it's more of a big deal. Whatever you do, make sure you own
+
+195
+00:15:56,520 --> 00:16:01,320
+what you do. And that's not the case if you put it on Medium. If you put it on Medium,
+
+196
+00:16:01,320 --> 00:16:05,800
+you can't get it out. You put it on LinkedIn, you can't get it out. There are a lot of blogging
+
+197
+00:16:05,800 --> 00:16:09,080
+services that own you and can't keep you hostage, and I would never do that. That's why I suggest
+
+198
+00:16:09,080 --> 00:16:14,480
+get up for that. So that's the place to write down about your projects, sometimes actual code.
+
+199
+00:16:14,480 --> 00:16:21,180
+Sometimes it's just writing about what you learned, a paper or something like that.
+
+200
+00:16:21,180 --> 00:16:22,700
+All right, I'm going to end that video.
+

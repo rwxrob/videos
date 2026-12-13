@@ -1,0 +1,2044 @@
+1
+00:00:00,000 --> 00:00:07,960
+Okay people, I've had a number of people ask me how to do tmux and whether to use it and what it's
+
+2
+00:00:07,960 --> 00:00:14,440
+about and actually some people like me have struggled with the defaults. Don't feel bad,
+
+3
+00:00:14,440 --> 00:00:20,280
+a lot of people do, particularly people who have come to it from another terminal multiplexer
+
+4
+00:00:20,280 --> 00:00:26,740
+called screen. So I want to first start, I want to talk about screen, I want to talk about the
+
+5
+00:00:26,740 --> 00:00:32,540
+very first multiplexer, what a multiplexer is, what screen is, what Tmux is, and why you should
+
+6
+00:00:32,540 --> 00:00:39,520
+care, and how you should use it. Hopefully this will go pretty quickly. If I go too fast for you,
+
+7
+00:00:39,520 --> 00:00:45,000
+you can always redo it, or you can come get on our stream, rwxrob.live. We'll take you to our
+
+8
+00:00:45,000 --> 00:00:50,300
+YouTube, and then you can go to our Twitch if you have a question, and our communities will be happy
+
+9
+00:00:50,300 --> 00:00:57,220
+to help you. So let's start out with talking about what it is. So I'm going to pull up a terminal.
+
+10
+00:00:57,220 --> 00:01:01,900
+That's a pretty busy terminal. We've been doing a lot of stuff here, so I'll get that out of the way.
+
+11
+00:01:01,900 --> 00:01:09,840
+And I'm going to minimize these windows for now. I'll bring them back, don't you worry.
+
+12
+00:01:09,840 --> 00:01:16,640
+So we have a terminal here, and I'm going, you can probably see it, but I'm going to go ahead
+
+13
+00:01:16,640 --> 00:01:20,580
+and bump up the font just a little bit more, as you can see.
+
+14
+00:01:20,580 --> 00:01:26,820
+So this is a standard terminal, it's a standard bash terminal, running bash 4 right now, if
+
+15
+00:01:26,820 --> 00:01:31,080
+you have 5 or whatever, what we're about to do will work with any shell.
+
+16
+00:01:31,080 --> 00:01:35,080
+So first of all I want to introduce you to something called screen.
+
+17
+00:01:35,080 --> 00:01:38,960
+So from a terminal you type, and we're not going to cover terminals today, so we're just
+
+18
+00:01:38,960 --> 00:01:40,720
+going to type screen.
+
+19
+00:01:40,720 --> 00:01:47,120
+So the screen program comes by default on all Unix's by default, and Unix's anything
+
+20
+00:01:47,120 --> 00:01:52,240
+older than 10-15 years, but it's been since kind of removed because it's sort of optional
+
+21
+00:01:52,240 --> 00:01:56,120
+and generally speaking, people will use Tmux instead.
+
+22
+00:01:56,120 --> 00:01:58,740
+Why does screen matter, isn't this video about Tmux?
+
+23
+00:01:58,740 --> 00:02:01,640
+Well it's kind of about both, and this is why.
+
+24
+00:02:01,640 --> 00:02:08,660
+So if you ever want to get the benefits of screen, which I'll go into right now, you
+
+25
+00:02:08,660 --> 00:02:18,580
+want to always configure screen. Let me get it installed. There we go.
+
+26
+00:02:18,580 --> 00:02:27,060
+Big old long password, sorry for that. We're going to install screen.
+
+27
+00:02:27,060 --> 00:02:35,780
+However, screen usually comes on most systems and the reason I'm going to tell you about screen is
+
+28
+00:02:35,780 --> 00:02:41,780
+because you should learn screen at the same time that you learn tmux because if your priority is
+
+29
+00:02:41,780 --> 00:02:47,780
+working uh productively on a terminal on any computer in the world including you know ancient
+
+30
+00:02:47,780 --> 00:02:56,260
+sco systems aix solaris all of that then you really need to learn the world's oldest multiplexer
+
+31
+00:02:56,260 --> 00:03:04,100
+so what does multiplexer mean plex means screen right uh or and or you know something to look
+
+32
+00:03:04,100 --> 00:03:11,320
+look through you can think of like cineplex right multiple cinema screens so a multiplexer is a way
+
+33
+00:03:11,320 --> 00:03:16,960
+to deal with multiple screens screen was was the first multiplexer and it was created to deal with
+
+34
+00:03:16,960 --> 00:03:22,860
+the situation where you have one you know green cathode ray monitor and you can't do anything else
+
+35
+00:03:22,860 --> 00:03:27,700
+on it you only have that one terminal and god help you if you need to do anything else because
+
+36
+00:03:27,700 --> 00:03:34,220
+you only have one terminal period um and so i would so you know like right now if i only have
+
+37
+00:03:34,220 --> 00:03:38,320
+one terminal i can't really do anything else actually in order for me to properly test this
+
+38
+00:03:38,320 --> 00:03:43,840
+i need to fire up a different terminal so i'm going to do that properly so this is this is a
+
+39
+00:03:43,840 --> 00:03:48,560
+better simulation it's a little small but this is a better simulation of what you might experience
+
+40
+00:03:48,560 --> 00:03:55,920
+in 1978 let's say or you know even all the way through the 90s and early 2000s before tmux was
+
+41
+00:03:55,920 --> 00:04:02,640
+invented. I'm trying to make my font sizes increase and I can't remember how to do it.
+
+42
+00:04:02,640 --> 00:04:07,520
+Oh, there it is. Yeah, so it's just, this is a lacrity. In case you haven't know, this was
+
+43
+00:04:07,520 --> 00:04:17,920
+written in Rust. So I'm going to actually leave it at 80 by 80 on purpose because, or relatively
+
+44
+00:04:17,920 --> 00:04:22,720
+close to that, just to kind of give you the simulation of what it's like to just pretend
+
+45
+00:04:22,720 --> 00:04:27,840
+you have a terminal only. This big old long prompt is not anything you would ever have at that time,
+
+46
+00:04:27,840 --> 00:04:33,040
+but that's fine. In fact, I normally prefer a smaller prompt, but for the streaming, I have a
+
+47
+00:04:33,040 --> 00:04:38,720
+kind of fun big long one. All right, we're clearly going to be interrupted a little bit by
+
+48
+00:04:38,720 --> 00:04:48,960
+home noises here. I hope that's okay. Okay, so next let's simulate the problem. So I'm doing LS,
+
+49
+00:04:48,960 --> 00:04:56,000
+maybe i'm running top my version of top you might know this is more your version of top user
+
+50
+00:04:56,000 --> 00:05:01,200
+as a user bin top so you're running top and you know this is old school top you can see
+
+51
+00:05:01,200 --> 00:05:07,360
+like something's really pegging my cpu it's probably obs um you know like oh that's really
+
+52
+00:05:07,360 --> 00:05:12,720
+great but how do i do something else while top is running you know so in this particular environment
+
+53
+00:05:12,720 --> 00:05:18,560
+you have to close something down and then you have to restart something else uh if i want to do ls or
+
+54
+00:05:18,560 --> 00:05:26,480
+Or if I want to do, I don't know, ps-ef, and then I want to grep the number for the PID to see what's causing all the hassle.
+
+55
+00:05:26,480 --> 00:05:29,200
+So I do, you know, grep 539 so I can find it.
+
+56
+00:05:29,200 --> 00:05:31,140
+So that's a pretty standard thing.
+
+57
+00:05:31,140 --> 00:05:33,560
+Okay, well, it might have changed in the meantime, right?
+
+58
+00:05:33,560 --> 00:05:38,640
+So maybe I want to leave it running and I want to be able to switch back and forth between the two really quickly.
+
+59
+00:05:38,640 --> 00:05:42,920
+Well, I can't, unless you're a really fast typist, you know, you can't really do that.
+
+60
+00:05:42,980 --> 00:05:48,980
+would be really great if I had two windows or two sort of half windows even if you could do that.
+
+61
+00:05:48,980 --> 00:05:54,820
+And that's really the difference between screen and tmux. So screen was the first thing invented
+
+62
+00:05:54,820 --> 00:06:00,980
+to create multiple windows and by typing screen you're able to start it starts up and then you
+
+63
+00:06:00,980 --> 00:06:06,980
+have to push enter or something and it'll come up and it'll give you um it'll give you your prompt.
+
+64
+00:06:06,980 --> 00:06:11,620
+Now it also threw out my colors and everything that's interesting I wasn't expecting that to
+
+65
+00:06:11,620 --> 00:06:16,100
+happen. So that means that when you're running under screen, since it is so old, it doesn't have
+
+66
+00:06:16,100 --> 00:06:20,820
+support for color, 256 colors, and all the other things that you might normally have support for.
+
+67
+00:06:20,820 --> 00:06:27,460
+So here we are, and I have my terminal. At least I have a window. Well, why does this thing? So now
+
+68
+00:06:27,460 --> 00:06:32,660
+I can run top. Well, that's really crazy. Why does that top work, right? The other one doesn't.
+
+69
+00:06:32,660 --> 00:06:36,740
+I don't know. That's kind of a fun thing. I'll have to figure that out. So user bin top,
+
+70
+00:06:37,860 --> 00:06:42,580
+and when we run userbin top we have this but now while this is running I can actually do
+
+71
+00:06:42,580 --> 00:07:03,620
+CTRL+A and then type C, pardon me, I don't know if it's safe to talk again, I'll go ahead,
+
+72
+00:07:03,620 --> 00:07:09,280
+I'm gonna have to clip the video they don't know when I'm here if I'm torturing them I need a better
+
+73
+00:07:09,280 --> 00:07:19,380
+studio alright so when I do this I get no other window there's no other window so that was me
+
+74
+00:07:19,380 --> 00:07:26,680
+doing ctrl a a but if I do ctrl a c it creates a new window and I can see all my windows with
+
+75
+00:07:26,680 --> 00:07:33,480
+ctrl a w and so down below it says you have there's a windows zero there's a zero and a one
+
+76
+00:07:33,480 --> 00:07:41,440
+and i can switch between the windows by doing ctrl a zero ctrl a one you can name them and do
+
+77
+00:07:41,440 --> 00:07:46,060
+all kinds of things but fundamentally that's how you get around if you want to toggle between the
+
+78
+00:07:46,060 --> 00:07:52,720
+two windows you do ctrl a a ctrl a a and i'm just holding ctrl down and tapping a twice so i can do
+
+79
+00:07:52,720 --> 00:07:58,040
+really fast. So if I wanted to, I could go back here and see, okay, 5, 3, 9, 9, I could go over
+
+80
+00:07:58,040 --> 00:08:06,840
+here, PSEF, grep, 5, 3, 9, 9, and see what's, whoops, wrong one, 5, 3, 9, 9, and I could go back
+
+81
+00:08:06,840 --> 00:08:11,000
+over here and see what's going on. I could even kill it, which I won't do, because I don't know
+
+82
+00:08:11,000 --> 00:08:16,080
+what it is, but you know what, you see my point. So I can go through here, I can even add another
+
+83
+00:08:16,080 --> 00:08:21,620
+window, Ctrl-A-C again, Ctrl-A-C, and now I can Ctrl-A-W, you can see them all here,
+
+84
+00:08:22,160 --> 00:08:28,760
+And I can pick one, so Ctrl A and 1, Ctrl A, what was it, 0, Ctrl A and 2.
+
+85
+00:08:28,760 --> 00:08:30,740
+So now I have all of these windows.
+
+86
+00:08:30,740 --> 00:08:35,600
+Now, you're probably wondering, well, wouldn't it be great if I could split the window in half
+
+87
+00:08:35,600 --> 00:08:38,280
+and then do something with the window?
+
+88
+00:08:38,280 --> 00:08:42,220
+And that is where we run into a problem.
+
+89
+00:08:42,220 --> 00:08:45,580
+But before we go there, I'm going to talk about that later when we talk about TMUX.
+
+90
+00:08:45,580 --> 00:08:50,480
+There are two great advantages for screen, two main reasons that screen was created.
+
+91
+00:08:50,680 --> 00:08:54,380
+The first is what I told you, managing screen real estate in Windows.
+
+92
+00:08:54,380 --> 00:08:58,000
+So you're able to go back and forth between your windows pretty easily.
+
+93
+00:08:58,000 --> 00:09:06,320
+So Control-A is how you go between the two windows in screen.
+
+94
+00:09:06,320 --> 00:09:10,400
+And it's always, since the dawn of time, the default of screen is Control-A.
+
+95
+00:09:10,400 --> 00:09:14,080
+Okay, and so that's all well and good.
+
+96
+00:09:14,080 --> 00:09:16,760
+But here's something you might not have thought about.
+
+97
+00:09:16,760 --> 00:09:22,140
+So let's pretend that I lose my connection, okay?
+
+98
+00:09:22,140 --> 00:09:30,400
+Let's pretend, now this is going to be a little tricky because I have, I'm trying to put two windows,
+
+99
+00:09:30,400 --> 00:09:36,080
+so I'm trying to simulate, so for example, let's pretend I'm remotely connected to a system in New York or something,
+
+100
+00:09:36,080 --> 00:09:42,600
+like a DigitalOcean server, or any server really, and so let's pretend like I lose the connection.
+
+101
+00:09:42,860 --> 00:09:46,700
+Well, you could either lose a connection by having someone click X.
+
+102
+00:09:46,700 --> 00:09:48,840
+You're like, oh crap, I had that background.
+
+103
+00:09:48,840 --> 00:09:51,180
+I've been running that compile for the last hour.
+
+104
+00:09:51,180 --> 00:09:53,700
+I've been running this background process forever.
+
+105
+00:09:53,700 --> 00:09:55,840
+I've been running a backup system.
+
+106
+00:09:55,840 --> 00:09:58,200
+And so you're dead, right?
+
+107
+00:09:58,200 --> 00:10:02,200
+I mean, and if you're working remotely, that's really, really dangerous.
+
+108
+00:10:02,200 --> 00:10:08,560
+I worked remotely for IBM for 10 years, one of the office maybe five times out of that entire time.
+
+109
+00:10:09,520 --> 00:10:17,580
+And because of that, if something were to go wrong, in one case, actually, truly, I lost my power during a really important process.
+
+110
+00:10:17,580 --> 00:10:22,640
+And if I had not been running screen, I would be sad, to say the least.
+
+111
+00:10:22,640 --> 00:10:32,400
+So what you can do is you can do screen-ls, and it will show you all the screens that you have.
+
+112
+00:10:32,400 --> 00:10:39,740
+and then you can reconnect uh to that screen by doing screen uh i don't remember the screen
+
+113
+00:10:39,740 --> 00:10:44,600
+command i'm gonna have to look it up i use because i know the tmux window uh what is it is it dash r
+
+114
+00:10:44,600 --> 00:10:51,060
+guys is it dash r i think it's reattached yep that's it um so now i can do ctrl a w and there
+
+115
+00:10:51,060 --> 00:10:58,860
+you see all of my stuff it's still there and and my top is even running still still the same same
+
+116
+00:10:58,860 --> 00:11:03,540
+exact process. The process has never stopped running. Now if I want to, if I
+
+117
+00:11:03,540 --> 00:11:06,480
+know I'm going to leave and I don't want to just close my window, I can actually
+
+118
+00:11:06,480 --> 00:11:12,380
+forcibly detach with a control a d and that detaches from the session. So screen
+
+119
+00:11:12,380 --> 00:11:17,420
+-ls. Okay, so you can see I've got a running session. It's a good idea to do
+
+120
+00:11:17,420 --> 00:11:21,660
+that no matter what. If you do screen, I think it's -x, I think that will
+
+121
+00:11:21,660 --> 00:11:25,060
+automatically connect to the last available screen. That's another one you
+
+122
+00:11:25,060 --> 00:11:30,540
+can do. So you can read about screen and all its specifics, but I just kind of want to overview for
+
+123
+00:11:30,540 --> 00:11:35,720
+you of how it works. And the reason I'm telling you about screen first is because this is going to
+
+124
+00:11:35,720 --> 00:11:43,800
+directly affect how you configure TMUX, and you'll understand why now. So control AD, I'm going to
+
+125
+00:11:43,800 --> 00:11:47,280
+disconnect that. Actually, I think I'm probably just going to close down all those screens. There
+
+126
+00:11:47,280 --> 00:11:52,300
+is one other advantage of screen that I cannot demonstrate without being on a multi-user system,
+
+127
+00:11:52,300 --> 00:11:57,580
+but if more than one person is logged into the same account and they connect to the same screen
+
+128
+00:11:57,580 --> 00:12:03,640
+session they literally share a keyboard it's the same they can type the other person can backspace
+
+129
+00:12:03,640 --> 00:12:08,520
+it out and so if you're doing any pair programming of that kind or if you're doing any root cause
+
+130
+00:12:08,520 --> 00:12:14,440
+analysis or any you know hacking of any kind all of those things can be shared directly or even
+
+131
+00:12:14,440 --> 00:12:19,400
+education i've used this a lot for education because i've allowed someone to type something
+
+132
+00:12:19,400 --> 00:12:22,420
+and then told them over the phone or over Discord, hey, this is what you need to type.
+
+133
+00:12:22,420 --> 00:12:28,080
+So that's a third kind of way to use screen and or tmux.
+
+134
+00:12:28,080 --> 00:12:34,440
+But the two primary reasons to use screen and tmux are to manage different windows and real estate
+
+135
+00:12:34,440 --> 00:12:39,620
+and to provide a connection that's still going to be running.
+
+136
+00:12:39,620 --> 00:12:43,700
+So one practical application of that, by the way, is to run a Minecraft server.
+
+137
+00:12:43,700 --> 00:12:48,100
+So Minecraft server, I get this a lot because I deal with a lot of people who like that.
+
+138
+00:12:48,460 --> 00:12:55,660
+And Minecraft servers are fundamentally unable to handle, you know, they have a terminal and all that stuff.
+
+139
+00:12:55,660 --> 00:13:01,680
+But when they're running from a Linux system or a Unix system of any kind, they don't have a very intelligent terminal.
+
+140
+00:13:01,680 --> 00:13:08,280
+So what you have to do is you run screen or Tmux first, and then you start up your Minecraft.
+
+141
+00:13:08,280 --> 00:13:10,960
+And then when you want to come back to it, you reconnect to it.
+
+142
+00:13:10,960 --> 00:13:16,540
+If you start Minecraft up and you disconnect, you know, you lose it, right?
+
+143
+00:13:16,540 --> 00:13:22,300
+And because Minecraft is not a truly integrated server, like a web server or mail server or something like that,
+
+144
+00:13:22,300 --> 00:13:28,140
+that's really the preferred way to do it, as opposed to making a full-blown server out of it.
+
+145
+00:13:28,140 --> 00:13:31,080
+Okay, so let's move on to Tmux.
+
+146
+00:13:31,080 --> 00:13:34,140
+So let me first kill all of my screen processes.
+
+147
+00:13:34,140 --> 00:13:36,140
+I'm going to start up screen.
+
+148
+00:13:36,140 --> 00:13:39,280
+Dash X, by the way, what happens if I start screen without a Dash X?
+
+149
+00:13:39,280 --> 00:13:40,860
+I start up a new session, right?
+
+150
+00:13:40,860 --> 00:13:43,740
+This is a really common problem I see all the time.
+
+151
+00:13:43,920 --> 00:13:49,300
+people forget to do dash x or dash r and so then they end up with this like where's my session it's
+
+152
+00:13:49,300 --> 00:13:55,900
+not there it actually is there now you have two sessions right so i'm going to just do screen dash
+
+153
+00:13:55,900 --> 00:14:00,780
+x and to pick up the last session it's like see the screen screen is actually a little dumber than
+
+154
+00:14:00,780 --> 00:14:04,940
+tmux it's like i don't know which one you want dude which one do you want to connect to so it's
+
+155
+00:14:04,940 --> 00:14:11,660
+like okay so let's do dash r and then we'll do let's see pts pid i'm going to go ahead and copy
+
+156
+00:14:11,660 --> 00:14:16,700
+and paste this. I'm going to cheat. You couldn't do that on the old terminals, but so now here's my
+
+157
+00:14:16,700 --> 00:14:21,220
+thing, and I'm going to cancel this. I'm going to exit, and I'm going to exit this. I'm going to exit
+
+158
+00:14:21,220 --> 00:14:26,600
+here, and now screen is completely and totally terminated. If you haven't noticed, screen doesn't
+
+159
+00:14:26,600 --> 00:14:31,900
+give you much indication that you're using it, so you have to kind of check whether you're using it
+
+160
+00:14:31,900 --> 00:14:36,640
+or not, and I actually like that. It doesn't get in your way. As far as you know, it's just another
+
+161
+00:14:36,640 --> 00:14:40,940
+screen, just another terminal, and that you're going to see is a significant difference from the
+
+162
+00:14:40,940 --> 00:14:48,980
+default tmux settings. Okay, so let's move to tmux now. When you're running tmux, you
+
+163
+00:14:48,980 --> 00:14:55,160
+have a similar situation. I have a little bit of a problem here because I have configured
+
+164
+00:14:55,160 --> 00:15:01,860
+my tmux already, so I'm actually going to break my tmux for a second in order to just
+
+165
+00:15:01,860 --> 00:15:13,980
+the default. Let's see, I don't know what it's even called, tmux2goodtmux.com.
+
+166
+00:15:13,980 --> 00:15:20,040
+Alright, so by doing that I have broken my tmux configuration. There is a screen
+
+167
+00:15:20,040 --> 00:15:25,080
+configuration but I've never seen it used and it really doesn't make sense to
+
+168
+00:15:25,080 --> 00:15:30,180
+do anything with screen in terms of configuring it because screen is so
+
+169
+00:15:30,180 --> 00:15:35,640
+Universal. Scream does also have some ancient, they probably fixed them all by
+
+170
+00:15:35,640 --> 00:15:39,120
+now, but it didn't have some ancient systems situations where it might mess
+
+171
+00:15:39,120 --> 00:15:45,240
+up memory or stuff. And so TMUX came along. TMUX is a great project. We should
+
+172
+00:15:45,240 --> 00:15:49,020
+probably spend a little time talking about where to get it. For the most part
+
+173
+00:15:49,020 --> 00:15:53,680
+you just do sudo apt install TMUX, but these days it's on everything. I'm just
+
+174
+00:15:53,680 --> 00:15:57,240
+going to do a quick search on DuckDuckGo for TMUX just to see what's out there.
+
+175
+00:15:57,240 --> 00:16:04,600
+so tmux is a multiplexer for unix like operating systems so tmux is basically the descendant of
+
+176
+00:16:04,600 --> 00:16:10,060
+screen but there's some pretty significant design problems that the tmux team made that i
+
+177
+00:16:10,060 --> 00:16:18,300
+i go back and forth between hating and loving okay so for the most part when tmux came to be
+
+178
+00:16:18,300 --> 00:16:24,140
+tmux offers brings two new things to the table one of them is that it allows you to split the screen
+
+179
+00:16:24,140 --> 00:16:33,560
+And when you split the screen, you can change, you know, it's designed for screens that are a little bit bigger than our 80, you know, our standard screen.
+
+180
+00:16:33,560 --> 00:16:38,840
+So let's make a bigger screen here, and let's examine the value proposition of tmux.
+
+181
+00:16:38,840 --> 00:16:45,040
+So if I run tmux, which now should be the default, I can just do tmux, and I don't get it.
+
+182
+00:16:45,040 --> 00:16:48,340
+Wait, I think I might still be using my config.
+
+183
+00:16:48,340 --> 00:16:49,300
+Let me just check.
+
+184
+00:16:50,640 --> 00:16:58,360
+Yeah, I'm still using the, I don't think I've successfully failed to not use mine.
+
+185
+00:16:58,360 --> 00:17:08,040
+So I'm just going to finish this video and tell you how to use Tmux by using it the way I have configured it rather than telling you how to use the default.
+
+186
+00:17:08,040 --> 00:17:14,500
+So I'll jump right into a description of why I am choosing to use the Tmux configuration that I do use.
+
+187
+00:17:15,260 --> 00:17:28,100
+So, where did my tmux configure, what did I rename it, oh goodtmux.com, tmux.com.
+
+188
+00:17:28,100 --> 00:17:34,500
+So the reason that I have configured my tmux this way, and you can get, just let me show
+
+189
+00:17:34,500 --> 00:17:39,220
+you right away, I've showed this in other videos, but right now it's currently in GitHub,
+
+190
+00:17:39,220 --> 00:17:48,400
+it may move to GitLab, but right now under my config, which is github.com/rwxrob/config,
+
+191
+00:17:48,400 --> 00:17:53,080
+you can go find my tmux.conf, it's the only file you need.
+
+192
+00:17:53,080 --> 00:17:57,320
+And I suggest creating symbolic link from your home directory, which is where it will
+
+193
+00:17:57,320 --> 00:18:05,660
+be picked up automatically, and putting it there.
+
+194
+00:18:05,660 --> 00:18:10,220
+This one, it does have a lot of instructions in it.
+
+195
+00:18:10,220 --> 00:18:14,140
+This is not original in it by any sense.
+
+196
+00:18:14,140 --> 00:18:21,300
+This is a configuration that I found about six years ago and have tweaked that made Tmux
+
+197
+00:18:21,300 --> 00:18:23,340
+behave like screen.
+
+198
+00:18:23,340 --> 00:18:26,160
+And you might ask, well, why would you do that?
+
+199
+00:18:26,160 --> 00:18:30,120
+Why would you want to change the defaults on Tmux?
+
+200
+00:18:30,120 --> 00:18:37,020
+And that is a really, really interesting question because there's actually strong arguments
+
+201
+00:18:37,020 --> 00:18:40,240
+both ways, right?
+
+202
+00:18:40,240 --> 00:18:45,500
+If you change Tmux to behave like Screen, then the muscle memory that you've developed for
+
+203
+00:18:45,500 --> 00:18:49,040
+using Screen carries over to Tmux.
+
+204
+00:18:49,040 --> 00:18:51,880
+So that's the number one reason that I do it.
+
+205
+00:18:51,880 --> 00:18:56,000
+So that means that I have, we'll talk about splitting pains and stuff, but it means that
+
+206
+00:18:56,000 --> 00:19:04,300
+up, down, left, right. I mean, most importantly, the key for, they call it the prefix key is not
+
+207
+00:19:04,300 --> 00:19:11,180
+control B, which is the default. I've changed mine to be control A. And that's a pretty big deal.
+
+208
+00:19:11,180 --> 00:19:16,140
+It might be controversial, but a lot of people do that. And the reason they do it is because
+
+209
+00:19:16,140 --> 00:19:20,100
+they've been using screen their whole life, or they expect that they will only have access to
+
+210
+00:19:20,100 --> 00:19:25,680
+screen on, you know, hundreds of systems when they need it. So this is a
+
+211
+00:19:25,680 --> 00:19:31,080
+common way to get around that problem. And then, you know, I've done some other
+
+212
+00:19:31,080 --> 00:19:35,460
+binding where control AA does the same thing in TMUX that it did in screen. So
+
+213
+00:19:35,460 --> 00:19:42,180
+the long and short of it is this configuration is compatible with
+
+214
+00:19:42,180 --> 00:19:47,560
+screen. So screen and TMUX are the same. Everything you do on screen for
+
+215
+00:19:47,560 --> 00:19:56,520
+the most part is the same thing in tmux and then anything that's new in tmux I've added other more
+
+216
+00:19:56,520 --> 00:20:03,800
+intuitive bindings for example I don't even remember what it is to split a pane in half but
+
+217
+00:20:03,800 --> 00:20:12,360
+we're about to see this so I use this I use a bar to split I use a slash to split I use a dash
+
+218
+00:20:12,360 --> 00:20:15,180
+which reminds me of a line to split horizontally.
+
+219
+00:20:15,180 --> 00:20:19,340
+And I have moved my navigation to use the VI keys.
+
+220
+00:20:19,340 --> 00:20:24,600
+So my VI keys are used to both navigate between panes
+
+221
+00:20:24,600 --> 00:20:28,420
+and to move a pane, to resize a pane.
+
+222
+00:20:28,420 --> 00:20:30,160
+And I'll demonstrate that now.
+
+223
+00:20:30,160 --> 00:20:32,660
+And then I, of course, I have no arrow keys.
+
+224
+00:20:32,660 --> 00:20:35,000
+I've disabled the arrow keys
+
+225
+00:20:35,000 --> 00:20:38,960
+because I don't like allowing myself to be,
+
+226
+00:20:38,960 --> 00:20:39,960
+and I work with young people
+
+227
+00:20:39,960 --> 00:20:41,760
+that I don't want to pick up the habit
+
+228
+00:20:41,760 --> 00:20:46,080
+of using arrow keys because you don't have arrow keys 90% of the time when you're on a system that
+
+229
+00:20:46,080 --> 00:20:51,600
+goes for vi as well but that's a different video so i will go back to alacrity and here we have our
+
+230
+00:20:51,600 --> 00:20:56,680
+tmux session running our config my configuration of tmux running it's probably good we're doing
+
+231
+00:20:56,680 --> 00:21:00,900
+this because i don't even know the default tmux keys anymore i couldn't even tell you other than
+
+232
+00:21:00,900 --> 00:21:10,080
+the prefixes um ctrl b so when i split the screen i can do ctrl a and the pipe key or the slash key
+
+233
+00:21:10,080 --> 00:21:16,440
+which is right above the return key on my keyboard and that that mnemonic of
+
+234
+00:21:16,440 --> 00:21:22,320
+being an up and down line helps me to remember that that's the split it also
+
+235
+00:21:22,320 --> 00:21:26,220
+helps my you know nine-year-olds that are learning how to use tmux to remember
+
+236
+00:21:26,220 --> 00:21:31,920
+it as well if I want to split one of these in half you know vertically I
+
+237
+00:21:31,920 --> 00:21:38,700
+suppose then I do ctrl a and then dash or underscore and there are a number of
+
+238
+00:21:38,700 --> 00:21:44,060
+of other things you can do here. Tmux has added quite a bit, but the fundamental addition of Tmux
+
+239
+00:21:44,060 --> 00:21:49,680
+to screen is the fact that you have panes. The panes are much more complicated there. I've also
+
+240
+00:21:49,680 --> 00:21:56,300
+bound Ctrl-A-W, which we used in screen earlier, to show you what we have. So this shows you all of
+
+241
+00:21:56,300 --> 00:22:00,680
+the different Tmux sessions I have running on the system, and I can switch between the windows, but
+
+242
+00:22:00,680 --> 00:22:06,380
+now instead of it just being switching between windows, it's switching between sets of panes.
+
+243
+00:22:06,620 --> 00:22:12,740
+So, in this case, I have a set of three panes, and there's all sorts of extra fun things you can do.
+
+244
+00:22:12,740 --> 00:22:23,860
+So, you can do Ctrl-A-T to show the current time, you can do Ctrl-A-Q to show you what size, let me do that again, it shows you where you are, you can actually swap things out.
+
+245
+00:22:23,860 --> 00:22:28,700
+You can script all of these things, too, and you can tell what size your panes are.
+
+246
+00:22:29,000 --> 00:22:51,580
+To resize the pane is, for me, is Ctrl+I and then Ctrl+JJJ, that goes down, Ctrl+A, Ctrl+CCCC, or KKK, Ctrl+A, KKKKK, Ctrl+A, HHH, HH, Ctrl+A, LLL, whoops, Ctrl+A, you have to hold Ctrl down, LLLLL, now, and to navigate between the two instead of holding Ctrl down,
+
+247
+00:22:51,580 --> 00:23:03,180
+I just do ctrl a h ctrl a l ctrl a let go k ctrl a let go j ctrl a let go h so you can quickly
+
+248
+00:23:03,180 --> 00:23:07,400
+navigate around and you can pop off you know as many as you want you can just keep going all the
+
+249
+00:23:07,400 --> 00:23:12,520
+way and you can have a lot of fun with this I mean you can make a little time thing down here
+
+250
+00:23:12,520 --> 00:23:19,820
+you can maybe do team matrix over here you know you can have all kinds of interesting things you
+
+251
+00:23:19,820 --> 00:23:23,360
+You can, like, I don't know, you can make, like, you can ask your, all sorts of things.
+
+252
+00:23:23,360 --> 00:23:28,960
+So, as you can imagine, you can really make strong, you can take, and by the way, remember
+
+253
+00:23:28,960 --> 00:23:31,080
+that thing with screen where you could add another window?
+
+254
+00:23:31,080 --> 00:23:32,420
+We still have that.
+
+255
+00:23:32,420 --> 00:23:36,980
+So, if that, if that kind of screen real estate isn't good enough for you, you can still do
+
+256
+00:23:36,980 --> 00:23:41,380
+control A, um, C to create a screen just like screen.
+
+257
+00:23:41,380 --> 00:23:43,920
+And now I have this one, right?
+
+258
+00:23:43,920 --> 00:23:45,640
+And it's a brand new one.
+
+259
+00:23:45,640 --> 00:23:51,740
+So if I do Ctrl-A-A, just like screen, it goes back to my other pane set, it toggles back and forth, and type exit.
+
+260
+00:23:51,740 --> 00:23:59,120
+You can zoom in on the pane, Ctrl-A-Z, and it zooms in, and then I can do Ctrl-A-Z again.
+
+261
+00:23:59,120 --> 00:24:07,440
+I don't recommend that, however, if you want to separate a pane out into its own window, that's Ctrl-A exclamation point,
+
+262
+00:24:07,440 --> 00:24:12,000
+and that will take it out, and now it's its own window, so I can go back and forth.
+
+263
+00:24:12,000 --> 00:24:14,460
+Usually that's what you want to do, by the way.
+
+264
+00:24:14,800 --> 00:24:44,500
+I've learned just through sad experience that most of the time when I want when I think that I want to zoom what I really want to do is have a new pain because I get over here and I forget that I'm in a zoomed in pain and then I try to split and then I get that it splits it and it goes oh yeah yeah yeah okay I was just zoomed so there's a difference between zooming and there's a difference between whether you're doing how come my status bar is not the default.
+
+265
+00:24:44,800 --> 00:24:52,380
+My status bar is not the default because I have changed all of my defaults to use tmux.conf.
+
+266
+00:24:52,380 --> 00:24:57,920
+So as I mentioned earlier, I'm using my own tmux.conf which also turns off the status bar.
+
+267
+00:24:57,920 --> 00:25:02,380
+I am not a fan of the status bar. Again, I want it to behave just like screen.
+
+268
+00:25:02,380 --> 00:25:10,500
+And I can pull up anything that I could possibly dream of looking at from just looking at Ctrl+AW.
+
+269
+00:25:10,500 --> 00:25:16,620
+I don't need a status bar. A status bar is a distraction to me and it's unnecessary.
+
+270
+00:25:16,620 --> 00:25:21,560
+So a lot of people disagree with that, but that's why I don't have a status bar here.
+
+271
+00:25:21,560 --> 00:25:26,300
+But this is covered pretty much in a whirlwind fashion.
+
+272
+00:25:26,300 --> 00:25:31,080
+What the difference between TMUX is and what the difference between a screen is.
+
+273
+00:25:31,080 --> 00:25:38,020
+If you haven't noticed, I prefer this over multiple terminals because of multiple reasons.
+
+274
+00:25:38,020 --> 00:25:46,000
+Number one, I can just detach from it, go and do it remotely, so by reducing the ways
+
+275
+00:25:46,000 --> 00:25:53,640
+that I manage my real estate on my terminal to one common way, I can use that wherever
+
+276
+00:25:53,640 --> 00:25:54,900
+I am.
+
+277
+00:25:54,900 --> 00:26:00,880
+So a lot of people spend a lot of time configuring their desktop manager or their window manager,
+
+278
+00:26:00,880 --> 00:26:05,560
+and they've got these really great hotkeys, and they move everything around, and I find
+
+279
+00:26:05,560 --> 00:26:14,060
+that a waste of time because I can train myself to use TMUX effectively and as long as it's
+
+280
+00:26:14,060 --> 00:26:19,600
+screen compatible, if I'm on another system, on another terminal someplace, I can use screen.
+
+281
+00:26:19,600 --> 00:26:24,320
+And when I'm using screen over there, if they don't have screen, I can copy TMUX over.
+
+282
+00:26:24,320 --> 00:26:30,180
+Unfortunately, I do have to copy my TMUX configure. I'm totally lost. And that's a big argument
+
+283
+00:26:30,180 --> 00:26:33,140
+against customizing your TMUX in the way I have.
+
+284
+00:26:33,140 --> 00:26:38,880
+You know, purists might argue that using TMUX as defaults is the best way.
+
+285
+00:26:38,880 --> 00:26:45,320
+I use TMUX like other people might use Emacs or any other IDEs.
+
+286
+00:26:45,320 --> 00:26:49,440
+Therefore, and because it's going with screen, if I'm on a remote system,
+
+287
+00:26:49,440 --> 00:26:54,240
+I depend more fully on screen being the same over everywhere it is.
+
+288
+00:26:54,240 --> 00:26:57,420
+And so I've deliberately not customized my screen, which you can anyway.
+
+289
+00:26:57,420 --> 00:27:01,020
+but I haven't customized my use of screens so that if I'm on a remote system,
+
+290
+00:27:01,020 --> 00:27:04,540
+I can at least have the base functionality there.
+
+291
+00:27:04,540 --> 00:27:12,140
+And I allow myself the liberty of using Tmux the way I want to configure it in my particular case.
+
+292
+00:27:12,140 --> 00:27:16,780
+And so if you like the status bar at the bottom of your Tmux, I'm not arguing against that.
+
+293
+00:27:16,780 --> 00:27:19,340
+I'm just saying that that's just not my thing.
+
+294
+00:27:19,340 --> 00:27:26,940
+So, TMUX is actually part of four, I believe, critical command line tools,
+
+295
+00:27:26,940 --> 00:27:31,260
+terminal tools that make up the terminal master suite, I call it.
+
+296
+00:27:31,260 --> 00:27:37,820
+VI, for me, TMUX, Bash, and Lynx.
+
+297
+00:27:37,820 --> 00:27:42,220
+And I've done another video on why Lynx is the best web browser, it's how fast it is.
+
+298
+00:27:42,220 --> 00:27:47,260
+When you combine those four items together, you have, I believe,
+
+299
+00:27:47,260 --> 00:27:53,940
+the most powerful IDE in the universe, and it uses nothing but your terminal. And so when you
+
+300
+00:27:53,940 --> 00:27:58,760
+combine those, you have to combine them properly, though. And when you combine them, then value
+
+301
+00:27:58,760 --> 00:28:04,140
+propositions of things like Emacs, you know, kind of fade away. And value propositions of things
+
+302
+00:28:04,140 --> 00:28:09,320
+like NeoVim, which allow multiple panes, also fade away. I would rather have multiple single
+
+303
+00:28:09,320 --> 00:28:16,320
+panes running Vim without needing panes through NeoVim. So my way of managing real estate is
+
+304
+00:28:16,320 --> 00:28:21,540
+universal as opposed to not having NeoVim on any given target system. So I
+
+305
+00:28:21,540 --> 00:28:25,360
+would rather build a dependency on the tools that I know are going to be on the
+
+306
+00:28:25,360 --> 00:28:31,820
+system. Because while I want to have an IDE that's powerful on my local
+
+307
+00:28:31,820 --> 00:28:35,940
+system that's terminal based, I also want the ability to get on any system
+
+308
+00:28:35,940 --> 00:28:40,380
+anytime and be completely functional, whether I break into that system or I'm
+
+309
+00:28:40,380 --> 00:28:45,540
+being paid to administer it. So this is my justification for how I've
+
+310
+00:28:45,540 --> 00:28:50,640
+configured Tmux. Just as a reminder, we've talked about, we went into this
+
+311
+00:28:50,640 --> 00:28:56,060
+talking about what a multiplexer is and then we went ahead and I showed you
+
+312
+00:28:56,060 --> 00:29:01,200
+how to use screen and where it came from and how it's used to manage both screen
+
+313
+00:29:01,200 --> 00:29:06,280
+real estate, Windows, and it's also used to keep a connection up, a persistent
+
+314
+00:29:06,280 --> 00:29:11,400
+connection. And then we went forward and we talked about how Tmux is added on to
+
+315
+00:29:11,400 --> 00:29:16,640
+that by being able to split that real estate even further into multiple panes, even though
+
+316
+00:29:16,640 --> 00:29:18,640
+it also has multiple windows.
+
+317
+00:29:18,640 --> 00:29:22,160
+And then we've talked about how to integrate that into your development environment and
+
+318
+00:29:22,160 --> 00:29:25,580
+a little bit about why you might change the defaults.
+
+319
+00:29:25,580 --> 00:29:32,040
+The source, once again, as I end the video here, is github.com/rwx/rob/config.
+
+320
+00:29:32,040 --> 00:29:35,580
+And if you look in there, you will find my tmux.conf.
+
+321
+00:29:35,580 --> 00:29:41,380
+All you need to do to get that to work is to put that tmux.conf file in your home directory
+
+322
+00:29:41,380 --> 00:29:53,360
+here. I'll list mine here now. And /.tmux.conf. And there is mine. Oops, dash L. And I'm going
+
+323
+00:29:53,360 --> 00:29:59,780
+to use, yeah. Okay. As you can see, my tmux is a symbolic link that points to the tmux
+
+324
+00:29:59,780 --> 00:30:05,600
+in one of my GitHub repos that I manage this way. And I strongly suggest that you manage
+
+325
+00:30:05,600 --> 00:30:10,640
+your own configuration files or .files that way so that you don't lose them after you've
+
+326
+00:30:10,640 --> 00:30:16,220
+configured them. All right, I hope this has been somewhat helpful and you can
+
+327
+00:30:16,220 --> 00:30:20,660
+make sense of it. There's a lot of assumed sort of Linux knowledge going on
+
+328
+00:30:20,660 --> 00:30:23,420
+there, so if you need some help you can look at the other videos or you can come
+
+329
+00:30:23,420 --> 00:30:29,300
+check with our little community over on rwxrob. And I'm going to go ahead and
+
+330
+00:30:29,300 --> 00:30:35,140
+open up the chat now. So let me bring that back. I might have to read back for
+
+331
+00:30:35,140 --> 00:30:39,620
+quite a bit, but I'm going to ask us to answer some specific questions here, see
+
+332
+00:30:39,620 --> 00:30:52,020
+far back I have to go. All right. Node, more of it stuff. This is essentially what I want
+
+333
+00:30:52,020 --> 00:30:55,900
+to set up. Being able to have my dev environment on a remote machine that is always running
+
+334
+00:30:55,900 --> 00:31:00,440
+so I can just attach, detach from any of my machines when I want without losing state
+
+335
+00:31:00,440 --> 00:31:07,580
+and I power down and close terminals. MTem, that is exactly, exactly why I do this. It's
+
+336
+00:31:07,580 --> 00:31:12,080
+exactly why I do it. It's also why I maintain my entire configuration in a
+
+337
+00:31:12,080 --> 00:31:16,580
+single file in a git repo so I can run curl, pull the thing down onto any remote
+
+338
+00:31:16,580 --> 00:31:20,840
+system, and be instantly back where I need to be, assuming the applications I
+
+339
+00:31:20,840 --> 00:31:28,200
+use are on there, namely Vim, you know, tmux, bash course, and links, which is a
+
+340
+00:31:28,200 --> 00:31:32,180
+harder one to get installed, but usually I can get away with doing my
+
+341
+00:31:32,180 --> 00:31:37,160
+searches and stuff with links on a local system. Shared bindings are very
+
+342
+00:31:37,160 --> 00:31:42,280
+useful and can't avoid conflict. This is why most programs share bindings with Vim, right?
+
+343
+00:31:42,280 --> 00:31:50,000
+And that's why I have configured my Tmonks to use Vim bindings. My fingers know Vim. My links
+
+344
+00:31:50,000 --> 00:31:56,600
+is configured to Vim. My bash history is configured to Vim. I would argue very strongly that the most
+
+345
+00:31:56,600 --> 00:32:02,000
+important reason for you to use Vim is because of all the Vim bindings that are built into
+
+346
+00:32:02,000 --> 00:32:10,540
+everything else. Every other tool has Vim bindings. And Vim bindings were created at a time when there
+
+347
+00:32:10,540 --> 00:32:15,260
+were no mice, but that doesn't matter. It still makes you a thousand times more efficient because
+
+348
+00:32:15,260 --> 00:32:19,640
+there's much less travel for your hand to go elsewhere for different things. So this is very
+
+349
+00:32:19,640 --> 00:32:26,140
+useful. Thank you. If you can't remember that, just what is this? I'm a little bit afraid to
+
+350
+00:32:26,140 --> 00:32:32,240
+click on it. I'm going to go ahead and do that though. Let's see if it comes up. What
+
+351
+00:32:32,240 --> 00:32:44,280
+is this symptom? Am I going to be sad? I clicked on it twice so we might get two. We're just
+
+352
+00:32:44,280 --> 00:32:53,320
+waiting for this to come up. Tmux cheat sheet. Tmux A. Oh I see. That's nice. Let's bookmark
+
+353
+00:32:53,320 --> 00:33:00,520
+that for the crowd. Okay, so MTM has shared with us a link he's found to TMUX Shortcuts and
+
+354
+00:33:00,520 --> 00:33:07,560
+Cheat Sheet. Now, we just scratched the surface of TMUX. TMUX has an immense amount of things
+
+355
+00:33:07,560 --> 00:33:14,700
+that can be customized, and that's one of the best parts of it. But it does make it very hard
+
+356
+00:33:14,700 --> 00:33:19,380
+to learn even the basics. Like, whenever I run TMUX, it's probably really important that you
+
+357
+00:33:19,380 --> 00:33:25,260
+understand this, I use a Tmux space A, and what A does is that reconnects to the last thing. I forgot
+
+358
+00:33:25,260 --> 00:33:30,020
+to mention that, but that's important. After you create a Tmux session the first time, you should
+
+359
+00:33:30,020 --> 00:33:35,820
+always use Tmux A after that, and that will force it to find and connect to the last session that
+
+360
+00:33:35,820 --> 00:33:41,260
+was available. There's other ways to connect to different numbers. There you go, A number. Tmux
+
+361
+00:33:41,260 --> 00:33:46,840
+LS is the same as screen LS, or dash LS. It shows you all the sessions. You can kill sessions and
+
+362
+00:33:46,840 --> 00:33:52,000
+blah, blah, blah. I don't want to bog everybody down with all the stuff you can do, but there
+
+363
+00:33:52,000 --> 00:33:57,620
+is a lot that you can do. Some of these pain splitting things here are not relevant to
+
+364
+00:33:57,620 --> 00:34:02,120
+me because these are the defaults. So if you want to understand the defaults, here's a
+
+365
+00:34:02,120 --> 00:34:06,860
+good link for that. I've never learned the defaults because the first moment I learned
+
+366
+00:34:06,860 --> 00:34:10,760
+TMUX, I noticed that the keys were different than the screen and I was like, this is ridiculous,
+
+367
+00:34:10,760 --> 00:34:15,880
+I'm not doing this. And I immediately found the other system administrators who had created
+
+368
+00:34:15,880 --> 00:34:23,320
+configuration files that were based on on screen and i have never looked back so i would actually
+
+369
+00:34:23,320 --> 00:34:29,160
+completely be lost but i'm not afraid because i know that on those systems screen is also there
+
+370
+00:34:29,160 --> 00:34:34,520
+so i always have screen as a backup people who use tmux with the default bindings do not know
+
+371
+00:34:34,520 --> 00:34:40,040
+how to use screen so if they get on a remote system and all it has a screen they're done
+
+372
+00:34:40,040 --> 00:34:45,240
+they can't do anything i mean they'd have to go back and read all the commands for it that's
+
+373
+00:34:45,240 --> 00:34:49,480
+also a reason not to use the arrow keys and things like that in vim that's the reason to keep your
+
+374
+00:34:49,480 --> 00:34:55,080
+your muscle memory um you know consistent and ubiquitous all right so um what else we got here
+
+375
+00:34:55,080 --> 00:35:03,240
+how come my status bar isn't the default because i overrode it and i turned it off that's that's
+
+376
+00:35:03,240 --> 00:35:07,800
+less of a thing though i'd be if somebody wanted that they could keep it i don't like giving up a
+
+377
+00:35:07,800 --> 00:35:14,200
+full line to status stuff i'm never gonna look at um m2m oh i thought you reverted back to the
+
+378
+00:35:14,200 --> 00:35:20,420
+the default. I tried actually. I tried to refer it and I failed. And then I went ahead and for some
+
+379
+00:35:20,420 --> 00:35:24,340
+reason it didn't pick up. I don't know why. And when it didn't, I went ahead and just showed you
+
+380
+00:35:24,340 --> 00:35:28,700
+my configuration. And I would have probably just flailed around not knowing what to do without this
+
+381
+00:35:28,700 --> 00:35:34,060
+cheat sheet you provided. So that's good. I'd like to shut off my status bar, but I also like having
+
+382
+00:35:34,060 --> 00:35:39,120
+a visual cue of how many windows I have open. That's fine. And just to give you, I mentioned
+
+383
+00:35:39,120 --> 00:35:45,220
+this already but my way of doing that is this i i do control aw and i i like when i want to see
+
+384
+00:35:45,220 --> 00:35:50,800
+windows i want to see all the windows you know i don't want like some little like little blurb
+
+385
+00:35:50,800 --> 00:35:54,440
+constantly bothering me at the bottom of the screen when i want to know about windows i want
+
+386
+00:35:54,440 --> 00:35:59,320
+all the windows i want to do control aw and see them all this uh that way that kind of thinking
+
+387
+00:35:59,320 --> 00:36:04,880
+also applies to what i think about intellisense that's when you're using an editor and it it's
+
+388
+00:36:04,880 --> 00:36:11,000
+constantly popping up help about what you can tab and get. I absolutely hate that because if I want
+
+389
+00:36:11,000 --> 00:36:15,560
+to look something up, I want to look it up. Not like, and I want to get examples and everything.
+
+390
+00:36:15,560 --> 00:36:20,020
+I don't want to get constantly prompted and it's super annoying to me. And not just me, I know a lot
+
+391
+00:36:20,020 --> 00:36:24,620
+of other veteran developers and systems who absolutely detest any form of tab completion or
+
+392
+00:36:24,620 --> 00:36:30,640
+IntelliSense other than the command line bash completion, of course. So, you know, it's actually
+
+393
+00:36:30,640 --> 00:36:38,000
+faster to look stuff up using links but that's another video um all right so i like putting
+
+394
+00:36:38,000 --> 00:36:46,220
+system information in the status bar yep okay i like having ctrl a on my local tmux and uh and
+
+395
+00:36:46,220 --> 00:36:52,480
+having the default ctrl b uh on the remove on the remote servers with the green status bar
+
+396
+00:36:52,480 --> 00:36:57,660
+especially useful when i ssh and you know i'm glad casey brought that point up that is the one
+
+397
+00:36:57,660 --> 00:37:05,540
+pain point that I regularly have. Okay. So if you, if you do what I'm doing and you get on a remote
+
+398
+00:37:05,540 --> 00:37:12,900
+system, if you, if you get on the remote system and it has TMUX, it's probably a good thing that
+
+399
+00:37:12,900 --> 00:37:19,920
+it's not using your bindings because if it were, you would, your bindings will get stolen. So it's
+
+400
+00:37:19,920 --> 00:37:25,360
+this whole screen within a screen situation or TMUX within a TMUX situation. And I don't know
+
+401
+00:37:25,360 --> 00:37:27,020
+how many times I've been burned by that.
+
+402
+00:37:27,020 --> 00:37:29,740
+I'm running Tmux locally on my computer to do my development,
+
+403
+00:37:29,740 --> 00:37:32,680
+and I connect to another system, and I need multiple panes,
+
+404
+00:37:32,680 --> 00:37:35,580
+and it's a remote system, so it lets me pull up another Tmux over there.
+
+405
+00:37:35,580 --> 00:37:38,800
+Now when I do Ctrl-A whatever, who gets it?
+
+406
+00:37:38,800 --> 00:37:41,140
+The remote system? Local system?
+
+407
+00:37:41,140 --> 00:37:44,240
+Well, the answer is the local system gets it,
+
+408
+00:37:44,240 --> 00:37:45,860
+and that might not be what you're expecting.
+
+409
+00:37:45,860 --> 00:37:48,280
+And so there's two ways to get around that.
+
+410
+00:37:48,280 --> 00:37:51,360
+To do what Kieser says, which is, you know,
+
+411
+00:37:51,460 --> 00:37:55,440
+go ahead and use the default bindings on the remote system,
+
+412
+00:37:55,440 --> 00:37:58,780
+which is probably fair to say is going to be the way it's going to be
+
+413
+00:37:58,780 --> 00:38:00,980
+because you're not going to have customized a remote system.
+
+414
+00:38:00,980 --> 00:38:05,280
+That would mean it would make sense for you to learn the default bindings
+
+415
+00:38:05,280 --> 00:38:13,100
+for TMUX as well as your personal bindings for TMUX locally.
+
+416
+00:38:13,100 --> 00:38:15,000
+That's one way to do it.
+
+417
+00:38:15,000 --> 00:38:17,220
+Another way to do it would be to not use TMUX remotely.
+
+418
+00:38:17,220 --> 00:38:18,440
+Use screen remotely.
+
+419
+00:38:18,860 --> 00:38:24,260
+nine times out of 10, when I'm connected to a remote system, I do not plan on splitting the
+
+420
+00:38:24,260 --> 00:38:29,500
+pain on that system. So I'm not going to be using the real estate. I'm going to just use screen to
+
+421
+00:38:29,500 --> 00:38:36,120
+get multiple windows and that's it. Now that's still a problem because I bound control A. So now
+
+422
+00:38:36,120 --> 00:38:40,640
+the control A is gobbled up by my local T-Mux and it never makes it through to the remote screen.
+
+423
+00:38:40,640 --> 00:38:46,660
+So that is a problem. In fact, that's a pretty solid argument against the way I do it.
+
+424
+00:38:47,460 --> 00:38:52,680
+The third way to work around it is that I maintain two different terminals.
+
+425
+00:38:52,680 --> 00:38:55,920
+And so that's the one time when I might have more than one terminal.
+
+426
+00:38:55,920 --> 00:39:00,800
+I would have like Alacrity running and then I would have my regular session.
+
+427
+00:39:00,800 --> 00:39:12,500
+And to tell you the truth, I like to do that anyway because I like to be very clearly mentally distinguished between my local development environment and my remote system.
+
+428
+00:39:12,500 --> 00:39:17,220
+And I have shut down, I'm not exaggerating, I'm a little embarrassed to say it.
+
+429
+00:39:17,460 --> 00:39:21,340
+I have shut down corporate mail servers thinking I was turning my laptop off for the night.
+
+430
+00:39:21,340 --> 00:39:22,820
+Shut down dash R and out.
+
+431
+00:39:22,820 --> 00:39:24,060
+Why isn't my laptop going off?
+
+432
+00:39:24,060 --> 00:39:24,520
+I've done that.
+
+433
+00:39:24,520 --> 00:39:25,120
+I did that once.
+
+434
+00:39:25,120 --> 00:39:28,700
+And, you know, we had to call up Ops and Boulder and have them restart it.
+
+435
+00:39:28,700 --> 00:39:29,440
+Yeah.
+
+436
+00:39:29,440 --> 00:39:35,760
+So, so I, you know, obviously the way to round that you pay very, very close attention to
+
+437
+00:39:35,760 --> 00:39:36,480
+your prompts, right?
+
+438
+00:39:36,480 --> 00:39:39,000
+Because all your prompts look the same in command line world.
+
+439
+00:39:39,000 --> 00:39:44,780
+And so the system that I'm lurking on locally is the one that I'm all pained up and it's
+
+440
+00:39:44,780 --> 00:39:45,780
+all Tmuxed up.
+
+441
+00:39:45,780 --> 00:39:58,940
+And so I like to have a very distinct separate terminal for any remote work because unless I'm pulling content down, then I'm clearly doing a context switch.
+
+442
+00:39:58,940 --> 00:40:06,880
+So I'm doing control tab to go between my two systems and I'm not at risk of doing that kind of screw up.
+
+443
+00:40:06,880 --> 00:40:09,240
+I actually do that same thing on stream.
+
+444
+00:40:09,900 --> 00:40:16,580
+So I will have a terminal that is sometimes even a different application.
+
+445
+00:40:16,580 --> 00:40:17,860
+In my case, GNOME terminal.
+
+446
+00:40:17,860 --> 00:40:21,080
+And I'll use that transparently or whatever on stream.
+
+447
+00:40:21,080 --> 00:40:24,820
+And then I'll have another terminal, an Alacrity terminal or something.
+
+448
+00:40:24,820 --> 00:40:30,260
+And that will be where I do my private stuff where I'm working with schedules for my students and stuff.
+
+449
+00:40:30,260 --> 00:40:32,740
+And that way I have that separation.
+
+450
+00:40:32,740 --> 00:40:39,600
+And that's just over the years I've just come to depend on that as kind of a safety net to not make that kind of mistake.
+
+451
+00:40:39,700 --> 00:40:41,860
+Because, you know, I work with thousands of systems.
+
+452
+00:40:41,860 --> 00:40:44,820
+And so on any given day, I could be connected to any system.
+
+453
+00:40:44,820 --> 00:40:47,320
+And a lot of times the systems were in the Fortune 500.
+
+454
+00:40:47,320 --> 00:40:53,160
+And so, you know, if I were to do something like that, you know, it could have been much more serious.
+
+455
+00:40:53,160 --> 00:40:58,600
+And so, you know, as a professional, I just find it safer to have that separation.
+
+456
+00:40:58,600 --> 00:41:04,800
+But that's, you know, in the worst case scenario, somebody has my same bindings on a remote system.
+
+457
+00:41:04,960 --> 00:41:10,920
+Well, you know, my Tmux would gobble it up and it would save me from doing something that would remind me that I'm on my local system.
+
+458
+00:41:10,920 --> 00:41:17,920
+So I'm okay with that, but it's a solid argument against doing what I'm doing to say, and to just use the default bindings.
+
+459
+00:41:17,920 --> 00:41:27,260
+But if you use the default bindings, it doesn't matter, because if you use the default bindings for Tmux and now you're connected to a remote system, how is that any different?
+
+460
+00:41:27,260 --> 00:41:31,420
+The remote system has now gobbled up Control-A and Control-B, right?
+
+461
+00:41:31,880 --> 00:41:35,740
+So now you're using a local system with control B and a remote system with control B.
+
+462
+00:41:35,740 --> 00:41:38,000
+So either way, you'll have the problem.
+
+463
+00:41:38,000 --> 00:41:44,620
+At least if you set up one differently in your personal config from the default, like I've done,
+
+464
+00:41:44,620 --> 00:41:49,520
+at least you can see that difference somewhat.
+
+465
+00:41:49,520 --> 00:41:56,800
+And frankly, that might make it safer for you to use your local TMUX sessions
+
+466
+00:41:56,800 --> 00:42:01,080
+to connect to remote systems rather than firing up a full separate terminal for me.
+
+467
+00:42:01,500 --> 00:42:05,580
+But I think it's important to remember to take stock of the fact that I'm talking about
+
+468
+00:42:05,580 --> 00:42:09,020
+just opening up one extra terminal, not 10.
+
+469
+00:42:09,020 --> 00:42:16,420
+And I've seen admins and people, in fact, I've seen streamers who fire up multiple terminals
+
+470
+00:42:16,420 --> 00:42:21,160
+and they're talking about the best desktop managers and they're debating about which
+
+471
+00:42:21,160 --> 00:42:26,360
+one deals with terminals the best and has managed like six or seven terminals all at
+
+472
+00:42:26,360 --> 00:42:26,820
+the same time.
+
+473
+00:42:26,820 --> 00:42:27,840
+And I'm just shaking my head.
+
+474
+00:42:27,840 --> 00:42:29,620
+I'm like, guys, no.
+
+475
+00:42:29,940 --> 00:42:35,940
+it's like, it's so much easier with T-Monks, because not only is it wicked fast, I mean,
+
+476
+00:42:35,940 --> 00:42:39,760
+the time of, the type of speed, I'm sorry, hey guys,
+
+477
+00:42:39,760 --> 00:42:56,440
+all right, so, so, I'll just wrap up here, so, um, I was just gonna say that, you know, it's,
+
+478
+00:42:56,440 --> 00:42:58,820
+You saw how fast it is, right?
+
+479
+00:42:58,820 --> 00:43:01,540
+You saw how fast it is to split those with T-Mucks.
+
+480
+00:43:01,540 --> 00:43:04,280
+I mean, there's really no comparison.
+
+481
+00:43:04,280 --> 00:43:05,800
+Oh, I think I just lost my stream.
+
+482
+00:43:05,800 --> 00:43:07,980
+I did.
+
+483
+00:43:07,980 --> 00:43:11,820
+So, actually, here we go.
+
+484
+00:43:11,820 --> 00:43:14,660
+So, let me go back here.
+
+485
+00:43:14,660 --> 00:43:18,620
+So, you've seen how fast it is to just split the stream.
+
+486
+00:43:18,620 --> 00:43:22,500
+You know, the amount of time it takes to split a pane
+
+487
+00:43:22,500 --> 00:43:26,760
+is way faster than it takes to fire up a new terminal.
+
+488
+00:43:26,760 --> 00:43:30,560
+I mean, it's like ridiculously faster.
+
+489
+00:43:30,560 --> 00:43:33,300
+And so that's objectively better
+
+490
+00:43:33,300 --> 00:43:34,860
+than having multiple terminals.
+
+491
+00:43:34,860 --> 00:43:37,500
+And that's all I'm going to say about that.
+
+492
+00:43:37,500 --> 00:43:39,420
+So a lot of people disagree with me.
+
+493
+00:43:39,420 --> 00:43:40,320
+They have to have, you know,
+
+494
+00:43:40,320 --> 00:43:41,580
+different terminals with different whatever.
+
+495
+00:43:41,580 --> 00:43:43,980
+Lots and lots of Neovim people like,
+
+496
+00:43:43,980 --> 00:43:46,060
+oh, Neovim lets you have multiple panes
+
+497
+00:43:46,060 --> 00:43:46,680
+or multiple terminals.
+
+498
+00:43:46,680 --> 00:43:49,060
+Like, okay, why would I ever do that?
+
+499
+00:43:49,060 --> 00:43:50,960
+I mean, I can open up a new pane
+
+500
+00:43:50,960 --> 00:43:52,180
+and open a brand new version of VI
+
+501
+00:43:52,180 --> 00:43:54,560
+in less than two seconds
+
+502
+00:43:54,560 --> 00:43:56,400
+so anyway
+
+503
+00:43:56,400 --> 00:43:58,280
+and not to mention the fact
+
+504
+00:43:58,280 --> 00:43:59,960
+that when you get all those hotkeys down
+
+505
+00:43:59,960 --> 00:44:00,740
+for your NeoVim
+
+506
+00:44:00,740 --> 00:44:02,280
+none of that's going to go with you
+
+507
+00:44:02,280 --> 00:44:03,420
+to another machine
+
+508
+00:44:03,420 --> 00:44:05,460
+whereas if you have T-Monks
+
+509
+00:44:05,460 --> 00:44:07,660
+or screen on another machine
+
+510
+00:44:07,660 --> 00:44:08,800
+all those skills transfer
+
+511
+00:44:08,800 --> 00:44:10,000
+so
+

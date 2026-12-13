@@ -1,0 +1,792 @@
+1
+00:00:00,000 --> 00:00:12,040
+La-tec. La-tec. Latex. La-tex-y? How do you say it? I don't know. Should we go? Should we ask
+
+2
+00:00:12,040 --> 00:00:18,160
+ChatGPT what ChatGPT says? ChatGPT can't produce anything. I wonder if I can make ChatGPT like
+
+3
+00:00:18,160 --> 00:00:22,900
+actually pronounce it. Should we try it? I'm gonna try it right now. Yeah, I'm gonna try it.
+
+4
+00:00:23,820 --> 00:00:34,580
+i'm gonna try it right now uh how do you pronounce la tech everybody fights over this
+
+5
+00:00:34,580 --> 00:00:38,200
+the pronunciation for latex is latex
+
+6
+00:00:38,200 --> 00:00:44,760
+well that was wrong i know that's wrong uh
+
+7
+00:00:44,760 --> 00:00:53,600
+and 10 seconds in is it is it really i who who's that person so okay so la tech is pronounced
+
+8
+00:00:53,600 --> 00:01:02,360
+latech latech or la tech knuth pronounces it la tech but knuth himself produces it as la tech
+
+9
+00:01:02,360 --> 00:01:10,120
+oh well there you go knuth is the guy who made it mr. donald knuth um why do you care about this
+
+10
+00:01:10,120 --> 00:01:15,740
+technology you're definitely going to hear about it over time so this video is not to get you going
+
+11
+00:01:15,740 --> 00:01:19,360
+on this it's just to help you not sound like you don't know what you're talking to take you to level
+
+12
+00:01:19,360 --> 00:01:26,460
+one knowledge on our 10-point scale. That means you know what it is. You maybe not used it. You
+
+13
+00:01:26,460 --> 00:01:33,040
+maybe don't need to use it, but you need to know what it is. So LaTeX is this tech. Actually,
+
+14
+00:01:33,040 --> 00:01:39,320
+let's ask ChatGPT again. I like this. This is fun. What is LaTeX? I'm going to read it from
+
+15
+00:01:39,320 --> 00:01:45,180
+see how well. I want to see how well ChatGPT does. LaTeX is a high-quality typesetting system.
+
+16
+00:01:45,180 --> 00:01:46,640
+You guys know what typesetting is?
+
+17
+00:01:46,640 --> 00:01:54,340
+Remember, typesetting, think of like an old medieval guy with like lead, you know, on like a thing.
+
+18
+00:01:54,340 --> 00:01:59,560
+And they're setting, you know, lead type, you know, they're setting fonts, like individual character fonts.
+
+19
+00:01:59,560 --> 00:02:04,020
+And they're putting leading in between each of the letters so that they have spacing.
+
+20
+00:02:04,020 --> 00:02:07,220
+You know, it's like something that people like me like really like, actually.
+
+21
+00:02:07,220 --> 00:02:08,140
+I really love typesetting.
+
+22
+00:02:08,140 --> 00:02:12,880
+I think I would love to get myself like an actual old school press and do typesetting.
+
+23
+00:02:12,880 --> 00:02:13,540
+I think it's really good.
+
+24
+00:02:13,540 --> 00:02:14,340
+That's what typesetting is.
+
+25
+00:02:14,680 --> 00:02:19,680
+So typesetters used to be paid to like make these single pages and they would like, it's
+
+26
+00:02:19,680 --> 00:02:20,860
+really, really cool stuff, right?
+
+27
+00:02:20,860 --> 00:02:24,640
+It's almost like blacksmithing, but for like books, book bindings and bookmaking, something
+
+28
+00:02:24,640 --> 00:02:24,880
+like that.
+
+29
+00:02:24,880 --> 00:02:26,000
+So that's what typesetting is.
+
+30
+00:02:26,000 --> 00:02:29,520
+So let's take it as a high quality typesetting system.
+
+31
+00:02:29,520 --> 00:02:34,560
+In other words, it's digital typesetting system that includes features designed for the production
+
+32
+00:02:34,560 --> 00:02:36,860
+of technical and scientific documentation.
+
+33
+00:02:36,860 --> 00:02:39,380
+That's what makes it special.
+
+34
+00:02:39,860 --> 00:02:44,800
+It's a programming language used primarily for writing documents in fields such as mathematics,
+
+35
+00:02:44,800 --> 00:02:48,600
+physics, computer science, and economics, engineering, and is allowed complex mathematical
+
+36
+00:02:48,600 --> 00:02:50,620
+equations, algorithms, symbols.
+
+37
+00:02:50,620 --> 00:02:53,500
+LaTeX is also used for typesetting articles, books, and other publications.
+
+38
+00:02:53,500 --> 00:03:00,360
+In fact, LaTeX is the standard in the academic world for producing textbooks, pretty much.
+
+39
+00:03:00,360 --> 00:03:04,780
+And there's been a lot of different approaches that come to LaTeX.
+
+40
+00:03:05,400 --> 00:03:23,840
+This video is linked to the video about Markdown because, you know, one of the things when I thought about how to potentially reinvent the World Wide Web, which I absolutely tried, something called the Knowledge Exchange Grid, you know, the question kept coming up.
+
+41
+00:03:23,840 --> 00:03:32,640
+if you wanted to have a unified uh method or syntax for all knowledge um what are what types
+
+42
+00:03:32,640 --> 00:03:39,440
+of knowledge would you have to be able to convey um obviously text is the big one right but then if
+
+43
+00:03:39,440 --> 00:03:44,320
+you think um yeah tech was originally the art uh the typeset of the art of computer programming yeah
+
+44
+00:03:44,320 --> 00:03:49,920
+thank you for that ronnie yeah so you know the other piece of this is inevitably you're going
+
+45
+00:03:49,920 --> 00:03:56,420
+going to ask yourself, how do I make a diagram that's reproducible that I can represent as text,
+
+46
+00:03:56,420 --> 00:04:04,320
+right? How do I make a anything? How do I make a very complicated mathematical equation?
+
+47
+00:04:04,320 --> 00:04:12,740
+And, you know, we did another video on scalable vector graphics versus rasterized images,
+
+48
+00:04:12,740 --> 00:04:19,640
+which is, you know, dots versus instructions. And LaTeX is in the instructions category. In fact,
+
+49
+00:04:19,920 --> 00:04:30,880
+I'm going to go ahead and ask ChatGPT, what is the relationship between LaTeX and PDF or PostScript?
+
+50
+00:04:30,880 --> 00:04:44,720
+PostScript was the instruction set language created to tell mostly laser printers how to draw our documents in a way that was, you know, consistent and typeset down to the, you know, the individual DPI.
+
+51
+00:04:45,520 --> 00:04:47,120
+LaTeX is a typesetting system.
+
+52
+00:04:47,120 --> 00:04:50,100
+Blah, PDF, and Postscript are both file formats
+
+53
+00:04:50,100 --> 00:04:51,480
+that can be used to save any documents
+
+54
+00:04:51,480 --> 00:04:52,720
+that are designed to present documents.
+
+55
+00:04:52,720 --> 00:04:54,800
+So that's the relationship.
+
+56
+00:04:54,800 --> 00:04:56,980
+When you prepare a document using LaTeX,
+
+57
+00:04:56,980 --> 00:04:59,060
+you can convert or compile that document
+
+58
+00:04:59,060 --> 00:05:00,680
+into a PDF or Postscript file.
+
+59
+00:05:00,680 --> 00:05:02,520
+This is typically done so that the document
+
+60
+00:05:02,520 --> 00:05:03,840
+can be easily shared or published.
+
+61
+00:05:03,840 --> 00:05:06,120
+The PDF or Postscript file will maintain
+
+62
+00:05:06,120 --> 00:05:07,240
+the same formatting appearance.
+
+63
+00:05:07,240 --> 00:05:10,220
+In other words, the use of LaTeX to create
+
+64
+00:05:10,220 --> 00:05:11,140
+and format your document,
+
+65
+00:05:11,140 --> 00:05:12,580
+and then you can use PDF or Postscript
+
+66
+00:05:12,580 --> 00:05:13,700
+to share the document.
+
+67
+00:05:14,360 --> 00:05:20,080
+All right. So that would seem to me that there is no relationship, that LaTeX is its own
+
+68
+00:05:20,080 --> 00:05:28,040
+instruction set about how things should be viewed and seen. And Postscript and PDF, which is built
+
+69
+00:05:28,040 --> 00:05:34,400
+on top of Postscript by the Adobe company, of course, and originally Apple, are instructions
+
+70
+00:05:34,400 --> 00:05:41,560
+specifically for how to draw that thing on the printer or on the screen. And yes, I am. And so
+
+71
+00:05:41,560 --> 00:05:47,680
+So PDF is an evaluated PS file to prevent arbitrary code execution within a file.
+
+72
+00:05:47,680 --> 00:05:48,420
+Okay, right.
+
+73
+00:05:48,420 --> 00:05:53,200
+So this becomes, that's the extent of it.
+
+74
+00:05:53,200 --> 00:05:56,940
+Now, why do you care and what does this have to do with Markdown?
+
+75
+00:05:56,940 --> 00:06:05,260
+Well, if you're trying to do mathematical symbols, and by that I mean, so let's see if
+
+76
+00:06:05,260 --> 00:06:18,360
+can show you here. Math examples, examples using LaTeX. Okay, so I'm trying to see, here's an
+
+77
+00:06:18,360 --> 00:06:25,720
+example for you. Here's a random hit from the math department. Math departments live for LaTeX.
+
+78
+00:06:25,720 --> 00:06:34,760
+As you can see here, oops, here we go. So here we can see that the dollar sign in line,
+
+79
+00:06:34,760 --> 00:06:39,320
+we didn't do we talked about inline formatting before we see that the dollar sign inline
+
+80
+00:06:39,320 --> 00:06:47,640
+formatting is there's a language for representing this typeset equation ax to the second plus b to
+
+81
+00:06:47,640 --> 00:06:55,640
+the x plus b times x plus c equals zero and you can see how they get represented you can see that
+
+82
+00:06:55,640 --> 00:07:01,560
+there are limits look at here's a here's some la tech code down here for limits and you i mean it
+
+83
+00:07:01,560 --> 00:07:08,280
+It goes without saying that you cannot have, you know, a method of knowledge exchange and
+
+84
+00:07:08,280 --> 00:07:10,560
+knowledge sharing without LaTeX.
+
+85
+00:07:10,560 --> 00:07:17,680
+It does make me wonder, quite frankly, why LaTeX was not included in the original design
+
+86
+00:07:17,680 --> 00:07:23,400
+coming from CERN, of all places, you know, and here we go.
+
+87
+00:07:23,400 --> 00:07:24,940
+Here's an actual block.
+
+88
+00:07:24,940 --> 00:07:27,620
+This is a LaTeX block.
+
+89
+00:07:27,620 --> 00:07:29,560
+Notice it has two dollar signs, okay?
+
+90
+00:07:29,960 --> 00:07:36,600
+so the double dollar sign so the reason that this is related to markdown is because latex
+
+91
+00:07:36,600 --> 00:07:45,240
+has been added to every major version of markdown that is supported on the interwebs right now
+
+92
+00:07:45,240 --> 00:07:53,960
+which i actually think is tremendously uh huge news that includes github flavored markdown
+
+93
+00:07:55,480 --> 00:08:02,540
+And while it's true that it's not all of LaTeX, and we'll get there, it's generally true to say
+
+94
+00:08:02,540 --> 00:08:10,080
+that LaTeX is now the industry standard for sharing mathematical equations, period.
+
+95
+00:08:10,080 --> 00:08:14,280
+And if you are doing anything in math, and that includes machine learning,
+
+96
+00:08:14,280 --> 00:08:17,780
+you must learn it at some point.
+
+97
+00:08:17,780 --> 00:08:19,320
+And I have a fun story about this.
+
+98
+00:08:19,320 --> 00:08:23,740
+So I don't know LaTeX very well.
+
+99
+00:08:23,740 --> 00:08:27,100
+i have to go look it up if i ever want to do any of this i don't do a lot of mathematical writing
+
+100
+00:08:27,100 --> 00:08:34,380
+even though i have like 300 level calculus in college um and i was sharing law tech and and
+
+101
+00:08:34,380 --> 00:08:41,820
+and um specifically k-techs and math jacks uh which are all related uh we'll get into that later
+
+102
+00:08:41,820 --> 00:08:49,020
+but i shared it with somebody that i was mentoring and um quite a quite a brilliant kid at the time
+
+103
+00:08:49,660 --> 00:08:56,860
+and um he must have been 13 and i mean this this is the kind of guy who got sent this is no kidding
+
+104
+00:08:56,860 --> 00:09:00,620
+he that this is a separate story but he got he got sent to the principal's office
+
+105
+00:09:00,620 --> 00:09:07,340
+for using the linux terminal um through ssh into skill stack so he could do some of his
+
+106
+00:09:07,340 --> 00:09:11,500
+projects because he was bored during his other class and somebody saw him with a terminal open
+
+107
+00:09:11,500 --> 00:09:14,620
+on his mac and they reported him for hacking his teacher didn't know what he was doing sending the
+
+108
+00:09:14,620 --> 00:09:19,460
+the principles and he had to sit there and justify to the principal that he was not hacking anything
+
+109
+00:09:19,460 --> 00:09:28,320
+that's a true story that actually happened um so this same guy um was taking notes in his math
+
+110
+00:09:28,320 --> 00:09:34,060
+class in his math and chemistry class in law tech and one time i was like i looked over his shoulder
+
+111
+00:09:34,060 --> 00:09:38,440
+because i taught him markdown and some of that stuff and exposed him to it and exposed him to
+
+112
+00:09:38,440 --> 00:09:43,900
+pandoc which is which is what all the you know invented by a berkeley professor for for writing
+
+113
+00:09:43,900 --> 00:09:52,000
+all this crazy, amazing stuff. And, and so, so then, you know, I, I was like, what, you know,
+
+114
+00:09:52,000 --> 00:09:55,800
+he's like, oh, he was just like randomly working on his stuff. It wasn't even really showing it to
+
+115
+00:09:55,800 --> 00:09:59,540
+me. And I looked at him and said, what the hell is that? He's like, oh, that's my notes. I'm like,
+
+116
+00:09:59,540 --> 00:10:07,400
+what? And he, he had been taking his notes in Markdown and LaTeX for school. And he basically
+
+117
+00:10:07,400 --> 00:10:15,260
+wrote his own textbook i mean it was the quality of the typesetting of his markdown page um you
+
+118
+00:10:15,260 --> 00:10:20,620
+know it's particularly impressive when it's like these these these these big sections like this
+
+119
+00:10:20,620 --> 00:10:25,760
+you know because it's these like big monstrous equations and he he he was so bored in his class
+
+120
+00:10:25,760 --> 00:10:32,380
+that he decided to learn la tech this is in like junior high and he is in la tech and so he he
+
+121
+00:10:32,380 --> 00:10:35,660
+learned it and then he started writing all his equations and it made it more fun for him
+
+122
+00:10:35,660 --> 00:10:42,680
+plus you know if you get the thing wrong and and so he had he basically typeset his all of his
+
+123
+00:10:42,680 --> 00:10:48,120
+notes using la tech and and markdown and i was just so impressed i was like his teachers must
+
+124
+00:10:48,120 --> 00:10:54,780
+have hated him because he was literally producing textbooks they have no idea what markdown even is
+
+125
+00:10:54,780 --> 00:10:59,700
+um and you know i just i just love that story because i mean it was just so intense
+
+126
+00:10:59,700 --> 00:11:05,420
+so like matrices and things like this you know um so i mean if there's at least one person out
+
+127
+00:11:05,420 --> 00:11:10,260
+there who has a little bit more fun taking notes, who hears about LaTeX, you know, and MathJax and
+
+128
+00:11:10,260 --> 00:11:14,680
+K-Tech. And then, you know, maybe something good will come up in this video. I'm not going to teach
+
+129
+00:11:14,680 --> 00:11:18,020
+you how to do it because I don't know how to do it. Never done it. I always have to look it up
+
+130
+00:11:18,020 --> 00:11:23,800
+every time I want to do it. And quite frankly, you don't need it, right? The only time you need
+
+131
+00:11:23,800 --> 00:11:31,220
+it is if you need math. And that brings us to the next topic. What is MathJax and what are LaTeX?
+
+132
+00:11:31,860 --> 00:11:33,060
+And what does it have to do?
+
+133
+00:11:33,060 --> 00:11:35,800
+So what is KTEC?
+
+134
+00:11:35,800 --> 00:11:37,600
+Let's talk about that one first.
+
+135
+00:11:37,600 --> 00:11:43,240
+KTEC, I guess, is a script for typesetting math and web browser developed by Khan Academy.
+
+136
+00:11:43,240 --> 00:11:46,720
+It is designed to write our mathematical notation to pass in an easy learning format.
+
+137
+00:11:46,720 --> 00:11:50,260
+Unlike other scripts, KTEC doesn't require a web browser's machine to do anything.
+
+138
+00:11:50,260 --> 00:11:53,200
+It renders equations server-side.
+
+139
+00:11:53,200 --> 00:11:56,500
+So KTEC is a form of LaTeX.
+
+140
+00:11:56,500 --> 00:12:01,200
+Yeah, you can do pretty much anything with LaTeX.
+
+141
+00:12:01,860 --> 00:12:10,980
+it was invented by Donald Knuth, I'm pretty sure, to do his first book. And he wrote his own language
+
+142
+00:12:10,980 --> 00:12:16,100
+to make the book. And you can use LaTeX for presentations. You can do it for all kinds of
+
+143
+00:12:16,100 --> 00:12:22,960
+different things. There is one other thing, and that is MathJax. Now, MathJax is an open-source
+
+144
+00:12:22,960 --> 00:12:27,220
+JavaScript display engine that produces high-quality mathematical typesetting. In a web
+
+145
+00:12:27,220 --> 00:12:33,040
+browser. It uses web-based fonts, SPG, and HTML to display mathematical symbols and equations.
+
+146
+00:12:33,040 --> 00:12:38,420
+MathJax is comparable to screen readers for accessibility, blah. So, MathJax actually supports
+
+147
+00:12:38,420 --> 00:12:45,160
+cautech or whatever, but the difference is that MathJax is in the client, right? So,
+
+148
+00:12:45,160 --> 00:12:51,740
+when we use, we're going to learn, I'll probably do an extra video on how to use MakeDocs,
+
+149
+00:12:52,080 --> 00:12:56,860
+which is what I use for Skillstack.
+
+150
+00:12:56,860 --> 00:12:57,800
+Let me show you.
+
+151
+00:12:57,800 --> 00:13:03,220
+So MakeDocs is the tool that I use to take this markdown,
+
+152
+00:13:03,220 --> 00:13:09,400
+and it uses Python markdown and converts it into what you see here.
+
+153
+00:13:09,400 --> 00:13:11,660
+So here's the documentation.
+
+154
+00:13:11,660 --> 00:13:15,260
+What does this have to do with LaTeX?
+
+155
+00:13:15,260 --> 00:13:18,280
+Well, I've actually added in the material theme
+
+156
+00:13:18,280 --> 00:13:22,100
+the support for, I think,
+
+157
+00:13:22,100 --> 00:13:25,800
+MathJax. Maybe I didn't. Oh, I didn't add it to this one.
+
+158
+00:13:25,800 --> 00:13:29,180
+No, I didn't. Okay. I don't have it in mind. I take it all back.
+
+159
+00:13:29,180 --> 00:13:33,680
+But you can. The point is you can add support for
+
+160
+00:13:33,680 --> 00:13:38,240
+MathJax, which is a JavaScript library, which will render the equations in the web
+
+161
+00:13:38,240 --> 00:13:42,300
+browser, right? And any of that stuff can then be saved as a PDF
+
+162
+00:13:42,300 --> 00:13:46,080
+and printed. The difference is that I think
+
+163
+00:13:46,080 --> 00:13:52,700
+Kotech or whatever is server-side and LaTeX, of course, requires a whole bunch of other stuff.
+
+164
+00:13:52,700 --> 00:13:58,940
+If you know Linux, and we'll talk about this later, if you know about man pages, so man ls,
+
+165
+00:13:58,940 --> 00:14:09,180
+this is using Postscript, but there are forms of man pages that can be created using LaTeX as well.
+
+166
+00:14:09,180 --> 00:14:15,400
+So LaTeX is generally considered to have a pretty steep learning curve. It's not for everybody.
+
+167
+00:14:15,400 --> 00:14:21,660
+and math jacks which is mostly just the math part of la tech allows la tech to be included in markdown
+
+168
+00:14:21,660 --> 00:14:29,000
+and so the last thing we have to cover is how to put it into your markdown um and that the only
+
+169
+00:14:29,000 --> 00:14:35,900
+thing you need to know there is quite simply um if your platform supports it you want to use two
+
+170
+00:14:35,900 --> 00:14:44,820
+dollar signs um in your own code block right uh actually let's let's see let's see let's let's try
+
+171
+00:14:44,820 --> 00:14:50,020
+this. Shall we try this? Let's try this. Let's try it. It's always more fun to experiment. So
+
+172
+00:14:50,020 --> 00:15:00,000
+where is my stuff? I'm trying to find it. Oh, it's over here, right? All right, let's go make a,
+
+173
+00:15:00,000 --> 00:15:05,460
+let's make a test. I just kind of want to see it. Let's try it. Yeah, yeah, yeah, yeah. Let's add a
+
+174
+00:15:05,460 --> 00:15:19,320
+new file, create a new file. Let's call it md lautech.md. This is some lautech. I think it's
+
+175
+00:15:19,320 --> 00:15:26,040
+actually rendering it using matchaxe. We'll paste it in there. Now, something I do know is I'm pretty
+
+176
+00:15:26,040 --> 00:15:31,800
+sure you have to put this on a separate line. I don't know. I don't know. Let's try it. Let's see
+
+177
+00:15:31,800 --> 00:15:36,620
+what happens. I know this works with Pandoc, so I've never used it with GitHub. GitHub apparently
+
+178
+00:15:36,620 --> 00:15:46,900
+has support for those, so let's go ahead and try. Commit changes, LaTeX, and then it's displayed to
+
+179
+00:15:46,900 --> 00:15:55,660
+the user. Okay, yep, there we go. Check it out. Wow, look at that. You see that? And it's displayed
+
+180
+00:15:55,660 --> 00:16:07,120
+to the user. That's very cool. So there you go. And let's go ahead and see. And what about stuff
+
+181
+00:16:07,120 --> 00:16:14,100
+inline like, and this can be something simple. Is pi a thing? I can't remember.
+
+182
+00:16:14,100 --> 00:16:23,080
+I don't, cancel. Preview. Oh yeah, pi is a thing. Let's actually find something better though to
+
+183
+00:16:23,080 --> 00:16:28,820
+display let's find some inline stuff that's more fun um again i don't know what i'm doing so
+
+184
+00:16:28,820 --> 00:16:36,900
+uh let's find a good oh here's a pretty one i like this oh look at this uh is square root
+
+185
+00:16:36,900 --> 00:16:42,500
+look at that for example in square root blah blah blah oh wow look at that isn't that pretty
+
+186
+00:16:42,500 --> 00:16:51,720
+so copy and um just as a reminder what if you want to show the actual text the way they're doing it
+
+187
+00:16:51,720 --> 00:16:58,720
+um let's try this let's preview that oh look at that look at that pretty pretty pretty thing
+
+188
+00:16:58,720 --> 00:17:07,900
+and so but if you wanted to say uh which is i did a backtick here remember the backtick thing
+
+189
+00:17:07,900 --> 00:17:23,660
+that says verbatim uh uh uh in la tech okay so that should there we go so so if you want to see
+
+190
+00:17:23,660 --> 00:17:29,560
+the actual source code you see it there and you see it there and i mean that's pretty much it
+
+191
+00:17:29,560 --> 00:17:34,700
+that's pretty dang cool don't you admit that is so cool so that's how you do it that's what
+
+192
+00:17:34,700 --> 00:17:38,000
+LaTeX is, that's what MatchX is, that's what Contech is. You're going to hear about that stuff.
+
+193
+00:17:38,000 --> 00:17:42,280
+If you have a need for it, you can pretty much use it everywhere. The fact that you can use it on
+
+194
+00:17:42,280 --> 00:17:47,800
+GitHub now is tremendously encouraging and exciting. You can use it in Pandoc, of course.
+
+195
+00:17:47,800 --> 00:17:54,060
+You have been in for a very, very long time. And you can use it in MakeDocs, too. And in the world
+
+196
+00:17:54,060 --> 00:17:59,900
+of AI, where math is more and more a thing, you know, reach for it and use it if you know how and
+
+197
+00:17:59,900 --> 00:18:04,020
+you need to. If I were going to be doing notes again, I would definitely learn it. I don't know
+
+198
+00:18:04,020 --> 00:18:09,440
+it. So eventually I probably do want to learn it myself. So that's it. Have fun with that.
+

@@ -1,0 +1,224 @@
+1
+00:00:00,000 --> 00:00:06,520
+somebody we're like taking journey down memory lane remembering like old stuff like macromedia
+
+2
+00:00:06,520 --> 00:00:14,320
+and hypercard um metadata what is it what is metadata and why do you care um i don't know
+
+3
+00:00:14,320 --> 00:00:24,980
+let's ask chat gpt chat gpt knows all uh what is metadata it's data about the data that's so meta
+
+4
+00:00:24,980 --> 00:00:31,760
+metadata is data that provides information about other data wow my mind was blown in other words
+
+5
+00:00:31,760 --> 00:00:36,520
+this data about data it used to provide documentation for data products in basic form
+
+6
+00:00:36,520 --> 00:00:42,960
+metadata answers who what when where why and how about everything facet of the data who made it
+
+7
+00:00:42,960 --> 00:00:48,580
+where to come from for example in a photo metadata is about where it was oh no i've given up my
+
+8
+00:00:48,580 --> 00:00:55,620
+location so that's what metadata is but related to html where does the metadata go and the answer
+
+9
+00:00:55,620 --> 00:01:05,300
+to that is right here inside of the head element notice it's head element not header not heading
+
+10
+00:01:05,300 --> 00:01:11,540
+head okay so inside of the head element is an element called title um in our code that we've
+
+11
+00:01:11,540 --> 00:01:16,660
+been working on you'll see that right away uh there's a title down there somebody change that to
+
+12
+00:01:17,460 --> 00:01:25,220
+hello world um and auto save then you'll see that pop up on our website here there's videos
+
+13
+00:01:25,220 --> 00:01:32,260
+about how to set all this up in other places um see here it says hello world as as the title of
+
+14
+00:01:32,260 --> 00:01:41,620
+the page uh apparently uh metadata is considered um the title is considered metadata uh even though
+
+15
+00:01:41,620 --> 00:01:49,620
+it's very common um to have uh a heading match the title not always right uh we don't have this yet
+
+16
+00:01:49,620 --> 00:01:54,260
+we don't know about how to do this but this would you know this would be common uh so i just want
+
+17
+00:01:54,260 --> 00:02:01,300
+to throw one of these out there at you um uh if i can do it right um just to give you a sense of it
+
+18
+00:02:01,300 --> 00:02:07,140
+so there hello world and hello world match the title but those are two different things um so
+
+19
+00:02:07,140 --> 00:02:12,900
+the metadata uh for the title which is enclosed in in the beginning and ending title tags
+
+20
+00:02:12,900 --> 00:02:18,420
+uh or the starting and ending um is is in there now we have we have other metadata in here too
+
+21
+00:02:18,420 --> 00:02:25,460
+and this actually has the meta keyword um and i want to spend a little bit of time talking about
+
+22
+00:02:25,460 --> 00:02:34,260
+this so um actually i'm just going to tell you that this metadata should be the kind of metadata
+
+23
+00:02:34,260 --> 00:02:41,060
+you should just add standard uh again the way we got this is we studied html5 and we picked the the
+
+24
+00:02:41,060 --> 00:02:46,340
+template that that was provided for us but but it is pretty safe to say that having these two things
+
+25
+00:02:46,340 --> 00:02:54,660
+is very important if you want it to be consistent um the extent of this video is to cover the
+
+26
+00:02:54,660 --> 00:03:04,180
+things that are necessary to make a web page document not an app um there's considerably more
+
+27
+00:03:04,180 --> 00:03:10,180
+metadata that needs to be added if you're making an app of any kind, anything that uses JavaScript.
+
+28
+00:03:10,180 --> 00:03:17,080
+When you're just creating something that's going to be a document, then you just need to tell the
+
+29
+00:03:17,080 --> 00:03:23,220
+document what kind of characters are being used. That's what this is. And, you know, how the
+
+30
+00:03:23,220 --> 00:03:29,360
+viewport should be viewed on a phone or elsewhere. And you can look up what those individual metadata
+
+31
+00:03:29,360 --> 00:03:37,380
+types are about. There's another metadata tag to automatically redirect the page to another page.
+
+32
+00:03:37,380 --> 00:03:45,880
+And again, you can read about all the metadata tags in the standard. And I mean, I would start
+
+33
+00:03:45,880 --> 00:03:52,580
+with the standard. If you want further, you know, elucidation about what is in the standard,
+
+34
+00:03:52,580 --> 00:03:58,940
+you feel free to go to wherever you want, the Mozilla Developer Network, to HTML W3 schools
+
+35
+00:03:58,940 --> 00:04:05,060
+or whatever for CodeCamp, but start with the standard, and if you need more explanation,
+
+36
+00:04:05,060 --> 00:04:09,980
+come look at that. So here we go. Here's the title element. You can read about it here. The head
+
+37
+00:04:09,980 --> 00:04:15,980
+has no other title element text. It gives you the very, very, you know, down and dirty details about
+
+38
+00:04:15,980 --> 00:04:21,880
+it. We are not going to talk about the base element or the link element for now. These are
+
+39
+00:04:21,880 --> 00:04:28,840
+things that are related to other stuff. We will talk about base when we talk about linking later.
+
+40
+00:04:28,940 --> 00:04:31,460
+So the base, I guess we can talk about it.
+
+41
+00:04:31,460 --> 00:04:39,460
+The base just tells the web browser where this should be considered in terms for referencing,
+
+42
+00:04:39,460 --> 00:04:42,000
+like when we're trying to link to some other thing.
+
+43
+00:04:42,000 --> 00:04:46,880
+So for example, base, this is the URL where this thing lives.
+
+44
+00:04:46,880 --> 00:04:51,240
+And that tells the browser what it should already kind of know based on where it's at.
+
+45
+00:04:51,240 --> 00:04:56,460
+And it's using a syntax from URL links, which we have not yet talked about.
+
+46
+00:04:56,520 --> 00:05:01,600
+We'll talk about it when we talk about links using an hrep, which is a very specific attribute
+
+47
+00:05:01,600 --> 00:05:06,820
+used in hyperlinks, and that's what this anchor tag is right here.
+
+48
+00:05:06,820 --> 00:05:11,420
+So those are the base metadata that you need.
+
+49
+00:05:11,420 --> 00:05:17,920
+The other ones will be talked about in other videos, particularly the style.
+
+50
+00:05:17,920 --> 00:05:23,700
+We are not going to talk about the style element until we talk about CSS, which changes the
+
+51
+00:05:23,700 --> 00:05:30,560
+look and feel of a page and that we're going to skip that for now. So, so that is it. That is it
+
+52
+00:05:30,560 --> 00:05:37,340
+for metadata. There's not much to know. Uh, there's meta. And, and if you want to understand
+
+53
+00:05:37,340 --> 00:05:43,980
+UTF-8, there's another video on Unicode. We'll do that. Um, but you know, that's, that's it.
+
+54
+00:05:43,980 --> 00:05:48,240
+That's it. The main thing is title, right? You got to change the title and that's how you do it.
+
+55
+00:05:48,240 --> 00:05:52,860
+Uh, and by the way, if you dynamically change that title with the script, it'll change the title
+
+56
+00:05:52,860 --> 00:05:59,780
+live too right where it's that there and you can do some fun things with that so have a look at that
+

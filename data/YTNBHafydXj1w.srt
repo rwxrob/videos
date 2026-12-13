@@ -1,0 +1,2692 @@
+1
+00:00:00,000 --> 00:00:10,000
+so let's get going here welcome to uh rwx rob gg again uh this is a another video that i actually
+
+2
+00:00:10,000 --> 00:00:16,560
+planned to do uh this is video yes this video is going to involve bash and rust um so if you want
+
+3
+00:00:16,560 --> 00:00:21,760
+to watch what's going on i'm using bash as an example of an interpreter language i'm using rust
+
+4
+00:00:21,760 --> 00:00:28,800
+as an example of a compiled language uh you could equally do python versus c uh versus is i got to
+
+5
+00:00:28,800 --> 00:00:34,960
+tell you versus is is not really it's a little bit of a clickbait title i i admit it uh it's not
+
+6
+00:00:34,960 --> 00:00:41,240
+really versus they're two different tools for two different purposes um and they really go together
+
+7
+00:00:41,240 --> 00:00:47,480
+we've actually talked a lot about uh sort of the the rapid increase in interpreted language usage
+
+8
+00:00:47,480 --> 00:00:55,340
+to over you know from 2000 through like 2013 and then the massive sort of like you know movement
+
+9
+00:00:55,340 --> 00:01:00,120
+away from interpreted languages. Now the LLVM came in and then we started seeing lots of compiled
+
+10
+00:01:00,120 --> 00:01:05,900
+languages. Go, Rust, Crystal, Julia, a bunch of compiled stuff. And I'm going to save that for
+
+11
+00:01:05,900 --> 00:01:14,560
+another video. I have done another video already that covers kind of my take on the history and
+
+12
+00:01:14,560 --> 00:01:19,360
+how we kind of moved through interpreted languages. We've come full circle back to compiled languages
+
+13
+00:01:19,360 --> 00:01:22,860
+for the most part, but not entirely. I mean, there's still a lot of value in interpreted
+
+14
+00:01:22,860 --> 00:01:29,060
+languages. So what does that even mean? That's what this video is about. And so you have scripts
+
+15
+00:01:29,060 --> 00:01:34,280
+versus programs. Those are the words people use all the time against each other. And so we're
+
+16
+00:01:34,280 --> 00:01:38,080
+going to talk about what that means. I'm not going to go deeply into Bash. I'm not going to go deeply
+
+17
+00:01:38,080 --> 00:01:43,600
+into Rust, but I am going to show you the differences between the two. So in fact, let's
+
+18
+00:01:43,600 --> 00:01:49,880
+jump right into it. I do have a Twitter post that I just recently made. I'm going to pull up right
+
+19
+00:01:49,880 --> 00:01:58,020
+now uh so i just put it to our post here um again twitter.com rwxrob uh there is definitely a reason
+
+20
+00:01:58,020 --> 00:02:02,640
+we have interpreted languages and compiled ones so just quickly i'm rather than showing you how
+
+21
+00:02:02,640 --> 00:02:06,340
+these work everything i'm going to use these screenshots to show you the difference uh both
+
+22
+00:02:06,340 --> 00:02:12,860
+of these programs do the same thing uh in fact i'm gonna go show you what they do i'm gonna look
+
+23
+00:02:12,860 --> 00:02:19,500
+into my little challenge directory uh and this is hello world so this is this is this is uh uh i'm
+
+24
+00:02:19,500 --> 00:02:23,100
+of giving away one of the challenges so this is something you should know about me we we plan on
+
+25
+00:02:23,100 --> 00:02:28,940
+doing uh rwx.gg will have a lot of challenges based on the language i like challenge based
+
+26
+00:02:28,940 --> 00:02:33,500
+programming because it's and because it helps you learn in a fun way kind of a gamified way
+
+27
+00:02:33,500 --> 00:02:38,380
+and so the first challenge for rust which i was doing the other night uh with uh with gabe actually
+
+28
+00:02:38,380 --> 00:02:42,220
+and we were playing around with rust uh we're new to the language so we thought we'd have some fun
+
+29
+00:02:42,220 --> 00:02:46,220
+with it and and here let me just write up the challenge for you so you can get an idea of what
+
+30
+00:02:46,220 --> 00:02:50,380
+it's about at the same time i'll be going through all the challenges uh walkthroughs of the challenges
+
+31
+00:02:50,380 --> 00:02:55,020
+eventually but this is this is what it's doing and then i'll run it and we can see and then we'll
+
+32
+00:02:55,020 --> 00:02:58,540
+show you the difference between this language and the other language so we're using an actual
+
+33
+00:02:58,540 --> 00:03:05,660
+example instead of just me uh you know talking about it um so uh okay interpretation means
+
+34
+00:03:05,660 --> 00:03:10,220
+somebody else's program how many should i know just curious i'm stuck with cc++ and use python
+
+35
+00:03:10,220 --> 00:03:13,880
+on do simple scripts that's a big question which language to use if you go
+
+36
+00:03:13,880 --> 00:03:20,900
+to rbx.gg/lang I've got a write up there of the languages I feel like
+
+37
+00:03:20,900 --> 00:03:26,420
+everybody should learn first and why and so if you want to you know if you want
+
+38
+00:03:26,420 --> 00:03:29,360
+to read through that list you can you can understand I believe picking a
+
+39
+00:03:29,360 --> 00:03:33,440
+language is largely about understanding how languages work when you're a
+
+40
+00:03:33,440 --> 00:03:37,280
+beginner rather than getting a job but it depends on what your needs are right
+
+41
+00:03:37,280 --> 00:03:41,380
+If you need to get a job immediately, then maybe you want to learn, you know, just go
+
+42
+00:03:41,380 --> 00:03:44,440
+to get that job at that company that you want to work at that has an internship open right
+
+43
+00:03:44,440 --> 00:03:46,300
+now or something like that.
+
+44
+00:03:46,300 --> 00:03:49,160
+Rust might not be your first pick because there's not as many jobs in Rust.
+
+45
+00:03:49,160 --> 00:03:50,460
+There are more now.
+
+46
+00:03:50,460 --> 00:03:56,500
+Anyway, so let's talk about what this challenge is and how it relates to the bass one.
+
+47
+00:03:56,500 --> 00:04:00,060
+In fact, I'm going to go back to the, well, you know what?
+
+48
+00:04:00,060 --> 00:04:04,180
+It's more fun to reveal how easy Bash is compared to Rust.
+
+49
+00:04:04,180 --> 00:04:06,000
+So we'll do it that way.
+
+50
+00:04:06,000 --> 00:04:11,380
+so install the rust language tool so this is a challenge the hello rust challenge uh create a
+
+51
+00:04:11,380 --> 00:04:17,500
+hello world rust command uh using only rust c which is the compiler uh so the first thing to know
+
+52
+00:04:17,500 --> 00:04:26,120
+about oh you like those go help us mike thanks uh it's a sure 55 um classic so if you um if you
+
+53
+00:04:26,120 --> 00:04:30,580
+know anything about languages you know computer languages come in two styles uh there are there
+
+54
+00:04:30,580 --> 00:04:34,880
+are interpreted languages and then there are compiled languages the fact of the matter is is
+
+55
+00:04:34,880 --> 00:04:41,380
+that all languages are compiled if you really are pedantic about it. It just depends on what
+
+56
+00:04:41,380 --> 00:04:49,800
+you have to do. So as a developer, as a programmer, when you work with a compiled language in
+
+57
+00:04:49,800 --> 00:04:55,960
+the common vernacular, that means that you are doing a compilation yourself. You're running
+
+58
+00:04:55,960 --> 00:05:03,360
+a compiler and the resulting binary file is what you get. And I'll show you about that
+
+59
+00:05:03,360 --> 00:05:10,480
+a second uh when you are using an interpreted language uh you just type the commands and run it
+
+60
+00:05:10,480 --> 00:05:16,240
+and it works and in order for that to work though you have to run an interpreter and the interpreter
+
+61
+00:05:16,240 --> 00:05:22,720
+is interpreting all of those things for you the interpreter itself was compiled and in some cases
+
+62
+00:05:22,720 --> 00:05:29,200
+the interpreter will even compile your language before it runs it such as python uh pearl note
+
+63
+00:05:29,200 --> 00:05:30,080
+Oh, actually, Perl doesn't do that.
+
+64
+00:05:30,080 --> 00:05:32,000
+Python does that.
+
+65
+00:05:32,000 --> 00:05:33,440
+Java does that.
+
+66
+00:05:33,440 --> 00:05:39,880
+So compilation is the act of taking, what about, yeah, paralog, yeah.
+
+67
+00:05:39,880 --> 00:05:47,020
+So compilation is the act of taking code that you understand as a human, more or less.
+
+68
+00:05:47,020 --> 00:05:49,420
+You'll see it's sometimes harder to understand than others.
+
+69
+00:05:49,420 --> 00:05:57,140
+And turning that code, your human code, into machine code that can be directly injected
+
+70
+00:05:57,140 --> 00:06:00,980
+it into memory given to the kernel and run.
+
+71
+00:06:00,980 --> 00:06:06,320
+And even that code is sort of interpreted at the low, low level, but into system calls
+
+72
+00:06:06,320 --> 00:06:11,320
+which go into the kernel and tell the kernel to do different things to different devices
+
+73
+00:06:11,320 --> 00:06:11,920
+on your computer.
+
+74
+00:06:11,920 --> 00:06:17,560
+It's very, very low level stuff, but all you really need to take away is that as far as
+
+75
+00:06:17,560 --> 00:06:23,360
+you're concerned, when you use a compiled language, you are using a compiler to turn
+
+76
+00:06:23,360 --> 00:06:26,560
+it into a binary, and then that binary can be used anywhere.
+
+77
+00:06:27,140 --> 00:06:32,980
+Why? Why would you do that? Well, you're going to see it's actually a lot faster for it to execute
+
+78
+00:06:32,980 --> 00:06:37,600
+because it's already been converted into machine language. It doesn't need to be done. It doesn't
+
+79
+00:06:37,600 --> 00:06:44,640
+need to be converted every single time that you write it. And that is the single biggest difference.
+
+80
+00:06:44,640 --> 00:06:49,460
+So let me just state the single biggest difference between an interpreted language
+
+81
+00:06:49,460 --> 00:06:56,540
+and a compiled language is speed of execution and speed of startup. But more importantly,
+
+82
+00:06:56,540 --> 00:07:03,980
+speed of startup so uh once the thing gets going like python's very good at this once a thing gets
+
+83
+00:07:03,980 --> 00:07:09,420
+going it's pretty fast right because it's already got all of it interpreted into the into the
+
+84
+00:07:09,420 --> 00:07:17,900
+computer brain and so it's really fast uh but interpreted languages are almost always way slower
+
+85
+00:07:17,900 --> 00:07:24,620
+to start up because the step of compilation that made it in that you did made it into a a machine
+
+86
+00:07:24,620 --> 00:07:29,540
+code that could just be run is effectively, effectively, not directly, but it's effectively
+
+87
+00:07:29,540 --> 00:07:34,740
+done every time you run it. And that's why there are some languages that kind of fit in the middle
+
+88
+00:07:34,740 --> 00:07:40,160
+and we maybe talk about them a little bit. What they do is they actually compile your hard to
+
+89
+00:07:40,160 --> 00:07:47,380
+parse code from a human into something that can be compiled even faster later on. It's called
+
+90
+00:07:47,380 --> 00:07:54,960
+bytecode yep there you go uh have just time just in time compilers as well right so uh there are
+
+91
+00:07:54,960 --> 00:07:57,660
+and so that's what i was kind of getting at i want to make sure everybody understands
+
+92
+00:07:57,660 --> 00:08:02,400
+uh that there are languages java is another one that has bytecode python lua
+
+93
+00:08:02,400 --> 00:08:10,600
+so there are languages that have a middle ground between being full fully compiled and you know
+
+94
+00:08:10,600 --> 00:08:17,180
+into machine code and uh which which has its own runtime and you know and being interpreted having
+
+95
+00:08:17,180 --> 00:08:25,180
+every line interpreted and then run as however um the interpreter sends that to the kernel to be run
+
+96
+00:08:25,180 --> 00:08:29,420
+um and so but i just so that's that's a lot of talk about let's see what this looks like
+
+97
+00:08:29,420 --> 00:08:35,180
+uh and why you care so the reason you care is because you when you pick a language you're
+
+98
+00:08:35,180 --> 00:08:39,420
+picking it for lots of reasons uh but if you're picking a language that's robust and it needs a
+
+99
+00:08:39,420 --> 00:08:45,340
+lot of speed and it's going to get big uh you might end up reaching for a compiled language
+
+100
+00:08:45,340 --> 00:08:50,300
+compiled languages almost always are strictly typed not always and what that means is it's
+
+101
+00:08:50,300 --> 00:08:57,020
+harder to make a mistake and there is no language on planet earth that is harder to make a mistake
+
+102
+00:08:57,020 --> 00:09:03,260
+with right now i believe than rust in fact it was designed from the ground up to not allow you to
+
+103
+00:09:03,260 --> 00:09:09,020
+make mistakes at the cost of clarity it's actually very hard to read and we're going to show you
+
+104
+00:09:09,020 --> 00:09:15,920
+you right now uh what rust looks like uh to just do a basic thing okay so we this is the challenge
+
+105
+00:09:15,920 --> 00:09:21,680
+the challenge is for us to write a rust program hello.rs you'll notice i have a suffix here and
+
+106
+00:09:21,680 --> 00:09:26,680
+you may have watched other videos where i rant about suffixes uh ada might be more safe that
+
+107
+00:09:26,680 --> 00:09:31,360
+might be i would have to look um that that'd be that'd be a fun a fun comparison spiel if you
+
+108
+00:09:31,360 --> 00:09:35,840
+want to look at that one uh but in terms of like c compatible languages right it is compatible
+
+109
+00:09:35,840 --> 00:09:41,620
+anyway so hello.rs so first of all you're going to see this has a suffix don't you hate suffixes
+
+110
+00:09:41,620 --> 00:09:49,600
+um fish.sh no okay so first of all this is not the final result for the command
+
+111
+00:09:49,600 --> 00:09:56,620
+the rrs identifies it as a source file that can then be compiled and the resulting program will
+
+112
+00:09:56,620 --> 00:10:01,360
+be dot slash hello or hello so we can run it that way we just want this thing to print hello world
+
+113
+00:10:01,360 --> 00:10:05,820
+so this isn't that big of a deal right uh however after it's got a few other steps in here that
+
+114
+00:10:05,820 --> 00:10:11,020
+won't go into unless you want i guess i can probably go into them um which was just c to
+
+115
+00:10:11,020 --> 00:10:14,460
+the opposite side yeah c is definitely one of the most dangerous languages to write code in
+
+116
+00:10:14,460 --> 00:10:21,340
+format it with rust fmt so rough fmt takes away the hassle of making the tabs versus spaces
+
+117
+00:10:21,340 --> 00:10:26,700
+argument just goes away compile it with rust c directly and if you know rust you know that that's
+
+118
+00:10:26,700 --> 00:10:31,820
+not common usually people will use cargo for that and run it with dot slash hello
+
+119
+00:10:33,180 --> 00:10:37,740
+Then, if possible, add rust.fmt to your editor so that it automatically form once your code to save
+
+120
+00:10:37,740 --> 00:10:42,700
+it. It's an extra step I won't be going into here, but I can show you how to add the rust.fmt
+
+121
+00:10:42,700 --> 00:10:47,340
+line to your VimRC. I'll do a separate video on that so that your rust code automatically formats
+
+122
+00:10:47,340 --> 00:10:52,940
+every time you close it out and save it. Replace world with a variable. Now this is where it gets
+
+123
+00:10:52,940 --> 00:10:58,940
+interesting. And now replace world with the first command argument so that dot slash hello space
+
+124
+00:10:58,940 --> 00:11:06,860
+first prints hello first and dot space hello space in quotes first last prints hello first last
+
+125
+00:11:06,860 --> 00:11:14,860
+finally print hello world if there if there are no command arguments okay so in other words we
+
+126
+00:11:14,860 --> 00:11:18,780
+have an if statement we have a condition that says hey i didn't get any command arguments i'm going
+
+127
+00:11:18,780 --> 00:11:24,780
+to go ahead and print just hello world as the default so if you know programming this is like
+
+128
+00:11:24,780 --> 00:11:29,020
+the most one of the most basic things you can do you may be new to programming so you don't know
+
+129
+00:11:29,020 --> 00:11:32,860
+what a variable is if you're if you've done any math beyond algebra you know what a variable is
+
+130
+00:11:32,860 --> 00:11:38,780
+it's just a way to store uh some data of some kind and then use it so i'm not going to do any uh
+
+131
+00:11:38,780 --> 00:11:44,460
+instruction about programming here other than to demonstrate the difference uh in speed and and size
+
+132
+00:11:44,460 --> 00:11:49,820
+so uh this this is a knowledge node that i've written in yaml as i've said before oops i need
+
+133
+00:11:49,820 --> 00:11:55,060
+to fix that. And it does have some of the work throughs of how to write this. It's not currently
+
+134
+00:11:55,060 --> 00:12:00,020
+available, but it will be soon. So let me show you what this code looks like. So this is the
+
+135
+00:12:00,020 --> 00:12:05,100
+final resulting code. So when I run this code, I'll show you. I do hello and it does hello world.
+
+136
+00:12:05,100 --> 00:12:12,400
+I do hello Rob, it does hello Rob. If I do hello Rob, it says just hello Rob because it only grabs
+
+137
+00:12:12,400 --> 00:12:16,560
+the first argument. And I put the quotes around it and it does the whole thing. So that's all it's
+
+138
+00:12:16,560 --> 00:12:21,060
+doing okay i have to show you what it's doing so you can get a sense of how it's doing that
+
+139
+00:12:21,060 --> 00:12:26,260
+uh format automatically stuff in the vim auto command buffer hooks uh decent vim plug in by
+
+140
+00:12:26,260 --> 00:12:29,940
+rest for now actually i'm gonna i'm gonna jump the gun and i'm gonna show you right now so i'm
+
+141
+00:12:29,940 --> 00:12:34,120
+gonna send you the line if you want it so those of you who have rust and want to use vim for it
+
+142
+00:12:34,120 --> 00:12:38,280
+here is how you do that uh i'll just give you a bonus since you're in the studio audience
+
+143
+00:12:38,280 --> 00:12:44,580
+i do the same thing as go so this is a vim pre-leave command that does any any file that
+
+144
+00:12:44,580 --> 00:12:49,420
+Enzy.rs is automatically run through the Rust FMT tool before or immediately after it's saved.
+
+145
+00:12:49,420 --> 00:12:53,100
+And then I'm going to, I'll send that to you with the EECS command.
+
+146
+00:12:53,100 --> 00:12:54,420
+So there you go.
+
+147
+00:12:54,420 --> 00:12:57,640
+Just add that command to your VMRC and you're good to go.
+
+148
+00:12:57,640 --> 00:12:59,020
+You'll get automatic Rust formatting.
+
+149
+00:12:59,020 --> 00:12:59,740
+It's not too hard.
+
+150
+00:12:59,740 --> 00:13:01,100
+All right.
+
+151
+00:13:01,100 --> 00:13:02,180
+So back to what we were doing.
+
+152
+00:13:02,180 --> 00:13:05,720
+So I, so here's what the code looks like.
+
+153
+00:13:05,720 --> 00:13:06,960
+It's a great reveal, right?
+
+154
+00:13:06,960 --> 00:13:10,880
+It's, it's, it's pretty intense.
+
+155
+00:13:10,880 --> 00:13:12,180
+I gotta tell you.
+
+156
+00:13:13,380 --> 00:13:21,120
+i had to look all of this up i mean i had to look it up i was searching like crazy uh uh at every
+
+157
+00:13:21,120 --> 00:13:26,880
+stage along the way uh printing hello world is not too hard and in fact i wrote that in the uh
+
+158
+00:13:26,880 --> 00:13:32,200
+in the walkthrough here here's printing hello world is pretty pretty easy it's just fn uh and
+
+159
+00:13:32,200 --> 00:13:36,280
+then you know main and then you just do printl you know it's called a macro it's not a function
+
+160
+00:13:36,280 --> 00:13:41,420
+uh did i get that right rust people correct me if i get this stuff wrong i'm new to rust
+
+161
+00:13:41,420 --> 00:13:47,800
+strings must be used inside of functions so so here we go here's the second version it makes a
+
+162
+00:13:47,800 --> 00:13:56,420
+string uh and american rust so here we go uh println rust hello blah blah blah and we have
+
+163
+00:13:56,420 --> 00:14:03,260
+name there and so that's a kind of like an fmt in python if you know what that is uh or uh um
+
+164
+00:14:03,260 --> 00:14:11,180
+was it um was it template template uh i want to say template strings in node in javascript
+
+165
+00:14:11,180 --> 00:14:16,100
+es6 added them i really like them i said we don't write syntax in the order of things a lot of people
+
+166
+00:14:16,100 --> 00:14:20,560
+don't uh but i'm going to reserve judgment on the language here so here's how it gets a little bit
+
+167
+00:14:20,560 --> 00:14:25,880
+easier uh harder so this is this is actually really dramatically different from bash i can't
+
+168
+00:14:25,880 --> 00:14:31,300
+wait to show you uh so in order to get any of the arguments from the command line you have to load up
+
+169
+00:14:31,300 --> 00:14:36,500
+the entire environment uh which which the environment is the the environment in which
+
+170
+00:14:36,500 --> 00:14:38,300
+the applicative command is being run.
+
+171
+00:14:38,300 --> 00:14:42,040
+And so you have to go get a vector here
+
+172
+00:14:42,040 --> 00:14:42,560
+in case you're wondering.
+
+173
+00:14:42,560 --> 00:14:43,580
+I'm new to this,
+
+174
+00:14:43,580 --> 00:14:44,780
+so let me show you the other one.
+
+175
+00:14:44,780 --> 00:14:48,360
+So a vector is another name for an array.
+
+176
+00:14:48,360 --> 00:14:49,120
+If you're a Java coder,
+
+177
+00:14:49,120 --> 00:14:49,860
+you probably remember.
+
+178
+00:14:49,860 --> 00:14:51,220
+That's what vectors are.
+
+179
+00:14:51,220 --> 00:14:52,680
+There's like, I don't know,
+
+180
+00:14:52,680 --> 00:14:54,240
+like 12 different ways in Java
+
+181
+00:14:54,240 --> 00:14:58,200
+to do arrays or to Python programmers lists.
+
+182
+00:14:58,200 --> 00:15:00,600
+There's lists and tuples in Python
+
+183
+00:15:00,600 --> 00:15:04,100
+and there's arrays and vectors.
+
+184
+00:15:04,100 --> 00:15:04,900
+And they're all different.
+
+185
+00:15:04,900 --> 00:15:06,060
+They're essentially the same thing.
+
+186
+00:15:06,200 --> 00:15:12,460
+a bunch of things in a line sort of that you can modify and add to and stuff so this defines that
+
+187
+00:15:12,460 --> 00:15:17,960
+it's a vector of strings and this is template syntax I mean this is generic syntax sort of
+
+188
+00:15:17,960 --> 00:15:23,660
+you might recognize from other languages C sharp and you know C++ and stuff which I'm interested
+
+189
+00:15:23,660 --> 00:15:30,700
+to get into because that is a thing this means that you can't mix up the types in this vector
+
+190
+00:15:30,700 --> 00:15:38,000
+it says this is only uh a vector is i think it is as in c++ yep so i'm not a big c++ guy but
+
+191
+00:15:38,000 --> 00:15:44,440
+so this is like this is um the stl kind of stuff right c++ doesn't have the stl isn't stl from
+
+192
+00:15:44,440 --> 00:15:49,140
+c++ i think it is right the standard library yeah so so then we have like a whole bunch of strings
+
+193
+00:15:49,140 --> 00:15:53,560
+it says i have a list of strings a vector of strings vector is a fancier word for list
+
+194
+00:15:53,560 --> 00:16:00,100
+uh and other in shell it would be called an array and uh and then we have to grab the environment
+
+195
+00:16:00,100 --> 00:16:05,460
+arguments and everything, but Rust is going to probably place it. I agree. Mello, I cannot more.
+
+196
+00:16:05,460 --> 00:16:10,100
+I cannot agree with that statement more. Even after doing this, it's still better than C++.
+
+197
+00:16:10,100 --> 00:16:19,460
+So we're going to keep going here. So in order to change this variable here,
+
+198
+00:16:19,460 --> 00:16:23,300
+and that's a little bit of a tutorial on Rust, but that's okay. It'll help you understand the
+
+199
+00:16:23,300 --> 00:16:28,420
+difference between a compiled language that is strictly typed, such as Rust. And then C++ would
+
+200
+00:16:28,420 --> 00:16:33,940
+be just as hairy by the way but not much less than this uh if compiled languages and strictly type
+
+201
+00:16:33,940 --> 00:16:38,260
+languages generally are more verbose there's more things you have to specify and you have to know
+
+202
+00:16:38,260 --> 00:16:45,460
+about because reasons and java's the worst oh my god to do this in java would be you know is really
+
+203
+00:16:45,460 --> 00:16:52,900
+verbose uh so uh rust seems like c++ and python mix it is it seems it's in pearl even i mean this
+
+204
+00:16:52,900 --> 00:16:57,540
+right here the use up here that's straight out of pearl uh and and this is pearl too so there's been
+
+205
+00:16:57,540 --> 00:17:02,260
+a lot of things that have been mushed together uh in rust and and you know i don't i'm not i don't
+
+206
+00:17:02,260 --> 00:17:07,860
+dislike it i tell you what i really love about rust on my initial impressions i love uh they help
+
+207
+00:17:07,860 --> 00:17:13,300
+when you get things wrong and i have a feeling that's because of c uh because of the lvm language
+
+208
+00:17:13,300 --> 00:17:18,580
+i've noticed that a lot of the lvm language particularly c lang uh versus gcc right if
+
+209
+00:17:18,580 --> 00:17:23,220
+you're doing c coding i'm not i'm not going to say i like one over the other one uh right now but but
+
+210
+00:17:23,220 --> 00:17:28,880
+But I tell you what, the LLVM languages have really wicked good syntax help.
+
+211
+00:17:28,880 --> 00:17:31,320
+So if you get something wrong, it will tell you.
+
+212
+00:17:31,320 --> 00:17:32,520
+I got this if statement wrong.
+
+213
+00:17:32,520 --> 00:17:32,820
+Check it.
+
+214
+00:17:32,820 --> 00:17:36,400
+So I got this if statement wrong, and I did this with it.
+
+215
+00:17:36,400 --> 00:17:39,380
+And I tried to compile it, Rust-C.
+
+216
+00:17:39,380 --> 00:17:42,660
+And see what it does here?
+
+217
+00:17:42,660 --> 00:17:44,400
+Help, remove these parentheses.
+
+218
+00:17:44,400 --> 00:17:45,140
+I mean, look at that.
+
+219
+00:17:45,140 --> 00:17:46,000
+It's colored.
+
+220
+00:17:46,000 --> 00:17:48,980
+It's really shows you right where it's at.
+
+221
+00:17:48,980 --> 00:17:50,060
+It's got one warning emitted.
+
+222
+00:17:50,060 --> 00:17:51,120
+It's awesome.
+
+223
+00:17:51,620 --> 00:17:57,500
+So my, I mean, there's lots of reasons people back on Rust right now, but that is not one
+
+224
+00:17:57,500 --> 00:17:57,820
+of them.
+
+225
+00:17:57,820 --> 00:18:00,460
+I really, really love the compiler help.
+
+226
+00:18:00,460 --> 00:18:02,840
+And yeah, I mean, isn't that cool?
+
+227
+00:18:02,840 --> 00:18:07,780
+If you've done any coding before, G++ help is just as good as the line is even colored.
+
+228
+00:18:07,780 --> 00:18:09,940
+That hasn't been my experience.
+
+229
+00:18:09,940 --> 00:18:11,140
+That hasn't been my experience.
+
+230
+00:18:11,140 --> 00:18:13,340
+But, you know, maybe you know something I don't.
+
+231
+00:18:13,340 --> 00:18:14,700
+It wouldn't be the first time, Mac.
+
+232
+00:18:14,700 --> 00:18:18,420
+So you can use the standard iterator toolbox.
+
+233
+00:18:18,420 --> 00:18:21,100
+Yes, questions, how to access command line parameters.
+
+234
+00:18:21,620 --> 00:18:28,600
+uh yeah that might be a different thing thanks for showing us that spiel um i'm i'm just doing
+
+235
+00:18:28,600 --> 00:18:36,960
+uh i'm just that that you're talking about assigning it so i'm not there's no doubt
+
+236
+00:18:36,960 --> 00:18:42,020
+there's a much better way to do this than rust uh but this is this is what i found through my
+
+237
+00:18:42,020 --> 00:18:48,120
+minimal searching about how to do two things uh three actually how to look up the arguments and
+
+238
+00:18:48,120 --> 00:18:54,700
+this is the standard way to look up the arguments according to according to what I read and to set
+
+239
+00:18:54,700 --> 00:18:59,880
+a variable and this mute by the way this is this is the I probably this is hands down my favorite
+
+240
+00:18:59,880 --> 00:19:07,380
+thing about Rust I overwhelmingly love this now a lot of people hate it I love it everything in
+
+241
+00:19:07,380 --> 00:19:13,860
+Rust by default is read-only let me say that again everything in Rust by default is read-only
+
+242
+00:19:13,860 --> 00:19:21,060
+That means if you want to mess with the thing, you have to explicitly say, I'm a mess with
+
+243
+00:19:21,060 --> 00:19:21,400
+this.
+
+244
+00:19:21,400 --> 00:19:25,300
+And the thing that's so cool about that to someone who's been coding in lots and lots
+
+245
+00:19:25,300 --> 00:19:32,500
+of languages over the years is that you don't ever have a question about whether that thing
+
+246
+00:19:32,500 --> 00:19:33,380
+is going to be safe.
+
+247
+00:19:33,380 --> 00:19:41,760
+And that's a real simple way of stating the value proposition of Rust is that you have
+
+248
+00:19:41,760 --> 00:19:48,100
+to explicitly say no i want this to be a mutatable that mutatable is a fancy word for meaning you can
+
+249
+00:19:48,100 --> 00:19:55,640
+change it uh immutable it means you cannot change it uh and it should work well and args are nth
+
+250
+00:19:55,640 --> 00:20:01,660
+count works well oh wow thanks for that spills let me let me do that right now uh uh rather than
+
+251
+00:20:01,660 --> 00:20:06,300
+getting all the args uh in this case you're saying i could have done it down here probably right
+
+252
+00:20:06,300 --> 00:20:13,620
+i'm guessing uh args instead of doing args as a vector i probably could have done
+
+253
+00:20:13,620 --> 00:20:18,840
+could i do this well since it got you here we obviously got a rust programmer here which i am
+
+254
+00:20:18,840 --> 00:20:29,060
+not uh i'm gonna take my advantage of them i'm gonna use they're gonna use them uh so i guess
+
+255
+00:20:29,060 --> 00:20:38,140
+we could say arg i don't know arg name uh i don't know i'm gonna go back to my other one i don't
+
+256
+00:20:38,140 --> 00:20:42,400
+want to confuse myself yet but i am definitely going to go look up that that possibility in fact
+
+257
+00:20:42,400 --> 00:20:47,680
+i'm going to put it to do in here uh oh i just learned the comments are backslashes and rust
+
+258
+00:20:47,680 --> 00:20:52,640
+today today i learned that's just great because that's the way goes are too in fact there's a lot
+
+259
+00:20:52,640 --> 00:21:00,140
+of similarities with go i didn't expect to find in here uh so to do uh all right so uh change to
+
+260
+00:21:00,140 --> 00:21:09,840
+this all right so you satisfied thanks for the input uh so so so change uh to blah blah blah
+
+261
+00:21:09,840 --> 00:21:17,180
+yeah they are pretty standard but you know there's languages that don't do it uh anyway uh so yeah
+
+262
+00:21:17,180 --> 00:21:20,800
+anyway so that so this is what i'm trying to tell you is what it does so it has mutability
+
+263
+00:21:20,800 --> 00:21:27,040
+the checks to see if the length of that means the number of the list is more than one it has to be
+
+264
+00:21:27,040 --> 00:21:32,500
+one because why because the zero counts a lot of people don't know that when you look at your
+
+265
+00:21:32,500 --> 00:21:37,140
+arguments that includes the name of the script that was run in some languages will let you change
+
+266
+00:21:37,140 --> 00:21:43,940
+it and you can actually pass on status to people looking at the ps output by changing $0 you know
+
+267
+00:21:43,940 --> 00:21:49,560
+the first argument in unix and linux systems they used to use that all the time to to give status
+
+268
+00:21:49,560 --> 00:21:57,160
+about a running demon sometimes even if you're writing a quick and dirty little string you can
+
+269
+00:21:57,160 --> 00:22:02,240
+do that that way oh boy i broke it didn't i thank you very much people you're like no please change
+
+270
+00:22:02,240 --> 00:22:12,380
+it back you have a bug now coffee stein yeah i brought that um so anyway so point taken lots of
+
+271
+00:22:12,380 --> 00:22:19,700
+code don't let it scare you from rust my greatest complaint about rust when I
+
+272
+00:22:19,700 --> 00:22:24,260
+first came to it was this is not a language for beginners and I maintain
+
+273
+00:22:24,260 --> 00:22:31,160
+that rust is not a language for brand new coding newbies who've never in any
+
+274
+00:22:31,160 --> 00:22:36,500
+code ever in fact a lot of people disagree with me they also think they
+
+275
+00:22:36,500 --> 00:22:39,740
+should learn you know vanilla rust is their vanilla arch is their first thing
+
+276
+00:22:39,740 --> 00:22:44,620
+as a beginner i disagree uh you know not even you know harvard agrees with that they teach you
+
+277
+00:22:44,620 --> 00:22:50,140
+scratch we just had to go through this actually cs50 and then the next thing they learn is c
+
+278
+00:22:50,140 --> 00:22:55,900
+and they try to make the case that c is the same as scratch which they struggle with and i can
+
+279
+00:22:55,900 --> 00:23:02,060
+attest to that firsthand from people that don't get that uh but the point is that you want to start
+
+280
+00:23:02,060 --> 00:23:07,740
+out somewhat easier uh a lot of people think that you should learn uh an interpreter language first
+
+281
+00:23:07,740 --> 00:23:13,180
+and i actually am sort of changing my tune on that um because when you learn an interpreted
+
+282
+00:23:13,180 --> 00:23:17,820
+language you don't learn about types and you could you could inadvertently learn things so i'm
+
+283
+00:23:17,820 --> 00:23:21,660
+even though i don't like java as a first language and that's the common first language for you know
+
+284
+00:23:21,660 --> 00:23:27,420
+a lot of education ap computer science in america is is java java java java the one thing that you
+
+285
+00:23:27,420 --> 00:23:31,820
+do learn in the java is about types and you learn to think about everything in terms of type
+
+286
+00:23:31,820 --> 00:23:35,580
+uh and the one thing that's nice about rust is if a beginner were to learn rust first
+
+287
+00:23:35,580 --> 00:23:42,460
+they would think about everything in terms of is it something that is going to change
+
+288
+00:23:42,460 --> 00:23:50,220
+and you know mutability and stuff like that but yeah so a lot of beginners who learn python
+
+289
+00:23:50,220 --> 00:23:57,580
+and Guido Van Rossum himself this is in the discord said I'll try to quote him he said the
+
+290
+00:23:57,580 --> 00:24:01,900
+one thing that you learn over time the sad let's see I think he said the sad reality what was it
+
+291
+00:24:04,140 --> 00:24:10,220
+i can't remember but it's that as programs get larger the need for strict typing increases and
+
+292
+00:24:10,220 --> 00:24:16,060
+he's he's he says that in terms of he's talking about adding typescript uh you know typing to
+
+293
+00:24:16,060 --> 00:24:24,780
+python uh because python needs stricter types and uh not having strict types is is causing python
+
+294
+00:24:24,780 --> 00:24:30,380
+programs to become problematic as they grow and i have another big video about that uh about uh
+
+295
+00:24:30,380 --> 00:24:35,740
+why interpreted languages are falling out of favor and that's largely the reason um uh unity's for
+
+296
+00:24:35,740 --> 00:24:42,460
+example and there's a quick uh you know relevant side note uh unity the game engine originally the
+
+297
+00:24:42,460 --> 00:24:46,960
+first came out it had a thing called unity script which was javascript uh and it had another language
+
+298
+00:24:46,960 --> 00:24:55,180
+that it supported called uh called uh well c sharp mono and um you talk to you talk to unity people
+
+299
+00:24:55,180 --> 00:25:00,360
+today and they're like it actually had a scripting language and like yeah it did so because it failed
+
+300
+00:25:00,360 --> 00:25:05,080
+miserably uh i don't think it's i don't think it's a stretch to say that unity script overwhelmingly
+
+301
+00:25:05,080 --> 00:25:10,200
+failed because so many people were writing bad code with bugs in it because it was this loosey
+
+302
+00:25:10,200 --> 00:25:16,040
+goosey interpreted language built on javascript and i'm not faulting javascript for it uh versus
+
+303
+00:25:16,040 --> 00:25:21,400
+a strictly typed language uh yeah they start added types i remember yeah 3.8 is the one
+
+304
+00:25:21,400 --> 00:25:26,120
+uh but yeah ai too we're not having a language war here i'm just trying to tell you the difference
+
+305
+00:25:26,120 --> 00:25:31,720
+between interpreted and compiled but but so yeah so more and more game developers chose c sharp
+
+306
+00:25:31,720 --> 00:25:38,280
+because it's a very strict uh you know sort of traditional class-based object-oriented programming
+
+307
+00:25:38,280 --> 00:25:42,300
+uh i don't like calling it an object-oriented program because it's not it's class-based
+
+308
+00:25:42,300 --> 00:25:50,360
+programming uh anyway um and so when you see that you see why it won right because larger projects
+
+309
+00:25:50,360 --> 00:25:57,880
+do better with compiled slash strictly typed languages languages that force you to to tell
+
+310
+00:25:57,880 --> 00:26:03,940
+the computer more about what's going on so that it can help you and protect you from yourself
+
+311
+00:26:03,940 --> 00:26:09,700
+you can say no dude you're trying to put us you're trying to put the letter z in you know or the word
+
+312
+00:26:09,700 --> 00:26:16,240
+you know the thaw into a number you can't do that and so the compiler can tell you no you're no you're
+
+313
+00:26:16,240 --> 00:26:21,300
+bad, bad here. Bad, bad. Don't do this. And depending on the language, it might let you do
+
+314
+00:26:21,300 --> 00:26:25,460
+that. You might end up getting really weird results that end up in people dying or losing
+
+315
+00:26:25,460 --> 00:26:32,360
+money. And if you don't believe me, Spaghetti Code Kills actually killed people. Toyota Camry
+
+316
+00:26:32,360 --> 00:26:39,320
+lost the lawsuit because Spaghetti Code in the assembly had caused deaths. So we actually want
+
+317
+00:26:39,320 --> 00:26:42,840
+to make a t-shirt that says Spaghetti Code Kills because it does happen. And why does that happen?
+
+318
+00:26:42,940 --> 00:26:48,980
+Spaghetti code happens because you're not thinking about things because you're just adding more to it, more to it, more to over time.
+
+319
+00:26:48,980 --> 00:27:07,400
+And so a compiled strictly typed language prevents code maintainers from making really serious mistakes by just tweaking something incorrectly and causing a value to be wrong or something like that that messes up all the code in ways that are very subtle that might not be caught.
+
+320
+00:27:08,500 --> 00:27:13,240
+Anyway, Go actually, there's a big Go to, if you, Mello, if you're interested in that
+
+321
+00:27:13,240 --> 00:27:19,100
+topic about Go and AI, I was very surprised to find kind of randomly, somebody posted
+
+322
+00:27:19,100 --> 00:27:24,180
+a blog about TensorFlow being ported to Go, and now a lot of machine learning people are
+
+323
+00:27:24,180 --> 00:27:26,340
+like clamoring to use Go for AI.
+
+324
+00:27:26,340 --> 00:27:29,480
+So there's a post in the Go channel on our Discord.
+
+325
+00:27:29,480 --> 00:27:31,280
+You can go check it out and read that if you want to.
+
+326
+00:27:31,280 --> 00:27:36,400
+I've been predicting for a long time that Go is going to take the place of Python for
+
+327
+00:27:36,400 --> 00:27:43,240
+most of machine learning and most of cybersecurity because of its cross-compilation ability and its
+
+328
+00:27:43,240 --> 00:27:48,580
+ability to be much more portable than Python. So we won't fight about it, but I'll just mention
+
+329
+00:27:48,580 --> 00:27:52,940
+that to you right now. Go is another compiled language in case you were wondering. So there's
+
+330
+00:27:52,940 --> 00:27:58,900
+kind of a subtext to this whole video, and that is we are now in the age of compiled languages.
+
+331
+00:27:59,880 --> 00:28:08,160
+It's really clear that interpreted languages are being told to stay in their corner and
+
+332
+00:28:08,160 --> 00:28:10,620
+to do what they do best.
+
+333
+00:28:10,620 --> 00:28:16,840
+But don't you come over here in our corner because we are the kings of large applications
+
+334
+00:28:16,840 --> 00:28:21,020
+and complex things that have to be distributed and not break and memory safe.
+
+335
+00:28:21,020 --> 00:28:25,280
+And the compiled strictly type languages are kind of like asserting their dominance in
+
+336
+00:28:25,280 --> 00:28:27,580
+that space, which is kind of nice, actually.
+
+337
+00:28:28,060 --> 00:28:31,340
+C could never really truly do that because it was a fail on so many levels.
+
+338
+00:28:31,340 --> 00:28:33,440
+I can't even tell you all the levels C failed.
+
+339
+00:28:33,440 --> 00:28:51,100
+And the reason it did is because it was never intended to be written by common people who don't fully understand memory management and all the things that go into coding in C, which has caused C that were dangerous to be used with C, even though it can be done very reliably.
+
+340
+00:28:52,380 --> 00:28:56,540
+Brian Cantrell very, very explains this very well.
+
+341
+00:28:56,540 --> 00:28:59,260
+And is it time to rewrite the operating system in Rust?
+
+342
+00:28:59,260 --> 00:29:04,260
+There's a video where he talks about that and he perfectly nails this topic.
+
+343
+00:29:04,260 --> 00:29:06,480
+I just, I won't add anything to what he has to say.
+
+344
+00:29:06,480 --> 00:29:08,040
+It's very, very good.
+
+345
+00:29:08,040 --> 00:29:09,000
+It's very well worded.
+
+346
+00:29:09,000 --> 00:29:11,460
+And the conclusion I'll spoil is that no, it's not.
+
+347
+00:29:11,460 --> 00:29:17,060
+Rust has a specific place and it's not there in terms of rewriting operating systems,
+
+348
+00:29:17,060 --> 00:29:20,620
+even though Camozo, one of my favorite streamers here on Twitch,
+
+349
+00:29:21,600 --> 00:29:27,880
+regularly writes operating systems in Rust in order to do his fuzzing, which is breaking,
+
+350
+00:29:27,880 --> 00:29:33,760
+you know, breaking code on purpose to find out how to break it reliably. Anyway, so enough talk
+
+351
+00:29:33,760 --> 00:29:38,960
+about compiled languages. If I have lost you, that's because maybe you're new to programming
+
+352
+00:29:38,960 --> 00:29:45,460
+and you're like, oh my God, stop scaring me away from programming. This can't possibly be this hard
+
+353
+00:29:45,460 --> 00:29:50,440
+and this complicated. Yeah, it's with great power comes great responsibility. That's a great way to
+
+354
+00:29:50,440 --> 00:29:57,220
+sale action but um so but what i want to show you is something that's a lot happier okay so we're
+
+355
+00:29:57,220 --> 00:30:01,880
+going to leave rust for a bit we're going to talk about my favorite interpreted language on the
+
+356
+00:30:01,880 --> 00:30:10,400
+planet uh emulators uh operating systems uh i don't know i saw him writing an os once wait wow
+
+357
+00:30:10,400 --> 00:30:18,300
+we can look at that later no he wrote it he wrote a rust os and he was running it in a virtual
+
+358
+00:30:18,300 --> 00:30:26,780
+machine on a hypervisor yeah anyway so so uh i'm not look i'm not i don't want to bag on c too much
+
+359
+00:30:26,780 --> 00:30:31,460
+i think everybody should learn c as well because it's the most prolific most important language on
+
+360
+00:30:31,460 --> 00:30:35,400
+the planet every other language was originally written in in some form of c and then moved on
+
+361
+00:30:35,400 --> 00:30:39,380
+from there uh it's also much better if you're doing embedded devices and people still doing a
+
+362
+00:30:39,380 --> 00:30:44,460
+lot of coding uh and c although go tiny go and there's a bunch of rust stuff too that's it's
+
+363
+00:30:44,460 --> 00:30:48,340
+It's entering the space of IoT, kind of small device coding.
+
+364
+00:30:48,340 --> 00:30:53,700
+It's going to be very interesting, particularly because a couple large game studios have announced
+
+365
+00:30:53,700 --> 00:30:55,520
+they're not going to do any more C++ development.
+
+366
+00:30:55,520 --> 00:30:57,620
+They're doing all their game development in Rust.
+
+367
+00:30:57,620 --> 00:31:02,080
+So Rust has not really hit the mainstream yet, but there are a lot of people ramping up,
+
+368
+00:31:02,080 --> 00:31:05,720
+announcing version twos of their applications in FluxDB.
+
+369
+00:31:05,720 --> 00:31:09,640
+A bunch of others have started to pick up on it.
+
+370
+00:31:09,640 --> 00:31:11,360
+So the wave is forming.
+
+371
+00:31:11,360 --> 00:31:12,880
+Make sure you're learning it.
+
+372
+00:31:12,880 --> 00:31:16,960
+If you're, you know, a prescient technologist and you want to keep ahead and connected with
+
+373
+00:31:16,960 --> 00:31:19,100
+what's emerging, so you can catch that wave.
+
+374
+00:31:19,100 --> 00:31:19,880
+And that includes me.
+
+375
+00:31:19,880 --> 00:31:22,600
+I'm not a guy who chases trends.
+
+376
+00:31:22,600 --> 00:31:25,500
+I pride myself on not chasing trends.
+
+377
+00:31:25,500 --> 00:31:27,640
+I don't think Rust is a trend.
+
+378
+00:31:27,640 --> 00:31:31,480
+And I think you should learn it for no other reason to help you think about how you write
+
+379
+00:31:31,480 --> 00:31:33,160
+code much differently.
+
+380
+00:31:33,160 --> 00:31:34,440
+Arduino is still very much C.
+
+381
+00:31:34,440 --> 00:31:37,160
+Rust for microcontrollers, also Python.
+
+382
+00:31:37,160 --> 00:31:39,240
+Yeah, there's all kinds of stuff out there.
+
+383
+00:31:39,240 --> 00:31:39,800
+Don't get me wrong.
+
+384
+00:31:39,920 --> 00:31:45,220
+everybody, people will squeeze the right tool, what they, their favorite tool into the right
+
+385
+00:31:45,220 --> 00:31:50,760
+tool. I mean, everybody uses like big, huge Phillips screwdrivers on and then rips the
+
+386
+00:31:50,760 --> 00:31:54,400
+crap out of the screw head, right? Because we're using the wrong tool for the job, but we made it
+
+387
+00:31:54,400 --> 00:32:00,800
+work. Dude, it worked. Technologists are really good at doing that. We're really good at taking
+
+388
+00:32:00,800 --> 00:32:04,980
+our favorite tool and then just like, you know, everything, you know, fixing everything with a
+
+389
+00:32:04,980 --> 00:32:11,880
+hammer instead of the right tool. I'll leave that alone for a bit. So let's look at an interpreted
+
+390
+00:32:11,880 --> 00:32:20,380
+language, okay? Unreal does UC++ and Visual. So we're going to go and we're going to look at Bash
+
+391
+00:32:20,380 --> 00:32:25,700
+now. Bash is hands down my favorite language on planet Earth because I can get so much done with
+
+392
+00:32:25,700 --> 00:32:30,080
+it. It triggered me so hard. I wrote about it in my blog, robs.io if you want to read my blog,
+
+393
+00:32:30,560 --> 00:32:31,640
+My personal blog.
+
+394
+00:32:31,640 --> 00:32:33,340
+Be ready for lots of swear words and ranting.
+
+395
+00:32:33,340 --> 00:32:35,060
+Phish.
+
+396
+00:32:35,060 --> 00:32:35,760
+I think Phish is cool.
+
+397
+00:32:35,760 --> 00:32:36,460
+We'll talk about that.
+
+398
+00:32:36,460 --> 00:32:38,980
+But another day.
+
+399
+00:32:38,980 --> 00:32:40,020
+I can't talk about Phish right now.
+
+400
+00:32:40,020 --> 00:32:41,060
+We're going to talk about Bash right now.
+
+401
+00:32:41,060 --> 00:32:50,040
+So Bash is, this is not really a language comparison other than it's a demonstration of what an interpreted language looks like versus a compiled language.
+
+402
+00:32:50,040 --> 00:32:52,920
+And we talked about lots of other examples of interpreted language.
+
+403
+00:32:52,920 --> 00:32:55,620
+Let's just name a whole bunch, you know, studio audience.
+
+404
+00:32:55,620 --> 00:32:57,720
+What's your favorite interpreted language, right?
+
+405
+00:32:57,720 --> 00:33:00,060
+So people who don't know what that means, let's name them.
+
+406
+00:33:00,500 --> 00:33:10,820
+So Python is interpreted, Perl, Ock, JavaScript, Dino, TypeScript, Ruby.
+
+407
+00:33:10,820 --> 00:33:12,300
+Oh yeah, Ruby's a big one.
+
+408
+00:33:12,300 --> 00:33:17,180
+Scheme is, Lisp, all of the shells.
+
+409
+00:33:17,180 --> 00:33:22,280
+So ZShell, TCShell, CShell, Phish, F-I-S-H, Bash.
+
+410
+00:33:22,280 --> 00:33:25,160
+They're all interpreted language.
+
+411
+00:33:25,160 --> 00:33:28,460
+Well, what does that even mean, F-M-M-Pagency?
+
+412
+00:33:29,940 --> 00:33:34,740
+Yeah. Okay. So scheme is a good one. So all of these languages have one thing in common.
+
+413
+00:33:34,740 --> 00:33:42,860
+They have an interpreter and the interpreter for bash is on the system. You do which bash.
+
+414
+00:33:42,860 --> 00:33:48,660
+And if you look at the source code of bin bash, you see, and VI is one of the few things that
+
+415
+00:33:48,660 --> 00:33:54,200
+can do this without croaking, you see that it's an ELF binary. By the way, this is another reason
+
+416
+00:33:54,200 --> 00:33:58,380
+pen testers and security people love VI because they can look at binary files internally.
+
+417
+00:33:59,340 --> 00:34:06,960
+and that's not a thing. In fact, the NeoVim project decided to take away VimDiff. They took
+
+418
+00:34:06,960 --> 00:34:13,500
+it out of the source, which is a really stupid decision. So anyway, let's look at that. So that's
+
+419
+00:34:13,500 --> 00:34:20,880
+how you can look inside of the code. Obviously, it's not anything you would read, but it does
+
+420
+00:34:20,880 --> 00:34:23,860
+kind of help you determine. It's not the best way to determine the type of a file. The best way to
+
+421
+00:34:23,860 --> 00:34:30,200
+do that as the file command. So bin bash with file, and we'll see what it is. It says it is an
+
+422
+00:34:30,200 --> 00:34:35,400
+ELF 64-bit LSB shared object, blah, blah, blah, blah, blah, linked dynamically linked interpreter.
+
+423
+00:34:35,400 --> 00:34:40,300
+Wow, that's quite a bit of information. Let's, by the way, let's look at what Rust C was.
+
+424
+00:34:40,300 --> 00:34:46,500
+So to do that, I'm going to do file, and then I'm going to do a which, which Rust C as a compiler
+
+425
+00:34:46,500 --> 00:34:52,500
+for Rust. So that, there's where it lives. I love that Rust, by the way, puts its stuff in a local
+
+426
+00:34:52,500 --> 00:34:57,140
+binary it doesn't require installation on the main on the on the overall system it's one of the best
+
+427
+00:34:57,140 --> 00:35:01,940
+advantage rust rust has really been made by people who like who appreciate uh good coding practices
+
+428
+00:35:01,940 --> 00:35:06,880
+and so far i've been really encouraged by that i haven't it is overly complex for a beginner but
+
+429
+00:35:06,880 --> 00:35:13,280
+there's a lot of decision really solid deciding decisions they've made um uh learning tree binary
+
+430
+00:35:13,280 --> 00:35:18,240
+has been proving helpful so here we go we have rust it's also an l64-bit binary lsp shared object
+
+431
+00:35:18,240 --> 00:35:25,800
+dynamically linked uh interpreter uh so it's an interpreter okay and so rust c is an interpreter
+
+432
+00:35:25,800 --> 00:35:32,520
+but what it does is it interprets the language and it spits out a binary so that when we do the um
+
+433
+00:35:32,520 --> 00:35:37,740
+when we look at the other one and i'll go back really quick uh rust challenges hello
+
+434
+00:35:37,740 --> 00:35:44,020
+so then when we do uh when we look at file hello we see what do we see we see that it is also an
+
+435
+00:35:44,020 --> 00:35:49,320
+elf binary uh and actually it tells you it's dynamic that's interesting it tells you it's
+
+436
+00:35:49,320 --> 00:35:54,780
+got interpreter it tells you what interpreter to use i guess huh actually it's not it's not
+
+437
+00:35:54,780 --> 00:35:59,340
+an interpreter obviously it's an elf binary so this is the most important part um that is it is
+
+438
+00:35:59,340 --> 00:36:03,140
+a shared object though that's dynamically linked and this is something i want to get into later
+
+439
+00:36:03,140 --> 00:36:08,140
+this is more of a in the woods kind of in the in the in the weeds kind of topic uh but to any of
+
+440
+00:36:08,140 --> 00:36:12,400
+you you know coders out there who might be beyond being beginners uh i'm super interested to
+
+441
+00:36:12,400 --> 00:36:18,560
+understand dynamic linking versus static linking in Rust, because Go is, of course, everything is
+
+442
+00:36:18,560 --> 00:36:24,240
+statically linked, and Rust really boasts a small runtime, because it does maintain dynamic linking,
+
+443
+00:36:24,240 --> 00:36:29,740
+if that's what you want, but you can't statically link, as you can do with C and C++. So that's an
+
+444
+00:36:29,740 --> 00:36:33,880
+advantage of Rust that I really, really want to look at. Makes it much more low-level as a language,
+
+445
+00:36:33,880 --> 00:36:38,360
+much more level-level than Go. Go is more of a Python competitor than anything else.
+
+446
+00:36:39,260 --> 00:36:43,740
+anyway let me go back to where i was so we're back into bash here let's let's let's talk about
+
+447
+00:36:43,740 --> 00:36:49,820
+something uh something else to add to your path yeah well no i'll probably move the program to the
+
+448
+00:36:49,820 --> 00:36:56,060
+path at some point um so let's go uh look at the python one though and this is where things get
+
+449
+00:36:56,060 --> 00:37:02,860
+really funny uh so the the really great thing about an interpreted language is that interpreted
+
+450
+00:37:02,860 --> 00:37:09,720
+languages are simple to write, almost always. If you think about how easy it is to write
+
+451
+00:37:09,720 --> 00:37:17,180
+JavaScript, but in this case, Bash is just like really awesome. So all 10 lines of Rust,
+
+452
+00:37:17,180 --> 00:37:22,840
+if you take out the shebang line, if you take out the shebang line, which is meant to tell you where
+
+453
+00:37:22,840 --> 00:37:28,920
+the interpreter lives, without the interpreter, this code can't run. And I could even go as being
+
+454
+00:37:28,920 --> 00:37:33,740
+lazy uh yeah i don't know not not really
+
+455
+00:37:33,740 --> 00:37:44,780
+i think the reason go does that is um for practicality mostly yeah and i i'm a big
+
+456
+00:37:44,780 --> 00:37:48,900
+go fan so don't go and rust i like them both they have different purposes in my opinion
+
+457
+00:37:48,900 --> 00:37:57,180
+uh and but i think i by will as i've said before in my blog uh i i do find that rust and bash are
+
+458
+00:37:57,180 --> 00:38:01,640
+kind of squeezing go out and go kind of fits in the middle go and python definitely share the same
+
+459
+00:38:01,640 --> 00:38:08,400
+space for me and and so python i don't use it at all there's no need at all anymore i can't even
+
+460
+00:38:08,400 --> 00:38:14,220
+imagine a reason to use it maybe if i were back doing automation so this isn't a language where
+
+461
+00:38:14,220 --> 00:38:19,460
+i don't want to do that uh but uh so anyway the thing is really great about this i could even take
+
+462
+00:38:19,460 --> 00:38:24,380
+this line out why because i'm running bash right because i'm running bash i don't even need an
+
+463
+00:38:24,380 --> 00:38:31,380
+interpreter in a shebang line uh so i can just run it so so that 10 line 10 lines of code uh in the
+
+464
+00:38:31,380 --> 00:38:38,360
+other language in rust is is one line of code in shill and we'll call it bash because this is
+
+465
+00:38:38,360 --> 00:38:41,800
+definitely bash i lost my syntax highlighting that's why you have to have a shebang line by
+
+466
+00:38:41,800 --> 00:38:46,600
+the way this is called a shebang line it tells you it's a hint uh to your computer uh to your
+
+467
+00:38:46,600 --> 00:38:51,700
+unix or linux computer that says hey there's the interpreter go send this whole file to that
+
+468
+00:38:51,700 --> 00:38:58,260
+interpreter line by line and do what it says so it is very much an interpreter it sends each line
+
+469
+00:38:58,260 --> 00:39:03,300
+to the interpreter and that line is translated and interpreted by bash which is which i showed
+
+470
+00:39:03,300 --> 00:39:09,860
+you as a binary and then that and then it sends that interpreted code as system calls into the
+
+471
+00:39:09,860 --> 00:39:13,860
+kernel and you can watch your program running and at that point it's just like any other program
+
+472
+00:39:13,860 --> 00:39:19,540
+machine or otherwise machine code or otherwise it's a it's a series of of system calls that go
+
+473
+00:39:19,540 --> 00:39:23,740
+into the kernel and then are translated by the kernel to do actual things to the devices on your
+
+474
+00:39:23,740 --> 00:39:30,980
+system your file system which messes with files uh you know your screen everything is a file in
+
+475
+00:39:30,980 --> 00:39:37,300
+unix and linux and so that and every and every program every every program that runs is translated
+
+476
+00:39:37,300 --> 00:39:43,140
+into um system calls at some point and if you become a pen tester uh or or anything a second
+
+477
+00:39:43,140 --> 00:39:47,780
+level support guy i did this right in a lot you'll have to watch all of the system calls and find out
+
+478
+00:39:47,780 --> 00:39:51,900
+what went wrong and sometimes it's kind of an insight into something that's been compiled that
+
+479
+00:39:51,900 --> 00:39:56,680
+you don't have code for so so those are that's just to tell you that interpreted languages are
+
+480
+00:39:56,680 --> 00:40:03,180
+a lot simpler uh they're almost always python's horrible for automation automation people write
+
+481
+00:40:03,180 --> 00:40:08,100
+python is garbage not portable probably true i don't i can't confirm that i haven't done automation
+
+482
+00:40:08,100 --> 00:40:18,440
+with python in since 2011 2011 is the last time i wrote python automation i did it with fabric
+
+483
+00:40:18,440 --> 00:40:26,620
+so that was a long time ago php can be interpreted php is not a language that was intended to be run
+
+484
+00:40:26,620 --> 00:40:32,000
+as an interpreted language but it can be run as an interpreted language in fact i know that because
+
+485
+00:40:32,000 --> 00:40:37,320
+i tried it at ibm on a major project to be a good citizen because everyone else was coding in php on
+
+486
+00:40:37,320 --> 00:40:43,540
+the front end i found a massive massive memory like several of them several massive memory leaks
+
+487
+00:40:43,540 --> 00:40:48,960
+in the php runtime and it caused me to throw it all away two months of work and rewrite the whole
+
+488
+00:40:48,960 --> 00:40:53,520
+thing in pearl which i should have done in the first place and if i had had python at the time
+
+489
+00:40:53,520 --> 00:40:58,540
+python was just as was not there but if i had another language i would have done it so there
+
+490
+00:40:58,540 --> 00:41:02,980
+are some languages that can be run as interpreted languages that are not particularly designed to do
+
+491
+00:41:02,980 --> 00:41:09,600
+so in fact one language very famously what is it what is the most famous not hyperledger nope
+
+492
+00:41:09,600 --> 00:41:15,680
+this is a different one uh so what is the most famous language that did not start out as an
+
+493
+00:41:15,680 --> 00:41:24,700
+interpreter language on the command line but then became such that's an easy one javascript no pascal
+
+494
+00:41:24,700 --> 00:41:32,120
+i don't know i don't know enough about know about pascal so javascript right so so ryan doll
+
+495
+00:41:32,120 --> 00:41:38,620
+bless his soul uh love him love love love ryan doll uh make dino you guys need to check out dino
+
+496
+00:41:38,620 --> 00:41:44,820
+d-e-n-o dino.land right now he just came up with version one about a month ago and uh which is his
+
+497
+00:41:44,820 --> 00:41:50,340
+answer to node which he complains about in his 10 things i hate about node conference talk which is
+
+498
+00:41:50,340 --> 00:41:58,620
+so funny i recommend it to everybody uh so the inventor of node uh which is javascript on the
+
+499
+00:41:58,620 --> 00:42:04,260
+command line basically fell into it on accident so let's actually write one right now hello um
+
+500
+00:42:04,260 --> 00:42:12,880
+js uh so we can do this uh let's see uh user let's see ben dino i wonder where my dino is
+
+501
+00:42:12,880 --> 00:42:17,360
+see i used to know this this is i'm gonna get in trouble here uh because i'm gonna do something that
+
+502
+00:42:17,360 --> 00:42:25,800
+i normally don't like to do uh which is not yeah see i have to this is this is this is something i
+
+503
+00:42:25,800 --> 00:42:32,580
+still disagree with it these guys do all the time they do user bin env do you know which i hate i
+
+504
+00:42:32,580 --> 00:42:37,300
+hate doing that it's so indirect it's so unsafe to do that uh but that's what a lot of people do now
+
+505
+00:42:37,300 --> 00:42:47,200
+so and then you can do console log uh console.log uh hello and no i don't need a stinking semicolon
+
+506
+00:42:47,200 --> 00:42:54,780
+be quiet and and so then i can shmod that uh actually should be shmodable right uh shmod
+
+507
+00:42:54,780 --> 00:42:55,980
+zish mod
+
+508
+00:42:55,980 --> 00:42:59,620
+u plus x
+
+509
+00:42:59,620 --> 00:43:01,120
+hello js
+
+510
+00:43:01,120 --> 00:43:02,960
+dot slash hello js
+
+511
+00:43:02,960 --> 00:43:04,120
+and you get
+
+512
+00:43:04,120 --> 00:43:05,460
+dino
+
+513
+00:43:05,460 --> 00:43:08,220
+that's interesting
+
+514
+00:43:08,220 --> 00:43:11,040
+or is it valid in this context
+
+515
+00:43:11,040 --> 00:43:11,740
+what did I do wrong
+
+516
+00:43:11,740 --> 00:43:15,540
+what did I do wrong
+
+517
+00:43:24,780 --> 00:43:26,820
+No, no, no, no, no, no, no, no, no, no, no.
+
+518
+00:43:26,820 --> 00:43:28,840
+Nope.
+
+519
+00:43:28,840 --> 00:43:32,440
+Wow, I'm coding live on something I haven't coded with in a long time.
+
+520
+00:43:32,440 --> 00:43:34,260
+Wait.
+
+521
+00:43:34,260 --> 00:43:35,620
+I'm sorry.
+
+522
+00:43:35,620 --> 00:43:39,640
+All right, give me a sec.
+
+523
+00:43:39,640 --> 00:43:46,260
+Magic one command coming up.
+
+524
+00:43:46,260 --> 00:43:47,860
+There we go.
+
+525
+00:43:47,860 --> 00:43:51,460
+I don't think so.
+
+526
+00:43:51,460 --> 00:43:53,700
+I don't think you do.
+
+527
+00:43:54,780 --> 00:44:02,040
+if you're gonna tell me that i have to have a js extension to run
+
+528
+00:44:02,040 --> 00:44:06,320
+a dino script i will immediately abandon it and never use it again
+
+529
+00:44:06,320 --> 00:44:19,940
+well i do know one way this is definitely gonna work
+
+530
+00:44:19,940 --> 00:44:26,160
+dino hello.js hellojs are you telling me i actually have to have
+
+531
+00:44:26,160 --> 00:44:32,580
+no dino is the interpreter yeah if i put node there it would work right
+
+532
+00:44:32,580 --> 00:44:41,620
+which do you know do you know uh this is this is this is gonna get this is gonna get a ticket
+
+533
+00:44:41,620 --> 00:44:48,340
+issued right away if this works so ryan if you're out there watching don't you dare make me have a
+
+534
+00:44:48,340 --> 00:44:57,420
+suffix please dude that is like so not nice nope that's not it this is a version 1.0 and i'm
+
+535
+00:44:57,420 --> 00:45:03,160
+playing around with it in real time on youtube or whatever on the youtube slash twitch um
+
+536
+00:45:03,160 --> 00:45:10,800
+what's going on people help me code help me with the codes i don't think it is the dino is a
+
+537
+00:45:10,800 --> 00:45:15,960
+javascript interpreter that's what i'm really confused about uh so watch so you can run dino
+
+538
+00:45:15,960 --> 00:45:26,440
+like this and there you go console log uh hello hello there you go i mean it does it i know it's
+
+539
+00:45:26,440 --> 00:45:31,660
+working no it's not semicolon i just proved it i just proved that it's not a semicolon right there
+
+540
+00:45:31,660 --> 00:45:41,480
+so um you know what it is i think it's because we don't have access to console log no we just
+
+541
+00:45:41,480 --> 00:45:47,660
+for that that's not true either do you need a shebang this is a shebang and that's the dino
+
+542
+00:45:47,660 --> 00:45:53,420
+line right there that's what i'm trying to say that is the dino line uh let's see what's in the
+
+543
+00:45:53,420 --> 00:45:58,620
+dino this is good guys oh it's an elf binary so there you go so dino i think i'm doing everything
+
+544
+00:45:58,620 --> 00:46:05,800
+right uh is it dino run i think you might have it you think you might have it
+
+545
+00:46:05,800 --> 00:46:15,780
+yep that's it okay smart man so dino is not an interpreter who knew i didn't know
+
+546
+00:46:15,780 --> 00:46:21,320
+all right so i please please god in heaven
+
+547
+00:46:21,320 --> 00:46:24,760
+yes okay good
+
+548
+00:46:24,760 --> 00:46:31,900
+all the permissions are people they are executable see uh kapal a little under the hood
+
+549
+00:46:31,900 --> 00:46:36,960
+yes that's true uh it is it definitely is and but i and we won't show that i was just trying to
+
+550
+00:46:36,960 --> 00:46:42,140
+this does concern me though because this means we can't run command line scripts actually that
+
+551
+00:46:42,140 --> 00:46:49,640
+might be consistent though with dino because dino is um you know i didn't mean this to be about dino
+
+552
+00:46:49,640 --> 00:46:52,760
+but dino is an interpreted scripts interpret language and we are talking about interpreted
+
+553
+00:46:52,760 --> 00:46:58,920
+now i already gave up how easy it is to do it in bash uh i don't think we can add run to the
+
+554
+00:46:58,920 --> 00:47:02,640
+shebang line, I thought you would put run on the end of the shebang.
+
+555
+00:47:02,640 --> 00:47:04,580
+That seems really weird to me.
+
+556
+00:47:04,580 --> 00:47:07,200
+If that's, what is Deno?
+
+557
+00:47:07,200 --> 00:47:12,820
+Deno is the replacement for Node built by the guy who made Node called, you know, Ryan
+
+558
+00:47:12,820 --> 00:47:13,040
+Dahl.
+
+559
+00:47:13,040 --> 00:47:16,160
+You can get Deno.land to read all about it.
+
+560
+00:47:16,160 --> 00:47:17,880
+It hasn't taken off yet.
+
+561
+00:47:17,880 --> 00:47:18,700
+It's been written in Rust.
+
+562
+00:47:18,700 --> 00:47:19,760
+The entire thing was written in Rust.
+
+563
+00:47:19,760 --> 00:47:22,180
+It was originally written in Go, and now it's all been written in Rust.
+
+564
+00:47:22,180 --> 00:47:25,300
+The entire language interpreter written in Rust.
+
+565
+00:47:25,420 --> 00:47:28,700
+It also has a V8 runtime for JavaScript
+
+566
+00:47:28,700 --> 00:47:29,960
+that you can put in to go.
+
+567
+00:47:29,960 --> 00:47:31,040
+It's pretty damn cool.
+
+568
+00:47:31,040 --> 00:47:33,380
+And Rust, they have a JavaScript runtime
+
+569
+00:47:33,380 --> 00:47:36,240
+you can embed in your Rust code.
+
+570
+00:47:36,240 --> 00:47:40,240
+So you can actually create languages, other things
+
+571
+00:47:40,240 --> 00:47:42,600
+that use JavaScript and TypeScript
+
+572
+00:47:42,600 --> 00:47:46,020
+as an embedded language within compiled Rust applications.
+
+573
+00:47:46,020 --> 00:47:48,040
+Super freaking cool.
+
+574
+00:47:48,040 --> 00:47:51,320
+So I know I'm going kind of all over.
+
+575
+00:47:51,320 --> 00:47:52,660
+I'm just kind of having fun here,
+
+576
+00:47:52,660 --> 00:47:53,560
+but let's do this one now.
+
+577
+00:47:53,560 --> 00:47:58,280
+So Adino run, I have a feeling this is going to work, but I kind of don't want it to work.
+
+578
+00:47:58,280 --> 00:48:01,140
+So, yeah, there you go.
+
+579
+00:48:01,140 --> 00:48:04,180
+So there you have it.
+
+580
+00:48:04,180 --> 00:48:11,660
+You can actually have a, and I'm almost positive if I do this, which is, I'm sure Ryan's preference.
+
+581
+00:48:11,660 --> 00:48:14,660
+I don't like using user behavior.
+
+582
+00:48:14,660 --> 00:48:15,380
+It's insecure.
+
+583
+00:48:15,380 --> 00:48:20,020
+And there's lots of other reasons I don't like it, but it's really common to do that these days.
+
+584
+00:48:21,880 --> 00:48:30,360
+oh there you look at that that makes me happy that makes me really happy that i can't use
+
+585
+00:48:30,360 --> 00:48:41,400
+a mini nv run dino that makes me wicked happy so so here we go uh which uh which uh which do you
+
+586
+00:48:41,400 --> 00:48:49,720
+know uh bang bang bash uh and i put this over here i'm gonna add run to the end it makes something
+
+587
+00:48:49,720 --> 00:48:54,120
+better than what a vision do you know you know what he has the courage to own his mistakes
+
+588
+00:48:54,120 --> 00:48:59,080
+publicly and say please guys give this other thing a try how cool is that i wish we could
+
+589
+00:48:59,080 --> 00:49:08,520
+all do that um can you not unix uh yeah so anyway there you go that's how you run it if this had
+
+590
+00:49:08,520 --> 00:49:12,360
+been node you know you could do the same thing with node uh in fact i can do the same thing with
+
+591
+00:49:12,360 --> 00:49:20,200
+node here or I can just do shebang you guys know about node right uh I don't know where my node is
+
+592
+00:49:20,200 --> 00:49:30,760
+though is it nodejs or node that's always a problem uh there oh user bin node so yeah uh
+
+593
+00:49:30,760 --> 00:49:37,320
+now that's another one so that one actually should work too uh so far have two shebang lines in there
+
+594
+00:49:37,320 --> 00:49:46,040
+doesn't know what to do with it oh it's uh what am i doing such a dummy all right there we go
+
+595
+00:49:46,040 --> 00:49:52,920
+so hello yes there we go so dino supports ts yes it does dino has full support how's it going
+
+596
+00:49:52,920 --> 00:49:59,560
+for for uh type fruit so i actually think dino has a really bright future
+
+597
+00:49:59,560 --> 00:50:05,480
+uh one of the coolest things about dino is that it is the only interpreted script that runs at an
+
+598
+00:50:05,480 --> 00:50:13,600
+entire uh dealing as a scripting language interesting um uh dino is the only interpreted
+
+599
+00:50:13,600 --> 00:50:20,260
+script i know of that runs in a full sandbox which means you have to explicitly give it access to
+
+600
+00:50:20,260 --> 00:50:27,400
+your file system and to your network stack and a bunch of other stuff super cool uh so yeah
+
+601
+00:50:27,400 --> 00:50:37,440
+cat what are you doing uh uh what am i doing today i well right now i'm talking about
+
+602
+00:50:37,440 --> 00:50:40,220
+interpreted versus cabal languages and we're actually wrapping up the difference between the
+
+603
+00:50:40,220 --> 00:50:47,140
+two uh multiple arguments and shebang uh uh yeah i don't know if i want to read it right now
+
+604
+00:50:47,140 --> 00:50:53,900
+um all right so the takeaway here is interpreted languages are easier to write they're faster to
+
+605
+00:50:53,900 --> 00:51:00,140
+write, but they're also generally less safe, particularly for large code bases. And this is
+
+606
+00:51:00,140 --> 00:51:05,360
+a really good example of why you would use an interpreter language. Every time, I'm going to say
+
+607
+00:51:05,360 --> 00:51:12,400
+this again, I say it all the time. Anytime you use a shell of any kind, you are coding in an
+
+608
+00:51:12,400 --> 00:51:18,900
+interpreter languages. You're writing interactive code. Every command you enter is a line of code.
+
+609
+00:51:18,900 --> 00:51:26,700
+And if you put that same line into a file, it becomes a script as soon as it gets an executable permission to allow it to run.
+
+610
+00:51:26,700 --> 00:51:29,600
+At that point, you are writing code.
+
+611
+00:51:29,600 --> 00:51:35,500
+So your terminal, I actually discovered this a couple of months ago and started changing the way that I teach.
+
+612
+00:51:35,500 --> 00:51:43,640
+It's when I started teaching bash as a first language, because anybody who's using the terminal, and they should be using the terminal, everybody should, is already coding.
+
+613
+00:51:43,640 --> 00:51:50,880
+Every time you run anything on the command line interpreter, you are running lines of code the whole time.
+
+614
+00:51:50,880 --> 00:51:59,000
+So I encourage you strongly to learn, be it Bash or ZShell or Bosix or PowerShell.
+
+615
+00:51:59,000 --> 00:52:09,860
+Learn your shell language because your shell, it's named shell, by the way, because it is, you can imagine an outer ring, a shell between you and the inside kernel of the computer.
+
+616
+00:52:10,060 --> 00:52:20,600
+The shell interprets the commands from you and from other programs and then sends those, you know, commands to the kernel as system calls and other things.
+
+617
+00:52:20,600 --> 00:52:24,640
+So that advances. So that that's how your computer works.
+
+618
+00:52:24,640 --> 00:52:32,160
+So next time somebody asks you just to recap as we wrap up today, if you have any other questions, get them queued up because I'm going to ask to answer them.
+
+619
+00:52:32,820 --> 00:52:45,840
+But as you can tell, interpreted languages are faster to write, but a little bit less safe, and they don't run as fast in general.
+
+620
+00:52:45,840 --> 00:52:48,840
+And they also take longer to run, usually, longer to start up.
+
+621
+00:52:48,840 --> 00:52:51,560
+And I do want to show you the stats on this.
+
+622
+00:52:51,560 --> 00:52:55,260
+This is a tiny little execution speed.
+
+623
+00:52:56,180 --> 00:53:02,500
+and compiled languages uh that are harder to maintain because they are longer to write
+
+624
+00:53:02,500 --> 00:53:07,620
+but they're safer to maintain and they are generally more robust they can generally take
+
+625
+00:53:07,620 --> 00:53:14,420
+on bigger scopes uh larger projects um and you know as soon as you need a larger language you
+
+626
+00:53:14,420 --> 00:53:18,820
+probably should should should trash any of the interpreted languages if you're going to do a big
+
+627
+00:53:18,820 --> 00:53:24,500
+project and start to do particularly now because there's so many options uh and this is this is by
+
+628
+00:53:24,500 --> 00:53:29,120
+By the way, this is the reason I feel like Python is falling out of favor across the board.
+
+629
+00:53:29,120 --> 00:53:32,760
+It's enjoying kind of a heyday it has for the last year or so.
+
+630
+00:53:32,760 --> 00:53:38,560
+But I kind of think it's going to get dethroned here because it is really the age of compiled languages these days.
+
+631
+00:53:38,560 --> 00:53:42,200
+Easy to write, safe compiled language is really where it's at.
+
+632
+00:53:42,200 --> 00:53:45,200
+And that includes Go, Crystal, Julia.
+
+633
+00:53:45,200 --> 00:53:51,400
+And on every level, there is a compiled language that is your favorite domain language.
+
+634
+00:53:52,340 --> 00:53:57,520
+You know, these are all compiled languages that are much safer and more robust to write.
+
+635
+00:53:57,520 --> 00:54:00,840
+But yet you can write in almost as quickly as you can write in interpreted languages.
+
+636
+00:54:00,840 --> 00:54:11,080
+So the space between compiled languages like C before and Shell, the original interpreted languages were like Shell and C, and there was nothing in the middle, right?
+
+637
+00:54:11,080 --> 00:54:16,520
+In fact, Perl came along and kind of wasn't really intended to be in the middle, and people adopted it in the middle and started using it.
+
+638
+00:54:16,520 --> 00:54:20,000
+Python, PHP, a bunch of other stuff in the middle started to evolve.
+
+639
+00:54:20,440 --> 00:54:22,480
+And then it kind of moved away from that.
+
+640
+00:54:22,480 --> 00:54:25,780
+We had Java in the middle of that, which was both interpreted and compiled, which I'll
+
+641
+00:54:25,780 --> 00:54:26,680
+talk about another day.
+
+642
+00:54:26,680 --> 00:54:32,100
+And then we're kind of moving away from that because the compiled languages are creeping
+
+643
+00:54:32,100 --> 00:54:36,580
+in and the interpreted languages like Bash and Dino are getting more and more powerful
+
+644
+00:54:36,580 --> 00:54:38,880
+because you can use TypeScript, right?
+
+645
+00:54:38,880 --> 00:54:43,860
+TypeScript is solidly in the compiled space because it's a very strictly typed language.
+
+646
+00:54:43,860 --> 00:54:47,180
+TypeScript is strictly typed interpreted language.
+
+647
+00:54:47,180 --> 00:54:48,500
+It's one of the first ones ever.
+
+648
+00:54:49,200 --> 00:55:01,480
+So the idea of having that, and it's so impressive that Guido himself cited TypeScript as a reason for adding strict typing to Python in upcoming versions, even more than he already is.
+
+649
+00:55:01,480 --> 00:55:16,500
+So the world agrees that we need languages that need types, the option of having strict types for larger projects, whether it's interpreted or it's compiled, the world agrees on that.
+
+650
+00:55:16,500 --> 00:55:22,100
+so we're starting to see interpreted languages have strict types and we're also seeing you know
+
+651
+00:55:22,100 --> 00:55:27,220
+compiled fast awesome languages become easier to write and safer to write and those languages like
+
+652
+00:55:27,220 --> 00:55:34,580
+i said include go rust and the gang uh so um yeah no mpm with dino at all uh that's probably one of
+
+653
+00:55:34,580 --> 00:55:40,180
+its biggest uh claims to fame dino dino actually took one from go and decided to use direct uh
+
+654
+00:55:40,180 --> 00:55:46,100
+direct module inclusion uh from get repos and stuff for its imports which is just exquisite i
+
+655
+00:55:46,100 --> 00:55:46,700
+I can't tell you how.
+
+656
+00:55:46,700 --> 00:55:49,560
+Cargo Rust, I think, does kind of the same thing.
+
+657
+00:55:49,560 --> 00:55:52,840
+I think, though, there's still a repository for Rust, if I remember right.
+
+658
+00:55:52,840 --> 00:55:53,460
+I'm new to Rust.
+
+659
+00:55:53,460 --> 00:55:55,320
+Don't blame me for not knowing it.
+
+660
+00:55:55,320 --> 00:55:55,900
+I'm learning it.
+
+661
+00:55:55,900 --> 00:55:59,840
+So this has been kind of an overview of interpreted versus compiled languages.
+
+662
+00:55:59,840 --> 00:56:02,180
+Hopefully the journey has been fun and educational.
+
+663
+00:56:02,180 --> 00:56:05,860
+I'm going to turn the fish back on and take a break.
+
+664
+00:56:05,860 --> 00:56:09,060
+But I'm answering a couple questions here.
+
+665
+00:56:09,060 --> 00:56:12,480
+Godot allows C Sharp, too, but a lot of C Sharp tools are about it.
+
+666
+00:56:12,480 --> 00:56:15,700
+Yeah, C Sharp is a compiled, strictly typed language.
+
+667
+00:56:16,100 --> 00:56:21,000
+um not really much else to read here thanks for your participation thank you studio audience
+
+668
+00:56:21,000 --> 00:56:29,460
+and i'm going to take off see you serious rush projects i do too i'm not saying don't use cargo
+
+669
+00:56:29,460 --> 00:56:35,540
+i never once said that i'm i'm saying i'm saying to to get to the core of the language and learn it
+
+670
+00:56:35,540 --> 00:56:40,340
+i don't think you should jump in with cargo the way the book does personally so my mini projects
+
+671
+00:56:40,340 --> 00:56:44,680
+will not have anything to do with cargo uh and then because i want people to get into the habit
+
+672
+00:56:44,680 --> 00:56:48,340
+of compiling because then when they go to see they'll understand what's going on cargo hides
+
+673
+00:56:48,340 --> 00:56:54,020
+too many of those things from people okay so um let me go ahead and do a twitch mark
+

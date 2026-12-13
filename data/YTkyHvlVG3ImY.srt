@@ -1,0 +1,980 @@
+1
+00:00:00,000 --> 00:00:03,760
+For keeping warm, I wanted to show you a little trick that I did this morning.
+
+2
+00:00:03,760 --> 00:00:13,820
+I have a situation where I had to count the number of weeks in a file.
+
+3
+00:00:13,820 --> 00:00:15,320
+Let me show you what I mean.
+
+4
+00:00:15,320 --> 00:00:21,880
+I had, let's see here.
+
+5
+00:00:21,880 --> 00:00:25,640
+Okay, so this is just a common mark file.
+
+6
+00:00:25,640 --> 00:00:26,860
+That's why they got all ones here.
+
+7
+00:00:26,860 --> 00:00:33,660
+this gets all, you know, turned into HTML or PDF or whatever. And I'm like, God, I wish I could have
+
+8
+00:00:33,660 --> 00:00:40,220
+these numbers over here added up automatically for me so that I could just put it down here.
+
+9
+00:00:40,220 --> 00:00:47,140
+And I was like, hmm, I think I feel a filter coming on. A Unix filter is a program that
+
+10
+00:00:47,140 --> 00:00:54,100
+accepts standard input, does something, and then replaces every line of input with some sort of
+
+11
+00:00:54,100 --> 00:00:59,460
+output and potentially adds more output to it so the filter that i'm planning to make
+
+12
+00:00:59,460 --> 00:01:09,180
+is one that will filter each line look for uh parentheses around the number and then the word
+
+13
+00:01:09,180 --> 00:01:16,080
+week or weeks and it will actually add it together and it will give me a total and then it'll add the
+
+14
+00:01:16,080 --> 00:01:20,080
+total to the bottom so this is kind of a fun little tool to make and it allows you to instead
+
+15
+00:01:20,080 --> 00:01:23,840
+of having to reach for a spreadsheet or something you can actually just write it it's one of the
+
+16
+00:01:23,840 --> 00:01:30,120
+reasons that bash terminal skills are so powerful it's also the reason that you don't need a lot of
+
+17
+00:01:30,120 --> 00:01:36,400
+plugins in vi because any shell script you could ever write can be better than any plugin so let's
+
+18
+00:01:36,400 --> 00:01:41,960
+get let's get to it if we get um first thing you need to do is i'm splitting up a tmix window
+
+19
+00:01:41,960 --> 00:01:47,600
+i'm going to split the tmix window in half um and i'm using my own custom things for that but i'm
+
+20
+00:01:47,600 --> 00:01:54,960
+just putting it in half. And I'm going to make a file that's going to be my test file. So we'll
+
+21
+00:01:54,960 --> 00:02:09,300
+just say something like some line, another with weeks, about three weeks, one with one week. We
+
+22
+00:02:09,300 --> 00:02:16,020
+got to make sure we have it non-plural in there. And maybe a blank, something. And finally,
+
+23
+00:02:16,680 --> 00:02:24,960
+so like I got this five weeks all right so we want to have that count up all
+
+24
+00:02:24,960 --> 00:02:29,460
+those things right and actually let's make one that's got like less like space
+
+25
+00:02:29,460 --> 00:02:32,960
+on the end of it or or something other words on it it's just in case we heard
+
+26
+00:02:32,960 --> 00:02:36,000
+that we we want to really isolate that down to that one thing so that's our
+
+27
+00:02:36,000 --> 00:02:44,720
+test file right and then let's actually write start writing the code so I've got
+
+28
+00:02:44,720 --> 00:02:50,320
+a little script that, hey, how's it going? I have a little script that makes a new script.
+
+29
+00:02:50,320 --> 00:02:56,520
+If you want to see it, here's what's in it. This is a script that makes a new script.
+
+30
+00:02:56,520 --> 00:03:02,420
+So in my scripts directory, so I don't have to deal with it. So I'm going to do new x.
+
+31
+00:03:02,420 --> 00:03:10,060
+Actually, there's already one there. So we're going to do new x count weeks. So this is my new
+
+32
+00:03:10,060 --> 00:03:16,280
+filter scripts can be very minimal already exists yeah because i already did it but do i want to edit
+
+33
+00:03:16,280 --> 00:03:27,320
+it um no so i guess i have to remove it um let's just call it count how about that which count do
+
+34
+00:03:27,320 --> 00:03:30,660
+i have a count no okay let's do it let's do it everyone know it's called count so that way if i
+
+35
+00:03:30,660 --> 00:03:35,580
+screwed up i can go look at that one new x count so this makes me a new script and gets me all
+
+36
+00:03:35,580 --> 00:03:41,900
+started. And we need to, every filter has to be able to read input, standard input. And there's
+
+37
+00:03:41,900 --> 00:03:47,740
+a standard way to do this. You have to just memorize this. So you do well IFS equals read-r
+
+38
+00:03:47,740 --> 00:03:56,640
+line do done. That is the recipe for reading from standard input safely. The IFS is the input record
+
+39
+00:03:56,640 --> 00:04:02,500
+file separator, which you just make it to blank so that it normally it would use spaces or something
+
+40
+00:04:02,500 --> 00:04:06,900
+like that if you do that it'll read each line even if it have spaces if you don't do that it'll
+
+41
+00:04:06,900 --> 00:04:12,420
+it's not quite as nice the read r line tells it not to do you can look this stuff up by the way
+
+42
+00:04:12,420 --> 00:04:21,940
+you just do help read it'll show you whoops help read pipe to more uh and so there you have uh
+
+43
+00:04:21,940 --> 00:04:28,260
+read and it has everything it does here but you can see a dash r is do not allow backslashes to
+
+44
+00:04:28,260 --> 00:04:32,420
+escape characters you want the actual stuff you don't want you don't want escapes in this case
+
+45
+00:04:32,500 --> 00:04:38,640
+um and so let's close that all right so that's just a standard thing to do so what are we going
+
+46
+00:04:38,640 --> 00:04:44,560
+to do now now we need to just just for for grins let's just do this let's just say echo line now
+
+47
+00:04:44,560 --> 00:04:48,520
+make sure you put quotes around line and echo or it won't it won't do the line return properly
+
+48
+00:04:48,520 --> 00:04:56,040
+this is the minimum necessary what's this going to do well let's go run it all right so we're
+
+49
+00:04:56,040 --> 00:05:03,720
+to say count and we're going to feed it the file temp foo so now it just prints out all the lines
+
+50
+00:05:03,720 --> 00:05:08,760
+right and we're going to be wanting to do that a lot so let's do another little shell script it's
+
+51
+00:05:08,760 --> 00:05:14,680
+very easy to write and remember that it's going to run this what we just did for us automatically
+
+52
+00:05:14,680 --> 00:05:19,560
+every few seconds now you can add a little bit to what i'm about to do and have it detect when the
+
+53
+00:05:19,560 --> 00:05:24,120
+file changes and then only run it when it changes but that's a different project so let's just do
+
+54
+00:05:24,120 --> 00:05:29,080
+the easy one so you can just write a little monitor test unit test monitor here you can say
+
+55
+00:05:29,080 --> 00:05:37,880
+while true which is forever do uh count uh temp foo and let's actually clear the screen first
+
+56
+00:05:37,880 --> 00:05:43,400
+and then we can sleep for a second how about we sleep for three seconds we don't need to
+
+57
+00:05:43,400 --> 00:05:48,920
+really wait that long i want to go crazy here if you don't do that it'll it'll be it'll be hard on
+
+58
+00:05:48,920 --> 00:05:53,240
+your computer so then click done and that's our little loop this is by the way you want the reason
+
+59
+00:05:53,240 --> 00:05:58,220
+that I use bash for my scripting and I use bash for the command line because everything I learn
+
+60
+00:05:58,220 --> 00:06:03,460
+on the command line is bash. They're the same. Anytime you execute any command from the command
+
+61
+00:06:03,460 --> 00:06:08,180
+line, you're executing, you're writing code. People don't know this. This is, we call it a
+
+62
+00:06:08,180 --> 00:06:14,300
+one-liner, but it's just, it's just a terminal. An interactive REPL terminal is code. So we're
+
+63
+00:06:14,300 --> 00:06:20,400
+going to run that. And now we see what it does. So if I change this, if I say line like this,
+
+64
+00:06:20,400 --> 00:06:22,260
+it'll automatically change it and update it.
+
+65
+00:06:22,260 --> 00:06:25,240
+Every three seconds, it'll give me a new version of it.
+
+66
+00:06:25,240 --> 00:06:28,020
+So I can interactively run the test in a Tmux pane
+
+67
+00:06:28,020 --> 00:06:31,340
+while I'm checking my regular expression and stuff.
+
+68
+00:06:31,340 --> 00:06:32,340
+And that's the reason I'm doing it
+
+69
+00:06:32,340 --> 00:06:34,480
+because I'm going to be tweaking the regex as I go
+
+70
+00:06:34,480 --> 00:06:36,220
+and it's kind of annoying to go back and forth.
+
+71
+00:06:36,220 --> 00:06:37,800
+So we're just going to leave that running in that window.
+
+72
+00:06:37,800 --> 00:06:40,360
+So then we go back
+
+73
+00:06:40,360 --> 00:06:44,720
+and we'll leave line in there for now, just for fun, right?
+
+74
+00:06:44,720 --> 00:06:48,720
+Just to kind of keep us, we can change it all later.
+
+75
+00:06:48,720 --> 00:06:49,920
+But what do we want to do?
+
+76
+00:06:49,960 --> 00:06:52,260
+So we want to extract this piece out of that.
+
+77
+00:06:52,260 --> 00:06:54,120
+Hey, how's it going?
+
+78
+00:06:54,120 --> 00:06:56,940
+So we want to extract this out.
+
+79
+00:06:56,940 --> 00:06:59,260
+So welcome to regular expressions, lads, right?
+
+80
+00:06:59,260 --> 00:07:00,840
+So we need to check that.
+
+81
+00:07:00,840 --> 00:07:02,360
+So good old double brackets.
+
+82
+00:07:02,360 --> 00:07:12,160
+In Bash, you should never use anything but double brackets.
+
+83
+00:07:12,160 --> 00:07:16,140
+And if you don't understand why, do the research to understand why.
+
+84
+00:07:16,280 --> 00:07:21,140
+The short answer is double brackets do not do dangerous expansion of any kind.
+
+85
+00:07:21,140 --> 00:07:27,080
+People use single brackets in Bash because they don't understand secure shell scripting.
+
+86
+00:07:27,080 --> 00:07:34,540
+The reason double brackets were added to Bash was to remove the completely unsafe double brackets from POSIX shell.
+
+87
+00:07:34,540 --> 00:07:39,020
+They're totally unsafe, and if you don't understand why, make sure you understand that.
+
+88
+00:07:39,020 --> 00:07:41,560
+It's really critical, so I'm not going to rant more about that.
+
+89
+00:07:41,560 --> 00:07:45,140
+So this is also why we can write a raw regular expression here.
+
+90
+00:07:46,140 --> 00:07:49,900
+okay and you get what i'm about to do you can't do in posics another reason to use bash
+
+91
+00:07:49,900 --> 00:07:56,140
+so we're going to say this we want this line to match a week that has the word week in it
+
+92
+00:07:56,140 --> 00:08:01,100
+right we can actually even test this oops i have an error so because there's nothing in here if you
+
+93
+00:08:01,100 --> 00:08:05,340
+want to fill it with something and you just you want it to still work that's uh that's what's
+
+94
+00:08:05,340 --> 00:08:11,020
+called the um what's it called i think the null operator it just all it does is just it just makes
+
+95
+00:08:11,020 --> 00:08:15,180
+that line a valid line so your code still works if you're just kind of wanting to hold on to it
+
+96
+00:08:15,180 --> 00:08:21,020
+but we can move this line here for now so now it's only going to echo lines that contain the
+
+97
+00:08:21,020 --> 00:08:27,100
+word weak so already you have something that's kind of useful right but but that's not what we
+
+98
+00:08:27,100 --> 00:08:31,580
+want we're getting there no matter what we want to print the line we really just want to count the
+
+99
+00:08:31,580 --> 00:08:36,300
+stuff in the line now that maybe you might be writing another filter another day that you you
+
+100
+00:08:36,300 --> 00:08:39,900
+know you want to like filter out the stuff and delete things there's like lots of different
+
+101
+00:08:39,900 --> 00:08:47,460
+things you might want to do. But in this particular case, we only want to get that week.
+
+102
+00:08:47,460 --> 00:08:54,600
+So let's play with this. So again, back to the only printing out the weeks I have it in it.
+
+103
+00:08:54,600 --> 00:09:00,260
+But we don't really want the whole line, do we? We just want this week part, right? Well,
+
+104
+00:09:00,260 --> 00:09:05,200
+more than that even, we want that week part that has the numbers in it. And I'm just noticing now
+
+105
+00:09:05,200 --> 00:09:12,900
+that our test doesn't have uh anything with more than one number so let's do this one has 25 weeks
+
+106
+00:09:12,900 --> 00:09:22,840
+in it so we need that too so let's go close that and now we've got um now it's got 25 okay so what
+
+107
+00:09:22,840 --> 00:09:25,780
+we really want is we want to have something that has a number so let's put a number there well
+
+108
+00:09:25,780 --> 00:09:30,560
+uh the way you do a number is in regex you'll have to learn this but then this is extended
+
+109
+00:09:30,560 --> 00:09:35,520
+regular expressions uh not basic there's three there's three primary types of regular expressions
+
+110
+00:09:35,520 --> 00:09:41,840
+uh basic extended basic is what sed uses is why i don't use sed sed is like really broken and old
+
+111
+00:09:41,840 --> 00:09:48,400
+and busted and um you could use sed uh these are basic regular expressions you can use extended
+
+112
+00:09:48,400 --> 00:09:53,280
+regular expressions which is what bash and most everything else grep uses and stuff by default
+
+113
+00:09:53,280 --> 00:09:58,400
+or you can use uh pro regular expressions which are the most powerful the basis of pcre which is
+
+114
+00:09:58,400 --> 00:10:01,720
+is a library that's in every other language including javascript and python every language
+
+115
+00:10:01,720 --> 00:10:06,820
+go they all learn they all use pcre which are pearl compatible regular expressions which set
+
+116
+00:10:06,820 --> 00:10:11,840
+the standard so anytime somebody says something bad about pearl just tell them well you know
+
+117
+00:10:11,840 --> 00:10:18,020
+pearl did give us the international standard for regular expressions so there you go um and here
+
+118
+00:10:18,020 --> 00:10:23,260
+we go what else we're going to do here so we have a number so it still matches right now what if i
+
+119
+00:10:23,260 --> 00:10:29,600
+what if I, but it would be nice to know what it's matching, right? So instead of echoing the line,
+
+120
+00:10:29,600 --> 00:10:35,400
+let's echo the line, but let's also echo what it matched. And that's a special long-winded
+
+121
+00:10:35,400 --> 00:10:41,920
+variable called bash rematch. So we're going to do bash rematch. And zero tells us exactly what it
+
+122
+00:10:41,920 --> 00:10:46,660
+matched. See this? So this is on the single line. It shows us what it matched. And we see that it
+
+123
+00:10:46,660 --> 00:10:51,940
+didn't get all of the 25. It only got the five. So we have to add a plus to that. So we're going
+
+124
+00:10:51,940 --> 00:11:03,040
+add a plus to that. And now it's got the 25 weeks. The plus means one or more. The star
+
+125
+00:11:03,040 --> 00:11:08,380
+asterisk means zero or more. But you can write that lots of different ways. I don't want to
+
+126
+00:11:08,380 --> 00:11:13,320
+break down all regular expressions right now. Just look into it if you want to understand
+
+127
+00:11:13,320 --> 00:11:18,060
+extended regular expressions. That's what we're using. So we also want to make sure that it
+
+128
+00:11:18,060 --> 00:11:21,760
+doesn't match anything. Actually, let's add something else to our test case. Let's add some
+
+129
+00:11:21,760 --> 00:11:30,360
+numbers that we want to be false failures, right? We want to have another 33 weeks here. We don't
+
+130
+00:11:30,360 --> 00:11:34,360
+want this line to match. That should be an error, right? We should not have that line matching. You
+
+131
+00:11:34,360 --> 00:11:38,180
+see, it still grabs it though, right? So we need to isolate it. We need to say, okay, I want it to
+
+132
+00:11:38,180 --> 00:11:43,500
+be brackets. But when you put it in brackets in RegEx, you're like, what? It's not matching it.
+
+133
+00:11:43,500 --> 00:11:48,540
+And that's because the RegEx parentheses have special meanings, so we put a slash in front.
+
+134
+00:11:49,860 --> 00:11:55,200
+and that means it turns it into a regular parenthesis, and that should eliminate only
+
+135
+00:11:55,200 --> 00:12:01,360
+the ones that don't have it, right? It also did something else that's bad. It eliminated the one
+
+136
+00:12:01,360 --> 00:12:07,620
+that has weeks in there, right? Because we put that in there. It broke it, and now we don't have
+
+137
+00:12:07,620 --> 00:12:12,300
+the one that has week in there, so we want one that has week or weeks. So we want to put a
+
+138
+00:12:12,300 --> 00:12:19,600
+question mark after the S that says, I can have zero or one weeks. S is in there, and that matches
+
+139
+00:12:19,600 --> 00:12:23,680
+them both together so that's all matched and it looks like it's matching everything that we care
+
+140
+00:12:23,680 --> 00:12:29,920
+to have it match but how do we get to the numbers well that's where it gets kind of fun so then we
+
+141
+00:12:29,920 --> 00:12:35,120
+can use the parentheses for what they're intended to be used for we can put the parentheses around
+
+142
+00:12:35,120 --> 00:12:43,360
+the number part right and nothing's really fancy so far but now we can just echo um weeks how about
+
+143
+00:12:43,360 --> 00:12:53,940
+of this. And we'll put another special variable. It's rematch 1. And this is, by the way, in any
+
+144
+00:12:53,940 --> 00:13:01,440
+regular expression notation, the 0 is the whole entire match, and 1 is the first parenthesized
+
+145
+00:13:01,440 --> 00:13:08,280
+match, etc. And you'll see in here, it counts. It says, okay, we got 21, we got 1 there. But what we
+
+146
+00:13:08,280 --> 00:13:13,340
+want is the whole total of them. That means you have to do some math, which again is better in
+
+147
+00:13:13,340 --> 00:13:19,240
+bash than anything else. And so we can say weeks equals zero. You can declare it definitely if you
+
+148
+00:13:19,240 --> 00:13:23,320
+want to properly declare it, but that's well and that's good enough. And now we have weeks. Let's
+
+149
+00:13:23,320 --> 00:13:33,620
+add them up, right? So instead of doing that, let's do this. Let's say weeks plus equals bash
+
+150
+00:13:33,620 --> 00:13:38,100
+match, right? So now we have this variable, and after our whole loop is done, we can echo just
+
+151
+00:13:38,100 --> 00:13:48,160
+the weeks. So we can say total, total weeks, right? And save that, and now we get, it should do the
+
+152
+00:13:48,160 --> 00:13:52,620
+total. There we go. We have a total of 29 weeks. So let's check our math. You can only do integer
+
+153
+00:13:52,620 --> 00:13:58,960
+math in bash, and that's the way it should be. You should not be doing floating point math in your
+
+154
+00:13:58,960 --> 00:14:04,640
+shell i'm going to say that again it's a super big bad thing and it's one of the things that's
+
+155
+00:14:04,640 --> 00:14:09,360
+most broken in z shell z shell tries to give you the ability to do floating point math and then
+
+156
+00:14:09,360 --> 00:14:12,720
+somebody tries to run your z shell script on a positive shell script environment because it
+
+157
+00:14:12,720 --> 00:14:17,680
+looks like it's the same and it doesn't do floating point and you have really massive horrible errors
+
+158
+00:14:17,680 --> 00:14:24,560
+moral of the story do not do floating point math in bash or shell or bash or anything if you're
+
+159
+00:14:24,560 --> 00:14:29,000
+If you're going to do flowing point math, use another scripting language or use BC.
+
+160
+00:14:29,000 --> 00:14:36,920
+BC is a very, very robust tool that's built into every Unix distribution and Linux distribution
+
+161
+00:14:36,920 --> 00:14:39,400
+on planet Earth and creating a busy box, which is the smallest.
+
+162
+00:14:39,400 --> 00:14:43,940
+And you can use that for your shell scripts and get very accurate flowing.
+
+163
+00:14:43,940 --> 00:14:45,200
+And it even has precision.
+
+164
+00:14:45,200 --> 00:14:47,240
+So you can use that for your flowing point math.
+
+165
+00:14:47,240 --> 00:14:49,260
+So a big warning there.
+
+166
+00:14:49,260 --> 00:14:51,220
+But we're just doing integers, so we're good.
+
+167
+00:14:51,220 --> 00:14:52,820
+Most of the time, we are just using integers.
+
+168
+00:14:52,820 --> 00:14:53,740
+We don't care about the rest.
+
+169
+00:14:54,560 --> 00:15:00,360
+So, we have what we need. Now, let's go back to removing all this other debug stuff. Let's always
+
+170
+00:15:00,360 --> 00:15:05,780
+echo the line, because we do. We want to do that, right? And now we have this file. We can put
+
+171
+00:15:05,780 --> 00:15:13,420
+another space there. And now, this is our file, and it transforms our file and adds a line at
+
+172
+00:15:13,420 --> 00:15:19,060
+the bottom that counts all our weeks and puts them there. Now, how do I use this from VI? So,
+
+173
+00:15:19,060 --> 00:15:24,900
+I got this new cool count script. How do I use it from here? So I've got this really long-winded
+
+174
+00:15:24,900 --> 00:15:29,060
+thing here. What we wanted to do is put the total down here. So we go to the top of it and we use
+
+175
+00:15:29,060 --> 00:15:34,180
+the filter command in shell, which is the exclamation point. So we use exclamation point,
+
+176
+00:15:34,180 --> 00:15:39,240
+I'm sorry, in VI. And then we say, I want it to go to the end of the section, which is,
+
+177
+00:15:39,240 --> 00:15:45,260
+my fingers know it. It's right curly bracket. So you do a right curly bracket and you get what
+
+178
+00:15:45,260 --> 00:15:50,300
+could have typed down here this is the x command that it could have typed vi is visual mode for x
+
+179
+00:15:50,300 --> 00:15:57,500
+in case anybody was wondering and x is the extension of x is the extension of ed so you
+
+180
+00:15:57,500 --> 00:16:03,500
+can make argument that vi is the standard unix editor and now we can just type in our command
+
+181
+00:16:03,500 --> 00:16:08,540
+you can tab complete it if you want and you run that and then we can go down the bottom of our
+
+182
+00:16:08,540 --> 00:16:15,500
+thing and we see that it inserted at the end a total of 34 right so if i were to add if i were
+
+183
+00:16:15,500 --> 00:16:19,980
+to change it in any way i could just run it again and it will change it and give me a new total
+
+184
+00:16:19,980 --> 00:16:26,220
+so that is the use of a filter this is how you make it it shows you how to do
+
+185
+00:16:26,220 --> 00:16:31,500
+how to do interactive testing using tmux windows and i hope you notice that i didn't use anything
+
+186
+00:16:31,500 --> 00:16:37,500
+that doesn't come with unix and linux i use nothing more than bash which is a default shell
+
+187
+00:16:37,500 --> 00:16:45,020
+i used vim which is the default editor i used tmux which comes on most systems and is pretty
+
+188
+00:16:45,020 --> 00:16:50,300
+much considered standard and i just used basic filters and command lines i didn't use any awk
+
+189
+00:16:50,300 --> 00:16:55,020
+i didn't use any sed i didn't use any cut i didn't use any of those other things thank
+
+190
+00:16:55,020 --> 00:17:00,620
+you for the link to the unix philosophy this this little video that i've done is an example
+
+191
+00:17:00,620 --> 00:17:06,780
+of doing unix and linux properly doing it the unix way the way that the people who
+
+192
+00:17:06,780 --> 00:17:12,060
+designed unix designed it to be used so that it would be modular the thing is really cool about
+
+193
+00:17:12,060 --> 00:17:17,900
+this and i want to show this before i leave is that i can now use this anywhere not just in vi
+
+194
+00:17:17,900 --> 00:17:23,100
+if i had done a lua plugin for neo vim or if i had done a plugin for vim at all in vim script
+
+195
+00:17:23,100 --> 00:17:31,500
+i couldn't reuse this filter command so so let's say let's try let's let's use our new cool command
+
+196
+00:17:31,500 --> 00:17:36,460
+on something that might matter more to you so so you've got this command you wrote this little thing
+
+197
+00:17:36,460 --> 00:17:41,100
+like oh i just wrote this one-off thing well guess what now you have a new thing in your arsenal of
+
+198
+00:17:41,100 --> 00:17:47,900
+tools to be able to link together with anything else right so so let's say let's say you just you
+
+199
+00:17:47,900 --> 00:17:51,820
+know you have somebody else sends you a document and they happen to follow the same format or maybe
+
+200
+00:17:51,820 --> 00:17:56,780
+you agree with your friends to say hey just make sure you put parentheses in the word and the in
+
+201
+00:17:56,780 --> 00:18:00,860
+the words number and weeks on the line and our filter script will use you share your filter
+
+202
+00:18:00,860 --> 00:18:04,860
+script with your friends you just you hand it to them through email or whatever and then they can
+
+203
+00:18:04,860 --> 00:18:09,660
+can do anything. They could say, you know, they could even do math. Like if they wanted to right
+
+204
+00:18:09,660 --> 00:18:16,540
+now, they could just run count and then feed it, whatever, you know, whoops. Um, we could do this.
+
+205
+00:18:16,540 --> 00:18:22,000
+You could, well, I'm trying, I'm just being, I'm shooting for the breeze here. Well, actually you
+
+206
+00:18:22,000 --> 00:18:26,360
+could just do temp foo, right? We already did it. That was what we did for our test. But if somebody
+
+207
+00:18:26,360 --> 00:18:32,640
+says, you know, uh, 10 weeks, you know, if someone says something like that, you can run it from the
+
+208
+00:18:32,640 --> 00:18:37,360
+command line and just do that and the only so what i'm trying to tell you is that it doesn't
+
+209
+00:18:37,360 --> 00:18:44,080
+have to be in vim people that use vim technologies and and and and things like split screens and
+
+210
+00:18:44,080 --> 00:18:49,560
+and and you know vim scripts and stuff like that when they could have done it as a shell script
+
+211
+00:18:49,560 --> 00:18:57,080
+handicap themselves because they cannot use their script in another way they can't they can't
+
+212
+00:18:57,080 --> 00:19:00,960
+combine it the thing that's really cool is because these are all linking up standard in and output
+
+213
+00:19:00,960 --> 00:19:07,760
+it, you can chain them together with the bar command. So, you know, you could do echo. I'm just
+
+214
+00:19:07,760 --> 00:19:15,780
+missing. Tweet, 23 weeks, you know, and you can pipe that in to count, right? But that, whoops,
+
+215
+00:19:15,780 --> 00:19:23,000
+I forgot my single quote. So, but I, or I could have done, let's try a printf because printf,
+
+216
+00:19:23,000 --> 00:19:28,060
+printf lets you, printf lets you put line returns, right? So, I mean, this isn't a really
+
+217
+00:19:28,060 --> 00:19:35,580
+practical example but it is this is i hope you get the point so you could say another uh 10 weeks
+
+218
+00:19:35,580 --> 00:19:43,580
+um and that should do it there we go whoops i got 23 weeks that time i don't know i don't think that
+
+219
+00:19:43,580 --> 00:19:48,460
+i don't think the i don't think the line returns are working in print up oh they did okay there we
+
+220
+00:19:48,460 --> 00:19:54,700
+go so so it combined it so what i'm saying is you can pipeline everything and and that's that's what
+
+221
+00:19:54,700 --> 00:19:59,440
+what people normally do yeah and you could curl this and pipe it to count yes you could curl down
+
+222
+00:19:59,440 --> 00:20:06,720
+other stuff oh wow yes oh let's do that so here here we have a link address so let's let's curl
+
+223
+00:20:06,720 --> 00:20:11,660
+down a link address let's see what's there first so here we have that this is from the internet
+
+224
+00:20:11,660 --> 00:20:16,200
+this is from our friend on the internet so we can pipe that and now we can pipe that off to count
+
+225
+00:20:16,200 --> 00:20:22,660
+and i get the total number right there could i have done that if i had done it with vim script
+
+226
+00:20:22,660 --> 00:20:29,120
+No. Because it's not the Unix philosophy. The Unix philosophy is to make small, usable things
+
+227
+00:20:29,120 --> 00:20:34,120
+that do one thing well and integrate. And that's the total Unix philosophy. People leave off the
+
+228
+00:20:34,120 --> 00:20:38,300
+second part of the philosophy. They often just say it does one thing well. It's not that. It's
+
+229
+00:20:38,300 --> 00:20:42,520
+actually they do one thing well and it integrates with other things. And that's the definition of a
+
+230
+00:20:42,520 --> 00:20:47,800
+Unix filter. A filter that takes input and produces output, sometimes just transforming
+
+231
+00:20:47,800 --> 00:20:52,580
+those lines as it goes, sometimes doing other things to it. So that's the end of this video.
+
+232
+00:20:52,660 --> 00:20:56,080
+and join me on Twitch, rwxrob.tv
+
+233
+00:20:56,080 --> 00:20:58,080
+if you want to come over there
+
+234
+00:20:58,080 --> 00:20:59,440
+and work on stuff live.
+
+235
+00:20:59,440 --> 00:21:01,160
+This is Sunday today.
+
+236
+00:21:01,160 --> 00:21:02,360
+We're doing AMA on Sunday
+
+237
+00:21:02,360 --> 00:21:04,160
+and we do podcasts on Sunday.
+
+238
+00:21:04,160 --> 00:21:05,360
+On Saturday is beginner day.
+
+239
+00:21:05,360 --> 00:21:07,860
+So all day Saturday is beginner day when I'm on.
+
+240
+00:21:07,860 --> 00:21:09,580
+We have like four or five hours of content
+
+241
+00:21:09,580 --> 00:21:11,920
+and we'll be doing beginner boosts and all that stuff.
+
+242
+00:21:11,920 --> 00:21:13,580
+So come on by and check us out.
+
+243
+00:21:13,580 --> 00:21:15,000
+Have fun with our community.
+
+244
+00:21:15,000 --> 00:21:16,840
+Thanks, Aug, for the help today.
+
+245
+00:21:16,840 --> 00:21:19,420
+And I'm going to go ahead and end this video.
+

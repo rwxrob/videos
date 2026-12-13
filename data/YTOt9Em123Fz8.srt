@@ -1,0 +1,2016 @@
+1
+00:00:00,000 --> 00:00:03,800
+ So as usual, I've just been making videos about stuff as I work on it.
+
+2
+00:00:03,800 --> 00:00:08,320
+ You can see a lot of people in the chat with me on this glorious Sunday
+
+3
+00:00:08,320 --> 00:00:10,440
+ Father's Day. Happy Father's Day to everybody out there.
+
+4
+00:00:11,960 --> 00:00:17,160
+ I am just going to be making a new, a new project.
+
+5
+00:00:17,840 --> 00:00:19,000
+ And so I thought I'm going to do it.
+
+6
+00:00:19,000 --> 00:00:21,560
+ I thought I'd go ahead and talk to you about what's going on and what I'm doing.
+
+7
+00:00:22,600 --> 00:00:26,040
+ As you can see, I've got a number of things already stored in my GitLab.
+
+8
+00:00:27,480 --> 00:00:31,840
+ And the first thing I need to do to get started a project is to create a GitLab repo.
+
+9
+00:00:33,000 --> 00:00:38,600
+ If you're on GitLab or GitHub, but preferably GitLab, go read about that.
+
+10
+00:00:39,480 --> 00:00:43,840
+ GitLab, actually, you can create a directory and you can actually use that
+
+11
+00:00:43,840 --> 00:00:47,960
+ directory to just set it right up to GitLab and start a project right away.
+
+12
+00:00:48,720 --> 00:00:54,400
+ In fact, GitLab is the only place that you can start a project without any,
+
+13
+00:00:54,400 --> 00:00:57,760
+ without even touching the website. So super cool.
+
+14
+00:00:57,960 --> 00:00:59,640
+ This is, I mean, I have a license in here.
+
+15
+00:00:59,640 --> 00:01:02,040
+ Of course, the standard stuff you would have in most GitLab repos.
+
+16
+00:01:03,400 --> 00:01:07,040
+ And I put the new general public license, version two.
+
+17
+00:01:07,880 --> 00:01:10,000
+ I'm a big proponent of that particular license.
+
+18
+00:01:10,840 --> 00:01:13,560
+ It's probably important for you to put a license in here and you can do this
+
+19
+00:01:13,560 --> 00:01:16,640
+ through the GitLab repo, I mean, through the GitLab tool, if you want to do that instead.
+
+20
+00:01:17,400 --> 00:01:20,760
+ But having a, having a license from the very beginning is kind of important.
+
+21
+00:01:21,680 --> 00:01:22,760
+ Make sure you know what you're going to do.
+
+22
+00:01:22,760 --> 00:01:25,440
+ If you want a permissive license, I strongly recommend Apache 2.
+
+23
+00:01:26,160 --> 00:01:34,480
+ It's by far the most trusted open source, you know, progressive license akin to MIT
+
+24
+00:01:34,480 --> 00:01:37,920
+ or BSD, which, you know, those, those both have problems.
+
+25
+00:01:38,120 --> 00:01:40,320
+ There's lots of code released under VIT and BSD.
+
+26
+00:01:40,320 --> 00:01:43,360
+ But, but if you're going to do a permissive license, there's a lot of really good
+
+27
+00:01:43,360 --> 00:01:45,520
+ argument to use Apache and that's a separate video.
+
+28
+00:01:46,880 --> 00:01:50,200
+ But so, so then you got the license in there.
+
+29
+00:01:50,840 --> 00:01:53,640
+ I always think you should have a read me and your repo.
+
+30
+00:01:54,280 --> 00:01:56,480
+ This talks about my knowledge management tool.
+
+31
+00:01:57,000 --> 00:01:57,920
+ I can go ahead and update it.
+
+32
+00:01:57,920 --> 00:01:58,960
+ This is all a markdown.
+
+33
+00:01:59,000 --> 00:02:02,360
+ So lots of videos are marked down out there, including some for me.
+
+34
+00:02:03,360 --> 00:02:06,800
+ It talks about final permutation of Rust, which is no longer a thing.
+
+35
+00:02:06,800 --> 00:02:10,000
+ I just decided to dead in another video to throw Rust out the door.
+
+36
+00:02:11,080 --> 00:02:13,280
+ Rest is just not fast enough.
+
+37
+00:02:13,800 --> 00:02:17,600
+ Sorry. You can, it might be runtime might be a little bit faster, but writing
+
+38
+00:02:17,600 --> 00:02:20,200
+ and Rust takes a ridiculously long time.
+
+39
+00:02:20,480 --> 00:02:23,920
+ Not just because I don't know it because the language syntax is really
+
+40
+00:02:23,920 --> 00:02:27,040
+ dense, hard to learn and unnecessarily complicated.
+
+41
+00:02:27,360 --> 00:02:30,840
+ So I'm coding and go knowledge management creation.
+
+42
+00:02:30,840 --> 00:02:33,720
+ So there I'm going to get rid of that little thing.
+
+43
+00:02:33,720 --> 00:02:36,240
+ Here's some of the ideas for this tool, what it's going to do.
+
+44
+00:02:36,240 --> 00:02:39,840
+ Can edit blah, blah, blah, a number of these these individual things.
+
+45
+00:02:39,840 --> 00:02:43,560
+ So I took some time and made a read me about actually what I'm doing on the project.
+
+46
+00:02:43,560 --> 00:02:46,640
+ That's not specifically related technically to how you're going to go ahead
+
+47
+00:02:46,640 --> 00:02:47,840
+ and create a go project.
+
+48
+00:02:48,840 --> 00:02:53,080
+ However, I do feel like it's really an important step.
+
+49
+00:02:53,720 --> 00:02:58,320
+ In fact, I'm strong believer that you should actually write if you if you can,
+
+50
+00:02:58,320 --> 00:03:01,920
+ you should write the test code first to kind of decide what it's going to do
+
+51
+00:03:02,480 --> 00:03:03,840
+ and how to organize that.
+
+52
+00:03:03,840 --> 00:03:06,040
+ And I'm going to talk about that in a bit here more.
+
+53
+00:03:06,040 --> 00:03:07,200
+ So there's a few.
+
+54
+00:03:07,200 --> 00:03:09,840
+ I mean, there's so many things we can talk about, how to start a good project.
+
+55
+00:03:10,360 --> 00:03:13,240
+ But the first thing you need to know is mod init.
+
+56
+00:03:13,520 --> 00:03:15,080
+ So go mod init.
+
+57
+00:03:15,080 --> 00:03:20,000
+ And this is not covered in any book currently because it was a part of 1.13 and go.
+
+58
+00:03:20,000 --> 00:03:25,480
+ And none of the including head first go, which I recommend up to date on this particular thing.
+
+59
+00:03:25,480 --> 00:03:27,120
+ There are no good books on this.
+
+60
+00:03:28,320 --> 00:03:31,520
+ But you know, you can, I think it was called essential go.
+
+61
+00:03:31,960 --> 00:03:32,400
+ Is that right?
+
+62
+00:03:32,400 --> 00:03:33,200
+ I can't forget the name of it.
+
+63
+00:03:33,200 --> 00:03:34,680
+ There is one other resource for that.
+
+64
+00:03:34,680 --> 00:03:35,960
+ I can look those up for you later.
+
+65
+00:03:36,600 --> 00:03:37,760
+ But so go mod init.
+
+66
+00:03:37,760 --> 00:03:42,560
+ So go mod init and then you have to give it the path that it's going to use
+
+67
+00:03:43,280 --> 00:03:47,600
+ on the Internet and that usually matches your repo here, which I have.
+
+68
+00:03:48,000 --> 00:03:52,360
+ This long repo visible for you guys to read, read here, so you know what's going on.
+
+69
+00:03:52,920 --> 00:03:55,600
+ So that creates a creates a go mod file.
+
+70
+00:03:56,120 --> 00:04:00,520
+ And this go mod file tells, you know, what module it is, what version of go you're using.
+
+71
+00:04:01,080 --> 00:04:03,120
+ I've got the latest here.
+
+72
+00:04:04,160 --> 00:04:07,400
+ And eventually this is going to be a place to list your dependencies and things like that.
+
+73
+00:04:08,280 --> 00:04:10,320
+ There's also a really important directive.
+
+74
+00:04:10,320 --> 00:04:13,920
+ And if you don't, if you forget, you later on when you need it and you hear about me
+
+75
+00:04:13,920 --> 00:04:15,480
+ saying it in this video, you'll remember it.
+
+76
+00:04:15,480 --> 00:04:21,080
+ So making, you know, a note that you probably will need something called a redirect.
+
+77
+00:04:22,080 --> 00:04:26,920
+ And what it does is it or replace, sorry, it's a replace keyword.
+
+78
+00:04:26,920 --> 00:04:32,440
+ And what it does is it allows you to do multiple concurrent package development
+
+79
+00:04:33,200 --> 00:04:39,000
+ efforts at the same time without requiring you to pull down public repos and stuff like that.
+
+80
+00:04:39,760 --> 00:04:44,440
+ There's some other things you can do there to allow private development that are not the defaults.
+
+81
+00:04:44,440 --> 00:04:48,640
+ And this is, this is something beginners trip up on a little bit, particularly advanced beginners.
+
+82
+00:04:49,000 --> 00:04:53,920
+ That's a thing where, you know, you're trying to develop more than one package at the same time.
+
+83
+00:04:53,920 --> 00:04:56,120
+ And I tend to fall into that category.
+
+84
+00:04:56,440 --> 00:04:59,520
+ And I didn't know about replace for a very long time.
+
+85
+00:04:59,520 --> 00:05:01,960
+ So I'll do a separate video on replace when we need it.
+
+86
+00:05:02,400 --> 00:05:06,240
+ But right now, just know that that's a thing and remember to come back on it.
+
+87
+00:05:07,320 --> 00:05:10,240
+ So yeah, guys are arguing about languages.
+
+88
+00:05:12,240 --> 00:05:14,000
+ We're not going to talk about that right now.
+
+89
+00:05:14,760 --> 00:05:17,120
+ So subpoena gal, I don't bother them.
+
+90
+00:05:17,440 --> 00:05:19,240
+ They're good people, though.
+
+91
+00:05:22,960 --> 00:05:23,520
+ When are we not?
+
+92
+00:05:25,520 --> 00:05:28,120
+ This is what makes this little vibrant community so great.
+
+93
+00:05:29,440 --> 00:05:34,840
+ We can respect each other and disagree revetly until we arrive at a good point together.
+
+94
+00:05:35,400 --> 00:05:40,080
+ So here we go. I'm going to go ahead and we got everything ready to start our application.
+
+95
+00:05:40,840 --> 00:05:43,080
+ We got our license to read me. We have this thing.
+
+96
+00:05:43,560 --> 00:05:46,480
+ There's no concept of like an SRC directory.
+
+97
+00:05:47,360 --> 00:05:51,680
+ You'll see some package management documents out there.
+
+98
+00:05:51,680 --> 00:05:57,120
+ And there's actually one GitHub repo that, you know, professes to be like the, you know,
+
+99
+00:05:57,120 --> 00:06:00,440
+ the end all example of things you might end up putting in your go directory.
+
+100
+00:06:01,200 --> 00:06:05,120
+ Part of the reason that this all exists is because there is no canonical, you know,
+
+101
+00:06:05,120 --> 00:06:09,480
+ a specification for how you should put stuff where, other than the go mod, right?
+
+102
+00:06:10,480 --> 00:06:15,200
+ And that leaves some room for adjustments.
+
+103
+00:06:16,280 --> 00:06:18,000
+ Yeah, for science's name, it's thank God.
+
+104
+00:06:18,800 --> 00:06:20,720
+ Just that reason alone is enough.
+
+105
+00:06:22,160 --> 00:06:26,880
+ And so let me just say there's basically two things you're kind of making here.
+
+106
+00:06:26,880 --> 00:06:29,480
+ You're either making a command, a quick and dirty go command,
+
+107
+00:06:29,480 --> 00:06:32,800
+ which usually would use shelf war or something, in which case you're almost
+
+108
+00:06:32,800 --> 00:06:39,040
+ going to have a main.go in here, in my opinion, or you're going to make a package.
+
+109
+00:06:39,120 --> 00:06:41,080
+ And I want to show you how to do both of those real quick.
+
+110
+00:06:41,440 --> 00:06:47,000
+ So the first of them is to just make a basic main, you know, command main.go.
+
+111
+00:06:47,520 --> 00:06:53,000
+ And when you open it up, you'll get, you know, you'll get your main.go.
+
+112
+00:06:53,000 --> 00:06:57,440
+ You can do a package main main and I don't have my do I?
+
+113
+00:06:57,640 --> 00:06:59,040
+ Yeah, no, but I haven't.
+
+114
+00:06:59,560 --> 00:07:03,720
+ So then, you know, you can just do your funk main, I'm going to screw this up
+
+115
+00:07:03,720 --> 00:07:06,800
+ because I've been coding a show for the last two weeks and then Russ for the last
+
+116
+00:07:06,800 --> 00:07:08,760
+ two days, it's going to be hard.
+
+117
+00:07:09,200 --> 00:07:14,000
+ But and you'll see that I'm I've got a two to two space indent again.
+
+118
+00:07:14,000 --> 00:07:18,120
+ Yeah. So that the first thing I'm going to notice is that when I tab, that's
+
+119
+00:07:18,120 --> 00:07:23,120
+ the two I have two space and then set the standard requirement for all go code
+
+120
+00:07:23,120 --> 00:07:28,200
+ is to use tabs, but never fear nobody ever types the tab into their code.
+
+121
+00:07:29,040 --> 00:07:32,080
+ And so so here we go.
+
+122
+00:07:32,080 --> 00:07:36,560
+ We've got package main and there's a real, you know, a secret here.
+
+123
+00:07:36,560 --> 00:07:38,200
+ There's actually a Printerland statement.
+
+124
+00:07:38,200 --> 00:07:42,200
+ It's buried and unsupported and go, but we can go ahead and use it for today.
+
+125
+00:07:42,520 --> 00:07:44,040
+ So hello world.
+
+126
+00:07:44,040 --> 00:07:47,640
+ I use this Printerland all the time when I just want to, like, you know,
+
+127
+00:07:47,640 --> 00:07:50,240
+ put a quick and dirty print statement in there that I really don't want to leave
+
+128
+00:07:50,240 --> 00:07:54,240
+ in my code long term because then I can quickly find them, search for them and delete
+
+129
+00:07:54,240 --> 00:07:55,240
+ them later.
+
+130
+00:07:55,240 --> 00:07:57,040
+ I use Prince Samus for debugging a lot.
+
+131
+00:07:57,040 --> 00:08:00,600
+ I think a lot of developers do even though they don't like to admit it.
+
+132
+00:08:00,600 --> 00:08:02,640
+ So how do I build it?
+
+133
+00:08:02,640 --> 00:08:03,640
+ So go build.
+
+134
+00:08:03,640 --> 00:08:06,840
+ If I wanted to just run it, I can do to go run main dot go and that'll just run
+
+135
+00:08:06,840 --> 00:08:07,840
+ the command.
+
+136
+00:08:07,840 --> 00:08:12,040
+ I just, you notice it compiles and runs faster than a Python script go,
+
+137
+00:08:12,040 --> 00:08:17,240
+ the go community and the go developers are original designers are very proud of
+
+138
+00:08:17,240 --> 00:08:19,040
+ their compilation speed.
+
+139
+00:08:19,040 --> 00:08:22,440
+ In fact, so much so that they rather than using angle brackets for generics that
+
+140
+00:08:22,440 --> 00:08:26,680
+ are coming, the leading proposal right now has parentheses because it's easier
+
+141
+00:08:26,680 --> 00:08:29,320
+ to parse because they've already, they've already worked it out into their
+
+142
+00:08:29,320 --> 00:08:34,160
+ tokenization of the thing, which is just crazy that they would like make a decision
+
+143
+00:08:34,160 --> 00:08:37,080
+ like that based on how fast the code compiles.
+
+144
+00:08:37,080 --> 00:08:38,080
+ Yeah.
+
+145
+00:08:38,080 --> 00:08:41,800
+ So, so you can actually go ahead and just run stuff like that.
+
+146
+00:08:41,800 --> 00:08:43,200
+ And then nothing wrong with that.
+
+147
+00:08:43,200 --> 00:08:47,160
+ Another thing though, if you wanted to build it is to go build main dot go and that will
+
+148
+00:08:47,160 --> 00:08:54,600
+ build out a program that matches the file name, which is unlikely to be what you want.
+
+149
+00:08:54,600 --> 00:08:57,880
+ In fact, that's, you saw it, I run pretty fast too, right?
+
+150
+00:08:57,880 --> 00:09:03,680
+ In fact, go runs so fast with go run, there are people who write go scripts,
+
+151
+00:09:03,680 --> 00:09:09,120
+ a kid you not, they write go scripts and they run them with shabang lines that
+
+152
+00:09:09,120 --> 00:09:11,920
+ are go run, which I can't recommend to you.
+
+153
+00:09:11,920 --> 00:09:14,800
+ That's not the way it was designed, but it's really interesting that that's still
+
+154
+00:09:14,800 --> 00:09:16,600
+ faster than Python.
+
+155
+00:09:16,600 --> 00:09:20,560
+ So, anyway, we're going to go ahead and remove this one.
+
+156
+00:09:20,560 --> 00:09:24,280
+ So if you just do go build by itself, go build.
+
+157
+00:09:24,280 --> 00:09:30,840
+ That will build out a binary, as you can see, that matches the name of the parent directory,
+
+158
+00:09:30,840 --> 00:09:31,840
+ the containing directory.
+
+159
+00:09:31,840 --> 00:09:36,280
+ So now we have hello world and it just runs.
+
+160
+00:09:36,280 --> 00:09:43,080
+ Another thing you can do though, and this is, this is so easy, as you can do go install.
+
+161
+00:09:43,080 --> 00:09:46,320
+ And so for long as you've got your go set up, which we're not going to talk about here,
+
+162
+00:09:46,320 --> 00:09:49,960
+ but if you got your go set up properly, it will put it into your binary and then I can
+
+163
+00:09:49,960 --> 00:09:56,480
+ search for kn, and you'll see that the kn that lives in local go bin kn is the one that's
+
+164
+00:09:56,480 --> 00:09:57,480
+ going to going to go.
+
+165
+00:09:57,480 --> 00:10:02,520
+ And that happens to be in my go path, which I have set in my environment, and it's really
+
+166
+00:10:02,520 --> 00:10:04,800
+ the only thing you need to set.
+
+167
+00:10:04,800 --> 00:10:07,720
+ If you set a go path, it will definitely, it will look for the bin directory in there
+
+168
+00:10:07,720 --> 00:10:08,720
+ and set that.
+
+169
+00:10:08,720 --> 00:10:12,160
+ So that's something you might want to, you might want to add to your, to your environment.
+
+170
+00:10:12,160 --> 00:10:13,160
+ Well, I've done it.
+
+171
+00:10:13,160 --> 00:10:14,600
+ I might as well just talk you about it.
+
+172
+00:10:14,600 --> 00:10:20,640
+ So if you want to set up your environment properly, let's see if I can find mine.
+
+173
+00:10:20,640 --> 00:10:30,560
+ Ooh, the bin go, I've got my install, come in, directory, nope, nope, nope, oh, well,
+
+174
+00:10:30,560 --> 00:10:35,000
+ I'll do it in another video and I'll just, I'll just cut this part.
+
+175
+00:10:35,000 --> 00:10:41,320
+ There's another here, there's another, these are going to be hard to read.
+
+176
+00:10:41,320 --> 00:10:46,560
+ Yeah, forget I, forget I say anything, so it's like my broken environment, because it's got
+
+177
+00:10:46,560 --> 00:10:49,400
+ all my colors in there.
+
+178
+00:10:49,400 --> 00:10:55,040
+ Clip, all right, I'm going to clip that part, new program, which I learned as a higher level
+
+179
+00:10:55,040 --> 00:10:57,600
+ language, Python, go for sure.
+
+180
+00:10:57,600 --> 00:11:03,760
+ Go and bash for my recommendations, JavaScript, bash, go, those are my major recommendations.
+
+181
+00:11:03,760 --> 00:11:05,800
+ Eventually you need to learn C and Rust.
+
+182
+00:11:05,800 --> 00:11:10,000
+ All right, so there you go.
+
+183
+00:11:10,000 --> 00:11:11,000
+ Try control out.
+
+184
+00:11:11,000 --> 00:11:12,000
+ Are you serious?
+
+185
+00:11:12,000 --> 00:11:17,080
+ Oh, look what control all does, people, yeah, just set up C via clear your screen.
+
+186
+00:11:17,080 --> 00:11:20,560
+ That's one of my pet peeves, that's why it's having fun with me.
+
+187
+00:11:20,560 --> 00:11:22,400
+ So here we go.
+
+188
+00:11:22,400 --> 00:11:27,960
+ So here, here is your main, before we leave this, so I might just recap.
+
+189
+00:11:27,960 --> 00:11:32,440
+ So to run it, you can just do go run main.go and it doesn't create any artifacts.
+
+190
+00:11:32,440 --> 00:11:36,720
+ You can build it as it is and it will build it with the name of the file, which is very
+
+191
+00:11:36,720 --> 00:11:41,760
+ unlikely, usually you're going to need dependencies to be built into it so you can't do it that
+
+192
+00:11:41,760 --> 00:11:44,800
+ way and that requires you to do it this way.
+
+193
+00:11:44,800 --> 00:11:50,200
+ Go build, which will then pull everything that it depends on in and make you a .kn directory,
+
+194
+00:11:50,200 --> 00:11:53,880
+ I mean file to be run, but if you don't want any of those artifacts there and you want
+
+195
+00:11:53,880 --> 00:11:58,320
+ it to automatically install it into your go path, which you've set predefined when you
+
+196
+00:11:58,320 --> 00:12:04,800
+ installed go, then you can go ahead and do go install and that will show you that you
+
+197
+00:12:04,800 --> 00:12:09,880
+ have a .kn tool living in your binary directory, all of which can be run.
+
+198
+00:12:09,880 --> 00:12:11,600
+ I tend to stick with go install.
+
+199
+00:12:11,600 --> 00:12:18,280
+ In fact, I have an alias for go A, but it's not on right now, just because I type it so
+
+200
+00:12:18,280 --> 00:12:26,640
+ much and I don't use a different kind of IDE or anything.
+
+201
+00:12:26,640 --> 00:12:29,680
+ I use Tmux plus VI for all my development.
+
+202
+00:12:29,680 --> 00:12:33,480
+ So that's covered in a different video, but that's why you'll find me doing this.
+
+203
+00:12:33,480 --> 00:12:38,520
+ I'm always, I was raised on command line development and I, even though I used the VS code for
+
+204
+00:12:38,520 --> 00:12:42,320
+ two years for a lot of web development, I've returned to VIM a little video on that if
+
+205
+00:12:42,320 --> 00:12:43,680
+ you want to watch that.
+
+206
+00:12:43,680 --> 00:12:47,200
+ So this is just kind of how to get gone with go.
+
+207
+00:12:47,200 --> 00:12:53,480
+ I know that's like, so I am right, all those like puns, but it's valuable.
+
+208
+00:12:53,480 --> 00:12:57,120
+ There is one last thing I want to tell you about though, and that is if you're not making
+
+209
+00:12:57,120 --> 00:13:01,640
+ a command, if you're not making a command, then generally speaking, so let's say I want
+
+210
+00:13:01,640 --> 00:13:04,600
+ this to be a library, okay.
+
+211
+00:13:04,600 --> 00:13:09,200
+ So we're going to, first of all, if you're, I'm just going to remove it.
+
+212
+00:13:09,200 --> 00:13:12,360
+ So we're starting out, we want to make a KN library.
+
+213
+00:13:12,360 --> 00:13:16,520
+ That means it can be imported with the go, you know, the import statement, it's an import,
+
+214
+00:13:16,520 --> 00:13:19,520
+ getlab.com/rvx.gg/KN.
+
+215
+00:13:19,520 --> 00:13:24,760
+ I want to import this knowledge node thing.
+
+216
+00:13:24,760 --> 00:13:25,760
+ How would that happen?
+
+217
+00:13:25,760 --> 00:13:26,640
+ Where would you get it from?
+
+218
+00:13:32,640 --> 00:13:39,840
+ Do here, as we can do, usually for that case, we would make a file.
+
+219
+00:13:39,840 --> 00:13:46,640
+ There's a lot, again, there's no canonical way to do this, but very commonly you'll see
+
+220
+00:13:46,640 --> 00:13:52,600
+ a file that matches the name of the directory, because the directory is going to take, generally
+
+221
+00:13:52,600 --> 00:13:56,160
+ speaking you want to keep the package name the same as the directory, although there's
+
+222
+00:13:56,160 --> 00:13:58,680
+ no requirement to do that.
+
+223
+00:13:58,680 --> 00:14:03,480
+ You can name the package something entirely different, and we're going to do that now.
+
+224
+00:14:03,480 --> 00:14:08,360
+ So KN.go, so instead of package main, which every command has to have, we have a package
+
+225
+00:14:08,360 --> 00:14:12,160
+ only this time we call the package KN, all right.
+
+226
+00:14:12,160 --> 00:14:15,560
+ Now I could have that package be George, right.
+
+227
+00:14:15,560 --> 00:14:19,200
+ And I could import getlab/rvx/gg/KN.
+
+228
+00:14:19,200 --> 00:14:23,360
+ That would be my import, but when I'm going to use the package, I would have to type George
+
+229
+00:14:23,360 --> 00:14:25,720
+ dot for everything, right?
+
+230
+00:14:25,720 --> 00:14:27,800
+ So in this case, I don't want to do that.
+
+231
+00:14:27,800 --> 00:14:32,960
+ I want to type package KN, because I want it to match.
+
+232
+00:14:32,960 --> 00:14:38,120
+ Sometimes people will do like KN dash go, or something like that.
+
+233
+00:14:38,120 --> 00:14:40,520
+ There's no rules there.
+
+234
+00:14:40,520 --> 00:14:45,520
+ The main thing you just need to know is that you generally have a package instead of main,
+
+235
+00:14:45,520 --> 00:14:50,760
+ well, you always have to have that, but you don't have, I like to keep the package name
+
+236
+00:14:50,760 --> 00:14:52,960
+ the same as the directory name.
+
+237
+00:14:52,960 --> 00:14:57,720
+ Some people will say, we'll do lib.go, because that gives you a visual representation.
+
+238
+00:14:57,720 --> 00:15:04,180
+ You should write away that it's a library, and that's the main, so lib is basically the
+
+239
+00:15:04,180 --> 00:15:09,640
+ main, you know, name for the file, you can have multiple files.
+
+240
+00:15:09,640 --> 00:15:13,840
+ By the way, in a go, you can have as many files as you want, and all the files that end in
+
+241
+00:15:13,840 --> 00:15:18,160
+ .go are all as if they all existed together in a single large file.
+
+242
+00:15:18,160 --> 00:15:22,920
+ There's no scope separation or anything like that that exists in other languages.
+
+243
+00:15:22,920 --> 00:15:29,240
+ So it's just the only purpose for separating out a file is for functionality and maintainability
+
+244
+00:15:29,240 --> 00:15:33,560
+ and maybe to match up with test cases, which we'll cover in a different video, which are
+
+245
+00:15:33,560 --> 00:15:39,560
+ built in to go, by the way, anything with underscore test is considered a test for a
+
+246
+00:15:39,560 --> 00:15:42,920
+ specific thing for modularity.
+
+247
+00:15:42,920 --> 00:15:44,280
+ So that's what you've got here.
+
+248
+00:15:44,280 --> 00:15:47,960
+ So in this case, there wouldn't be a funk main, right?
+
+249
+00:15:47,960 --> 00:15:50,120
+ Because that doesn't make any sense because it's a package.
+
+250
+00:15:50,120 --> 00:15:56,480
+ So what I could do here is I could make something a library, you don't, you don't have to have
+
+251
+00:15:56,480 --> 00:15:59,640
+ a directory structure to make something a library, no, absolutely not.
+
+252
+00:15:59,640 --> 00:16:03,360
+ You can't, no, you absolutely don't.
+
+253
+00:16:03,360 --> 00:16:07,920
+ In fact, a lot of smaller libraries will just use the top level.
+
+254
+00:16:07,920 --> 00:16:11,440
+ Here's why, because when someone goes to, I'm going to show you, we're going to do it.
+
+255
+00:16:11,440 --> 00:16:14,680
+ But if somebody goes to use your library, they're going to have to type all of that
+
+256
+00:16:14,680 --> 00:16:15,680
+ path in.
+
+257
+00:16:15,680 --> 00:16:19,440
+ So you need to really give a lot of thought to what that path is because people are going
+
+258
+00:16:19,440 --> 00:16:22,760
+ to be hard-coded into your dependency path.
+
+259
+00:16:22,760 --> 00:16:27,600
+ It's also a reason for you to give a lot of thought about where you host your library.
+
+260
+00:16:27,600 --> 00:16:29,760
+ So if you're just making a command, you're going to use, that's one thing.
+
+261
+00:16:29,760 --> 00:16:31,440
+ People can pull down your command and use it.
+
+262
+00:16:31,440 --> 00:16:34,680
+ But if you're making a library that people are going to build dependencies on, give a
+
+263
+00:16:34,680 --> 00:16:40,880
+ lot of thought about what you name it, where it lives, when you're ready to tag the thing.
+
+264
+00:16:40,880 --> 00:16:44,080
+ And those are all stuff outside the scope of this video.
+
+265
+00:16:44,080 --> 00:16:48,120
+ But there are super important things to consider beginning with what you name the thing.
+
+266
+00:16:48,120 --> 00:16:49,120
+ And I'm going to show you why.
+
+267
+00:16:49,120 --> 00:16:50,200
+ We're going to make this a library.
+
+268
+00:16:50,200 --> 00:16:54,540
+ So even though I don't like the funky word because it's a procedure, a subroutine, I'll
+
+269
+00:16:54,540 --> 00:16:55,540
+ get over it.
+
+270
+00:16:55,540 --> 00:16:57,320
+ We're going to go ahead and make it here.
+
+271
+00:16:57,320 --> 00:17:02,480
+ We're going to say, I want to say, I don't know, let's say greet, okay?
+
+272
+00:17:02,480 --> 00:17:06,200
+ So we'll have a greet function, it's your first introduction to functions.
+
+273
+00:17:06,200 --> 00:17:11,060
+ I think teaching goes, you have to throw everybody right into functions right away because, you
+
+274
+00:17:11,060 --> 00:17:13,280
+ know, everything you have to have a main function.
+
+275
+00:17:13,280 --> 00:17:17,480
+ There's no like teaching variables and assignment and data types and all that stuff before functions
+
+276
+00:17:17,480 --> 00:17:20,560
+ because you can't even code without a function.
+
+277
+00:17:20,560 --> 00:17:26,220
+ So we have a function here, I'm going to go ahead and put in a greet, I'm going to say,
+
+278
+00:17:26,220 --> 00:17:30,720
+ in this case, well, I'm pretending here, I'm going to throw this away, this is not part
+
+279
+00:17:30,720 --> 00:17:31,720
+ of my actual project.
+
+280
+00:17:31,720 --> 00:17:37,400
+ But if I was going to have a greet, I want to say, well, let's just say, for simple sake,
+
+281
+00:17:37,400 --> 00:17:42,520
+ we're going to say, I want to just say, print hello, there's no void return or anything.
+
+282
+00:17:42,520 --> 00:17:45,360
+ It's just if there's nothing there to return, it'll be fine.
+
+283
+00:17:45,360 --> 00:17:51,480
+ And you don't need a return statement at all if there's no return value.
+
+284
+00:17:51,480 --> 00:17:56,380
+ And there's no sort of last line is your return return value, which is my greatest pet peeve
+
+285
+00:17:56,380 --> 00:17:57,380
+ with rust.
+
+286
+00:17:57,380 --> 00:18:01,320
+ Out of all the things rust could have done, that is the one thing that I'm the most triggered
+
+287
+00:18:01,320 --> 00:18:02,320
+ by.
+
+288
+00:18:02,320 --> 00:18:07,200
+ Anyway, I do need an import, yeah, but it's going to add it automatically, hopefully.
+
+289
+00:18:07,200 --> 00:18:12,960
+ So I'm going to do FMT, print a land and hello world, I don't know if my, my Vim plugin
+
+290
+00:18:12,960 --> 00:18:15,560
+ is configured properly right now, but normally, there you go.
+
+291
+00:18:15,560 --> 00:18:16,560
+ See, I saved it.
+
+292
+00:18:16,560 --> 00:18:17,560
+ See that?
+
+293
+00:18:17,560 --> 00:18:18,560
+ Pretty cool, huh?
+
+294
+00:18:18,560 --> 00:18:23,360
+ So normally when you use a package, if you have the right Vim file, and when you watch
+
+295
+00:18:23,360 --> 00:18:26,400
+ this, it'll actually take it in and out.
+
+296
+00:18:26,400 --> 00:18:27,400
+ See that?
+
+297
+00:18:27,400 --> 00:18:35,040
+ So, and then I comment out that that so go is very picky about unused imports.
+
+298
+00:18:35,040 --> 00:18:37,960
+ It won't compile if anything is being imported.
+
+299
+00:18:37,960 --> 00:18:38,960
+ That's not being used.
+
+300
+00:18:38,960 --> 00:18:48,000
+ You have no idea how valuable that single feature is of turning on and off imports automatically
+
+301
+00:18:48,000 --> 00:18:49,640
+ for you.
+
+302
+00:18:49,640 --> 00:18:50,640
+ It's super valuable.
+
+303
+00:18:50,640 --> 00:18:51,640
+ All right.
+
+304
+00:18:51,640 --> 00:18:54,440
+ I'm using Fatiz Vimeo, yes.
+
+305
+00:18:54,440 --> 00:18:58,320
+ So, so you've got this going on, you're doing your hello world.
+
+306
+00:18:58,320 --> 00:18:59,320
+ And that's fine.
+
+307
+00:18:59,320 --> 00:19:00,320
+ So how do I run the thing?
+
+308
+00:19:00,320 --> 00:19:04,240
+ First of all, a couple of things you need to know, because if I had made this lowercase
+
+309
+00:19:04,240 --> 00:19:09,760
+ greet, nothing could use it, because this is something really, really cool about Go,
+
+310
+00:19:09,760 --> 00:19:14,880
+ that kind of falls into the cute category, but it totally works.
+
+311
+00:19:14,880 --> 00:19:23,920
+ So when you type a capital G, that automatically exports that symbol.
+
+312
+00:19:23,920 --> 00:19:27,440
+ And I say symbol, because in this case, the symbol is a function.
+
+313
+00:19:27,440 --> 00:19:32,400
+ For those of you who know computer programming, symbols can be anything, variables, you know,
+
+314
+00:19:32,400 --> 00:19:37,360
+ computers, whatever, anything that's, you know, got a name basically.
+
+315
+00:19:37,360 --> 00:19:43,680
+ And so to export, rather than like in Java using, you know, export, there's nothing to
+
+316
+00:19:43,680 --> 00:19:44,680
+ type there.
+
+317
+00:19:44,680 --> 00:19:46,080
+ You just make it a capital.
+
+318
+00:19:46,080 --> 00:19:47,080
+ I mean, how cool is that?
+
+319
+00:19:47,080 --> 00:19:48,080
+ I love that.
+
+320
+00:19:48,080 --> 00:19:54,040
+ It makes it easier to read and believe me, if you use any other language, you know, one
+
+321
+00:19:54,040 --> 00:20:00,000
+ of the big savings in developer time, just that one really intelligent decision was,
+
+322
+00:20:00,000 --> 00:20:05,380
+ you know, God bless those three, you know, Pike and Thompson, that's the wrong way of
+
+323
+00:20:05,380 --> 00:20:06,920
+ forced names to text.
+
+324
+00:20:06,920 --> 00:20:09,440
+ Oh, man, I love it.
+
+325
+00:20:09,440 --> 00:20:11,280
+ I love, love, love it.
+
+326
+00:20:11,280 --> 00:20:14,240
+ Yeah, a lot of people, I don't like that because they've been writing other languages
+
+327
+00:20:14,240 --> 00:20:15,440
+ for a long time.
+
+328
+00:20:15,440 --> 00:20:19,640
+ I think that is one of the most brilliant decisions ever made, because it is, you know
+
+329
+00:20:19,640 --> 00:20:20,640
+ why?
+
+330
+00:20:20,640 --> 00:20:25,800
+ Because it makes me a faster programmer, and it makes my code much clearer to read that
+
+331
+00:20:25,800 --> 00:20:33,840
+ people, a brutal type of make, yeah, it is a brutal type of, thank God, right, a visual
+
+332
+00:20:33,840 --> 00:20:34,840
+ basic syntax.
+
+333
+00:20:34,840 --> 00:20:35,840
+ I wouldn't know.
+
+334
+00:20:35,840 --> 00:20:36,840
+ I've never coded visual basic.
+
+335
+00:20:36,840 --> 00:20:37,840
+ I coded basic, but not visual basic.
+
+336
+00:20:37,840 --> 00:20:38,840
+ That's my first language.
+
+337
+00:20:38,840 --> 00:20:43,720
+ So anyway, so, yeah, I did not, there's a lot of things about go that I didn't like
+
+338
+00:20:43,720 --> 00:20:44,720
+ it first.
+
+339
+00:20:44,720 --> 00:20:49,720
+ And now I like, I'm in fact, it's influenced me so much that I actually now use upper cases
+
+340
+00:20:49,720 --> 00:20:50,720
+ in my yaml.
+
+341
+00:20:50,720 --> 00:20:53,520
+ And you guys are going to yell at me, but I don't care.
+
+342
+00:20:53,520 --> 00:20:59,080
+ I use yaml with initial caps, unless it's a localized thing.
+
+343
+00:20:59,080 --> 00:21:03,320
+ And I can't tell you how useful that is in terms of maintenance, and you can disagree
+
+344
+00:21:03,320 --> 00:21:04,560
+ with me all they want.
+
+345
+00:21:04,560 --> 00:21:05,560
+ It's a free world.
+
+346
+00:21:05,560 --> 00:21:06,560
+ I can do what I want.
+
+347
+00:21:06,560 --> 00:21:13,240
+ And so I use uppercase for all of my yaml data that is meant to be used by others.
+
+348
+00:21:13,240 --> 00:21:17,920
+ If I have like inconsequential, stupid little things, I leave it lowercase and I put XU
+
+349
+00:21:17,920 --> 00:21:18,920
+ in front of it.
+
+350
+00:21:18,920 --> 00:21:24,440
+ That's a convention that I've used in my massive amount of like no yaml data to keep
+
+351
+00:21:24,440 --> 00:21:26,520
+ good track of what it is.
+
+352
+00:21:26,520 --> 00:21:30,400
+ Another thing that's really nice about this is because I'm using the uppercase, I don't
+
+353
+00:21:30,400 --> 00:21:34,120
+ have to do any tag association in GoLang.
+
+354
+00:21:34,120 --> 00:21:35,920
+ And we haven't even got there yet.
+
+355
+00:21:35,920 --> 00:21:42,280
+ But by doing that, I can actually import and unmartial that yaml data directly into structures
+
+356
+00:21:42,280 --> 00:21:45,360
+ with no function calls.
+
+357
+00:21:45,360 --> 00:21:47,800
+ Yeah, no function calls.
+
+358
+00:21:47,800 --> 00:21:52,120
+ So I can just, it just unmartials automatically right where it's supposed to be.
+
+359
+00:21:52,120 --> 00:21:55,480
+ And it's super great until it's not.
+
+360
+00:21:55,480 --> 00:21:57,800
+ Sometimes you like miss a thing and you'll get an error and it won't be a marshal.
+
+361
+00:21:57,800 --> 00:22:00,160
+ And you're like, well, what's, what part am I missing?
+
+362
+00:22:00,160 --> 00:22:04,080
+ So you know, this all stuff that we'll get to eventually, I've been doing a lot of code
+
+363
+00:22:04,080 --> 00:22:05,080
+ on stream.
+
+364
+00:22:05,080 --> 00:22:09,280
+ So anyway, we have, we've got this greeter code and I don't know how to test it.
+
+365
+00:22:09,280 --> 00:22:12,120
+ So I'm actually going to teach you the fastest way to test this and I want you to get used
+
+366
+00:22:12,120 --> 00:22:16,800
+ to doing this that your first instinct might be I need to make a main program that uses
+
+367
+00:22:16,800 --> 00:22:17,800
+ it.
+
+368
+00:22:17,800 --> 00:22:24,160
+ No, your first instinct should be write a test case just to test this one little thing.
+
+369
+00:22:24,160 --> 00:22:26,240
+ Even if it all it does is run the thing.
+
+370
+00:22:26,240 --> 00:22:31,680
+ And so the first instinct should be I want to make a little bit of code to test a decision.
+
+371
+00:22:31,680 --> 00:22:35,960
+ Generally speaking, nine times out of 10, you want the package to be the same name as a
+
+372
+00:22:35,960 --> 00:22:39,280
+ package with the word test on after it.
+
+373
+00:22:39,280 --> 00:22:43,400
+ That is just to create an independent package from the other one.
+
+374
+00:22:43,400 --> 00:22:49,840
+ And the reason you're doing that is so that it forces you to write code that looks like
+
+375
+00:22:49,840 --> 00:22:52,000
+ somebody would be writing.
+
+376
+00:22:52,000 --> 00:22:55,760
+ So when something, this is another one of the brilliant things about the Go design that
+
+377
+00:22:55,760 --> 00:22:59,600
+ has nothing to do with a syntax, it has to do with the workflow that these guys have
+
+378
+00:22:59,600 --> 00:23:01,000
+ really thought about.
+
+379
+00:23:01,000 --> 00:23:05,160
+ So what it means is that when somebody comes to your code, they can immediately look at
+
+380
+00:23:05,160 --> 00:23:09,520
+ the underscore test files and see exactly how your code works immediately.
+
+381
+00:23:09,520 --> 00:23:14,160
+ So much so that you can even use a special keyword called example, and you can write
+
+382
+00:23:14,160 --> 00:23:21,800
+ runnable examples, which are also test code, which can also be play run dynamically through
+
+383
+00:23:21,800 --> 00:23:25,680
+ the playground on a website that's documenting your code.
+
+384
+00:23:25,680 --> 00:23:29,080
+ It is so amazingly well thought out.
+
+385
+00:23:29,080 --> 00:23:30,080
+ I just can't tell you.
+
+386
+00:23:30,080 --> 00:23:35,520
+ And it makes you a very effective, very fast programmer, which trumps runtime speed in
+
+387
+00:23:35,520 --> 00:23:36,520
+ my book.
+
+388
+00:23:36,520 --> 00:23:37,520
+ All right.
+
+389
+00:23:37,520 --> 00:23:38,520
+ So we're going to do this.
+
+390
+00:23:38,520 --> 00:23:40,800
+ But so how am I going to do it?
+
+391
+00:23:40,800 --> 00:23:46,200
+ So the most basic test would be that's not an example, which I'll do another day.
+
+392
+00:23:46,200 --> 00:23:47,200
+ I'll just do a basic test.
+
+393
+00:23:47,200 --> 00:23:48,200
+ Oh, you see how?
+
+394
+00:23:48,200 --> 00:23:49,200
+ Oh, God.
+
+395
+00:23:49,200 --> 00:23:50,200
+ I didn't know they added that.
+
+396
+00:23:50,200 --> 00:23:52,040
+ So there's a there's been a longstanding convention.
+
+397
+00:23:52,040 --> 00:23:53,440
+ Yeah, it's thanks for it.
+
+398
+00:23:53,440 --> 00:23:54,440
+ Thanks for catching that.
+
+399
+00:23:54,440 --> 00:23:59,640
+ It's been a long-standing convention of adding a blank space between imports and the native
+
+400
+00:23:59,640 --> 00:24:03,240
+ libraries on the top, which is very nice because a lot of sorts all that for you and
+
+401
+00:24:03,240 --> 00:24:04,240
+ everything.
+
+402
+00:24:04,240 --> 00:24:05,240
+ And this is doing it for me.
+
+403
+00:24:05,240 --> 00:24:08,440
+ Check this out, too, it actually made this into a tab.
+
+404
+00:24:08,440 --> 00:24:10,400
+ I have two space tabs to offset.
+
+405
+00:24:10,400 --> 00:24:15,600
+ I have not typed a tab the whole night, nor have I typed, in fact, even if I type a tab
+
+406
+00:24:15,600 --> 00:24:18,600
+ with two spaces there, it'll either insert a tab.
+
+407
+00:24:18,600 --> 00:24:22,840
+ Actually, if I tease them, it's putting a tab there for me instead of something else.
+
+408
+00:24:22,840 --> 00:24:28,320
+ But even if you use spaces, when the thing exits, it'll write it properly and it'll put
+
+409
+00:24:28,320 --> 00:24:29,320
+ the tabs where they need to be.
+
+410
+00:24:29,320 --> 00:24:31,000
+ You don't need to be really afraid about that.
+
+411
+00:24:31,000 --> 00:24:36,560
+ It's one of the biggest complaints people have against Go is the use of tabs, with awesome
+
+412
+00:24:36,560 --> 00:24:37,560
+ bandwidth.
+
+413
+00:24:37,560 --> 00:24:39,560
+ They're kidding me.
+
+414
+00:24:39,560 --> 00:24:42,040
+ I am so sorry, people.
+
+415
+00:24:42,040 --> 00:24:43,800
+ It's not called an underscore too much.
+
+416
+00:24:43,800 --> 00:24:49,080
+ I'm going to leave that in just so you can see how dumb I am, just like the rest of us.
+
+417
+00:24:49,080 --> 00:24:51,080
+ So this should work better.
+
+418
+00:24:51,080 --> 00:24:53,040
+ All right, much better.
+
+419
+00:24:53,040 --> 00:24:56,040
+ Hello World Pass, and I went ahead and printed it out.
+
+420
+00:24:56,040 --> 00:24:57,320
+ I didn't have to run print.
+
+421
+00:24:57,320 --> 00:25:00,680
+ I didn't have to make a command to run it.
+
+422
+00:25:00,680 --> 00:25:06,600
+ All I had to do was make a test case, and the test case runs the thing.
+
+423
+00:25:06,600 --> 00:25:13,360
+ There's t.log and there's t.fail, which are really great for just doing this kind of testing.
+
+424
+00:25:13,360 --> 00:25:18,080
+ You can actually do some other testing, but that's going to be its own video.
+
+425
+00:25:18,080 --> 00:25:22,240
+ All right, so sometimes, and this is the last thing I'll put here on starting a project,
+
+426
+00:25:22,240 --> 00:25:26,920
+ sometimes you want to actually, I do have a, yeah, thanks for the check, sometimes you
+
+427
+00:25:26,920 --> 00:25:29,880
+ might actually want to combine a package with a command.
+
+428
+00:25:29,880 --> 00:25:36,360
+ This is a rather common thing, and there's a number of ways to do this, but what I feel
+
+429
+00:25:36,360 --> 00:25:40,160
+ is probably the most standard way to do it, because you might actually want to have more
+
+430
+00:25:40,160 --> 00:25:48,000
+ than one command included in what you're doing, and so it's, even though I said it's
+
+431
+00:25:48,000 --> 00:25:52,480
+ not canonical, that means it's kind of your own thing to do.
+
+432
+00:25:52,480 --> 00:25:59,520
+ You go ahead and type, make directory CMD, and so the CMD directory has become sort of
+
+433
+00:25:59,520 --> 00:26:06,440
+ an idiomatic way of putting in commands, and so then you also, within there, need to make
+
+434
+00:26:06,440 --> 00:26:10,400
+ the name of a, because, you know, when you're building it, it uses a directory name to give
+
+435
+00:26:10,400 --> 00:26:14,480
+ the name to your application.
+
+436
+00:26:14,480 --> 00:26:18,160
+ You can go ahead and make a name in here, so I'm going to make a KN in there, and in this
+
+437
+00:26:18,160 --> 00:26:24,400
+ case, I'll have both a KN package and a KN command, and so when you do this, you can
+
+438
+00:26:24,400 --> 00:26:29,600
+ go ahead and put it in here, and inside of your tree, CMD, you can see you've got a
+
+439
+00:26:29,600 --> 00:26:33,680
+ thing there, and so you may just tree the whole thing.
+
+440
+00:26:33,680 --> 00:26:37,640
+ As you can see, you know, it's kind of buried down there, it's not particularly easy to
+
+441
+00:26:37,640 --> 00:26:43,120
+ get to, but it doesn't make it possible for you to have commands that are also with everything
+
+442
+00:26:43,120 --> 00:26:48,800
+ else, so what you would do is you would like, and you can do what we did before, which is
+
+443
+00:26:48,800 --> 00:26:49,800
+ CMD.
+
+444
+00:26:49,800 --> 00:26:54,120
+ I'm going to edit it from up here, just you'll find out later, it's just easier to build
+
+445
+00:26:54,120 --> 00:26:58,880
+ from here, and then you can do main.go.
+
+446
+00:26:58,880 --> 00:27:03,080
+ So from up here, you have it now, did you see that?
+
+447
+00:27:03,080 --> 00:27:04,080
+ Did you see that?
+
+448
+00:27:04,080 --> 00:27:06,960
+ Did you see how it made this automatically for me?
+
+449
+00:27:06,960 --> 00:27:08,800
+ I didn't make that.
+
+450
+00:27:08,800 --> 00:27:15,400
+ I mean, that is what the VIM plugin will do for you, if you follow that convention.
+
+451
+00:27:15,400 --> 00:27:19,680
+ It will detect that you want to make a command, and it will take care of a lot of the extra
+
+452
+00:27:19,680 --> 00:27:20,680
+ work for you.
+
+453
+00:27:20,680 --> 00:27:23,840
+ It's the kind of thing you're probably used to seeing in VS Code.
+
+454
+00:27:23,840 --> 00:27:28,400
+ By the way, Go has a very, very healthy VS Code community.
+
+455
+00:27:28,400 --> 00:27:33,240
+ Recently, I had a friend that had been mentoring, helping out, get hired for a company that
+
+456
+00:27:33,240 --> 00:27:37,800
+ does go programming, I won't say which, but the guy that interviewed him ran VS Code
+
+457
+00:27:37,800 --> 00:27:40,960
+ from Go, and he used them.
+
+458
+00:27:40,960 --> 00:27:45,840
+ So, it's one of those things, the really great thing about Go is you're getting people from
+
+459
+00:27:45,840 --> 00:27:49,520
+ all over coming to it, including even machine learning.
+
+460
+00:27:49,520 --> 00:27:52,400
+ I just read a whole blog about how it was the best pick for machine learning.
+
+461
+00:27:52,400 --> 00:27:57,200
+ Yeah, not Python, and from a guy who was in machine learning, like one of the core people.
+
+462
+00:27:57,200 --> 00:28:01,160
+ Because TensorFlow is now available in Go, I think, and a number of other reasons.
+
+463
+00:28:01,160 --> 00:28:07,960
+ In fact, Go is displacing Python on a number of fronts, because of its ease of use, ease
+
+464
+00:28:07,960 --> 00:28:13,840
+ of writing, and wicked fast, sees speed, static linking, cross compilation, I could keep going
+
+465
+00:28:13,840 --> 00:28:19,000
+ on and on and on and on.
+
+466
+00:28:19,000 --> 00:28:23,760
+ And that's why I like it, and I just, I don't like it.
+
+467
+00:28:23,760 --> 00:28:24,760
+ I love it.
+
+468
+00:28:24,760 --> 00:28:28,080
+ I keep forgetting, every once in a while I get attracted, that meme where the guy's looking
+
+469
+00:28:28,080 --> 00:28:32,040
+ over his shoulder, well, that was me with Rust for the last two days, and then I'm back
+
+470
+00:28:32,040 --> 00:28:33,640
+ to my Go, man.
+
+471
+00:28:33,640 --> 00:28:39,400
+ It's like, yeah, it's Julia, yeah, oh God, yeah, Julia is a fantastic language to challenge
+
+472
+00:28:39,400 --> 00:28:42,280
+ Python on the science front, right?
+
+473
+00:28:42,280 --> 00:28:45,480
+ Yeah, so it's going to be great to be really great.
+
+474
+00:28:45,480 --> 00:28:51,800
+ So, this has been sort of just to kind of get you going kind of thing.
+
+475
+00:28:51,800 --> 00:28:56,240
+ One last thing, though, let's actually compile and install our command, so I can just do
+
+476
+00:28:56,240 --> 00:29:00,520
+ Go, install, but this is a little bit trickier, I have to do a dot slash here.
+
+477
+00:29:00,520 --> 00:29:04,600
+ If you don't do that, you'll get a problem, and you just have to indicate what folder
+
+478
+00:29:04,600 --> 00:29:07,040
+ you want, but you see how I can't find it.
+
+479
+00:29:07,040 --> 00:29:14,320
+ So I need to do this, I need to go into dot slash, and that, well, I should load it.
+
+480
+00:29:14,320 --> 00:29:20,200
+ No, what did I do wrong?
+
+481
+00:29:20,200 --> 00:29:28,440
+ Go install should have worked, oh, slash, no, what's going on, people?
+
+482
+00:29:28,440 --> 00:29:38,640
+ I got a problem, I got to fix it right now, fmt, poor main, then go, print and go.
+
+483
+00:29:38,640 --> 00:29:42,720
+ I don't know what's going on, why is it not building?
+
+484
+00:29:42,720 --> 00:29:49,600
+ Can't load package, can't, oh, I know why, no Go files in, yes, oh, I think I know what's
+
+485
+00:29:49,600 --> 00:29:59,840
+ going on, command and kn, command, kn, no Go files in, what is going on?
+
+486
+00:29:59,840 --> 00:30:05,640
+ I know it should work, it's like freaking me out, why is it not working?
+
+487
+00:30:05,640 --> 00:30:11,400
+ Keep working, I know that works, I just don't know why it's not working right now.
+
+488
+00:30:11,400 --> 00:30:21,200
+ No, it's not going to install, somebody out there smarter than me, remind me, oh, I never
+
+489
+00:30:21,200 --> 00:30:26,680
+ saved a file in there, silly me, silly me, you know what, it can't compile it, because
+
+490
+00:30:26,680 --> 00:30:32,760
+ it's not there, I'm so stupid sometimes.
+
+491
+00:30:32,760 --> 00:30:38,640
+ So you know what happened, I got all, all excited about the fact that, that this automatically
+
+492
+00:30:38,640 --> 00:30:46,120
+ added a thing, I forgot to do save, such a scrant, let me make sure it's there, yes,
+
+493
+00:30:46,120 --> 00:31:00,800
+ there it is, okay, so now I can do that, so here we go, there we go, let's see here,
+
+494
+00:31:00,800 --> 00:31:05,400
+ I see a language war about to erupt, let's see if I can get my Go command to build, there
+
+495
+00:31:05,400 --> 00:31:10,240
+ we go, and I can do KN, and if Prince Vemgo, which is what, you know, the Vemgo utility
+
+496
+00:31:10,240 --> 00:31:18,560
+ decided to put in there, that's it, this is how you create a Go project, how you get started,
+
+497
+00:31:18,560 --> 00:31:23,040
+ it's actually relatively easy, there will be, if there's not already, there'll be a separate
+
+498
+00:31:23,040 --> 00:31:29,800
+ video on how to install Go, and do all of that, and then this video will be a follow
+
+499
+00:31:29,800 --> 00:31:30,800
+ on to that.
+
+500
+00:31:30,800 --> 00:31:34,240
+ I'm going to go ahead and put a mark on this, see you later, if you stay tuned, keep coming
+
+501
+00:31:34,240 --> 00:31:37,720
+ back, if you want to have some more Go programming with us, or maybe you want to join one of
+
+502
+00:31:37,720 --> 00:31:42,880
+ our open source projects and put that on your resume, we would love to have you, please
+
+503
+00:31:42,880 --> 00:31:50,960
+ consider it, we can remake the read me world, a world not dependent on JavaScript for knowledge.
+
+504
+00:31:50,960 --> 00:31:53,200
+ All right, talk to you later.
+

@@ -1,0 +1,356 @@
+1
+00:00:00,000 --> 00:00:06,440
+just want to talk really quickly about the power of statically linking in the modern era so if i'm
+
+2
+00:00:06,440 --> 00:00:12,560
+going to tell a little story so once upon a time i worked for a company that had i think it was
+
+3
+00:00:12,560 --> 00:00:17,020
+rational was was the company that we it was i didn't work directly for rational i worked for ibm
+
+4
+00:00:17,020 --> 00:00:25,360
+and i had a co-worker who used to maintain uh a compilation lab and this has a point of promise
+
+5
+00:00:25,360 --> 00:00:31,500
+and you'll say well what's a compilation lab in 2024 the concept of a compilation lab is like
+
+6
+00:00:31,500 --> 00:00:39,040
+people are like why would you ever do that right back then in order to get a binary that would run
+
+7
+00:00:39,040 --> 00:00:48,120
+on a specific machine you had to have one of those machines you could not compile unless you had one
+
+8
+00:00:48,120 --> 00:00:55,060
+of those machines and so we maintained at i we didn't i mean it's mostly him but they maintained
+
+9
+00:00:55,060 --> 00:01:02,500
+whatever a very complicated compilation lab that took up physical real estate space cost money had
+
+10
+00:01:02,500 --> 00:01:06,340
+to have network connections sometimes you couldn't even network the things because i remember rational
+
+11
+00:01:06,340 --> 00:01:10,940
+had to have a build for sco i know nobody knows what sco is seo it's one of the original they're
+
+12
+00:01:10,940 --> 00:01:15,440
+the ones who had the original linux um before they collapsed they had the original linux uh
+
+13
+00:01:15,440 --> 00:01:21,260
+patents and they were out suing everybody um but yeah so you had in order in order to release a
+
+14
+00:01:21,260 --> 00:01:27,560
+product or a target os of a compile a piece of software you had to have the hardware physically
+
+15
+00:01:27,560 --> 00:01:33,920
+in your compilation lab so that meant that people that made software they had to maintain these
+
+16
+00:01:33,920 --> 00:01:41,100
+extremely complicated labs and they there's no such thing as a vm yeah they didn't have vms back
+
+17
+00:01:41,100 --> 00:01:48,320
+then they just had hardware. So you had these horribly complex labs. And I mean, even a VM does
+
+18
+00:01:48,320 --> 00:01:57,880
+not work, right? You cannot compile C code for a Mac in a VM. No, it doesn't work. You can't do it.
+
+19
+00:01:57,880 --> 00:02:02,860
+So, I mean, you're probably some ways you could trick it, but it was still, even today, you know,
+
+20
+00:02:02,860 --> 00:02:07,460
+VMs don't cover all the bases, but what does cover the base, and this is where I was getting
+
+21
+00:02:07,460 --> 00:02:14,520
+to the point what does cover the base is all of these modern as of 2013 i would say 2010 2013
+
+22
+00:02:14,520 --> 00:02:21,860
+it's when it came really mainstream llvm low-level volume uh virtual machine right and all of the
+
+23
+00:02:21,860 --> 00:02:25,700
+things like it maybe that's what you meant by vm by the way i don't know if you meant low-level
+
+24
+00:02:25,700 --> 00:02:32,400
+virtual um or if you meant the higher levels kind of thing anyway so this is this is a significant
+
+25
+00:02:32,400 --> 00:02:38,780
+thing this is a really significant thing so that entire compilation lab just evaporated there was
+
+26
+00:02:38,780 --> 00:02:44,200
+no need to do it because in any modern language any modern compiled language actually all languages
+
+27
+00:02:44,200 --> 00:02:49,780
+are compiled but strictly speaking one where the bar the artifact can run directly right you end up
+
+28
+00:02:49,780 --> 00:02:55,860
+with an elf binary in linux for example um that is a big deal i mean it's a really really big deal
+
+29
+00:02:55,860 --> 00:03:02,560
+i remember the first time um because even even when i was um you know back in the day when we
+
+30
+00:03:02,560 --> 00:03:06,500
+were doing distributed enterprise uh auditing and things like that and i wrote some of the
+
+31
+00:03:06,500 --> 00:03:11,600
+best code i've ever written it was in pearl indigo pearl um active state pearl and it would um
+
+32
+00:03:11,600 --> 00:03:16,080
+compile the pearl it would bundle up the inter it doesn't really compile it would bundle up the
+
+33
+00:03:16,080 --> 00:03:19,660
+interpreter and bundle up all its dependencies and put it all in there and it would when you ran
+
+34
+00:03:19,660 --> 00:03:24,980
+it it would undo all of that stuff and send it to interpreter it was a complete hack um and so
+
+35
+00:03:24,980 --> 00:03:28,580
+So in the modern era, you now can compile, statically compile.
+
+36
+00:03:28,580 --> 00:03:36,380
+But the really amazing thing is I can compile an EXE for Windows on my Mac or on my Linux machine.
+
+37
+00:03:36,380 --> 00:03:38,480
+That won't even run on this system it was compiled on.
+
+38
+00:03:38,480 --> 00:03:41,180
+And the way that that is done is through static linking.
+
+39
+00:03:41,180 --> 00:03:44,280
+In the old days, we did not do static linking.
+
+40
+00:03:44,280 --> 00:03:50,320
+Static linking means that when you write code, the assembler figures everything out.
+
+41
+00:03:50,320 --> 00:03:51,520
+I'm going to ruin this.
+
+42
+00:03:52,560 --> 00:03:59,800
+But the assembler figures out all the binary bits of code that you need and assembles, you know, the linker actually links those all together.
+
+43
+00:03:59,800 --> 00:04:12,240
+So you get this binary that is actually a bunch of little, you know, machine code that gets compiled together, gets put together into this, you know, this binary blob that then, you know, that has a stack and heap and all that stuff.
+
+44
+00:04:12,240 --> 00:04:21,900
+And then that thing gets sent to, as far as I know, you know, can be sent straight to the processor without having an interpreter, right?
+
+45
+00:04:21,900 --> 00:04:26,060
+because an interpreter is compiled in the case of python or pearl whatever that's the thing that
+
+46
+00:04:26,060 --> 00:04:32,060
+actually goes into memory and runs um so and go you can do it but in the old days one of the reasons
+
+47
+00:04:32,060 --> 00:04:36,300
+we had to have these static weird labs i mean these weird compilation labs was because things
+
+48
+00:04:36,300 --> 00:04:41,740
+were dynamically linked because you would never make a big big binary that had all these redundant
+
+49
+00:04:41,740 --> 00:04:48,540
+copies in it right so it was this you know permission to put everything into these massive
+
+50
+00:04:48,540 --> 00:04:55,660
+binaries got by by by 1980s 1990s standards the binaries that go makes even the stripped down ones
+
+51
+00:04:55,660 --> 00:05:01,100
+including the ones that rust makes are relatively big because why because all those libraries that
+
+52
+00:05:01,100 --> 00:05:05,980
+you got you should see some of those the small ones you should go look look at ls for example
+
+53
+00:05:05,980 --> 00:05:09,820
+and some of the other binaries that actually use dynamically linked libraries that's where dll
+
+54
+00:05:09,820 --> 00:05:14,700
+comes from or in the windows world right so the idea of that is is that you you would compile you
+
+55
+00:05:14,700 --> 00:05:19,680
+you know, all of the functions and stuff like that into their own binaries. And then those things
+
+56
+00:05:19,680 --> 00:05:24,760
+would be, they would either be combined together in a statically linked thing. So they were all
+
+57
+00:05:24,760 --> 00:05:30,620
+traveling with it. But in the early days, that was considered extremely wasteful. So what did
+
+58
+00:05:30,620 --> 00:05:37,620
+they do? They would send, you know, the main one, and then it would run on the computer. And then
+
+59
+00:05:37,620 --> 00:05:42,920
+the operating system would say, oh, you want to use this thing? I got one right here. And that's
+
+60
+00:05:42,920 --> 00:05:49,600
+where you know var lib comes from right um user lib var lib a lot of the stuff in lib those are
+
+61
+00:05:49,600 --> 00:05:56,760
+all dot a you know dot so dot dll those are all the reusable bits of binary so so when you're
+
+62
+00:05:56,760 --> 00:06:02,040
+you're you know you're super tiny distributed binary it would run but it it was it would it
+
+63
+00:06:02,040 --> 00:06:07,960
+would only run on the system if it had the right library right and if it didn't have the right
+
+64
+00:06:07,960 --> 00:06:16,320
+library it would crash in spectacular ways and so pike and the gang everybody for go for example
+
+65
+00:06:16,320 --> 00:06:23,080
+you know finally somebody said look this is madness um not having the right libraries
+
+66
+00:06:23,080 --> 00:06:29,380
+on a system so that our program and people it was also extremely insecure to date is still very
+
+67
+00:06:29,380 --> 00:06:35,940
+insecure in fact some of the best hacks of in history have been tricking uh the the linker
+
+68
+00:06:35,940 --> 00:06:41,680
+not the linker but you know the thing that says hey you need to go call out to this library over
+
+69
+00:06:41,680 --> 00:06:46,380
+here and call its function and so basically like in a go like in a unix path you know you put
+
+70
+00:06:46,380 --> 00:06:50,480
+something in the path ahead of time and it takes it takes precedent over the other thing that kind
+
+71
+00:06:50,480 --> 00:06:57,180
+of attack the link linker loader thank you but that that particular attack um you know by putting
+
+72
+00:06:57,180 --> 00:07:01,320
+something else that's going to resolve ahead of the other thing that's that attack is still very
+
+73
+00:07:01,320 --> 00:07:07,360
+common in dynamically linked um you know applications and people are still doing that
+
+74
+00:07:07,360 --> 00:07:12,300
+even with static linking on occasion but so so static linking being able to put everything that
+
+75
+00:07:12,300 --> 00:07:17,920
+a program needs into the program itself and have it even though it's fatter and having it ship
+
+76
+00:07:17,920 --> 00:07:24,060
+around all by itself uh makes a bunch of miracles possible one of them is much harder to hack
+
+77
+00:07:24,060 --> 00:07:28,500
+but the second one is i can make a thing that'll run on a mac that won't run on the computer it
+
+78
+00:07:28,500 --> 00:07:34,400
+was compiled on, whether it's windows or anything else. So that's, that's an explanation of why
+
+79
+00:07:34,400 --> 00:07:38,660
+all of these languages are used and why they're so popular and why we're moving away from
+
+80
+00:07:38,660 --> 00:07:46,340
+interpreter languages, as well as completely away from applications that use, uh, the dynamically
+
+81
+00:07:46,340 --> 00:07:51,740
+linked libraries that are available on the system. In fact, I don't know very, very many that do
+
+82
+00:07:51,740 --> 00:07:58,100
+other than operating systems. I think most main mainstream new applications, middleware,
+
+83
+00:07:58,500 --> 00:08:05,260
+um, you know, and containers have completely, you know, changed the whole deal as well. Um,
+
+84
+00:08:05,260 --> 00:08:09,420
+because I mean, you could put all the dynamic libraries in the container and then make sure
+
+85
+00:08:09,420 --> 00:08:12,840
+that it's, you know, the program is there as well. And it's the only thing using it. So containers
+
+86
+00:08:12,840 --> 00:08:20,400
+have helped as well. But I, in general, if you're writing software in 2024, you are not dynamically
+
+87
+00:08:20,400 --> 00:08:26,180
+linking unless, unless you have some sort of legacy dependency, such as every, every single
+
+88
+00:08:26,180 --> 00:08:30,800
+operating system on the planet. So hopefully that'll give you a sense of it. Um, some overview
+
+89
+00:08:30,800 --> 00:08:32,620
+of it. I'm going to go ahead and upload that now. Bye.
+

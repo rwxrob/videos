@@ -1,0 +1,876 @@
+1
+00:00:00,000 --> 00:00:15,040
+oh all right let's end this video now we'll do a video on color um status uh add rgb
+
+2
+00:00:15,040 --> 00:00:23,760
+a color escapes to bash scripts
+
+3
+00:00:26,480 --> 00:00:36,320
+uh okay and then i'm gonna go ahead and put a mark in that twitch mark um rgb plus
+
+4
+00:00:36,320 --> 00:00:43,280
+all right so uh here's another little video about how to add colors so you may have seen the other
+
+5
+00:00:43,280 --> 00:00:51,120
+video i just did about how to do uh an mv last and this is a fun video a fun little tool to pull in
+
+6
+00:00:51,120 --> 00:00:54,480
+the last download and put it in your current directory or whatever you want to name it whatever
+
+7
+00:00:54,480 --> 00:01:00,400
+path. You can watch the video about that. But what I would like to have it do is actually have
+
+8
+00:01:00,400 --> 00:01:06,000
+it print out color here instead of just from and to. It's kind of boring. And so I'm going to use,
+
+9
+00:01:06,000 --> 00:01:10,260
+yeah, I'm going to add some colors. I'm going to add colors two ways. I'm going to use a tool
+
+10
+00:01:10,260 --> 00:01:15,420
+that has been created from one of my longtime associates I've been mentoring for years
+
+11
+00:01:15,420 --> 00:01:22,200
+called CPIC that allows you to embed color. It needs a tweak though, and I'm going to talk about
+
+12
+00:01:22,200 --> 00:01:27,640
+that and i'm going to show you how to how to just do it by by by itself uh so let me first of all get
+
+13
+00:01:27,640 --> 00:01:35,080
+a hold of one of these things i'm going to cheat um and use cpick uh and i'm going to say um so
+
+14
+00:01:35,080 --> 00:01:44,280
+i'm going to do let's see here uh bang bang and i'm gonna do cpick uh bash and i want green all
+
+15
+00:01:44,280 --> 00:01:52,040
+right so and then i'm gonna go find a green so i'm looking around for a green well where's my
+
+16
+00:01:52,040 --> 00:01:57,800
+green i can't see it today because aquamarine that's pretty good oh there's a good chartreuse
+
+17
+00:01:57,800 --> 00:02:03,320
+let's try that one all right so i'm going to pick that one and that's pretty good so there you go
+
+18
+00:02:03,320 --> 00:02:07,640
+uh and then i just reopen the script because it screws up the screen a little bit and it goes
+
+19
+00:02:07,640 --> 00:02:15,320
+ahead and inserts it right there for you uh uh yeah it's just to see if you're interested that
+
+20
+00:02:15,320 --> 00:02:22,360
+food sticks so much. Apparently it was an MIT at first. Probably. Yeah. How do you add? Show how
+
+21
+00:02:22,360 --> 00:02:30,120
+to bash scripts. Oh, right. For man sometime. So, oh, you've been talking about the man page colors.
+
+22
+00:02:30,120 --> 00:02:35,320
+Yeah. Yeah. I actually have a thing on that. But so it's something new that I just found out from
+
+23
+00:02:35,320 --> 00:02:39,800
+reading. There's another video on the Google's shell scripting guidelines. Really recommend it.
+
+24
+00:02:39,800 --> 00:02:44,200
+It's an hour and a half. But even if you don't watch that, go read them. They're super good.
+
+25
+00:02:45,320 --> 00:02:48,620
+I agree with everything in them, pretty much.
+
+26
+00:02:48,620 --> 00:02:50,020
+That's rare.
+
+27
+00:02:50,020 --> 00:02:53,720
+People in the chat here know that about me.
+
+28
+00:02:53,720 --> 00:02:56,180
+And I was really excited to read it.
+
+29
+00:02:56,180 --> 00:02:58,560
+CPIC is on GitLab.
+
+30
+00:02:58,560 --> 00:03:01,200
+Yep, if you search on GitLab for CPIC, you'll find it.
+
+31
+00:03:01,200 --> 00:03:02,640
+It's a Go program.
+
+32
+00:03:02,640 --> 00:03:05,980
+I actually want to rewrite one in Rust entirely.
+
+33
+00:03:05,980 --> 00:03:11,560
+I'm really seriously thinking about rewriting CPIC in Rust as an exercise with Ethan, probably.
+
+34
+00:03:11,560 --> 00:03:13,040
+Ethan's the guy who wrote it.
+
+35
+00:03:13,520 --> 00:03:18,480
+he and i have been working on color stuff for a while but the reason i'm even i'm not really
+
+36
+00:03:18,480 --> 00:03:22,480
+talking about plugging cpick even though i think it's really awesome uh the main thing i want to
+
+37
+00:03:22,480 --> 00:03:31,360
+show you here is that you've got um uh yeah i know i i just rewriting it's it the rewriting
+
+38
+00:03:31,360 --> 00:03:37,440
+cpick and rust is is definitely definitely going to be done it's like yeah read the google style
+
+39
+00:03:37,440 --> 00:03:41,600
+guideline yes uh that's that's what i mean i think you should read you should either read it if you
+
+40
+00:03:41,600 --> 00:03:46,300
+If you want to read it along with us, I kind of read it and talk about it on video.
+
+41
+00:03:46,300 --> 00:03:48,420
+There's a YouTube video that should be up today.
+
+42
+00:03:48,420 --> 00:03:51,720
+I have to wait 24 hours before I can put things from Twitch up on YouTube, just so you know.
+
+43
+00:03:51,720 --> 00:03:56,300
+But it is a really solid guideline, and it's got some really great ideas in it.
+
+44
+00:03:56,300 --> 00:03:59,400
+Speaking of which, read-only is the one that I pulled out of that.
+
+45
+00:03:59,400 --> 00:04:02,220
+That's how you define a constant in Bash.
+
+46
+00:04:02,220 --> 00:04:03,640
+You're like, Bash doesn't have constants.
+
+47
+00:04:03,640 --> 00:04:04,720
+Yes, it does.
+
+48
+00:04:04,720 --> 00:04:06,780
+Yes, it does.
+
+49
+00:04:06,780 --> 00:04:07,620
+All right.
+
+50
+00:04:07,620 --> 00:04:09,720
+And so there you go.
+
+51
+00:04:09,940 --> 00:04:13,560
+I'm using the convention of always using capitals for globals.
+
+52
+00:04:13,560 --> 00:04:18,080
+And there's lots of reasons for doing that, which, again, style guideline goes over that.
+
+53
+00:04:18,080 --> 00:04:24,180
+But the reason I'm doing this video is to show you how to do color, specifically RGB color.
+
+54
+00:04:24,180 --> 00:04:28,100
+So the old boomers out there have done color before me.
+
+55
+00:04:28,100 --> 00:04:29,060
+I'm two years shy, boomer.
+
+56
+00:04:29,060 --> 00:04:35,080
+May have used colors before, and they were using one of any number of other ANSI escape
+
+57
+00:04:35,080 --> 00:04:36,100
+sequences to do color.
+
+58
+00:04:36,220 --> 00:04:40,180
+But thank God, all modern terminals, I can now actually say this.
+
+59
+00:04:40,180 --> 00:04:42,200
+Thank you, Microsoft, for finally catching up.
+
+60
+00:04:42,200 --> 00:04:47,360
+We can now say that all modern terminals support RGB color.
+
+61
+00:04:47,360 --> 00:04:49,440
+Million, thousands, whatever.
+
+62
+00:04:49,440 --> 00:04:51,400
+And that's really, really awesome.
+
+63
+00:04:51,400 --> 00:04:55,220
+So if your terminal doesn't support color, you're missing out.
+
+64
+00:04:55,220 --> 00:04:59,720
+And the fact of the matter is that if you don't have color in your terminal,
+
+65
+00:04:59,720 --> 00:05:03,680
+most of the time, actually, Microsoft is a little late
+
+66
+00:05:03,680 --> 00:05:06,140
+getting a terminal that actually supports true color.
+
+67
+00:05:06,220 --> 00:05:11,240
+but they do have that. Mac's had it for a long time and and Linux has had it for a long time and
+
+68
+00:05:11,240 --> 00:05:17,820
+so here's how you do it. It's not that hard. You need to do an escape sequence so this this means
+
+69
+00:05:17,820 --> 00:05:24,780
+escape so 033 whatever that is that is the escape for an escape. I know that sounds complicated but
+
+70
+00:05:24,780 --> 00:05:33,900
+the escape key produces that thing and this is its octal value I believe and so this is it this
+
+71
+00:05:33,900 --> 00:05:41,260
+you have to have a bracket, you have to have some number sequence that specifies what's coming next
+
+72
+00:05:41,260 --> 00:05:49,000
+and in this case it's always for RGB it's always 38 semicolon two semicolon okay so don't forget
+
+73
+00:05:49,000 --> 00:05:56,120
+that it has to be 38 semicolon two semicolon and I regularly delete the two semicolon here and go
+
+74
+00:05:56,120 --> 00:06:03,060
+what am I missing and then nothing's working so don't be mean two 38 semicolon two semicolon
+
+75
+00:06:03,060 --> 00:06:08,400
+So this sequence from I'm gonna highlight it with my mouse use my mouse for much, but where's my mouth?
+
+76
+00:06:08,400 --> 00:06:12,240
+Oh, there we go. So this part right there says get ready
+
+77
+00:06:12,240 --> 00:06:16,440
+Here comes an RGB color. All right, and then the only thing yeah
+
+78
+00:06:16,440 --> 00:06:19,500
+The other thing you need to remember is actually all of that right there
+
+79
+00:06:19,500 --> 00:06:23,680
+And then the other thing you remember is the M at the end. Don't forget the M at the end
+
+80
+00:06:23,680 --> 00:06:31,080
+That says the end of an escape sequence. What is an escape sequence? So the short answer is it's a special
+
+81
+00:06:31,580 --> 00:06:36,100
+Non-printing thing that the terminal sees
+
+82
+00:06:36,100 --> 00:06:40,820
+You know it prints it out just like anything else, but it doesn't actually print anything
+
+83
+00:06:40,820 --> 00:06:48,520
+It sends instructions to the terminal to tell it what to do what mode to change and this gets eights back way way way to teletypes
+
+84
+00:06:48,520 --> 00:06:53,620
+But that's where it comes from and then you have of course the R
+
+85
+00:06:53,620 --> 00:06:59,080
+G and the B and and that's it. There's no there's no exodecimal
+
+86
+00:06:59,660 --> 00:07:04,540
+You know version of this you can write your own little converter. It's pretty easy and fun by the way
+
+87
+00:07:04,540 --> 00:07:09,060
+So you might want to write one of those and then you can just alter these numbers however you want to want
+
+88
+00:07:09,060 --> 00:07:14,420
+So if you want to do zero, so let's do a true. I mean this was this was sure. Let's leave our chartreuse in here
+
+89
+00:07:14,420 --> 00:07:17,280
+Let's call it char
+
+90
+00:07:17,280 --> 00:07:22,840
+Trous and pretend like we actually know how to spell chartreuse. Is that how you spell it? I don't know. Did I spell it right?
+
+91
+00:07:22,840 --> 00:07:26,140
+chartreuse
+
+92
+00:07:26,140 --> 00:07:34,220
+sure chartres there we go yep that is all right so chartres and uh i mean let's do red how about
+
+93
+00:07:34,220 --> 00:07:41,500
+that red's easy oh i broke it look i did i not tell you i was gonna break it i do that all the time
+
+94
+00:07:41,500 --> 00:07:46,060
+all right so just know not to do that it's actually nice to have a little tool that helps
+
+95
+00:07:46,060 --> 00:07:50,060
+you with these things uh so that you don't have to remember them all the time uh and then you can
+
+96
+00:07:50,060 --> 00:07:55,500
+just copy them but you know let me just pull back a bit why would you put color in your script well
+
+97
+00:07:55,500 --> 00:08:09,340
+Well, instead of having like a library for it, right, which I did for a long time, because all your scripts are dependent on the library when you only might need three, four, five, ten colors, and you can just put the colors in the script, and then the script is completely portable and doesn't have that problem.
+
+98
+00:08:09,340 --> 00:08:15,500
+System variables for those colors, so that you can just use words anywhere to get the color.
+
+99
+00:08:15,500 --> 00:08:18,080
+It makes sense to make system variables.
+
+100
+00:08:18,080 --> 00:08:19,520
+I actually did that, Peter.
+
+101
+00:08:19,520 --> 00:08:22,880
+Watch your eyes, people.
+
+102
+00:08:23,800 --> 00:08:33,720
+this is what happens when you try to do this okay so again don't be me i'm like the anti-example
+
+103
+00:08:33,720 --> 00:08:43,240
+of of this uh i i got so into colors that i actually made uh environment variables
+
+104
+00:08:43,240 --> 00:08:51,160
+for every one of the css colors and it's in my src if you want to go see it and it's no just
+
+105
+00:08:51,160 --> 00:08:57,560
+don't do that you don't need it i've since come to to realize that almost always when i'm going
+
+106
+00:08:57,560 --> 00:09:03,560
+to use colors i only want at most 10 or 12 colors in any script and it's just always better to put
+
+107
+00:09:03,560 --> 00:09:09,400
+the color in the script and then just i mean the unix guy in me is like oh and i make like i made
+
+108
+00:09:09,400 --> 00:09:15,160
+a soul routine and an rw an rgb routine actually i still have it and i also of course you have to
+
+109
+00:09:15,160 --> 00:09:19,080
+have a random one too you want to see a fun one too okay let me just show you how these work i
+
+110
+00:09:19,080 --> 00:09:21,840
+I think you guys already figured that out, but then we'll have some fun with this because
+
+111
+00:09:21,840 --> 00:09:25,320
+obviously these are, since these are numbers, you know, you can randomize those, right?
+
+112
+00:09:25,320 --> 00:09:27,420
+You can have all kinds of fun with that.
+
+113
+00:09:27,420 --> 00:09:29,300
+So, so here you go.
+
+114
+00:09:29,300 --> 00:09:35,560
+So 128, there's chartres, there's red, uh, and then I can do, uh, so here we go.
+
+115
+00:09:35,560 --> 00:09:37,860
+So down here, let's make this first one.
+
+116
+00:09:37,860 --> 00:09:40,320
+Uh, I'm going to use Google's convention.
+
+117
+00:09:40,320 --> 00:09:43,620
+I'm going to say, uh, chartres.
+
+118
+00:09:44,840 --> 00:09:50,820
+I don't like all caps, but I'm going to be a good person and do what they told me to do.
+
+119
+00:09:50,820 --> 00:09:58,380
+I mean, some of the conventions in the Google thing make it clearer to read, but they make it a lot longer to write.
+
+120
+00:09:58,380 --> 00:10:02,720
+So Chartres, and then over here, since we're just changing to a new color, we can just put red.
+
+121
+00:10:02,720 --> 00:10:08,360
+Actually, I'll make this one Chartres, and no, I'm not typing that again, so I'm just going to paste it.
+
+122
+00:10:09,660 --> 00:10:16,860
+So red here, chartreuse here, two, two, there we go.
+
+123
+00:10:16,860 --> 00:10:20,760
+And then something else you can't forget, you need a reset.
+
+124
+00:10:20,760 --> 00:10:23,820
+So I'm going to just put an X there.
+
+125
+00:10:23,820 --> 00:10:29,400
+If you don't have a reset, I mean, I can type out reset.
+
+126
+00:10:29,400 --> 00:10:30,480
+Why not reset?
+
+127
+00:10:30,480 --> 00:10:36,120
+If you don't do a reset, the colors will bleed and take over everything else.
+
+128
+00:10:36,660 --> 00:10:43,720
+Yeah, so so you don't want that to reset you just send a zero M and that will reset system
+
+129
+00:10:43,720 --> 00:10:48,080
+You know all kinds of things with antsy colors by the way escapes not colors
+
+130
+00:10:48,080 --> 00:10:50,480
+You can clear the terminal much faster than the clear command
+
+131
+00:10:50,480 --> 00:10:58,420
+Number of great things you can like animate the line and everything is a whole whole rabbit hole of wonderful
+
+132
+00:10:58,420 --> 00:11:03,140
+Psychedelic, you know animation at your disposal
+
+133
+00:11:03,140 --> 00:11:05,240
+on it. It can be very addicting. Everybody who watches
+
+134
+00:11:05,240 --> 00:11:07,040
+me knows that I'm seriously addicted to this.
+
+135
+00:11:07,040 --> 00:11:09,480
+I do
+
+136
+00:11:09,480 --> 00:11:10,920
+kind of wish that this word was
+
+137
+00:11:10,920 --> 00:11:14,900
+there. That's easier to read.
+
+138
+00:11:14,900 --> 00:11:15,420
+And type.
+
+139
+00:11:15,420 --> 00:11:18,980
+So there we go
+
+140
+00:11:18,980 --> 00:11:21,100
+on that. And let's
+
+141
+00:11:21,100 --> 00:11:23,140
+go ahead and see. Two cents. We got more two cents.
+
+142
+00:11:23,140 --> 00:11:24,980
+Ten times, do they make
+
+143
+00:11:24,980 --> 00:11:26,040
+macro or whatever? Yeah.
+
+144
+00:11:26,040 --> 00:11:29,020
+Just don't do multiple
+
+145
+00:11:29,020 --> 00:11:30,980
+random colors. That will give a mess.
+
+146
+00:11:30,980 --> 00:11:31,240
+Yes.
+
+147
+00:11:33,140 --> 00:11:34,780
+Yeah, you can do a Vim macro.
+
+148
+00:11:34,780 --> 00:11:37,580
+I'm seriously against Vim macros, period,
+
+149
+00:11:37,580 --> 00:11:39,920
+because they make me dependent on macros
+
+150
+00:11:39,920 --> 00:11:41,180
+when I can be dependent on the script.
+
+151
+00:11:41,180 --> 00:11:44,460
+So I'm very fond of doing scripts
+
+152
+00:11:44,460 --> 00:11:46,720
+and doing shell integration into VI,
+
+153
+00:11:46,720 --> 00:11:48,400
+which is the original intent.
+
+154
+00:11:48,400 --> 00:11:53,280
+I'm very much against a lot of Vim scripts,
+
+155
+00:11:53,280 --> 00:11:55,500
+unless only the minimum necessary Vim script.
+
+156
+00:11:55,500 --> 00:11:57,680
+And anything that can be done with a shell script,
+
+157
+00:11:57,680 --> 00:11:58,580
+I do it that way instead,
+
+158
+00:11:58,580 --> 00:12:01,380
+because it can be used anywhere, right?
+
+159
+00:12:01,880 --> 00:12:04,320
+CSS people might recommend classifying or color use.
+
+160
+00:12:04,320 --> 00:12:06,480
+So, yeah, and I completely agree.
+
+161
+00:12:06,480 --> 00:12:07,500
+That's how I did it, actually.
+
+162
+00:12:07,500 --> 00:12:11,880
+I don't know, you guys, in the earlier video, I don't know if you saw, but I actually had
+
+163
+00:12:11,880 --> 00:12:12,860
+Markdown.
+
+164
+00:12:12,860 --> 00:12:15,380
+So, can I show you something I'm sort of proud of?
+
+165
+00:12:15,380 --> 00:12:21,820
+So, tell, if I want to do tell, tell, and I can use, so the classifier scripts, I actually
+
+166
+00:12:21,820 --> 00:12:24,540
+use, I wrote a peg language parser and shell.
+
+167
+00:12:25,540 --> 00:12:37,460
+hello uh but this uh you know is uh important and that's the kind of thing i think you're talking
+
+168
+00:12:37,460 --> 00:12:44,660
+about right is semantic expression um you can do you know parsing and add color and you can
+
+169
+00:12:44,660 --> 00:12:51,620
+actually integrate your own markdown syntax uh if you want that script by the way um that is here
+
+170
+00:12:51,620 --> 00:12:59,140
+that's another video of course uh vic tell i have to look them all up i'm pretty sure it's uh
+
+171
+00:12:59,140 --> 00:13:07,540
+mark yeah uh vic mark here is this this routine uh this is a completely different thing but uh
+
+172
+00:13:07,540 --> 00:13:12,340
+if you want to write your own markdown parser let me give that to the studio audience there will
+
+173
+00:13:12,340 --> 00:13:15,780
+have to be another video on that someday to introduce you to peg parsing in general which
+
+174
+00:13:15,780 --> 00:13:21,140
+i'm gonna do a lot of uh coming up here because i'm gonna write my own pendoc light parser in rust
+
+175
+00:13:21,140 --> 00:13:31,860
+using pest.rs so stay tuned um all right so and i don't know where i am now so let me see uh move
+
+176
+00:13:31,860 --> 00:13:38,340
+move last uh let's try that move last well it's all green it didn't it didn't didn't really work
+
+177
+00:13:38,340 --> 00:13:45,940
+did it what did i do wrong good people i did something wrong oh the ic move last i broke my
+
+178
+00:13:45,940 --> 00:13:54,660
+thing i promise it works just not right now it's like uh oh because they're all chartreuse my red
+
+179
+00:13:54,660 --> 00:14:04,580
+is not red right so red is r it's up here 255 r 0 0 uh and that should do better even though i'm
+
+180
+00:14:04,580 --> 00:14:08,980
+just going to keep moving random things from my downloads directory over here which is sort of
+
+181
+00:14:08,980 --> 00:14:15,140
+dangerous all right there you guys we have a red one and a green one and you can see the difference
+
+182
+00:14:15,780 --> 00:14:20,020
+um i actually think it didn't actually do the move i think i
+
+183
+00:14:20,020 --> 00:14:23,700
+killed the move command nope there it is uh
+
+184
+00:14:23,700 --> 00:14:27,700
+ls yep wow got a couple of getting started videos
+
+185
+00:14:27,700 --> 00:14:31,780
+i'll have to delete those getting started videos right now
+
+186
+00:14:31,780 --> 00:14:34,980
+uh oh it's a directory all right well you know
+
+187
+00:14:34,980 --> 00:14:38,660
+this is super dangerous don't ever do what i'm doing
+
+188
+00:14:38,660 --> 00:14:43,380
+rm dash rf super dangerous uh okay so you wanted to see some randomness right
+
+189
+00:14:43,380 --> 00:14:48,260
+for rgb which is super fun so you can actually do this just with i think it's really great about
+
+190
+00:14:48,260 --> 00:14:52,740
+about um the way that we did this let me let me go revisit this one more time
+
+191
+00:14:52,740 --> 00:14:56,500
+so the thing is really great about bash in particular i don't believe this is supported
+
+192
+00:14:56,500 --> 00:15:03,780
+in other shells um is that you can use uh gosh dang it move
+
+193
+00:15:03,780 --> 00:15:13,060
+oh move last i lost our music so i'm so sad now anyway the thing is really great about bash is see
+
+194
+00:15:13,060 --> 00:15:21,800
+these little single quotes here? Those single quotes actually tell, so the left-hand side
+
+195
+00:15:21,800 --> 00:15:29,840
+becomes a binary. It's the actual bits, not a text escape version of what will become the bits.
+
+196
+00:15:29,840 --> 00:15:38,120
+The actual value gets placed into CHA. Why do you care? Because that means you don't have to escape
+
+197
+00:15:38,120 --> 00:15:43,800
+it with echo echo normally has to have dash e uh to use line returns and stuff like that
+
+198
+00:15:43,800 --> 00:15:53,240
+so that means you can do this so you can use echo red song sonya and it'll do red sonya or something
+
+199
+00:15:53,240 --> 00:15:57,480
+uh and then then i've made of course i'm not following google guidelines here but i made a
+
+200
+00:15:57,480 --> 00:16:03,720
+random and that just does a random color uh and you know where this goes right this gets really
+
+201
+00:16:03,720 --> 00:16:15,740
+crazy really fast while true do echo uh rnd uh nyan uh we'll do a dash and so it doesn't line
+
+202
+00:16:15,740 --> 00:16:28,060
+return uh and you know what this is gonna do people i'm sure you know the rgb rgb colors for
+
+203
+00:16:28,060 --> 00:16:36,320
+the wind uh and that's actually if you want to see what that thing does uh oopsie oopsie daisy
+
+204
+00:16:36,320 --> 00:16:43,140
+i think my rnd is actually a function yep so i'm gonna have to eek that to y'all if you guys want
+
+205
+00:16:43,140 --> 00:16:49,880
+a copy there you go studio audience thank you for joining me you get a free copy of the rnt color
+
+206
+00:16:49,880 --> 00:16:57,220
+command um so uh and what that does is it it just gets well you can see what it does it just picks
+
+207
+00:16:57,220 --> 00:17:01,720
+a random number and then um this is actually doing a solarizing that one's not going to work
+
+208
+00:17:01,720 --> 00:17:08,020
+for you darn it that's a different one oh i'm feel bad oh there this is a good one something
+
+209
+00:17:08,020 --> 00:17:16,320
+i meant to like change that echo random color something something something this one's better
+
+210
+00:17:16,320 --> 00:17:23,640
+i think yep this is the one that doesn't require solarize solarized uh type rnd color i've been
+
+211
+00:17:23,640 --> 00:17:31,020
+obviously going through these oh you see random color dower she blows so this is much more
+
+212
+00:17:31,020 --> 00:17:36,980
+understandable obviously this is the one I wanted to give you so throw that other one away and you
+
+213
+00:17:36,980 --> 00:17:49,360
+can have this one give rnd color there you go a free gift for signing up for the youtube for
+
+214
+00:17:49,360 --> 00:17:57,040
+clicking like and all those other things youtubers say and I don't like being a youtuber but I am
+
+215
+00:17:57,040 --> 00:18:05,740
+apparently now so uh there you go it's been fun I have to get my music back that's how you do RGB
+
+216
+00:18:05,740 --> 00:18:11,500
+uh it's really fun and simple uh hopefully you can you can play around with that a little bit
+
+217
+00:18:11,500 --> 00:18:18,020
+to your heart's content and and colorize all the things uh but it's you know it's not too hard
+
+218
+00:18:18,020 --> 00:18:23,720
+so go for it go give it a try have some fun with that uh and i am gonna go back to something else
+
+219
+00:18:23,720 --> 00:18:25,140
+bye
+

@@ -1,0 +1,16 @@
+1
+00:00:00,000 --> 00:00:18,860
+did you know that WSL 2 on Windows as of December 2026 has X built in it has an X server built into
+
+2
+00:00:18,860 --> 00:00:28,860
+it the thing that's so cool about that is that opens up everything that means you can use Python
+
+3
+00:00:28,860 --> 00:00:37,180
+tkinter to make graphical applications but i just you know i was not expecting that i was not
+
+4
+00:00:37,180 --> 00:00:44,540
+expecting to have full x support built into wsl2 by default so i had to make a video there you go
+

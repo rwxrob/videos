@@ -54,7 +54,7 @@ cmd=${1:?usage: yt-sync [-l N] list|meta|transcribe|run|srt2md|status|launchd}
 
 here=$(CDPATH= cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 root=$(dirname "$here")
-data=${YT_DATA_DIR:-$root/data}
+if [[ -n ${YT_SHORTS_ONLY:-} ]]; then data=${YT_DATA_DIR:-$root/shorts}; else data=${YT_DATA_DIR:-$root/data}; fi
 cache=${YT_CACHE_DIR:-$HOME/.cache/videos}
 manifest=$cache/manifest.json
 model=${YT_WHISPER_MODEL:-$HOME/whisper-work/models/ggml-base.en.bin}
@@ -85,15 +85,27 @@ cmd_list() {
     [[ -n $token ]] || break
   done
   log "found ${#ids[@]} uploads"
+  # what the uploads playlist itself returned, to compare with the manifest
+  printf '%s\n' "${ids[@]}" > "$cache/uploads.ids"
+  # The uploads playlist does not always list every video (it drops and restores some
+  # between runs), so also ask about every ID seen before. Deleted videos return nothing.
+  local known=$cache/known.ids
+  { cat "$known" 2>/dev/null; printf '%s\n' "${ids[@]}"; jq -r '.[].id' "$manifest" 2>/dev/null; } \
+    | grep -E '^[A-Za-z0-9_-]{11}$' | awk '!s[$0]++' > "$known.tmp" && mv "$known.tmp" "$known"
+  ids=()
+  while IFS= read -r id; do ids+=("$id"); done < "$known"
+  log "asking about ${#ids[@]} IDs (uploads playlist plus every ID seen before)"
 
   local i
   for ((i = 0; i < ${#ids[@]}; i += 50)); do
     chunk=$(IFS=,; echo "${ids[*]:i:50}")
-    all=$(jq -c --argjson new "$(api "$base/videos?part=snippet,contentDetails,status&maxResults=50&id=$chunk")" \
-      '. + [$new.items[] | {
+    # Pipe both through stdin: with long descriptions they are too big to be
+    # command arguments ("Argument list too long").
+    page=$(api "$base/videos?part=snippet,contentDetails,status&maxResults=50&id=$chunk")
+    all=$(printf '%s\n%s\n' "$all" "$page" | jq -cs '.[0] + [.[1].items[] | {
          id, title: .snippet.title, description: .snippet.description,
          publishedAt: .snippet.publishedAt, duration: .contentDetails.duration,
-         privacy: .status.privacyStatus, live: (.snippet.liveBroadcastContent // "none")}]' <<<"$all")
+         privacy: .status.privacyStatus, live: (.snippet.liveBroadcastContent // "none")}]')
   done
   jq 'unique_by(.id) | sort_by(.publishedAt) | reverse' <<<"$all" > "$manifest.tmp" && mv "$manifest.tmp" "$manifest"
   log "wrote $manifest ($(jq length "$manifest") videos)"
@@ -215,6 +227,9 @@ cmd_run() {
   if [[ -z $(find "$manifest" -mmin -1440 2>/dev/null) ]]; then cmd_list; else log "manifest is fresh; skipping list"; fi
   cmd_meta
   cmd_transcribe
+  # Shorts go to shorts/, kept apart from data/ so they can be left out of searches and builds.
+  YT_SHORTS_ONLY=1 "$here/yt-sync" meta
+  YT_SHORTS_ONLY=1 "$here/yt-sync" transcribe
 }
 
 cmd_status() {
@@ -239,6 +254,20 @@ cmd_srt2md() {
   { printf '%s\n\n' "$head"; srt_to_lines < "$data/YT$id.srt"; } > "$data/YT$id.md.tmp"
   mv "$data/YT$id.md.tmp" "$data/YT$id.md"
   log "rebuilt transcript of $id from its SRT ($(grep -c '^\[' "$data/YT$id.md") lines)"
+}
+
+# sortshorts: move the data files of public Shorts from data/ to shorts/.
+cmd_sortshorts() {
+  need_manifest
+  local id n=0 dest=$root/shorts
+  mkdir -p "$dest"
+  while IFS= read -r id; do
+    [[ -f $root/data/YT$id.md ]] || continue
+    git -C "$root" mv -k -- "data/YT$id.md" "shorts/YT$id.md" 2>/dev/null || mv "$root/data/YT$id.md" "$dest/"
+    if [[ -f $root/data/YT$id.srt ]]; then git -C "$root" mv -k -- "data/YT$id.srt" "shorts/YT$id.srt" 2>/dev/null || mv "$root/data/YT$id.srt" "$dest/"; fi
+    n=$((n + 1))
+  done < <(YT_SHORTS_ONLY=1 selected_ids)
+  log "moved $n Shorts to shorts/"
 }
 
 cmd_launchd() {
@@ -276,6 +305,7 @@ case $cmd in
   transcribe) cmd_transcribe ;;
   run) cmd_run ;;
   srt2md) shift; cmd_srt2md "$@" ;;
+  sortshorts) cmd_sortshorts ;;
   status) cmd_status ;;
   launchd) cmd_launchd ;;
   *) echo "unknown command: $cmd" >&2; exit 2 ;;

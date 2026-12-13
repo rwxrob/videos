@@ -1,0 +1,2420 @@
+1
+00:00:00,000 --> 00:00:03,620
+that's some good stuff
+
+2
+00:00:03,620 --> 00:00:15,000
+hey there welcome to the stream today I'm gonna do a little stream about which
+
+3
+00:00:15,000 --> 00:00:20,460
+editor you should use first for coding and this is because I have been trying
+
+4
+00:00:20,460 --> 00:00:23,400
+to make the decision about what editor to use on the stream as I go forward
+
+5
+00:00:23,400 --> 00:00:27,560
+with the rest of the beginner boots and I think it's a big big topic I've never
+
+6
+00:00:27,560 --> 00:00:30,820
+covered it before. I've covered little pieces of it all over the place, but I've never
+
+7
+00:00:30,820 --> 00:00:38,920
+tackled the topic at large, the huge topic. So before I even let the crew of hecklers and
+
+8
+00:00:38,920 --> 00:00:44,060
+debaters and, you know, outlying intelligent people to come on here and like make all their
+
+9
+00:00:44,060 --> 00:00:48,820
+cases for whatever thing they use, I just wanted to talk to you for a second about you making your
+
+10
+00:00:48,820 --> 00:00:54,600
+own decision about what to use. And God knows I'm a very opinionated guy and I have a lot of
+
+11
+00:00:54,600 --> 00:01:01,620
+specific opinions about this uh but i wanted to just go ahead and run it all by you first of all
+
+12
+00:01:01,620 --> 00:01:14,440
+though let me just make one change there we go much better cheers
+
+13
+00:01:14,440 --> 00:01:27,620
+a little bit of spike coffee there to get me through this actually chai um the topic of the
+
+14
+00:01:27,620 --> 00:01:31,320
+topic of an editor is a really controversial topic everybody argues about it all the time
+
+15
+00:01:31,320 --> 00:01:36,300
+everybody's right everybody's wrong and the bottom line is that it comes down to what is
+
+16
+00:01:36,300 --> 00:01:43,740
+the best tool for you and so today we're going to talk about uh three specific types of editors
+
+17
+00:01:43,740 --> 00:01:48,140
+types of tools that you can use for editing code. A lot of these editors you could use
+
+18
+00:01:48,140 --> 00:01:55,180
+just to edit whatever you wanted to and they fall into three categories: IDEs, what they call
+
+19
+00:01:55,180 --> 00:02:01,980
+individual development environments, lightweight graphic editors, and terminal-based editors.
+
+20
+00:02:01,980 --> 00:02:08,620
+If you know me at all, you know terminal editing is my preference. But I want to talk about all of
+
+21
+00:02:08,620 --> 00:02:13,660
+them so that you can kind of speak intelligently about which one is the best to use for a particular
+
+22
+00:02:13,660 --> 00:02:19,600
+task. And if you're watching this video live stream right now, you're probably going to see
+
+23
+00:02:19,600 --> 00:02:23,380
+a graphic for a while, but there's going to be other graphics inserted in here to talk about this.
+
+24
+00:02:23,380 --> 00:02:31,140
+So the first editor I wanted to talk about is one called Visual Studio. And we can go ahead
+
+25
+00:02:31,140 --> 00:02:38,460
+and look at where to get this and everything. So Visual Studio, let me just put my thing back on.
+
+26
+00:02:41,360 --> 00:02:52,820
+Visual Studio is the default for most C++ development on Windows and for Microsoft.
+
+27
+00:02:52,820 --> 00:02:56,680
+And you just do the search for Visual Studio, you'll find it.
+
+28
+00:02:56,680 --> 00:03:03,300
+It's really important that you understand that Visual Studio is not Visual Studio code.
+
+29
+00:03:03,300 --> 00:03:04,320
+And we're going to talk about that.
+
+30
+00:03:04,320 --> 00:03:06,240
+That's when that gets under the lightweight category.
+
+31
+00:03:07,360 --> 00:03:15,080
+This is a great tool for what it's designed to do, which is largely work on very big Microsoft applications.
+
+32
+00:03:15,080 --> 00:03:17,880
+And some people swear by it, and they use it all the time.
+
+33
+00:03:17,880 --> 00:03:18,640
+I hate it.
+
+34
+00:03:18,640 --> 00:03:19,940
+I've had to use it on occasion.
+
+35
+00:03:19,940 --> 00:03:22,820
+And it's a fun fact.
+
+36
+00:03:22,820 --> 00:03:31,820
+There's somebody who did some analysis on it from Microsoft who discovered that something like 50,000 lines of code are never even used in the code base.
+
+37
+00:03:31,820 --> 00:03:41,300
+It's the epitome of Microsoft bloat, but it is a mandatory tool if you're going to be doing anything in C Sharp or C++ for Windows.
+
+38
+00:03:41,300 --> 00:03:44,400
+It's just really not worth trying to do it in any other way.
+
+39
+00:03:44,400 --> 00:03:49,800
+You certainly can use other editors for that, but it's really not worth attempting that.
+
+40
+00:03:49,800 --> 00:03:53,020
+And so that's one of your choices.
+
+41
+00:03:53,020 --> 00:03:59,040
+If you're going to be doing Unity development or you're going to be doing something C Sharp, you might want to pick this editor if you're going to use that.
+
+42
+00:04:00,600 --> 00:04:03,160
+There's another popular editor that's been around for a long time.
+
+43
+00:04:03,160 --> 00:04:05,000
+By the way, Visual Studio has been around forever.
+
+44
+00:04:05,000 --> 00:04:08,660
+Another editor that's been around for a while is called JetBrains.
+
+45
+00:04:08,660 --> 00:04:14,860
+It's actually so much an editor as it is a company.
+
+46
+00:04:14,860 --> 00:04:23,300
+JetBrains has become famous for specifically their IntelliJ editor,
+
+47
+00:04:23,300 --> 00:04:24,720
+which has been around since the 90s.
+
+48
+00:04:24,720 --> 00:04:25,540
+It's a really good one.
+
+49
+00:04:25,540 --> 00:04:30,560
+But this is your decision whether you want to use this or not.
+
+50
+00:04:30,600 --> 00:04:35,060
+um personally if they have a they have they i think they're the ones who did pycharm
+
+51
+00:04:35,060 --> 00:04:41,680
+uh this is a little bit lighter than a traditional you know integrated development
+
+52
+00:04:41,680 --> 00:04:46,500
+environment than some of the other ones that are out there uh but it is it is a thing that you can
+
+53
+00:04:46,500 --> 00:04:51,740
+use and uh you can give it some some consideration there's python developers who absolutely swear by
+
+54
+00:04:51,740 --> 00:04:59,140
+pycharm i would never ever use it um but you know it might not that might be you um i want to say
+
+55
+00:04:59,140 --> 00:05:06,340
+There's another one in that branch that's called Goland, which is the other thing, too, is you get language-specific IDEs.
+
+56
+00:05:06,340 --> 00:05:07,660
+Yeah, there we go.
+
+57
+00:05:07,660 --> 00:05:09,240
+Goland is JetBrains' IDE.
+
+58
+00:05:09,240 --> 00:05:13,180
+This is one I've heard rave reviews on.
+
+59
+00:05:13,180 --> 00:05:15,260
+T.J. Holloway Chuck really loves it.
+
+60
+00:05:15,260 --> 00:05:20,260
+One of the most famous converts from Node to Go.
+
+61
+00:05:20,260 --> 00:05:21,600
+He uses it.
+
+62
+00:05:21,600 --> 00:05:22,580
+He was raving about it.
+
+63
+00:05:22,580 --> 00:05:23,980
+A lot of people really like it.
+
+64
+00:05:23,980 --> 00:05:25,440
+It's got great theming and everything.
+
+65
+00:05:26,520 --> 00:05:36,360
+And frankly, if you're going to be developing in a specific language, in fact, somebody who recently got a job with a company that does GoDevelopment, this is their go-to editor.
+
+66
+00:05:36,360 --> 00:05:39,240
+It's not mandated, but it's really encouraged that you use it.
+
+67
+00:05:39,240 --> 00:05:51,260
+I happen to be a fan of the idea of having, if you're going to have a graphic editor, that you have a graphic editor that's highly customized for your whatever it is that you're developing.
+
+68
+00:05:52,260 --> 00:05:55,860
+And so this would be one you might consider if you're going to do GoDevelopment.
+
+69
+00:05:55,860 --> 00:05:57,260
+PyCharm is that way.
+
+70
+00:05:57,260 --> 00:06:04,720
+And frankly, JetBrains as a company has made kind of a business out of creating editors for specific languages,
+
+71
+00:06:04,720 --> 00:06:08,060
+the first being IntelliJ, which was a worldwide hit.
+
+72
+00:06:08,060 --> 00:06:13,980
+I believe IntelliJ then went on to become the standard native application development tool for Android.
+
+73
+00:06:13,980 --> 00:06:20,080
+And, you know, with 39% of all Internet traffic going to Android phones with Chrome, you know, that's a significant choice.
+
+74
+00:06:20,240 --> 00:06:24,440
+So if you're going to pick an editor, you might want to consider Jeff Reigns for that.
+
+75
+00:06:24,440 --> 00:06:29,780
+There's one that I have to mention that I absolutely despise, mostly because I had to
+
+76
+00:06:29,780 --> 00:06:30,100
+use it.
+
+77
+00:06:30,100 --> 00:06:31,000
+I was forced to use it.
+
+78
+00:06:31,000 --> 00:06:33,160
+This got really popular.
+
+79
+00:06:33,160 --> 00:06:37,940
+It's called Eclipse, and there would be groans in the audience if you could hear them right
+
+80
+00:06:37,940 --> 00:06:38,200
+now.
+
+81
+00:06:38,200 --> 00:06:45,820
+Eclipse is probably one of the most notoriously bloated and horrible integrated development
+
+82
+00:06:45,820 --> 00:06:47,560
+environments on the planet, as far as I'm concerned.
+
+83
+00:06:47,560 --> 00:06:50,100
+However, it is everywhere.
+
+84
+00:06:50,240 --> 00:06:54,480
+uh there's an eclipse foundation and there's i mean it's been everywhere since the 90s because
+
+85
+00:06:54,480 --> 00:06:58,560
+eclipse got really popular because it was the really the first substantial java editor written
+
+86
+00:06:58,560 --> 00:07:05,240
+in java and it's eclipse itself has gone on to be embedded in applications because of its framework
+
+87
+00:07:05,240 --> 00:07:12,960
+uh ibm for example same time their chat client is an entire eclipse instance with java built in
+
+88
+00:07:12,960 --> 00:07:18,240
+it's one of the most bloated pieces of crap i've ever used um and not just that but lotus was the
+
+89
+00:07:18,240 --> 00:07:25,560
+same way. And you see a lot of things around that still use Eclipse for lots of reasons. And you're
+
+90
+00:07:25,560 --> 00:07:30,380
+likely to encounter it if you're doing any Java development. And particularly even in Minecraft,
+
+91
+00:07:30,380 --> 00:07:33,520
+if you're doing Minecraft development, if I had a choice and I was going to be doing Java
+
+92
+00:07:33,520 --> 00:07:39,620
+development, which I would never choose to do, I would probably be reaching for IntelliJ over
+
+93
+00:07:39,620 --> 00:07:45,360
+Eclipse. Again, you might not have that choice. And Eclipse is super famous for having all the
+
+94
+00:07:45,360 --> 00:07:50,740
+things integrated into it and it's really popular with enterprises so so they've developed a lot of
+
+95
+00:07:50,740 --> 00:07:54,800
+enterprise tools that use it a lot of times i'll mandate that use it when i was at ibm i had to
+
+96
+00:07:54,800 --> 00:07:59,940
+use eclipse and i figured out ways to get around that and use vi under the hood so that i could
+
+97
+00:07:59,940 --> 00:08:05,380
+just use eclipse for the things that eclipse had to be used for for like committing code into the
+
+98
+00:08:05,380 --> 00:08:10,180
+source tree and stuff like that so again we that's those are the those are the only individual
+
+99
+00:08:10,180 --> 00:08:14,300
+development environments i'm going to cover um just to give you an introduction to them so you
+
+100
+00:08:14,300 --> 00:08:19,280
+know about them. This is beginner boost material here, so I'm assuming that you don't know anything
+
+101
+00:08:19,280 --> 00:08:22,980
+about editors. You maybe have heard somebody say, you need to learn this, and you need to learn this,
+
+102
+00:08:22,980 --> 00:08:28,140
+and hopefully this will help you make your own decision. The next category of editors was actually
+
+103
+00:08:28,140 --> 00:08:36,380
+the lightweight text editors. There was something of a revolution started by Sublime, and it was the
+
+104
+00:08:36,380 --> 00:08:41,020
+first. So I talked about this before. I'm doing it again, though, because I feel like it's important
+
+105
+00:08:41,020 --> 00:08:49,320
+to do it in a more succinct way. So Sublime Text is still, I believe, the fastest visual
+
+106
+00:08:49,320 --> 00:08:55,740
+lightweight editor in class. There's still people who really love it, but it has fallen out of favor
+
+107
+00:08:55,740 --> 00:09:01,140
+for two, well, three main reasons. The first main reason is that it's highly proprietary.
+
+108
+00:09:01,140 --> 00:09:07,160
+You can use it, but you're supposed to buy it. Number two, you can't extend it. And there's
+
+109
+00:09:07,160 --> 00:09:13,540
+almost like yelling at each other flame wars in in the support forums because the person who
+
+110
+00:09:13,540 --> 00:09:18,160
+maintains it which i shall not name can't doesn't listen to anybody does whatever he wants and and
+
+111
+00:09:18,160 --> 00:09:23,440
+and and the people are trying to expand it and do their own thing uh just can't and they're just so
+
+112
+00:09:23,440 --> 00:09:29,620
+frustrated that this project this pot this product which is so great uh is just completely not
+
+113
+00:09:29,620 --> 00:09:34,940
+available to anybody to extend or use now you can write python plugins and things like that a lot
+
+114
+00:09:34,940 --> 00:09:40,860
+people do that. Um, and, uh, the third thing, uh, the fourth thing is it's, uh, it's all Python,
+
+115
+00:09:40,860 --> 00:09:45,420
+it's Python and C. And so extending it is, is, you know, even if you could, it would be really
+
+116
+00:09:45,420 --> 00:09:52,020
+tough to do it. Uh, I think it's C++ actually. Um, but fastest editor on the planet for a very
+
+117
+00:09:52,020 --> 00:09:57,660
+long time, uh, in the graphics category, um, you know, short of like really simple ones. And we'll
+
+118
+00:09:57,660 --> 00:10:03,200
+get to those too. Uh, this is a little bit of a cross between, you know, the, whatever the editor
+
+119
+00:10:03,200 --> 00:10:08,560
+is on your computer. And I don't need to tell you that about, you know, notepad or simple text or
+
+120
+00:10:08,560 --> 00:10:13,300
+whatever the editor is that comes on your computer, just a plain old text editor. Uh, which by the
+
+121
+00:10:13,300 --> 00:10:16,540
+way, uh, Jennifer recommends in learning web design, you just use that. And that's actually
+
+122
+00:10:16,540 --> 00:10:23,920
+how I learned web design, uh, in like what 95 or so I actually coded my first HTML using simple
+
+123
+00:10:23,920 --> 00:10:30,260
+text on a Mac. And that's totally fine. It didn't have any syntax highlighting. Um, you know, it was
+
+124
+00:10:30,260 --> 00:10:35,520
+whole world opening up to me after that point. So don't feel bad if that's all you know. And if you
+
+125
+00:10:35,520 --> 00:10:41,700
+have Pop OS or Linux of any kind, the built-in graphic editor is pretty dang good, the text
+
+126
+00:10:41,700 --> 00:10:45,840
+editor. So we're going to stick with those that are all lightweight, but that's really ultra
+
+127
+00:10:45,840 --> 00:10:50,800
+lightweight, right? So in between ultra lightweight, which is just text editing and nothing to do with
+
+128
+00:10:50,800 --> 00:10:58,340
+code and the big fat behemoth IDEs, you have this lightweight brand of editor called Sublime Text,
+
+129
+00:10:58,340 --> 00:11:02,820
+which is the first one. And I'm very quickly going to go through the history of that.
+
+130
+00:11:02,820 --> 00:11:07,780
+So after Sublime Text came out and had its problems that I mentioned, people ran to Atom.
+
+131
+00:11:07,780 --> 00:11:18,400
+And Atom was GitHub's answer to Sublime. It was an editor developed by GitHub before they
+
+132
+00:11:18,400 --> 00:11:25,840
+were consumed by Microsoft. And it was designed entirely to use JavaScript. In fact, the entire
+
+133
+00:11:25,840 --> 00:11:32,140
+Electron API, which people love to bag on now because it is responsible for Eclipse, Slack,
+
+134
+00:11:32,140 --> 00:11:37,020
+God, however many more. I mean, there's so many applications that have Electron built into them
+
+135
+00:11:37,020 --> 00:11:44,420
+now. And Electron is the framework that was built to build out of them primarily. Oh boy,
+
+136
+00:11:44,420 --> 00:11:52,380
+what did I just search for? Electron. So we have Electron here. I probably should say
+
+137
+00:11:52,380 --> 00:11:59,400
+engine or something. No. What should I say? Framework? Electron gets a really bad black
+
+138
+00:11:59,400 --> 00:12:04,620
+eye these days because so many people make very simple applications that have an entire Electron
+
+139
+00:12:04,620 --> 00:12:10,500
+framework built into them. Electron, just so you're wondering, is a combination of the Chrome
+
+140
+00:12:10,500 --> 00:12:20,380
+web browser and a web server that by default I think is Node and the stuff to talk between the
+
+141
+00:12:20,380 --> 00:12:24,960
+two. So it's basically like you have a little miniature web server and web browser all built
+
+142
+00:12:24,960 --> 00:12:30,060
+into one. And that way you don't, you know, it's, it's, it's kind of like a web application.
+
+143
+00:12:30,060 --> 00:12:33,960
+So, so you'll get, you're going to hear a lot more about Electron. I actually have done a video
+
+144
+00:12:33,960 --> 00:12:37,920
+on Electron. If you can go search it up on my YouTube. Uh, but it's important you understand
+
+145
+00:12:37,920 --> 00:12:43,180
+that Electron was created to make Atom. And as soon as Electron came up, you know, everyone's
+
+146
+00:12:43,180 --> 00:12:49,020
+like, well, maybe we can do better. So, and it was JavaScript. It was really slow compared to
+
+147
+00:12:49,020 --> 00:12:54,740
+Sublime. It's still slow compared to Sublime, but Atom was really lighter than the IDEs,
+
+148
+00:12:54,740 --> 00:12:58,420
+and it was extensible using JavaScript, which made it really popular with a lot of people
+
+149
+00:12:58,420 --> 00:13:08,420
+really fast. It's still really popular, actually. And then you have Brackets. So Brackets was
+
+150
+00:13:08,420 --> 00:13:16,900
+Adobe's answer to this. They said, hey, we want to make one. And I'm almost positive that it's
+
+151
+00:13:16,900 --> 00:13:20,400
+running off the electron editor but the electron framework but i can't confirm that right now
+
+152
+00:13:20,400 --> 00:13:28,640
+and it basically the same idea it's just adobe style uh different approach you know that adobe
+
+153
+00:13:28,640 --> 00:13:33,100
+i guess wanted to do their own for some reason uh i don't i've never met anybody who uses brackets
+
+154
+00:13:33,100 --> 00:13:37,720
+who's not a big diehard adobe fan fanatic and you know what i'm talking about they are there
+
+155
+00:13:37,720 --> 00:13:44,260
+uh but that exists and so that's one of the other one of those uh and then uh sometime after that
+
+156
+00:13:44,260 --> 00:13:51,140
+microsoft decided to get into the game and they said you know what let's make uh code dot visual
+
+157
+00:13:51,140 --> 00:14:00,640
+studio code vs code uh so that's code dot mike let's see code dot visual studio i think it is
+
+158
+00:14:00,640 --> 00:14:06,740
+yeah code dot visual studio.com now this you know they could they had an opportunity to really clean
+
+159
+00:14:06,740 --> 00:14:13,600
+things up but they didn't and they named it visual studio code instead of visual studio and this has
+
+160
+00:14:13,600 --> 00:14:17,720
+created crazy confusion for beginners. I don't know how many times somebody's downloaded Visual
+
+161
+00:14:17,720 --> 00:14:22,020
+Studio instead of Visual Studio Code because the icons are similar. They wanted to just carry on
+
+162
+00:14:22,020 --> 00:14:26,980
+their branding and maybe, you know, make people think that Visual Studio is actually not the
+
+163
+00:14:26,980 --> 00:14:32,100
+horrible bloated piece of crap that it is. And so they, you know, they added code on the front
+
+164
+00:14:32,100 --> 00:14:36,680
+of it. And it's really tough, but just make sure you go to code.visualstudio. This is the number
+
+165
+00:14:36,680 --> 00:14:42,120
+one editor on the planet right now, hands down by every measure. This is where most code is being
+
+166
+00:14:42,120 --> 00:14:47,320
+written in uh microsoft does know developers and they they're pretty good at making editors and so
+
+167
+00:14:47,320 --> 00:14:51,800
+they released they they did a lot of things that weren't very microsofty at the time in fact you
+
+168
+00:14:51,800 --> 00:14:56,920
+could argue that this was the beginning of the new microsoft uh under sanjay that you know really
+
+169
+00:14:56,920 --> 00:15:04,920
+really embraces open source and as far as we know and they uh released this uh to the world and said
+
+170
+00:15:04,920 --> 00:15:09,960
+here's our version and we're using electron and ours is faster than atom and we still use some
+
+171
+00:15:09,960 --> 00:15:14,060
+techniques that are the same. They have their own plugin architecture, which is very, very rich
+
+172
+00:15:14,060 --> 00:15:21,040
+right now. And people go crazy over this thing. There's people who love date completion. I despise
+
+173
+00:15:21,040 --> 00:15:26,320
+that. And there's, you know, it's just really popular with a lot of people. This is the editor
+
+174
+00:15:26,320 --> 00:15:30,660
+that I usually have beginners use. So if you're just coming to the booths for the first time
+
+175
+00:15:30,660 --> 00:15:35,660
+and you've never done any editing and you don't particularly want to, you know, rack your brain
+
+176
+00:15:35,660 --> 00:15:39,780
+learning a more difficult editor that I'm going to talk about in a second, this is the editor that
+
+177
+00:15:39,780 --> 00:15:45,040
+recommend you pull out. Either this one or Atom. Chances are, though, that VS Code is going to be
+
+178
+00:15:45,040 --> 00:15:50,100
+more fun for you out of the gate. One of the things that VS Code does very, very well is it
+
+179
+00:15:50,100 --> 00:16:00,940
+integrates with other services that Microsoft now owns. Microsoft bought GitHub, and that meant that
+
+180
+00:16:00,940 --> 00:16:04,760
+they also bought the Atom editor. It's open source, but, you know, and they bought Control
+
+181
+00:16:04,760 --> 00:16:10,420
+all VS Code and they got all the 10 million developers or so that were, you know, committing
+
+182
+00:16:10,420 --> 00:16:15,640
+to GitHub all the time. And that's $7.8 billion they paid, I believe. And that was a very
+
+183
+00:16:15,640 --> 00:16:21,120
+controversial decision. And that was after GitLab came out, but I'm going down kind of a rabbit
+
+184
+00:16:21,120 --> 00:16:26,420
+hole there. But just understand that this is still under Microsoft's control. The future looks pretty
+
+185
+00:16:26,420 --> 00:16:30,600
+bright for Visual Studio Code because Microsoft does control it, other than the fact that they're
+
+186
+00:16:30,600 --> 00:16:35,080
+probably going to bloat it out like they do everything else it it it is integrated very
+
+187
+00:16:35,080 --> 00:16:39,740
+tightly with with github which is the world's leading uh source repository even though it's
+
+188
+00:16:39,740 --> 00:16:46,720
+not my favorite and that's a separate conversation i use gitlab for everything and um so that's i'm
+
+189
+00:16:46,720 --> 00:16:51,740
+going to kind of conclude on that except but one other thing uh visual studio code has microsoft
+
+190
+00:16:51,740 --> 00:16:55,800
+telemetry that's embedded in it that you have to actively go in and find and turn off and nobody
+
+191
+00:16:55,800 --> 00:17:05,640
+does by default so i can't recommend uh enough that you at least give vs codium a try uh vs codium
+
+192
+00:17:05,640 --> 00:17:13,800
+and um you can go find it it's actually uh if you're using pop os like me you can just search
+
+193
+00:17:13,800 --> 00:17:19,400
+for it and it'll it'll you know it this is what it looks like it's exactly the same uh we're not
+
+194
+00:17:19,400 --> 00:17:26,200
+going to run it right now but so so that's what we're looking at and uh you can download uh vs
+
+195
+00:17:26,200 --> 00:17:32,040
+codium all vs codium is it's exactly the same project thank god for open source right it is vs
+
+196
+00:17:32,040 --> 00:17:37,560
+code in every way it's just had all of the telemetry the tracking and privacy violation and
+
+197
+00:17:37,560 --> 00:17:44,120
+stuff that it is activated by default in microsoft's tool there are some things that don't work in it
+
+198
+00:17:44,120 --> 00:17:50,900
+I've heard. Uh, but for the most part, I think you're going to be fine, uh, to use this. I have
+
+199
+00:17:50,900 --> 00:17:55,600
+not, well, other than the other day, I haven't given a lot of work, but I have used VS Code for
+
+200
+00:17:55,600 --> 00:17:59,240
+more than a year and a half. At one point I was a total convert to VS Code and I actually gave up
+
+201
+00:17:59,240 --> 00:18:04,100
+my favorite editor of all time, Vim for VS Code for a good year and a half. And I did a video on
+
+202
+00:18:04,100 --> 00:18:10,860
+that. Uh, ultimately though, I concluded that even a lightweight text editor for me, uh, is,
+
+203
+00:18:10,860 --> 00:18:17,720
+just too heavy and too slow. And people take great exception with that. But I am not a graphic
+
+204
+00:18:17,720 --> 00:18:24,260
+editor guy. I never have been because the terminal is always going to be faster. I could argue all
+
+205
+00:18:24,260 --> 00:18:29,540
+day that the terminal on every level is faster than any graphic application, period, just from
+
+206
+00:18:29,540 --> 00:18:34,880
+the trips that you have to make over to the mouse all the time. However, to use a terminal editor
+
+207
+00:18:34,880 --> 00:18:40,440
+today is a craft. You have to practice it just like the piano or something. You can't just
+
+208
+00:18:40,440 --> 00:18:45,360
+jump in and use it. It's pretty hard. So let's shift our gears now to the terminal editors. And I
+
+209
+00:18:45,360 --> 00:18:48,440
+want to talk about those and a little bit of the history of the terminal editors.
+
+210
+00:18:48,440 --> 00:18:55,200
+The terminal editors are my favorite. And after that year at VS Code, it was my own people,
+
+211
+00:18:55,200 --> 00:19:00,040
+then my own community reminded me that it was still faster to start up files and everything
+
+212
+00:19:00,040 --> 00:19:07,060
+with VI. And it is. It's just better. So based on that, we're going to go back and I'm going to
+
+213
+00:19:07,060 --> 00:19:11,240
+pull up the chat. I'm sure we're going to have all kinds of people in the chat talking right now. But
+
+214
+00:19:11,240 --> 00:19:19,240
+before we do that, I just want to tell you about them. I think I can probably go pull up. So I have
+
+215
+00:19:19,240 --> 00:19:22,560
+to give you a quick history on the editors here. So just let me go back to the title screen for a
+
+216
+00:19:22,560 --> 00:19:29,140
+sec. All right. So when it comes to terminal editors, you have to go back into the history
+
+217
+00:19:29,140 --> 00:19:33,780
+of terminal editor and know what a terminal is. So first of all, a terminal is the thing
+
+218
+00:19:33,780 --> 00:19:41,180
+uh that you get when you fire up i'm firing up one right now so you guys can see
+
+219
+00:19:41,180 --> 00:19:51,100
+uh so this is a terminal editor and i'm gonna show you this actually give me a second i'm
+
+220
+00:19:51,100 --> 00:19:59,120
+gonna make it a big screen i'm gonna change this one to be uh so that it hides stuff
+
+221
+00:19:59,120 --> 00:20:05,960
+and i'm going to go into preferences and the thing about terminals is that you can set their
+
+222
+00:20:05,960 --> 00:20:09,580
+colors and everything and i just i just want to set that to something that's very readable for
+
+223
+00:20:09,580 --> 00:20:15,880
+right now instead of the transparency just so you can read it i mean i love transparency don't get
+
+224
+00:20:15,880 --> 00:20:21,720
+me wrong but it's still hard to read sometimes all right so so we'll do that and then we'll bring
+
+225
+00:20:21,720 --> 00:20:30,220
+this guy, make this thing full screen. All right. So actually, yeah, let's do that. So if I bring
+
+226
+00:20:30,220 --> 00:20:36,340
+you back, if I bring us back to, um, to here, you see, you just get a plain terminal. There's
+
+227
+00:20:36,340 --> 00:20:40,640
+nothing going on. It's just a terminal and terminals can be really scary. If you don't know
+
+228
+00:20:40,640 --> 00:20:44,560
+about them, you haven't used them before, but they're very powerful. And we're going to talk
+
+229
+00:20:44,560 --> 00:20:47,880
+about terminals at another time. We're going to talk, not going to talk about terminals right now,
+
+230
+00:20:47,880 --> 00:20:50,720
+But I did want to introduce you to different kinds of terminals.
+
+231
+00:20:50,720 --> 00:20:52,660
+So the first terminal is ED.
+
+232
+00:20:52,660 --> 00:20:56,680
+And it's actually, you could argue that it was the first terminal ever made.
+
+233
+00:20:56,680 --> 00:20:59,900
+X, I think, predates it.
+
+234
+00:20:59,900 --> 00:21:02,340
+And ED is a line editor.
+
+235
+00:21:02,340 --> 00:21:04,320
+And I mean ED like this, ED.
+
+236
+00:21:04,320 --> 00:21:13,380
+And it lets you, like, you can set in commands, and those commands will adjust each line of a file that's coming in.
+
+237
+00:21:13,380 --> 00:21:17,460
+And I don't want to spend time with any of the editors showing you because I know it'll take too much time.
+
+238
+00:21:17,880 --> 00:21:27,220
+But the second editor after Ed was an editor called VI, and VI stood for visual mode of X or Ed.
+
+239
+00:21:27,220 --> 00:21:36,860
+So the other one just allowed you to change one line at a time, and VI let you have a whole screen to just let you see what that looks like.
+
+240
+00:21:36,860 --> 00:21:45,340
+so uh i mean where are we right now we could probably do temp sum.md and you see you get you
+
+241
+00:21:45,340 --> 00:21:49,020
+get this screen this is actually vim and we're talking about that but you get this screen and
+
+242
+00:21:49,020 --> 00:21:54,620
+you can type stuff in here and save it and and such right and so that was visual mobile you see
+
+243
+00:21:54,620 --> 00:21:59,180
+how it took out the whole screen um so vi and actually there's another i don't think i have it
+
+244
+00:21:59,180 --> 00:22:09,740
+install but uh let me do this really quick install nvi and you got to do my password there
+
+245
+00:22:09,740 --> 00:22:16,700
+and there we go we'll install this really fast aren't packages great package systems
+
+246
+00:22:16,700 --> 00:22:25,660
+all right so so now i can do the same thing i can do nvi and this is this is nvi is is the
+
+247
+00:22:25,660 --> 00:22:30,940
+original vi there is no you can't get the original vi usually these days it's really hard to find
+
+248
+00:22:30,940 --> 00:22:36,060
+unless you're using a really old computer most computers come with a command called vi which is
+
+249
+00:22:36,060 --> 00:22:44,460
+aliased to a modern version of it called vim uh vi improved um but the original vi is is is
+
+250
+00:22:44,460 --> 00:22:49,500
+represented in a program called nvi not to be confused with neo vim uh and we'll talk about
+
+251
+00:22:49,500 --> 00:22:56,320
+a Vim and new Vim in a second. So NVI is a bug for bug compatible version of the original VI
+
+252
+00:22:56,320 --> 00:23:03,700
+that came on Unix systems from the dawn of time. And it continues to be the default editor right
+
+253
+00:23:03,700 --> 00:23:08,820
+here on BSD Unix, which is a different, you know, kind of operating system we're not talking about
+
+254
+00:23:08,820 --> 00:23:14,700
+today. But all this terminal stuff originated with Unix, actually Minix, and we can go back,
+
+255
+00:23:14,700 --> 00:23:19,180
+but for all intents and purposes, Unix was the very first time, you know, in college campuses,
+
+256
+00:23:19,180 --> 00:23:23,840
+this was sort of used and then linux came about this isn't a terminal history class right now but
+
+257
+00:23:23,840 --> 00:23:29,620
+we'll talk about that later so so this the question comes up well so what should i use should i use vi
+
+258
+00:23:29,620 --> 00:23:35,780
+and um you know or should i use vim so the next generation of editors that came out after this
+
+259
+00:23:35,780 --> 00:23:44,560
+was a thing called vim and vim uh is just improved vi and and and then into an attempt to improve
+
+260
+00:23:44,560 --> 00:23:50,080
+upon that, yet another version of Vim came out called NeoVim and rumor has it there's another
+
+261
+00:23:50,080 --> 00:23:54,720
+one called SpaceVim now, which I am not interested at all. I'm not interested at all in NeoVim and I
+
+262
+00:23:54,720 --> 00:23:59,380
+actually strongly discourage you from using it for reasons that I can describe, I can send you
+
+263
+00:23:59,380 --> 00:24:05,400
+to my blog post about why you might not want to use it. Vim, however, is my favorite and because
+
+264
+00:24:05,400 --> 00:24:11,580
+Vim gives you all the power of customization of your command line terminal and why would you use
+
+265
+00:24:11,580 --> 00:24:17,740
+terminal on the command line. The single biggest answer to that is, in the case of VI or Vim,
+
+266
+00:24:17,740 --> 00:24:24,700
+is because you can fully integrate your computer's terminal power into your editor.
+
+267
+00:24:24,700 --> 00:24:33,180
+And while you can pull up a terminal in VS Code, that is not necessarily the case, right? It's a
+
+268
+00:24:33,180 --> 00:24:40,540
+lot harder to do. You can do it, but it's not as obvious. So, you know, if you learn VI and you
+
+269
+00:24:40,540 --> 00:24:45,660
+don't learn or vim and you don't learn how to integrate the shell commands and be able to write
+
+270
+00:24:45,660 --> 00:24:49,980
+really quick little shell scripts in order to do things or you don't learn how to use macros which
+
+271
+00:24:49,980 --> 00:24:55,180
+i took a long time to do because i was a sort of a vi purist for a very long time uh you know you
+
+272
+00:24:55,180 --> 00:24:59,340
+haven't really learned them and you're not going to really understand a lot of its advantages you'll
+
+273
+00:24:59,340 --> 00:25:04,060
+just be frustrated because you can't exit you can't escape which is you know a big joke out there um
+
+274
+00:25:04,060 --> 00:25:09,900
+so but if you do allow yourself to do those things you can you can you you can make the most powerful
+
+275
+00:25:10,540 --> 00:25:17,900
+editor you could imagine. In fact, when combined with a really amazing shell like Bash and a
+
+276
+00:25:17,900 --> 00:25:24,760
+terminal multiplexer, which allows you to split your screen up into pieces like Tmux, you have
+
+277
+00:25:24,760 --> 00:25:30,700
+what I believe is a far more powerful individual development environment without the bloat. It's
+
+278
+00:25:30,700 --> 00:25:37,360
+the most efficient way to do editing of all time. Not only that, but it works everywhere. And so
+
+279
+00:25:37,360 --> 00:25:44,880
+before we go to the other terminal options, I just want to say that. VRVim is installed on every
+
+280
+00:25:44,880 --> 00:25:53,000
+Unix and Linux system for the last 50 years. And so if you are going to be in a situation where you
+
+281
+00:25:53,000 --> 00:25:56,860
+just need to attach to a cloud machine with headless, that means it doesn't have a graphic
+
+282
+00:25:56,860 --> 00:26:02,160
+user interface, and you want to be able to apply what you're going to do there, you just want to
+
+283
+00:26:02,160 --> 00:26:08,900
+learn Vim or VI. And you just do because that way you can be effective anywhere. If you're going to
+
+284
+00:26:08,900 --> 00:26:12,240
+be a hacker, you really need to learn VI. If you're going to be a hacker, you need to learn
+
+285
+00:26:12,240 --> 00:26:16,960
+Ed also because a lot of times when you break into a system, you don't even have that big fancy
+
+286
+00:26:16,960 --> 00:26:23,580
+screen. All you have is one line at a time. And therefore, Ed comes in really handy because Ed
+
+287
+00:26:23,580 --> 00:26:29,100
+allows you to edit files. There's other ways to edit files, but that's a really strong case for
+
+288
+00:26:29,100 --> 00:26:33,080
+to learn ed. If you're just like wanting to be a web developer, or you're wanting to just write,
+
+289
+00:26:33,080 --> 00:26:39,300
+you know, some go code for some reason, or, you know, or for whatever, you know, edit pod files
+
+290
+00:26:39,300 --> 00:26:44,780
+for Kubernetes or something that, that is, you know, not necessarily a reason to learn ed, but
+
+291
+00:26:44,780 --> 00:26:50,960
+VI doesn't hurt because it works everywhere. Uh, but that brings us to the next option. Uh, but
+
+292
+00:26:50,960 --> 00:26:57,400
+speaking of defaults, uh, some time ago, the Linux foundation and all the Linux people decided to get
+
+293
+00:26:57,400 --> 00:27:03,580
+rid of vi as the default they didn't take vi off but they they stopped making vi the default editor
+
+294
+00:27:03,580 --> 00:27:10,120
+and they started using something called nano which i actually despise but i understand why people need
+
+295
+00:27:10,120 --> 00:27:17,180
+to use it uh to get going the reason i despise this editor and you see me using my my my my just
+
+296
+00:27:17,180 --> 00:27:22,700
+you know like writing and then pushing backspace and stuff like that uh this this nano is by the
+
+297
+00:27:22,700 --> 00:27:29,380
+is a newer version of Pico, which has been around for a while. And these got really popular because
+
+298
+00:27:29,380 --> 00:27:35,000
+they were used for mail processing back in the day when you would use a terminal for mail. So
+
+299
+00:27:35,000 --> 00:27:40,680
+people remember them. And it is definitely more intuitive to a beginner, but you really have to
+
+300
+00:27:40,680 --> 00:27:45,340
+span the arrow keys. You can't navigate around. You can't really integrate your shell. You sort
+
+301
+00:27:45,340 --> 00:27:52,400
+of can. And the most annoying thing of all here is that it encourages you to use control X to exit
+
+302
+00:27:52,400 --> 00:27:57,000
+it. And, and the, just the, the, the, see all these things down here that begin with a carrot,
+
+303
+00:27:57,000 --> 00:28:03,960
+uh, those are all, you know, control things. And, and I just, I just really don't like the use of
+
+304
+00:28:03,960 --> 00:28:08,760
+control characters, but now I've been overruled. Everybody, everybody on the planet thinks nano
+
+305
+00:28:08,760 --> 00:28:14,600
+should be the default editor on Linux now. And now, now it is, uh, to be fair, sometimes you
+
+306
+00:28:14,600 --> 00:28:19,360
+would do something that was really important. Like you'd be editing, uh, you know, a scheduler
+
+307
+00:28:19,360 --> 00:28:24,080
+file and cron job and you would go to edit it and it would throw into vi and if you didn't know vi
+
+308
+00:28:24,080 --> 00:28:27,760
+you were in trouble because now you couldn't exit because you didn't know how to exit there's no
+
+309
+00:28:27,760 --> 00:28:33,440
+help there's no menu you couldn't get out of it and that's like a long time you know joke in that
+
+310
+00:28:33,440 --> 00:28:41,040
+in that world in the world of of uh vi so so that's why nano is there um i can't in good
+
+311
+00:28:41,040 --> 00:28:46,000
+conscience recommend nano if you're going to use the terminal uh because the whole reason for using
+
+312
+00:28:46,000 --> 00:28:51,360
+the terminal is to make it take advantage of the terminal and its integration with the shell uh and
+
+313
+00:28:51,360 --> 00:28:57,680
+so that brings us to yet another option which is very popular with with academics and and and hard
+
+314
+00:28:57,680 --> 00:29:05,120
+hardcore coders and linux torvalds who made linux and uh many many other really you know uh
+
+315
+00:29:05,120 --> 00:29:11,520
+substantial developers and that's emacs and and i actually do not like emacs i i i played around
+
+316
+00:29:11,520 --> 00:29:15,940
+Ralph that was Emacs curious for a while. The reason I'm going to, before I get into Emacs,
+
+317
+00:29:15,940 --> 00:29:20,080
+I don't even think I could operate it. I don't even know if it's on here. Let me check and see.
+
+318
+00:29:20,080 --> 00:29:26,840
+Nope. It's not even on here. I have to install. I'm not going to install. I'm not going to waste
+
+319
+00:29:26,840 --> 00:29:32,300
+your time. I would be totally lost using it. Some people swear by it. People joke and say,
+
+320
+00:29:32,300 --> 00:29:38,120
+oh, Emacs isn't an editor. It's an operating system. And the reason for that is because Emacs
+
+321
+00:29:38,120 --> 00:29:44,840
+was developed primarily by a guy named Amritur Stallman who wrote most of the C code for the
+
+322
+00:29:44,840 --> 00:29:51,600
+utilities that use along with Linux, the GNU core utilities. He's the guy who says you should call
+
+323
+00:29:51,600 --> 00:29:59,180
+everything GNU Linux instead of Linux because he believes his contribution outweighed the Linux
+
+324
+00:29:59,180 --> 00:30:02,860
+kernel itself as well as everybody else's contribution to the whole Linux system,
+
+325
+00:30:03,580 --> 00:30:09,700
+which I totally disagree with, but he, you know, made Emacs and Emacs is still popular.
+
+326
+00:30:09,700 --> 00:30:12,200
+Most of all, he's using something called micro Linux, apparently.
+
+327
+00:30:12,200 --> 00:30:17,340
+And the attraction from Emacs is that it can be customized.
+
+328
+00:30:17,340 --> 00:30:26,180
+It's basically the heaviest possible terminal application you can run for editing anything.
+
+329
+00:30:26,180 --> 00:30:27,520
+And it's not just editing.
+
+330
+00:30:27,520 --> 00:30:30,200
+You can change your file system.
+
+331
+00:30:30,200 --> 00:30:33,100
+They've got so many plugins to make it do so many different things.
+
+332
+00:30:33,140 --> 00:30:38,460
+they've even got stuff that makes it behave like vi if you want and and for some people they really
+
+333
+00:30:38,460 --> 00:30:43,740
+love that you got to understand that that was a thing when terminals were the only thing in the
+
+334
+00:30:43,740 --> 00:30:49,220
+house emacs was like really powerful i mean it was really powerful back then there was no tmux you
+
+335
+00:30:49,220 --> 00:30:53,280
+couldn't split panes up you had screen which allowed you to have different windows and cut
+
+336
+00:30:53,280 --> 00:30:59,100
+and paste and text back and forth but but a tool like emacs at the time was i could see how it'd be
+
+337
+00:30:59,100 --> 00:31:04,080
+really compelling, particularly because there was no network yet. So, you know, even before networking
+
+338
+00:31:04,080 --> 00:31:11,040
+existed, Emacs existed, right? But nowadays, when we pick a terminal editor, I believe you're picking
+
+339
+00:31:11,040 --> 00:31:16,680
+a terminal editor because you want to be fast, you want to integrate the shell commands, and you want
+
+340
+00:31:16,680 --> 00:31:21,600
+to be able to use your editor anywhere as fast as possible. You don't want to wait up for things
+
+341
+00:31:21,600 --> 00:31:27,600
+to start up. And by the way, that means that you can't take your big fancy Emacs configuration with
+
+342
+00:31:27,600 --> 00:31:33,320
+you, you've got to know how to edit files on remote systems without all that. It doesn't take
+
+343
+00:31:33,320 --> 00:31:37,980
+very much to copy over that to a system, but you might not even have permissions to do that in
+
+344
+00:31:37,980 --> 00:31:43,140
+certain enterprise environments. You have to have a change ticket to do that. And so that's my take
+
+345
+00:31:43,140 --> 00:31:49,900
+on it. Becoming proficient with VI first and then Vim, allowing yourself to use the extra Vim-isms,
+
+346
+00:31:49,900 --> 00:31:57,100
+which i finally gave in on um allows you to be you know have the the efficiencies of of emacs uh
+
+347
+00:31:57,100 --> 00:32:05,420
+locally but and you know and build an and basically an ide by combining bash you know vim and and um
+
+348
+00:32:05,420 --> 00:32:13,900
+you know tmux but it also allows you to be to use the same uh fingers and operations uh you know
+
+349
+00:32:13,900 --> 00:32:18,700
+think muscle memory on any system anywhere and emacs doesn't allow that you'd have to install
+
+350
+00:32:18,700 --> 00:32:23,100
+it as you just saw on all those systems to be able to use it. So I believe that's a big strike
+
+351
+00:32:23,100 --> 00:32:28,260
+against Emacs for anyone who wants to use more than one computer. If you're going to spend one,
+
+352
+00:32:28,260 --> 00:32:31,300
+you're just doing, you're an astrophysicist, you're going to just work on one computer the
+
+353
+00:32:31,300 --> 00:32:34,440
+whole time, and you want to be able to write your own plugins and everything and all this stuff,
+
+354
+00:32:34,440 --> 00:32:42,040
+and then Emacs might be your option there. And by the way, another reason to use VI is because
+
+355
+00:32:42,040 --> 00:32:48,620
+the bindings for VI are built into everything. So the use of HJKNL for navigating through the
+
+356
+00:32:48,620 --> 00:32:56,940
+history is the thing, right? And by default, the terminal in Linux is set to back to Emacs mode.
+
+357
+00:32:56,940 --> 00:33:02,180
+So it's as if you're interacting with an Emacs session. But if you do set dash OVI, you can use
+
+358
+00:33:02,180 --> 00:33:06,840
+that. You can use VI mode. There is no nano mode or anything like that. And you'll come to really
+
+359
+00:33:06,840 --> 00:33:11,500
+appreciate that because your fingers will memorize things from the terminal that carry over into your
+
+360
+00:33:11,500 --> 00:33:18,160
+editor. And that then goes into like terminal browsing. Like when I browse, you know, when I
+
+361
+00:33:18,160 --> 00:33:22,920
+browse the website, I'm using one hand and I'm using the same VI navigation keys because those
+
+362
+00:33:22,920 --> 00:33:32,260
+are, once again, built in. And it's very common to encounter terminal software that has Vim
+
+363
+00:33:32,260 --> 00:33:39,000
+bindings. You can even do a thing called Vimium, which can work in Chrome as a plugin and allow
+
+364
+00:33:39,000 --> 00:33:43,440
+you to navigate your graphics browser without touching your mouse at all. You can just stay
+
+365
+00:33:43,440 --> 00:33:48,000
+there and do VI sorts of things. I'm sure similar things exist for the Emacs kind of people,
+
+366
+00:33:48,160 --> 00:33:53,920
+but as I've said from the beginning, you know, there's different stages here, and if you're just
+
+367
+00:33:53,920 --> 00:33:57,260
+starting out, and you don't know what to use, and you don't want to use text edit anymore,
+
+368
+00:33:57,260 --> 00:34:01,100
+you know, the first pick, I would say, is BVS code. It's very intuitive. It uses the mouse.
+
+369
+00:34:01,100 --> 00:34:06,420
+It's what you see is what you get, but if you want to, you know, move into the terminal,
+
+370
+00:34:06,420 --> 00:34:10,260
+you're eventually going to have to move into the terminal. There's just not very much,
+
+371
+00:34:10,260 --> 00:34:14,640
+not even in the web development front-end world, there's not very much that doesn't force you at
+
+372
+00:34:14,640 --> 00:34:21,040
+some point to go onto a terminal to do something. And I'm not going to go into all those reasons you
+
+373
+00:34:21,040 --> 00:34:26,160
+would have to use a terminal. But these days, using a terminal is sort of mandatory skill for
+
+374
+00:34:26,160 --> 00:34:31,980
+a technologist, and particularly in the cloud environment, because it's just ubiquitous. It's
+
+375
+00:34:31,980 --> 00:34:37,880
+just everywhere. It gives you so much power. And so if that is true, you know, and you have to use
+
+376
+00:34:37,880 --> 00:34:43,620
+it, you might as well, I think, you might as well learn the best editor for the terminal on any
+
+377
+00:34:43,620 --> 00:34:48,840
+terminals so that you can be productive no matter what. And if you want to take it up a notch and
+
+378
+00:34:48,840 --> 00:34:55,720
+use Emacs, some people use Emacs and VI. There's a couple of really great BSD people in here who
+
+379
+00:34:55,720 --> 00:35:01,060
+use, they'll use Emacs and they'll also use VI depending on what system they're on. And that's
+
+380
+00:35:01,060 --> 00:35:04,500
+only two terminal editors to learn. That's not too bad. There's no way you're going to be able
+
+381
+00:35:04,500 --> 00:35:10,900
+to do a VS Code on that. By the way, just say no to all of the remote editing crap that's coming
+
+382
+00:35:10,900 --> 00:35:15,940
+out in vscode and all these graphic editors that are claiming to be able to integrate remote file
+
+383
+00:35:15,940 --> 00:35:21,380
+editing what they're doing is under the hood they're copying down a file copy allowing you
+
+384
+00:35:21,380 --> 00:35:27,060
+to edit it and then they're synchronizing up that copy to the server there are so many things that
+
+385
+00:35:27,060 --> 00:35:34,020
+can go wrong with that i just can't even begin to comprehend all the possible things that could
+
+386
+00:35:34,020 --> 00:35:39,140
+go wrong with that and if you are in charge of editing files on a remote system first of all
+
+387
+00:35:39,140 --> 00:35:45,420
+why are you doing that? You should be staging it. If you are somehow doing that, one of the
+
+388
+00:35:45,420 --> 00:35:49,980
+legitimate reasons to be doing that would be responding to an emergency, as I did many times
+
+389
+00:35:49,980 --> 00:35:54,580
+working as a system administrator. And when you have to remotely connect to a system and edit
+
+390
+00:35:54,580 --> 00:36:01,080
+files there, the last thing you want in the way is a visual editor that's run by Microsoft. I mean,
+
+391
+00:36:01,080 --> 00:36:07,540
+I can't even begin to imagine the terror of trying to be a system administrator and do that.
+
+392
+00:36:07,540 --> 00:36:21,040
+So, you know, just if that's where you're headed in cybersecurity and system engineering and even, you know, full stack development as opposed to just run in engineering, then I would eventually move off of VS Code.
+
+393
+00:36:21,040 --> 00:36:25,320
+You can still use it, you know, if you want to do, you know, big web projects is really good for that.
+
+394
+00:36:25,320 --> 00:36:31,880
+But if you're going to start, you know, getting serious about development, C development is pretty much all on the command line.
+
+395
+00:36:31,880 --> 00:36:32,700
+That's kind of the culture.
+
+396
+00:36:32,700 --> 00:36:34,300
+You can do it in VS Code.
+
+397
+00:36:34,300 --> 00:36:36,440
+But, you know, you're using make files and all this stuff.
+
+398
+00:36:36,580 --> 00:36:43,240
+you're going to need to learn the terminal. So I would say probably 70 to 80% of all the careers
+
+399
+00:36:43,240 --> 00:36:50,500
+in technology involve the terminal. And of those careers, probably 50% of those careers involve
+
+400
+00:36:50,500 --> 00:36:55,720
+using a terminal on multiple computers without having an editor installed on them that you
+
+401
+00:36:55,720 --> 00:37:03,340
+install. And therefore, my justification is learn VI and then learn Vim. And if you want to do that,
+
+402
+00:37:03,460 --> 00:37:05,680
+I will do videos on how to do that, how to learn VI.
+
+403
+00:37:05,680 --> 00:37:07,560
+A little bit of a spoiler here, though.
+
+404
+00:37:07,560 --> 00:37:09,460
+If you want to just jump right in with VI,
+
+405
+00:37:09,460 --> 00:37:14,900
+you can actually go read a little guide I made called VI Survive.
+
+406
+00:37:14,900 --> 00:37:18,300
+So you can go rwx.gg slash visurvive.
+
+407
+00:37:18,300 --> 00:37:22,000
+And this is just the minimum you need to know to get around a VI.
+
+408
+00:37:22,000 --> 00:37:25,800
+And this does, or Vim, and this does make use of the arrow keys
+
+409
+00:37:25,800 --> 00:37:28,740
+because if you're using Nano and you want to get started with VI
+
+410
+00:37:28,740 --> 00:37:31,740
+and not start with Nano, this is the way to do it.
+
+411
+00:37:31,740 --> 00:37:33,000
+This is the way to do it.
+
+412
+00:37:33,360 --> 00:37:41,840
+rwx.gg/visurvive, and that'll talk you through how to just use VI as if it were nano,
+
+413
+00:37:41,840 --> 00:37:47,200
+and then you can slowly add on more skills. That's how VI learning works. I'll do different
+
+414
+00:37:47,200 --> 00:37:53,040
+videos on VI specifically as part of the Terminal Mastery series, but I just wanted to do this one
+
+415
+00:37:53,040 --> 00:37:57,360
+on editing. All right, so that concludes this video. I'm going to turn and take some comments.
+
+416
+00:37:58,800 --> 00:38:03,440
+I'm sure the forums are full of the comments are full of people raging about different things that
+
+417
+00:38:03,440 --> 00:38:10,240
+I've said here and as I've said all along be your own person be a critical thinker do your own
+
+418
+00:38:10,240 --> 00:38:15,040
+analysis for your own needs and make your own decision don't take my word for it don't take
+
+419
+00:38:15,040 --> 00:38:22,560
+their word for it don't let any pedantic argumentative jerk decide for you what's best
+
+420
+00:38:22,560 --> 00:38:27,440
+for you and that includes me because I can be that guy so you make your own decision but taking
+
+421
+00:38:27,440 --> 00:38:31,720
+a bunch of information, make an informed opinions and be ready to change your opinion when you have
+
+422
+00:38:31,720 --> 00:38:36,700
+new opinions, when you have new information. But don't, don't let anyone shame you because you're
+
+423
+00:38:36,700 --> 00:38:41,800
+using the wrong editor. And by the way, if I ever do that, I'm always joking, right? I do. I have
+
+424
+00:38:41,800 --> 00:38:46,620
+fun. We all have fun, but, but, and that's, that's fine. That's the part of natural, natural, healthy
+
+425
+00:38:46,620 --> 00:38:52,560
+debate. But, but, you know, just take that with a grain of salt when we do that. I'm going to turn
+
+426
+00:38:52,560 --> 00:38:59,240
+to the chat now at potentially what will be my peril. So I'm going to put that on here.
+
+427
+00:38:59,240 --> 00:39:05,620
+So here we go. Pico came with Pine. Oh yeah, Pico was Pine. Pine was the mail editor.
+
+428
+00:39:05,620 --> 00:39:08,520
+No Nano. Yeah, I made a thing about Nano.
+
+429
+00:39:08,520 --> 00:39:18,780
+Emacs always makes me picture Emacs. Mindy, the problem with Emacs is the same as Eclipse. People
+
+430
+00:39:18,780 --> 00:39:24,860
+already making emacs-based applications are they really didn't know that um when i browse the
+
+431
+00:39:24,860 --> 00:39:32,140
+website i'm using one hand uh yeah i know that sounds pretty funny doesn't it uh pg just quoting
+
+432
+00:39:32,140 --> 00:39:38,540
+i walk into those things all the time obviously i didn't mean it i'm browsing a text-based website so
+
+433
+00:39:40,540 --> 00:39:47,180
+yeah text uh uh oh you're vimium you're thinking you're talking about vimium okay
+
+434
+00:39:47,180 --> 00:39:54,540
+uh why no neovim uh neovim is a disaster that never needed to be made uh and and has been
+
+435
+00:39:54,540 --> 00:40:00,620
+completely superseded by all of the additions that have been made um and i'm gonna just if you
+
+436
+00:40:00,620 --> 00:40:08,380
+want to get my my full story on them uh let me just on on neovim uh i can give that to you here
+
+437
+00:40:09,100 --> 00:40:16,700
+So if you go to Notepad or Noob, GVim, I'm not a fan of GraphicsVim.
+
+438
+00:40:16,700 --> 00:40:23,980
+Somebody informed me the other day that you can interact with the shell using GraphicsGVim.
+
+439
+00:40:23,980 --> 00:40:27,940
+But to me, that defeats the whole entire purpose of using Vim at all.
+
+440
+00:40:27,940 --> 00:40:31,040
+If you're using Vim, you want to integrate the shell.
+
+441
+00:40:31,040 --> 00:40:36,520
+And if you're using Vim on Windows with no bash shell, I think it's a waste.
+
+442
+00:40:37,140 --> 00:40:39,620
+So that's not the way God intended it to be used.
+
+443
+00:40:39,620 --> 00:40:40,300
+Let's put it that way.
+
+444
+00:40:40,300 --> 00:40:43,440
+Many have keyboard shortcuts, yes.
+
+445
+00:40:43,440 --> 00:40:46,300
+Have Vim shortcuts, yes.
+
+446
+00:40:46,300 --> 00:40:47,780
+I like using a terminal,
+
+447
+00:40:47,780 --> 00:40:49,200
+but never really use terminal editors
+
+448
+00:40:49,200 --> 00:40:50,840
+for anything other than reading manual pages.
+
+449
+00:40:50,840 --> 00:40:53,140
+Well, that's not an editor in the first place.
+
+450
+00:40:53,140 --> 00:40:56,580
+You're not using an editor to read a man page.
+
+451
+00:40:56,580 --> 00:40:59,880
+You're using a pager, like less or more.
+
+452
+00:40:59,880 --> 00:41:02,460
+I think remote editing is sometimes used
+
+453
+00:41:02,460 --> 00:41:04,060
+for working on a machine that is much more powerful
+
+454
+00:41:04,060 --> 00:41:05,940
+for huge code spaces with specialized hardware.
+
+455
+00:41:06,620 --> 00:41:07,800
+I could see that, right?
+
+456
+00:41:07,800 --> 00:41:09,680
+That might be fine.
+
+457
+00:41:09,680 --> 00:41:11,320
+That might be a use case for that.
+
+458
+00:41:11,320 --> 00:41:13,060
+Otherwise, I'm not a fan of that.
+
+459
+00:41:13,060 --> 00:41:14,960
+Pretty calm here.
+
+460
+00:41:14,960 --> 00:41:15,820
+Yeah.
+
+461
+00:41:15,820 --> 00:41:19,100
+Are there good resources for learning via Vim by the sounds of it?
+
+462
+00:41:19,100 --> 00:41:19,940
+You can't just dive in.
+
+463
+00:41:19,940 --> 00:41:21,520
+There are many.
+
+464
+00:41:21,520 --> 00:41:24,080
+And I listed them on RWX.
+
+465
+00:41:24,080 --> 00:41:27,180
+I'm going to do the whole thing on that.
+
+466
+00:41:27,180 --> 00:41:31,460
+RWX slash, I want to say Tools Editor Vim.
+
+467
+00:41:31,460 --> 00:41:32,900
+I don't remember.
+
+468
+00:41:32,900 --> 00:41:33,860
+Let me go check here.
+
+469
+00:41:36,300 --> 00:41:44,980
+boop, boop, boop, boop, boop. Let me see here. Can't find Vim. There we go. Editors, Vimgo,
+
+470
+00:41:44,980 --> 00:42:01,460
+Vimisms. So there's your link. Well, I'll just do this. Rnbx.ggtools, editors, Vim. I have a number
+
+471
+00:42:01,460 --> 00:42:05,100
+of things you can use there. The VimTutor is probably the best, even though it's out of date.
+
+472
+00:42:06,300 --> 00:42:13,000
+uh, I, I would never use anything but the Vim that, that is managed by the original creator of
+
+473
+00:42:13,000 --> 00:42:17,560
+Vim. One of the complaints against Vim, the reason NeoVim was created is they, the two biggest
+
+474
+00:42:17,560 --> 00:42:22,960
+complaints against it were, it was not, it was not, uh, conducive to community development,
+
+475
+00:42:22,960 --> 00:42:30,880
+which I believe is BS. And number two, that they didn't, uh, have concurrency and that was
+
+476
+00:42:30,880 --> 00:42:35,200
+immediately fixed. So if anything good came out of NeoVim, it was the pressure for,
+
+477
+00:42:35,260 --> 00:42:40,920
+for Brahm to add that, and he did. And I believe something as important as Vim needs to be managed
+
+478
+00:42:40,920 --> 00:42:48,680
+by one person or two, and that's it. I've seen committees destroy applications, and I've actually
+
+479
+00:42:48,680 --> 00:42:53,700
+put my advice about not using NeoVim out there. In fact, I could probably find that for you right
+
+480
+00:42:53,700 --> 00:42:59,280
+now. The biggest one is all the things they just ripped out without even asking anybody.
+
+481
+00:42:59,280 --> 00:43:05,080
+There's like tons of changes that they made. They didn't even ask anybody, but they made it so you
+
+482
+00:43:05,080 --> 00:43:09,580
+can use plugins with node i mean it all of the technical and architectural decisions behind neo
+
+483
+00:43:09,580 --> 00:43:14,580
+them are almost one after the other a testament to horrible technical design and architecture
+
+484
+00:43:14,580 --> 00:43:22,440
+and i just i cannot overstate that i hate it i hate it i just i really hate it it's it's just
+
+485
+00:43:22,440 --> 00:43:28,940
+really bad hi i want you to come see i can't i'm in the middle of a of an actual educational video
+
+486
+00:43:28,940 --> 00:43:37,980
+but i'll be right there i'll be right there um okay so so that's my uh my complaint against
+
+487
+00:43:37,980 --> 00:43:49,580
+neo vim um if you want to know and so all right what else we got here uh new follower here hey
+
+488
+00:43:49,580 --> 00:43:53,580
+how's it going what editor can i use if i have to develop on a remote computer like a linux cloud
+
+489
+00:43:53,580 --> 00:43:59,260
+machine vi the end i just made a case for that use vi or vim that's why you should learn it
+
+490
+00:43:59,260 --> 00:44:04,320
+uh-huh and the way to learn that is use vim tutor uh if you want to you can use uh eventually you
+
+491
+00:44:04,320 --> 00:44:12,080
+can use vim genius online um there's um open i think it's open vim which is another one that
+
+492
+00:44:12,080 --> 00:44:14,520
+kind of gets you started on it there's a number of them they're all listed on my
+
+493
+00:44:14,520 --> 00:44:21,640
+on the vim editors uh url that i posted when it comes to graphical editors i always have no
+
+494
+00:44:21,640 --> 00:44:26,380
+plus plus besides the other more powerful ones it is just the fastest graphical one yeah i agree i
+
+495
+00:44:26,380 --> 00:44:32,360
+mean notepad plus plus is really great uh it i i still think notepad notepad plus plus i didn't
+
+496
+00:44:32,360 --> 00:44:40,260
+mention it all uh notepad plus plus fits between uh notepad and sublime i believe it it's really
+
+497
+00:44:40,260 --> 00:44:45,700
+fast uh but it you know and it is graphical it's very intuitive because you're just using your
+
+498
+00:44:45,700 --> 00:44:50,340
+mouse uh and it's got a little bit of more oomph in it besides just a plain old notepad
+
+499
+00:44:50,340 --> 00:44:56,640
+particularly it understands utf-8 you know that that's a thing um so so that's you know you might
+
+500
+00:44:56,640 --> 00:45:00,640
+want to might want to give that one a try too i know people that still love notepad plus plus
+
+501
+00:45:00,640 --> 00:45:06,860
+and and i use it for a while a long time ago but i'm i'm pretty much a if i have to use a windows
+
+502
+00:45:06,860 --> 00:45:14,500
+machine that would be the thing but these days linux is so prevalent on on windows that i've got
+
+503
+00:45:14,500 --> 00:45:18,560
+you know a linux terminal at my fingertips i don't i don't need to use any any you know windows
+
+504
+00:45:18,560 --> 00:45:27,500
+only kind of editor for any reason. Did I miss the 2020 dumpster? Yeah, it's gone. We'll do that
+
+505
+00:45:27,500 --> 00:45:36,800
+again. I'm glad it was a hit. Which one? Yeah. And so, yeah, thanks for the 2020 dumpster. We'll
+
+506
+00:45:36,800 --> 00:45:41,240
+come and do that again. I am going to wrap up the stream for right now. Thanks for participating in
+
+507
+00:45:41,240 --> 00:45:48,880
+our little dialogue about this. If you have any specific questions that, you know, you want to go
+
+508
+00:45:48,880 --> 00:45:55,100
+into, ask them in the Discord. You can ask me directly if I'm available. But, you know, we have
+
+509
+00:45:55,100 --> 00:46:00,020
+a whole Discord just for this kind of thing, asking questions, getting in there. But I really,
+
+510
+00:46:00,020 --> 00:46:10,520
+really felt like I needed to go break this down because for the rest of Vim, NeoVim and Vim
+
+511
+00:46:10,520 --> 00:46:15,340
+plugin will be a support I felt like how you do when you Envin came out but I'm seeing more and
+
+512
+00:46:15,340 --> 00:46:20,320
+more Envin plugins these days yeah no they they stink if you're first of all okay I'm glad you
+
+513
+00:46:20,320 --> 00:46:30,360
+brought that up if you are searching to use a Vim that allows a lot of plugins if you're picking
+
+514
+00:46:30,360 --> 00:46:35,400
+a Vim editor because of it uses more plugins or because it's prettier you're picking it for the
+
+515
+00:46:35,400 --> 00:46:41,100
+wrong reason. You might as well just use VS Code or a graphic editor at that point. And I strongly
+
+516
+00:46:41,100 --> 00:46:45,780
+believe in that. If you're seeking to use to do plugins instead of integrating shell scripts,
+
+517
+00:46:45,780 --> 00:46:52,100
+you're not doing it right, in my opinion. You're doing it wrong. Look, if you're going to reach for
+
+518
+00:46:52,100 --> 00:46:57,140
+a plugin, at least before you reach a plugin, learn how to use VI properly. If you don't know
+
+519
+00:46:57,140 --> 00:47:00,620
+how to, if you don't know how to use the exclamation point in VI, and if you don't know what I'm
+
+520
+00:47:00,620 --> 00:47:06,440
+talking about. It's just making my point. You don't know how to use VI on Vim. You're not in a
+
+521
+00:47:06,440 --> 00:47:12,460
+position to make a decision about stop using it because it doesn't have plugins. And you need to
+
+522
+00:47:12,460 --> 00:47:18,800
+practice doing the standard way of using Vim integration into the shell before you start
+
+523
+00:47:18,800 --> 00:47:24,160
+punting and looking for every plugin under the sun and picking a tool that will allow you to
+
+524
+00:47:24,160 --> 00:47:30,380
+make a plugin in 50 different languages. Sometimes specificity is a thing. Sometimes you don't want
+
+525
+00:47:30,380 --> 00:47:34,540
+50 options. Sometimes you don't want to have a configuration file in 20 different formats.
+
+526
+00:47:34,540 --> 00:47:39,940
+Sometimes you want limitations on your types. Sometimes you want strict typing. So all of those
+
+527
+00:47:39,940 --> 00:47:45,940
+architectural principles apply to Vim. You don't want too much choice. You want the right choice.
+
+528
+00:47:45,940 --> 00:47:51,300
+And that's why Python won over Perl because it was one best way, right? So my biggest complaint
+
+529
+00:47:51,300 --> 00:47:56,520
+against NeoVim is this idea that we should expand the crap out of it and put whatever we want in
+
+530
+00:47:56,520 --> 00:47:59,660
+and rip out stuff that's been there for years.
+
+531
+00:47:59,660 --> 00:48:01,520
+And it's not just because I'm an old guy.
+
+532
+00:48:01,520 --> 00:48:03,580
+It's because the entire approach is broken.
+
+533
+00:48:03,580 --> 00:48:06,860
+The entire architectural mindset of the NeoVim team
+
+534
+00:48:06,860 --> 00:48:09,400
+is just totally bork.
+
+535
+00:48:09,400 --> 00:48:12,120
+And that's my opinion on that.
+
+536
+00:48:12,120 --> 00:48:13,940
+If you disagree, that's fine.
+
+537
+00:48:13,940 --> 00:48:14,940
+Go use it and have fun.
+
+538
+00:48:14,940 --> 00:48:17,180
+There's lots of really respectable, awesome people
+
+539
+00:48:17,180 --> 00:48:18,960
+who disagree with me very strongly.
+
+540
+00:48:18,960 --> 00:48:20,500
+Primegian comes to mind.
+
+541
+00:48:20,500 --> 00:48:22,140
+Beganbot comes to mind.
+
+542
+00:48:22,140 --> 00:48:24,820
+These are great people.
+
+543
+00:48:24,820 --> 00:48:25,580
+They're great human beings.
+
+544
+00:48:25,580 --> 00:48:25,980
+I love them.
+
+545
+00:48:26,100 --> 00:48:31,060
+really glad that i get to be count myself among the streamers with them but there's no way i will
+
+546
+00:48:31,060 --> 00:48:36,260
+ever be okay with neo vim uh unless i'm presented with new information that that you know contradicts
+
+547
+00:48:36,260 --> 00:48:42,100
+what i've just told you uh what i see them doing is bloating the crap out of them in ways that are
+
+548
+00:48:42,100 --> 00:48:47,940
+unnecessary and defeat the purpose for vim in the first place the reason that you're picking vim in
+
+549
+00:48:47,940 --> 00:48:53,700
+the first place above all is ubiquity you want to use vi everywhere you want to be able to go here
+
+550
+00:48:53,700 --> 00:48:59,360
+and use it. In fact, I feel guilty using some of my Vim-isms, but I'm okay with it. And by that
+
+551
+00:48:59,360 --> 00:49:02,680
+argument, you can almost say, well, fine, I'm going to use all the plugins I can, and I'm going
+
+552
+00:49:02,680 --> 00:49:08,540
+to let myself go crazy as long as I remember the fundamental navigation elements of VI and stuff
+
+553
+00:49:08,540 --> 00:49:12,960
+so that I'm effective on an AIX machine or a Solaris machine or anything else that I had to
+
+554
+00:49:12,960 --> 00:49:18,320
+administer while I was being paid to administer machines. And those jobs still exist. So my point
+
+555
+00:49:18,320 --> 00:49:25,760
+is that if you know before you give in to the to the tendency to expand and bloat your stuff out
+
+556
+00:49:25,760 --> 00:49:32,560
+uh for questionable reasons at least consider using what's already there and that includes
+
+557
+00:49:32,560 --> 00:49:36,720
+learning shell integration when you learn shell integration with the exclamation point i call it
+
+558
+00:49:36,720 --> 00:49:45,840
+vi magic here go read this um uh rwixigg vi magic will teach you what i'm talking about the specific
+
+559
+00:49:45,840 --> 00:49:52,820
+thing. When you understand how to use true VI magic, then you're in a position to say, well,
+
+560
+00:49:52,820 --> 00:49:59,340
+this plugin covers something I don't have. I want the Groovebox thing. I want whatever. I do have
+
+561
+00:49:59,340 --> 00:50:04,940
+plugins. I do. I use plugins, but I'm very picky about the plugins because they have to be
+
+562
+00:50:04,940 --> 00:50:09,300
+downloaded on every system I'm going to use them on. You need to make really sure that you're using
+
+563
+00:50:09,300 --> 00:50:14,000
+a plugin manager that can be turned off or disabled if the plugin manager is not on the
+
+564
+00:50:14,000 --> 00:50:19,700
+system. And all of those are things that are not an option for NeoVim. If you use a NeoVim
+
+565
+00:50:19,700 --> 00:50:25,560
+specific configuration, you've just blown away your ability to use that configuration on any
+
+566
+00:50:25,560 --> 00:50:31,940
+remote system by default. You better have a damn good reason to do that if you picked Vim because
+
+567
+00:50:31,940 --> 00:50:36,680
+you want to be able to use it on multiple systems. And I don't think there's ever a decent enough
+
+568
+00:50:36,680 --> 00:50:42,900
+reason for that. Vim, however, is everywhere. So you can actually port your, you can SCP in one
+
+569
+00:50:42,900 --> 00:50:48,680
+command your vimrc over to any other system, use that, edit your files over there without a problem.
+
+570
+00:50:48,680 --> 00:50:53,680
+If you've used NeoVim-isms in your vimrc and haven't done it properly, you've just blown away
+
+571
+00:50:53,680 --> 00:50:58,960
+your ability to customize any remote system on the fly because you cannot install NeoVim on that
+
+572
+00:50:58,960 --> 00:51:04,460
+cloud machine without approval from your higher-ups for an exchange ticket. Just say no to NeoVim.
+
+573
+00:51:04,460 --> 00:51:12,880
+I'm telling you, say no. Vim is the standard editor for this kind of thing, and if you do go
+
+574
+00:51:12,880 --> 00:51:16,860
+with NeoVim, be damn sure you know what you're doing. Make sure you know how you get to use the
+
+575
+00:51:16,860 --> 00:51:23,320
+shell. Make sure you know that those plugins need to be encapsulated in some VimRC code that keeps
+
+576
+00:51:23,320 --> 00:51:29,100
+them from being unusable on a remote system. And if you don't know anything about what I just said,
+
+577
+00:51:29,100 --> 00:51:33,820
+you have no business using NeoVim. But the reason I get so spun up about this is because they hear
+
+578
+00:51:33,820 --> 00:51:38,080
+from somebody on some switch stream or somewhere that they should just go throw that on. They end
+
+579
+00:51:38,080 --> 00:51:42,740
+up throwing it on and they destroy their ability to be a performant administrator and
+
+580
+00:51:42,740 --> 00:51:46,260
+developer on a remote system because they somebody told them neo vim was the thing that they should
+
+581
+00:51:46,260 --> 00:51:54,140
+use i spoke in my piece i think it's probably enough for me uh i think the plugins are an
+
+582
+00:51:54,140 --> 00:51:58,380
+interesting aspect of how vim has grown over the years i agree i agree and i'm not and plug is
+
+583
+00:51:58,380 --> 00:52:06,580
+amazing right uh plug is um i mean plug the plug is the plug i i i wish that the native plugins
+
+584
+00:52:06,580 --> 00:52:13,080
+within Vim were good enough, but they're not. And the Plug Plugin Manager is amazing. It keeps all
+
+585
+00:52:13,080 --> 00:52:17,840
+your plugins in a separate directory. If you look at my VimRC, by the way, I'll send that to you guys
+
+586
+00:52:17,840 --> 00:52:26,420
+if you want to see it. It's in rwx.gg. I'm sorry, it's in my GitLab. So just go to rwx.live
+
+587
+00:52:26,420 --> 00:52:32,120
+and click on GitHub or GitLab. You can go to my .files and you can go find my VimRC if you
+
+588
+00:52:32,120 --> 00:52:38,460
+want to spelunk it and by the way it is very common it's a common rite of passage to to steal
+
+589
+00:52:38,460 --> 00:52:43,500
+somebody else's vim rc and and to just use it and understand it but make sure you go through the
+
+590
+00:52:43,500 --> 00:52:47,880
+lines and get a sense of what it's doing because everybody's is highly customized and it's actually
+
+591
+00:52:47,880 --> 00:52:52,780
+it's kind of a rite of passage to be a terminal user to do that uh along with you know understanding
+
+592
+00:52:52,780 --> 00:52:57,900
+your own bash rc uh not to mention a full-time hobby just playing with your configuration i
+
+593
+00:52:57,900 --> 00:53:04,140
+I cannot get enough of of of that I constantly love tweaking my terminal config it's it's really
+
+594
+00:53:04,140 --> 00:53:08,880
+fun I enjoy that more than messing with my operating system uh people ask me all the time
+
+595
+00:53:08,880 --> 00:53:12,400
+well what manager are you using window managers and goes whatever one is going to get me tmux
+
+596
+00:53:12,400 --> 00:53:17,660
+because I don't care about the window manager I have a pain so there'll be other videos on that
+
+597
+00:53:17,660 --> 00:53:21,980
+I have already done some videos about it but I'll be redoing them um these videos are all going to
+
+598
+00:53:21,980 --> 00:53:25,640
+be edited polished and you know scrubbed and put up on Vimeo for subscription if you'd like
+
+599
+00:53:25,640 --> 00:53:30,380
+but the raw YouTube video that I just made here will will remain standing for
+
+600
+00:53:30,380 --> 00:53:34,340
+as long as YouTube allows it to stay here and I really appreciate you guys
+
+601
+00:53:34,340 --> 00:53:40,580
+coming by and spend some time here and I'm gonna go ahead and I think we made
+
+602
+00:53:40,580 --> 00:53:47,660
+that through that pretty well didn't we guys we didn't argue too much by I'm
+
+603
+00:53:47,660 --> 00:53:54,200
+gonna come back in 10 20 minutes then we're gonna do some more web development
+
+604
+00:53:55,640 --> 00:54:25,620
+Thank you.
+
+605
+00:54:25,640 --> 00:54:37,960
+Thank you.
+

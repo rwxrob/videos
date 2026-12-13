@@ -1,0 +1,364 @@
+1
+00:00:00,000 --> 00:00:04,240
+so we got a question here at the top of the hour uh how do you do interactive git staging so this
+
+2
+00:00:04,240 --> 00:00:09,520
+is something that somebody told me about i can't even remember where uh but the short answer is
+
+3
+00:00:09,520 --> 00:00:18,160
+uh git add dash p now you can actually also do or uh
+
+4
+00:00:18,160 --> 00:00:29,120
+git um commit dash p but i i started doing add better um uh opens up
+
+5
+00:00:30,000 --> 00:00:39,140
+and interactive hunk, you know, add or commit.
+
+6
+00:00:39,140 --> 00:00:41,600
+So let me show you what I mean.
+
+7
+00:00:41,600 --> 00:00:43,260
+I mean, I actually just finished some stuff here,
+
+8
+00:00:43,260 --> 00:00:45,960
+so I don't think I've got anything ready to do here.
+
+9
+00:00:45,960 --> 00:00:47,980
+I just kind of finished it.
+
+10
+00:00:47,980 --> 00:00:50,260
+Let's see if I, yeah.
+
+11
+00:00:50,260 --> 00:00:51,740
+So you normally do get HTTP.
+
+12
+00:00:51,740 --> 00:00:53,040
+Yeah, there's no changes.
+
+13
+00:00:53,040 --> 00:00:56,560
+But I'm trying to decide how I could do this.
+
+14
+00:00:56,560 --> 00:00:59,720
+If I were to put, like, a change.
+
+15
+00:00:59,760 --> 00:01:04,200
+This is useful when you have made several changes
+
+16
+00:01:04,200 --> 00:01:05,980
+for different things in the same repo
+
+17
+00:01:05,980 --> 00:01:10,540
+and you're because you forgot, which I do all the time.
+
+18
+00:01:10,540 --> 00:01:12,640
+I changed this one thing, and I changed this other thing
+
+19
+00:01:12,640 --> 00:01:13,900
+over here, right?
+
+20
+00:01:13,900 --> 00:01:15,660
+So let's do that.
+
+21
+00:01:15,660 --> 00:01:26,040
+So if I had keg.go, and I'll print it on my code base,
+
+22
+00:01:26,040 --> 00:01:37,900
+another thing. So if we did git add-p, you get this stage, this hunk. So it's actually one of
+
+23
+00:01:37,900 --> 00:01:43,300
+the better things about git is that you can have a single file that's got maybe four or five changes
+
+24
+00:01:43,300 --> 00:01:48,840
+in it, and each change is a different hunk. And you can go into that file and say, oh, well,
+
+25
+00:01:48,840 --> 00:01:53,040
+that change was related to this one thing I want to commit, and this other change is related to
+
+26
+00:01:53,040 --> 00:01:56,980
+this other thing I want to commit. So you can go through interactively and you can find all the
+
+27
+00:01:56,980 --> 00:02:02,080
+stuff that goes together with a single commit and then make a commit that has a message that
+
+28
+00:02:02,080 --> 00:02:06,640
+summarizes those changes. And then you go back and do it again for as many times as you need
+
+29
+00:02:06,640 --> 00:02:10,700
+to get them all in. Now, sometimes there's overlap, you know, and then you just end up committing the
+
+30
+00:02:10,700 --> 00:02:16,060
+whole thing and making a summary of that. And I've had to do that on occasion. And if you want
+
+31
+00:02:16,060 --> 00:02:26,420
+the help on this. You just push question mark. And where is it? Stage this hunk, question mark.
+
+32
+00:02:26,420 --> 00:02:32,700
+I wonder what that, oh, here we go. So stage this hunk, that's yes, that means yes, I want to put
+
+33
+00:02:32,700 --> 00:02:38,220
+this in, this one little hunk. Do not stage the hunk, no. I mean, skip it. Quit. That takes you
+
+34
+00:02:38,220 --> 00:02:44,020
+out of the entire thing. This will go through every single hunk in every single file that's changed.
+
+35
+00:02:45,820 --> 00:02:49,980
+you know one at a time and then stage this hunk and all later hunks in the file so
+
+36
+00:02:49,980 --> 00:02:56,300
+if you know that you wanted to leave out one thing and then you want to add everything else
+
+37
+00:02:56,300 --> 00:03:00,140
+then it'll just say yes yes yes yes to everything else and that's the trusting that all those hunks
+
+38
+00:03:00,140 --> 00:03:04,700
+i don't ever do that because i just don't always know um that all the rest of the stuff is going
+
+39
+00:03:04,700 --> 00:03:08,700
+to be the same thing so i'm gonna add um do not stage this hunk or any of the later chunks in the
+
+40
+00:03:08,700 --> 00:03:15,340
+file um in this file by the way so i guess that means i guess you know what i got to start using
+
+41
+00:03:15,340 --> 00:03:20,540
+this because it looks like this only applies to that file so maybe you want to skip the whole
+
+42
+00:03:20,540 --> 00:03:27,020
+file thank you for the follow maybe maybe that's a maybe that's a file that you want to skip
+
+43
+00:03:27,020 --> 00:03:29,500
+entirely and i've never done that but i think i need to start because that
+
+44
+00:03:29,500 --> 00:03:34,460
+you know you might remember that a lot of your changes were in one file if you've done your
+
+45
+00:03:34,460 --> 00:03:41,500
+code organization p just means partial yeah uh parts of the file and manual edit of the
+
+46
+00:03:41,500 --> 00:03:47,760
+the current healing hunk so you can do e and that will pop you into to this and then you can go in
+
+47
+00:03:47,760 --> 00:03:51,420
+and make changes to that specific thing it's like oh i didn't want that or i wanted to take that out
+
+48
+00:03:51,420 --> 00:03:56,220
+um and that might end up not being a hunk anymore in fact i kind of want to try that
+
+49
+00:03:56,220 --> 00:04:04,080
+if i what if i do e oh see i i don't oh look at this i've never i've never done this this is fun
+
+50
+00:04:04,080 --> 00:04:10,180
+and dangerous i'm gonna take this out no i don't want that i left a print in there oh my god this
+
+51
+00:04:10,180 --> 00:04:14,980
+is going to be so cool let's see remove the plus lines to make them blank lines contacts remove
+
+52
+00:04:14,980 --> 00:04:23,040
+plus lines delete them i'm starting with with with uh will be removed interesting interesting
+
+53
+00:04:23,040 --> 00:04:28,200
+doesn't make sense it will it will ask you to retry it i have never done this part before
+
+54
+00:04:28,200 --> 00:04:34,840
+yeah this is this is kind of fun oh your edit your edited hunk does not apply edit again yes
+
+55
+00:04:34,840 --> 00:04:39,040
+okay i've never done that i haven't i haven't got into it that deeply so so computer nerds
+
+56
+00:04:39,040 --> 00:04:44,580
+to helping me out thank you so so apparently yeah if I don't want that there I gotta do the comment
+
+57
+00:04:44,580 --> 00:04:50,520
+huh all right that's cool I never know you know what that's kind of neat because that way I could
+
+58
+00:04:50,520 --> 00:04:55,040
+like all those stupid leftover print statements because yeah I use print okay sue me uh for
+
+59
+00:04:55,040 --> 00:04:59,080
+debugging I could like just go in there the ones I am while I was doing my commit I could actually
+
+60
+00:04:59,080 --> 00:05:03,740
+edit on the fly hmm I learned something today I that's I've never tried that before anyway
+
+61
+00:05:04,540 --> 00:05:06,020
+So, your
+
+62
+00:05:06,020 --> 00:05:07,720
+edit hunk does not apply. Edit again.
+
+63
+00:05:07,720 --> 00:05:10,820
+Oh, man.
+
+64
+00:05:10,820 --> 00:05:16,220
+Your hunk does not apply.
+
+65
+00:05:16,220 --> 00:05:20,200
+Yes, I guess I want to edit again. How come I can't
+
+66
+00:05:20,200 --> 00:05:22,060
+get it safe? Remove.
+
+67
+00:05:22,060 --> 00:05:24,140
+Let's see. To remove minus lines, make
+
+68
+00:05:24,140 --> 00:05:24,640
+them blah.
+
+69
+00:05:24,640 --> 00:05:27,860
+To remove plus lines, delete them. I did.
+
+70
+00:05:27,860 --> 00:05:32,120
+Uh, I don't
+
+71
+00:05:32,120 --> 00:05:39,240
+understand you're telling it to what to add and what to not add you can't edit the actual content
+
+72
+00:05:39,240 --> 00:05:46,540
+oh really damn damn oh i see you can like go in there and say oh i want this line but not this
+
+73
+00:05:46,540 --> 00:05:54,160
+other line oh i see okay yeah no i don't want that but i i get your point yeah so i mean no
+
+74
+00:05:54,160 --> 00:05:57,740
+i'm going to skip that and no i'm going to skip this right so i don't want to do either of those
+
+75
+00:05:57,740 --> 00:06:02,520
+but that that means you can so like if you're if your hunk that's cool because if your hunk
+
+76
+00:06:02,520 --> 00:06:07,200
+overlapped right so you have two commits in there and your hunk overlapped because they were next
+
+77
+00:06:07,200 --> 00:06:11,160
+to each other somehow you could go into that hunk and like make it no i only want these lines from
+
+78
+00:06:11,160 --> 00:06:17,480
+this hunk wow i gotta start doing that more yeah i haven't been doing that i just use it as a as a
+
+79
+00:06:17,480 --> 00:06:21,860
+baseline way to separate this stuff but that's super cool i'll have to try that again i'm an
+
+80
+00:06:21,860 --> 00:06:27,040
+operations person i'm not a software i mean i have done software engineering by trade but but
+
+81
+00:06:27,040 --> 00:06:30,840
+i don't do it all the time every day so i'm always learning something new uh and somebody
+
+82
+00:06:30,840 --> 00:06:34,860
+asked the questions without going to it so yeah so obviously in this case i i just want to get
+
+83
+00:06:34,860 --> 00:06:40,680
+restore my entire my entire directory i don't i don't want any of those changes i just threw out
+
+84
+00:06:40,680 --> 00:06:50,620
+all my changes uh please tell me i didn't commit to anything damn it i i actually i think
+
+85
+00:06:50,620 --> 00:06:56,520
+no oh i just haven't pushed my last change okay never mind that's fine that's the last thing i
+
+86
+00:06:56,520 --> 00:07:00,800
+just did I just need to push it so I haven't done because I'm making other changes so no no worries
+
+87
+00:07:00,800 --> 00:07:06,360
+there uh and ready to commit so I mean that's it so just you know go play around with it uh play
+
+88
+00:07:06,360 --> 00:07:15,660
+around and practice uh to figure it out uh but it is rather useful I mean it's mostly just a matter
+
+89
+00:07:15,660 --> 00:07:28,160
+of knowing about it um of knowing uh partials or hunks uh exist i didn't i didn't know before
+
+90
+00:07:28,160 --> 00:07:33,660
+i didn't uh so hopefully that'll that'll help you out
+
+91
+00:07:33,660 --> 00:07:39,380
+and that's really all there is to this video go play with that bye
+

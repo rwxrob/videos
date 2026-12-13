@@ -1,0 +1,308 @@
+1
+00:00:00,000 --> 00:00:07,240
+So I'm going to try this video again. I actually, every time I think, every time, every time I
+
+2
+00:00:07,240 --> 00:00:13,520
+think I understand Seago, something new comes up to confuse me and to confuse how I help beginners
+
+3
+00:00:13,520 --> 00:00:18,800
+learn Seago. So I'm going to try to make this video really short. Bottom line, why do you care
+
+4
+00:00:18,800 --> 00:00:26,500
+about Seago? Seago allows you to put C in your programs. And I mean, and you literally put C
+
+5
+00:00:26,500 --> 00:00:33,240
+in your programs let me show you so you like import c and then you can actually write c code
+
+6
+00:00:33,240 --> 00:00:36,600
+in your go code i'm not going to show you that right now because i'm not very good at it
+
+7
+00:00:36,600 --> 00:00:41,680
+but there are lots of packages that do this that allow this is one of the best parts of
+
+8
+00:00:41,680 --> 00:00:47,820
+about go is it allows it to integrate very very directly with c code like all the existing you
+
+9
+00:00:47,820 --> 00:00:52,980
+know dynamically linked shared libraries uh that are out there as well as you know you can even
+
+10
+00:00:52,980 --> 00:00:58,660
+it's just it's just really powerful it's one of the best parts about go it's why it's so tightly
+
+11
+00:00:58,660 --> 00:01:04,800
+integrated with so many other systems including why docker uses it and everything um but there's
+
+12
+00:01:04,800 --> 00:01:10,780
+some big problems with sego as soon as you see go the biggest problem of all is that you cannot
+
+13
+00:01:10,780 --> 00:01:15,840
+cross compile your code that means you can't compile your code for a windows machine from a
+
+14
+00:01:15,840 --> 00:01:21,200
+linux machine or a mac or raspberry pi or something you don't you lose the ability to
+
+15
+00:01:21,200 --> 00:01:27,720
+cross-compile if you're using Sego. So most of us don't want Sego. Most of us, you know, most of us
+
+16
+00:01:27,720 --> 00:01:33,340
+out here replacing Python with Go are writing, you know, utilities and stuff like that. And it's
+
+17
+00:01:33,340 --> 00:01:39,640
+really easy to potentially use a Sego dependency without even knowing it. And so I made this video
+
+18
+00:01:39,640 --> 00:01:45,020
+really quick because somebody reminded me that something I thought for years was free of Sego
+
+19
+00:01:45,020 --> 00:01:54,780
+dependencies uh something called os user uh is actually dependent on seago at least it is unless
+
+20
+00:01:54,780 --> 00:02:01,580
+you tell it explicitly not to be and that's user.current um and you know os user i mean people
+
+21
+00:02:01,580 --> 00:02:05,980
+use all the time to look up home directories so what do you do to be sure that you're not getting
+
+22
+00:02:05,980 --> 00:02:10,540
+burned by it well the first thing you need to do is you need to add an environment variable
+
+23
+00:02:11,420 --> 00:02:23,100
+And the environment variable, you need to add your list of environment variables, and I'm not going to go to the other ones right now, but is go enabled.
+
+24
+00:02:23,100 --> 00:02:27,520
+I did this and forgot the D the first time I did it, so don't forget the D.
+
+25
+00:02:27,520 --> 00:02:30,480
+It's either 0 or 1. 0 is false and 1 is true.
+
+26
+00:02:31,200 --> 00:02:36,800
+put it at zero by default and then no matter what the code that you're working on on this computer
+
+27
+00:02:36,800 --> 00:02:45,520
+with that export will not compile if you have a sego dependency but there's a catch and this
+
+28
+00:02:45,520 --> 00:02:53,040
+is where i got burned and i think other beginners are going to get burned um the catch is that the
+
+29
+00:02:53,680 --> 00:03:01,440
+the file uh not only will it it it doesn't give you an error uh when you do that let me let me
+
+30
+00:03:01,440 --> 00:03:10,240
+give you a very specific case for this so here i am here's this file right so let's do the file
+
+31
+00:03:10,240 --> 00:03:17,840
+without import c so now when i go test i everything passes it's all fine i can do verbose
+
+32
+00:03:18,640 --> 00:03:27,680
+and and it actually is using the user.home it's using sego uh even though there's no sego right
+
+33
+00:03:27,680 --> 00:03:34,240
+so so like here's my go env i can take a look at that you can see that my sego is disabled so
+
+34
+00:03:34,240 --> 00:03:41,200
+you know everything i'm doing in this session right now doesn't get to use sego um and i mean
+
+35
+00:03:41,200 --> 00:03:46,400
+you you know you care about that because you don't want that dependency right all good but then you
+
+36
+00:03:46,400 --> 00:03:54,480
+you can like emulate, you can force your package, your code to use Segoe by importing C. So Tony
+
+37
+00:03:54,480 --> 00:03:59,720
+wants to share that. That's a great way to test whether, you know, your environment is set up to
+
+38
+00:03:59,720 --> 00:04:04,800
+catch Segoe dependencies. You know, you just do import C and that's actually, that's how they
+
+39
+00:04:04,800 --> 00:04:08,320
+write the code in there and everything. And so when you run it that way, you know, I do the run
+
+40
+00:04:08,320 --> 00:04:14,720
+the same exact test and I get nothing. Now, but the thing that's really insidious about this is
+
+41
+00:04:14,720 --> 00:04:22,860
+that the errors you get are as if lib.go, in my case, never existed. The errors are like,
+
+42
+00:04:22,860 --> 00:04:29,380
+oh my god, I don't even exist. And so all of a sudden, you're like, if you have this on and you
+
+43
+00:04:29,380 --> 00:04:35,800
+have some sort of Sego dependency in there that might be not as explicit as this, then there's a
+
+44
+00:04:35,800 --> 00:04:41,220
+good chance that your code's not going to compile at all. And then you're going to be like, there's
+
+45
+00:04:41,220 --> 00:04:48,980
+a library right there what's going on now again i don't i don't claim to be the lowest level of
+
+46
+00:04:48,980 --> 00:04:53,960
+experts in go and there's lots of people more certified just certifiably better than me at
+
+47
+00:04:53,960 --> 00:04:58,480
+that particular thing but if you're just trying to replace python and you know or whatever java
+
+48
+00:04:58,480 --> 00:05:02,600
+or something and you're just trying to write utilities and stuff you know you want to disable
+
+49
+00:05:02,600 --> 00:05:08,620
+sego like we showed in the environment and then um and that'll catch these things but but just
+
+50
+00:05:08,620 --> 00:05:13,620
+know that when you actually get the error, it's not going to look, it's not going to say,
+
+51
+00:05:13,620 --> 00:05:18,900
+you're invoking Seago. That's bad. You turned it off. It's not going to say that. It's just
+
+52
+00:05:18,900 --> 00:05:25,060
+going to throw the file out. And that's going to be very confusing to a beginner. The beginner's
+
+53
+00:05:25,060 --> 00:05:31,400
+going to be like, wait, I swear to God, this file is here. What is going on? Right? So don't come
+
+54
+00:05:31,400 --> 00:05:36,240
+to me later and say, I turned Seago on and all my files, it's like they don't even exist. Well,
+
+55
+00:05:36,240 --> 00:05:41,220
+that's why, because there's no other explicit indicator so far, as far as I know. If there's
+
+56
+00:05:41,220 --> 00:05:47,340
+anybody who knows more about this particular topic, please let me know. And we'll be sure to
+
+57
+00:05:47,340 --> 00:05:53,220
+add it to the video. So try that out. By the way, most of this still just works despite signal
+
+58
+00:05:53,220 --> 00:05:57,000
+problems for most people. However, when you need to interact to avoid signal, it can be tricky.
+
+59
+00:05:57,000 --> 00:06:05,680
+Yeah. And that turned out to be the case for user home. So I don't know if you saw this, but
+
+60
+00:06:06,240 --> 00:06:16,720
+um we know we know that os user has a dependency on seago by default uh but if you um but it's just
+
+61
+00:06:16,720 --> 00:06:24,480
+fine and we actually proved that over here by doing a build here um we did go like oh what are
+
+62
+00:06:24,480 --> 00:06:31,520
+we doing so and you go into timer and do go build this actually has a dependency on it right
+
+63
+00:06:32,240 --> 00:06:41,200
+and and it's fine and and that let's see exec bash try that again so this timer does no problem
+
+64
+00:06:41,200 --> 00:06:47,200
+and um and it i don't we don't know if it has a secret dependency but it shouldn't
+
+65
+00:06:47,200 --> 00:06:54,560
+because because look here so if i do go env this one too it's got cgo enables does not
+
+66
+00:06:54,560 --> 00:06:59,200
+so and this this this thing is it's got a pretty has got a solid dependency on
+
+67
+00:07:00,560 --> 00:07:03,920
+on the comp.go that we've been using right here as it replaces what's doing it.
+
+68
+00:07:03,920 --> 00:07:10,220
+So that means that there is no damning Seago dependency going on there,
+
+69
+00:07:10,220 --> 00:07:17,740
+even though OS user is claimed to use Seago if it finds it.
+
+70
+00:07:17,740 --> 00:07:23,020
+But in this case, we explicitly told it that there is no Seago and it still worked,
+
+71
+00:07:23,020 --> 00:07:25,900
+which means something happened internally that made it work.
+
+72
+00:07:25,900 --> 00:07:31,720
+the reason we did import c is we wanted to experiment with a c dependency to see what it
+
+73
+00:07:31,720 --> 00:07:37,980
+would look like no pun intended so that's kind of a lot to take in the long and short of it is
+
+74
+00:07:37,980 --> 00:07:45,920
+add c go enabled equals zero to your environment variables and when in doubt you know add import c
+
+75
+00:07:45,920 --> 00:07:51,800
+in there someplace to see what it looks like just know you know the third thing just know that it's
+
+76
+00:07:51,800 --> 00:07:56,520
+to look like the file never existed. So don't get confused by that if you have a CO dependency in
+
+77
+00:07:56,520 --> 00:07:59,000
+there somewhere. That's all.
+

@@ -1,0 +1,204 @@
+1
+00:00:00,000 --> 00:00:16,860
+All right, so something I've already found out with Kubernetes that is a gotcha that is kind of subtle is that kgetpods, Kubernetes pods, getpods-w has problems.
+
+2
+00:00:16,860 --> 00:00:21,580
+And the other day I was using this and it didn't refresh the screen.
+
+3
+00:00:21,580 --> 00:00:22,460
+Well, what is it?
+
+4
+00:00:22,460 --> 00:00:23,480
+So let's first of all do this.
+
+5
+00:00:23,480 --> 00:00:25,080
+So k is kubectl.
+
+6
+00:00:25,080 --> 00:00:28,380
+So k getpods shows you the pods, right?
+
+7
+00:00:28,720 --> 00:00:32,940
+and when you're doing anything, this is something you want to see refreshed all the time. So they
+
+8
+00:00:32,940 --> 00:00:38,260
+added kgetpods-w, right? And it doesn't refresh your screen. It tries to remember where it is and
+
+9
+00:00:38,260 --> 00:00:42,620
+everything. And I'm just going to tell you right now, don't use it. I don't think you should use
+
+10
+00:00:42,620 --> 00:00:48,880
+it. Here's the two reasons that I strongly feel you shouldn't use it. The first one is that the
+
+11
+00:00:48,880 --> 00:00:54,240
+w-switch only works for kget that's supported. Then there's a lot of other times I might want
+
+12
+00:00:54,240 --> 00:01:00,180
+to watch something else. So like K get all, right? There's no, there's no, I don't think there's a
+
+13
+00:01:00,180 --> 00:01:07,100
+dash W on get all. Is there? Nope. Okay. So, but you know what you could do on everything? You can
+
+14
+00:01:07,100 --> 00:01:12,960
+use watch. Okay. So you can use watch and it will just update. I've gotten so used to using watch for
+
+15
+00:01:12,960 --> 00:01:17,920
+everything because it's a standard Unix tool. It's been around forever. Now there is one caveat here.
+
+16
+00:01:17,920 --> 00:01:23,780
+You cannot use this if you make K an alias or a function. And a lot of people do that. That's
+
+17
+00:01:23,780 --> 00:01:28,400
+really recommended by all the documentation out there. And it's a totally bad idea because it
+
+18
+00:01:28,400 --> 00:01:33,000
+doesn't allow it to be used as a sub-process. And that means that you can't use it with watch.
+
+19
+00:01:33,000 --> 00:01:39,460
+Number one, you can't be inside of a thing where you want to see all the pods, bang, bang, K,
+
+20
+00:01:39,460 --> 00:01:47,160
+let's see, K get pods, right? See, that works. If it was an alias or a function wouldn't work,
+
+21
+00:01:47,160 --> 00:01:51,660
+but if it was an alias, that wouldn't work because it's not a sub-process. So don't do that.
+
+22
+00:01:52,020 --> 00:01:58,160
+make k into a one line. I've made a whole video about this, but this is the reason the aliases
+
+23
+00:01:58,160 --> 00:02:02,260
+and functions usually don't do what you think you want them to do. So usually what you want is a
+
+24
+00:02:02,260 --> 00:02:12,220
+one line executed shortcut for this kind of thing. And then you can map all of your other stuff to
+
+25
+00:02:12,220 --> 00:02:17,640
+it after that, like your completion. So you can go and map your completion to your k program down
+
+26
+00:02:17,640 --> 00:02:22,740
+here and get what you would expect. So see like this, you have to add this line to it too. I'll
+
+27
+00:02:22,740 --> 00:02:28,680
+give this line to you guys. So you can add that to, to your, to your, to your own thing. Eeks is
+
+28
+00:02:28,680 --> 00:02:33,520
+kind of slow lately, but whatever. So, so there's the line if you want to add your own K alias.
+
+29
+00:02:33,520 --> 00:02:38,940
+But the main reason for that is so you can use watch, I think. And it also is because now I can
+
+30
+00:02:38,940 --> 00:02:44,020
+do, you know, watch K get pods. There's no dash to type. I fucking hate type. Sorry, I shouldn't
+
+31
+00:02:44,020 --> 00:02:49,700
+swear on these videos, but I hate typing dashes. I would rather type use completion without the dash
+
+32
+00:02:49,700 --> 00:02:54,420
+if I can, and this is very reliable, and it updates the screen properly, and dash W does not.
+
+33
+00:02:54,420 --> 00:03:00,120
+Yesterday, I sat around for an extra 10 minutes because I was running a job, and it didn't refresh
+
+34
+00:03:00,120 --> 00:03:03,580
+the screen, and it had a whole bunch of waiting on pull image stuff on the screen, and it didn't
+
+35
+00:03:03,580 --> 00:03:08,140
+update it. I went into the terminal, and there it was. I was like, oh, I mean, I could have been
+
+36
+00:03:08,140 --> 00:03:12,520
+working this whole time, and I was like, ever since then, I will never, ever use dash W again.
+
+37
+00:03:12,580 --> 00:03:13,400
+I think it's a bad idea.
+
+38
+00:03:13,400 --> 00:03:14,680
+I think they should just drop it out
+
+39
+00:03:14,680 --> 00:03:16,780
+and recommend that everybody use watch instead.
+
+40
+00:03:16,780 --> 00:03:18,840
+That's what I think they should do.
+
+41
+00:03:18,840 --> 00:03:20,880
+I think they should just get rid of it
+
+42
+00:03:20,880 --> 00:03:23,720
+because at least your building is false expectation
+
+43
+00:03:23,720 --> 00:03:24,380
+and it's going to work
+
+44
+00:03:24,380 --> 00:03:26,940
+and you don't have dash W in every other command.
+
+45
+00:03:26,940 --> 00:03:28,860
+And why would you build it in every command?
+
+46
+00:03:28,860 --> 00:03:29,760
+It's not the Unix way.
+
+47
+00:03:29,760 --> 00:03:31,440
+Unix way is to let watch do it
+
+48
+00:03:31,440 --> 00:03:32,760
+and you just do your thing with pods
+
+49
+00:03:32,760 --> 00:03:33,580
+and then get out of the way.
+
+50
+00:03:33,580 --> 00:03:35,040
+That's the Unix philosophy.
+
+51
+00:03:35,040 --> 00:03:36,980
+All right, end on that video.
+

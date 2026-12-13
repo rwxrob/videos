@@ -1,0 +1,228 @@
+1
+00:00:00,920 --> 00:00:05,640
+JGL's Law of Software and Development, ooh I've got to look at that one, Lukoski, that's
+
+2
+00:00:05,640 --> 00:00:16,980
+awesome, uh, JWZ, let's see, Law of Software and Development, I love being on a stream
+
+3
+00:00:16,980 --> 00:00:27,280
+with great, great, intelligent people, uh, Jamie Zawinski, himself called it the Law
+
+4
+00:00:27,280 --> 00:00:40,400
+of eric has ram and comment on it sharp tools yeah very cool um i hate wikipedia's formatting
+
+5
+00:00:40,400 --> 00:00:46,400
+yeah they they are using there's so many people screw up that formatting and wikipedia it's so
+
+6
+00:00:46,400 --> 00:00:54,560
+crazy it's just out of control so once he's already career includes instagram blah blah
+
+7
+00:00:57,280 --> 00:00:58,720
+What's it called? Law of software development.
+
+8
+00:00:58,720 --> 00:01:01,260
+I'm going to have to do a video about that right now.
+
+9
+00:01:01,260 --> 00:01:04,300
+Kuski, you want to be in the video?
+
+10
+00:01:04,300 --> 00:01:10,160
+Let's do it.
+
+11
+00:01:10,160 --> 00:01:13,600
+Also known as Zawinski's Law.
+
+12
+00:01:13,600 --> 00:01:16,260
+Software bloating with popular features.
+
+13
+00:01:16,260 --> 00:01:18,940
+Oh, see, I didn't know this.
+
+14
+00:01:18,940 --> 00:01:20,280
+I'm not computer science trained.
+
+15
+00:01:20,280 --> 00:01:25,880
+And while this law goes against the minimalist philosophy of Unix,
+
+16
+00:01:26,200 --> 00:01:29,920
+it actually addresses the real need of end users to keep together tools for
+
+17
+00:01:29,920 --> 00:01:33,640
+your related tasks even though for a coder implementation these tools clearly
+
+18
+00:01:33,640 --> 00:01:40,020
+consist of independent jobs so the thing I really like about that is that
+
+19
+00:01:40,020 --> 00:01:44,500
+everything that touches my hard drive the thing that's really great about that
+
+20
+00:01:44,500 --> 00:01:51,980
+is that that speaks to the idea of true test driven development and you know
+
+21
+00:01:51,980 --> 00:01:56,020
+like I'm writing the interface first writing the interface first and then
+
+22
+00:01:56,020 --> 00:02:01,520
+writing uh you know the stuff software creep feature creep that's how you get like that's how
+
+23
+00:02:01,520 --> 00:02:06,400
+you get dashboards in your car that nobody uses they use like five percent of the stuff on their
+
+24
+00:02:06,400 --> 00:02:14,640
+car dashboard because they don't spend the time to learn it all right he encountered he criticized
+
+25
+00:02:14,640 --> 00:02:19,340
+several languages and library deficiencies while programming in java this guy's already my arrow
+
+26
+00:02:19,340 --> 00:02:26,320
+specifically the overhead of certain classes oh my god uh such as pro such as c like assertions
+
+27
+00:02:26,320 --> 00:02:32,520
+and type devs oh despite the positive aspects ultimately zolinski returned to programming in c
+
+28
+00:02:32,520 --> 00:02:39,540
+well i don't doubt it smart guy is still it's the only way the only way to ship portable programs
+
+29
+00:02:39,540 --> 00:02:43,040
+this is fantastic
+
+30
+00:02:43,040 --> 00:02:51,180
+i gotta make sure i make sure i put that someplace um that's fantastic
+
+31
+00:02:51,180 --> 00:02:57,760
+zawinsky's law
+
+32
+00:02:57,760 --> 00:03:03,900
+that's fantastic whiskey thank you for showing me that
+
+33
+00:03:09,540 --> 00:03:10,680
+To his homepage, really?
+
+34
+00:03:10,680 --> 00:03:12,140
+There's an Easter egg in Mozilla?
+
+35
+00:03:12,140 --> 00:03:19,740
+Zawinski, wait.
+
+36
+00:03:19,740 --> 00:03:21,440
+Zawinski was working for Mozilla?
+
+37
+00:03:21,440 --> 00:03:24,060
+Was he working for Mozilla?
+
+38
+00:03:24,060 --> 00:03:25,020
+Is he still working for Mozilla?
+
+39
+00:03:25,020 --> 00:03:28,440
+Oh, he did Code Rush.
+
+40
+00:03:28,440 --> 00:03:29,700
+Huh.
+
+41
+00:03:29,700 --> 00:03:33,600
+He was working for Netscape.
+
+42
+00:03:33,600 --> 00:03:38,760
+Huh, thank you for bringing him up.
+
+43
+00:03:38,760 --> 00:03:39,340
+I didn't know him.
+
+44
+00:03:39,540 --> 00:03:40,220
+Hey, Thur.
+
+45
+00:03:40,220 --> 00:03:43,460
+Night scene, which led him to buy a nightclub.
+
+46
+00:03:43,460 --> 00:03:49,240
+In addition, he underlined his preference for the night scene, which led him to buy a nightclub.
+
+47
+00:03:49,240 --> 00:03:55,140
+Proponent of opening the source code of the Mozilla browser and a key person in the creation of the Mozilla project.
+
+48
+00:03:55,140 --> 00:03:59,140
+With the project, when others decided to rewrite the code instead of incrementally improving it.
+
+49
+00:03:59,140 --> 00:04:02,080
+Yeah, and then they made Rust.
+
+50
+00:04:02,080 --> 00:04:05,800
+Is a Bell Lab style handle.
+
+51
+00:04:05,800 --> 00:04:06,460
+Yeah.
+
+52
+00:04:08,560 --> 00:04:14,800
+i think that makes sense when when netscape was was acquired by aol i remember that he wrote a
+
+53
+00:04:14,800 --> 00:04:19,120
+bulletin explaining the nature of free software mozilla code he resigned from netscape on april
+
+54
+00:04:19,120 --> 00:04:24,320
+1st you know why does stuff always happen in april i mean so many things have happened in april that's
+
+55
+00:04:24,320 --> 00:04:30,320
+probably why they have april fool's day he resigned on april 1st 1999 his current occupation is
+
+56
+00:04:30,320 --> 00:04:37,920
+managing DNA lounge nightclub in San Francisco. So now he's a club manager.
+
+57
+00:04:37,920 --> 00:04:46,000
+From software developer to club manager. Sounds about right.
+

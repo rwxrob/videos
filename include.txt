@@ -56,3 +56,205 @@ gY6JRCh-3ew  # 💰 DON'T SPEND A TON on your first linux lab "server"
 6rof3xb0a5c  # 🔰 Get bash with brew
 xzDnBnmgXeE  # 🍺 Get brew for your Mac
 -ENS9Huq3dA  # 📺 Gruvbox terminal with Ubuntu Mono font on Mac
+uvCOvUINtag  # Vim or Graphic Editor (IDE, VSCODE) with Vim Key Bindings? Vi is Firefighter's Choice
+9GXoXgUTOcA  # 🤷‍♂️ "What about HackTheBox and CTF games?"
+420YRb3LVn8  # Choosing the Best Code Editor for You
+ulo6YjG-FVQ  # Screen, TMUX, Multi-wha?
+Ot9Em123Fz8  # How to Start a Golang Project Right
+zdurWFO9etI  # Q: How do I setup lynx on Windows?
+ucdbwRpeAmk  # How should I prepare for SRE interview? [20210430213809]
+htfy4I99guM  # 💀 What THEY won't tell you about cybersecurity/hacker careers
+Hu6r1AXJ7IE  # Be Careful of Packt Publishing
+EbzuizIM2Co  # 🛑 DO NOT USE YOUR WORK COMPUTER FOR PERSONAL STUFF!
+HGoinmDbQzw  # Watch Twitch Without Browser with MPV [20210311090100]
+OERihoSKFqk  # 🤷‍♂️"OMG! AI TOOK MY JOB!"
+H1eE1q9IoWc  # Q: What’s the best way to learn POSIX shell?
+pNYRpI8lFVk  # friends don't let friends not know about entr
+crtZHNclndQ  # Cool Retro Terminal
+7asa2lTcwKI  # Q: What is a UNIX/Linux “filter” command?
+8st1NhaKDCA  # How do you do interactive git staging?
+4f-HpnYaUe8  # Know How Bash Regex and Patterns Differ
+DLl0JbeWmG0  # Gotchas of Golang CGO and How to Avoid [20210314221035]
+W3Kh-GFW5YA  # Survive Vi (Vim)
+7CaSZtkUeWE  # 😲 Another Python vs Go video ...
+MSH_gJtqBSg  # 🔒 Why aren't you using ProtonMail?!
+oJyDYwLbxEU  # Rust vs Go Concurrency Safety for Noobs
+zX8MbXESzFQ  # 👍 Eloquent JavaScript is a great book for beginners
+p2tdFE28Jdg  # How do you maintain a large code base?
+aEDDTHj70II  # 2000% increase in go malware
+3yd91Ri40NI  # Hack Paywalls with Lynx
+6mP20OGQAlw  # ⚡ Secure shell (ssh) client in 80 lines of Go code
+cBnKUVQiPdI  # Generating Markdown Schedule from YAML Data in Bash with yq
+Fy3M7p36lBQ  # Browser Comparisons. W3M vs Lynx. Vivaldi is Chromium. Lie About User-Agent. Bookmarks in YAML.
+RzIVhk8hHuc  # Autodidactic Habits of a Successful Technologist
+LMRL93t1n7g  # 🥰 I love log/slog (but functional options annoy me)
+yuFFY5Zgtj8  # Join Twitch IRC [20210309105400]
+KKpSbGemMGg  # 🐧🏡 Linux Homelab Init - 😊 Path to Joy and Happiness as an IT Engineer 📖 (also Talos/Sidero problems)
+jCbSHFI3fI4  # 🤬 STOP ADDING SUFFIXES TO SCRIPTS!!!
+xDvnjTIDF9w  # 🤷‍♂️ "How much webdev should I learn?"
+IMEiz40CfMQ  # 🎈 Research which careers involve the activities you want to do all day
+qR5cBFXuVJ8  # 🔰 Here's how we are going to learn Markdown
+YbhhN-zC10A  # Is GitHub truncating your zet?
+8bukMVraTME  # 🤖 Who/what is TJ Holowaychuk?
+jjDEJ5HgBNg  # How do I close those errors in vim (loclist) when closing the file (buffer)?
+YWuXQmx___0  # ⚡ Reset your shell and tmux like a baws
+X0VeUoUI34s  # 🎮 Gamify your OWN projects for REAL learning
+9qC7zW0WnyA  # 🦆Talk to the duck (or satan)
+ZeKEUgHW3dE  # 🔰 Basic computer skills for IT
+QLta2MNjMMA  # ⚡ Better Markdown editing/previewing on GitHub with github.dev
+Do0kypSiBnw  # 🤓 Use environment variables in GitHub Actions
+8BGAz9Z5I2s  # 🔰 HTML metadata elements: meta, title, base
+ZiDl3hts-UE  # 👎 DON'T BE A TECH BIGOT!
+RQWahCDtoTU  # 🔰 STOP LABELING YOURSELF "JUNIOR"!
+BLxZnkyX-NA  # 📞 Why not CONTROL-C instead of ESC?
+8A_8g5oiokc  # 💪Forwarding multiple email addresses for same gmail account with + and .
+JuZztAYpoSo  # 🤷‍♂️ "Can I put it on my resume if I'm still just learning it?"
+ZDbQ9-QJIhQ  # 🤷‍♂️ Should I get a certificate? Why certify (in 2024)?
+HM7oFAGB4Ws  # 🔥 "YOU WERE THE CHOSEN ONE, ANAKIN!"
+dXsbjZcFw2c  # 👿 imma pwn your stupid github actions
+mMv1KptYSC4  # 🌐 Use LiveServer VSCode extension
+XyXKmZ8oZcQ  # 🦸‍♀️ How static linking and cross-compilation saved the coding world!
+h4c5DzDNonM  # 🔰  HTML syntax basic web page/document syntax
+nu6kutpiHLE  # Can I use GUI or should I master git terminal commands?
+ZypemgMnYvA  # 🤷‍♂️ "Should I pay for tech books?"
+fdDHs0piS-E  # What is a closure?
+fcCiH1YWYW4  # 📞 Reach out to employers with matching job listings
+E7Cz6SfC6fU  # 🤷‍♂️ Should you get a Computer Science degree?
+NVCmzg6XFgQ  # 📃 Brief history of Markdown markup
+ewEckjH3oT0  # 🌐 Four main types of Web usage
+eEm_GS6uoos  # 🤷‍♂️ "What are the HTML doctype, html, head, and body elements?"
+NqTb3rwO08Q  # 🍼 "I SUCK!!"
+1oKmW7xgzVE  # 🤷‍♂️ How to do bold, italic, and mono/preformatted in Markdown
+vPxFRRb8BMk  # 🛑 STOP WASTING TIME! Use this bash function to git clone LIKE A BAWS!
+prClPvCF1Cw  # 🌟 Track your skill stack (origin story for skilstak.io)
+BAyzGgA89M8  # 🌐All technologists are expected to create a basic web site
+Z5y4gDdNoUg  # 🤓 Learn on your own time (and insist on Fridays)
+gUoVdoJWG6s  # 🎬 STOP cat-ing Into Stuff in Shell!
+fCxbcVrFzls  # What do you think of language servers (LSPs)?
+ZDiYnf4nVU8  # 🤷‍♂️ "What job would resemble that of Elliot in Mr. Robot?"
+x4B02-qpaf8  # 🔎 Use bls.gov to become familiar with opportunities in tech
+KYykrl1dmtk  # 👱‍♂️ LOCK THE VAULT! (don't commit to main without overseer review). Okey dokey.
+R1zNB9atsto  # 💰 Understand how employment happens
+j-RTnJ5jluY  # 🎈 The BIGGEST perk of choosing an IT lifestyle
+KPuRhfrJb40  # What do you think of KillerCoda?
+A_QcLVmn8JI  # 🤓 RTFM: Use WHATWG/W3C specification to learn HTML!
+AQCYo3EOjZc  # 💪 You have to put in the time
+nC_IPA7mFKc  # Why don't you use Arch Linux?
+Arxi8-u_IxU  # What do you recommend for helping write code comments?
+mRvIMZUiZFc  # 😯 Overcoming common errors when building from Go private modules
+3Q7gaC77xzc  # 🤬 Here, let me Google that for you!
+ISkm7_PVbHg  # 💀 Hack (and learn) with inspect element?
+tsI_o1JQLUY  # 📃 Getting started with Markdown Headings
+DVr6NcmE4ts  # 🤬 DO NOT USE KUBERNETES YAML GO CODE!
+egKt0EMhiR8  # 💡 Understand the role of a mentor
+NVtdB2rwxsc  # 🌟Lazy, impatient, proud engineers are the BEST engineers!
+RvClkA0x3lY  # 👨‍🔬 Learn what LaTeX/KaTeX/MathJax are and when to use
+UTmQLddjPTU  # 💡 Learning happens in the lab (repo), not the lecture hall.
+CF7sS6uIgAM  # 🤷‍♂️ "What if I am not American and want to work in tech?"
+R_Gd2OqIAb8  # 👩‍🔧Dotfiles on GitHub FTW! 👨‍🔧
+wtRJGkPZ2gM  # What is pomo (pomodoro) and how do I get it?
+kyHvlVG3ImY  # 🎬 Count Total Weeks from Vim with Bash Filter Script
+hJYi7XFB3c0  # 🤷‍♂️ How to link to stuff in Markdown
+Zgu9brxg7Ew  # 💀 Beware of bootcamps!
+0RnvLIDboNQ  # 🤬 GitHub made me train their AI before I could login
+SUZyrpRgH7Q  # 🎬 Set PATH to Nothing to Distinguish Builtins
+nInBqtpA0-A  # 👿 Go DEPENDENCY HELL: save yourself with go mod vendor
+wjXxa6SiUA8  # 📞 What are "stateful command trees"?
+PRkiveIuLJ4  # ⚡ Why are you not using GitHub CLI? IT'S AWESOME!
+-QtiAZ-jLmw  # 🤷‍♂️ How to put images in Markdown documents
+yvGhmx4mtJI  # 🧘‍♂️ Commit to an autodidactic, tech lifestyle
+yxhdXMbeh6g  # ⚡How do I parse or split a string in Go (without regular expressions)?
+Pnv99g5X92I  # Rob Gets Viciously Attacked! | #rwxrob on #Twitch
+mgFKIBT9GWo  # 🤷‍♂️ How much disk space does my virtual machine need?
+CJu5FZ9CnM0  # 💰 Pay your way through college with tech skills
+uv3tK2SRP0M  # 💡 configure three computers at once with tmux syncronize-panes
+7Mk59oHiOgk  # set -o vi | rwxrob on #Twitch
+lHLWrpI7MYg  # ⚠️ Beware of empty test directories
+yAe4ZJvqeC4  # 📧 Get a Gmail account
+Zz7-YBW4RpY  # 🤬 There is no "InterWebz"
+OoBitGATpK8  # Go Has a GIL, Pike: "GIL's are Good.", Grow Your Own Semaphores in Rust?
+j9-mEhTdgKM  # Accident | rwxrob on #Twitch
+uI2NCjcDQCQ  # Woahhhhh! (me knocking my teeth out, bike crash)
+xLzKCDmqWb0  # If Nano is All You Know, Use It, But Don't Stop There
+qdYsVqq9_qo  # Rob Takes a Tumble...Again | rwxrob on #Twitch
+qLWDyYCcraA  # Did the Camera Survive the Slide?
+UWkJFEgYZ48  # Rob's attempt at KEWK | rwxrob on #Twitch
+pxN4X5QusWo  # Vim Plug Plugin Manager is Only One You Should Use
+fP6IAIIufkQ  # Cozy suburb at dusk | rwxrob on #Twitch
+8FvCnRoalnY  # No way. | rwxrob on #Twitch
+5mos1_L7-5g  # Drafting off fast boys | rwxrob on #Twitch
+-es27vul5hs  # Rob Admires Smol Bike | rwxrob on #Twitch
+XESa_YusTTs  # Beer Not Condusive to Brain Activity, Ballmer Peak
+z9FJoIaejKY  # Puppet Mode Engage
+k_nx_zPf84A  # Learn to Use replace in go.mod
+b1e7usVMCe8  # Use Go if err != nil Idiom
+pecAlTRSMgQ  # Use if has("eval") for vim-tiny Detection
+GNAtVEY9tUU  # Show Everything with helm get manifest
+guUZgjC6wFo  # What is a 'Learning Lab'?
+onwLxlu7Q4g  # Only Perl and C Let You Change Running Process Name
+5i4YustK0tA  # Don’t Let Floor Division Ruin Your Day
+JCx8KJCo9VI  # Type Dot (.) from Any GitHub Repo to Open Full IDE
+hNRJqA1dVQU  # Q: What’s your opinion on TDD?
+LqijNY_Ju30  # Avoid “Whiteboard” Interview Companies
+IeOJVNAY1Jw  # Use watch Instead of -w with Kubernetes
+_KwufzorZlI  # What does vic do?
+Fs5rNryyyaw  # How can I find a mentor? [20210430224801]
+NepO2BGjQhs  # Should I sign a non-compete? [20210430212844]
+s7hTGP1TNj4  # Learn to learn and know you can. [20210430220030]
+O2z8DOE6ilg  # Playing the Shell Game [20210420163713]
+zpcv7lFip5Q  # What is best way to learn data structures and algorithms? [20210420170100]
+gyjRriOyw-k  # What's the Difference Between DevOps, Cloud, and Cloud Native [20210410120133]
+o9U0xU8D5tk  # Pomodoro in TMUX Written in Go [20210406170818]
+nmvhy3b-Rc8  # Use os.UserHomeDir(), NOT Current() and HomeDir in Go Code [20210405002622]
+pKEq8RwNE_E  # Deno is Now a Company [20210404002847]
+MsnXX12FbCc  # Start Go Coding Project with GitHub CLI [20210403131252]
+nDmf1Q10Hmg  # Compiling C Like a Docker Barbarian with Conan the Container (Borderless TMUX) [20210402214227]
+IW_s8RHHUEY  # Use GitHub CLI and Projects to Track Your TODOs [20210331205209]
+Efk2M77naFU  # Pandoc Static Site Generator in 10 Lines of Bash Shell Script [20210327130106]
+lAbjOEJ_LOY  # How Do I Get a Linux Terminal? [20210322180523]
+o5YKwR6Gvbo  # Perl Script for Twitch without the Twitch (youtube-dl, mpv) [20210313212500]
+woDNp6OQvLA  # Block Yourself from Git Committing to Master/Main [20210313085200]
+8GU0MYidshI  # Cleanup Carriage Returns (^M, \r) with Vim and Nvi [20210313190200]
+IoRtR6wjp1E  # Which Software License Should I Use? [20210313160800]
+TTj7VUjjAY0  # Why Go to College/University? [20210311092600]
+_JLjqCr_i5g  # Hack Education System with WGU Degree [20210310104100]
+zmVhZ5SqbqY  # Why do I use main instead of master for Git/GitHub? [20210310115100]
+x5RkUdZY2vQ  # Best Way to Preview Web Development (browsersync.io) [20210309215700]
+3jv9trOhjcE  # Adding Commands to Your Package Module #golang #coding #livecoding
+ATyDu3BYp9E  # Running Tests When Files Change • Golang, Linux, Vim, Tmux, LiveCoding
+6zhdFZKZMeY  # [Golang, PEGN] Fixing Off-By-One Error in Parse Errors
+n2UUu-M-FXc  # Make Sure to go test -race if You Have Concurrency AT ALL
+dqKAq8U5rAA  # Accused of Being a TMUX Heritic for Remapping Keys
+8SYRXsKeA1c  # Beware of Bad Viminfo, Your Code's Life Depends on It
+s-kXoCFei3U  # "Right Tool for the Job" Requires Criteria
+ve969tYjYS0  # Add RGB Color Escapes to Bash Scripts
+Lv8hfVBZ9SQ  # Bash Script to Move Last Download to Current Directory
+NBHafydXj1w  # Interpreted vs Compiled Languages: Bash (1 line) and Rust (10 lines)
+Pd4qBCN6hkA  # Pick a Beginner Linux Distro for *You*
+sWqrtVJjYNQ  # Stop Calling It GNU/Linux, It's Disrespectful / "Tivoization" Killed GNU
+sZ4-G6sg0U8  # Disasterously BAD Book, Don't Buy, This One Line Proves It Completely
+72u0f3Zgw6M  # What is Markdown?
+GXOeH-JFysw  # Magic of Vim + Perl Regex Saves Me from Broken Links, Sed Would Cry Like a Little Baby
+-6JhMryYYZg  # LLVM Has Changed the Game, How Interpreted Mania Took Hold, Then Died
+A-PF9Q6qA8U  # Zawinski's Law of Software Development
+6ODDxnV0ytc  # China FOSS and Multiculturalism in Tech
+3NiBr3j-vMw  # Basic Markdown
+iMWFTNxHyzY  # Pick an Email Provider for YOU
+RRuR6qEMrKk  # Pick a Web Browser for YOU
+o6gX2f6ullY  # Why Certify?
+_eJERvFTiJQ  # Electron, Lessons Not Learned from Bloated Java and Eclipse Applications
+4VuePDTgSDo  # 🚀 Zettelkasten and Obsidian are dead, Chloe killed them.
+Tc1e3Lc9LdI  # Nark, An Open-Source "Tripwire" Replacement Idea #cybersecurity #secops #linux #hacking #blueteam
+Tii2RH1bFoc  # Origins of Unix Video, MS3000 Style, "Mobile" Computers, Unicode
+vfxzOSKKKbk  # Get Me Linux, Stat!
+UGCw6wXv1Ao  # Google Shell Scripting Guide, Yes, Yes, 1000 Times Yes!
+sEchx27YaJU  # The somewhat sad story of SKILSTAK
+FdhlVYQSFD8  # Contributor Agreements and Legal Crap [20210315164700]
+HBqo--jhVTo  # Maslow's Hierarchy of Needs
+4ZZRxDuCb7Q  # Should I take a yoga class or practice at home?
+4k4Nluhv9Pc  # ⚡ Creating  bon , a stateful command tree utility for Go Bonzai
+x7DwObc0O7A  # 🔥 Adding af and if to Perl NeoVim TreeSitter
+iHZZBicdFpI  # 🎬 Download and Play YouTube Clips with bash/Go
+b1FYArUbIp4  # 😎 bash self-completion in zsh!
+rfspYuA-0EY  # Learn Go | Week 1
+GlpSi2LW4_Y  # Beginner Boost, Day 4:  Get on the Terminal [20210510230020]

@@ -1,0 +1,1548 @@
+1
+00:00:00,000 --> 00:00:06,080
+here's a video about github why you need it and how to create an account we're going to jump right in
+
+2
+00:00:06,080 --> 00:00:12,160
+uh to it this is a this video is a part of the beginner boost uh among many other things uh if
+
+3
+00:00:12,160 --> 00:00:15,920
+you're here you're welcome to make comments and and stuff please try to keep everything relevant
+
+4
+00:00:15,920 --> 00:00:23,360
+so what is github um github is a service for storing data
+
+5
+00:00:25,200 --> 00:00:32,960
+usually related to programming but not always and we're not going to get really into it here's my
+
+6
+00:00:32,960 --> 00:00:39,280
+github account so go to github.com you're gonna need an account here okay now if you don't already
+
+7
+00:00:39,280 --> 00:00:42,640
+have an account we're going to go through we're going to create an account because i actually
+
+8
+00:00:42,640 --> 00:00:47,040
+need to create an account now something before we move on to this topic is can you have more
+
+9
+00:00:47,040 --> 00:00:51,520
+than one github account so for the experienced people out there you may remember a couple years
+
+10
+00:00:51,520 --> 00:00:56,080
+back actually several years back it was not okay to have multiple github accounts and now it's
+
+11
+00:00:56,080 --> 00:01:01,360
+pretty it's pretty standard um with github enterprise cloud in the picture as of this year
+
+12
+00:01:01,360 --> 00:01:08,080
+i think um so our place of work uh standard and they you know they issued me an additional github
+
+13
+00:01:08,080 --> 00:01:16,000
+account so um actually encountered uh some of the policies relating to this um from github
+
+14
+00:01:17,200 --> 00:01:24,000
+one of the one of the pages is uh called let me see if i can show you managing multiple accounts
+
+15
+00:01:24,000 --> 00:01:26,800
+if you have a workstation you're contributing to more than one project you might want more
+
+16
+00:01:26,800 --> 00:01:31,760
+than one account so the takeaway is having multiple accounts is no longer frowned upon
+
+17
+00:01:31,760 --> 00:01:35,440
+the way it used to be it used to be that if you had multiple accounts you get into
+
+18
+00:01:35,440 --> 00:01:41,920
+you know finding yourself banned uh so that is no longer the case it's now apparently okay to
+
+19
+00:01:41,920 --> 00:01:45,840
+have multiple accounts and let's answer the question about why you might want one account
+
+20
+00:01:45,840 --> 00:01:48,560
+And then we'll answer the question about why you want two or more accounts.
+
+21
+00:01:48,560 --> 00:01:50,760
+The first question is, why do you want one account?
+
+22
+00:01:50,760 --> 00:01:58,140
+Without going into extreme detail about this, I can just tell you, you want discoverability.
+
+23
+00:01:58,140 --> 00:02:01,180
+We have an entire video on discoverability, the ways to do it.
+
+24
+00:02:01,180 --> 00:02:07,140
+But GitHub is the most important site for any technologist, hands down.
+
+25
+00:02:07,140 --> 00:02:14,000
+Hands down, it is the absolute number one most important site for you to be on.
+
+26
+00:02:14,000 --> 00:02:21,860
+uh quick little story here um i actually used to uh run skill stack and i i mentored um many kids
+
+27
+00:02:21,860 --> 00:02:28,180
+who were the children of of um you know vice presidents and ctos and stuff and one senior
+
+28
+00:02:28,180 --> 00:02:32,960
+executive vice president uh who was also a consultant and stuff um she used to like to
+
+29
+00:02:32,960 --> 00:02:38,460
+talk to me after class a lot and to get ideas uh she actually offered me a job for a quarter million
+
+30
+00:02:38,460 --> 00:02:47,180
+i have the email still um and anyway she wanted to know about you know getting github and all this
+
+31
+00:02:47,180 --> 00:02:56,080
+stuff and we're versus gitlab and you know we would talk about it and she came in and she was
+
+32
+00:02:56,080 --> 00:03:00,740
+oh github that's like everybody's got github everybody has a github account at my work and i'm
+
+33
+00:03:00,740 --> 00:03:07,620
+like yeah another another cto came in once while we were we had github up on the screen he he sat
+
+34
+00:03:07,620 --> 00:03:11,260
+in and watched you know us talk and he's like he made sure to tell everybody in the closet like
+
+35
+00:03:11,260 --> 00:03:14,980
+all of my people have github accounts we make sure to have github but this this one woman also
+
+36
+00:03:14,980 --> 00:03:21,620
+told me a story about um she goes i'm not supposed to tell you this but we subscribe our company it's
+
+37
+00:03:21,620 --> 00:03:28,620
+a big company that you would totally know we subscribe to this service that mines the best
+
+38
+00:03:28,620 --> 00:03:35,720
+talent from github and and sends us a very short list of the best possible people on github
+
+39
+00:03:35,720 --> 00:03:40,840
+um and there's since been a lot of services out there that have bubbled up that you can go in and
+
+40
+00:03:40,840 --> 00:03:47,280
+see what your github score is and stuff like that um but but i know very directly firsthand that at
+
+41
+00:03:47,280 --> 00:03:54,640
+least one very substantial company hired based on what another substantial company stealthily
+
+42
+00:03:54,640 --> 00:04:02,040
+did to identify candidates from github so if you are a technologist and you want a job
+
+43
+00:04:02,040 --> 00:04:09,480
+you want to make sure your GitHub represents you very very well so the first step of this is
+
+44
+00:04:09,480 --> 00:04:12,400
+getting a GitHub account we're going to do a separate video about how you can make a really
+
+45
+00:04:12,400 --> 00:04:19,160
+fancy landing profile page like I have here this this page by the way is more important than any
+
+46
+00:04:19,160 --> 00:04:26,120
+web page you would ever make because this page pops up for SEO it's the first thing that's going
+
+47
+00:04:26,120 --> 00:04:31,000
+to hit if you search for you it's going to be the first thing that any AI or any mining is going to
+
+48
+00:04:31,000 --> 00:04:37,880
+do plus it lets you control um you know your your stuff down here i'm having a really hard time
+
+49
+00:04:37,880 --> 00:04:43,440
+keeping myself from getting pulled into talking about making a profile page but that is a separate
+
+50
+00:04:43,440 --> 00:04:49,580
+thing um and so let's let's get back to one account why do you want one account you want
+
+51
+00:04:49,580 --> 00:04:53,140
+one account because they're going to find you people that are going to give you a job are going
+
+52
+00:04:53,140 --> 00:04:58,580
+to find you here and i've heard more than one story of people being offered jobs based on their
+
+53
+00:04:58,580 --> 00:05:01,180
+Get a profile alone and their contributions.
+
+54
+00:05:01,180 --> 00:05:05,460
+It's also important that you understand that the stuff that you put here,
+
+55
+00:05:05,460 --> 00:05:08,980
+we're going to come back to this topic when we start deciding what should we put here.
+
+56
+00:05:08,980 --> 00:05:10,980
+And I've already made videos about that.
+
+57
+00:05:10,980 --> 00:05:13,740
+You need a dot, you need a zet, you need a lab, you need your profile.
+
+58
+00:05:13,740 --> 00:05:17,200
+There are about four standard repos everybody should have.
+
+59
+00:05:17,200 --> 00:05:21,120
+And beyond that, it's mostly just a place to put your best work
+
+60
+00:05:21,120 --> 00:05:24,120
+so people can go make decisions about whether you're awesome or not.
+
+61
+00:05:24,120 --> 00:05:27,620
+And what you like to experiment with.
+
+62
+00:05:27,620 --> 00:05:28,280
+That's the point.
+
+63
+00:05:28,580 --> 00:05:33,860
+that's why you should have it and this the reason to have two accounts would be primarily because
+
+64
+00:05:33,860 --> 00:05:40,100
+you want to test right you want to have i mean either actually there's another reason that's
+
+65
+00:05:40,100 --> 00:05:45,060
+rather obvious that i didn't think about and that is if you're working at work you have a work
+
+66
+00:05:45,060 --> 00:05:51,460
+account and if you're a contractor you may actually have multiple work accounts um that use you know
+
+67
+00:05:51,460 --> 00:05:58,820
+a single sign-on or some sort of identity provider to log in and the names do not you know that's
+
+68
+00:05:58,820 --> 00:06:04,100
+very work and then you need something for your personal account uh in some cases you might want
+
+69
+00:06:04,100 --> 00:06:12,540
+yet another persona for you know a specific contribution to a specific organization um and
+
+70
+00:06:12,540 --> 00:06:16,340
+then the obvious the other obvious reason and this is the reason i'm doing this video today
+
+71
+00:06:16,340 --> 00:06:23,680
+is you need to test out things like GitHub Actions or GitHub Apps
+
+72
+00:06:23,680 --> 00:06:28,520
+or any of these things that depend on multiple,
+
+73
+00:06:28,520 --> 00:06:30,700
+you know, like, for example, if you wanted to practice
+
+74
+00:06:30,700 --> 00:06:35,700
+how to grant access to a collaborator to a private repo,
+
+75
+00:06:35,700 --> 00:06:40,600
+you can't test that without having a separate account.
+
+76
+00:06:40,600 --> 00:06:44,080
+Now, obviously, you could collaborate with another person to do that,
+
+77
+00:06:44,460 --> 00:06:49,100
+but if you want to set up your own automations and your own testing and your own learning about how
+
+78
+00:06:49,100 --> 00:06:55,180
+these things worked in order to understand github itself and the api for github and all of its
+
+79
+00:06:55,180 --> 00:07:00,380
+services then you you really need to create maybe one or two or three accounts and so so those are
+
+80
+00:07:00,380 --> 00:07:04,300
+the reasons you might have more than one or two accounts let's actually get into how to do this
+
+81
+00:07:04,300 --> 00:07:11,020
+um and i am going to leverage i'm going to do another video uh i already did another video on
+
+82
+00:07:11,020 --> 00:07:17,500
+web browsers and why you need a graphic one and i'm actually going to go ahead and add another
+
+83
+00:07:17,500 --> 00:07:22,540
+get a profile we talk about why and how you need to use one of these standard browsers
+
+84
+00:07:22,540 --> 00:07:30,940
+continue without an account we're going to go ahead and do that sometimes i like giving it a
+
+85
+00:07:30,940 --> 00:07:37,660
+special color because i just wanted to know you know uh you know who this who this user is i'm
+
+86
+00:07:37,660 --> 00:07:42,760
+i'm going to call this github this is this is in chrome by the way this is not in uh we're going
+
+87
+00:07:42,760 --> 00:07:51,840
+to say um github sample wait uh rvx uh no what should we call it what should we call it what
+
+88
+00:07:51,840 --> 00:08:05,140
+should i call my account rvx rob dot um uh test how about test one how about that how about that
+
+89
+00:08:05,140 --> 00:08:10,640
+how about that is that kind of is that kind of work is it going to need a dash in there i do not
+
+90
+00:08:10,640 --> 00:08:14,220
+know the reason i'm using the dot is because i'm we're going to i'm going to show you in github how
+
+91
+00:08:14,220 --> 00:08:20,780
+you can uh how you can um do this there's some cool things i'm sorry in google with a google
+
+92
+00:08:20,780 --> 00:08:26,960
+email system we'll talk about that separately okay so so this is now a new account there's
+
+93
+00:08:26,960 --> 00:08:35,100
+these other accounts that i have um and when we go to github it should be brand new um so yeah
+
+94
+00:08:35,100 --> 00:08:41,200
+so this is what you see when you see a brand new GitHub account. Um, let's go ahead. I,
+
+95
+00:08:41,200 --> 00:08:46,240
+it's been a while. So, uh, we probably should do the redo this video every year because these
+
+96
+00:08:46,240 --> 00:08:51,660
+kinds of services change every year. Lots of old videos, uh, sign up for GitHub. So this is kind
+
+97
+00:08:51,660 --> 00:08:57,020
+of cool. So I'm going to do another video on Google, but the reason you want a Gmail account
+
+98
+00:08:57,020 --> 00:09:05,100
+is so that you can um have multiple account multiple emails uh for this kind of thing and
+
+99
+00:09:05,100 --> 00:09:10,180
+there are many services but google uh gmail is really great for this let me let me show you why
+
+100
+00:09:10,180 --> 00:09:18,240
+so so i have uh you know my regular account which is you know this is already taken uh if i were to
+
+101
+00:09:18,240 --> 00:09:24,100
+do that it would probably say nope can't do it um but this is what i want to show you and and i'll
+
+102
+00:09:24,100 --> 00:09:30,380
+do another video about it so i do have a gmail called robma and you know at gmail.com right but
+
+103
+00:09:30,380 --> 00:09:37,000
+that's already been taken to but here's something really cool um the gmail accounts any gmail
+
+104
+00:09:37,000 --> 00:09:43,180
+account any after you can put anything after the dot or you can put anything after the plus
+
+105
+00:09:43,180 --> 00:09:51,300
+and they will all go to the same account yeah pretty cool huh um so basically you have this
+
+106
+00:09:51,300 --> 00:09:55,480
+what this means is that you can have multiple email accounts in one account. So you don't have
+
+107
+00:09:55,480 --> 00:10:01,300
+to go in and create a new email account for everything. This is particularly useful when
+
+108
+00:10:01,300 --> 00:10:07,260
+doing this kind of pseudo stuff. In fact, I have set this up before for a school one time.
+
+109
+00:10:07,260 --> 00:10:13,280
+There was a private school and they had, you know, lots and lots of students and we wanted
+
+110
+00:10:13,280 --> 00:10:17,780
+all of them to have their own email addresses, but we wanted them to be controlled by the teacher.
+
+111
+00:10:17,960 --> 00:10:24,340
+So the teacher created one email address for that class and then added plus whatever to the end of it.
+
+112
+00:10:24,340 --> 00:10:31,180
+So that each individual person had their own private email, but it would all get, it would all go to the same, to the same account.
+
+113
+00:10:31,180 --> 00:10:34,240
+It would all come into the same account, but they, that way they could use it.
+
+114
+00:10:34,240 --> 00:10:42,380
+They could use that singular account, uh, to create, you know, multiple GitHub accounts or like we're going to do so, or, or whatever, really.
+
+115
+00:10:42,380 --> 00:10:50,100
+um so so here we go arva arva at uh or actually plus and then we're going to put um i'm going to
+
+116
+00:10:50,100 --> 00:11:01,040
+put uh let's do gh um gh test i don't know should we make them consistent uh github
+
+117
+00:11:01,040 --> 00:11:10,920
+uh github did i say dot test what did i do did i do dot test or dash test i guess we could do
+
+118
+00:11:10,920 --> 00:11:21,720
+github test uh how about gh1 gh test one how about that that doesn't matter um sign up for
+
+119
+00:11:21,720 --> 00:11:24,780
+github you can actually change your identity later but i don't know if it's going to let me
+
+120
+00:11:24,780 --> 00:11:31,240
+use it plus there oh no this is email what am i talking about uh gmail.com sign up for for github
+
+121
+00:11:31,240 --> 00:11:40,000
+uh this does not work for proton mail unfortunately um i wish it did uh it doesn't but uh enter your
+
+122
+00:11:40,000 --> 00:11:45,200
+email. Let's begin the adventure. This is cool. Uh, it's been a long time since I created a new
+
+123
+00:11:45,200 --> 00:11:54,940
+account. So yeah, create a password. Don't tell anybody my password. Um, I'm trying to think of
+
+124
+00:11:54,940 --> 00:12:05,380
+what my password will be. Password is too short. Uh, all right. Just a second.
+
+125
+00:12:10,000 --> 00:12:14,820
+password may be compromised
+
+126
+00:12:14,820 --> 00:12:19,500
+um
+
+127
+00:12:19,500 --> 00:12:21,680
+how about
+
+128
+00:12:21,680 --> 00:12:23,360
+I'm trying to pick a good one
+
+129
+00:12:23,360 --> 00:12:26,640
+you know what the best password is
+
+130
+00:12:26,640 --> 00:12:28,660
+a very long one that you can't remember
+
+131
+00:12:28,660 --> 00:12:39,340
+it really is
+
+132
+00:12:39,340 --> 00:12:40,840
+The best password is a very long one.
+
+133
+00:12:40,840 --> 00:12:42,220
+That is easy.
+
+134
+00:12:42,220 --> 00:12:47,100
+Let me try again.
+
+135
+00:12:47,100 --> 00:12:50,000
+Can you guys guess it?
+
+136
+00:12:50,000 --> 00:13:00,040
+Wait, wait, wait.
+
+137
+00:13:00,040 --> 00:13:08,240
+Someone's going to pick it up.
+
+138
+00:13:09,340 --> 00:13:12,200
+Yeah, I know.
+
+139
+00:13:12,200 --> 00:13:13,640
+I feel like someone's going to pick that up.
+
+140
+00:13:13,640 --> 00:13:21,840
+My problem is I want to be able to remember it again.
+
+141
+00:13:21,840 --> 00:13:23,480
+I don't want to forget it.
+
+142
+00:13:23,480 --> 00:13:27,520
+Wait, wait, wait, wait, wait.
+
+143
+00:13:27,520 --> 00:13:36,760
+Whoa there.
+
+144
+00:13:38,080 --> 00:13:40,080
+You have exceeded a secondary rate limit.
+
+145
+00:13:40,080 --> 00:13:46,120
+I actually exceeded their API on the WebSocket's rate limit
+
+146
+00:13:46,120 --> 00:13:48,100
+because I'm making too long a password.
+
+147
+00:13:48,100 --> 00:13:52,240
+Are you going to let me use it?
+
+148
+00:13:52,240 --> 00:13:52,900
+No?
+
+149
+00:13:52,900 --> 00:13:54,160
+Damn.
+
+150
+00:13:54,160 --> 00:13:57,120
+They think I'm attacking them.
+
+151
+00:13:57,120 --> 00:14:06,840
+That is funny.
+
+152
+00:14:08,080 --> 00:14:14,300
+I need to write it down.
+
+153
+00:14:14,300 --> 00:14:16,900
+Okay, there we go.
+
+154
+00:14:16,900 --> 00:14:18,080
+What is my username going to be?
+
+155
+00:14:18,080 --> 00:14:22,760
+Rob.
+
+156
+00:14:22,760 --> 00:14:25,980
+Username may only contain
+
+157
+00:14:25,980 --> 00:14:27,800
+alphabetical characters or a single hyphen
+
+158
+00:14:27,800 --> 00:14:30,280
+and cannot begin with
+
+159
+00:14:30,280 --> 00:14:31,160
+or end with a hyphen.
+
+160
+00:14:31,160 --> 00:14:36,240
+GHtest1.
+
+161
+00:14:38,080 --> 00:14:47,560
+i mean that'll help me remember i guess i receive occasional product updates nope
+
+162
+00:14:47,560 --> 00:14:53,540
+verifying my account let's let the adventure begin oh look at this
+
+163
+00:14:53,540 --> 00:14:58,500
+this is probably not something you should see somebody's going to own my new account
+
+164
+00:14:58,500 --> 00:15:02,460
+it's very sad please solve this puzzle so we know you're a real person
+
+165
+00:15:02,460 --> 00:15:05,540
+verify
+
+166
+00:15:05,540 --> 00:15:09,420
+use the up arrows to pick the image
+
+167
+00:15:09,420 --> 00:15:10,560
+where all the darts add
+
+168
+00:15:10,560 --> 00:15:15,620
+this is hard
+
+169
+00:15:15,620 --> 00:15:20,480
+use the arrows to pick the image
+
+170
+00:15:20,480 --> 00:15:23,660
+where all the darts add up to the number in the left image
+
+171
+00:15:23,660 --> 00:15:25,940
+damn these are getting very complicated
+
+172
+00:15:25,940 --> 00:15:28,440
+AI is just too damn good
+
+173
+00:15:28,440 --> 00:15:38,800
+i don't what use the arrows to pick the image where all the darts add up to the number
+
+174
+00:15:38,800 --> 00:15:48,280
+wait don't they already oh i see oh i see i didn't see that i didn't realize it changed
+
+175
+00:15:48,280 --> 00:15:58,140
+yeah yeah that's not it 8 9 10 11 12 13 nope let's see 11 12 13 14 nope
+
+176
+00:15:58,140 --> 00:16:01,220
+eight plus nine nope
+
+177
+00:16:01,220 --> 00:16:02,620
+ten nope
+
+178
+00:16:02,620 --> 00:16:04,940
+how long is this going to take
+
+179
+00:16:04,940 --> 00:16:06,900
+I can't count
+
+180
+00:16:06,900 --> 00:16:09,040
+eleven twelve thirteen
+
+181
+00:16:09,040 --> 00:16:09,760
+fourteen
+
+182
+00:16:09,760 --> 00:16:11,500
+nope
+
+183
+00:16:11,500 --> 00:16:13,320
+ten nope
+
+184
+00:16:13,320 --> 00:16:15,220
+eight nine ten nope
+
+185
+00:16:15,220 --> 00:16:17,680
+eleven twelve
+
+186
+00:16:17,680 --> 00:16:19,620
+thirteen fourteen fifteen sixteen seventeen nope
+
+187
+00:16:19,620 --> 00:16:20,620
+ten
+
+188
+00:16:20,620 --> 00:16:23,500
+oh my god
+
+189
+00:16:23,500 --> 00:16:25,640
+this is taking
+
+190
+00:16:25,640 --> 00:16:27,480
+forever what the hell
+
+191
+00:16:27,480 --> 00:16:34,300
+no use the arrows to pick the image where all the darts add up to the number in the left image 15
+
+192
+00:16:34,300 --> 00:16:45,720
+no 8 9 10 11 12 no 9 plus 7 is 16 right
+
+193
+00:16:45,720 --> 00:16:49,380
+back
+
+194
+00:16:49,380 --> 00:16:52,560
+you see the 8.7 one
+
+195
+00:16:52,560 --> 00:16:55,200
+8.7
+
+196
+00:16:55,200 --> 00:16:57,660
+oh the ones that have the darts in them
+
+197
+00:16:57,660 --> 00:16:58,700
+I am so dumb
+
+198
+00:16:58,700 --> 00:17:01,600
+I am much less intelligent
+
+199
+00:17:01,600 --> 00:17:02,160
+than an AI
+
+200
+00:17:02,160 --> 00:17:04,460
+I didn't realize that there were the darts
+
+201
+00:17:04,460 --> 00:17:05,380
+it was darts there
+
+202
+00:17:05,380 --> 00:17:06,900
+I thought I was adding them all together
+
+203
+00:17:06,900 --> 00:17:07,680
+I am so stupid
+
+204
+00:17:07,680 --> 00:17:09,060
+you know why?
+
+205
+00:17:09,060 --> 00:17:10,640
+because the first one had darts and everything
+
+206
+00:17:10,640 --> 00:17:12,400
+and I thought oh they all had darts in them
+
+207
+00:17:12,400 --> 00:17:13,740
+okay
+
+208
+00:17:14,380 --> 00:17:16,500
+Now, I feel really dumb.
+
+209
+00:17:16,500 --> 00:17:19,200
+Let's see.
+
+210
+00:17:19,200 --> 00:17:20,280
+8 plus 6.
+
+211
+00:17:20,280 --> 00:17:23,100
+Yeah, there we go.
+
+212
+00:17:23,100 --> 00:17:27,820
+Aren't you so glad you watched that entire video?
+
+213
+00:17:27,820 --> 00:17:28,720
+I've got to do it again?
+
+214
+00:17:28,720 --> 00:17:31,960
+How intelligent do they think I am?
+
+215
+00:17:31,960 --> 00:17:34,760
+Oh, my God.
+
+216
+00:17:34,760 --> 00:17:36,500
+Let's see.
+
+217
+00:17:36,500 --> 00:17:37,100
+7.
+
+218
+00:17:37,100 --> 00:17:40,200
+12.
+
+219
+00:17:40,200 --> 00:17:40,900
+13.
+
+220
+00:17:40,900 --> 00:17:42,760
+18.
+
+221
+00:17:43,740 --> 00:17:55,800
+seven and five is 12 12 and eight is 20 this is hard my brain is melting seven
+
+222
+00:17:55,800 --> 00:18:11,760
+and sixteen no ten no let's see 17 no this is how slow my CPU is I have a very
+
+223
+00:18:11,760 --> 00:18:25,380
+slow cpu i do i do have a very slow cpu 10 15 let's see 10 15 16 17 18 19 20 21 did i get that
+
+224
+00:18:25,380 --> 00:18:36,840
+wrong uh it seems like it could be it why are there two darts there oh wait wait wait it's 21
+
+225
+00:18:41,760 --> 00:18:48,920
+Audio challenge, but this is insane. Oh, I can't hear anything
+
+226
+00:18:48,920 --> 00:18:58,440
+Oh my god
+
+227
+00:18:58,440 --> 00:19:03,280
+Press play type the number of songs that change instruments
+
+228
+00:19:03,280 --> 00:19:07,620
+Oh my god, I don't know which one's easier
+
+229
+00:19:07,620 --> 00:19:10,600
+I'm gonna be doing this for 25 minutes
+
+230
+00:19:10,600 --> 00:19:12,700
+protect
+
+231
+00:19:12,700 --> 00:19:14,400
+your account. Verify.
+
+232
+00:19:14,400 --> 00:19:16,180
+Here we go again.
+
+233
+00:19:16,180 --> 00:19:18,740
+UCR has to pick an image where the darts add up to the numbers.
+
+234
+00:19:18,740 --> 00:19:19,740
+No.
+
+235
+00:19:19,740 --> 00:19:21,640
+No.
+
+236
+00:19:21,640 --> 00:19:24,360
+6, 7, 8, 9, 10.
+
+237
+00:19:24,360 --> 00:19:26,640
+That's it. Okay, good.
+
+238
+00:19:26,640 --> 00:19:28,380
+How many of these do we have to do?
+
+239
+00:19:28,380 --> 00:19:32,980
+They really think I'm a bot. They must.
+
+240
+00:19:32,980 --> 00:19:34,920
+UCR has to pick an image
+
+241
+00:19:34,920 --> 00:19:36,600
+where the darts add up to the numbers I left.
+
+242
+00:19:36,600 --> 00:19:38,160
+9, 10, 11. Nope.
+
+243
+00:19:40,500 --> 00:19:43,860
+This is 9, 10, 12, 13 now.
+
+244
+00:19:43,860 --> 00:19:46,700
+God dang it.
+
+245
+00:19:46,700 --> 00:19:47,500
+12, yes.
+
+246
+00:19:47,500 --> 00:19:50,860
+I got to do eight of these?
+
+247
+00:19:50,860 --> 00:19:53,400
+Oh, my God.
+
+248
+00:19:53,400 --> 00:19:55,040
+I wish I could stop the video right now.
+
+249
+00:19:55,040 --> 00:19:56,320
+Actually, I can.
+
+250
+00:19:56,320 --> 00:20:01,440
+I think I just, did I pause the video?
+
+251
+00:20:01,440 --> 00:20:03,240
+Did the video pause?
+
+252
+00:20:03,240 --> 00:20:06,580
+Did the recording pause?
+
+253
+00:20:06,580 --> 00:20:07,420
+It doesn't look like it did.
+
+254
+00:20:08,600 --> 00:20:10,780
+I have a new button for pausing video.
+
+255
+00:20:10,780 --> 00:20:11,900
+I'm trying to get it to work.
+
+256
+00:20:11,900 --> 00:20:13,080
+It doesn't look like it's working, though.
+
+257
+00:20:13,080 --> 00:20:15,400
+Wait.
+
+258
+00:20:15,400 --> 00:20:16,740
+Damn it.
+
+259
+00:20:16,740 --> 00:20:18,220
+Give me a second.
+
+260
+00:20:18,220 --> 00:20:19,720
+I'm trying something new here.
+
+261
+00:20:19,720 --> 00:20:21,600
+Stop recording.
+
+262
+00:20:21,600 --> 00:20:24,160
+Where's the pause button?
+
+263
+00:20:24,160 --> 00:20:26,380
+All right.
+
+264
+00:20:26,380 --> 00:20:27,120
+Pause.
+
+265
+00:20:27,120 --> 00:20:29,800
+I don't think my pause is working on this one.
+
+266
+00:20:29,800 --> 00:20:31,860
+No, it's not.
+
+267
+00:20:31,860 --> 00:20:32,760
+Check one, two.
+
+268
+00:20:32,760 --> 00:20:35,380
+I don't know why it doesn't have pause.
+
+269
+00:20:35,380 --> 00:20:37,520
+It doesn't.
+
+270
+00:20:37,520 --> 00:20:38,240
+It just says recording.
+
+271
+00:20:38,480 --> 00:20:40,380
+I used to have, there used to be a little pause button.
+
+272
+00:20:40,380 --> 00:20:41,780
+Mine doesn't have a pause button.
+
+273
+00:20:41,780 --> 00:20:45,540
+Anyway, I don't, I'm going to have to do a new video.
+
+274
+00:20:45,540 --> 00:20:46,860
+This is insane.
+
+275
+00:20:46,860 --> 00:20:49,120
+This is insane.
+
+276
+00:20:49,120 --> 00:20:51,020
+All right, let's try this again.
+
+277
+00:20:51,020 --> 00:20:52,080
+No.
+
+278
+00:20:52,080 --> 00:20:55,620
+No.
+
+279
+00:20:55,620 --> 00:20:58,100
+No.
+
+280
+00:20:58,100 --> 00:20:59,300
+No.
+
+281
+00:20:59,300 --> 00:21:00,780
+No.
+
+282
+00:21:00,780 --> 00:21:02,260
+No.
+
+283
+00:21:02,260 --> 00:21:04,140
+No.
+
+284
+00:21:04,140 --> 00:21:05,800
+No.
+
+285
+00:21:05,800 --> 00:21:07,400
+Yes.
+
+286
+00:21:08,480 --> 00:21:10,560
+I got to do like nine of these?
+
+287
+00:21:10,560 --> 00:21:11,880
+Are you crazy?
+
+288
+00:21:11,880 --> 00:21:13,460
+This is insane.
+
+289
+00:21:13,460 --> 00:21:16,200
+8, 9, 10, 12.
+
+290
+00:21:16,200 --> 00:21:16,960
+No.
+
+291
+00:21:16,960 --> 00:21:19,520
+No.
+
+292
+00:21:19,520 --> 00:21:20,580
+No.
+
+293
+00:21:20,580 --> 00:21:21,480
+No.
+
+294
+00:21:21,480 --> 00:21:23,260
+5, 6, no.
+
+295
+00:21:23,260 --> 00:21:25,020
+7, no.
+
+296
+00:21:25,020 --> 00:21:26,080
+No.
+
+297
+00:21:26,080 --> 00:21:27,420
+No.
+
+298
+00:21:27,420 --> 00:21:30,840
+No, no, no.
+
+299
+00:21:30,840 --> 00:21:31,980
+Oh, my God.
+
+300
+00:21:31,980 --> 00:21:33,620
+6, 7, 8, 9.
+
+301
+00:21:33,620 --> 00:21:34,220
+Yes.
+
+302
+00:21:37,220 --> 00:21:42,840
+No, no, no, no, no, no, yes
+
+303
+00:21:42,840 --> 00:21:53,320
+This is crazy. This is so freaking crazy. No, no, no, no, no, no, no, no, no
+
+304
+00:21:53,320 --> 00:21:57,380
+No, no, no, oh
+
+305
+00:21:57,380 --> 00:22:02,060
+Yes, oh
+
+306
+00:22:03,980 --> 00:22:06,120
+please god make it stop
+
+307
+00:22:06,120 --> 00:22:07,420
+please make it stop
+
+308
+00:22:07,420 --> 00:22:10,260
+this is like a reason to not do this
+
+309
+00:22:10,260 --> 00:22:10,600
+live
+
+310
+00:22:10,600 --> 00:22:17,860
+oh hey look
+
+311
+00:22:17,860 --> 00:22:19,580
+oh
+
+312
+00:22:19,580 --> 00:22:21,840
+finally I gotta do two of these
+
+313
+00:22:21,840 --> 00:22:24,540
+enter the code
+
+314
+00:22:24,540 --> 00:22:28,140
+we sent a launch code to my
+
+315
+00:22:28,140 --> 00:22:28,660
+email address
+
+316
+00:22:28,660 --> 00:22:32,120
+alright well
+
+317
+00:22:32,120 --> 00:22:44,400
+hopefully you won't get to see it um i mean we'll save it into this account yeah i gotta go get my
+
+318
+00:22:44,400 --> 00:22:49,560
+account now my launch code i'm kind of glad i'm going through this because there's going to be at
+
+319
+00:22:49,560 --> 00:23:00,080
+least one person's like man this is hard you would be surprised um seriously like people people who
+
+320
+00:23:00,080 --> 00:23:04,960
+You are, I hope this doesn't, like, let you hack me.
+
+321
+00:23:04,960 --> 00:23:09,560
+All right, I'm going to make it just a little bit harder for you to hack me.
+
+322
+00:23:09,560 --> 00:23:11,540
+Just a little bit harder.
+
+323
+00:23:11,540 --> 00:23:12,680
+Not completely.
+
+324
+00:23:12,680 --> 00:23:15,240
+Please don't hack me.
+
+325
+00:23:15,240 --> 00:23:17,100
+I'm trying to do good things here.
+
+326
+00:23:17,100 --> 00:23:18,860
+Welcome to GitHub.
+
+327
+00:23:18,860 --> 00:23:20,220
+All right.
+
+328
+00:23:20,220 --> 00:23:21,720
+Main.
+
+329
+00:23:29,600 --> 00:23:32,540
+Rob's training AI
+
+330
+00:23:32,540 --> 00:23:33,280
+absolutely
+
+331
+00:23:33,280 --> 00:23:34,880
+they do
+
+332
+00:23:34,880 --> 00:23:36,780
+how many team members
+
+333
+00:23:36,780 --> 00:23:38,280
+will be working with you
+
+334
+00:23:38,280 --> 00:23:39,840
+just me
+
+335
+00:23:39,840 --> 00:23:44,700
+I should be recording
+
+336
+00:23:44,700 --> 00:23:45,720
+I mean it says
+
+337
+00:23:45,720 --> 00:23:48,200
+I went to go to my pause thing
+
+338
+00:23:48,200 --> 00:23:48,840
+and it didn't work
+
+339
+00:23:48,840 --> 00:23:50,220
+so my pausing is not working
+
+340
+00:23:50,220 --> 00:23:51,080
+apparently it's still recording
+
+341
+00:23:51,080 --> 00:23:52,900
+yeah
+
+342
+00:23:52,900 --> 00:23:54,620
+I don't know
+
+343
+00:23:54,620 --> 00:23:56,040
+there's no way to prove that though
+
+344
+00:23:56,040 --> 00:23:57,980
+that's my yoga chill
+
+345
+00:23:57,980 --> 00:23:59,360
+okay just me continue
+
+346
+00:23:59,360 --> 00:24:02,140
+I mean I had to do this anyway so
+
+347
+00:24:02,140 --> 00:24:04,520
+what specific features are you interested
+
+348
+00:24:04,520 --> 00:24:05,340
+in using
+
+349
+00:24:05,340 --> 00:24:08,600
+code spaces pull request
+
+350
+00:24:08,600 --> 00:24:10,320
+notification code review code review assignments
+
+351
+00:24:10,320 --> 00:24:12,460
+code owners draft pool protect I don't think I need to put
+
+352
+00:24:12,460 --> 00:24:13,240
+any of this here
+
+353
+00:24:13,240 --> 00:24:18,460
+I mean is it going to try to
+
+354
+00:24:18,460 --> 00:24:20,460
+give me skip personalization yes please
+
+355
+00:24:20,460 --> 00:24:22,340
+oh damn
+
+356
+00:24:22,340 --> 00:24:23,440
+look at this
+
+357
+00:24:23,440 --> 00:24:25,440
+wow
+
+358
+00:24:25,440 --> 00:24:27,780
+this is like the first time I've never
+
+359
+00:24:27,780 --> 00:24:34,220
+this is like i'm glad i'm doing this this is like first time you know thing uh hey look rust
+
+360
+00:24:34,220 --> 00:24:37,400
+it's the first thing it recommended
+
+361
+00:24:37,400 --> 00:24:49,620
+congratulations uh hey look i can make my thing this is great i did not know a thing create your
+
+362
+00:24:49,620 --> 00:24:54,200
+first project this is actually kind of cool because i i'm you know i'm so used to having
+
+363
+00:24:54,200 --> 00:25:05,500
+this yeah should i should i make a profile page your repository is your profile i mean you guys
+
+364
+00:25:05,500 --> 00:25:09,900
+can play with stuff i don't we're not gonna waste time all right so we have it here now you can
+
+365
+00:25:09,900 --> 00:25:15,080
+click on create a repository here and let's actually go ahead and do that let's make one
+
+366
+00:25:15,080 --> 00:25:22,040
+let's use a repository that you might want let's call it uh notes or a code book um
+
+367
+00:25:22,040 --> 00:25:28,740
+um you can call it notes you can call it zet um and we're gonna make it private
+
+368
+00:25:28,740 --> 00:25:37,980
+and yeah this is like my notes about stuff uh add a readme yes we're gonna do markdown we're
+
+369
+00:25:37,980 --> 00:25:43,280
+gonna do a whole thing on markdown later uh get ignore no choose license no license because
+
+370
+00:25:43,280 --> 00:25:51,360
+private so we don't care create the repository um hey uh and we're gonna do a whole video about
+
+371
+00:25:51,360 --> 00:25:56,420
+how to edit these notes. Uh, you can preview them. Uh, it's a great place, great place to start
+
+372
+00:25:56,420 --> 00:26:05,480
+taking notes. Um, you know, uh, something here and just, you know, click on commit here, update,
+
+373
+00:26:05,480 --> 00:26:09,620
+read me, commit to the main branch. Normally you wouldn't do that, but yes, this for notes is fine.
+
+374
+00:26:09,620 --> 00:26:17,200
+And there you go. So we've got one of these accounts created. Um, and that is really it. So,
+
+375
+00:26:17,200 --> 00:26:23,300
+so the next question is how do you connect to this account? Um, however, this video is already
+
+376
+00:26:23,300 --> 00:26:28,800
+really long. So, uh, we're going to end this video here about how to create the GitHub account,
+
+377
+00:26:28,800 --> 00:26:34,300
+why you might want an account, why you want more than one. Um, go ahead and repeat that,
+
+378
+00:26:34,300 --> 00:26:39,740
+you know, as many times as you need for however many accounts. I'm going to create, uh, two more
+
+379
+00:26:39,740 --> 00:26:47,040
+accounts, um, using this method, uh, so that I have my main account and then I have three accounts
+
+380
+00:26:47,040 --> 00:26:54,680
+that I can use um to test uh other github things uh related to the privacy between the accounts
+
+381
+00:26:54,680 --> 00:27:00,480
+I want to simulate you know a team of github developers um who are collaborating with each
+
+382
+00:27:00,480 --> 00:27:04,900
+other and that kind of thing and that some of that stuff you can't really test uh unless you
+
+383
+00:27:04,900 --> 00:27:10,760
+have multiple accounts so that's that's the reason to do it um I'm so sorry you had to I hope I hope
+
+384
+00:27:10,760 --> 00:27:15,880
+you fast forwarded past the part where I was like screwing around with the passwords um but now you
+
+385
+00:27:15,880 --> 00:27:20,780
+know you know about that and you know why you might want a github account um we will be making
+
+386
+00:27:20,780 --> 00:27:26,480
+other videos about specific elements of github uh after this so watch for those videos and don't
+
+387
+00:27:26,480 --> 00:27:33,560
+forget the beginner boost every year may the fork but check us out on s-k-i-l-s-t-a-k.io
+

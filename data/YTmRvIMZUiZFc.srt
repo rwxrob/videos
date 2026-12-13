@@ -1,0 +1,576 @@
+1
+00:00:00,000 --> 00:00:08,600
+common errors you're going to get with Go dependencies on private modules. And this video
+
+2
+00:00:08,600 --> 00:00:14,100
+is going to relate to a lot of different things all at the same time. But it's for people who want
+
+3
+00:00:14,100 --> 00:00:19,280
+to build Go projects that have dependencies on private modules. I made another video where I go
+
+4
+00:00:19,280 --> 00:00:23,840
+through the five different ways to get around this. This one is going to have more hands-on.
+
+5
+00:00:23,840 --> 00:00:27,420
+It's going to be more, this is exactly what the error looks like, and this is how you fix the error.
+
+6
+00:00:28,260 --> 00:00:34,040
+And we're also going to talk about an option number six, which you may not have thought
+
+7
+00:00:34,040 --> 00:00:40,180
+of, called GoVendoring to get around this problem, particularly in the case where your
+
+8
+00:00:40,180 --> 00:00:46,640
+entire enterprise is effectively full of private repos now because you are on Go Enterprise
+
+9
+00:00:46,640 --> 00:00:52,840
+Cloud, which has turned every one of your otherwise public enterprise server repos into
+
+10
+00:00:52,840 --> 00:01:01,320
+private inner source repos under a specific organization, which Go hates. Go absolutely
+
+11
+00:01:01,320 --> 00:01:07,820
+hates private things. It wasn't set up to do it. Everything that's ever been done to have to deal
+
+12
+00:01:07,820 --> 00:01:13,840
+with private modules has always been tacked on and sometimes in a kind of not so clear way. So
+
+13
+00:01:13,840 --> 00:01:17,820
+we're going to go through all those errors right now. The first error is this. So let me summarize
+
+14
+00:01:17,820 --> 00:01:25,500
+really quick we have we have a couple of accounts here we have the gh test 2 account which is um
+
+15
+00:01:25,500 --> 00:01:31,500
+this is with a you know it's just an account on github where we're creating a an application
+
+16
+00:01:31,500 --> 00:01:40,220
+that we want to use our package so we're gonna go use this we want to use this private package
+
+17
+00:01:40,220 --> 00:01:46,380
+which has print hello world in it and this is um by the way these um these tmux windows are
+
+18
+00:01:47,180 --> 00:01:52,060
+uh the equivalent to separate accounts as if i was logging into separate machines you can see the
+
+19
+00:01:52,060 --> 00:01:56,940
+machine the account here and and you can see they're all the same container but it's effectively
+
+20
+00:01:56,940 --> 00:02:01,660
+different accounts so pretend like these are different users all right um and the all of
+
+21
+00:02:01,660 --> 00:02:11,660
+these users are under the same organization the organization is um uh gh test org 2. so so these
+
+22
+00:02:12,460 --> 00:02:21,260
+these repos i'm sorry these users these these github accounts have access read access to each
+
+23
+00:02:21,260 --> 00:02:27,500
+other and that's covered in a separate video but they're all under the same organization so so to
+
+24
+00:02:27,500 --> 00:02:36,540
+be very precise rwx rob gh test 2 account has ownership and and read and write access to go
+
+25
+00:02:36,540 --> 00:02:43,980
+command with priv depth only nobody else in the organization can see that however its dependency
+
+26
+00:02:43,980 --> 00:02:51,900
+is and this is why we're doing the video it has a dependency on a repo that was that started out
+
+27
+00:02:51,900 --> 00:02:56,940
+owned by somebody else and got moved into the organization as if simulating simulating a
+
+28
+00:02:56,940 --> 00:03:02,780
+migration such as under enterprise cloud inner source it has been this private go package was
+
+29
+00:03:02,780 --> 00:03:10,220
+migrated into here and we're going to now look at that so here it is um the first thing you'll notice
+
+30
+00:03:10,220 --> 00:03:15,660
+is when we did the migration actually i forgot to change the module path line it is very important
+
+31
+00:03:15,660 --> 00:03:23,980
+that you understand if you are migrating to a different github location your go code will have
+
+32
+00:03:23,980 --> 00:03:29,100
+to be touched it will have to be changed you'll have to change the module line as you can see here
+
+33
+00:03:29,100 --> 00:03:34,620
+and you'll have to upgrade the patch level of the version through tagging so you know you can look
+
+34
+00:03:34,620 --> 00:03:38,860
+at the tag whoops uh there it is version 002 there's a little pearl arrow there because of the
+
+35
+00:03:38,860 --> 00:03:50,140
+container so um so anyway that that that is that's what's up and we uh so so again the the the library
+
+36
+00:03:50,140 --> 00:03:57,340
+that we now have a dependency on uh that contains the code we want to run in this private repo is now
+
+37
+00:03:57,340 --> 00:04:09,340
+owned by this organization and the ghtest1 user is has because it's you know test one user is also
+
+38
+00:04:09,340 --> 00:04:17,740
+the owner of the organization in this case so the rwx rob gh test org 2 is the organizational path
+
+39
+00:04:17,740 --> 00:04:23,500
+name for the package but you can see that this is under the gh test one account it's as if this
+
+40
+00:04:23,500 --> 00:04:29,300
+account user is just working on this and maintaining this so so anybody with
+
+41
+00:04:29,300 --> 00:04:35,260
+right access in the organization I have gh Rob I have Rob test one test two and
+
+42
+00:04:35,260 --> 00:04:39,540
+test three all of these people have different membership on the different
+
+43
+00:04:39,540 --> 00:04:45,520
+things as you can see this this person has ownership has admin on everything
+
+44
+00:04:45,520 --> 00:04:50,260
+because they're the owner of the organization we have gh test two which
+
+45
+00:04:50,260 --> 00:04:55,860
+has a bunch of private repos and you can see they have read on everything only by design
+
+46
+00:04:55,860 --> 00:05:04,980
+for the record this used to have admin access on private go package because it was transferred to
+
+47
+00:05:04,980 --> 00:05:12,100
+the organization by the this this um this gh test2 account originally and i had to take away
+
+48
+00:05:12,100 --> 00:05:20,020
+uh the read-only access to that repo um this is probably the content for another video but whatever
+
+49
+00:05:20,260 --> 00:05:25,780
+So rwxrob test three, uh, we can see here what access they have, same as the other one.
+
+50
+00:05:25,780 --> 00:05:27,460
+They have no, no access to anything.
+
+51
+00:05:27,460 --> 00:05:34,540
+So, so this is a simulated organization, um, with, you know, simulated access to the organization
+
+52
+00:05:34,540 --> 00:05:38,780
+as you would set up in a GitHub enterprise cloud environment.
+
+53
+00:05:38,780 --> 00:05:47,140
+Um, and you can see that each of those accounts has, you know, one of three levels, uh, of
+
+54
+00:05:47,140 --> 00:05:55,760
+access to be granted to each repo by default by the way any new uh member of the organization
+
+55
+00:05:55,760 --> 00:06:00,960
+has read-only access i don't know if your organization has set up to do that same thing
+
+56
+00:06:00,960 --> 00:06:05,380
+i don't even know if my organization is set up to do that same default but that is the default on
+
+57
+00:06:05,380 --> 00:06:12,460
+github um so what does this have to go to do with go now right so so we now have this library
+
+58
+00:06:12,460 --> 00:06:23,420
+that has been tagged um vic uh i forget what my tag command is actually uh latest and exit no let's
+
+59
+00:06:23,420 --> 00:06:33,480
+see test tag f push no uh vic latest i don't remember how to there it is get tag get tag i
+
+60
+00:06:33,480 --> 00:06:38,940
+guess that just gets okay so so those are the tags on here um and we had to do that when we
+
+61
+00:06:38,940 --> 00:06:43,820
+were doing the migration so this what i'm trying to say here is that this this this private go
+
+62
+00:06:43,820 --> 00:06:49,600
+package is private but it is now ready to be used the problem is that it's private it's private and
+
+63
+00:06:49,600 --> 00:06:53,760
+so i'm going to show you now the errors that you're going to get that are very very cryptic when
+
+64
+00:06:53,760 --> 00:06:58,620
+you're first just coming to go here like what the heck is this error about and you just want to use
+
+65
+00:06:58,620 --> 00:07:02,620
+the thing right so the first thing you might do is you write your little program you put your little
+
+66
+00:07:02,620 --> 00:07:08,520
+import here um and then you you know you go to build it and you forget that you need to do a go
+
+67
+00:07:08,520 --> 00:07:14,500
+get it's very common and you see this error it's like nope you need to get this module you got to
+
+68
+00:07:14,500 --> 00:07:19,300
+add it i'm like okay i'm gonna do that so you come over here and you do your go get you know
+
+69
+00:07:19,300 --> 00:07:24,500
+cut and paste this and i'm gonna do your go get and you're gonna get this area what the heck is
+
+70
+00:07:24,500 --> 00:07:33,920
+this error okay so this this error says basically i have no way to even check on the repo this is go
+
+71
+00:07:33,920 --> 00:07:40,680
+trying to use git to get the information by default for this module the module dependency
+
+72
+00:07:40,680 --> 00:07:45,900
+the private go package module and it can't do it because it assumes https authentication by
+
+73
+00:07:45,900 --> 00:07:52,160
+default now there's two ways to get around this problem the first way you're going to read about
+
+74
+00:07:52,160 --> 00:07:58,860
+a lot and that's using a personal access token which is an https thing uh there's there's another
+
+75
+00:07:58,860 --> 00:08:04,800
+way some people will say is the official way and that is to use a dot net rc file uh which go will
+
+76
+00:08:04,800 --> 00:08:10,500
+observe above beyond anything else before it even gets to get right if there's a net rc file use the
+
+77
+00:08:10,500 --> 00:08:16,600
+https credentials in the net rc file it's for a specific domain and it will go get those things
+
+78
+00:08:16,600 --> 00:08:22,820
+you can look at those two ways uh the most common workaround for this however is and and this is
+
+79
+00:08:22,820 --> 00:08:31,540
+of intuitive is to get um go to use ssh for github because github you know most of the time all of
+
+80
+00:08:31,540 --> 00:08:35,140
+you know most of us are using still using ssh keys for that because we don't want it to deal with
+
+81
+00:08:35,140 --> 00:08:40,740
+refreshing a pat every 180 days or whatever even though we might be using the github command line
+
+82
+00:08:40,740 --> 00:08:46,820
+tool which of course requires a personal access token that is a deep deep rabbit hole we're not
+
+83
+00:08:46,820 --> 00:08:53,620
+going to go down now what we want to do is get this to use ssh instead of http so the command
+
+84
+00:08:53,620 --> 00:08:57,700
+for that and you can actually type this in but i'm going to show you the command i actually
+
+85
+00:08:57,700 --> 00:09:05,300
+queued it up here um someplace there we go this command is is a good one to memorize because you
+
+86
+00:09:05,300 --> 00:09:12,580
+can put it in your cicd if you want to put this in your cicd actions you can put it as a run line
+
+87
+00:09:12,580 --> 00:09:22,180
+in your github actions and it this will actually tell uh this will tell git itself to use ssh
+
+88
+00:09:22,180 --> 00:09:30,900
+instead of https by the way do not forget this trailing slash i must have lost 40 minutes on that
+
+89
+00:09:30,900 --> 00:09:36,900
+so by doing that you can add that in there if you want to you can just go in and add it instead you
+
+90
+00:09:36,900 --> 00:09:41,820
+You can go in here and add it right here and add those lines just like anything else.
+
+91
+00:09:41,820 --> 00:09:42,420
+Okay.
+
+92
+00:09:42,420 --> 00:09:47,520
+As soon as you have that, now Go is going to use Git.
+
+93
+00:09:47,520 --> 00:09:56,400
+And when it tries to use Git, it will know to try to use SSH instead of HTTPS.
+
+94
+00:09:56,400 --> 00:10:03,060
+So this is Go attempting to use Git and then Git seeing its configuration saying, hey,
+
+95
+00:10:03,060 --> 00:10:10,980
+for a goodhub.com domain if you get in an https try ssh instead so that's how that's what's going
+
+96
+00:10:10,980 --> 00:10:15,380
+on behind the scenes and so then we do our go get and we get another error you're like you're like
+
+97
+00:10:15,380 --> 00:10:23,300
+pulling the remaining hair you have out what the hell is this about this is because your git um
+
+98
+00:10:23,300 --> 00:10:30,340
+your go is trying to do its regular very secure check of the checksum to make sure that your
+
+99
+00:10:30,340 --> 00:10:35,420
+package you're trying to get is the actual package. And so there is a cache out there
+
+100
+00:10:35,420 --> 00:10:40,500
+that it protects you. And by the way, this is a good thing. This is a good thing. You should be
+
+101
+00:10:40,500 --> 00:10:45,420
+happier getting this error. This means that you're protected. This means that Go is trying to make
+
+102
+00:10:45,420 --> 00:10:51,480
+sure that you're actually downloading the thing that hasn't been tampered with, unlike NPM did
+
+103
+00:10:51,480 --> 00:10:56,600
+some years ago, which allowed the biggest internet worm in history. So, you know, you want to be
+
+104
+00:10:56,600 --> 00:11:03,800
+happy that this exists but right now it's annoying because it's like um you know we are not it's
+
+105
+00:11:03,800 --> 00:11:08,240
+trying it's doing some really stupid stuff it's like why what terminal what it's trying to prompt
+
+106
+00:11:08,240 --> 00:11:13,940
+you for things this is really just because it's trying to authenticate against the proxy server
+
+107
+00:11:13,940 --> 00:11:18,600
+the checksum check and there's a lot of ways to get around this but the most standard way to get
+
+108
+00:11:18,600 --> 00:11:26,840
+around this is to set go private and go private uses a glob so you can say for github.com in this
+
+109
+00:11:26,840 --> 00:11:34,240
+case we're going to be very precise we're going to say i don't want this thing to um be you know
+
+110
+00:11:34,240 --> 00:11:40,780
+i only want this one to be if you if you just put this part without the other part it will do it for
+
+111
+00:11:40,780 --> 00:11:47,160
+the entire thing that means it will never check checksums at all there's another there are two
+
+112
+00:11:47,160 --> 00:11:55,640
+more uh environment variables there's go there's go uh there's go no sum and go i think no proxy
+
+113
+00:11:55,640 --> 00:12:01,680
+and you might want to read about those search about those and understand them uh they allow
+
+114
+00:12:01,680 --> 00:12:07,360
+different granularity in in how you do this but for our cases right now we just want to add this
+
+115
+00:12:07,360 --> 00:12:13,640
+and definitely you might want to add this to your um this and i mean either you're adding it to your
+
+116
+00:12:13,640 --> 00:12:18,100
+cicd and you're setting that environment variable or you're adding it to if you're just doing an
+
+117
+00:12:18,100 --> 00:12:24,300
+you know an interactive user you probably want to put that in your um in your own configuration
+
+118
+00:12:24,300 --> 00:12:29,980
+file you know your bash rc somehow um but by exporting that now when we try to do that same
+
+119
+00:12:29,980 --> 00:12:36,260
+command now we're going to get through and you can see that it went ahead and it added it added
+
+120
+00:12:36,260 --> 00:12:43,440
+version 0.0.2 instead of that big long 0.0.0 no you know without a tag by the way please tag
+
+121
+00:12:43,440 --> 00:12:50,760
+your please please please tag your go packages i do i have to say this i guess i do people so many
+
+122
+00:12:50,760 --> 00:12:56,020
+people don't on major projects they're untagged uh they have dependencies on them and the whole i
+
+123
+00:12:56,020 --> 00:13:02,080
+made a whole ranty video about people who not using simber particularly for go and please go
+
+124
+00:13:02,080 --> 00:13:09,520
+check that out so you want that right even if it's that level okay so now what can i do can i
+
+125
+00:13:09,520 --> 00:13:14,040
+do my build go build this is the success the moment of success i could go build i could go
+
+126
+00:13:14,040 --> 00:13:20,080
+install and i could go command blah blah blah right uh and i mean you guys know this right
+
+127
+00:13:20,080 --> 00:13:28,400
+i could do actually let's do this let's go uh go build um uh dash show hello i think that'll work
+
+128
+00:13:28,400 --> 00:13:34,660
+right dash slash hello yay hello world and that that works right but but here's the problem
+
+129
+00:13:34,660 --> 00:13:44,820
+what happens when you want to put all that into CICD of some kind right how are you going to do
+
+130
+00:13:44,820 --> 00:13:53,520
+that that gets very very messy and all I'm going to say is go watch the video about the five
+
+131
+00:13:53,520 --> 00:14:01,440
+different ways to build in CICD and it talks about the this pretend idea of having multiple users
+
+132
+00:14:01,440 --> 00:14:08,000
+right we on the command line we just added go priv but how on earth would you authenticate as
+
+133
+00:14:08,000 --> 00:14:14,720
+you know this particular user it's a tough question and there's a 45 minute video about it
+
+134
+00:14:14,720 --> 00:14:20,320
+but there's also a much better answer and it involves something called go vendoring which
+
+135
+00:14:20,320 --> 00:14:24,800
+should probably have its own video but i'm going to show it to you anyway right here um
+
+136
+00:14:25,920 --> 00:14:31,840
+uh every super photo why would you complain in the middle of my video about using linux
+
+137
+00:14:31,840 --> 00:14:38,720
+just to troll me i guess um not yet we're doing a video here and and then we'll be done in a
+
+138
+00:14:38,720 --> 00:14:46,080
+second okay so so let's do this all right we've got hello here but so let's let's consider a
+
+139
+00:14:46,080 --> 00:14:53,360
+couple cases once again what happens when that that person there's a there's many reasons you
+
+140
+00:14:53,360 --> 00:14:56,540
+you know what i'm going to do a separate video about go vendoring i'm going to do a separate
+
+141
+00:14:56,540 --> 00:15:00,560
+video about go vendoring go watch that other video you ready go watch the video about go
+
+142
+00:15:00,560 --> 00:15:05,660
+vendoring because it might help you get past the problem this video has been about how to get past
+
+143
+00:15:05,660 --> 00:15:10,080
+those major errors and do your builds and we'll end the video there and i'll make another video
+
+144
+00:15:10,080 --> 00:15:12,680
+about vendoring and i'll do it right away
+

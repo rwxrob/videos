@@ -1,0 +1,304 @@
+1
+00:00:00,000 --> 00:00:05,100
+So we have a question from HLena, which is a great, great question.
+
+2
+00:00:05,100 --> 00:00:06,060
+I really love this question.
+
+3
+00:00:06,060 --> 00:00:09,700
+I love VI and its key bindings, but I really miss modern IDE interfaces.
+
+4
+00:00:09,700 --> 00:00:13,380
+Should I try to make IDE from Vim or should I use IDE with Vim bindings?
+
+5
+00:00:13,380 --> 00:00:18,380
+And I've already made another video that shows how I used VS Code for a full two years
+
+6
+00:00:18,380 --> 00:00:24,660
+and frankly abandoned VI and Vim for any kind of thing except for server work for a very long time
+
+7
+00:00:24,660 --> 00:00:28,700
+for many of the same reasons that people like to use VS Code.
+
+8
+00:00:28,700 --> 00:00:33,600
+Some of the smartest people that I have in my mentor community won't touch VI unless they have to.
+
+9
+00:00:33,600 --> 00:00:39,320
+But to be fair, they are also the kind of people who are really into machine learning.
+
+10
+00:00:39,320 --> 00:00:44,780
+They're really into projects that are on that computer and they never leave that computer.
+
+11
+00:00:44,780 --> 00:00:46,940
+And that's really the answer.
+
+12
+00:00:46,940 --> 00:01:04,900
+My answer is that if you are, the more inclined you are to be on a single system, the more, and by the way, the more lines of code that you're editing and working with, the more I think an IDE matters, you know, a big one.
+
+13
+00:01:04,900 --> 00:01:14,560
+And whatever that if it's a graphic ID, if it's a terminal at that point, I don't really think it matters because the whole point is you want to be efficient in your way on that computer.
+
+14
+00:01:14,560 --> 00:01:18,120
+And you don't need to be effective on another computer.
+
+15
+00:01:18,120 --> 00:01:23,360
+I still believe everybody who starts out should be effective on multiple computers.
+
+16
+00:01:23,360 --> 00:01:29,320
+Yeah. And so all of the IDs and I'm not going to I'm not going to go through and rate them all.
+
+17
+00:01:29,320 --> 00:01:44,100
+But the answer is yes. I do think that having an IDE is fine. And I think you should use an IDE. People reminded me that Linus Torvalds uses micro Emacs. And Stalman uses Emacs. Emacs is just another IDE.
+
+18
+00:01:45,360 --> 00:01:51,100
+and frankly most and so a lot of people use big ide's uh has become vim is vim is lacking many
+
+19
+00:01:51,100 --> 00:01:58,340
+modern features uh i i disagree with that uh you'd have to name a modern feature specifically uh for
+
+20
+00:01:58,340 --> 00:02:03,460
+me to be able to respond to that i think vim unfortunately can be tricked out so much right
+
+21
+00:02:03,460 --> 00:02:09,020
+now and that's what neo vim is trying to be uh that it's basically got emacs envy and that's fine
+
+22
+00:02:09,020 --> 00:02:13,700
+that's all fine it's not something i would ever do i think it's silly to write a node plugin for
+
+23
+00:02:13,700 --> 00:02:21,500
+your vim but my point is that uh yeah integrated development environment so if you want to use you
+
+24
+00:02:21,500 --> 00:02:27,320
+know vs code or any of the ones that are out there uh lightweight heavyweight terminal based uh if
+
+25
+00:02:27,320 --> 00:02:33,580
+you are going to sit in front of the same screen on the same computer writing working on the same
+
+26
+00:02:33,580 --> 00:02:39,840
+coding projects for months at a time then it makes so much more sense to do one of these things and
+
+27
+00:02:39,840 --> 00:02:46,000
+and I'm okay with that. I'm totally okay with that. However, this is where I want to really
+
+28
+00:02:46,000 --> 00:02:55,480
+punch home. I've talked many times on the stream about my focus for beginners is on becoming
+
+29
+00:02:55,480 --> 00:03:01,600
+site reliability engineers, systems administrators, pen testers, security analysts, security
+
+30
+00:03:01,600 --> 00:03:06,840
+engineers. And that is what I did. That is my core interest. That's what I did for many,
+
+31
+00:03:06,840 --> 00:03:12,120
+many years. And so my priority, and it's not just my priority, it's the priority of any of these
+
+32
+00:03:12,120 --> 00:03:18,740
+teams in any big company or small, is to be productive on any command line. And I mean any
+
+33
+00:03:18,740 --> 00:03:23,980
+command line. Windows, usually Unix or Linux, but even Windows. And so as soon as you start talking
+
+34
+00:03:23,980 --> 00:03:28,640
+about being productive on any command line and being able to edit files on any command line,
+
+35
+00:03:29,060 --> 00:03:38,360
+The choice to do VI or Vim without any Vimisms becomes much, much more important because it's
+
+36
+00:03:38,360 --> 00:03:43,680
+about speed in this career. When you are doing system administration, you're making up good
+
+37
+00:03:43,680 --> 00:03:48,160
+things, but then all of a sudden, you're called on to save the day, and that requires being able
+
+38
+00:03:48,160 --> 00:03:54,840
+to be very effective very quickly over a remote system, which means having wicked good terminal
+
+39
+00:03:54,840 --> 00:04:00,260
+skills, knowing how to use the terminal emulator, knowing how to use, you know, a multiplexer lag
+
+40
+00:04:00,260 --> 00:04:05,720
+screen, and above all, knowing how to edit files quickly and effectively with nothing but a terminal
+
+41
+00:04:05,720 --> 00:04:13,440
+and the editor that was on that computer. I have been in many situations where we were staying up,
+
+42
+00:04:13,440 --> 00:04:19,900
+we had global calls, we were trying to save computers from catastrophic crashes, and I'm not
+
+43
+00:04:19,900 --> 00:04:24,740
+exaggerating. And we, one of them, we had a guy fall asleep on the bridge call. It was really
+
+44
+00:04:24,740 --> 00:04:32,240
+funny. But in those instances, people, you know, vice presidents are on the phone with you
+
+45
+00:04:32,240 --> 00:04:35,840
+and they're listening to everything you do. You got it done yet? Got it done yet? And when you
+
+46
+00:04:35,840 --> 00:04:40,400
+have that level of pressure and you're logged into a remote system and anything you can do
+
+47
+00:04:40,400 --> 00:04:46,620
+could make it worse or cause them to lose data, you start to care about these things. You start
+
+48
+00:04:46,620 --> 00:04:51,220
+to care about having muscle memory across the board on multiple systems you can start to care
+
+49
+00:04:51,220 --> 00:04:57,220
+about being effective immediately on any unix or linux system and that's where my priorities lie
+
+50
+00:04:57,220 --> 00:05:02,440
+so you're not going to find me regularly particularly now that i'm going for an oscp
+
+51
+00:05:02,440 --> 00:05:06,980
+and stuff like that you're not going to you're not going to find me regularly yeah low bandwidth
+
+52
+00:05:06,980 --> 00:05:11,860
+as well using high-end systems so you know everybody who uses vs code always tells me well
+
+53
+00:05:11,860 --> 00:05:14,240
+you know, you can remotely edit files with VS code now.
+
+54
+00:05:14,240 --> 00:05:16,680
+I'm like, okay, imagine me in this scenario
+
+55
+00:05:16,680 --> 00:05:18,480
+where we're on an emergency bridge call
+
+56
+00:05:18,480 --> 00:05:19,520
+because we have to save a computer
+
+57
+00:05:19,520 --> 00:05:20,460
+that's on its way down
+
+58
+00:05:20,460 --> 00:05:21,840
+and we want to take it down gracefully.
+
+59
+00:05:21,840 --> 00:05:24,060
+And I have to get onto the system
+
+60
+00:05:24,060 --> 00:05:25,160
+and edit files and stuff.
+
+61
+00:05:25,160 --> 00:05:26,460
+And I can't do so
+
+62
+00:05:26,460 --> 00:05:28,440
+because I have to fire up VS code.
+
+63
+00:05:28,440 --> 00:05:30,880
+Oh, if I had to tell an engineer or a vice president,
+
+64
+00:05:30,880 --> 00:05:32,880
+give me a second, I have to fire up VS code
+
+65
+00:05:32,880 --> 00:05:34,400
+so I can remotely edit this file.
+
+66
+00:05:34,400 --> 00:05:36,160
+Do you see how silly that sounds?
+
+67
+00:05:36,160 --> 00:05:40,500
+So as always, it's the right tool for the job.
+
+68
+00:05:41,180 --> 00:05:48,000
+you know I have obvious biases towards VI because that is my history that is my focus that is where
+
+69
+00:05:48,000 --> 00:05:54,720
+I want to go I want to stay in satellite ability engineering and development and so I I choose to
+
+70
+00:05:54,720 --> 00:06:00,340
+keep my memory my finger memory fresh and knowledge and you know and able to do anything
+
+71
+00:06:00,340 --> 00:06:04,720
+with VI even if it means that that I might not be able to do some of the things that that that
+
+72
+00:06:04,720 --> 00:06:10,140
+are nice for example uh symbol uh renaming like is this thing an ID can do really well
+
+73
+00:06:10,140 --> 00:06:14,320
+you want to rename a function in a thousand files. Well, it can be done with the shell,
+
+74
+00:06:14,320 --> 00:06:20,020
+but it can be done much more reliably and quickly with an IDE that's designed to do that. So there
+
+75
+00:06:20,020 --> 00:06:24,920
+are obvious great, great. Yeah. Vim's the firefighter's choice. And, and, and, you know,
+
+76
+00:06:24,920 --> 00:06:31,020
+that's, that's, I like that you put it that way. So survive. Yeah. All right. So any other questions?
+

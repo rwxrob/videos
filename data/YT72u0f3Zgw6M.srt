@@ -1,0 +1,936 @@
+1
+00:00:00,000 --> 00:00:04,120
+I'm gonna go ahead and jump right in and start doing videos really quick. This video is a pretty
+
+2
+00:00:04,120 --> 00:00:07,780
+fast one. I'm just going to introduce you to the concept of what Markdown is really quick.
+
+3
+00:00:07,780 --> 00:00:11,500
+We talked about Basic Markdown the other day. We've talked about Pandoc Markdown a little bit.
+
+4
+00:00:11,500 --> 00:00:15,180
+I still need to do a video about Pandoc Lite Markdown, which will come after this probably
+
+5
+00:00:15,180 --> 00:00:20,400
+today. But it's super important that I still talk to you about what Markdown is and why you care.
+
+6
+00:00:20,400 --> 00:00:24,620
+I've talked about this on the stream a lot, but I haven't made a YouTube video about it yet. So
+
+7
+00:00:24,620 --> 00:00:29,080
+I'm going to go ahead and do that. I mentioned it in the Basic Markdown video. So the first
+
+8
+00:00:29,080 --> 00:00:35,020
+question is is like what is it right so and why do you care markdown is the way
+
+9
+00:00:35,020 --> 00:00:41,400
+that you write stuff on the internet in fact it's pretty much the standard for
+
+10
+00:00:41,400 --> 00:00:46,780
+all knowledge source worldwide and it is because it's got a little bit of a
+
+11
+00:00:46,780 --> 00:00:50,380
+structure to it I'm gonna go ahead and introduce it if you can go look at it on
+
+12
+00:00:50,380 --> 00:00:58,800
+the website you could go find you know daring fireball which is the original
+
+13
+00:00:58,800 --> 00:01:03,740
+place to get Markdown and I mean it's really not worth reading tell you the truth it's changed so
+
+14
+00:01:03,740 --> 00:01:08,300
+much since then just a standard search would definitely pull up during Fireball there it is
+
+15
+00:01:08,300 --> 00:01:15,360
+this is John John Gruber made this he is a pretty interesting guy he's you know he's more of a
+
+16
+00:01:15,360 --> 00:01:19,840
+podcaster and a writer and bottom line he created he created Markdown because he needed something
+
+17
+00:01:19,840 --> 00:01:29,360
+that was more uh maintainable and easier to write than um html and we actually talked about that in
+
+18
+00:01:29,360 --> 00:01:34,100
+other videos but any any and it won it won he wrote a little pearl script and he didn't really
+
+19
+00:01:34,100 --> 00:01:38,320
+specify it very much he didn't go through the basics this site has probably got so many hits
+
+20
+00:01:38,320 --> 00:01:43,160
+at this point but many things have changed so for example uh when he originally made markdown he
+
+21
+00:01:43,160 --> 00:01:48,620
+anticipated it being uh it was made in a time when you know people were looking at text files a lot
+
+22
+00:01:48,620 --> 00:01:55,280
+more. And artistic expression in the text file, hey, hi from Spain, was more important than anything
+
+23
+00:01:55,280 --> 00:02:03,640
+else. So basically, that allowed for a lot of conflicting ways to do things, non-consistent
+
+24
+00:02:03,640 --> 00:02:09,340
+ways to do things. And as you'll hear me talk about in the basic markdown sort of boost video,
+
+25
+00:02:09,340 --> 00:02:15,380
+that's bad. It's bad to have lots of ways to do things when you're talking about
+
+26
+00:02:15,380 --> 00:02:22,000
+any kind of syntax. You want to have one best, one consistent way to do things, even if that
+
+27
+00:02:22,000 --> 00:02:26,920
+means being restricted a little bit in your artistic expression. And why? Because you want
+
+28
+00:02:26,920 --> 00:02:31,280
+to be able to grep those headers out. You want to be able to get them. So one specific example of
+
+29
+00:02:31,280 --> 00:02:36,640
+that is here we have a header that you can do a nice pretty underline, and it looks really great
+
+30
+00:02:36,640 --> 00:02:43,020
+as source code, but try to find those things with just a simple tool like grep. Impossible. So
+
+31
+00:02:43,020 --> 00:02:48,000
+don't do it. Do this. You know, use these ATX style headers and not the SetX headers.
+
+32
+00:02:48,000 --> 00:02:54,140
+And if you want to know all the details about all those differences, that is what the basic
+
+33
+00:02:54,140 --> 00:03:00,260
+Markdown video is all about. It goes really in depth into why you shouldn't do certain things
+
+34
+00:03:00,260 --> 00:03:05,380
+one way and you should think about doing things another way so that you have consistency. And it's
+
+35
+00:03:05,380 --> 00:03:10,020
+based on a lot of experience from many, many years of writing in Markdown. But let's go back to why
+
+36
+00:03:10,020 --> 00:03:14,320
+you would care. The main reason you might want to care is because you might want to write for
+
+37
+00:03:14,320 --> 00:03:24,080
+services like Reddit or Stack Exchange or there's so many others right these days. Discord even
+
+38
+00:03:24,080 --> 00:03:31,660
+accepts it. You can write it and maintain. This website itself is done in Markdown. That's what
+
+39
+00:03:31,660 --> 00:03:40,780
+this is. This is all Markdown. MX Markdown mode. So this is this is all Markdown. So Markdown is
+
+40
+00:03:40,780 --> 00:03:46,620
+the universal syntax for knowledge source and I'm going to stick with that. It allows you to manage
+
+41
+00:03:46,620 --> 00:03:52,480
+it's like writing source code for knowledge. Now why do you care about that? Because you want to
+
+42
+00:03:52,480 --> 00:03:58,480
+maintain your knowledge in a way that's going to be sustainable. That means is you know word
+
+43
+00:03:58,480 --> 00:04:04,800
+processors come and go uh you know web frameworks god knows they come and go so but but your
+
+44
+00:04:04,800 --> 00:04:08,080
+knowledge isn't going to change and you want your your knowledge will change over time but
+
+45
+00:04:08,080 --> 00:04:12,240
+and that's a different problem by the way uh if you want to talk about how to create sustainable
+
+46
+00:04:12,240 --> 00:04:17,020
+knowledge that expires and stuff you might want to watch me on some of my other streams i am obsessed
+
+47
+00:04:17,020 --> 00:04:21,800
+with creating a readme world where uh we can maintain our own personal knowledge bases and
+
+48
+00:04:21,800 --> 00:04:27,900
+share them uh in a way that automatically prompts you for updating it and expires data so you don't
+
+49
+00:04:27,900 --> 00:04:33,460
+get old data out there forever but that's that's a personal passion of mine but um if you want to
+
+50
+00:04:33,460 --> 00:04:37,660
+really care about what you're doing for you you know you're making notes for college or something
+
+51
+00:04:37,660 --> 00:04:41,880
+just you know write them this way why markdown well because markdown can grow with you all the
+
+52
+00:04:41,880 --> 00:04:47,320
+way uh it can start out as something very basic that works with discord uh only uh you know reddit
+
+53
+00:04:47,320 --> 00:04:51,620
+and then it can grow with you and it can like actually take in complex mathematical notation
+
+54
+00:04:51,620 --> 00:04:55,640
+or anything like that all using standards that have been established and used for more than 20
+
+55
+00:04:55,640 --> 00:05:02,200
+years. So this is a phenomenal way to capture your knowledge. Okay, but along those lines,
+
+56
+00:05:02,200 --> 00:05:07,020
+so the next question you're going to have as soon as you make the decision to do Markdown and you
+
+57
+00:05:07,020 --> 00:05:13,260
+start playing around with it is how to do that. Well, there's another video about how to write
+
+58
+00:05:13,260 --> 00:05:19,180
+Markdown and basic Markdown. That's how you should start. There's another video about Pandoc Lite
+
+59
+00:05:19,180 --> 00:05:25,420
+Markdown, which is how to grow. And there'll be another video about actually about editors and
+
+60
+00:05:25,420 --> 00:05:29,680
+plugins. This is usually the biggest challenge for most people when they start to do this. A lot of
+
+61
+00:05:29,680 --> 00:05:35,620
+them are not programmers. And even though Markdown was a language that was created by writers
+
+62
+00:05:35,620 --> 00:05:40,660
+specifically for non-programmers, it still requires a text editor. And that lowest common
+
+63
+00:05:40,660 --> 00:05:45,180
+denominator kind of idea is really great if you have, you know, text edit. You can edit the stuff
+
+64
+00:05:45,180 --> 00:05:50,500
+in text edit. You can use, you know, web editors like GitLab. You can use any number of online
+
+65
+00:05:50,500 --> 00:05:54,780
+editors to do it. But, you know, what about all those people who are writing in Microsoft Word
+
+66
+00:05:54,780 --> 00:06:01,080
+docs or google docs what can they do right well they can start to emacs has markdown mode yes it
+
+67
+00:06:01,080 --> 00:06:05,840
+does uh there's lots of markdown modes you should not use emacs by the way as your first editor um
+
+68
+00:06:05,840 --> 00:06:10,080
+we'll make a case for that later i don't want to talk about it right now um emacs is a fantastic
+
+69
+00:06:10,080 --> 00:06:15,520
+editor if you never want to leave your computer if you're just using that one computer uh so but
+
+70
+00:06:15,520 --> 00:06:20,340
+google docs what do you do with that right well thankfully things like google docs and microsoft
+
+71
+00:06:20,340 --> 00:06:26,040
+Word can be converted to Markdown so that you can have your teams build and write out content in
+
+72
+00:06:26,040 --> 00:06:30,740
+that if that's the only thing they know. But in the editor's video, you'll see that there's lots
+
+73
+00:06:30,740 --> 00:06:35,980
+of other ways to do that that look like that. So Typeora, for example, looks a lot like Microsoft
+
+74
+00:06:35,980 --> 00:06:39,880
+Word. So if you're a novelist or something and you want to write, which people do. There's been
+
+75
+00:06:39,880 --> 00:06:46,700
+lots of novels and textbooks written in Markdown because of its just absolute power and ubiquity
+
+76
+00:06:46,700 --> 00:06:51,740
+the way of maintaining it you also want to make sure that your source code for your knowledge
+
+77
+00:06:51,740 --> 00:06:57,500
+your you know the writing the knowledge source is searchable it can be processed the words can
+
+78
+00:06:57,500 --> 00:07:02,860
+be counted uh all those things are extra add-ons in your in whatever word processor is out there
+
+79
+00:07:02,860 --> 00:07:07,500
+but those word processors even the open ones like libra office are really really
+
+80
+00:07:07,500 --> 00:07:13,260
+complex and the source the xml code underneath it is nothing that you would ever be able to
+
+81
+00:07:13,260 --> 00:07:18,860
+maintain or use or keep around for any amount of time so but the good thing is is that those formats
+
+82
+00:07:18,860 --> 00:07:24,300
+can be converted over into markdown so that you can sort of start factoring out your knowledge and
+
+83
+00:07:24,300 --> 00:07:29,580
+and managing that way it's a completely separate video for me to talk about how to organize your
+
+84
+00:07:29,580 --> 00:07:35,900
+knowledge and that frankly that is a really tough topic do you do you make one big massive document
+
+85
+00:07:35,900 --> 00:07:42,140
+do you make a lot of little tiny documents and articles how do you manage your your your knowledge
+
+86
+00:07:42,140 --> 00:07:48,460
+And I'm going to, the one answer to that, the quick answer that I'll give you is treat your knowledge like source code.
+
+87
+00:07:48,460 --> 00:07:53,060
+And if you're not a programmer, you won't know what that means, but if you are a programmer, you know exactly what I mean.
+
+88
+00:07:53,060 --> 00:08:00,700
+That means that when you have a file that's too big, that's more than three screens long, you refractor that code and you put it into someplace else and then you import it in.
+
+89
+00:08:00,700 --> 00:08:05,220
+And so when you import it in, another huge advantage of Markdown is consistency and precise formatting.
+
+90
+00:08:05,220 --> 00:08:08,040
+Adding images and word processes within a body of text sucks.
+
+91
+00:08:08,040 --> 00:08:10,120
+Yes, you don't even know what kind of styling you're going to get.
+
+92
+00:08:10,420 --> 00:08:16,220
+But when you're maintaining your knowledge this way, you're able to apply the rendering and the styles and the formats later.
+
+93
+00:08:16,220 --> 00:08:18,760
+So you want a PDF? Great. Read an independent PDF.
+
+94
+00:08:18,760 --> 00:08:30,520
+So in a different video, I will talk at some point about organizing your knowledge in such a way that if one piece of your knowledge becomes out of date or wrong, it doesn't affect all of it.
+
+95
+00:08:30,520 --> 00:08:39,620
+And basically looking at knowledge as source code, thinking like a programmer about how you factor and manage your knowledge source.
+
+96
+00:08:40,420 --> 00:08:48,100
+And frankly, it's amazing how many best practices and really complex problems have been solved by
+
+97
+00:08:48,100 --> 00:08:54,180
+software development. And those solutions directly apply to managing knowledge because knowledge is
+
+98
+00:08:54,180 --> 00:08:58,260
+just source code. Human brains are just computer devices, sort of, and they just have a different
+
+99
+00:08:58,260 --> 00:09:04,020
+method of being programmed. But, you know, honestly, education is the science and practice
+
+100
+00:09:04,020 --> 00:09:09,780
+of programming the human brain. And how do you put code into the human brain? Well,
+
+101
+00:09:09,780 --> 00:09:14,020
+you write it, you write it, knowledge source. The knowledge source is Markdown as far as I'm
+
+102
+00:09:14,020 --> 00:09:18,580
+concerned. So that's the reason to use Markdown. We talked about the different ways to use Markdown.
+
+103
+00:09:18,580 --> 00:09:24,100
+I do want to talk really briefly about the different types of Markdown. I don't want to get
+
+104
+00:09:24,100 --> 00:09:28,100
+into the weeds on this. This is one of the things that people get really lost on really fast because
+
+105
+00:09:28,100 --> 00:09:37,700
+Markdown was so successful and it also suffered from massive fast growth. Everybody decided to
+
+106
+00:09:37,700 --> 00:09:41,220
+throw in their own two cents about how things should be done and that's fantastic you want
+
+107
+00:09:41,220 --> 00:09:46,500
+things to do like that but there was never a guided specification and so you know you get
+
+108
+00:09:46,500 --> 00:09:51,060
+really crazy additions that are bad frankly that you never want to use and then other things that
+
+109
+00:09:51,060 --> 00:09:56,340
+you do and thank god i'm going to give him credit jgm uh john from the common mark project this is
+
+110
+00:09:56,340 --> 00:10:01,060
+the guy who created a tool called pandoc which you're going to see me use extensively um pandoc
+
+111
+00:10:01,060 --> 00:10:06,900
+is the universal document conversion tool it will literally translate from hundreds of other formats
+
+112
+00:10:06,900 --> 00:10:12,580
+to hundreds of other formats, and so on. And it can be extended with Lua. It's a fantastic tool.
+
+113
+00:10:12,580 --> 00:10:18,260
+I think it's probably the most important piece of software for knowledge management, period.
+
+114
+00:10:18,260 --> 00:10:22,740
+And it's not known by a lot of people, unfortunately. So anyway, we'll talk about
+
+115
+00:10:22,740 --> 00:10:27,940
+that and why I think it's superior, particularly when we talk about Pandoc Lite Markdown,
+
+116
+00:10:27,940 --> 00:10:32,820
+which is going to be its own video. So stay tuned for that video. But here we go. So here's Markdown
+
+117
+00:10:32,820 --> 00:10:36,020
+is a simple markup language. You can read the definition here. This is actually written in
+
+118
+00:10:36,020 --> 00:10:42,940
+and markdown. So we have three basic types. These are my types. So my sort of categorizations,
+
+119
+00:10:42,940 --> 00:10:49,280
+but they overlap with some of the ways other people look at things. The first way is basic
+
+120
+00:10:49,280 --> 00:10:52,340
+markdown. I call it basic markdown. I've called it many things in the past. I've called it easy
+
+121
+00:10:52,340 --> 00:10:57,060
+mark. I've called it base ML. I mean, I've called it so many different things, but what it really
+
+122
+00:10:57,060 --> 00:11:04,620
+is, is it's markdown in its most basic form. That means, yes, you can do emphasis with stars
+
+123
+00:11:04,620 --> 00:11:10,740
+or underscores. Just pick one. In that case, use a star, right? Don't have lots of different ways
+
+124
+00:11:10,740 --> 00:11:14,740
+of doing things because you'll have a lot of hard time. You have the cognitive overhead already of
+
+125
+00:11:14,740 --> 00:11:18,080
+deciding which one you're going to use. It's harder to teach other people, which I already
+
+126
+00:11:18,080 --> 00:11:22,440
+know because I've taught nine-year-olds how to do this. But, you know, but also beyond that,
+
+127
+00:11:22,440 --> 00:11:28,360
+you won't be able to consistently look for these things inside of your code, whether you're
+
+128
+00:11:28,360 --> 00:11:32,380
+searching by hand or you want to write a little script that tries to find all the emphasis,
+
+129
+00:11:32,580 --> 00:11:37,100
+right? Or all the underlines. If you do too much artistic expression, you get in trouble. So I make
+
+130
+00:11:37,100 --> 00:11:42,160
+that big case when I talk about basic markdown, but I'm repeating it more than necessary now
+
+131
+00:11:42,160 --> 00:11:49,080
+because it's so important. It is so important that you learn to just limit yourself. You don't need
+
+132
+00:11:49,080 --> 00:11:54,780
+extra stuff. And there's one thing we do in technology. It is create lots of unnecessary
+
+133
+00:11:54,780 --> 00:12:00,660
+extra stuff. We over-engineer everything. I think HTML itself was over-engineering. We know that
+
+134
+00:12:00,660 --> 00:12:05,440
+because markdown emerged later because it was produced by writers who weren't engineers and
+
+135
+00:12:05,440 --> 00:12:10,060
+they did a really great job of that. So anyway, basic markdown, learn it. It's simple. You can
+
+136
+00:12:10,060 --> 00:12:14,620
+learn it in 20, 30 minutes. You can start writing in it immediately with any text editor that you
+
+137
+00:12:14,620 --> 00:12:19,340
+want. But I do have a video on different text editors. I personally, of course, I use Vim on
+
+138
+00:12:19,340 --> 00:12:23,640
+the terminal, which I think everybody should learn as a technologist, but that's maybe not in your
+
+139
+00:12:23,640 --> 00:12:30,640
+power right now. So you can use VS Code or whatever. And okay, next, common marks. So common
+
+140
+00:12:30,640 --> 00:12:33,640
+Mark, we're not going to talk about, I have a listing to it here, but I'll never make a video
+
+141
+00:12:33,640 --> 00:12:39,480
+on it because there's really no need. Common Mark is the output of the effort of JGM who created
+
+142
+00:12:39,480 --> 00:12:46,080
+Pandoc. He rallied the troops. He got GitHub and GitLab and Reddit and everybody to come together
+
+143
+00:12:46,080 --> 00:12:52,800
+and say, let's do this. What is standard here? Because everybody was doing their own thing. In
+
+144
+00:12:52,800 --> 00:12:59,440
+fact, GitHub's markdown is standardized now. It's actually called GFM, GitHub flavored markdown.
+
+145
+00:12:59,440 --> 00:13:02,300
+and there's some disastrously bad things in it.
+
+146
+00:13:02,300 --> 00:13:03,500
+I mean, they're so bad.
+
+147
+00:13:03,500 --> 00:13:06,180
+They're so poorly designed, table specifically.
+
+148
+00:13:06,180 --> 00:13:08,340
+And then there's like some really amazing things
+
+149
+00:13:08,340 --> 00:13:10,020
+that they brought, like code fences and stuff.
+
+150
+00:13:10,020 --> 00:13:12,820
+And so, you know, JGM kind of took it up.
+
+151
+00:13:12,820 --> 00:13:14,520
+And if you want to read all about this, by the way,
+
+152
+00:13:14,520 --> 00:13:18,180
+you can go join the Pandoc mailing list where,
+
+153
+00:13:18,180 --> 00:13:19,600
+I mean, they're still old school, you know,
+
+154
+00:13:19,600 --> 00:13:21,440
+and they use, believe it or not,
+
+155
+00:13:21,440 --> 00:13:22,660
+mailing lists are still a thing.
+
+156
+00:13:22,660 --> 00:13:24,700
+Not everybody uses Reddit, you know.
+
+157
+00:13:24,700 --> 00:13:25,900
+There's still a lot of people who use,
+
+158
+00:13:25,900 --> 00:13:28,000
+really important people who use mailing lists.
+
+159
+00:13:28,000 --> 00:13:28,820
+You might want to look for that
+
+160
+00:13:28,820 --> 00:13:33,160
+if you want to follow that. So the CommonMark effort is still ongoing. In fact, they're about
+
+161
+00:13:33,160 --> 00:13:37,600
+to, I think they're about to vote on whether attributes should be added to CommonMark. Oh my
+
+162
+00:13:37,600 --> 00:13:41,400
+God, I hope they are. They're so cool. You'll see me using them all over the place and I'm going to
+
+163
+00:13:41,400 --> 00:13:45,140
+talk about them in the Pandoc Lite Markdown video, but you're going to have to wait till then to hear
+
+164
+00:13:45,140 --> 00:13:55,200
+me talk about them. So the third thing is Pandoc itself. And so Pandoc is an application, but it is
+
+165
+00:13:55,200 --> 00:14:03,840
+also been used uh by many many academics to make primarily academic writing and so it has grown
+
+166
+00:14:03,840 --> 00:14:10,720
+into this extremely powerful hands down the most powerful markdown on the planet in fact it's the
+
+167
+00:14:10,720 --> 00:14:16,400
+only as far as i know it's the first uh markdown and continues to be the most substantial markdown
+
+168
+00:14:16,400 --> 00:14:22,000
+that allows you to use math notation that's latex l-a-t-e-x and if you don't know what that is
+
+169
+00:14:22,000 --> 00:14:26,000
+you probably read a book that was written in latex by somebody who had to learn it in order
+
+170
+00:14:26,000 --> 00:14:32,480
+to make the book generally textbooks are written in this in this standardized type facing language
+
+171
+00:14:32,480 --> 00:14:39,200
+uh primarily for producing producing books but not always just that and so math notation has
+
+172
+00:14:39,200 --> 00:14:46,640
+taken on uh latex as the standard syntax for math obviously you can't write complex mathematical
+
+173
+00:14:46,640 --> 00:14:52,400
+notation uh and yeah if you're wrestling with latex you don't you don't want that unless you
+
+174
+00:14:52,400 --> 00:14:57,120
+need it right but i tell you what if you want it when you need it you really need it because how do
+
+175
+00:14:57,120 --> 00:15:03,320
+you come how do you represent complex scientific notation uh with text i mean really how do you do
+
+176
+00:15:03,320 --> 00:15:10,200
+that so thankfully uh i think it's it was is it bluth what's his name kuth kuth uh i forget this
+
+177
+00:15:10,200 --> 00:15:14,780
+donald i think it's donald i forget his name but the guy who invented latex is an academic who's
+
+178
+00:15:14,780 --> 00:15:22,920
+a really amazing human being uh fun personality for you to study by the way but anyway so so here
+
+179
+00:15:22,920 --> 00:15:28,260
+you go uh there's also yeah there's now music notation thank god donald knuth yes i'm pretty
+
+180
+00:15:28,260 --> 00:15:34,800
+sure that's him um so he he invented this this way of capturing any uh typographical sorts of thing
+
+181
+00:15:34,800 --> 00:15:41,240
+and so you know as knowledge has to be captured there has to become a text-based syntax to capture
+
+182
+00:15:41,240 --> 00:15:45,320
+that. Otherwise, it can't go into a file. I mean, it's fine to have binary stuff, right? But how do
+
+183
+00:15:45,320 --> 00:15:50,740
+you how do you represent that? How do you save that for posterity as file? So math notation has
+
+184
+00:15:50,740 --> 00:15:56,240
+come to be has come to be captured in LaTeX, which Pandoc fully supports. There's another thing
+
+185
+00:15:56,240 --> 00:16:02,420
+called MathJax. It's just an extension of all of that. So again, I'm making the case for why
+
+186
+00:16:02,420 --> 00:16:07,400
+use Pandoc. Pandoc provides the maximum power and flexibility. I'm not talking about just a tool.
+
+187
+00:16:07,400 --> 00:16:15,980
+I'm talking about what's Pandoc Markdown. So Pandoc Markdown is specifically JGM's initiative.
+
+188
+00:16:15,980 --> 00:16:20,680
+So we're talking about the guy who brought everybody to the table and then has also made
+
+189
+00:16:20,680 --> 00:16:26,640
+his own for his own purposes. Last time I checked, he was still a philosophy professor. So he's using
+
+190
+00:16:26,640 --> 00:16:32,080
+this. This is what's so great. He actually created a tool to solve a need that he had. Every time
+
+191
+00:16:32,080 --> 00:16:36,160
+that ever happens, it's always better. Scratch your own itch, right? And this is a fantastic
+
+192
+00:16:36,160 --> 00:16:41,260
+tool it is so good and something as simple as this so let me give you an example this thing
+
+193
+00:16:41,260 --> 00:16:45,060
+you're reading right here this is a table and if you know about get a flavored markdown you know
+
+194
+00:16:45,060 --> 00:16:50,140
+already that this is much much simpler all it does is have a line break in between here and it uses
+
+195
+00:16:50,140 --> 00:16:56,020
+the position of the text inside of those lines to establish how it's going to be outlined this right
+
+196
+00:16:56,020 --> 00:17:01,960
+here this is not common for other this is called what's called a div which is a divider it's not
+
+197
+00:17:01,960 --> 00:17:06,220
+like an HTML div, even though it becomes a div. And this is a way to like do a call out or to
+
+198
+00:17:06,220 --> 00:17:13,960
+separate a bit of text from the rest of the text. These are headers, etc. So you start out by
+
+199
+00:17:13,960 --> 00:17:18,120
+learning, you know, taking 20 minutes to learn basic markdown and then always use that. Use that
+
+200
+00:17:18,120 --> 00:17:22,740
+everywhere. And then again, I'm going to, I am such a big harper on this particular point.
+
+201
+00:17:22,740 --> 00:17:30,420
+Progressive enhancement. Progressive enhancement. Say it with me. Progressive enhancement. Progressive
+
+202
+00:17:30,420 --> 00:17:38,360
+enhancement means using the minimum necessary technology and complexity to get the job done.
+
+203
+00:17:38,360 --> 00:17:47,620
+And then as more things are required or enabled or available, you add on as you go. But you design
+
+204
+00:17:47,620 --> 00:17:54,760
+and code and engineer for the minimum and then build progressively. That is what progressive
+
+205
+00:17:54,760 --> 00:17:59,760
+web apps are. That's what the progressive doesn't mean that somebody's progressive in their thinking.
+
+206
+00:17:59,760 --> 00:18:07,520
+It means that it's a web app that works with a text-based browser and progressively, you know,
+
+207
+00:18:07,520 --> 00:18:11,740
+enables and allows things as it detects other functionality in a web browser.
+
+208
+00:18:11,740 --> 00:18:13,000
+That's what progressive means.
+
+209
+00:18:13,000 --> 00:18:17,780
+The progressive enhancement approach should be the way you look at everything that you make in life
+
+210
+00:18:17,780 --> 00:18:20,720
+because that's the best way to standardize.
+
+211
+00:18:20,720 --> 00:18:25,560
+If you don't need all the crazy regular expressions and silly things in a shell script,
+
+212
+00:18:25,560 --> 00:18:27,580
+maybe you want to write a positive shell script.
+
+213
+00:18:27,580 --> 00:18:33,740
+But as soon as you do, you might want to reach for Bash or even Perl or Python if it needs to have really high-end,
+
+214
+00:18:33,740 --> 00:18:37,300
+you know, thousands of lines of, you know, class-based object programming.
+
+215
+00:18:37,300 --> 00:18:40,160
+Then, yeah, so you progressively enhance space on your needs.
+
+216
+00:18:40,160 --> 00:18:41,980
+Don't use more than you need.
+
+217
+00:18:41,980 --> 00:18:46,700
+And it's a big problem in our world, and it's particularly rampant in the technology world
+
+218
+00:18:46,700 --> 00:18:51,680
+because we love to over-engineer things, and we love to create abstraction fly strips,
+
+219
+00:18:51,680 --> 00:18:53,200
+which is Brian Kentrell's term.
+
+220
+00:18:53,200 --> 00:18:53,660
+I love it.
+
+221
+00:18:53,660 --> 00:18:55,940
+All right, so here we go.
+
+222
+00:18:55,940 --> 00:19:00,640
+So we start out with basic markdown. You progressively decide, okay, I, by the way,
+
+223
+00:19:00,640 --> 00:19:07,320
+basic markdown is common markdown and common markdown is Pandoc markdown. So they progressively
+
+224
+00:19:07,320 --> 00:19:14,220
+are compatible with each other. Uh, camera sharpness going strong. Uh, I'm sorry about that.
+
+225
+00:19:14,220 --> 00:19:20,840
+Uh, um, anyway, so here you go. We've got, we've got a lot of different ways of looking at this.
+
+226
+00:19:20,840 --> 00:19:27,540
+um and this is so this is the markdown that you can go ahead and look at uh and you can give that
+
+227
+00:19:27,540 --> 00:19:33,620
+a shot as you go um if that is not what you want to do if you want to stick with restructured text
+
+228
+00:19:33,620 --> 00:19:39,080
+that's fine it's your choice you're the boss of you uh but i'm telling you that this is by far
+
+229
+00:19:39,080 --> 00:19:44,380
+the standard so now you know what markdown is why you want to use it and you know maybe about
+
+230
+00:19:44,380 --> 00:19:48,100
+progressively enhancing your markdown and using more like if you need math right you have to use
+
+231
+00:19:48,100 --> 00:19:52,680
+Pandarch. There's no other way. So, you know, and how to add those things on. Hopefully this has been
+
+232
+00:19:52,680 --> 00:19:56,660
+a good introduction to Markdown and what to use and how to go about learning the next thing. If
+
+233
+00:19:56,660 --> 00:20:03,040
+you want to know what to learn next, go learn about basic Markdown and go learn about Markdown
+
+234
+00:20:03,040 --> 00:20:08,280
+editors. And those are two separate videos you can find here. Thanks. And Mark.
+

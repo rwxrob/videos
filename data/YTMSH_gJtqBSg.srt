@@ -1,0 +1,200 @@
+1
+00:00:00,000 --> 00:00:07,400
+uh, why should you have a ProtonMail account? So again, if you are here for the beginner boost,
+
+2
+00:00:07,400 --> 00:00:13,500
+then you, I'm assuming you don't have strong preferences with regard to email.
+
+3
+00:00:13,500 --> 00:00:19,300
+And I'm going to over, I'm going to tell you, at least for the beginner boost, what I've been
+
+4
+00:00:19,300 --> 00:00:24,300
+doing with people since 2013, I've been helping people set up, you know, their initial accounts.
+
+5
+00:00:24,300 --> 00:00:28,040
+A lot of them were young people, so they didn't even have an account. And that meant consulting
+
+6
+00:00:28,040 --> 00:00:34,900
+with her parents and stuff like that. So the reasons are not completely obvious. So first of
+
+7
+00:00:34,900 --> 00:00:42,820
+all, here is the service. The service is ProtonMail, Proton.me. You can create a free account over here
+
+8
+00:00:42,820 --> 00:00:47,280
+and I'm not going to go through all the steps because the steps will inevitably change from
+
+9
+00:00:47,280 --> 00:00:51,680
+the time that I make this video to the time you're doing it, but just make a free account.
+
+10
+00:00:52,320 --> 00:00:59,520
+then ProtonMail has a tremendously good application for the phone. ProtonMail has got
+
+11
+00:00:59,520 --> 00:01:04,520
+a really, really great encrypted API. You can actually use it. This is a more advanced concept,
+
+12
+00:01:04,520 --> 00:01:09,860
+but you can actually, they have their own SMTP localized mail server that you can send to
+
+13
+00:01:09,860 --> 00:01:16,220
+if you want to use, you know, crazy command line mail tools such as MUT, which you may not have
+
+14
+00:01:16,220 --> 00:01:21,320
+even considered using. We're not going to cover that in the booth. So the point is ProtonMail is
+
+15
+00:01:21,320 --> 00:01:30,000
+a very advanced mail service provider. They have accounts in Switzerland. They strongly, strongly
+
+16
+00:01:30,000 --> 00:01:38,180
+prioritize privacy. They have given up the email addresses of activists in France before
+
+17
+00:01:38,180 --> 00:01:43,880
+when required to by law. So it's not completely immune. If you want to be that level of hacker,
+
+18
+00:01:43,880 --> 00:01:50,100
+you might want to look for Tutanoa. There's a bunch of other service providers, but ProtonMail
+
+19
+00:01:50,100 --> 00:01:56,440
+in general, is really strong. Now, to pull disclosure, I have been a visionary supporter
+
+20
+00:01:56,440 --> 00:02:00,620
+of ProtonMail since almost when they came out, which was like some three, four years, five years
+
+21
+00:02:00,620 --> 00:02:08,700
+ago. I also use ProtonVPN, which comes with your account. And there's a number of reasons to use
+
+22
+00:02:08,700 --> 00:02:14,120
+it. These are the kind of things that Google would never even dream of giving you. ProtonMail,
+
+23
+00:02:14,120 --> 00:02:20,140
+in many ways, in many respects, is the polar opposite in terms of corporate priorities from
+
+24
+00:02:20,140 --> 00:02:25,940
+Google. And I don't want to get into a rant about what I think about Google versus ProTML.
+
+25
+00:02:25,940 --> 00:02:33,640
+I just think that if you are going to have an email provider, you should use one that encrypts
+
+26
+00:02:33,640 --> 00:02:40,820
+your email in a way that they cannot even read it. And you can have access to that email as well.
+
+27
+00:02:40,820 --> 00:02:45,960
+You can also send encrypted email to other people who have ProtonMail accounts or others.
+
+28
+00:02:45,960 --> 00:02:49,240
+You can even send it to people who don't have ProtonMail accounts.
+
+29
+00:02:49,240 --> 00:02:50,800
+They can click on it and they can see it.
+
+30
+00:02:50,800 --> 00:02:57,680
+I believe that email is one of the fundamental things that demands privacy considerations,
+
+31
+00:02:57,680 --> 00:02:59,360
+even though I'm a very public figure.
+
+32
+00:02:59,360 --> 00:03:06,280
+I personally am very much an advocate for privacy, and that allows for that.
+
+33
+00:03:06,280 --> 00:03:09,580
+ProtonMail does allow for that, whereas Google and Gmail do not.
+
+34
+00:03:10,240 --> 00:03:14,820
+I do make another video about why you need a Gmail account, but the reason to have a Gmail account
+
+35
+00:03:14,820 --> 00:03:21,140
+is separate from the reason to have a ProtonMail account. For example, ProtonMail does not allow
+
+36
+00:03:21,140 --> 00:03:27,080
+multiple email addresses to be associated with a single. You have to pay extra and each one has to
+
+37
+00:03:27,080 --> 00:03:31,480
+be individually configured as opposed to Gmail, which you just add a plus to the end and all of
+
+38
+00:03:31,480 --> 00:03:37,060
+it goes to the same email address, which allows you to use the same email for multiple account
+
+39
+00:03:37,060 --> 00:03:43,460
+setups that all comes to the same one. And then you can forward your email from Gmail to ProtonMail
+
+40
+00:03:43,460 --> 00:03:49,980
+and it will arrive for the stuff that you care about. And it all lands in your inbox. And then
+
+41
+00:03:49,980 --> 00:03:55,760
+you have the option of not doing that if you don't want to. So you use Gmail for all of your account
+
+42
+00:03:55,760 --> 00:04:00,820
+setups that need to have some random email address. You never put anything private in your Gmail
+
+43
+00:04:00,820 --> 00:04:08,660
+account, of course. And then you save ProtonMail as your primary mechanism for authenticating to
+
+44
+00:04:08,660 --> 00:04:15,560
+more important services, such as Namecheap and other places where you would use a DNS address.
+
+45
+00:04:15,560 --> 00:04:21,440
+You really want a very, very, very secure email server for that. And that's what ProtonMail is
+
+46
+00:04:21,440 --> 00:04:27,060
+good for. Again, I'm not being paid by them. I just really believe in them. I've been financially
+
+47
+00:04:27,060 --> 00:04:33,460
+supporting them for some time and and i encourage you to do the same we need more choice out in the
+
+48
+00:04:33,460 --> 00:04:40,580
+world and if nothing more we need to reward those companies which are rewarding a focus on privacy
+
+49
+00:04:40,580 --> 00:04:45,140
+whether or not we are public figures we need to reward that so strongly encourage you get
+
+50
+00:04:45,140 --> 00:04:50,420
+a proton mail account and if you if i was mentoring you that would be a requirement
+

@@ -1,0 +1,416 @@
+1
+00:00:00,000 --> 00:00:10,720
+John D. Fox has created that uses two things, YouTube DL and I think all MPV to basically use
+
+2
+00:00:10,720 --> 00:00:15,560
+Twitch without the Twitch. And I'm going to give those tools to everybody now so you can have a
+
+3
+00:00:15,560 --> 00:00:20,600
+copy. I already did a give here. I'll give it to you again. We have one called Twitch formats
+
+4
+00:00:20,600 --> 00:00:27,000
+and Twitch view. There's the links in the .files. You can just go to the .files and go take a look
+
+5
+00:00:27,000 --> 00:00:32,280
+at it. But I just want to talk through the file really quick and then I'll end this video. So
+
+6
+00:00:32,280 --> 00:00:42,160
+first of all, we have this really cool thing. I had no idea that you could do this. This is a
+
+7
+00:00:42,160 --> 00:00:50,320
+basic shell script that calls YouTube BL with dash F, which returns the list of formats.
+
+8
+00:00:51,520 --> 00:00:53,440
+And, yeah, there's no music right now.
+
+9
+00:00:53,440 --> 00:00:56,220
+There's no listed formats.
+
+10
+00:00:56,220 --> 00:01:02,820
+And then it uses a command that I've created called map, which is just, I mean, here it
+
+11
+00:01:02,820 --> 00:01:06,080
+all, it's not that, it's just a Perl, it's just a Perl command.
+
+12
+00:01:06,080 --> 00:01:10,820
+It just loops through every line like awk and does stuff to it, but it does it in a much
+
+13
+00:01:10,820 --> 00:01:11,560
+more powerful way.
+
+14
+00:01:11,560 --> 00:01:15,160
+What I'm doing on this line right here cannot be done with awk, not as easily, not nearly
+
+15
+00:01:15,160 --> 00:01:15,560
+as easily.
+
+16
+00:01:15,560 --> 00:01:17,420
+So that's what that's about.
+
+17
+00:01:17,420 --> 00:01:19,960
+And I can go ahead and give you the Perl stuff.
+
+18
+00:01:20,060 --> 00:01:25,060
+Here's all the Perl scripts that I use for this kind of thing to replace set and awk.
+
+19
+00:01:25,060 --> 00:01:27,540
+But in this case, I'm using one called map.
+
+20
+00:01:27,540 --> 00:01:31,860
+And not to be confused with the map keyword in Perl.
+
+21
+00:01:31,860 --> 00:01:34,240
+So what does it do?
+
+22
+00:01:34,240 --> 00:01:39,060
+Well, first of all, if you have a Twitch login set, in my case I do, rwxrob.
+
+23
+00:01:39,060 --> 00:01:43,700
+But if you didn't, you could just call it Twitch formats.
+
+24
+00:01:43,700 --> 00:01:46,560
+And then you can give it a name like that.
+
+25
+00:01:46,560 --> 00:01:49,680
+Or you could just use it without it if you have it set in your environment variables, which I do.
+
+26
+00:01:50,060 --> 00:01:57,520
+and then you hit enter, and you'll get a listing of options you can pick.
+
+27
+00:01:57,520 --> 00:02:03,120
+And these are directly, you can look at the actual output from YouTube DL,
+
+28
+00:02:03,120 --> 00:02:06,260
+and you can see it's pretty verbose, and so the Perl stuff filters it out.
+
+29
+00:02:06,260 --> 00:02:09,000
+And we can get a nice little happy pretty one if we want,
+
+30
+00:02:09,000 --> 00:02:10,000
+but see how this gives you the format.
+
+31
+00:02:10,000 --> 00:02:15,180
+So, long maintained package, yeah, it really is.
+
+32
+00:02:15,180 --> 00:02:18,240
+And so, and then you go to the other one.
+
+33
+00:02:18,440 --> 00:02:23,620
+this, you know, in Unix philosophy fashion, we break it up into two different scripts rather than
+
+34
+00:02:23,620 --> 00:02:28,120
+have them be all in one, particularly because this one just requires shell, and the other one,
+
+35
+00:02:28,120 --> 00:02:35,220
+the one we're going to write now is, have written, is Perl. So the name of this one is, what do we
+
+36
+00:02:35,220 --> 00:02:41,700
+call it, view, Twitch view, and I'm just going to review this really quick. We use Perl, userbend
+
+37
+00:02:41,700 --> 00:02:46,400
+Perl. We don't use the EMV because of the security concerns and the performance hit, so you can change
+
+38
+00:02:46,400 --> 00:02:51,520
+if you need to do whatever you have, maybe use your local bin for whatever it is. We require 5.14
+
+39
+00:02:51,520 --> 00:02:58,400
+so we can use the say command and get good good Unicode support. Nothing below 5.14 is usually
+
+40
+00:02:58,400 --> 00:03:04,080
+is worth using in my opinion. Say is an alternative print that actually puts a line return at the end,
+
+41
+00:03:04,080 --> 00:03:08,880
+so it's slower, I mean less to type everything, so that's why I use, but you don't get it unless
+
+42
+00:03:08,880 --> 00:03:13,360
+you actually force the use of it. We're going to pre-declare the global-ish variables up here,
+
+43
+00:03:13,360 --> 00:03:19,440
+name and format, and then we have these functions. So this function actually takes an array,
+
+44
+00:03:19,440 --> 00:03:24,400
+whenever the array passed in, it maps through it, it gives it numbers, it basically is select from
+
+45
+00:03:24,400 --> 00:03:30,320
+bash or k-shell or z-shell, and that's just an implementation of it. It keeps looping around
+
+46
+00:03:30,320 --> 00:03:33,760
+if you don't answer a number, until you answer a number, then it gives you the answer number back.
+
+47
+00:03:33,760 --> 00:03:40,400
+We have another function here called usage, which just dumps the usage, and this actually pops the
+
+48
+00:03:40,400 --> 00:03:46,700
+name of the script off the end. So if you rename Twitch view to something else, it'll
+
+49
+00:03:46,700 --> 00:03:53,040
+still work because it'll get the right thing. Envy is insecure and unnecessary performance
+
+50
+00:03:53,040 --> 00:03:59,600
+hit because it'll look for whatever's in the path. So let people do that. I've always hated
+
+51
+00:03:59,600 --> 00:04:03,880
+it. People still do it. That's fine. You can do it if you want. That's fine. Be happy being
+
+52
+00:04:03,880 --> 00:04:13,100
+completely insecure um so right here we have get format which this well actually let's put a space
+
+53
+00:04:13,100 --> 00:04:17,600
+space here i already committed that so what the fuck i can just leave like this so we have get
+
+54
+00:04:17,600 --> 00:04:24,220
+formats so this calls the twitch formats pearl supports backticks um there's another way of
+
+55
+00:04:24,220 --> 00:04:31,520
+doing that you can do i think it's qx yeah as i could have done like uh qx like that it's the
+
+56
+00:04:31,520 --> 00:04:35,420
+same sort of thing, but backticks are fine. And that runs this, replaces name in
+
+57
+00:04:35,420 --> 00:04:39,620
+there. That's, you already know which format says we ran it over here. And it
+
+58
+00:04:39,620 --> 00:04:43,880
+picks a format, and then it sits around and it actually returns the format you
+
+59
+00:04:43,880 --> 00:04:48,200
+picked by prompting, by picking one of them, subtracting, because you know zero is
+
+60
+00:04:48,200 --> 00:04:55,220
+the initial index. And then argv zero in Perl, the name of the
+
+61
+00:04:55,220 --> 00:05:00,860
+executable is $0. So argv is always at the beginning, it's the
+
+62
+00:05:00,860 --> 00:05:05,420
+very first argument if you don't go go has the action you know it's sure it's
+
+63
+00:05:05,420 --> 00:05:08,460
+true to form with c and stuff where the first the zero argument is actually the
+
+64
+00:05:08,460 --> 00:05:15,020
+name in pearl argv is is literally the first argument on there so it says give
+
+65
+00:05:15,020 --> 00:05:18,740
+me a name if there's no name then set it from the twitch login if that's not
+
+66
+00:05:18,740 --> 00:05:23,660
+around go to bail the usage if there is an extra argument let's set it as a
+
+67
+00:05:23,660 --> 00:05:26,600
+format so you can pass it in if you want to if you know what it is otherwise
+
+68
+00:05:26,600 --> 00:05:30,020
+we're gonna go get it and if we get it then we say the format that we're gonna
+
+69
+00:05:30,020 --> 00:05:36,900
+be using here. And that actually can go, but that's not hurting anything. And then we go ahead
+
+70
+00:05:36,900 --> 00:05:42,060
+and build the URL for the name and just do an exec. If you exec with quotes like this,
+
+71
+00:05:42,060 --> 00:05:47,320
+it will do a shell exec as opposed to a system exec, which will pass the arguments without a
+
+72
+00:05:47,320 --> 00:05:50,640
+shell expansion. But if you do, if you put it within quotes, it'll do the shell expansion.
+
+73
+00:05:50,640 --> 00:05:54,780
+Those are all Perl-isms. I don't have a semicolon on the last line here, which
+
+74
+00:05:54,780 --> 00:06:01,200
+is strangely is a lot like rust um the last line does not need a semicolon that was an accident in
+
+75
+00:06:01,200 --> 00:06:08,160
+my case um so so then what so then you can just run it you do twitch view and since it infers the
+
+76
+00:06:08,160 --> 00:06:15,940
+name from my environment it'll just it'll go out ask what's going on and it says okay so here's the
+
+77
+00:06:15,940 --> 00:06:21,720
+different sizes this time i can pick one though so i'm gonna pick the small one and this this fires
+
+78
+00:06:21,720 --> 00:06:31,320
+up mpv you have to install that um which uses a bunch of technology uh movie player sort of things
+
+79
+00:06:31,320 --> 00:06:38,280
+ffmpeg combined with mv player i think it is and just just to sell mpv and you'll get this and you
+
+80
+00:06:38,280 --> 00:06:44,040
+can shut that down if you want to but now there's my little my little guy and it has sound support
+
+81
+00:06:44,040 --> 00:06:51,160
+and everything and you can so you can actually set your transcoding however you want um and i believe
+
+82
+00:06:51,160 --> 00:06:57,560
+it'll even give you 1080 transcoding when my Twitch stream might be a
+
+83
+00:06:57,560 --> 00:07:05,060
+lower transcoding. Oops, that's a beach back. What happened to my beach? What
+
+84
+00:07:05,060 --> 00:07:14,100
+happened to my beach? Well, alright, so let's come back. Anyway, so I lost my
+
+85
+00:07:14,100 --> 00:07:23,260
+little guy there he is hello laggy but considering that has to go there and come
+
+86
+00:07:23,260 --> 00:07:29,820
+back it's not too bad so they close that up and we're good to go so you have all
+
+87
+00:07:29,820 --> 00:07:32,980
+the links to those things if you don't have them just go to go to my github
+
+88
+00:07:32,980 --> 00:07:38,120
+which is in the description and or in my abouts and and then go to rwxrob the
+
+89
+00:07:38,120 --> 00:07:41,700
+the main repo there and you can go find them in my dot files which are
+
+90
+00:07:41,700 --> 00:07:50,980
+highlighted uh and with pi it's nice and putting put a broken glass yeah so there you go that's
+
+91
+00:07:50,980 --> 00:07:57,320
+some fun way to to do it thanks for the follows and uh yeah it's not too hard it's not too hard
+
+92
+00:07:57,320 --> 00:08:01,940
+i was really surprised how easy it was i was i was really blown away when uh sir john gave that
+
+93
+00:08:01,940 --> 00:08:06,780
+script to us i mean the original script of course we ported quite a bit from its original form
+
+94
+00:08:06,780 --> 00:08:11,400
+uh i think we have everything committed here oh what i do
+
+95
+00:08:11,400 --> 00:08:19,400
+oh i put the semi going did i amend that command already you know what i really don't need that
+
+96
+00:08:19,400 --> 00:08:30,500
+i don't if it means another commit i don't want to do it oh sorry all right so that's all give it
+
+97
+00:08:30,500 --> 00:08:35,040
+a try download it you're going to need um what are you going to need you're going to need youtube
+
+98
+00:08:35,040 --> 00:08:39,360
+DL, which everybody should have anyway. You're going to have MPV, which is a sudo app to install
+
+99
+00:08:39,360 --> 00:08:45,580
+if you're on Debian based. If you're going to need the Perl scripts, at least the map one that
+
+100
+00:08:45,580 --> 00:08:52,520
+I mentioned, that's the dependency. You're going to need the Twitch format, dash format from my
+
+101
+00:08:52,520 --> 00:08:57,540
+doc files, the map for my doc files, the Twitch format for my doc files, and the Twitch dash view
+
+102
+00:08:57,540 --> 00:09:03,740
+for my doc files. We put all those on the system. You should be good to go. And yeah, you'll need to
+
+103
+00:09:03,740 --> 00:09:07,820
+you'll need to put the Perlman pages on there if you want to understand the Perlis Underline.
+
+104
+00:09:07,820 --> 00:09:09,580
+That's all for this video.
+

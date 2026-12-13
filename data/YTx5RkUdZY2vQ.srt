@@ -1,0 +1,340 @@
+1
+00:00:00,000 --> 00:00:05,400
+All right so I've been asked how to how to preview using the terminal and you
+
+2
+00:00:05,400 --> 00:00:08,880
+know without using VS Code how to preview web stuff and there's a lot of
+
+3
+00:00:08,880 --> 00:00:11,820
+ways to do that but the hands down the best way is something called browser sync
+
+4
+00:00:11,820 --> 00:00:19,260
+I'm just gonna take you right to it if you go to a thing called browser sync
+
+5
+00:00:19,260 --> 00:00:25,080
+dot IO this is it browser sync dot IO you just install it if you know web
+
+6
+00:00:25,080 --> 00:00:28,560
+development you know how to do this it is an NPM technology unfortunately in
+
+7
+00:00:28,560 --> 00:00:37,180
+In fact, I have a huge bounty. I'll pay $200 to the first person to create an exact duplicate
+
+8
+00:00:37,180 --> 00:00:42,780
+of Browser Sync in Go as a single command executable. There's a bounty for you right
+
+9
+00:00:42,780 --> 00:00:52,400
+there. I'll pay $200 to anybody who creates a feature-for-feature, 100% compatible Browser
+
+10
+00:00:52,400 --> 00:01:01,200
+sync replacement and go make it i'll pay you so the um here's why it's so powerful so first of all
+
+11
+00:01:01,200 --> 00:01:05,100
+let me show you unfortunately i have to take you to an instagram because i haven't i happen to know
+
+12
+00:01:05,100 --> 00:01:11,960
+that i have an instagram of this up someplace uh so i can show you where that is maybe i can find it
+
+13
+00:01:11,960 --> 00:01:18,960
+uh i might have to come back really if i please forgive a bunch of videos
+
+14
+00:01:18,960 --> 00:01:23,160
+this is on my video my instagram feed i just i just happen to remember that this is where it is
+
+15
+00:01:23,160 --> 00:01:29,480
+this this is where i was just my wife uh i guess this is all part of our video i guess you can
+
+16
+00:01:29,480 --> 00:01:36,600
+learn all about me my wife this is all stuff we used to do um but i swear there's a point um
+
+17
+00:01:36,600 --> 00:01:45,020
+here it comes hey there's my ass i swear where is it it's in here somewhere i swear oh wait
+
+18
+00:01:45,020 --> 00:01:57,380
+is it on skill stack up there it is there's one of them um no that's not it damn i i i i told you
+
+19
+00:01:57,380 --> 00:02:01,860
+wrong i think it's in skills i think it's in twitter these videos are never prepared in case
+
+20
+00:02:01,860 --> 00:02:09,620
+you were wondering i seriously that was not an excuse to show you my instagram i was looking for
+
+21
+00:02:09,620 --> 00:02:14,600
+this is the skill my old skill stack twitter feed i'm gonna go all the way back in it i i i should
+
+22
+00:02:14,600 --> 00:02:19,520
+have had this queued up, but I don't operate that way. I just operate on the cuff. A bunch of stuff
+
+23
+00:02:19,520 --> 00:02:24,520
+in my skill stack, my old school skill stack Twitter feed. Oh, we're getting close. We're
+
+24
+00:02:24,520 --> 00:02:30,940
+getting close. I know we are. I know we are. I know we are. There it is. I promised you. There
+
+25
+00:02:30,940 --> 00:02:35,920
+it is. So this is me doing some development on a really old website I was working on,
+
+26
+00:02:35,920 --> 00:02:38,960
+but I wanted you to see this back when we were working on Macs, actually.
+
+27
+00:02:39,820 --> 00:02:49,360
+And as you can see, it actually simultaneously changes the scroll, and it changes the width and everything.
+
+28
+00:02:49,360 --> 00:02:53,060
+And what's even crazier is it will change the form data.
+
+29
+00:02:53,060 --> 00:02:57,260
+Like, if you're entering form data over here, it will show up in all of them.
+
+30
+00:02:57,260 --> 00:02:59,860
+It's really insane.
+
+31
+00:02:59,860 --> 00:03:05,360
+And it uses CSS injection, so it doesn't even force a reload for CSS changes.
+
+32
+00:03:05,360 --> 00:03:08,260
+It only forces a reload for HTML changes.
+
+33
+00:03:08,720 --> 00:03:10,500
+So obviously, you want this thing.
+
+34
+00:03:10,500 --> 00:03:14,200
+I mean, you can preview on multiple different platforms at the same time.
+
+35
+00:03:14,200 --> 00:03:16,560
+And I was doing all my web development on a terminal.
+
+36
+00:03:16,560 --> 00:03:19,840
+So I just wanted to show you that before we get into this a little bit more.
+
+37
+00:03:19,840 --> 00:03:21,100
+Oh, God, what do we got?
+
+38
+00:03:21,100 --> 00:03:21,620
+A like here.
+
+39
+00:03:21,620 --> 00:03:24,060
+I don't update that anymore.
+
+40
+00:03:24,060 --> 00:03:25,800
+I just don't have time.
+
+41
+00:03:25,800 --> 00:03:28,480
+So how do you get the thing?
+
+42
+00:03:28,480 --> 00:03:29,780
+Oh, thanks for the follow, Tubby.
+
+43
+00:03:29,780 --> 00:03:33,260
+Just do the NPM thing and download it.
+
+44
+00:03:33,260 --> 00:03:35,220
+But let's actually show you what it's like and how to use it.
+
+45
+00:03:35,220 --> 00:03:36,520
+We have 20 minutes.
+
+46
+00:03:36,520 --> 00:03:38,880
+Man, I did that first bit in like five minutes.
+
+47
+00:03:38,880 --> 00:03:39,860
+That wasn't too bad at all.
+
+48
+00:03:39,860 --> 00:03:41,960
+So here's how you do it.
+
+49
+00:03:41,960 --> 00:03:43,860
+First of all, let's make a site.
+
+50
+00:03:43,860 --> 00:03:45,360
+So we're going to make a site.
+
+51
+00:03:45,360 --> 00:03:46,100
+I'm going to go into temp.
+
+52
+00:03:46,100 --> 00:03:48,120
+We're going to make a website really quick on GitHub.
+
+53
+00:03:48,120 --> 00:03:56,280
+I'm going to do GitHub, repo, create, browser, sync, example.
+
+54
+00:03:56,280 --> 00:03:58,660
+I mean, that's a lot to type, but whatever.
+
+55
+00:03:58,660 --> 00:04:01,500
+I make it public so you guys can all see it.
+
+56
+00:04:01,500 --> 00:04:03,400
+So now I have a repo.
+
+57
+00:04:03,560 --> 00:04:16,220
+BrowserSync example and for good measure let's change it so gh git branch move that
+
+58
+00:04:16,220 --> 00:04:23,660
+oh wait it's not gonna really do that until I have a thing in there anyway it's
+
+59
+00:04:23,660 --> 00:04:32,540
+also not gonna let me push well okay so let's make a page here so you make a
+
+60
+00:04:32,540 --> 00:04:38,720
+a page and you know it's like whatever I'm just trying to make the point and then I have a thing
+
+61
+00:04:38,720 --> 00:04:46,000
+called preview and I pop that up and it just opens up a web browser and it shows whatever
+
+62
+00:04:46,000 --> 00:04:55,800
+now it's over here if I open up a new thing I can change stuff to it now it doesn't work until it's
+
+63
+00:04:55,800 --> 00:05:02,520
+an actual html page so let's do that I'm doing this fast I don't have snippets I don't care
+
+64
+00:05:02,520 --> 00:05:11,660
+right uh and we'll put in the body here we'll put uh something
+
+65
+00:05:11,660 --> 00:05:20,820
+all right so we save that this one you have to reload because it doesn't have a structure but
+
+66
+00:05:20,820 --> 00:05:24,020
+once you have a structure of course you should always have your inspect element on as well over
+
+67
+00:05:24,020 --> 00:05:33,360
+here right and then we can another save that and you see how it changed and this works really well
+
+68
+00:05:33,360 --> 00:05:43,740
+if you have a transparent terminal uh your server you hosted it i made my notes thanks yep so so
+
+69
+00:05:43,740 --> 00:05:49,580
+there you go you can make all kinds of stuff another one here and i saved it it detects the
+
+70
+00:05:49,580 --> 00:05:55,460
+changed. And over here, it's like noticing it. It's giving your local stuff. This address right
+
+71
+00:05:55,460 --> 00:05:59,340
+here is available on your Wi-Fi. So if you get on your iPad or your phone or something, you can
+
+72
+00:05:59,340 --> 00:06:04,660
+actually go to it and see it in real time. The preview command, in case you're wondering, is
+
+73
+00:06:04,660 --> 00:06:11,340
+actually just this. It checks to see whether you have browser sync. And it just, it looks for
+
+74
+00:06:11,340 --> 00:06:14,720
+anything that's open. So this is actually the browser sync command. You'd have to run for that,
+
+75
+00:06:14,720 --> 00:06:20,740
+but I've got a little bit of a quick version for it. And I'm going to give you that. So if you're
+
+76
+00:06:20,740 --> 00:06:25,300
+in the chat, you should get that. You should be able to click on that and go get that preview
+
+77
+00:06:25,300 --> 00:06:34,020
+wrapper, which calls things the way you might want them. That is all. That's how you do browser
+
+78
+00:06:34,020 --> 00:06:39,100
+sync. And you can use that from anywhere with the terminal. And I find it much more effective
+
+79
+00:06:39,100 --> 00:06:43,560
+than any of the previewers in VS Code. I used VS Code for a full year, and I still prefer this.
+
+80
+00:06:44,560 --> 00:06:50,700
+because it's so completely quick and because you can have like five or six different devices in
+
+81
+00:06:50,700 --> 00:06:53,580
+front of you if you're doing true development and you want to like change them all at the same time.
+
+82
+00:06:53,580 --> 00:06:56,780
+Any questions?
+
+83
+00:06:56,780 --> 00:07:02,620
+Any questions there? Otherwise I'm going to go ahead and remove this.
+
+84
+00:07:14,560 --> 00:07:23,220
+any questions rwx rob all right there we go
+
+85
+00:07:23,220 --> 00:07:27,980
+uh bye
+

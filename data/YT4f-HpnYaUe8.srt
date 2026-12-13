@@ -1,0 +1,288 @@
+1
+00:00:00,000 --> 00:00:08,420
+Start recording. Here we go. So let's say you are trying to make something that translates
+
+2
+00:00:08,420 --> 00:00:15,280
+an empty string. So let me give you a simpler one. You want to have, you want to make this. You want
+
+3
+00:00:15,280 --> 00:00:22,660
+to make it so that you can run a script and have, this is a markdown link, and you want to surround
+
+4
+00:00:22,660 --> 00:00:29,020
+this text and you want it to automatically populate it with a link. So in
+
+5
+00:00:29,020 --> 00:00:33,940
+your VI you want to do that, right? So you see how that works, right? And why would
+
+6
+00:00:33,940 --> 00:00:40,640
+you use that? Well if you're, let's say you're editing a file foo.markdown or
+
+7
+00:00:40,640 --> 00:00:54,880
+something and you say here is my reg x regular expression link and you just want to be able to
+
+8
+00:00:54,880 --> 00:01:00,320
+save that and have it automatically fix that right well the first step to that is getting this to be
+
+9
+00:01:00,320 --> 00:01:06,200
+seen and converted so we wrote this so you want to change that and you want it to do what I'm about
+
+10
+00:01:06,200 --> 00:01:13,960
+to do. So I do bang bang and I pass it to two duck and then it populates it. It grabs the text out of
+
+11
+00:01:13,960 --> 00:01:18,700
+it and makes a link to a search so that I can just click on the link in the search in the web page
+
+12
+00:01:18,700 --> 00:01:22,460
+and it'll go right to it. And then if I don't know exactly what I want to link to directly,
+
+13
+00:01:22,460 --> 00:01:28,000
+I can just link generally to a search. And the cool thing is that then later you can put this
+
+14
+00:01:28,000 --> 00:01:37,100
+in your VimRC so that you, I did another one in Perl here, I'm about to fix this one so it doesn't
+
+15
+00:01:37,100 --> 00:01:44,160
+induct.go, is actually the one I'm fixing right now. And so instead of doing this, I can get rid
+
+16
+00:01:44,160 --> 00:01:52,020
+of all of this PerlPy, which is awesome, and just do it by sending it, sending the whole thing
+
+17
+00:01:52,020 --> 00:01:56,660
+through 2Duck.
+
+18
+00:01:56,660 --> 00:02:02,820
+Now, if I do that, we should be able to see this pretty quickly.
+
+19
+00:02:02,820 --> 00:02:05,540
+So this is the scenario.
+
+20
+00:02:05,540 --> 00:02:08,340
+The scenario is you want to be able to say,
+
+21
+00:02:08,340 --> 00:02:15,940
+I have another link here.
+
+22
+00:02:15,940 --> 00:02:18,400
+Now, I should be able to save this and have it work.
+
+23
+00:02:18,400 --> 00:02:20,060
+No, it didn't.
+
+24
+00:02:20,060 --> 00:02:21,860
+It's just on save right now, I think.
+
+25
+00:02:22,020 --> 00:02:32,900
+Yeah, it's not happy. Well, that's the scenario anyway. So I go fix my Vim RC again. Turn it off
+
+26
+00:02:32,900 --> 00:02:38,560
+for now. It's not ready. But it will be. It will be very soon. And when this is done, we will not
+
+27
+00:02:38,560 --> 00:02:43,580
+have to use Perl, which is fine to do this. But the reason I did this video is because in the
+
+28
+00:02:43,580 --> 00:02:49,380
+process of making this video, it became apparent to me something that I've kind of had a sense of
+
+29
+00:02:49,380 --> 00:02:53,560
+for a while, but never really documented it well. So I went into the map page and figured it out.
+
+30
+00:02:53,560 --> 00:03:06,320
+So it turns out that pattern matching is different than regular expressions. Now you
+
+31
+00:03:06,320 --> 00:03:09,340
+knew that, right? You guys know what they are. If you don't, we're going to have to do a whole
+
+32
+00:03:09,340 --> 00:03:15,160
+video on it. I don't want to go too overboard on this. They're not the same. And so here's
+
+33
+00:03:15,160 --> 00:03:20,120
+the example. So let's say you know about regular expressions, you know about that they grab out
+
+34
+00:03:20,120 --> 00:03:23,960
+areas. I'm not going to explain it in this video. And that's what happens here, right? So this says,
+
+35
+00:03:23,960 --> 00:03:29,100
+this line says, hey, go find that line that has the brackets around it and an empty parenthesis
+
+36
+00:03:29,100 --> 00:03:35,760
+combination and take the stuff in the middle out. And the parenthesis here say, capture that and put
+
+37
+00:03:35,760 --> 00:03:43,640
+it into the bash rematch stuff. And so one, zero is the whole match. One is the thing. That's not
+
+38
+00:03:43,640 --> 00:03:47,920
+we're tired of talking about. That is awesome, right? But then when I went to replace it, I was
+
+39
+00:03:47,920 --> 00:03:52,460
+like, oh, what about this parameter expansion where I do a slash or a double slash? You probably
+
+40
+00:03:52,460 --> 00:03:57,840
+know about this. This is a way to take a line or something and transform it without using set.
+
+41
+00:03:57,840 --> 00:04:02,160
+You just say, okay, I'm going to replace it. Now, the thing that catches me every time
+
+42
+00:04:02,160 --> 00:04:09,180
+is that the expression between the slashes here in a parameter expansion replacement is a pattern
+
+43
+00:04:09,180 --> 00:04:14,580
+match and not a regular expression. They look very similar. And I'm not going to go into detail
+
+44
+00:04:14,580 --> 00:04:18,760
+about the difference. I just want to point, this video is just to point out the difference to you.
+
+45
+00:04:18,760 --> 00:04:23,400
+So like when you're doing this kind of refine and replace, this is totally different. You'll
+
+46
+00:04:23,400 --> 00:04:28,120
+notice that this has a bracket, right? But this just has a star here and the star says match
+
+47
+00:04:28,120 --> 00:04:34,060
+zero or more of a thing. Now I probably, I mean, I could put a plus there or something. There's
+
+48
+00:04:34,060 --> 00:04:40,340
+lots of other things. But it means something totally different, right? And then this kind of
+
+49
+00:04:40,340 --> 00:04:45,340
+loosey-goosey looks for any text that starts with a bracket and then ends with a bracket and then
+
+50
+00:04:45,340 --> 00:04:51,560
+has empty parentheses after it. And then replace it with the stuff that we got out of our regular
+
+51
+00:04:51,560 --> 00:04:55,400
+expression match, our true regular expression match, which is much more powerful because we
+
+52
+00:04:55,400 --> 00:05:01,220
+can save off the fields and the spans, whatever you want to call them. And so then we stuff our
+
+53
+00:05:01,220 --> 00:05:05,540
+text in there which is the stuff from inside the brackets and then we we grab
+
+54
+00:05:05,540 --> 00:05:10,400
+our duck prefix put it here and then we URL encode which is another video you go
+
+55
+00:05:10,400 --> 00:05:13,760
+watch that the the text that comes out there's this URL encode readings by the
+
+56
+00:05:13,760 --> 00:05:17,820
+way is all in bash there's no you can do it entirely in bash if you wanted to
+
+57
+00:05:17,820 --> 00:05:21,200
+make your script portable you could put the URL encoding inside of here if you
+
+58
+00:05:21,200 --> 00:05:28,640
+really wanted it's actually not that hard in fact bang bang let's do it let's
+
+59
+00:05:28,640 --> 00:05:40,460
+do our which URL and code I mean why the hell not we'll just we'll make wrong
+
+60
+00:05:40,460 --> 00:05:47,720
+coded URL if this is right okay so now I can just call wrong code URL line if I
+
+61
+00:05:47,720 --> 00:05:51,320
+want to do that so you can put that in there if you want this it's it's pretty
+
+62
+00:05:51,320 --> 00:05:55,760
+hairy though so I don't know if that's what you want to do I'll take it over
+
+63
+00:05:55,760 --> 00:05:58,580
+now I don't need it because I'm using the unix method which means
+
+64
+00:05:58,580 --> 00:06:02,280
+I've already got it someplace else, so I have a dependency on another script, but it's a script
+
+65
+00:06:02,280 --> 00:06:06,980
+that's already guaranteed to always be there. So the main point of this is regular expressions
+
+66
+00:06:06,980 --> 00:06:12,320
+are not patterns. So you need to know the difference between a glob pattern and a regular
+
+67
+00:06:12,320 --> 00:06:18,820
+expression. But most importantly, when you see a slash here inside of this parameter matching stuff,
+
+68
+00:06:18,820 --> 00:06:23,660
+that does not mean it's a regular expression. I mean, a lot of times people will think that
+
+69
+00:06:23,660 --> 00:06:30,620
+because that's how sed does it or awkwardly, but it's not. This is a glob pattern. It's a
+
+70
+00:06:30,620 --> 00:06:35,120
+globe pattern. You can set that to extended. You can just read all about it in the man page.
+
+71
+00:06:35,120 --> 00:06:39,920
+So this is pattern matching, and this is a regular expression, and that's the difference.
+
+72
+00:06:39,920 --> 00:06:43,200
+And that's all I have to say about that. Bye.
+

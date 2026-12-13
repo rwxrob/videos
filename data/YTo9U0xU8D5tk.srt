@@ -1,0 +1,520 @@
+1
+00:00:01,000 --> 00:00:06,660
+It's about time for me to make a quick video on the Pomodoro really quick little utility
+
+2
+00:00:06,660 --> 00:00:09,420
+that we made one afternoon and put in Tmux.
+
+3
+00:00:09,420 --> 00:00:12,160
+People keep asking me about it, like, what are you talking about?
+
+4
+00:00:12,160 --> 00:00:18,580
+So the Pomodoro thing is just, first of all, what is Pomodoro?
+
+5
+00:00:18,580 --> 00:00:19,980
+I mean, you guys have probably seen it.
+
+6
+00:00:19,980 --> 00:00:21,780
+If you're around Twitch, you've seen it a lot.
+
+7
+00:00:21,780 --> 00:00:26,620
+There's a number of people that do co-working streams, and they use the Pomodoro method,
+
+8
+00:00:26,620 --> 00:00:33,900
+which is basically it's named after a tomato timer which is like a you know like they the way
+
+9
+00:00:33,900 --> 00:00:38,400
+it works is you set it to 25 minutes then you take a five minute break you do four of those and at
+
+10
+00:00:38,400 --> 00:00:43,140
+the end of that you take a 15 minute break and you just keep repeating and it's supposed I don't
+
+11
+00:00:43,140 --> 00:00:46,700
+I mean that's the lightweight version of it I'm sure there's other stuff to talk about there's no
+
+12
+00:00:46,700 --> 00:00:51,460
+science behind it it's just a common practice to break up your time when I first saw it I thought
+
+13
+00:00:51,460 --> 00:00:55,700
+it was a bad idea to break up my coding time into 25 minute segments I thought it was going to be
+
+14
+00:00:55,700 --> 00:01:01,540
+a distraction and I certainly have gone over that um sometimes but but it's not it's actually really
+
+15
+00:01:01,540 --> 00:01:07,960
+good because it forces you five minutes is just long enough to stand up and you you don't lose
+
+16
+00:01:07,960 --> 00:01:12,160
+your your train of thought you can like still keep thinking about what you're doing and just
+
+17
+00:01:12,160 --> 00:01:17,620
+stretch and walk around and you end up unlocking other things that you weren't thinking about
+
+18
+00:01:17,620 --> 00:01:21,760
+because you stepped away from the problem for a bit or you were able to like really intensely
+
+19
+00:01:21,760 --> 00:01:26,480
+think about the problem without having the keyboard right in front of you um you can't obviously you
+
+20
+00:01:26,480 --> 00:01:31,440
+can't do it the 25 every 25 minutes if you're in a meeting or something like that um but when you're
+
+21
+00:01:31,440 --> 00:01:36,960
+like getting work done people use a lot of people students use it for studying uh and i mean it's
+
+22
+00:01:36,960 --> 00:01:42,000
+just really popular and trendy right now and i saw a few people using it let's try it so i went ahead
+
+23
+00:01:42,000 --> 00:01:48,880
+and i made a a tool that i just put pomo start and of course it's broken now because i don't have it
+
+24
+00:01:48,880 --> 00:01:57,680
+installed um so i'm going to show you how to install it first of all so go get right uh
+
+25
+00:01:57,680 --> 00:02:13,840
+github.com rwx rob slash cmd box or tab pomo and slash pomo and that should do it i hope it works
+
+26
+00:02:14,640 --> 00:02:21,600
+okay so now i have pomo and i can do pomo start and and i get a little pomodoro timer that set
+
+27
+00:02:21,600 --> 00:02:29,520
+as duration of 25 minutes uh i can turn it off if it goes crazy uh stop it goes away if you just do
+
+28
+00:02:29,520 --> 00:02:33,680
+pomo by yourself it doesn't do anything because when pomo is called without any arguments it just
+
+29
+00:02:33,680 --> 00:02:37,920
+prints out whatever its current value is so to do that i have to start it again so i can start it
+
+30
+00:02:37,920 --> 00:02:44,400
+with like one minute uh you can use uh durations using go durations they're pretty intuitive um you
+
+31
+00:02:44,400 --> 00:02:52,580
+you know, minutes to seconds, all that. I can even do Pomo, uh, Pomo start, you know, three seconds.
+
+32
+00:02:52,580 --> 00:03:03,400
+I think maybe not. Let's try one minute. Oh, it's already started. That's why Pomo. Actually,
+
+33
+00:03:03,400 --> 00:03:09,200
+this is Pomo duration. Uh, is it duration? If you can tab and it'll do it. Actually,
+
+34
+00:03:09,320 --> 00:03:18,660
+If you want tab completion, you have to do complete-c pomo, pomo, and that will give you tab completion like a boss.
+
+35
+00:03:18,660 --> 00:03:21,060
+And you can do all your tag.
+
+36
+00:03:21,060 --> 00:03:22,660
+You can just hit tab and you see what you want to use there.
+
+37
+00:03:22,660 --> 00:03:27,880
+You can put that line in your bash RC and you'll have completion.
+
+38
+00:03:27,880 --> 00:03:33,700
+You don't have to mess with all the other completions because command box, which I'm going to do a video on later.
+
+39
+00:03:33,700 --> 00:03:39,240
+Command box, which is sort of, I'm going to do a video about it later.
+
+40
+00:03:39,320 --> 00:03:40,420
+But it gives you all that.
+
+41
+00:03:40,420 --> 00:03:41,880
+It used to be called Command Tab.
+
+42
+00:03:41,880 --> 00:03:43,860
+Now we're calling it Command Box
+
+43
+00:03:43,860 --> 00:03:46,240
+because it's got a lot of things from BusyBox,
+
+44
+00:03:46,240 --> 00:03:46,940
+if you know what that is.
+
+45
+00:03:46,940 --> 00:03:50,020
+So Pomo, but it includes documentation.
+
+46
+00:03:50,020 --> 00:03:51,100
+You can do Pomo Help.
+
+47
+00:03:51,100 --> 00:03:54,920
+Some of the documentation isn't working right now
+
+48
+00:03:54,920 --> 00:03:57,460
+because I'm switching over from Command Box.
+
+49
+00:03:57,460 --> 00:04:00,300
+But it does tell you what things you can type
+
+50
+00:04:00,300 --> 00:04:03,720
+and everything and stuff.
+
+51
+00:04:03,720 --> 00:04:06,840
+In fact, I don't think there's any documentation
+
+52
+00:04:06,840 --> 00:04:09,180
+for duration or anything.
+
+53
+00:04:09,320 --> 00:04:14,440
+it just gives you usage and stuff so eventually there'll be more there you can take a look at that
+
+54
+00:04:14,440 --> 00:04:20,660
+but it's pretty straightforward duration just allows you to change duration uh you can change
+
+55
+00:04:20,660 --> 00:04:26,260
+it to let's do two seconds and there he goes now it's going to go it gives you the warnings
+
+56
+00:04:26,260 --> 00:04:34,180
+uh you can set up the warning that it goes with it and next to it um if you want if you do pomo
+
+57
+00:04:34,180 --> 00:04:42,640
+config. I think it's config. Is it config? I can't remember if it's config. I don't think it is.
+
+58
+00:04:42,640 --> 00:04:50,720
+There is a way to go edit. If you want to edit the file, it creates a file
+
+59
+00:04:50,720 --> 00:05:02,760
+and .config.json, which is a standard place to put stuff. And you can go in here and you can
+
+60
+00:05:02,760 --> 00:05:07,460
+actually change these things if it's easier for you to just go in and change the json uh you can
+
+61
+00:05:07,460 --> 00:05:13,500
+mess with them that way uh this this is what keeps track of everything uh and internally it's just
+
+62
+00:05:13,500 --> 00:05:20,560
+messing with it uh break it big tasks and sort of divide and conquer i i think it does so it will
+
+63
+00:05:20,560 --> 00:05:28,220
+yell at you uh if it gets past the time you can change those icons out so if you want to um uh
+
+64
+00:05:28,220 --> 00:05:34,860
+you can change the emoji to something else um i i can see that one of the commands is not being
+
+65
+00:05:34,860 --> 00:05:39,260
+it's not in the help right now we need to put that in there there's an emoji duration too that'll
+
+66
+00:05:39,260 --> 00:05:47,100
+uh give you if you do pomo emoji you can you can do like whatever you can put a letter b there
+
+67
+00:05:47,100 --> 00:05:53,340
+and a letter is a letter b right uh and then again if you want to edit this i don't have a
+
+68
+00:05:53,340 --> 00:05:57,740
+shortcut for this you just have to go in here and change it so the pomo emoji the pomo emoji
+
+69
+00:05:57,740 --> 00:06:03,500
+link and and we're actually some people are going to help document this further on the readme page
+
+70
+00:06:03,500 --> 00:06:11,340
+but until then if you want to go read about it here here's the um command box dash pomo page
+
+71
+00:06:11,340 --> 00:06:17,980
+and and you can go follow it there if you want to see there's a bunch of open tickets for it
+
+72
+00:06:17,980 --> 00:06:22,540
+uh for people who want to add stuff i need to add binary releases so you don't have to just
+
+73
+00:06:22,540 --> 00:06:26,220
+go get go get doesn't work for you because i haven't go installed and we want to do binary
+
+74
+00:06:26,220 --> 00:06:31,680
+release a little bit. It's just a stupid little tool. We want to add cumulative time, fix up
+
+75
+00:06:31,680 --> 00:06:36,900
+inversion, add file. We don't want it to get too out of control. There's a couple other tools out
+
+76
+00:06:36,900 --> 00:06:40,400
+there that are really out of control. They're not just a timer anymore. They're like total time
+
+77
+00:06:40,400 --> 00:06:50,480
+management. No, just no. So the duration with orgs has some problems. We want it to blink when
+
+78
+00:06:50,480 --> 00:06:55,840
+it's close to stop. Actually, we closed that one. That one's closed, man. We forgot to close that
+
+79
+00:06:55,840 --> 00:07:08,680
+one so let's do that issue close um wait no let's do close six six could be closed add granular
+
+80
+00:07:08,680 --> 00:07:12,400
+emojis we don't have that we're gonna have it so like it gets rotten more the little closer it or
+
+81
+00:07:12,400 --> 00:07:16,840
+the more it goes over there's a bunch of stuff like that that we can do we need a pause we really
+
+82
+00:07:16,840 --> 00:07:22,660
+need a pause in there um and we do have we mostly have custom emojis in there right now so i would
+
+83
+00:07:22,660 --> 00:07:29,140
+say I would say three is close to and we want to add some more in there we can get that so that's
+
+84
+00:07:29,140 --> 00:07:38,800
+pomo it's not much pomo stop yeah pomo start it'll go back to that one second thing pomo duration
+
+85
+00:07:38,800 --> 00:07:48,860
+uh duration 25 which is the default uh and and there you go so it's just a fun little thing oh
+
+86
+00:07:48,860 --> 00:07:54,220
+i forgot to tell you how to put it in tmux so um it's just a lot of people look at this and i think
+
+87
+00:07:54,220 --> 00:08:00,320
+it's a tmux plug-in it's actually not a tmux plug-in it's and this is covered in the readme
+
+88
+00:08:00,320 --> 00:08:08,980
+um so if you want to add it you just you add these lines to your um to your tmux rc file
+
+89
+00:08:08,980 --> 00:08:15,500
+and you know tmux if you if you know if you don't know how to configure tmux you need to look at
+
+90
+00:08:15,500 --> 00:08:19,780
+that before you can understand that. And this is just, to get this exact line that I have right
+
+91
+00:08:19,780 --> 00:08:26,860
+now, this sets up all the stuff that goes on the status left. And then this is how you call out to
+
+92
+00:08:26,860 --> 00:08:33,520
+a script. And so that calls the Pomo command. And this interval sets it to one second. Most
+
+93
+00:08:33,520 --> 00:08:37,980
+computers are fine with that one second interval. But if you call Pomo by itself, it gives you your
+
+94
+00:08:37,980 --> 00:08:41,680
+seconds left. So, I mean, if you didn't want that in your T-Monks, you don't need to have that. You
+
+95
+00:08:41,680 --> 00:08:43,540
+You can just put POMO on whenever you want to
+
+96
+00:08:43,540 --> 00:08:44,580
+to see how many minutes you have left.
+
+97
+00:08:44,580 --> 00:08:46,460
+Otherwise, it just prints nothing.
+
+98
+00:08:46,460 --> 00:08:48,900
+So that's how it's able to do that.
+
+99
+00:08:48,900 --> 00:08:52,900
+So I think that's a pretty clean explanation.
+
+100
+00:08:52,900 --> 00:08:54,020
+Does anybody have any questions?
+
+101
+00:08:54,020 --> 00:09:00,920
+Anybody else out there have any questions to go over?
+
+102
+00:09:00,920 --> 00:09:04,540
+Because otherwise, we'll just call it a day
+
+103
+00:09:04,540 --> 00:09:06,260
+and go move on to the next thing.
+
+104
+00:09:06,260 --> 00:09:10,040
+A program like this is actually really fun to make
+
+105
+00:09:10,040 --> 00:09:12,540
+if you're looking for a project, by the way.
+
+106
+00:09:12,540 --> 00:09:19,120
+So if you don't have an idea of what to do,
+
+107
+00:09:19,120 --> 00:09:22,140
+little tiny projects like this are a great way
+
+108
+00:09:22,140 --> 00:09:25,220
+to kind of get confidence and get your feet under you.
+
+109
+00:09:25,220 --> 00:09:28,260
+And I actually have a number of open issues there.
+
+110
+00:09:28,260 --> 00:09:32,360
+We had a couple of people do their first PRs
+
+111
+00:09:32,360 --> 00:09:35,460
+and commits ever to the Pomo Timer.
+
+112
+00:09:35,460 --> 00:09:37,020
+And I have a number of projects, by the way,
+
+113
+00:09:37,020 --> 00:09:39,760
+that are not really significant projects,
+
+114
+00:09:39,760 --> 00:09:44,660
+but they're significant enough that it will show you get practice doing PR requests and getting
+
+115
+00:09:44,660 --> 00:09:51,000
+used to the Git process, GitOps and that kind of thing. So if you want to do that, let me know.
+
+116
+00:09:51,000 --> 00:09:59,240
+Join our community. We have tons of projects that are fun and useful, and we need the help. I mean,
+
+117
+00:09:59,240 --> 00:10:03,000
+I got tons of things I could tell you that we need help for you to do, but you just got to step up
+
+118
+00:10:03,000 --> 00:10:08,400
+and learn how to do that and learn how to take a PR and just know that no one's going to scream at
+
+119
+00:10:08,400 --> 00:10:10,580
+you because we're a community here.
+
+120
+00:10:10,580 --> 00:10:12,620
+This is a place to really come get your feet wet
+
+121
+00:10:12,620 --> 00:10:14,020
+and try things out.
+
+122
+00:10:14,020 --> 00:10:16,460
+And if you have any problems at all,
+
+123
+00:10:16,460 --> 00:10:18,260
+we're all here to help you and we'll just laugh
+
+124
+00:10:18,260 --> 00:10:19,280
+if you mess it up.
+
+125
+00:10:19,280 --> 00:10:22,140
+Besides, with Git, you can't mess it up really, right?
+
+126
+00:10:22,140 --> 00:10:24,380
+We can mess it up if I allowed it to be committed,
+
+127
+00:10:24,380 --> 00:10:26,960
+but we can't mess up the PR request process,
+
+128
+00:10:26,960 --> 00:10:29,180
+and that's something you should practice anyway.
+
+129
+00:10:29,180 --> 00:10:32,540
+So come on in and give that a try, try Pomo.
+
+130
+00:10:32,540 --> 00:10:35,020
+But in the meantime, I'm going
+

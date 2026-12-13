@@ -1,0 +1,6076 @@
+1
+00:00:00,000 --> 00:00:03,600
+All right, so I decided to go ahead and do a video here. Welcome, YouTube.
+
+2
+00:00:03,600 --> 00:00:07,180
+And we're going to cover S-Log.
+
+3
+00:00:07,180 --> 00:00:15,520
+So S-Log has been in the news a lot lately because it's been out long enough now that people are starting to write blogs about it and write, you know, everything about it.
+
+4
+00:00:15,520 --> 00:00:26,400
+And I was asking my team if they want to consider moving our logging to S-Log and Go in our API, the platform engineering API that we have.
+
+5
+00:00:26,400 --> 00:00:28,860
+And I don't know anything about S-Log.
+
+6
+00:00:28,860 --> 00:00:33,920
+i i've heard about it for good things i know it's about it's it's generally kind of like you know
+
+7
+00:00:33,920 --> 00:00:41,780
+log4j without the bugs uh and stuff like that i apologize for my lack of front teeth uh if you
+
+8
+00:00:41,780 --> 00:00:45,520
+want that story you're gonna have to go watch the other videos i'm picking up my police report today
+
+9
+00:00:45,520 --> 00:00:50,280
+by the way if you want to stay tuned on that um but i'm just going to be reading a lot and i figured
+
+10
+00:00:50,280 --> 00:00:55,780
+i'd do that kind of this kind of learning just interactively so if you're in here if you want to
+
+11
+00:00:55,780 --> 00:00:58,700
+join me on Twitch, you know, you can come on in. If you have, if you have comments, you want to
+
+12
+00:00:58,700 --> 00:01:03,660
+suggest the things that I missed on YouTube, please do that. Um, this is a regular habit I
+
+13
+00:01:03,660 --> 00:01:11,000
+have of learning things, uh, for the first time live, you know, so that I can, uh, get feedback
+
+14
+00:01:11,000 --> 00:01:14,720
+from people and you can like put this on while you're doing your work and maybe catch up and
+
+15
+00:01:14,720 --> 00:01:18,700
+instead of having to do all of it, uh, or you can listen to it. So I am going to make this
+
+16
+00:01:18,700 --> 00:01:29,800
+audio friendly and it will be posted in the uh golang playlist um which is not featured on the
+
+17
+00:01:29,800 --> 00:01:34,560
+web page right now on the youtube so so anyway that's what's going on so we're going to start by
+
+18
+00:01:34,560 --> 00:01:40,340
+reading this blog that came across uh my feed the 22nd of august john from jonathan absterdam
+
+19
+00:01:40,340 --> 00:01:47,500
+structuring structured logging with s log a new a new log s log package of go 1.21 brings
+
+20
+00:01:47,500 --> 00:01:52,800
+structured logging to standard library just so you know it's go 1.21 we did a full two and a half
+
+21
+00:01:52,800 --> 00:01:58,280
+hour review of all the changes in go 1.21 you can go watch that video go back and look at that
+
+22
+00:01:58,280 --> 00:02:04,640
+if you want to um and it goes through the same kind of things just commentary on all of it
+
+23
+00:02:04,640 --> 00:02:12,760
+so the standard library now has s log and from what i hear log slash s log is the new normal
+
+24
+00:02:12,760 --> 00:02:19,340
+so you know doing log.printf and stuff like that that people will still be doing that but in terms
+
+25
+00:02:19,340 --> 00:02:24,540
+of like including logging into an application this is the new standard the standard library
+
+26
+00:02:24,540 --> 00:02:28,680
+is going to use it i understand there's going to be a lot of restructuring with existing packages
+
+27
+00:02:28,680 --> 00:02:33,120
+which is really great i mean if you know if you worked with any applications that
+
+28
+00:02:33,120 --> 00:02:37,340
+use logging like kubernetes which is heavily heavily dependent on logging
+
+29
+00:02:37,340 --> 00:02:46,040
+um you can probably answer that question pretty easily for yourself about the value of of this
+
+30
+00:02:46,040 --> 00:02:54,100
+um observability is one of the biggest downsides uh that people cite when they talk about use of
+
+31
+00:02:54,100 --> 00:02:58,800
+kubernetes and cloud native and that kind of thing because they can't see your traceability
+
+32
+00:02:58,800 --> 00:03:03,040
+observability is one of the hardest despite grafana and all those other great things that
+
+33
+00:03:03,040 --> 00:03:08,480
+out there, Prometheus, it's still one of the biggest problems. And there has not ever really
+
+34
+00:03:08,480 --> 00:03:12,520
+been a standardization on the log format. And one of the things that, you know, kind of a spoiler
+
+35
+00:03:12,520 --> 00:03:18,660
+alert here, but one of the things that appeals to me the most about the logging with S-Log is the
+
+36
+00:03:18,660 --> 00:03:26,840
+ability to add key value pairs of your own definition to any log entry. So you can set up
+
+37
+00:03:26,840 --> 00:03:31,220
+your own sort of tagged system
+
+38
+00:03:31,220 --> 00:03:35,700
+for identifying log entries of a specific kind.
+
+39
+00:03:35,700 --> 00:03:36,880
+That means you can filter through logs
+
+40
+00:03:36,880 --> 00:03:37,940
+really remarkably well.
+
+41
+00:03:37,940 --> 00:03:39,120
+And I got to say,
+
+42
+00:03:39,120 --> 00:03:41,200
+this is, I don't know about the other languages
+
+43
+00:03:41,200 --> 00:03:42,720
+where they stand with regard to logging,
+
+44
+00:03:42,720 --> 00:03:44,300
+other than Java, obviously.
+
+45
+00:03:44,300 --> 00:03:47,880
+But this is a really big thing.
+
+46
+00:03:47,880 --> 00:03:49,040
+So it continues,
+
+47
+00:03:49,040 --> 00:03:51,460
+structured logs use key value pairs
+
+48
+00:03:51,460 --> 00:03:53,000
+so they can be parsed, filtered, searched,
+
+49
+00:03:53,000 --> 00:03:54,260
+and analyzed quickly and reliably.
+
+50
+00:03:55,100 --> 00:03:59,500
+for servers logging is an important way for developers to observe the detailed behavior of
+
+51
+00:03:59,500 --> 00:04:04,460
+the system and often the first place they go for debugging it logs therefore tend to be voluminous
+
+52
+00:04:04,460 --> 00:04:09,500
+and the ability to search appeals to them is essential i don't know how much i could overstate
+
+53
+00:04:09,500 --> 00:04:20,540
+that go is the undisputed winner in the cloud native development language uh group it is you
+
+54
+00:04:20,540 --> 00:04:28,300
+you know every major cloud native application was written in go so and most minor you know side
+
+55
+00:04:28,300 --> 00:04:35,100
+applications were also written in go and the when you're talking cloud native you're talking about
+
+56
+00:04:35,100 --> 00:04:40,860
+a server you're talking about microservices and they the only way to deal with them is through
+
+57
+00:04:40,860 --> 00:04:46,380
+the logs so this is a really really big deal the standard library has a logging package log since
+
+58
+00:04:46,380 --> 00:04:50,220
+Since Go's initial release over a decade ago, over time, we've learned the structure of logging is important to Go.
+
+59
+00:04:50,220 --> 00:04:54,140
+It is consistently ranked highest in our annual survey of many packages in the ecosystem.
+
+60
+00:04:54,140 --> 00:04:56,360
+Some of these are quite popular.
+
+61
+00:04:56,360 --> 00:05:02,180
+One of the first logging packages, called LogRUs, is used by over 100,000 other packages.
+
+62
+00:05:02,180 --> 00:05:08,640
+Obviously, I think that might be the one that's used by Kubernetes.
+
+63
+00:05:08,640 --> 00:05:09,800
+I do not know.
+
+64
+00:05:09,800 --> 00:05:16,080
+With many structure logging packages to choose from, large programs will often end up including one or more.
+
+65
+00:05:16,380 --> 00:05:21,660
+uh, more than one, uh, log package because of their dependencies, the main program might have
+
+66
+00:05:21,660 --> 00:05:26,180
+to configure each of the logging packages differently. Oh, I don't even want to think
+
+67
+00:05:26,180 --> 00:05:30,840
+about that. By including structure logging into the standard library, we can now provide a common
+
+68
+00:05:30,840 --> 00:05:37,440
+framework that all the structure logging can use. Yay, team! Go, go! I am so happy about that.
+
+69
+00:05:37,440 --> 00:05:43,480
+Uh, a tour of s-log. Here are the simplest programs. That package main, imported log s-log,
+
+70
+00:05:44,180 --> 00:05:50,820
+uh function main s log dot info hello world so this is going to be the new normal and you know
+
+71
+00:05:50,820 --> 00:05:59,140
+what that's actually easier to type than log dot printf i like that i like the logging levels
+
+72
+00:05:59,140 --> 00:06:05,620
+particularly so you can like turn it down and turn it up and stuff like that um as of this writing
+
+73
+00:06:05,620 --> 00:06:13,220
+uh oh thank you for the follow uh as of this writing it prints info hello world oh my god
+
+74
+00:06:13,220 --> 00:06:19,640
+god look at how beautiful this is that's like syslog format it is it's syslog format that means
+
+75
+00:06:19,640 --> 00:06:24,600
+we're going to be able to reuse all the syslogs uh tools that we've had over the years the info
+
+76
+00:06:24,600 --> 00:06:28,380
+function prints message to the info level log into the default logger which is used in the case of
+
+77
+00:06:28,380 --> 00:06:34,480
+default logging log package same logger you get when you write log.printf okay that explains why
+
+78
+00:06:34,480 --> 00:06:38,880
+the output looks so similar only the info is new out of the box slog and the original log package
+
+79
+00:06:38,880 --> 00:06:43,940
+work together to make it easy to get started besides info there are functions related to three
+
+80
+00:06:43,940 --> 00:06:48,860
+other levels debug warn and error anybody that's done anything with s log over the last three
+
+81
+00:06:48,860 --> 00:06:56,480
+decades knows about that uh with system log i imagine that's where the s came from uh as well
+
+82
+00:06:56,480 --> 00:07:00,480
+as more general log function that takes that level that takes the level as an argument
+
+83
+00:07:00,480 --> 00:07:08,980
+huh in s log levels are just integers so you aren't limited by the four named levels for
+
+84
+00:07:08,980 --> 00:07:16,400
+example info is level is warning four info is zero warn is four if your logging system
+
+85
+00:07:16,400 --> 00:07:22,240
+has a level between those you can use two for that unlike with the log package we can
+
+86
+00:07:22,240 --> 00:07:23,960
+easily add q-value pairs to our output.
+
+87
+00:07:23,960 --> 00:07:30,160
+S-like info, hello world, user, comma, get env user.
+
+88
+00:07:30,160 --> 00:07:32,000
+Oh, damn.
+
+89
+00:07:32,000 --> 00:07:33,080
+Oh, snap.
+
+90
+00:07:33,080 --> 00:07:36,480
+That means that they're taking two arguments at a time.
+
+91
+00:07:36,480 --> 00:07:39,660
+But what if we want to add more than that?
+
+92
+00:07:39,660 --> 00:07:40,220
+Oh, my God.
+
+93
+00:07:40,220 --> 00:07:40,980
+This is really great.
+
+94
+00:07:40,980 --> 00:07:45,780
+What's that?
+
+95
+00:07:45,780 --> 00:07:47,060
+Yeah.
+
+96
+00:07:47,060 --> 00:07:48,580
+You're watching your program.
+
+97
+00:07:48,580 --> 00:07:49,960
+This system is where Kubernetes runs.
+
+98
+00:07:49,960 --> 00:07:51,120
+Yes, exactly.
+
+99
+00:07:52,240 --> 00:07:58,660
+so so here we go we have the output now looks like this info hello world user
+
+100
+00:07:58,660 --> 00:08:02,480
+equals JVA as we mentioned it's like top-level functions use the default
+
+101
+00:08:02,480 --> 00:08:07,480
+logger we can use what I want to know is how do I add two key value pairs do you
+
+102
+00:08:07,480 --> 00:08:11,440
+just keep adding them is it one of this like variadic function signature things
+
+103
+00:08:11,440 --> 00:08:14,440
+I guess it must be every top-level function corresponds to a method of s
+
+104
+00:08:14,440 --> 00:08:19,560
+logger the output is the same as before initially s log output goes through the
+
+105
+00:08:19,560 --> 00:08:24,380
+default log dot logger producing the output we've seen above we can change the output by changing
+
+106
+00:08:24,380 --> 00:08:28,960
+the handler for the logger sli comes with two built-in handlers a text handler which emits all
+
+107
+00:08:28,960 --> 00:08:34,020
+log information and form key value pairs this program creates a new logger using a text handler
+
+108
+00:08:34,020 --> 00:08:43,680
+and makes it blah blah blah okay uh now the output looks like this uh level time equals blah level
+
+109
+00:08:43,680 --> 00:08:48,220
+equals blah message that means you can make it if you want to change your logs into to json you
+
+110
+00:08:48,220 --> 00:08:54,940
+could everything has been turned into a key value pair for json output install the built-in json
+
+111
+00:08:54,940 --> 00:09:02,300
+handler instead which is already built in cam damn it has built-in json logging by default
+
+112
+00:09:02,300 --> 00:09:11,580
+all you have to do is change the handler uh that is pretty damn cool hey hi um you are not limited
+
+113
+00:09:11,580 --> 00:09:14,940
+to build-in handlers anyone can write a handler input except for this like handler interface
+
+114
+00:09:15,900 --> 00:09:21,900
+uh a handler can generate output in a particular format blah blah blah the alternative key value
+
+115
+00:09:21,900 --> 00:09:26,860
+syntax is uh for attributes that we've been using so far is convenient frequently executed log
+
+116
+00:09:26,860 --> 00:09:31,660
+statements it may be more efficient to use the attribute type and call log attributes method
+
+117
+00:09:31,660 --> 00:09:37,820
+these work together to minimize memory allocation there are functions for building attrs out of
+
+118
+00:09:37,820 --> 00:09:43,580
+strings numbers and other common types uh this call to like attributes produces the same thing
+
+119
+00:09:44,140 --> 00:09:45,500
+is a lot faster.
+
+120
+00:09:45,500 --> 00:09:49,320
+S log log attributes, context background.
+
+121
+00:09:49,320 --> 00:09:51,720
+God, I hate context.
+
+122
+00:09:51,720 --> 00:09:54,560
+S log level info.
+
+123
+00:09:54,560 --> 00:09:57,800
+S log dot string.
+
+124
+00:09:57,800 --> 00:10:04,520
+Oh, this is that good old pass.
+
+125
+00:10:04,520 --> 00:10:08,520
+This is this good old, God, I hate this.
+
+126
+00:10:08,520 --> 00:10:10,540
+It's such a, it's a really prominent Go idiom,
+
+127
+00:10:10,540 --> 00:10:11,640
+but I absolutely hate it.
+
+128
+00:10:11,980 --> 00:10:18,140
+it's where they pass multiple options as a function i don't like functional arguments
+
+129
+00:10:18,140 --> 00:10:23,420
+i don't um there's a lot more s log as as the call the log attribute shows you can pass the
+
+130
+00:10:23,420 --> 00:10:28,860
+context context and log functions exactly the same as trace ids you can call logger with a
+
+131
+00:10:28,860 --> 00:10:37,260
+this is extremely uh performant and and uh valuable though so not not complaining about it
+
+132
+00:10:38,460 --> 00:10:42,540
+attributes can be combined into groups they can be added more structure you can control how value
+
+133
+00:10:42,540 --> 00:10:48,940
+appears uh we want s like to be fast for large scale performance gains we designed the the handler
+
+134
+00:10:48,940 --> 00:10:56,940
+oh no we designed the handler interface uh to provide optimized opportunities uh the enabled
+
+135
+00:10:56,940 --> 00:10:59,900
+this is the hardest part with logging is performance this is why i'm really glad they
+
+136
+00:10:59,900 --> 00:11:03,180
+did it to the core library then you have to have any questions about performance
+
+137
+00:11:03,180 --> 00:11:06,780
+because obviously they're going to get the they're going to eke out the best possible performance in
+
+138
+00:11:06,780 --> 00:11:10,700
+it. Uh, you, you don't always get that with a third party, right? You don't, you're not sure
+
+139
+00:11:10,700 --> 00:11:15,200
+growing your own, like growing your own logging is a really bad thing to do because you're not
+
+140
+00:11:15,200 --> 00:11:19,620
+going to get it as well as they could probably do it. The enabled method is called at the very
+
+141
+00:11:19,620 --> 00:11:28,180
+beginning log event with attributes, with group method, uh, with once rather than each.
+
+142
+00:11:28,180 --> 00:11:35,760
+The preforming can blah, blah, blah. I'm just skipping here to inform our performance
+
+143
+00:11:35,760 --> 00:11:39,920
+optimization work we investigated typical patterns of logging in existing open source projects we
+
+144
+00:11:39,920 --> 00:11:47,520
+found that over 95 percent of calls to logging methods pass five or fewer attributes we also
+
+145
+00:11:47,520 --> 00:11:51,680
+counterize the types of attributes finding that a handful of common types accounted for the majority
+
+146
+00:11:51,680 --> 00:11:55,920
+we then wrote benchmarks that captured the common cases and used them to guide to see
+
+147
+00:11:55,920 --> 00:12:00,720
+what time went that the greatest gains came from paying careful attention to memory allocation all
+
+148
+00:12:00,720 --> 00:12:05,280
+right so the fact that they even did that benchmarking as a part of the core team project
+
+149
+00:12:05,280 --> 00:12:16,020
+really really you know good the design process um uh the s like package is one of the largest
+
+150
+00:12:16,020 --> 00:12:21,800
+additions to the standard library since go one in 2012 we wanted to take our time to design it right
+
+151
+00:12:21,800 --> 00:12:26,780
+uh by april 2022 we had gathered enough data to demonstrate the importance of structure logging
+
+152
+00:12:26,780 --> 00:12:33,720
+ago we began looking at how to do it uh it never was the goal to replace the existing third-party
+
+153
+00:12:33,720 --> 00:12:41,080
+logging packages they're good at what they do we divided our api up into the logger the handler
+
+154
+00:12:41,080 --> 00:12:48,520
+uh handlers are written or in progress for many common logging packages including zap
+
+155
+00:12:48,520 --> 00:12:55,160
+logger and hclog wow it sounds like they've been doing this for a long time we shared our initial
+
+156
+00:12:55,160 --> 00:12:58,440
+design of the go team and other developers had extensive like experience we made alterations
+
+157
+00:12:58,440 --> 00:13:05,320
+based on the feedback by august 22 2022 we felt we had a workable design that was last year one
+
+158
+00:13:05,320 --> 00:13:09,400
+full year ago on august 29th we made our experimental implementation public and began
+
+159
+00:13:09,400 --> 00:13:16,440
+a github discussion um thank you for the insight two months about that out of 300 comments later we
+
+160
+00:13:16,440 --> 00:13:21,400
+felt we were ready for an actual proposal and accompanied this with the design doc proposal
+
+161
+00:13:21,400 --> 00:13:27,400
+issue garnered itself over 800 comments and many many many improvements to the api here are two
+
+162
+00:13:27,400 --> 00:13:33,240
+examples of the api changed both concerning context on context thank god god i hate it
+
+163
+00:13:33,240 --> 00:13:39,560
+uh originally the api supported adding loggers to a context oh god i'm so glad they didn't do that
+
+164
+00:13:39,560 --> 00:13:45,480
+i am so glad they didn't do that many felt that this was a community way to plumb a lager easily
+
+165
+00:13:45,480 --> 00:13:50,760
+no that's a horrible idea that is such a horrible idea thank god i got shot down
+
+166
+00:13:50,760 --> 00:13:54,440
+but others felt it was smuggling in an implicit dependency making the code harder to understand
+
+167
+00:13:54,440 --> 00:14:02,200
+you think oh my god thank god they didn't do that thank god they didn't do that this is why
+
+168
+00:14:02,200 --> 00:14:08,520
+i like go because the people that make these decisions about what goes in the standard library
+
+169
+00:14:08,520 --> 00:14:14,280
+take multiple years to decide what to do and then they put it in sometimes context got kind
+
+170
+00:14:14,280 --> 00:14:19,160
+of jammed in there really quickly by the way it was horribly designed and forced on everybody i
+
+171
+00:14:19,160 --> 00:14:25,160
+hate it uh the the idea that they would have done the same thing and made an implicit dependency as
+
+172
+00:14:25,160 --> 00:14:31,320
+is cited by the blog here would have been just a disaster you do not want to force a dependency
+
+173
+00:14:31,320 --> 00:14:36,120
+on context on context unless you have to ultimately remove this feature as being too
+
+174
+00:14:36,120 --> 00:14:44,760
+controversial yay yay yay yay good good good i'm so glad they did that they took it out uh we also
+
+175
+00:14:44,760 --> 00:14:49,800
+wrestled with a related question of passing a contest to logging man the hell no hell to the no
+
+176
+00:14:49,800 --> 00:14:54,360
+trying a number of designs we initially resisted the standard pattern of passing a context good
+
+177
+00:14:54,360 --> 00:15:00,280
+good the stupid ass pattern of passing a context of the first argument is one of the stupidest
+
+178
+00:15:00,280 --> 00:15:05,640
+motherfucking things ever put in the go language and i wish if i could take it back i would if i
+
+179
+00:15:05,640 --> 00:15:11,640
+could opt out for using context in anything and go i would do it tomorrow i hate them
+
+180
+00:15:11,640 --> 00:15:19,080
+all right there i passed all my f-words in one day right there i hate context okay so
+
+181
+00:15:19,080 --> 00:15:23,960
+the first it's such a bad design as the first argument because we didn't want every logging
+
+182
+00:15:23,960 --> 00:15:29,480
+call to require a context you think good but ultimately created two sets of logging methods
+
+183
+00:15:29,480 --> 00:15:35,080
+one with a context and one with that i swear to god rob pike had nothing to do with the adoption
+
+184
+00:15:35,080 --> 00:15:41,160
+of context context i can't i don't know that that's true i can't i i but i have a feeling he
+
+185
+00:15:41,160 --> 00:15:46,080
+he had nothing to do with it this is one of those things that kind of snuck by him because he has
+
+186
+00:15:46,080 --> 00:15:50,700
+too much no he would never let that in the whole language that's not the kind of thing he would
+
+187
+00:15:50,700 --> 00:15:55,520
+have ever let and if he did tim we have to only one okay one change that we did not can make it
+
+188
+00:15:55,520 --> 00:16:01,180
+okay calm down rob one change we did not make concerning the alternative key value syntax for
+
+189
+00:16:01,180 --> 00:16:08,220
+expressing attributes uh input message key one value one key one value two all right that's good
+
+190
+00:16:08,220 --> 00:16:14,140
+many felt strongly that this was a bad idea that why is that a bad idea they found it hard to read
+
+191
+00:16:14,140 --> 00:16:20,920
+oh they were gonna force they were gonna a bunch of people wanted functional arguments instead of
+
+192
+00:16:20,920 --> 00:16:29,480
+key value pairs thank god they lost they lost that argument because they're idiots i'm sorry
+
+193
+00:16:29,480 --> 00:16:33,340
+i didn't mean that i didn't mean that they're not idiots they're wonderful people with a
+
+194
+00:16:33,340 --> 00:16:43,560
+differing opinion better better right that is so stupid i cannot believe people were pushing for
+
+195
+00:16:43,560 --> 00:16:49,420
+this s log dot s log dot street it should be all functional you know what shouldn't be that
+
+196
+00:16:49,420 --> 00:16:56,060
+you know what functional arguments are one of the worst designs patterns to be pushed on the go
+
+197
+00:16:56,060 --> 00:17:01,180
+community you know why because they can't be persisted this whole idea of changing out the
+
+198
+00:17:01,180 --> 00:17:07,280
+whole config objects that can be persisted to functional arguments which cannot be persisted
+
+199
+00:17:07,280 --> 00:17:14,420
+is stupid it's totally stupid and it takes this idea away it's like yeah it's functional and it's
+
+200
+00:17:14,420 --> 00:17:18,460
+all nice and all but until you try to persist your arguments oh i don't know maybe you want
+
+201
+00:17:18,460 --> 00:17:24,200
+to save your configuration data into a file oh i don't know like a yaml file yaml programmers
+
+202
+00:17:24,200 --> 00:17:30,500
+unite right wouldn't it be great if you could just you know persist the same configuration data
+
+203
+00:17:30,500 --> 00:17:34,700
+that's going to be passed to your functions and stuff like that into a file so you can put all
+
+204
+00:17:34,700 --> 00:17:39,200
+that stuff into a file and then load it up and then send it on its way and print it out you can't do
+
+205
+00:17:39,200 --> 00:17:45,500
+any of that with the functional arguments functional key value functional like arguments they are
+
+206
+00:17:45,500 --> 00:17:50,920
+shit they're horrible they should never have been existed they should never be a thing you can do
+
+207
+00:17:50,920 --> 00:17:57,280
+all the same thing with a simple config map and you can accomplish the same things i absolutely
+
+208
+00:17:57,280 --> 00:18:03,140
+positively detest functional arguments and i keep running into them all the time and all these really
+
+209
+00:18:03,140 --> 00:18:08,820
+smart people like bill kennedy built you know they continue to push this bullshit because they're not
+
+210
+00:18:08,820 --> 00:18:14,060
+operating in the real world where you have to persist configuration data and argument signatures
+
+211
+00:18:14,060 --> 00:18:22,820
+elsewhere persistence the one reason you should never use functional arguments ever there's a very
+
+212
+00:18:22,820 --> 00:18:27,200
+rare use case for using functional arguments most of the time they're cute and you shouldn't do cute
+
+213
+00:18:27,200 --> 00:18:31,920
+things why is this hard to understand you just have to make sure that you count it even numbers
+
+214
+00:18:31,920 --> 00:18:36,400
+one two one two this is absolutely super super that's super easy to understand you know what
+
+215
+00:18:36,400 --> 00:18:41,200
+would be even better if they had an alternate to the comma like pearl does with like equals greater
+
+216
+00:18:41,200 --> 00:18:46,000
+than then you could actually change the comma out and just have it be key value pair and the syntax
+
+217
+00:18:46,000 --> 00:18:51,840
+would be the same and one of those another way that pearl rocked pearl rocked pearl would let
+
+218
+00:18:51,840 --> 00:18:56,720
+you simplify your function signatures by just simply swapping out a comma with an equal sign
+
+219
+00:18:56,720 --> 00:19:01,200
+and a greater than sign because they had equivalent meaning but by doing that you could associate two
+
+220
+00:19:01,200 --> 00:19:06,000
+two arguments with one another syntactically while you're reading it but as far as the argument
+
+221
+00:19:06,000 --> 00:19:09,360
+signatures are concerned it's still the same argument signature now that might be something
+
+222
+00:19:09,360 --> 00:19:13,760
+to propose but that will never make it in because that would slow compilation time and unique you
+
+223
+00:19:13,760 --> 00:19:18,720
+can't slow compilation time and go the go project will not allow that but we felt that the lighter
+
+224
+00:19:18,720 --> 00:19:24,720
+syntax was important to keep go easy and fun to use where are you i want to give you a big hug
+
+225
+00:19:24,720 --> 00:19:31,600
+and a kiss with my toothless grin for making the right decision log who where are you i'm
+
+226
+00:19:31,600 --> 00:19:35,280
+going to remember this person's name because next time i see him at a conference if ever i'm going
+
+227
+00:19:35,280 --> 00:19:42,160
+to come up to them give them a big hug and a kiss jonathan amsterdam you and your team made all the
+
+228
+00:19:42,160 --> 00:19:49,280
+right decisions so far design ways rah rah you you made it simple you kept it easy you told those
+
+229
+00:19:49,280 --> 00:19:53,560
+over-engineering pieces of shit to shut up and get in line.
+
+230
+00:19:53,560 --> 00:19:54,660
+And I'm, you know what?
+
+231
+00:19:54,660 --> 00:19:56,820
+You can call me non-politically correct for saying so.
+
+232
+00:19:56,820 --> 00:19:57,820
+I don't give a fuck.
+
+233
+00:19:57,820 --> 00:20:01,160
+I am so glad that somebody had the courage
+
+234
+00:20:01,160 --> 00:20:05,040
+to stand up to those overly self-important people
+
+235
+00:20:05,040 --> 00:20:07,160
+and say, we want simple.
+
+236
+00:20:07,160 --> 00:20:09,460
+Because that has been the problem with Go
+
+237
+00:20:09,460 --> 00:20:13,060
+since probably kind of like not really involved anymore.
+
+238
+00:20:13,060 --> 00:20:14,120
+All right, I'm done.
+
+239
+00:20:14,120 --> 00:20:15,460
+Keep going, here we go.
+
+240
+00:20:15,460 --> 00:20:16,320
+I'm just so happy.
+
+241
+00:20:16,320 --> 00:20:17,420
+I am so happy.
+
+242
+00:20:17,420 --> 00:20:19,080
+This is such a beautiful package.
+
+243
+00:20:19,280 --> 00:20:26,440
+that was weird okay so all right immortal I I I I got it I got to keep going on here
+
+244
+00:20:26,440 --> 00:20:32,220
+all right wait wait wait I passed it I passed it where was I oh I'm so excited
+
+245
+00:20:32,220 --> 00:20:36,440
+this is so beautiful it's so well designed I love it I love that they asked
+
+246
+00:20:36,440 --> 00:20:39,240
+the the community and then they went you know what we're gonna do the right
+
+247
+00:20:39,240 --> 00:20:44,160
+thing they really did they really did okay so wait where is it tour vlog we
+
+248
+00:20:44,160 --> 00:20:51,760
+that already i i'm so excited i've lost my place what else is new um and here we go
+
+249
+00:20:51,760 --> 00:20:57,200
+initially s logs output goes through the detail blah okay we talked about that
+
+250
+00:20:57,200 --> 00:21:02,000
+uh performance okay the design process here we go
+
+251
+00:21:02,000 --> 00:21:11,360
+uh here we go to keep going easy and fun especially for new go programmers hey let's hear it for
+
+252
+00:21:11,360 --> 00:21:19,120
+people who actually care about new go programmers this is not rust and i am going to pause there's
+
+253
+00:21:19,120 --> 00:21:27,040
+not going to be a restaurant here try to teach a beginner the rust syntax good luck it's not that
+
+254
+00:21:27,040 --> 00:21:33,920
+hard it's not that hard we also knew that several go logging packages like logger go kit log and zap
+
+255
+00:21:33,920 --> 00:21:39,520
+with his squared logger successfully uses alternate keys and values which added a vet check to catch
+
+256
+00:21:39,520 --> 00:21:47,360
+a couple of mistakes. I did not change the design. Very nice. On March 15, 2023, the proposal was
+
+257
+00:21:47,360 --> 00:21:51,540
+accepted, but there were still some minor resolved issues. Over the next few weeks, 10 additional
+
+258
+00:21:51,540 --> 00:21:55,980
+changes were proposed and resolved. By the way, if you still want to know why I don't like Rust,
+
+259
+00:21:55,980 --> 00:22:01,140
+I still stand by all the stuff in my other Rust videos. You can go watch those. Rust is a great
+
+260
+00:22:01,140 --> 00:22:06,320
+language that is pretty much irrelevant. There's no jobs in Rust. There's tons of jobs in Go.
+
+261
+00:22:06,800 --> 00:22:09,920
+the end if you want to play around with rust which does have good opportunities
+
+262
+00:22:09,920 --> 00:22:15,520
+for certain applications great but they're very niche not go go is a much more general
+
+263
+00:22:15,520 --> 00:22:20,000
+purpose cloud native language i said it's the cloud native standard there's no debating that
+
+264
+00:22:20,000 --> 00:22:24,480
+so if you want to learn the most important language of our time learn go if you want to learn
+
+265
+00:22:24,480 --> 00:22:31,920
+the most controversial edgy politically motivated language then learn rust by early to july
+
+266
+00:22:31,920 --> 00:22:36,000
+the log s log package implementation was completed along with the testing s log test package for
+
+267
+00:22:36,000 --> 00:22:45,200
+everything uh and on august 8th 20 go 1.21 which was earlier this month uh it was like it was it
+
+268
+00:22:45,200 --> 00:22:49,280
+was released so we can now use it big thanks to everyone who participated in the discussion all
+
+269
+00:22:49,280 --> 00:22:55,120
+right resources documentation for the s log package can be complained here wiki page is here uh there
+
+270
+00:22:55,120 --> 00:22:59,520
+is another blog here a comprehensive guide to logging with s log this was written by better
+
+271
+00:22:59,520 --> 00:23:03,680
+stack i don't know who these people are this was written seven days ago so we're going to actually
+
+272
+00:23:03,680 --> 00:23:13,280
+go look at that uh yeah um yeah structure logging involves producing log records in a well-defined
+
+273
+00:23:13,280 --> 00:23:23,040
+format usually json um this is usually json no it does not i don't i don't want to read anything
+
+274
+00:23:23,040 --> 00:23:32,000
+more this person has to say no structured logging hasn't meant json for over two decades it only
+
+275
+00:23:32,000 --> 00:23:40,400
+started learning meaning json in 2003 or so this person does not know what they're talking about
+
+276
+00:23:40,400 --> 00:23:43,840
+i don't want to read the rest of it i'm going to skip it it will delve into the world of
+
+277
+00:23:43,840 --> 00:23:49,760
+structured logging with go no i'm not i'm not reading this not to mention the fact that they're
+
+278
+00:23:49,760 --> 00:24:07,280
+using no no no no this person does not know what they're talking about they're documenting the old
+
+279
+00:24:07,280 --> 00:24:14,800
+logging system who cares we don't want that we want the new one log levels structure support
+
+280
+00:24:14,800 --> 00:24:19,640
+we'll go with this this is one of those cases where the best thing to do is read the effing
+
+281
+00:24:19,640 --> 00:24:26,500
+manual the fancy manual you read the did you read the blog post from jonathan amsterdam who totally
+
+282
+00:24:26,500 --> 00:24:32,180
+rocked it nice and succinct and then says hey go read the actual docs i'm not going to go read
+
+283
+00:24:32,180 --> 00:24:36,960
+somebody's interpretation of the actual docs you should probably do that too turn my video off right
+
+284
+00:24:36,960 --> 00:24:41,540
+now and go read them yourself make your own decisions like most logging frameworks go as
+
+285
+00:24:41,540 --> 00:24:42,880
+the slog package, blah, blah, blah.
+
+286
+00:24:42,880 --> 00:24:48,160
+I mean, this isn't showing me anything that I need to see.
+
+287
+00:24:48,160 --> 00:24:51,920
+This is somebody experimenting with the slog package.
+
+288
+00:24:51,920 --> 00:24:54,720
+And I guess that's fine.
+
+289
+00:24:54,720 --> 00:24:57,960
+Oh, my God.
+
+290
+00:24:57,960 --> 00:25:04,220
+They're actually choosing to use functional combinations of arguments, too,
+
+291
+00:25:04,220 --> 00:25:05,280
+which is so...
+
+292
+00:25:05,280 --> 00:25:06,740
+I thought they said they didn't do that.
+
+293
+00:25:06,740 --> 00:25:09,940
+Oh, it's because it's a log attribute.
+
+294
+00:25:09,940 --> 00:25:11,280
+Yeah.
+
+295
+00:25:11,540 --> 00:25:16,560
+they did it they they added wait
+
+296
+00:25:16,560 --> 00:25:22,320
+this this there you go this isn't great because the propriety property misalignment could lead
+
+297
+00:25:22,320 --> 00:25:26,920
+to bad entries created you may not know about this uh blah blah blah balance types are correct
+
+298
+00:25:26,920 --> 00:25:30,820
+to prevent this you should use strongly type contextual attributes as shown below
+
+299
+00:25:30,820 --> 00:25:36,400
+no you shouldn't you are a total idiot i never want to work with you on your team
+
+300
+00:25:36,400 --> 00:25:39,860
+you piece of shit, pro-functional person.
+
+301
+00:25:39,860 --> 00:25:43,580
+I Lulush, Isaiah, stay the hell away from me.
+
+302
+00:25:43,580 --> 00:25:46,640
+Oh my God, I don't want to read anything more you have to say.
+
+303
+00:25:46,640 --> 00:25:49,400
+Yeah, let's make it overly complicated for no reason.
+
+304
+00:25:49,400 --> 00:25:52,680
+No, no, no, we're not doing that.
+
+305
+00:25:52,680 --> 00:25:55,620
+You should do this instead of knowing how to fucking count.
+
+306
+00:25:55,620 --> 00:25:59,320
+Oh my God, I am, I'm done.
+
+307
+00:25:59,320 --> 00:26:02,220
+You guys didn't want to rant, but you got one.
+
+308
+00:26:02,220 --> 00:26:06,380
+I'm sorry, this person is clueless, I'm gonna say so.
+
+309
+00:26:06,400 --> 00:26:12,640
+in my blog right now i'm gonna say it right now i'm sorry you didn't want this bike
+
+310
+00:26:12,640 --> 00:26:27,180
+it's like uh first impressions of uh log s log and go uh stay the hell away from
+
+311
+00:26:27,180 --> 00:26:53,180
+This idiotic blog that promotes over-engineered functional arguments while simple arguments are the default.
+
+312
+00:26:57,180 --> 00:26:59,700
+Do, do, do, do, do, do, do, do, do, do.
+
+313
+00:26:59,700 --> 00:27:01,440
+Better stack.
+
+314
+00:27:01,440 --> 00:27:03,500
+Of course, it's...
+
+315
+00:27:03,500 --> 00:27:05,520
+The more you're likely to hear from somebody,
+
+316
+00:27:05,520 --> 00:27:06,360
+the less than you are, I think.
+
+317
+00:27:06,360 --> 00:27:11,700
+Warning.
+
+318
+00:27:11,700 --> 00:27:20,100
+I'll take idiot out.
+
+319
+00:27:20,100 --> 00:27:20,640
+How about that?
+
+320
+00:27:20,640 --> 00:27:22,180
+Is that nicer?
+
+321
+00:27:25,180 --> 00:27:30,460
+so happy with the tough design decisions
+
+322
+00:27:30,460 --> 00:27:45,900
+from the go from the log s log team in order to preserve simplicity for beginning
+
+323
+00:27:45,900 --> 00:27:53,260
+go programmers and all go programmers
+
+324
+00:27:55,180 --> 00:27:57,640
+over the
+
+325
+00:27:57,640 --> 00:27:59,800
+completely
+
+326
+00:27:59,800 --> 00:28:08,900
+brain-dead alternatives.
+
+327
+00:28:08,900 --> 00:28:17,460
+Functional arguments
+
+328
+00:28:17,460 --> 00:28:22,900
+which can never be persisted.
+
+329
+00:28:25,180 --> 00:28:33,940
+Are one of the stupidest things ever forced on go programmers
+
+330
+00:28:33,940 --> 00:28:38,460
+By people who don't actually use it
+
+331
+00:28:38,460 --> 00:28:48,060
+I am every time I have to
+
+332
+00:28:48,060 --> 00:28:55,180
+Construct an entire package the only argument for functional arguments is that they're easier to document
+
+333
+00:28:55,180 --> 00:29:00,960
+that is it that is literally the only argument everything can be accomplished
+
+334
+00:29:00,960 --> 00:29:06,180
+with a very simple function config map which by the way is what Python has done
+
+335
+00:29:06,180 --> 00:29:11,740
+and Perl and everybody all the other language Java has done for decades
+
+336
+00:29:11,740 --> 00:29:19,300
+all right just say no
+
+337
+00:29:20,980 --> 00:29:26,980
+all right structure logging with S log we already read this one right I know
+
+338
+00:29:26,980 --> 00:29:31,500
+this is this is I don't I don't want to read this person anymore there I caught
+
+339
+00:29:31,500 --> 00:29:35,740
+myself let's actually go read the documentation shall we that's always a
+
+340
+00:29:35,740 --> 00:29:41,380
+good thing to do it'll make me a lot less angry this is by the way the reason
+
+341
+00:29:41,380 --> 00:29:45,240
+that I don't officially work in a senior software engineering group anymore I was
+
+342
+00:29:45,240 --> 00:29:49,120
+employed as a senior software engineer for years and IBM I wrote some of the
+
+343
+00:29:49,120 --> 00:29:54,000
+you know most significant software of my career over there that runs on tens of thousands of
+
+344
+00:29:54,000 --> 00:29:59,740
+computers to this day and i know how to do it i just i and i've said this before so so you can
+
+345
+00:29:59,740 --> 00:30:05,920
+like easily kind of dismiss me i'm not a coder i am an operations person kind of a hacker who likes
+
+346
+00:30:05,920 --> 00:30:11,280
+to code i only code enough to get something out of it that means if you overly complicate code
+
+347
+00:30:11,280 --> 00:30:16,940
+because you think this is better or this that's better or for some other reason i have i have spent
+
+348
+00:30:16,940 --> 00:30:23,340
+most of my career in the software development world pushing back against dumbass designs that
+
+349
+00:30:23,340 --> 00:30:29,500
+were overly engineered and unnecessary time and time and time again there's something about
+
+350
+00:30:29,500 --> 00:30:35,020
+particularly intelligent people that they make code that's hard to read and then you come up with
+
+351
+00:30:35,020 --> 00:30:39,260
+a method of doing it that's nice and easy to read and they're like well that's for some reason it's
+
+352
+00:30:39,260 --> 00:30:45,740
+like because it's simple to understand it's like less valuable it's the same reason people use arch
+
+353
+00:30:45,740 --> 00:30:49,660
+for no reason and it's the same people code in rust when go would have totally done the exact
+
+354
+00:30:49,660 --> 00:30:57,820
+same thing just fine because there's this sickness in it that and i believe a lot of it i believe i
+
+355
+00:30:57,820 --> 00:31:03,020
+believe like the the main host of this sickness is google that you go look at anything google's ever
+
+356
+00:31:03,020 --> 00:31:08,060
+done the thing that takes down most of their big projects that they have to cancel eventually
+
+357
+00:31:08,060 --> 00:31:14,700
+is overly engineered crap stuff coming from extremely intelligent people who don't understand
+
+358
+00:31:14,700 --> 00:31:19,940
+that their software and APIs are going to be used by people besides them. And it sucks to be them
+
+359
+00:31:19,940 --> 00:31:23,840
+because, gosh, if you can't understand it, you must not be a really good Go programmer, right?
+
+360
+00:31:23,840 --> 00:31:32,160
+No. No. You want to make whatever you make, whether it's the English language or it's software,
+
+361
+00:31:32,160 --> 00:31:37,780
+you want to make it as simple to use as possible. The more simple a thing is, the more easy the API
+
+362
+00:31:37,780 --> 00:31:43,880
+is, the more intuitive the application is, the more elegant the construction and the more time
+
+363
+00:31:43,880 --> 00:31:47,960
+it takes to do it it's actually there's an old saying out there and i'm going to end my i'll go
+
+364
+00:31:47,960 --> 00:31:53,160
+back there's an old saying out there if i'd had more time i would have written you a shorter email
+
+365
+00:31:53,160 --> 00:32:04,040
+and the reason is because it takes time to convey meaning in a simpler way it takes time and thought
+
+366
+00:32:04,040 --> 00:32:10,840
+to do that it's very easy to put a whole bunch of in fact i just spent a week and a half ripping
+
+367
+00:32:10,840 --> 00:32:17,640
+code out of my multi-host ssh client concurrent ssh client for multiple hosts and i was like
+
+368
+00:32:17,640 --> 00:32:22,280
+ripping stuff out of it and then i made it so it could be persisted so that my configuration
+
+369
+00:32:22,280 --> 00:32:27,240
+variables could be loaded in the initial and i added an initialization package and and the final
+
+370
+00:32:27,240 --> 00:32:31,240
+code is actually a lot simpler and it didn't give me pause for a second so i'm going to be like
+
+371
+00:32:31,240 --> 00:32:35,640
+i'm going to be delivering this and someone's going to look and i go that's it i'm like yeah
+
+372
+00:32:35,640 --> 00:32:39,560
+but it took me a long time to get here i had a lot of overly complicated
+
+373
+00:32:39,560 --> 00:32:45,080
+you know versions that worked and then and then i factored those back and i pulled stuff out
+
+374
+00:32:45,080 --> 00:32:50,280
+it is a lot harder to pull stuff out than it is to put it in so if you're a coder just take a
+
+375
+00:32:50,280 --> 00:32:55,320
+moment here the more comp don't be proud of complicated code complicated algorithm
+
+376
+00:32:55,320 --> 00:33:00,040
+implementation maybe but the more that you can take something that's extremely complicated and
+
+377
+00:33:00,040 --> 00:33:05,800
+make it simple let me give you an example of this golang go routines versus async await and promises
+
+378
+00:33:05,800 --> 00:33:13,640
+in rust which one is easier for a average person on the street to understand i guarantee you it's
+
+379
+00:33:13,640 --> 00:33:21,160
+go routines every time and that's why they decided to do that thank god promises async await they're
+
+380
+00:33:21,160 --> 00:33:26,040
+understandable but they take a considerably longer amount of time to understand concurrent
+
+381
+00:33:26,040 --> 00:33:30,360
+programming using those than they do with oh well you just have like a thread of execution that goes
+
+382
+00:33:30,360 --> 00:33:35,640
+over here because you can actually draw a go routine on a piece of paper and show it to you
+
+383
+00:33:35,640 --> 00:33:41,720
+know whoever right you can't do that with async await and promises you can't and if you ever try
+
+384
+00:33:41,720 --> 00:33:47,000
+to diagram it's completely hard to understand it's not intuitive intuitive things do not mean that
+
+385
+00:33:47,000 --> 00:33:52,760
+they are less valuable or that they don't require i think it basic bottom line it just takes smarter
+
+386
+00:33:52,760 --> 00:33:58,120
+people to write simple code that's one of the reasons i like go so much the people that i like
+
+387
+00:33:58,120 --> 00:34:02,760
+to hang out with and have beer with or whatever they like go because it's unsexy they like it
+
+388
+00:34:02,760 --> 00:34:08,680
+because it's unsexy right they're the same this is recent python one over pearl it's it's less
+
+389
+00:34:08,680 --> 00:34:13,880
+expressive because they you don't want people to be showing artistic expression in their language
+
+390
+00:34:13,880 --> 00:34:18,120
+you want them to be confined you want them to write things in a simple way that's that gets a
+
+391
+00:34:18,120 --> 00:34:23,960
+good segue back into s log s log is a confinement that we should probably all consider putting
+
+392
+00:34:23,960 --> 00:34:27,960
+ourselves in because now everybody can use it all right so let's actually read the doc
+
+393
+00:34:27,960 --> 00:34:34,200
+package s log provides structure logging in which log record uh message very low okay we know that
+
+394
+00:34:34,200 --> 00:34:37,640
+it defines a logger which provides several methods such as logger info and logger error
+
+395
+00:34:37,640 --> 00:34:41,640
+for reporting events of interest each logger is associated with a handler we know that
+
+396
+00:34:43,240 --> 00:34:52,440
+uh let's see an s log and s like s like info hello count three all right um uh creates a
+
+397
+00:34:52,440 --> 00:34:57,400
+record canadian i don't understand where the arguments are coming that these that these key
+
+398
+00:34:57,400 --> 00:35:01,320
+value pairs like this are going to be out of sync people are saying that could be a problem no it's
+
+399
+00:35:01,320 --> 00:35:09,320
+not it's not especially if you're passing if you're passing because the function signature
+
+400
+00:35:09,320 --> 00:35:14,920
+is gonna bark at you if you don't have two now it would be a runtime error to be fair so i see that
+
+401
+00:35:14,920 --> 00:35:20,040
+that's still really the only argument for doing the the key value pair combos like they've been
+
+402
+00:35:20,040 --> 00:35:25,720
+doing because because this it's going to bark at you but it would bark at you at runtime i see what
+
+403
+00:35:25,720 --> 00:35:30,440
+they're saying okay create a record mccain call uh that's why they added the vet tool so you can
+
+404
+00:35:30,440 --> 00:35:37,080
+catch it before compile time uh i imagine i imagine that the s log info stuff because it's
+
+405
+00:35:37,080 --> 00:35:41,520
+it's in the standard library that's going to be going into go vet right away i bet you anything
+
+406
+00:35:41,520 --> 00:35:47,220
+that goes into go vet and you'll see it you'll see it in your ide or your vim go or whatever
+
+407
+00:35:47,220 --> 00:35:52,720
+you're using you'll be you'll be see if you're out of the counts off bet you i bet you they they
+
+408
+00:35:52,720 --> 00:35:56,860
+have that i bet you they have that built into the vetter that that will put a little thing next year
+
+409
+00:35:56,860 --> 00:36:01,780
+if it if it doesn't work uh the input top level function calls input logger dot info method
+
+410
+00:36:01,780 --> 00:36:06,760
+the default method blah blah blah all right we know that already we just read about it s log
+
+411
+00:36:06,760 --> 00:36:09,320
+you can make your new
+
+412
+00:36:09,320 --> 00:36:10,500
+text handler
+
+413
+00:36:10,500 --> 00:36:13,520
+if you want control over the output format
+
+414
+00:36:13,520 --> 00:36:14,700
+okay you do your own
+
+415
+00:36:14,700 --> 00:36:16,220
+we got that
+
+416
+00:36:16,220 --> 00:36:19,620
+so they have
+
+417
+00:36:19,620 --> 00:36:21,140
+a text handler
+
+418
+00:36:21,140 --> 00:36:23,540
+text handler output
+
+419
+00:36:23,540 --> 00:36:24,920
+is a sequence of key value pairs
+
+420
+00:36:24,920 --> 00:36:27,540
+so they have a key value pair sequence
+
+421
+00:36:27,540 --> 00:36:29,580
+I assume that
+
+422
+00:36:29,580 --> 00:36:31,020
+it quotes the key value pairs
+
+423
+00:36:31,020 --> 00:36:32,020
+but we don't know that
+
+424
+00:36:32,020 --> 00:36:33,060
+let's read this for a second
+
+425
+00:36:33,060 --> 00:36:36,240
+text handler
+
+426
+00:36:36,240 --> 00:36:42,600
+key value pair sequences separated by spaces and followed by a new line. Well,
+
+427
+00:36:42,600 --> 00:36:49,560
+what happens if we have values in the string? If a records time is zero, the
+
+428
+00:36:49,560 --> 00:36:54,240
+time is limited. Otherwise, the key is time in quotes and the time and the value
+
+429
+00:36:54,240 --> 00:37:01,640
+is blah. Add source. The message is key is message to modify these attributes
+
+430
+00:37:01,640 --> 00:37:08,360
+remove the output blah if a value implements text marshall or the results of text marshall is
+
+431
+00:37:08,360 --> 00:37:14,460
+written otherwise the result of sft sprint is written key value pairs are quoted with quote
+
+432
+00:37:14,460 --> 00:37:15,920
+if they continue to code
+
+433
+00:37:15,920 --> 00:37:33,460
+i hope that it doesn't uh overly escape kanji characters and emoch like the json reflection
+
+434
+00:37:33,460 --> 00:37:38,700
+api does that's a horrible thing it makes it makes anything that's written using that
+
+435
+00:37:38,700 --> 00:37:43,480
+virtually any json that's written with it virtually unreadable unnecessarily because
+
+436
+00:37:43,480 --> 00:37:50,500
+json does not require the escaping so i that's something to look at i definitely want to make
+
+437
+00:37:50,500 --> 00:37:56,660
+sure that if we do the key value pair i i kind of want to test that right now i have a feeling like
+
+438
+00:37:56,660 --> 00:38:01,800
+if you put an emoji in your logs that it will escape the emoji as ascii text even though it
+
+439
+00:38:01,800 --> 00:38:11,780
+shouldn't need it to um yeah if they okay so keys and values are quoted with string conversion quote
+
+440
+00:38:11,780 --> 00:38:14,840
+if they contain Unicode space characters,
+
+441
+00:38:14,840 --> 00:38:16,980
+non-printing characters,
+
+442
+00:38:16,980 --> 00:38:22,360
+or quotes or equal signs of their own?
+
+443
+00:38:22,360 --> 00:38:23,800
+Hmm.
+
+444
+00:38:23,800 --> 00:38:28,280
+Did it say Unicode space characters?
+
+445
+00:38:28,280 --> 00:38:31,280
+Okay, so that answered the first question.
+
+446
+00:38:31,280 --> 00:38:34,460
+So, all right, but I want to read this.
+
+447
+00:38:34,460 --> 00:38:36,740
+Quote returns a double-quoted go, string literal.
+
+448
+00:38:40,720 --> 00:38:46,900
+oh there's the emoji all right good it did not here i'm going to test this right now it's got
+
+449
+00:38:46,900 --> 00:38:54,540
+a playground thing so uh give me a second here let's go grab a smiley face
+
+450
+00:38:54,540 --> 00:39:06,060
+paste and see what happens oh good good good good good good good good deal good deal
+
+451
+00:39:06,060 --> 00:39:08,280
+they did not unnecessarily
+
+452
+00:39:08,280 --> 00:39:09,900
+we should probably try a conjugary character
+
+453
+00:39:09,900 --> 00:39:12,400
+well, I'm confident that they don't do that
+
+454
+00:39:12,400 --> 00:39:13,940
+that makes me very happy
+
+455
+00:39:13,940 --> 00:39:16,400
+alright, so that's good to know
+
+456
+00:39:16,400 --> 00:39:19,900
+back to where we were
+
+457
+00:39:19,900 --> 00:39:26,140
+Slog, okay, text handler, got it
+
+458
+00:39:26,140 --> 00:39:28,500
+JSON handler
+
+459
+00:39:28,500 --> 00:39:29,160
+we'll do JSON
+
+460
+00:39:29,160 --> 00:39:32,720
+now, which JSON handler is it using
+
+461
+00:39:32,720 --> 00:39:34,540
+is the question, is it using the same one
+
+462
+00:39:34,540 --> 00:39:39,340
+reflection that automatically escapes less than and greater than because they're unsafe which is
+
+463
+00:39:39,340 --> 00:39:47,260
+absolute bs it's one of the biggest warts in all of go the the escaping of angle brackets in json
+
+464
+00:39:47,260 --> 00:39:53,740
+marshalling in the reflection api because it's dangerous which is complete bs because it's only
+
+465
+00:39:53,740 --> 00:39:59,740
+dangerous if it's being rendered to a web page which it's not nine times out of ten for and that
+
+466
+00:39:59,740 --> 00:40:06,860
+also forces json to escape every single non-ascii character it's one of the worst forts in the entire
+
+467
+00:40:06,860 --> 00:40:13,180
+language uh you can always transfer no you can't why does it matter because when you're looking at
+
+468
+00:40:13,180 --> 00:40:18,700
+logs as a human being and you're not using some application to dump the logs and filter them for
+
+469
+00:40:18,700 --> 00:40:24,940
+you and and show you what it is like for example when you're writing json output right to a file
+
+470
+00:40:25,900 --> 00:40:29,980
+i don't want my json output to have a bunch of escaped kanji characters and if i'm chinese i
+
+471
+00:40:29,980 --> 00:40:36,060
+can't read it it was i'm serious it's like one of the biggest mistakes ever done in the go language
+
+472
+00:40:36,060 --> 00:40:41,020
+and it just it's very short-sighted it's one of the reasons that people don't like using json
+
+473
+00:40:41,020 --> 00:40:47,820
+reflection um because it's so broken i people read there's a million versions of of the json
+
+474
+00:40:47,820 --> 00:40:54,460
+and marshall or that that take its place because of that so this is um so the question is whether
+
+475
+00:40:54,460 --> 00:41:02,460
+s log uses what kind of uh json does it use is it going to uh do this stupid escaping of angle
+
+476
+00:41:02,460 --> 00:41:06,380
+brackets on necessarily in emote characters and kanji characters or is it going to do the real
+
+477
+00:41:06,380 --> 00:41:10,540
+thing uh this is both text handler just can be configured with handler options
+
+478
+00:41:10,540 --> 00:41:19,820
+uh these are options for setting a minimum level uh with the cause yeah the the people people who
+
+479
+00:41:19,820 --> 00:41:23,180
+say oh it doesn't matter we should be able to escape everything okay why don't you just escape
+
+480
+00:41:23,180 --> 00:41:28,060
+all the ascii text too then why don't we just write a bunch of you know hexadecimal because
+
+481
+00:41:28,060 --> 00:41:31,820
+we want data in a persistable format that's readable by humans that's the whole point of
+
+482
+00:41:31,820 --> 00:41:36,940
+json that's the whole point so why would you overly escape something that's not required
+
+483
+00:41:36,940 --> 00:41:42,940
+by the specification some attributes are common to many log calls for example you may wish to
+
+484
+00:41:42,940 --> 00:41:44,400
+to include a URL to trace identifier.
+
+485
+00:41:44,400 --> 00:41:48,220
+Huh.
+
+486
+00:41:48,220 --> 00:41:52,420
+The arguments to with
+
+487
+00:41:52,420 --> 00:41:53,560
+are the same
+
+488
+00:41:53,560 --> 00:41:55,840
+Kibai arguments.
+
+489
+00:41:55,840 --> 00:41:58,040
+Results is a new logger
+
+490
+00:41:58,040 --> 00:41:58,940
+with the same
+
+491
+00:41:58,940 --> 00:42:01,920
+handler as the original.
+
+492
+00:42:01,920 --> 00:42:03,960
+Now this is the use of
+
+493
+00:42:03,960 --> 00:42:05,360
+pseudo-functional arguments
+
+494
+00:42:05,360 --> 00:42:06,480
+that I'm kind of okay with.
+
+495
+00:42:12,700 --> 00:42:19,880
+i mean that yeah anyway levels levels is integer it's a number uh it jumps by four apparently
+
+496
+00:42:19,880 --> 00:42:26,900
+so you have like three levels in between for free if you want to uh s log new json handler
+
+497
+00:42:26,900 --> 00:42:34,180
+handler options level program level you see this is this i find this completely here's somebody
+
+498
+00:42:34,180 --> 00:42:42,020
+using here's somebody passing handler options using non-functional arguments right
+
+499
+00:42:42,020 --> 00:42:49,020
+and people don't like that because they think it's too verbose but that is persistable
+
+500
+00:42:49,020 --> 00:42:53,480
+that could be that could be persisted to a file and then you just pull it in and then you just
+
+501
+00:42:53,480 --> 00:43:00,600
+pass it um i mean i find this interesting because there's also functional arguments
+
+502
+00:43:00,600 --> 00:43:06,060
+elsewhere in this log thing so if they mix the two i don't know about that but i haven't seen
+
+503
+00:43:06,060 --> 00:43:13,300
+it so far program level set now the program can be blah actually this can be this is at the s log
+
+504
+00:43:13,300 --> 00:43:19,700
+source code is going to be a very interesting one to study because it is doing a lot of things that
+
+505
+00:43:19,700 --> 00:43:26,720
+people who write apis programmatic apis not web apis uh might want to do it it's it's going to be
+
+506
+00:43:26,720 --> 00:43:31,960
+a good example of when to pass a context how to avoid using context it's going to be a good
+
+507
+00:43:31,960 --> 00:43:37,440
+example of passing you know variadic functions uh functions i'm sorry variadic uh function
+
+508
+00:43:37,440 --> 00:43:42,080
+signatures that can include multiple values whether you pass it as an options argument which
+
+509
+00:43:42,080 --> 00:43:47,900
+is typical or you do functional arguments whatever i i think it's going to be a very fun people ask
+
+510
+00:43:47,900 --> 00:43:53,300
+me all the time how should i learn go and i'm going to add reading the s log source code to the
+
+511
+00:43:53,300 --> 00:44:00,460
+list of tasks to do to learn go because the way that they have implemented this api uh i can already
+
+512
+00:44:00,460 --> 00:44:05,700
+tell right now, they've used a lot of the common idioms in Go that are not covered by books.
+
+513
+00:44:05,700 --> 00:44:10,920
+And so, you know, that's the kind of thing you would want to read if you want to be a good Go
+
+514
+00:44:10,920 --> 00:44:15,600
+programmer. Now the program could change it. And the fact that they made the right design decisions
+
+515
+00:44:15,600 --> 00:44:20,820
+when it came to simplicity just really warms my heart. So I'm looking forward to reading the
+
+516
+00:44:20,820 --> 00:44:24,120
+source code. Now the program can change its logging level with a single statement.
+
+517
+00:44:25,480 --> 00:44:32,680
+debug level okay groups what attributes can be collected into groups damn
+
+518
+00:44:32,680 --> 00:44:40,680
+they didn't even they didn't just add key value pairs they had key value pairs in groups
+
+519
+00:44:40,680 --> 00:44:45,480
+wow a group has a name that is qualified as a qualification depends on blah
+
+520
+00:44:45,480 --> 00:44:53,240
+h group h group to create a use group to create a group um
+
+521
+00:44:55,400 --> 00:44:59,640
+from the name. How does it get rendered when they do that though? Text handle would display
+
+522
+00:44:59,640 --> 00:45:13,600
+this group as blah. Huh. JSON handle would display it as, oh, wow. Wow. Okay. So, wow.
+
+523
+00:45:13,600 --> 00:45:24,200
+That just blew my mind. So they, not only do they allow key value pairs, but they allow groups of
+
+524
+00:45:24,200 --> 00:45:30,880
+key value pairs. And if you pass them to the built-in text handler, it prefixes them with
+
+525
+00:45:30,880 --> 00:45:39,180
+dotted notation. So request.method equals get, request.url equals url. But in JSON, it makes a
+
+526
+00:45:39,180 --> 00:45:46,900
+struct. It makes a JSON object to be very precise with my language selection. I hate that the word
+
+527
+00:45:46,900 --> 00:45:52,240
+object applies there, but that is what that is called. That is an object, a JSON object.
+
+528
+00:45:53,520 --> 00:45:58,380
+Otherwise known as the key value pairs, you know, combination, hash, whatever, map, whatever.
+
+529
+00:45:58,380 --> 00:46:01,740
+Use logger with group to qualify logger's output group name.
+
+530
+00:46:01,740 --> 00:46:07,400
+Use logger with group to qualify all the logger's output with a group name.
+
+531
+00:46:07,400 --> 00:46:08,680
+Oh, my God.
+
+532
+00:46:08,680 --> 00:46:09,660
+You can take a logger.
+
+533
+00:46:09,660 --> 00:46:13,120
+You can have one of your loggers and you can qualify.
+
+534
+00:46:13,120 --> 00:46:14,300
+Oh, my gosh.
+
+535
+00:46:14,300 --> 00:46:16,500
+This means people can have multiple loggers.
+
+536
+00:46:16,500 --> 00:46:18,260
+Can they combine loggers?
+
+537
+00:46:18,260 --> 00:46:22,420
+Calling with group on a logger results in a new logger with the same handle as the original,
+
+538
+00:46:22,520 --> 00:46:33,580
+it with all its attributes in that group. Wow. This cannot prevent duplicate attribute keys for
+
+539
+00:46:33,580 --> 00:46:41,200
+large systems. That is brilliant. That means if you have multiple loggers, especially if you can
+
+540
+00:46:41,200 --> 00:46:44,880
+load up the handler up front, you could actually have multiple loggers and then say, hey, I want to
+
+541
+00:46:44,880 --> 00:46:51,260
+add a logger for a particular key value subset. That is so snake and cool. Passy system, subsystem.
+
+542
+00:46:52,520 --> 00:46:55,020
+When parsed log input, blah, parser.
+
+543
+00:46:55,020 --> 00:46:59,600
+Its keys will be parsed with parser.
+
+544
+00:46:59,600 --> 00:47:02,760
+So even its common key ID will be distinct.
+
+545
+00:47:02,760 --> 00:47:03,720
+Context.
+
+546
+00:47:03,720 --> 00:47:04,360
+Oh, God.
+
+547
+00:47:04,360 --> 00:47:05,360
+Here we go.
+
+548
+00:47:05,360 --> 00:47:06,400
+I hate context.
+
+549
+00:47:06,400 --> 00:47:07,160
+I'm just going to tell you.
+
+550
+00:47:07,160 --> 00:47:14,000
+Some handlers may wish to include information from the context.context.
+
+551
+00:47:14,000 --> 00:47:17,520
+Horrible stuttering name, which I made a key.
+
+552
+00:47:17,520 --> 00:47:22,500
+I made a request that they not stutter there and do context.c or something like they did.
+
+553
+00:47:22,520 --> 00:47:29,080
+testing dot t and dot b and all that they decided not to because reasons uh one example of such
+
+554
+00:47:29,080 --> 00:47:37,000
+information is the identifier for the current span when tracing is enabled uh the logger dot log and
+
+555
+00:47:37,000 --> 00:47:45,560
+logger dot log attributes methods take a context as the first argument i will never ever use this
+
+556
+00:47:45,560 --> 00:47:52,120
+uh as do their corresponding time this is one of those cases where they they relented and they said
+
+557
+00:47:52,120 --> 00:47:56,280
+okay i tell you what we'll all you context lovers out there we'll give you something we'll throw you
+
+558
+00:47:56,280 --> 00:48:03,480
+a bone i'm not using that ever uh as do their corresponding top level functions although the
+
+559
+00:48:03,480 --> 00:48:07,800
+convenience methods on logger info and so on and the corresponding top level functions do not take
+
+560
+00:48:07,800 --> 00:48:15,960
+a context the alternatives ending in context do oh god are you kidding me why would you add a
+
+561
+00:48:15,960 --> 00:48:22,440
+context to a log tool there's no unraveling here there's no disabling there's no turning off you
+
+562
+00:48:22,440 --> 00:48:28,520
+know go routines like taking up memory and all that crap there's no need for a context at all
+
+563
+00:48:28,520 --> 00:48:35,880
+why are they using context here a context is not a map on steroids and if you're using it for that
+
+564
+00:48:36,520 --> 00:48:48,040
+you are a bad person tracing tracing one such example information is the
+
+565
+00:48:48,040 --> 00:48:51,080
+identifier for the current span when tracing is enabled
+
+566
+00:48:51,080 --> 00:48:57,800
+information i don't understand that
+
+567
+00:49:02,680 --> 00:49:08,060
+Session IDs, hmm, you might got me on that one, but let me think about that one for a second.
+
+568
+00:49:08,060 --> 00:49:17,700
+I cannot for the life of me think of a real-world scenario that would need that.
+
+569
+00:49:17,700 --> 00:49:19,960
+I'm sure there's one that exists.
+
+570
+00:49:19,960 --> 00:49:22,380
+I'm sure there's one that exists.
+
+571
+00:49:22,380 --> 00:49:28,180
+I just don't, I can't think of one that could not be gotten around in a much more simple way.
+
+572
+00:49:29,420 --> 00:49:33,560
+You want to log your trace and span IDs with every log message.
+
+573
+00:49:33,560 --> 00:49:38,420
+Why can't you already do that?
+
+574
+00:49:38,420 --> 00:49:41,300
+You can do that without it.
+
+575
+00:49:41,300 --> 00:49:42,580
+You don't need a context for that.
+
+576
+00:49:42,580 --> 00:49:56,260
+You don't, why does it, why, tell me why a context lets you do tracing outside
+
+577
+00:49:56,260 --> 00:49:59,380
+of what would already be doable
+
+578
+00:49:59,380 --> 00:50:01,640
+by overriding the handler in the logger.
+
+579
+00:50:01,640 --> 00:50:06,200
+Where would you get them from?
+
+580
+00:50:06,200 --> 00:50:08,720
+You would just set them as handler parameters and keys
+
+581
+00:50:08,720 --> 00:50:09,720
+and all the other methods.
+
+582
+00:50:09,720 --> 00:50:13,900
+Some handlers, some log handlers, okay,
+
+583
+00:50:13,900 --> 00:50:16,160
+some may wish to include information
+
+584
+00:50:16,160 --> 00:50:18,740
+from that is available at the call site.
+
+585
+00:50:18,740 --> 00:50:21,320
+Oh, wait, wait, wait.
+
+586
+00:50:21,320 --> 00:50:22,240
+I think I just got one.
+
+587
+00:50:22,240 --> 00:50:23,280
+I think I got one.
+
+588
+00:50:23,280 --> 00:50:24,460
+I got an idea.
+
+589
+00:50:25,460 --> 00:50:26,600
+I think I got one.
+
+590
+00:50:26,600 --> 00:50:32,080
+So, okay, I can think, okay, I understand now.
+
+591
+00:50:32,080 --> 00:50:32,920
+I think I understand.
+
+592
+00:50:32,920 --> 00:50:38,560
+So what they're saying is that the log package itself
+
+593
+00:50:38,560 --> 00:50:42,540
+doesn't need a context in order to short circuit
+
+594
+00:50:42,540 --> 00:50:44,280
+or do any of those things that they do, right?
+
+595
+00:50:44,280 --> 00:50:47,600
+What they're saying is that there's something
+
+596
+00:50:47,600 --> 00:50:51,040
+in the context that you want to log.
+
+597
+00:50:51,040 --> 00:50:53,880
+And that is a very real scenario.
+
+598
+00:50:53,880 --> 00:50:54,940
+Okay, I think I got it.
+
+599
+00:50:55,460 --> 00:51:01,400
+I think I think I got it what they're saying because they're not saying we're giving you the
+
+600
+00:51:01,400 --> 00:51:08,400
+ability to to disable logging or whatever using context we're saying that the stuff that you want
+
+601
+00:51:08,400 --> 00:51:13,820
+to log that does that middleware for example all the middleware that uses context you know
+
+602
+00:51:13,820 --> 00:51:19,460
+that stuff that's going to pass data through context context and use it for for you know
+
+603
+00:51:19,460 --> 00:51:25,460
+all the reasons that you actually use context for that stuff is going to contain data that
+
+604
+00:51:25,460 --> 00:51:34,340
+might need to be logged and so we're going to allow you to pass the context to this rather
+
+605
+00:51:34,340 --> 00:51:43,380
+than having to massage the context somehow into a you know another key value pair combination which
+
+606
+00:51:43,380 --> 00:51:50,220
+would slow everything way, way, way, way, way down. I mean, if they, I see now, I completely
+
+607
+00:51:50,220 --> 00:51:58,980
+support this. Okay. It took me some time to get to come to this moment, but it is a CoreLang
+
+608
+00:51:58,980 --> 00:52:06,300
+API. But in this case, it's not necessary for logging. It's necessary for passing data efficiently
+
+609
+00:52:06,300 --> 00:52:12,600
+from software that uses context context, because it's so standardized now and being able to
+
+610
+00:52:12,600 --> 00:52:19,440
+efficiently pass that same data, which is already in memory and allow the logger to get to have
+
+611
+00:52:19,440 --> 00:52:24,700
+visibility into that. So that's where tracing comes in. So the tracing, it's not that you're
+
+612
+00:52:24,700 --> 00:52:31,660
+tracing new log entries. It's that you're tracing data that has already been set in memory in a
+
+613
+00:52:31,660 --> 00:52:36,420
+context and you want to capture that. Okay. I got it. I got it. That makes sense.
+
+614
+00:52:40,660 --> 00:52:44,760
+You can have logging without it and that's why it's an extra. Yeah. So if your middleware
+
+615
+00:52:44,760 --> 00:52:52,720
+uses context context, and almost all of it does these days, then you could, if you wanted to log
+
+616
+00:52:52,720 --> 00:52:57,380
+the data from that context, a lot of times you might not want to, right? But if you wanted to
+
+617
+00:52:57,380 --> 00:53:01,700
+log the data from the context, and if somebody's passing valuable data in their context as a key
+
+618
+00:53:01,700 --> 00:53:05,340
+value pair, instead of using context for what they're for, by the way, let me remind everybody
+
+619
+00:53:05,340 --> 00:53:13,400
+that the context dot context site itself says that it is an anti-pattern to pass data in a context
+
+620
+00:53:13,400 --> 00:53:23,640
+okay people do it all the time they do it all the time they use context as as as a lame map
+
+621
+00:53:23,640 --> 00:53:28,200
+when they should have set up some other way to transfer data and they they keep filling context
+
+622
+00:53:28,200 --> 00:53:34,740
+up with data and they use it as like a pseudo mini database inside it's like one of the worst
+
+623
+00:53:34,740 --> 00:53:42,180
+things that's ever happened to the language it's been so abused and and i hate it i absolutely hate
+
+624
+00:53:42,180 --> 00:53:46,420
+it people oh hey look i got a map that goes through all of my applications awesome i'm just
+
+625
+00:53:46,420 --> 00:53:52,980
+gonna keep it's like my little miniature redis inside of my app and so they they keep they keep
+
+626
+00:53:52,980 --> 00:53:59,220
+putting they keep putting more and more data into the context oh yeah let's just let's just keep
+
+627
+00:53:59,220 --> 00:54:02,020
+making this context bigger and bigger by the way every time they have to do that they have to
+
+628
+00:54:02,020 --> 00:54:08,660
+to redefine it because it's ephemeral or whatever immutable so they have to make a new one and
+
+629
+00:54:08,660 --> 00:54:13,100
+it's global state exactly it's global state all over again oh yeah when it's not use globals let's
+
+630
+00:54:13,100 --> 00:54:18,220
+just stuff everything in context it happens all the time and if you're doing that you're a bad
+
+631
+00:54:18,220 --> 00:54:29,760
+person stop it dude i'm telling you coders will get away with what they can and they will i you
+
+632
+00:54:29,760 --> 00:54:34,160
+what i'm going to start making a wall of shame where of all the times people use the context
+
+633
+00:54:34,160 --> 00:54:39,840
+as a mini redis instead of actually figuring out a way to pass the data in any of another
+
+634
+00:54:39,840 --> 00:54:45,520
+dozen other ways that would have been more efficient and because of this because people
+
+635
+00:54:45,520 --> 00:54:50,400
+do that then the log team had to say you know what we got to let people look at their context
+
+636
+00:54:50,400 --> 00:54:52,060
+are not going to be able to access their Redis database
+
+637
+00:54:52,060 --> 00:54:53,280
+to get their traceability.
+
+638
+00:54:53,280 --> 00:55:02,300
+So, you know, let's use actual memory
+
+639
+00:55:02,300 --> 00:55:04,080
+to pass our useless data
+
+640
+00:55:04,080 --> 00:55:06,400
+that most of the stuff does not need to know about.
+
+641
+00:55:06,400 --> 00:55:09,420
+It is recommended to pass a context to an output method
+
+642
+00:55:09,420 --> 00:55:10,240
+if one is available.
+
+643
+00:55:10,240 --> 00:55:12,560
+Okay, attributes and values.
+
+644
+00:55:12,560 --> 00:55:13,760
+Okay, I'm moving on now.
+
+645
+00:55:13,760 --> 00:55:16,520
+An attribute is a key value pair.
+
+646
+00:55:16,520 --> 00:55:18,820
+Oh, I was afraid of this.
+
+647
+00:55:20,400 --> 00:55:25,340
+So, this means they're doing type switching, which kind of scares me, actually.
+
+648
+00:55:25,340 --> 00:55:28,180
+Why are they doing type?
+
+649
+00:55:28,180 --> 00:55:29,240
+Please don't do type switching.
+
+650
+00:55:29,240 --> 00:55:30,860
+They are.
+
+651
+00:55:30,860 --> 00:55:32,060
+They're doing type switching, aren't they?
+
+652
+00:55:32,060 --> 00:55:35,260
+Yeah.
+
+653
+00:55:35,260 --> 00:55:36,520
+Oh, my God.
+
+654
+00:55:36,520 --> 00:55:37,760
+Please, why did you do this?
+
+655
+00:55:37,760 --> 00:55:42,880
+They added functional parameters as well as this.
+
+656
+00:55:42,880 --> 00:55:46,620
+That means that there's some kind of type switch they put in there.
+
+657
+00:55:48,140 --> 00:55:51,640
+For every single call to S-Log, we have to go through a type switch.
+
+658
+00:55:51,640 --> 00:55:53,500
+That was a bad idea.
+
+659
+00:55:53,500 --> 00:55:55,820
+That is a bad idea.
+
+660
+00:55:55,820 --> 00:56:00,000
+This is going to impact performance on every single thing that uses it
+
+661
+00:56:00,000 --> 00:56:02,080
+just for a stupid-ass type switch.
+
+662
+00:56:02,080 --> 00:56:03,260
+It's completely unnecessary.
+
+663
+00:56:03,260 --> 00:56:05,840
+Oh, my God.
+
+664
+00:56:05,840 --> 00:56:08,220
+Do they use a generic?
+
+665
+00:56:08,220 --> 00:56:09,500
+Do they use generics?
+
+666
+00:56:09,500 --> 00:56:11,280
+Maybe they use generics.
+
+667
+00:56:11,280 --> 00:56:12,620
+Maybe I'm jumping the gun here.
+
+668
+00:56:12,620 --> 00:56:15,120
+If they use generics, we're good.
+
+669
+00:56:15,120 --> 00:56:16,780
+I don't think they did.
+
+670
+00:56:16,780 --> 00:56:17,720
+I think they did a type switch.
+
+671
+00:56:18,140 --> 00:56:21,020
+I think they did a type switch.
+
+672
+00:56:21,020 --> 00:56:24,940
+Yep.
+
+673
+00:56:24,940 --> 00:56:29,060
+Yeah.
+
+674
+00:56:29,060 --> 00:56:34,440
+That's, if they didn't use a generic here,
+
+675
+00:56:34,440 --> 00:56:38,060
+the only reason to use a functional argument is come some stupid engineer
+
+676
+00:56:38,060 --> 00:56:40,620
+told you that you should do that because it's the right way,
+
+677
+00:56:40,620 --> 00:56:44,380
+because somebody is going to forget to put an extra, an extra parameter here.
+
+678
+00:56:44,380 --> 00:56:46,900
+Totally stupid.
+
+679
+00:56:48,140 --> 00:56:52,860
+i will never use this this is totally stupid and that blog that recommends we do it don't read it
+
+680
+00:56:52,860 --> 00:56:57,420
+dude if you use functional parameters and you're on my team i will quit and go work someplace else
+
+681
+00:56:57,420 --> 00:57:06,360
+they are so horrible i hate them they're not persistent they're unnecessary they don't belong
+
+682
+00:57:06,360 --> 00:57:11,900
+in go at all they belong in haskell and erlang and lisp
+
+683
+00:57:11,900 --> 00:57:20,060
+okay fine i know it's a and kennedy keeps pushing these on everybody every time he goes to do
+
+684
+00:57:20,060 --> 00:57:23,000
+enterprise training he keeps saying hey that's the way you're supposed to do them they're the
+
+685
+00:57:23,000 --> 00:57:31,140
+best way and i'm like no they're not they suck okay um they use a config map like kubernetes
+
+686
+00:57:31,140 --> 00:57:37,360
+thank god um this thank god kubernetes chose to do that there's a lot of mistakes they made
+
+687
+00:57:37,360 --> 00:57:44,800
+kubernetes but that is not one of them can you imagine trying to take all those kubernetes objects
+
+688
+00:57:44,800 --> 00:57:50,240
+and turn any portion of those into functional parameters
+
+689
+00:57:50,240 --> 00:57:58,240
+i don't even want to think about it not to mention it's unnecessary indirection because
+
+690
+00:57:58,240 --> 00:58:05,120
+now we have to call a function just to get the value totally stupid i mean it's really stupid
+
+691
+00:58:05,120 --> 00:58:15,760
+to do that it's really stupid why do we have to call a function to get data that's already stored
+
+692
+00:58:15,760 --> 00:58:21,280
+in memory i don't want an extra indirection to call a function just because you're too
+
+693
+00:58:21,280 --> 00:58:27,120
+lame to pass a config map it's totally stupid completely stupid
+
+694
+00:58:28,960 --> 00:58:34,800
+it's just whatever all right so um apparently they support it
+
+695
+00:58:34,800 --> 00:58:40,000
+there are convenience constructors for such as int string and bool blah blah blah blah blah
+
+696
+00:58:40,000 --> 00:58:53,680
+i mean maybe because they want you to be able to set up your own and then you can do type then you
+
+697
+00:58:53,680 --> 00:58:58,000
+And you can ensure that the type is what you want in the function.
+
+698
+00:58:58,000 --> 00:59:01,280
+But if you do that, oh my god, you slow everything down so much.
+
+699
+00:59:01,280 --> 00:59:03,400
+The value part of an attribute is called a value.
+
+700
+00:59:03,400 --> 00:59:08,000
+Like in any, a value can hold a go.
+
+701
+00:59:08,000 --> 00:59:08,740
+It's not an any.
+
+702
+00:59:08,740 --> 00:59:09,960
+Don't be mistaken.
+
+703
+00:59:09,960 --> 00:59:12,040
+A value can hold any go value.
+
+704
+00:59:12,040 --> 00:59:21,420
+For the most efficient log output, use log or log attributes.
+
+705
+00:59:22,340 --> 00:59:25,260
+It is similar to logger.log, but accepts only attributes,
+
+706
+00:59:25,260 --> 00:59:28,800
+not alternative key values, not alternating key value pairs.
+
+707
+00:59:28,800 --> 00:59:37,860
+I see what they're saying there.
+
+708
+00:59:37,860 --> 00:59:39,120
+God, I hate remitting this.
+
+709
+00:59:39,120 --> 00:59:43,320
+I am duty bound to admit that they're right on that.
+
+710
+00:59:43,320 --> 00:59:48,060
+The functional indirection is still going to be less than it's going to be
+
+711
+00:59:48,060 --> 00:59:51,480
+to allocate this key value pair to some other thing and then save that.
+
+712
+00:59:52,340 --> 00:59:58,400
+yeah you know why because they can return the value they can return the value and do
+
+713
+00:59:58,400 --> 01:00:04,000
+the parsing on its own already yep i don't like it but that's more efficient
+
+714
+01:00:04,000 --> 01:00:10,240
+yeah i don't know about the grouping but yeah
+
+715
+01:00:10,240 --> 01:00:18,060
+yeah i i don't like that this is true it is similar to logger but but it allows like the
+
+716
+01:00:18,060 --> 01:00:22,220
+the reason for this is because the simpler thing to read the key value combos like that
+
+717
+01:00:22,220 --> 01:00:27,900
+those are not going to be as efficient because they they do have to be allocated they have to be
+
+718
+01:00:27,900 --> 01:00:33,980
+they get passed in they get there they're they're not already in the form of the type that's going
+
+719
+01:00:33,980 --> 01:00:39,500
+to be saved out someplace else right as an any i'm guessing and so they have to there's internally
+
+720
+01:00:39,500 --> 01:00:45,740
+we gotta look at the code here but i bet you the code here has to create an any or whatever and do
+
+721
+01:00:45,740 --> 01:00:51,100
+that allocation and over here these functions return that thing already they already return
+
+722
+01:00:51,100 --> 01:00:54,940
+that type that's why people argue for doing this people argue for doing this too because it also
+
+723
+01:00:54,940 --> 01:01:04,060
+does type checking right why would you have an a b c d nobody would ever do that that's
+
+724
+01:01:04,060 --> 01:01:05,080
+That's a ridiculous example.
+
+725
+01:01:05,080 --> 01:01:06,940
+Yeah.
+
+726
+01:01:06,940 --> 01:01:11,460
+Yeah.
+
+727
+01:01:11,460 --> 01:01:17,320
+Yeah, it's not passing the function index sheet later.
+
+728
+01:01:17,320 --> 01:01:19,080
+It already is the function, right?
+
+729
+01:01:19,080 --> 01:01:20,020
+Yeah.
+
+730
+01:01:20,020 --> 01:01:22,360
+Yep, you're right.
+
+731
+01:01:22,360 --> 01:01:26,440
+Yeah, that's why it's more efficient.
+
+732
+01:01:26,440 --> 01:01:28,460
+Yeah, I don't like admitting it.
+
+733
+01:01:28,460 --> 01:01:31,040
+I'm going to have to admit something about functional arguments.
+
+734
+01:01:31,040 --> 01:01:31,760
+They're faster.
+
+735
+01:01:32,820 --> 01:01:35,380
+Because this is going to be.
+
+736
+01:01:35,380 --> 01:01:40,140
+I mean, it depends on what here is here.
+
+737
+01:01:40,140 --> 01:01:41,580
+It's still going to be runtime evaluation.
+
+738
+01:01:41,580 --> 01:01:45,600
+It's just going to be earlier runtime evaluation.
+
+739
+01:01:45,600 --> 01:01:48,360
+It's not going to, it's not going to, the function is not going to be,
+
+740
+01:01:48,360 --> 01:01:49,980
+it's going to be evaluated before the function call.
+
+741
+01:01:49,980 --> 01:01:54,040
+And the returning value is going to have a type.
+
+742
+01:01:54,040 --> 01:01:57,480
+That's the important part is the returning value is going to have a type.
+
+743
+01:01:57,480 --> 01:01:59,520
+But how is that different than that?
+
+744
+01:01:59,520 --> 01:02:00,660
+We need to look at the code there.
+
+745
+01:02:02,820 --> 01:02:06,580
+yeah we need to look at the code there i do like that they supported this simpler one
+
+746
+01:02:06,580 --> 01:02:12,680
+but because this is a logging engine i'm just going to tell you i'm going to you know you can
+
+747
+01:02:12,680 --> 01:02:20,140
+yell at me for flip-flopping all you want but because this is a logging engine the biggest
+
+748
+01:02:20,140 --> 01:02:26,860
+fear i have with logging i have been around the block long enough to see log libraries slow
+
+749
+01:02:26,860 --> 01:02:35,580
+everything down and my biggest fear with s log is that people are going to put a lot of extra
+
+750
+01:02:35,580 --> 01:02:43,060
+logging code in their source code they probably will and and that is going to at least you know
+
+751
+01:02:43,060 --> 01:02:50,660
+20 i wonder how much i'm 10 to 20 hit performance just to enable logging because all you're going
+
+752
+01:02:50,660 --> 01:02:55,100
+to be doing i mean anybody who's done any operations at all once you turn you know i
+
+753
+01:02:55,100 --> 01:02:59,260
+know nobody even turns linux auditing unix auditing on anymore because it slows the whole system down
+
+754
+01:02:59,260 --> 01:03:04,540
+you just turn sar on which is an an old technology but turn sar on and it slows your old system down
+
+755
+01:03:04,540 --> 01:03:08,380
+you have to decide whether the performance data that you're looking at is being impacted by the
+
+756
+01:03:08,380 --> 01:03:14,860
+performance tool so one of the dangers of s log and this is one of the reasons that i'm i'm
+
+757
+01:03:14,860 --> 01:03:22,860
+evaluating my position on on on functional uh arguments because when you start adding you're
+
+758
+01:03:22,860 --> 01:03:27,060
+you're already going to be adding anywhere from two to 10% impact on your
+
+759
+01:03:27,060 --> 01:03:29,540
+performance. Most of it's going to be IO bound.
+
+760
+01:03:29,540 --> 01:03:32,180
+And there's a million other things that it's not going to be really high CPU.
+
+761
+01:03:32,180 --> 01:03:36,460
+But I mean, the services that we're talking about right here, they're,
+
+762
+01:03:36,460 --> 01:03:39,460
+they're already dealing with, with that in, you know,
+
+763
+01:03:39,460 --> 01:03:40,620
+but with concurrency and stuff.
+
+764
+01:03:40,620 --> 01:03:43,280
+So they're probably not going to be impacted performance wise.
+
+765
+01:03:43,280 --> 01:03:48,480
+But my point is that when you're looking at something that's going to already
+
+766
+01:03:48,480 --> 01:03:51,740
+add a tremendous amount of overhead to your entire code base,
+
+767
+01:03:51,740 --> 01:03:54,300
+because of all the functional if statements,
+
+768
+01:03:54,300 --> 01:03:56,300
+you know, like, hey, what's your logging level?
+
+769
+01:03:56,300 --> 01:03:56,980
+Is it info?
+
+770
+01:03:56,980 --> 01:03:59,080
+If it is info, then log this.
+
+771
+01:03:59,080 --> 01:04:00,720
+If it's not info, then don't log it.
+
+772
+01:04:00,720 --> 01:04:03,000
+I mean, you know, the great thing about it,
+
+773
+01:04:03,000 --> 01:04:05,440
+it's a standard print that you can just comment out
+
+774
+01:04:05,440 --> 01:04:06,180
+if you don't need it,
+
+775
+01:04:06,180 --> 01:04:10,080
+is that it's not, it doesn't delay your code at all.
+
+776
+01:04:10,080 --> 01:04:14,800
+So if using these key value easy to read pairs here
+
+777
+01:04:14,800 --> 01:04:15,840
+is simpler for beginners,
+
+778
+01:04:15,840 --> 01:04:19,440
+I mean, that's fine.
+
+779
+01:04:19,460 --> 01:04:33,780
+But if you're dealing with a super large production code base that has literally thousands of lines of S log in there, then I have to admit, I would be pushing for functional arguments just for the performance gain.
+
+780
+01:04:33,780 --> 01:04:37,020
+Noisy logs, I know.
+
+781
+01:04:37,020 --> 01:04:42,140
+Well, this should address the noisy logs problem because you can turn the logs up or down.
+
+782
+01:04:42,140 --> 01:04:43,340
+Wet slug.
+
+783
+01:04:43,340 --> 01:04:44,100
+Yeah.
+
+784
+01:04:45,040 --> 01:04:50,060
+So I think that that's going to be the thing.
+
+785
+01:04:50,060 --> 01:04:54,580
+Unfortunately, that means, I mean, let's say you have a 10,000 line code base
+
+786
+01:04:54,580 --> 01:05:00,160
+and, you know, you add logging every, you know, 100th line or so.
+
+787
+01:05:00,160 --> 01:05:02,820
+So, you know, you're going to have a lot of lines.
+
+788
+01:05:02,820 --> 01:05:05,760
+You know, you're going to have a lot of log lines.
+
+789
+01:05:05,760 --> 01:05:12,460
+And every one of those log line calls is going to at least do an if statement
+
+790
+01:05:12,460 --> 01:05:14,240
+to see whether you're at the right log level.
+
+791
+01:05:15,020 --> 01:05:20,100
+I wonder if log levels are hard-coded
+
+792
+01:05:20,100 --> 01:05:20,700
+at the beginning.
+
+793
+01:05:20,700 --> 01:05:22,580
+They can't be.
+
+794
+01:05:22,580 --> 01:05:23,560
+There's no way they can't be.
+
+795
+01:05:23,560 --> 01:05:25,460
+No.
+
+796
+01:05:25,460 --> 01:05:26,680
+They've got to make it
+
+797
+01:05:26,680 --> 01:05:28,140
+so it's a runtime dynamic thing.
+
+798
+01:05:28,140 --> 01:05:32,080
+I'm wondering if there's some way
+
+799
+01:05:32,080 --> 01:05:32,860
+they could have combined it
+
+800
+01:05:32,860 --> 01:05:33,900
+with generics in some way
+
+801
+01:05:33,900 --> 01:05:34,740
+so that you could have had
+
+802
+01:05:34,740 --> 01:05:35,820
+the log level hard-coded
+
+803
+01:05:35,820 --> 01:05:37,480
+into your...
+
+804
+01:05:37,480 --> 01:05:39,260
+That wouldn't make any sense, though.
+
+805
+01:05:39,260 --> 01:05:41,300
+That would make sense for developers,
+
+806
+01:05:41,300 --> 01:05:42,440
+but it wouldn't make any sense
+
+807
+01:05:42,440 --> 01:05:43,980
+for end users.
+
+808
+01:05:45,020 --> 01:05:48,460
+And users want to change, they want to take a single binary and they want to change the
+
+809
+01:05:48,460 --> 01:05:52,860
+configuration file and have the logging go up. And that means it's all runtime, which means
+
+810
+01:05:52,860 --> 01:05:56,860
+they're going to take, you're going to take that runtime performance hit just to do all the if
+
+811
+01:05:56,860 --> 01:06:03,360
+statements. And there's going to be a lot, there's going to be a lot effective if statements that
+
+812
+01:06:03,360 --> 01:06:07,960
+are going to be like, what's my log level? Should I be logging or not? That, that cannot be done
+
+813
+01:06:07,960 --> 01:06:12,320
+efficiently. If you're adding that level of logging to your application, you need to be really
+
+814
+01:06:12,320 --> 01:06:18,220
+careful that your application is already bound by IO or some other thing that's keeping your
+
+815
+01:06:18,220 --> 01:06:26,120
+your application slow you know slower than the logging would make it there's absolutely no way
+
+816
+01:06:26,120 --> 01:06:31,700
+you would add this kind of logging to anything that has a performance demand but this is not who
+
+817
+01:06:31,700 --> 01:06:38,380
+this package is for this package is for microservices that are already waiting on IO all day
+
+818
+01:06:38,380 --> 01:06:43,740
+everyday and persistence and even protobuf you know they're waiting around these applications
+
+819
+01:06:43,740 --> 01:06:48,540
+are waiting around for other things so adding a little bit of logging overhead is not going to
+
+820
+01:06:48,540 --> 01:06:53,800
+affect them and by the way if if they were to be affected by that they could just spin off another
+
+821
+01:06:53,800 --> 01:06:59,580
+child and then you know another go routine or another whatever however whatever your whatever
+
+822
+01:06:59,580 --> 01:07:06,460
+your middleware is uh here here's three binaries with three log levels hard set yeah
+
+823
+01:07:08,380 --> 01:07:15,360
+yeah do you like do you like the three binaries i like that idea what slugs i can't believe you
+
+824
+01:07:15,360 --> 01:07:19,920
+actually like that when i when i suggest things like that people think i lost my mind
+
+825
+01:07:19,920 --> 01:07:29,600
+i've never found logging to be a bottleneck because you're dealing with kubernetes that's
+
+826
+01:07:29,600 --> 01:07:37,060
+what i'm trying to tell you i'm neutral is more trolling yeah i look it's this i'm going to
+
+827
+01:07:37,060 --> 01:07:43,860
+openly admit this is from me being an old timer back in the old days that kind of performance it
+
+828
+01:07:43,860 --> 01:07:49,140
+was not acceptable but we're talking about 2023 we're talking about statically linking for the
+
+829
+01:07:49,140 --> 01:07:56,820
+hell of it we're talking about uh dropping uh null terminated strings by the way in 2023 if you're
+
+830
+01:07:56,820 --> 01:08:01,460
+using no terminated strings it's probably because your code base uses that nobody uses that anymore
+
+831
+01:08:02,420 --> 01:08:12,020
+they use they use structs that tell how long the string is so and and that's a huge huge waste uh
+
+832
+01:08:12,020 --> 01:08:16,820
+to somebody you know from old school so so i'm still fighting against some of that you're right
+
+833
+01:08:16,820 --> 01:08:23,700
+there's no way that would ever slow anything down the the value add of of dynamically set uh log
+
+834
+01:08:23,700 --> 01:08:36,740
+leveling uh is is is worth it and and to that end uh no not not in go see yeah i just saw a guy
+
+835
+01:08:36,740 --> 01:08:41,140
+talking about that the other day and i was like oh my god a little level c programmer regular he's
+
+836
+01:08:41,140 --> 01:08:46,580
+like an educator he's like he's worked with a bunch of c code bases yeah nobody nobody uses
+
+837
+01:08:46,580 --> 01:08:51,780
+no terminated strings in modern c anymore i mean they do but not usually it's like that's an that's
+
+838
+01:08:51,780 --> 01:08:56,820
+an old school thing people people make complaints about it that that really kind of took me off guard
+
+839
+01:08:56,820 --> 01:09:01,860
+i was like the whole null term into the string and c is finally dead oh my god the only reason they
+
+840
+01:09:01,860 --> 01:09:09,540
+did it was memory so anyway uh because storing an extra number an entire number just for the length
+
+841
+01:09:09,540 --> 01:09:15,140
+of the string is really considered wasteful in old school terms that's a lot of wasted bits right
+
+842
+01:09:15,700 --> 01:09:23,220
+but not not in modern go i mean a modern c um babe's the same as s log info so based on that
+
+843
+01:09:23,220 --> 01:09:32,820
+i'm going to revise my position on functional over easy to read because if we truly don't
+
+844
+01:09:32,820 --> 01:09:42,900
+care about performance then we care about code simplicity and you know i guess i'm kind of
+
+845
+01:09:42,900 --> 01:09:48,100
+i'm kind of on the fence with this if you want to do this fine um
+
+846
+01:09:48,100 --> 01:09:55,540
+i can't think my whole argument for persistable configuration arguments
+
+847
+01:09:55,540 --> 01:09:59,220
+kind of falls on its face here because there's no way you would ever be
+
+848
+01:09:59,220 --> 01:10:04,660
+reading the information getting written to a log from a single configuration file so
+
+849
+01:10:04,660 --> 01:10:10,740
+persistence is not relevant so in this particular case i'm going to backpedal on this a little bit
+
+850
+01:10:10,740 --> 01:10:12,380
+I'm going to say functional arguments are fine.
+
+851
+01:10:12,380 --> 01:10:14,340
+I still think they're a pain in the ass and they're hard to read.
+
+852
+01:10:14,340 --> 01:10:19,500
+But I could be convinced to use that because they are slightly more performant.
+
+853
+01:10:19,500 --> 01:10:22,100
+They're not that much harder to read.
+
+854
+01:10:22,100 --> 01:10:25,140
+They do allow you to define your own types.
+
+855
+01:10:25,140 --> 01:10:29,860
+They give you type checking at compile time, which this does not.
+
+856
+01:10:29,860 --> 01:10:32,380
+That will only do it at runtime.
+
+857
+01:10:32,380 --> 01:10:34,120
+This will do it at compile time.
+
+858
+01:10:34,120 --> 01:10:38,900
+And stuff.
+
+859
+01:10:40,500 --> 01:10:49,000
+so this lets you be lazy i think this one does let you be lazy but i don't know i think this
+
+860
+01:10:49,000 --> 01:10:58,160
+mean i think i think what you mean is simple and clear uh this is no it depends on your type too
+
+861
+01:10:58,160 --> 01:11:04,080
+anyway there's convenience constructor uh but but but the argument for persistible
+
+862
+01:11:04,080 --> 01:11:10,340
+configuration maps is completely irrelevant in this case because you would never have i would
+
+863
+01:11:10,340 --> 01:11:12,440
+never be persistable of any kind.
+
+864
+01:11:12,440 --> 01:11:13,140
+You'd never have that.
+
+865
+01:11:13,140 --> 01:11:15,840
+Other things may be so.
+
+866
+01:11:15,840 --> 01:11:17,960
+A value part of
+
+867
+01:11:17,960 --> 01:11:22,360
+let's see. A value part
+
+868
+01:11:22,360 --> 01:11:24,340
+of an attribute is a type called value, blah, blah, blah.
+
+869
+01:11:24,340 --> 01:11:26,200
+Most sufficient
+
+870
+01:11:26,200 --> 01:11:27,800
+log output to use log attributes.
+
+871
+01:11:27,800 --> 01:11:30,760
+All right.
+
+872
+01:11:30,760 --> 01:11:34,220
+It's similar to logger, but accepts only attributes.
+
+873
+01:11:34,220 --> 01:11:36,240
+Oh.
+
+874
+01:11:36,240 --> 01:11:38,180
+Oh, so they did do that.
+
+875
+01:11:38,180 --> 01:11:40,200
+Look at that. They did. They got rid
+
+876
+01:11:40,200 --> 01:11:49,880
+they got rid of the type check yeah okay this allows to this allows it to avoid allocation huh
+
+877
+01:11:49,880 --> 01:11:57,960
+this is going to be very interesting because huge code bases are going to have to implement
+
+878
+01:11:57,960 --> 01:12:03,480
+one or the other they're not going to be able to do both i don't think they can combine loggers in
+
+879
+01:12:03,480 --> 01:12:10,840
+the same application this is this is going to be interesting because this means that projects are
+
+880
+01:12:10,840 --> 01:12:18,440
+going to have to pick which logger to use up front the whole benefit the whole value add of s log is
+
+881
+01:12:18,440 --> 01:12:23,800
+that there's one logger to rule them all and now they're telling us that there's actually two loggers
+
+882
+01:12:23,800 --> 01:12:28,200
+in the one logger to rule them all and that projects are going to implement one or the other
+
+883
+01:12:28,200 --> 01:12:36,440
+and they're going to pick sides yeah
+
+884
+01:12:36,440 --> 01:12:47,720
+i mean is it is it true am i wrong saying that a project is likely going to want to pick one logger
+
+885
+01:12:47,720 --> 01:12:53,880
+for the whole project and that project is probably going to have
+
+886
+01:12:53,880 --> 01:12:58,680
+dependencies on other projects that use a different logger
+
+887
+01:12:58,680 --> 01:13:03,880
+same interface oh god i hope so
+
+888
+01:13:03,880 --> 01:13:10,920
+that's a good question
+
+889
+01:13:10,920 --> 01:13:17,640
+what what is the interface that's a good question
+
+890
+01:13:17,640 --> 01:13:22,600
+oh my god log attributes does take a context
+
+891
+01:13:22,600 --> 01:13:24,600
+They decided that's going to win.
+
+892
+01:13:24,600 --> 01:13:25,460
+I hate to say it.
+
+893
+01:13:25,460 --> 01:13:27,900
+Wait, log takes context, too?
+
+894
+01:13:27,900 --> 01:13:40,240
+Args any.
+
+895
+01:13:40,240 --> 01:13:40,880
+Yeah, okay.
+
+896
+01:13:40,880 --> 01:13:41,720
+They have the same interface.
+
+897
+01:13:41,720 --> 01:13:41,960
+Yeah.
+
+898
+01:13:41,960 --> 01:13:44,320
+They do.
+
+899
+01:13:44,320 --> 01:13:51,980
+Log attributes.
+
+900
+01:13:52,600 --> 01:14:04,140
+Yeah, yeah, okay, I see.
+
+901
+01:14:04,140 --> 01:14:05,920
+That's the implementation of the interface.
+
+902
+01:14:05,920 --> 01:14:10,340
+But it really isn't
+
+903
+01:14:10,340 --> 01:14:11,760
+because it's got a different function name.
+
+904
+01:14:11,760 --> 01:14:14,140
+It has the same signature,
+
+905
+01:14:14,140 --> 01:14:15,900
+but it's a different function name.
+
+906
+01:14:15,900 --> 01:14:21,020
+I'm confused.
+
+907
+01:14:22,600 --> 01:14:27,840
+I don't feel...
+
+908
+01:14:27,840 --> 01:14:28,740
+We can't...
+
+909
+01:14:28,740 --> 01:14:28,900
+No.
+
+910
+01:14:28,900 --> 01:14:37,660
+The delegation to the logger is...
+
+911
+01:14:37,660 --> 01:14:48,960
+I wonder if it's a function type.
+
+912
+01:14:48,960 --> 01:14:51,500
+I wonder if they have a function type in there, you know?
+
+913
+01:14:52,600 --> 01:15:00,840
+there are convenient
+
+914
+01:15:00,840 --> 01:15:01,540
+constructors for actually
+
+915
+01:15:01,540 --> 01:15:02,540
+blah blah blah
+
+916
+01:15:02,540 --> 01:15:13,000
+function any
+
+917
+01:15:13,000 --> 01:15:18,720
+oh wow they got a lot of them
+
+918
+01:15:18,720 --> 01:15:19,880
+they got floats and everything
+
+919
+01:15:19,880 --> 01:15:27,900
+okay yeah it has the same function signature but it's not the same interface so what i'm thinking
+
+920
+01:15:27,900 --> 01:15:38,500
+is internally i'm guessing but i i don't know i'm just looking here i'm thinking that i hate i hate
+
+921
+01:15:38,500 --> 01:15:44,960
+functional arguments i just do i i still hate them it doesn't matter they are more efficient though
+
+922
+01:15:44,960 --> 01:15:45,400
+okay
+
+923
+01:15:45,400 --> 01:15:54,040
+it's like default.fo
+
+924
+01:15:54,040 --> 01:16:01,840
+wrapping output methods
+
+925
+01:16:01,840 --> 01:16:02,560
+what the hell
+
+926
+01:16:02,560 --> 01:16:05,960
+the logger function
+
+927
+01:16:05,960 --> 01:16:06,820
+uses reflection
+
+928
+01:16:06,820 --> 01:16:08,980
+to find the file name
+
+929
+01:16:08,980 --> 01:16:09,420
+the line number
+
+930
+01:16:09,420 --> 01:16:09,920
+of the logger
+
+931
+01:16:09,920 --> 01:16:10,500
+with the application
+
+932
+01:16:10,500 --> 01:16:11,900
+are you fucking kidding me
+
+933
+01:16:11,900 --> 01:16:14,520
+they're adding reflection
+
+934
+01:16:14,520 --> 01:16:23,160
+to oh damn that's that's that's how kubernetes gets the you know in the kubernetes log output
+
+935
+01:16:23,160 --> 01:16:27,420
+you get the something.go line and you can go look at the source code i always tell people
+
+936
+01:16:27,420 --> 01:16:32,720
+if you want to get into kubernetes develop uh kubernetes operations and and cloud native you
+
+937
+01:16:32,720 --> 01:16:37,360
+need to learn go just so you can read the source code of the errors and you can go right to the
+
+938
+01:16:37,360 --> 01:16:41,800
+source code of the application and see what that error that was reported because it will tell you
+
+939
+01:16:41,800 --> 01:16:43,700
+what file and on what line number
+
+940
+01:16:43,700 --> 01:16:45,500
+and as long as you have that right version
+
+941
+01:16:45,500 --> 01:16:47,780
+you can go actually read exactly what's going on in the code
+
+942
+01:16:47,780 --> 01:16:49,060
+if you want to know what your application is doing
+
+943
+01:16:49,060 --> 01:16:49,940
+because it's not documented
+
+944
+01:16:49,940 --> 01:16:53,280
+and there's a lot of stuff in cloud native
+
+945
+01:16:53,280 --> 01:16:54,360
+that is not documented
+
+946
+01:16:54,360 --> 01:16:57,540
+so learn go
+
+947
+01:16:57,540 --> 01:16:59,460
+the logger function is using reflection
+
+948
+01:16:59,460 --> 01:17:01,520
+the fact that the logger is using reflection
+
+949
+01:17:01,520 --> 01:17:05,720
+I mean
+
+950
+01:17:05,720 --> 01:17:07,620
+this is when the old guy in me is like
+
+951
+01:17:07,620 --> 01:17:08,040
+why
+
+952
+01:17:08,040 --> 01:17:11,460
+does the value of having the exact line
+
+953
+01:17:11,460 --> 01:17:13,540
+the problem occurred on in the log
+
+954
+01:17:13,540 --> 01:17:14,900
+outweigh
+
+955
+01:17:14,900 --> 01:17:17,500
+this can't produce
+
+956
+01:17:17,500 --> 01:17:19,560
+incorrect source information for functions that wrap
+
+957
+01:17:19,560 --> 01:17:20,700
+slog. No kidding.
+
+958
+01:17:20,700 --> 01:17:23,500
+For instance, if you define this function in
+
+959
+01:17:23,500 --> 01:17:24,320
+my log, yeah.
+
+960
+01:17:24,320 --> 01:17:26,420
+Yep.
+
+961
+01:17:26,420 --> 01:17:29,700
+Yep, yep, yep. Why would you do that? That's totally stupid.
+
+962
+01:17:29,700 --> 01:17:31,540
+Then slog will report the source
+
+963
+01:17:31,540 --> 01:17:32,400
+code in my log, not mingo.
+
+964
+01:17:32,400 --> 01:17:36,440
+A correct
+
+965
+01:17:36,440 --> 01:17:37,680
+implication will be to obtain
+
+966
+01:17:37,680 --> 01:17:40,420
+the source code and pass it a new record.
+
+967
+01:17:40,520 --> 01:17:41,760
+The info function for the package level
+
+968
+01:17:41,760 --> 01:17:43,120
+is called wrapping, demonstrates how it is.
+
+969
+01:17:43,120 --> 01:17:45,480
+Trash will be high.
+
+970
+01:17:45,480 --> 01:17:50,680
+I think that's only if you add source.
+
+971
+01:17:50,680 --> 01:17:54,060
+Oh, it's a handler option.
+
+972
+01:17:54,060 --> 01:17:54,820
+You can leave it off.
+
+973
+01:17:54,820 --> 01:17:56,160
+Oh, thank God, LBG.
+
+974
+01:17:56,160 --> 01:18:01,940
+They're going to immediately do the wrap thing.
+
+975
+01:18:01,940 --> 01:18:06,380
+Wet slugs.
+
+976
+01:18:06,380 --> 01:18:09,920
+Sometimes the handler will need to modify
+
+977
+01:18:09,920 --> 01:18:11,560
+a record before passing it to another handler.
+
+978
+01:18:11,560 --> 01:18:13,960
+A record contains a mixture of some
+
+979
+01:18:13,960 --> 01:18:14,560
+public fields.
+
+980
+01:18:14,560 --> 01:18:17,640
+Okay, so two things came out of that.
+
+981
+01:18:17,640 --> 01:18:20,160
+One, you don't have to have...
+
+982
+01:18:20,160 --> 01:18:21,380
+You have to do add source.
+
+983
+01:18:21,380 --> 01:18:23,860
+Thank you for that. Constant source of
+
+984
+01:18:23,860 --> 01:18:24,920
+good data on my stream.
+
+985
+01:18:24,920 --> 01:18:27,760
+This means that modifying a simple
+
+986
+01:18:27,760 --> 01:18:30,060
+copy of a record
+
+987
+01:18:30,060 --> 01:18:32,320
+to add attributes
+
+988
+01:18:32,320 --> 01:18:33,920
+may have unexpected effects on the original.
+
+989
+01:18:33,920 --> 01:18:35,920
+Before modifying
+
+990
+01:18:35,920 --> 01:18:37,260
+a record used clone.
+
+991
+01:18:39,520 --> 01:18:41,240
+Clone's a 1.21 thing.
+
+992
+01:18:41,240 --> 01:18:42,200
+Yeah.
+
+993
+01:18:42,200 --> 01:18:44,100
+Map.clone.
+
+994
+01:18:44,100 --> 01:18:45,640
+Do they have...
+
+995
+01:18:45,640 --> 01:18:48,240
+Yeah.
+
+996
+01:18:48,240 --> 01:18:49,720
+See here?
+
+997
+01:18:49,720 --> 01:18:50,320
+This here?
+
+998
+01:18:50,320 --> 01:18:53,160
+They're using the new
+
+999
+01:18:53,160 --> 01:18:55,860
+supported
+
+1000
+01:18:55,860 --> 01:18:58,380
+documentation
+
+1001
+01:18:58,380 --> 01:18:59,820
+for GoLink,
+
+1002
+01:18:59,820 --> 01:19:01,220
+and the Go documentation site
+
+1003
+01:19:01,220 --> 01:19:02,000
+doesn't support it yet.
+
+1004
+01:19:02,000 --> 01:19:04,220
+This is a link.
+
+1005
+01:19:04,220 --> 01:19:05,620
+This is a link to the clone.
+
+1006
+01:19:05,620 --> 01:19:07,580
+Mm-hmm.
+
+1007
+01:19:09,520 --> 01:19:11,640
+and it's not seeing it
+
+1008
+01:19:11,640 --> 01:19:12,780
+because they don't support the most reads.
+
+1009
+01:19:12,780 --> 01:19:13,660
+It looks like they don't support.
+
+1010
+01:19:13,660 --> 01:19:17,580
+Case components.
+
+1011
+01:19:17,580 --> 01:19:19,200
+Oh, hell yeah.
+
+1012
+01:19:19,200 --> 01:19:20,920
+Having the exact line in the logs,
+
+1013
+01:19:20,920 --> 01:19:22,700
+that's what I was making the case for that, right?
+
+1014
+01:19:22,700 --> 01:19:25,400
+I do think that it's useful.
+
+1015
+01:19:25,400 --> 01:19:29,220
+The question is whether the reflection cost
+
+1016
+01:19:29,220 --> 01:19:30,860
+to performance is worth it.
+
+1017
+01:19:30,860 --> 01:19:33,140
+And again, when we're talking about cloud native
+
+1018
+01:19:33,140 --> 01:19:34,200
+and everything's IO bound
+
+1019
+01:19:34,200 --> 01:19:35,560
+and a microservices architecture
+
+1020
+01:19:35,560 --> 01:19:36,740
+and you got lots of pods,
+
+1021
+01:19:37,560 --> 01:19:39,740
+I think that it's worth it.
+
+1022
+01:19:39,740 --> 01:19:43,080
+I think everyone cites the number one negative
+
+1023
+01:19:43,080 --> 01:19:45,360
+of cloud native is not knowing what's going on.
+
+1024
+01:19:45,360 --> 01:19:47,940
+And I think knowing the exact line number
+
+1025
+01:19:47,940 --> 01:19:49,360
+in the source code where it's going on
+
+1026
+01:19:49,360 --> 01:19:50,800
+is worth whatever milliseconds
+
+1027
+01:19:50,800 --> 01:19:52,740
+of reflection abstraction would be there,
+
+1028
+01:19:52,740 --> 01:19:54,100
+which is a lot, right?
+
+1029
+01:19:54,100 --> 01:19:56,880
+I mean, if you, depending on what log level you're at.
+
+1030
+01:19:56,880 --> 01:20:00,180
+Now, the flip side of this,
+
+1031
+01:20:00,180 --> 01:20:02,740
+with having the different,
+
+1032
+01:20:02,740 --> 01:20:04,620
+now that we have log levels, right?
+
+1033
+01:20:07,140 --> 01:20:13,640
+we have a couple of scenarios that we can now support we couldn't before.
+
+1034
+01:20:13,640 --> 01:20:19,760
+For example, let's say that your application is misbehaving
+
+1035
+01:20:19,760 --> 01:20:23,960
+and you have to go to the logs, but you're not getting the logs you want.
+
+1036
+01:20:23,960 --> 01:20:32,900
+So you could, you know, go in and do kubectl edit or whatever
+
+1037
+01:20:32,900 --> 01:20:35,280
+on a config map for that application.
+
+1038
+01:20:35,560 --> 01:20:37,660
+You could change the robocity of the log level.
+
+1039
+01:20:37,660 --> 01:20:40,240
+You could turn up log leveling
+
+1040
+01:20:40,240 --> 01:20:43,760
+and make sure that propagates to your deployment.
+
+1041
+01:20:43,760 --> 01:20:48,500
+And then you could then see a higher amount of logs temporarily
+
+1042
+01:20:48,500 --> 01:20:50,800
+because the application, even though it would restart the pods,
+
+1043
+01:20:50,800 --> 01:20:52,880
+actually, no, it wouldn't have to restart the pods there.
+
+1044
+01:20:52,880 --> 01:20:54,500
+It could just check your phone home for a config map,
+
+1045
+01:20:54,500 --> 01:20:55,560
+whenever, however it does that.
+
+1046
+01:20:55,560 --> 01:20:58,480
+And then it could actually increase the amount of logging.
+
+1047
+01:20:58,480 --> 01:21:01,960
+And you could, and then all of that reflection hit
+
+1048
+01:21:01,960 --> 01:21:05,120
+to get the line of code that that comes on
+
+1049
+01:21:05,120 --> 01:21:11,060
+hypothetically i don't know but hypothetically that would only be that that runtime cost would
+
+1050
+01:21:11,060 --> 01:21:15,260
+only be incurred when you turn the log leveling up if you turn the log level if you left the log
+
+1051
+01:21:15,260 --> 01:21:23,060
+leveling really low then all that reflection overhead would not hit i'm guessing i'm guessing
+
+1052
+01:21:23,060 --> 01:21:27,580
+a lot of that a lot of that reflection overhead would not hit you i don't know this is where i
+
+1053
+01:21:27,580 --> 01:21:32,000
+want to look at the source code because if the source code does not call a reflection api to
+
+1054
+01:21:32,000 --> 01:21:38,400
+find out i mean i think a reflection api has to be done like someplace after variable
+
+1055
+01:21:38,400 --> 01:21:45,120
+initialization at runtime right we might not be able to escape the reflection stuff the reflection
+
+1056
+01:21:45,120 --> 01:21:52,080
+stuff is probably happening it's probably happening at startup time and not runtime i don't know
+
+1057
+01:21:52,080 --> 01:21:57,280
+either way if the reflection stuff is happening at startup time that means you get the cost once
+
+1058
+01:21:57,280 --> 01:22:03,760
+when the app starts so that knows what line level that particular log line is on or um which is fine
+
+1059
+01:22:03,760 --> 01:22:07,920
+right because that's that's like a one-time hit that's nothing or but if it but if it has to do
+
+1060
+01:22:07,920 --> 01:22:15,440
+reflection for every log query which come to think it would probably be stupid um because you don't
+
+1061
+01:22:15,440 --> 01:22:22,000
+need to re-reflect every time dynamic log of in your node.js microservice if you set it run time
+
+1062
+01:22:22,000 --> 01:22:28,720
+Yeah, now that I talk through it,
+
+1063
+01:22:28,720 --> 01:22:32,200
+it would be really stupid to have runtime reflection.
+
+1064
+01:22:32,200 --> 01:22:36,320
+I mean log time.
+
+1065
+01:22:36,320 --> 01:22:37,280
+Let's call it log time.
+
+1066
+01:22:37,280 --> 01:22:38,820
+Log time reflection.
+
+1067
+01:22:38,820 --> 01:22:39,680
+Log time reflection.
+
+1068
+01:22:39,680 --> 01:22:41,700
+So the call to the function to do the logging
+
+1069
+01:22:41,700 --> 01:22:42,300
+does a reflection.
+
+1070
+01:22:42,300 --> 01:22:43,200
+That's totally stupid.
+
+1071
+01:22:43,200 --> 01:22:44,000
+Nobody would do that.
+
+1072
+01:22:44,000 --> 01:22:46,440
+So I didn't think through.
+
+1073
+01:22:46,440 --> 01:22:47,880
+I didn't think it through.
+
+1074
+01:22:47,880 --> 01:22:49,840
+When they say reflection,
+
+1075
+01:22:49,840 --> 01:22:54,440
+they're probably there's like a one-time hit for startup to do the reflection to see where
+
+1076
+01:22:54,440 --> 01:23:00,900
+everything is they probably are populating some sort of table that shows where all that data is
+
+1077
+01:23:00,900 --> 01:23:09,740
+compile time or startup in it reflection is not a compile time thing i i'm pretty sure i could be
+
+1078
+01:23:09,740 --> 01:23:17,500
+wrong i don't know i i from the json stuff from the json stuff i've been i know that that hit does
+
+1079
+01:23:17,500 --> 01:23:23,520
+come uh at runtime but it's only it's only one time at runtime i i don't understand reflection
+
+1080
+01:23:23,520 --> 01:23:29,020
+enough to know if you don't know what reflection is reflection is inspecting the your code base
+
+1081
+01:23:29,020 --> 01:23:36,080
+in order so that your application has its own symbols of where the things are um and because
+
+1082
+01:23:36,080 --> 01:23:40,860
+that code is not going to change at runtime i would yeah now that i think through it reflection
+
+1083
+01:23:40,860 --> 01:23:45,240
+has got to be a one-time hit it started the application and that's nothing that's that's
+
+1084
+01:23:45,240 --> 01:23:50,520
+like so minimal you would definitely want that in fact now that i've thought through it i the first
+
+1085
+01:23:50,520 --> 01:23:56,820
+thing i would do in my s log is activate is activate add source to all my logger because i
+
+1086
+01:23:56,820 --> 01:24:02,440
+would i would want the line number hell yeah i would want the line number it would if it's a
+
+1087
+01:24:02,440 --> 01:24:06,400
+one-time hit for reflection to start up with the application then hell that's totally worth it to
+
+1088
+01:24:06,400 --> 01:24:11,680
+me totally worth it at this point i was kind of skeptical about that before but talking through
+
+1089
+01:24:11,680 --> 01:24:20,540
+i'm pretty sure i would want that no matter what um yeah so i mean that really depends on
+
+1090
+01:24:20,540 --> 01:24:26,000
+me getting a better handle on how reflection works but just just by understanding how the
+
+1091
+01:24:26,000 --> 01:24:33,460
+application works in general it would make no sense for reflection to hit uh anytime outside of
+
+1092
+01:24:33,460 --> 01:24:38,200
+you know when you run a program with reflection when you're including the reflection library
+
+1093
+01:24:38,200 --> 01:24:40,480
+the reflection library it's got to
+
+1094
+01:24:40,480 --> 01:24:42,460
+cache all of the
+
+1095
+01:24:42,460 --> 01:24:44,400
+symbols and stuff from the
+
+1096
+01:24:44,400 --> 01:24:46,520
+currently running application at the beginning of the run
+
+1097
+01:24:46,520 --> 01:24:48,460
+because that stuff is not going to
+
+1098
+01:24:48,460 --> 01:24:48,920
+change
+
+1099
+01:24:48,920 --> 01:24:52,460
+I mean there's anonymous
+
+1100
+01:24:52,460 --> 01:24:53,880
+functions and stuff like that but
+
+1101
+01:24:53,880 --> 01:24:56,660
+dynamically allocated functions
+
+1102
+01:24:56,660 --> 01:24:56,900
+but
+
+1103
+01:24:56,900 --> 01:25:00,500
+I mean I've used
+
+1104
+01:25:00,500 --> 01:25:02,480
+the reflection API before
+
+1105
+01:25:02,480 --> 01:25:04,400
+actually used it in Bonsai
+
+1106
+01:25:04,400 --> 01:25:05,680
+for the documentation output
+
+1107
+01:25:05,680 --> 01:25:11,000
+when you have an error and you want to say that is not the right type
+
+1108
+01:25:11,000 --> 01:25:12,940
+and you can use reflect for that.
+
+1109
+01:25:12,940 --> 01:25:16,860
+And that's runtime, though.
+
+1110
+01:25:16,860 --> 01:25:20,900
+That's runtime because that's a signature parameter coming in.
+
+1111
+01:25:20,900 --> 01:25:23,540
+It's an any and then it uses reflection on it to see which one it is.
+
+1112
+01:25:23,540 --> 01:25:24,920
+So that's a runtime thing.
+
+1113
+01:25:24,920 --> 01:25:29,180
+I mean, that's like a function call time thing, whatever you want to call that.
+
+1114
+01:25:29,180 --> 01:25:32,840
+So, huh.
+
+1115
+01:25:33,480 --> 01:25:38,040
+Anyway, either way, it's more useful than it is slow.
+
+1116
+01:25:38,040 --> 01:25:41,420
+Couldn't they compile on further reflection?
+
+1117
+01:25:41,420 --> 01:25:41,800
+Yeah.
+
+1118
+01:25:41,800 --> 01:25:43,340
+Well, that's the thing.
+
+1119
+01:25:43,340 --> 01:25:46,680
+Okay, so what I know of reflection when I was using it,
+
+1120
+01:25:46,680 --> 01:25:55,860
+I was using reflection as a way to persist my pagan rat pack rat parser.
+
+1121
+01:25:55,860 --> 01:26:00,220
+It's go as a pack rat parser syntax.
+
+1122
+01:26:01,540 --> 01:26:15,040
+And it obviously would take an any in, and I would do type switching reflection in order to sort of a regex kind of way to identify what rules were going to be applied.
+
+1123
+01:26:15,040 --> 01:26:28,380
+And only for the generation of the code originally, but then anyway, so that was when I ran into reflect would print out the anonymous function signature.
+
+1124
+01:26:29,080 --> 01:26:34,820
+and i was using it because i wanted to get the type the name of the type i was using the name
+
+1125
+01:26:34,820 --> 01:26:40,220
+of this type and in the case of a function the name of the function type i was using that as
+
+1126
+01:26:40,220 --> 01:26:47,400
+an identifier i was using that as a token in my in my my pack right parser which is another topic
+
+1127
+01:26:47,400 --> 01:26:56,280
+altogether um and that reflection was runtime like not at the beginning of startup time it was
+
+1128
+01:26:56,280 --> 01:27:04,080
+like runtime and then it would uh but I remember uh types that were functions I had to do some
+
+1129
+01:27:04,080 --> 01:27:08,640
+magic to get the name of the function and if it was an anonymous function that reflect would give
+
+1130
+01:27:08,640 --> 01:27:11,120
+funk, you know, paren, paren instead for the name.
+
+1131
+01:27:11,120 --> 01:27:15,100
+So, yeah.
+
+1132
+01:27:15,100 --> 01:27:16,400
+Anyway.
+
+1133
+01:27:16,400 --> 01:27:22,720
+Info.
+
+1134
+01:27:22,720 --> 01:27:26,140
+Damn, that's like a call.
+
+1135
+01:27:26,140 --> 01:27:27,020
+That's a struck, what?
+
+1136
+01:27:27,020 --> 01:27:31,620
+Wait, what?
+
+1137
+01:27:31,620 --> 01:27:33,040
+Okay, we're reading on.
+
+1138
+01:27:33,040 --> 01:27:34,920
+The arguments to the call are always evaluated.
+
+1139
+01:27:38,640 --> 01:27:43,360
+the arguments to log a call are always evaluated
+
+1140
+01:27:43,360 --> 01:27:44,800
+even if the log event is discarded
+
+1141
+01:27:44,800 --> 01:27:47,200
+defer computation
+
+1142
+01:27:47,200 --> 01:27:48,920
+if possible defer computation
+
+1143
+01:27:48,920 --> 01:27:51,100
+so that it happens only if the value is actually
+
+1144
+01:27:51,100 --> 01:27:51,620
+logged
+
+1145
+01:27:51,620 --> 01:27:55,000
+oh shit this is cool
+
+1146
+01:27:55,000 --> 01:28:00,360
+wow
+
+1147
+01:28:00,360 --> 01:28:04,920
+that would compute a string
+
+1148
+01:28:04,920 --> 01:28:05,920
+unnecessarily yes
+
+1149
+01:28:05,920 --> 01:28:09,060
+the URL string method can be called
+
+1150
+01:28:09,060 --> 01:28:10,820
+if it gets discarded
+
+1151
+01:28:10,820 --> 01:28:11,720
+oh right
+
+1152
+01:28:11,720 --> 01:28:16,160
+so it's calling string on the thing
+
+1153
+01:28:16,160 --> 01:28:16,880
+and it's interesting
+
+1154
+01:28:16,880 --> 01:28:19,300
+and it's usually in the marshalling
+
+1155
+01:28:19,300 --> 01:28:20,920
+string is from the
+
+1156
+01:28:20,920 --> 01:28:23,660
+string is from the text fmt
+
+1157
+01:28:23,660 --> 01:28:26,180
+fmt.marshaler
+
+1158
+01:28:26,180 --> 01:28:27,900
+interface in case you don't know
+
+1159
+01:28:27,900 --> 01:28:29,880
+it's one of the coolest things about Go actually
+
+1160
+01:28:29,880 --> 01:28:31,860
+I will frequently
+
+1161
+01:28:31,860 --> 01:28:36,620
+this is going to actually change the way
+
+1162
+01:28:36,620 --> 01:28:37,700
+I do things a lot of times
+
+1163
+01:28:37,700 --> 01:28:40,660
+by default a lot of times I will
+
+1164
+01:28:40,660 --> 01:28:41,780
+implement the text
+
+1165
+01:28:41,780 --> 01:28:43,060
+FMT
+
+1166
+01:28:43,060 --> 01:28:45,820
+marshaller
+
+1167
+01:28:45,820 --> 01:28:47,340
+as JSON
+
+1168
+01:28:47,340 --> 01:28:50,180
+because I don't like
+
+1169
+01:28:50,180 --> 01:28:52,500
+Go's syntax for
+
+1170
+01:28:52,500 --> 01:28:54,380
+objects when I'm printing them out to debug or whatever
+
+1171
+01:28:54,380 --> 01:28:55,980
+and
+
+1172
+01:28:55,980 --> 01:29:00,280
+that could potentially
+
+1173
+01:29:00,280 --> 01:29:01,620
+become a problem here
+
+1174
+01:29:01,620 --> 01:29:04,800
+because it would be JSON within a JSON.
+
+1175
+01:29:04,800 --> 01:29:07,020
+I wonder what it would do on that.
+
+1176
+01:29:07,020 --> 01:29:09,440
+That's worth looking into.
+
+1177
+01:29:09,440 --> 01:29:10,280
+I'm glad I read that.
+
+1178
+01:29:10,280 --> 01:29:12,140
+The URL string method will be called
+
+1179
+01:29:12,140 --> 01:29:13,400
+even if the logger discards the log event
+
+1180
+01:29:13,400 --> 01:29:14,500
+instead pass the URL directly.
+
+1181
+01:29:14,500 --> 01:29:16,620
+So if you just pass the object,
+
+1182
+01:29:16,620 --> 01:29:18,840
+it'll infer and it'll call string on it
+
+1183
+01:29:18,840 --> 01:29:21,620
+if this log level actually gets called.
+
+1184
+01:29:21,620 --> 01:29:24,040
+That would imply to me that reflect is called
+
+1185
+01:29:24,040 --> 01:29:25,640
+at runtime and not startup time.
+
+1186
+01:29:31,620 --> 01:29:33,620
+And for the line number, some reflection is runtime.
+
+1187
+01:29:33,620 --> 01:29:34,060
+Yeah.
+
+1188
+01:29:34,060 --> 01:29:39,260
+The built-in text handle will call its string method,
+
+1189
+01:29:39,260 --> 01:29:41,000
+but only if the login event is enabled.
+
+1190
+01:29:41,000 --> 01:29:47,480
+This means that you have to implement a string method
+
+1191
+01:29:47,480 --> 01:29:49,140
+for your stuff.
+
+1192
+01:29:49,140 --> 01:29:50,840
+Almost everything does.
+
+1193
+01:29:50,840 --> 01:29:53,860
+Avoiding the call to string also preserves
+
+1194
+01:29:53,860 --> 01:29:55,380
+the structure of the underlying value.
+
+1195
+01:29:55,380 --> 01:29:55,760
+True.
+
+1196
+01:29:55,760 --> 01:29:58,280
+For example, JSON handler emits components
+
+1197
+01:29:58,280 --> 01:30:01,080
+of the parsed URL as a JSON object.
+
+1198
+01:30:01,620 --> 01:30:05,100
+If you want to avoid eagerly paying the cost of the string call
+
+1199
+01:30:05,100 --> 01:30:08,100
+without causing the handler to potentially inspect the structure of the value,
+
+1200
+01:30:08,100 --> 01:30:11,240
+wrap the value in an FNP stringer implementation that hides its Marshall method.
+
+1201
+01:30:11,240 --> 01:30:11,920
+What?
+
+1202
+01:30:11,920 --> 01:30:16,360
+That's exactly what I was talking about.
+
+1203
+01:30:16,360 --> 01:30:19,640
+If you want to avoid eagerly paying the cost of the string call
+
+1204
+01:30:19,640 --> 01:30:23,720
+without causing the handler to potentially inspect the structure of the value,
+
+1205
+01:30:23,720 --> 01:30:30,560
+wrap the value in an FNP stringer implementation that hides its Marshall methods.
+
+1206
+01:30:31,620 --> 01:30:39,640
+and i don't want to get into the order that json marshalling happens
+
+1207
+01:30:39,640 --> 01:30:44,720
+uh there's like three or four different interface implementations it looks for in order
+
+1208
+01:30:44,720 --> 01:30:55,580
+um there's text marshler there's there's the string uh function and uh there's another one
+
+1209
+01:30:55,580 --> 01:31:02,700
+then there's a binary one too you get us use a log value or interface to avoid
+
+1210
+01:31:02,700 --> 01:31:10,220
+necessary work and displaying log calls say you need to log some expense this is
+
+1211
+01:31:10,220 --> 01:31:21,460
+really smart compute expensive value arg yeah it's gonna call the function we
+
+1212
+01:31:21,460 --> 01:31:25,220
+don't want that even this is not as disabled we want to offload we want to
+
+1213
+01:31:25,220 --> 01:31:29,200
+lazy offload it. Compute expensive value to be called to avoid it. Define a value
+
+1214
+01:31:29,200 --> 01:31:33,180
+implementing a log valuer. Oh, they just have something that defines
+
+1215
+01:31:33,180 --> 01:31:37,340
+the interface. Huh. S log any value
+
+1216
+01:31:37,340 --> 01:31:40,460
+e.arg
+
+1217
+01:31:40,460 --> 01:31:45,140
+So this computation only
+
+1218
+01:31:45,140 --> 01:31:48,800
+happens when log valuer hits. Notice they didn't use a
+
+1219
+01:31:48,800 --> 01:31:53,080
+pointer here because you don't need to. People don't necessarily use
+
+1220
+01:31:53,080 --> 01:31:59,060
+pointers all the time uh type expensive struct it's also if you don't have a pointer here it
+
+1221
+01:31:59,060 --> 01:32:05,920
+makes it easier to use interface and that's not because it's lowercase but still type expensive
+
+1222
+01:32:05,920 --> 01:32:12,460
+struct in arg so basically same way you would make errors except for instead of an error
+
+1223
+01:32:12,460 --> 01:32:18,900
+method you would do a log value method damn that's cool uh then use the value of the type
+
+1224
+01:32:18,900 --> 01:32:26,980
+the logs so debug expensive arc yeah i love it this is this is my pegx this is my rat this is
+
+1225
+01:32:26,980 --> 01:32:32,980
+they're using this i'm i'm very happy they use the same design consideration
+
+1226
+01:32:32,980 --> 01:32:42,260
+that i did for my pack rat parser they offloaded they offloaded unnecessary expensive computation
+
+1227
+01:32:43,620 --> 01:32:48,980
+to after evaluation by putting that computation behind a struct
+
+1228
+01:32:48,980 --> 01:33:00,420
+that's exactly how i do my packrat parser in pegan i love it okay cool um
+
+1229
+01:33:00,420 --> 01:33:05,860
+because then then you can have all your syntax and evaluation of the types up front
+
+1230
+01:33:05,860 --> 01:33:12,260
+which is expensive but not nearly as expensive as it would be if everything was getting evaluated at
+
+1231
+01:33:12,260 --> 01:33:17,220
+the same time now computing it's not exactly the same thing it's similar it's not exactly the same
+
+1232
+01:33:17,220 --> 01:33:22,420
+now compute expense you know what else i noticed they're using they're using uh compound notation
+
+1233
+01:33:22,420 --> 01:33:28,820
+vimgo used to flag you as as being a bad person for using for using compound notation
+
+1234
+01:33:28,820 --> 01:33:35,380
+how many how many of you have had your editor yell at you because you didn't use key value
+
+1235
+01:33:35,380 --> 01:33:42,260
+pair here and then you got a big ugly warning that says compound uh notation for instantiating
+
+1236
+01:33:42,260 --> 01:33:46,880
+structs is a bad thing because you don't know what the order is and they might change the order and
+
+1237
+01:33:46,880 --> 01:33:55,320
+it's an error waiting to happen no no no whoever wrote that warning no because sometimes i just
+
+1238
+01:33:55,320 --> 01:34:01,080
+want one arg like this and i get this nice happy notation here did an error check it out of here
+
+1239
+01:34:01,080 --> 01:34:07,880
+yeah some of you have had that happen yeah well i'm here to tell you that the official s log
+
+1240
+01:34:07,880 --> 01:34:12,760
+uses that very thing and that error would be thrown if you actually followed what they told
+
+1241
+01:34:12,760 --> 01:34:20,520
+you to do here so my i you know i'm going to end my argument here my argument is that
+
+1242
+01:34:20,520 --> 01:34:26,600
+that is totally acceptable and in some cases preferable as is here because it makes a simpler
+
+1243
+01:34:26,600 --> 01:34:30,820
+notation. And I think you should be able to
+
+1244
+01:34:30,820 --> 01:34:32,660
+freely do that as much as you want. I do it all the time.
+
+1245
+01:34:32,660 --> 01:34:38,720
+Anyway, now, a compute expressive value will only be called when the
+
+1246
+01:34:38,720 --> 01:34:42,580
+line is enabled. The built-in handlers acquire a lock before
+
+1247
+01:34:42,580 --> 01:34:46,540
+calling I audit writer, right? Oh, that's nice.
+
+1248
+01:34:46,540 --> 01:34:49,180
+Wow.
+
+1249
+01:34:49,180 --> 01:34:53,940
+They're doing, what kind of lock are they doing? Oh, damn.
+
+1250
+01:34:54,540 --> 01:34:56,980
+User-defined handlers are responsible for their own locking.
+
+1251
+01:34:56,980 --> 01:34:57,560
+Of course.
+
+1252
+01:34:57,560 --> 01:35:01,380
+Huh.
+
+1253
+01:35:01,380 --> 01:35:07,780
+That wraps this like blogger.
+
+1254
+01:35:07,780 --> 01:35:14,280
+I don't like a handler handle.
+
+1255
+01:35:14,280 --> 01:35:15,000
+What can I expect?
+
+1256
+01:35:23,880 --> 01:35:25,880
+Make the function group S log attribute.
+
+1257
+01:35:25,880 --> 01:35:32,320
+Source key.
+
+1258
+01:35:32,320 --> 01:35:37,760
+Yeah, this is cool.
+
+1259
+01:35:37,760 --> 01:35:40,540
+Logger equals S dot log.
+
+1260
+01:35:40,540 --> 01:35:41,800
+Sorry, I can't really read this.
+
+1261
+01:35:41,800 --> 01:35:50,100
+If you're just listening, I'm looking at an example of wrapping in the playground.
+
+1262
+01:35:50,100 --> 01:35:52,200
+And it's pretty amazing.
+
+1263
+01:35:53,320 --> 01:36:01,060
+The fact that they offloaded all of the runtime performance hit
+
+1264
+01:36:01,060 --> 01:36:06,620
+to whether or not that log level is being used
+
+1265
+01:36:06,620 --> 01:36:08,540
+is pretty worth reading about.
+
+1266
+01:36:08,540 --> 01:36:10,980
+Because if you get that wrong,
+
+1267
+01:36:10,980 --> 01:36:13,580
+your loggers are going to be unnecessarily incurring
+
+1268
+01:36:13,580 --> 01:36:15,040
+a bunch of extra heavy load.
+
+1269
+01:36:15,040 --> 01:36:15,980
+This is very cool.
+
+1270
+01:36:15,980 --> 01:36:17,040
+This is a great example.
+
+1271
+01:36:17,040 --> 01:36:23,280
+Periods after incomplete sentences in the short comments.
+
+1272
+01:36:23,320 --> 01:36:28,480
+yeah
+
+1273
+01:36:28,480 --> 01:36:34,040
+I don't know
+
+1274
+01:36:34,040 --> 01:36:35,220
+I don't know about that but yeah
+
+1275
+01:36:35,220 --> 01:36:36,800
+so
+
+1276
+01:36:36,800 --> 01:36:40,040
+value any source equals value
+
+1277
+01:36:40,040 --> 01:36:40,720
+dot any
+
+1278
+01:36:40,720 --> 01:36:43,840
+dot
+
+1279
+01:36:43,840 --> 01:36:46,320
+and I guess they're casting it
+
+1280
+01:36:46,320 --> 01:36:47,500
+that's weird
+
+1281
+01:36:47,500 --> 01:36:50,140
+that's unnecessarily complicated
+
+1282
+01:36:50,140 --> 01:36:51,820
+code but I understand why they're doing it
+
+1283
+01:36:51,820 --> 01:36:53,080
+I guess it's necessary
+
+1284
+01:36:53,080 --> 01:36:57,060
+complicated. Remove the directory from the resources
+
+1285
+01:36:57,060 --> 01:37:01,200
+well then. Yeah, the use of
+
+1286
+01:37:01,200 --> 01:37:05,060
+periods, remove time, period, yeah. That's always been a controversial
+
+1287
+01:37:05,060 --> 01:37:08,720
+thing. The style book that I have,
+
+1288
+01:37:08,720 --> 01:37:13,240
+what is it, Brown? It says
+
+1289
+01:37:13,240 --> 01:37:17,120
+that even in bulleted points, you should put periods after there when they
+
+1290
+01:37:17,120 --> 01:37:18,800
+don't make grammatical sense. And I'm like, what?
+
+1291
+01:37:20,160 --> 01:37:22,400
+so yeah that there i can actually read you
+
+1292
+01:37:22,400 --> 01:37:28,800
+from this is my writing style guide the greg reference manual
+
+1293
+01:37:28,800 --> 01:37:38,720
+um there's lots of style guides for writing english uh but yeah i'm pretty sure that's where
+
+1294
+01:37:38,720 --> 01:37:44,720
+that comes from a lot of people it's it's do you so another one is do you do you capitalize a bullet
+
+1295
+01:37:44,720 --> 01:37:53,500
+the point, right? What was it? If you're a non-English speaker and you want to do English
+
+1296
+01:37:53,500 --> 01:37:58,680
+professionally, I think this is the best reference manual for you. It's called the Greg's Reference
+
+1297
+01:37:58,680 --> 01:38:05,920
+Manual. And this covers, let me read it to you. I know you weren't, you didn't want this, but a lot
+
+1298
+01:38:05,920 --> 01:38:10,400
+of you are probably not English speakers. A lot of my community are not native English speakers.
+
+1299
+01:38:10,400 --> 01:38:14,480
+so i'm going to go ahead and read it it says mastering the art of good business writing
+
+1300
+01:38:14,480 --> 01:38:23,040
+so um so this is not you know there how many how many are there there's like so many different
+
+1301
+01:38:23,040 --> 01:38:29,040
+style manuals out there for use the english language and greg's is as it says here an
+
+1302
+01:38:29,040 --> 01:38:33,920
+indispensable guide to style grammar usage and formatting for over 50 years the greg reference
+
+1303
+01:38:33,920 --> 01:38:38,480
+manual has been recognized as the leader in style manual for anyone seeking to master the on-the-job
+
+1304
+01:38:38,480 --> 01:38:46,800
+standards of current business writing and i personally i personally find coding comments
+
+1305
+01:38:46,800 --> 01:38:53,060
+to qualify as business writing whether you're an experienced professional by the way straight ace
+
+1306
+01:38:53,060 --> 01:38:57,140
+all of my business writing courses in college whether you are an experienced professional or
+
+1307
+01:38:57,140 --> 01:39:01,500
+someone preparing to enter the business world the greg reference manual is your indispensable guide
+
+1308
+01:39:01,500 --> 01:39:09,020
+do business writing you weren't sure what book to look for yeah this is this is for business writing
+
+1309
+01:39:09,020 --> 01:39:16,220
+right now the reason i keep saying that is because they make decisions based on the clarity and ease
+
+1310
+01:39:16,220 --> 01:39:22,360
+of reading and parsing with your eyes as you're scanning things that would get you denied if you
+
+1311
+01:39:22,360 --> 01:39:26,440
+were writing a novel and you were going to submit it right and i know that because my ex-wife wrote
+
+1312
+01:39:26,440 --> 01:39:28,440
+a novel and submitted it, and I had to do a lot of proofing
+
+1313
+01:39:28,440 --> 01:39:28,740
+on that.
+
+1314
+01:39:28,740 --> 01:39:31,020
+So, yeah.
+
+1315
+01:39:31,020 --> 01:39:34,360
+Here's what some people are saying.
+
+1316
+01:39:34,360 --> 01:39:36,380
+The Greg Reference Manual is the very best style, grammar,
+
+1317
+01:39:36,380 --> 01:39:38,400
+usage, formatting, reference, available for business.
+
+1318
+01:39:38,400 --> 01:39:39,580
+Professional is updated frequently
+
+1319
+01:39:39,580 --> 01:39:42,500
+to incorporate current technology.
+
+1320
+01:39:42,500 --> 01:39:44,420
+This single source reference is
+
+1321
+01:39:44,420 --> 01:39:46,120
+an invaluable resource for today's
+
+1322
+01:39:46,120 --> 01:39:47,940
+continually changing, fast-paced business.
+
+1323
+01:39:47,940 --> 01:39:50,400
+This includes citations and URLs
+
+1324
+01:39:50,400 --> 01:39:52,420
+and all of that. I actually bought it
+
+1325
+01:39:52,420 --> 01:39:54,240
+because I was working on the Knowledge Exchange Grid,
+
+1326
+01:39:54,980 --> 01:39:57,520
+which, as you guys know, some of you,
+
+1327
+01:39:57,520 --> 01:40:00,340
+it has proofreader marks in it, too.
+
+1328
+01:40:00,340 --> 01:40:01,440
+I don't use proofreader marks.
+
+1329
+01:40:01,440 --> 01:40:02,320
+I probably should learn those.
+
+1330
+01:40:02,320 --> 01:40:04,560
+I am a closet English major.
+
+1331
+01:40:04,560 --> 01:40:05,380
+I was a Russian major,
+
+1332
+01:40:05,380 --> 01:40:06,980
+but I actually really, really love English.
+
+1333
+01:40:06,980 --> 01:40:10,140
+If I could do nothing but tech writing my whole life,
+
+1334
+01:40:10,140 --> 01:40:11,060
+I probably would do it.
+
+1335
+01:40:11,060 --> 01:40:12,500
+It doesn't pay very much, though.
+
+1336
+01:40:12,500 --> 01:40:16,380
+It tells you when to use first person,
+
+1337
+01:40:16,380 --> 01:40:18,720
+second person, what kind of tents to use.
+
+1338
+01:40:18,720 --> 01:40:23,580
+And when it comes to bulleted things,
+
+1339
+01:40:24,380 --> 01:40:28,100
+Uh, I, that's, somebody mentioned that the annoyance of the periods at the end of the
+
+1340
+01:40:28,100 --> 01:40:28,680
+comments here.
+
+1341
+01:40:28,680 --> 01:40:32,300
+Um, I believe that's where those are coming from.
+
+1342
+01:40:32,300 --> 01:40:39,040
+Uh, there, if I remember right, bulleted lists and Greg style, if it's, it's significant
+
+1343
+01:40:39,040 --> 01:40:43,640
+length and that removed time is not significant length, but if it's of a significant length,
+
+1344
+01:40:43,640 --> 01:40:47,160
+you should put a period at the end and it doesn't make any sense grammatically.
+
+1345
+01:40:47,160 --> 01:40:51,260
+And if you go back and look some of my other stuff, my earlier stuff, you'll see me trying
+
+1346
+01:40:51,260 --> 01:40:55,240
+another style where you continue the sentence then you put a comma and continue the sentence
+
+1347
+01:40:55,240 --> 01:40:59,400
+another comma another comma and then the last sentence you have a dot and you put and you put
+
+1348
+01:40:59,400 --> 01:41:04,200
+semicolons in there and stuff it's very hard to read that very very hard to read it but grammatically
+
+1349
+01:41:04,200 --> 01:41:12,380
+that particular style says that bullets are not a thing they're just in there and you should use
+
+1350
+01:41:12,380 --> 01:41:17,280
+your same grammatical rules for everything else and that is not the case for it's very very hard
+
+1351
+01:41:17,280 --> 01:41:24,260
+to read that and so the greg reference manual has taken some liberties with that um okay so
+
+1352
+01:41:24,260 --> 01:41:29,360
+here we go some more i mean that's it that's it that's uh that is the main library there
+
+1353
+01:41:29,360 --> 01:41:37,520
+um let's go back uh lightweight configurable extensible goo kit what
+
+1354
+01:41:37,520 --> 01:41:40,960
+what is this
+
+1355
+01:41:40,960 --> 01:41:43,400
+what is
+
+1356
+01:41:43,400 --> 01:41:43,840
+goo kit
+
+1357
+01:41:43,840 --> 01:41:46,960
+oh
+
+1358
+01:41:46,960 --> 01:41:47,700
+look at it
+
+1359
+01:41:47,700 --> 01:41:48,060
+it makes them
+
+1360
+01:41:48,060 --> 01:41:48,700
+all colored
+
+1361
+01:41:48,700 --> 01:41:52,440
+they added
+
+1362
+01:41:52,440 --> 01:41:53,000
+colors
+
+1363
+01:41:53,000 --> 01:41:55,520
+apparently
+
+1364
+01:41:55,520 --> 01:41:56,060
+there's a thing
+
+1365
+01:41:56,060 --> 01:41:56,780
+called goo kit
+
+1366
+01:41:56,780 --> 01:41:59,020
+they added
+
+1367
+01:41:59,020 --> 01:41:59,880
+fancy colors
+
+1368
+01:41:59,880 --> 01:42:03,160
+including
+
+1369
+01:42:03,160 --> 01:42:03,620
+library written
+
+1370
+01:42:03,620 --> 01:42:04,140
+in golang
+
+1371
+01:42:04,140 --> 01:42:04,940
+simple
+
+1372
+01:42:04,940 --> 01:42:05,900
+directly available
+
+1373
+01:42:05,900 --> 01:42:06,660
+without configuration
+
+1374
+01:42:06,660 --> 01:42:07,340
+support comment
+
+1375
+01:42:07,340 --> 01:42:07,940
+log levels
+
+1376
+01:42:07,940 --> 01:42:11,000
+I think
+
+1377
+01:42:11,000 --> 01:42:13,320
+I don't think this is compatible I think this is one of the
+
+1378
+01:42:13,320 --> 01:42:15,240
+log libraries that's been around forever
+
+1379
+01:42:15,240 --> 01:42:17,720
+you know what I mean
+
+1380
+01:42:17,720 --> 01:42:21,280
+support for custom
+
+1381
+01:42:21,280 --> 01:42:22,480
+built-in log message handlers
+
+1382
+01:42:22,480 --> 01:42:24,740
+oh yeah no no no
+
+1383
+01:42:24,740 --> 01:42:27,340
+this is one of the many log libraries
+
+1384
+01:42:27,340 --> 01:42:28,740
+that probably informed
+
+1385
+01:42:28,740 --> 01:42:30,640
+the creation
+
+1386
+01:42:30,640 --> 01:42:33,000
+oh look at the guy they gotta read me in Chinese
+
+1387
+01:42:33,000 --> 01:42:33,760
+nice
+
+1388
+01:42:33,760 --> 01:42:37,020
+yeah look at that sloginfo app
+
+1389
+01:42:37,020 --> 01:42:44,060
+no no no no no no don't use this don't i mean it's really cool but don't use it
+
+1390
+01:42:44,060 --> 01:42:49,520
+no don't use it because it's not s log it looks like it wanted to be s log
+
+1391
+01:42:49,520 --> 01:42:58,480
+oh damn they have templating even yeah no no way man don't use template parsing for logging oh my
+
+1392
+01:42:58,480 --> 01:43:06,980
+god that just gave me the shivers no they probably have templating i'm okay so the next
+
+1393
+01:43:06,980 --> 01:43:10,540
+thing we need to do is read the source code so i'm not going to do because i got to go i only have a
+
+1394
+01:43:10,540 --> 01:43:14,540
+couple hours left to get my work day done and uh so i'm going to go ahead and end the stream here
+
+1395
+01:43:14,540 --> 01:43:19,940
+this was a pretty fun introduction to the s log um if you didn't take anything else away then maybe
+
+1396
+01:43:19,940 --> 01:43:29,360
+you took away uh that you want to go look at it and make your own decisions um i several things
+
+1397
+01:43:29,360 --> 01:43:34,800
+have happened to me today and i'm going to just summarize one of them is um i've been convinced
+
+1398
+01:43:34,800 --> 01:43:41,200
+of using functional options if there's no need for persistence and there is a high need for
+
+1399
+01:43:41,200 --> 01:43:48,720
+performance. So I have changed my tune on that a little bit because I believe this is one of those
+
+1400
+01:43:48,720 --> 01:43:55,700
+actual valid cases for that. Secondly, we saw a really good example of a package that has
+
+1401
+01:43:55,700 --> 01:44:01,180
+undergone several years of patient development and feedback from the community, which I think
+
+1402
+01:44:01,180 --> 01:44:09,800
+is really amazing i i got nothing but praise for the s-log team for what they have done i i've
+
+1403
+01:44:09,800 --> 01:44:13,720
+i've wanted to propose several things to the go community and i've never done it because i'm just
+
+1404
+01:44:13,720 --> 01:44:17,800
+too impatient i'm too impatient i want things my way if people don't agree with me they can go
+
+1405
+01:44:17,800 --> 01:44:23,720
+you know jump off a lake and you know and and i i gotta say that that is uh that's a big thing so
+
+1406
+01:44:23,720 --> 01:44:32,280
+um so so that's that uh what else have i got there i i really love the deferred
+
+1407
+01:44:32,280 --> 01:44:41,880
+use the use of structs in order to defer execution of the log entry uh that was remarkably cool and
+
+1408
+01:44:41,880 --> 01:44:46,160
+even though you're going to be taking a hit to check whether that log level is enabled every
+
+1409
+01:44:46,160 --> 01:44:53,100
+time that s log dot info line hits right uh no way around that but even though you have that
+
+1410
+01:44:53,100 --> 01:44:56,820
+you're still not you're not going to incur the hit you would have to be to have to actually
+
+1411
+01:44:56,820 --> 01:45:03,360
+calculate the log value uh which is really really really cool because that means if you wanted to
+
+1412
+01:45:03,360 --> 01:45:07,980
+have a very high level of debugging logging you could put a complicated calculation if you want
+
+1413
+01:45:07,980 --> 01:45:16,120
+and offload that into its own uh log value method uh implement interface implementation so that is
+
+1414
+01:45:16,120 --> 01:45:22,180
+fantastic um uh the the ability to log different levels i think is it's going to be pretty core
+
+1415
+01:45:22,180 --> 01:45:31,140
+and key. I am actually committed to putting Slog into my regular coding. I will be using Slog for
+
+1416
+01:45:31,140 --> 01:45:37,800
+everything from now on, and I'll be tripping over myself quite a bit. Most of my logging is going to
+
+1417
+01:45:37,800 --> 01:45:44,420
+be of this type because it's just easier to write. And to be fair, at first I was somewhat
+
+1418
+01:45:44,420 --> 01:45:52,160
+disappointed that the team kept functional arguments and also the offset arguments
+
+1419
+01:45:52,160 --> 01:45:56,480
+like here that are simpler to read and now i actually think that that's good because here
+
+1420
+01:45:56,480 --> 01:46:00,960
+here's here let me give you a use case for this so so i'm writing code and right now i'm doing
+
+1421
+01:46:00,960 --> 01:46:06,640
+testing and i i want to do my print log app like i always do i actually have a macro for it
+
+1422
+01:46:06,640 --> 01:46:10,640
+and i just want to because printing according to stack exchange and a number of other
+
+1423
+01:46:10,640 --> 01:46:18,320
+surveys using a print statement is still the number one way to do debugging period and and
+
+1424
+01:46:18,320 --> 01:46:23,760
+And, you know, a log line in testing is just, you know, it's just a glorified print statement.
+
+1425
+01:46:23,760 --> 01:46:29,620
+So I regularly will be putting these things in my code just to see, you know, to debug a problem that I'm getting,
+
+1426
+01:46:29,620 --> 01:46:31,260
+see if it made it to the line or whatever.
+
+1427
+01:46:31,260 --> 01:46:35,340
+And the thing I like about this is here's how the workflow would go.
+
+1428
+01:46:35,340 --> 01:46:37,800
+I need some visibility into a thing.
+
+1429
+01:46:37,800 --> 01:46:38,740
+It needs to be right here.
+
+1430
+01:46:38,740 --> 01:46:40,060
+I kind of zoom in on that.
+
+1431
+01:46:40,060 --> 01:46:44,300
+I put in sloginfo, and I have it be my variable, you know, right here.
+
+1432
+01:46:44,300 --> 01:46:46,720
+And then I run my test.
+
+1433
+01:46:46,720 --> 01:46:47,380
+I figure it out.
+
+1434
+01:46:47,420 --> 01:46:48,560
+And then I have a decision to make.
+
+1435
+01:46:48,560 --> 01:46:50,540
+And in the old days, I used to just go comment it out.
+
+1436
+01:46:50,540 --> 01:46:52,880
+And then I would strip out all the commented lines, right?
+
+1437
+01:46:52,880 --> 01:46:55,440
+But these days, I might be able to go in there and go,
+
+1438
+01:46:55,440 --> 01:46:59,260
+hmm, is this a place I want to keep this thing?
+
+1439
+01:46:59,260 --> 01:47:01,540
+Maybe I want to keep my log in here.
+
+1440
+01:47:01,540 --> 01:47:04,180
+And then just turn the input level off, right?
+
+1441
+01:47:04,180 --> 01:47:09,320
+So one of the ways that SLOG is going to impact the way I write code
+
+1442
+01:47:09,320 --> 01:47:11,780
+is it's going to cause me,
+
+1443
+01:47:11,780 --> 01:47:14,900
+when I'm doing my normal debugging with print statements,
+
+1444
+01:47:15,600 --> 01:47:22,020
+to use that moment and to capitalize on that moment and to put a log statement there
+
+1445
+01:47:22,020 --> 01:47:26,500
+that is at a log level that's so high that I would never actually use in any code,
+
+1446
+01:47:26,500 --> 01:47:30,540
+but that could potentially help somebody else along the road down after me,
+
+1447
+01:47:30,540 --> 01:47:32,220
+including me when I forget my code, right?
+
+1448
+01:47:32,220 --> 01:47:40,360
+So I can see Slog potentially, you know, until I run into a problem with this,
+
+1449
+01:47:40,360 --> 01:47:43,160
+I'm always weary of unnecessary logging.
+
+1450
+01:47:43,500 --> 01:47:47,160
+It's something that I've been, it can overly complicate the code.
+
+1451
+01:47:47,160 --> 01:47:52,800
+But another thing that logging can do, as the argument is not a function,
+
+1452
+01:47:52,800 --> 01:47:56,040
+returns an attribute and passes the attribute as the argument.
+
+1453
+01:47:56,040 --> 01:47:56,400
+Yes.
+
+1454
+01:47:56,400 --> 01:48:03,560
+No, when I say functional arguments, what I mean is, I mean, that's not a cast.
+
+1455
+01:48:03,560 --> 01:48:05,560
+I don't think it's a cast.
+
+1456
+01:48:05,560 --> 01:48:07,540
+It's actually, it actually is a function call.
+
+1457
+01:48:07,540 --> 01:48:11,840
+So that's not a functional argument.
+
+1458
+01:48:11,960 --> 01:48:14,160
+I mean, I've heard people call those functional arguments
+
+1459
+01:48:14,160 --> 01:48:15,160
+because they are functions.
+
+1460
+01:48:15,160 --> 01:48:18,100
+slog.int is a function, right?
+
+1461
+01:48:18,100 --> 01:48:19,040
+Did I get that wrong?
+
+1462
+01:48:19,040 --> 01:48:21,560
+Before we leave this, let's make sure I got that right.
+
+1463
+01:48:21,560 --> 01:48:22,640
+I would hate to get that wrong.
+
+1464
+01:48:22,640 --> 01:48:27,040
+When I say functional arguments,
+
+1465
+01:48:27,040 --> 01:48:30,000
+they are arguments that are function calls.
+
+1466
+01:48:30,000 --> 01:48:30,960
+This here.
+
+1467
+01:48:30,960 --> 01:48:34,640
+slog.int count three returns,
+
+1468
+01:48:34,640 --> 01:48:37,000
+is a function that returns a value.
+
+1469
+01:48:37,000 --> 01:48:39,780
+And the value is what gets passed into the function.
+
+1470
+01:48:41,380 --> 01:48:43,240
+I think I see what you're saying.
+
+1471
+01:48:43,240 --> 01:48:46,300
+So I think like in Haskell, you would actually pass the function.
+
+1472
+01:48:46,300 --> 01:48:51,140
+The function would be called from within the body of the caller, right?
+
+1473
+01:48:51,140 --> 01:48:53,100
+Did I get that right?
+
+1474
+01:48:53,100 --> 01:48:54,000
+Did I get that right?
+
+1475
+01:48:54,000 --> 01:48:55,300
+Is everybody happy with that definition?
+
+1476
+01:48:55,300 --> 01:48:57,880
+Yes, this is a function.
+
+1477
+01:48:57,880 --> 01:49:00,920
+And maybe I'm calling it.
+
+1478
+01:49:00,920 --> 01:49:01,700
+Maybe I'm saying it wrong.
+
+1479
+01:49:01,700 --> 01:49:02,680
+But it's definitely a function.
+
+1480
+01:49:02,680 --> 01:49:05,660
+Whether that's a functional argument or not, I don't know.
+
+1481
+01:49:05,660 --> 01:49:08,660
+It's not a first-class function that gets called later on after the execution.
+
+1482
+01:49:08,660 --> 01:49:17,860
+anyway so i'm super happy with this i'm gonna my takeaway is going to be that i uh are am going to
+
+1483
+01:49:17,860 --> 01:49:24,820
+be putting a lot more logging into my code for better or worse and most of my code to be fair
+
+1484
+01:49:24,820 --> 01:49:30,340
+it's not highly dependent on the performance would not be impacted by putting logs in it's going to
+
+1485
+01:49:30,340 --> 01:49:35,940
+take a certain amount of effort for me to to to leave that in there i actually think that by
+
+1486
+01:49:35,940 --> 01:49:40,740
+putting the logs in there uh if you include a useful message in there i mean obviously you can
+
+1487
+01:49:40,740 --> 01:49:45,300
+overdo this but if but if you you might be able to get away with some of those inline comments
+
+1488
+01:49:45,300 --> 01:49:48,660
+that you could add instead of having an inline comment obviously you're going to have to have
+
+1489
+01:49:48,660 --> 01:49:53,940
+inline comments to come to explain complicated algorithms things like that but but but you might
+
+1490
+01:49:53,940 --> 01:49:58,260
+be able to get away with a log statement instead of an inline comment right and then you get
+
+1491
+01:49:58,260 --> 01:50:03,460
+observability and traceability as well as that later on when it when you want to turn that on so
+
+1492
+01:50:04,340 --> 01:50:11,140
+so i um and i'm building everything with 1.21 these days um and i have the freedom to do that
+
+1493
+01:50:11,140 --> 01:50:15,540
+a lot of people don't a lot of people some people are still stuck on 1.13 because the dependencies
+
+1494
+01:50:15,540 --> 01:50:21,140
+in libraries that haven't updated i think it's really important that we note that you cannot
+
+1495
+01:50:21,140 --> 01:50:28,900
+use this in any code base where any dependency within the code is on 1.13 right so if you
+
+1496
+01:50:28,900 --> 01:50:35,060
+are requiring did i get that right please please check me on that if you have a dependency on a
+
+1497
+01:50:35,060 --> 01:50:43,220
+library that no i i think i might have that wrong i think i have that wrong i do have that wrong
+
+1498
+01:50:43,220 --> 01:50:48,260
+because when you're when it's 1.13 if something has a dependency on 1.13
+
+1499
+01:50:48,260 --> 01:50:55,540
+that doesn't prevent you from using a 1.21 thing so your package can still be 1.21 or greater it
+
+1500
+01:50:55,540 --> 01:50:59,160
+It just means that if somebody were compiling something
+
+1501
+01:50:59,160 --> 01:51:01,660
+that were under 1.21, they wouldn't be able to do it
+
+1502
+01:51:01,660 --> 01:51:04,520
+unless they upped their compiler 1.21.
+
+1503
+01:51:04,520 --> 01:51:06,340
+So that should not, okay, I take it all back.
+
+1504
+01:51:06,340 --> 01:51:08,140
+I talked myself through that one too.
+
+1505
+01:51:08,140 --> 01:51:10,560
+So you should be able to use this
+
+1506
+01:51:10,560 --> 01:51:12,860
+any place you're compiling your code with 1.21.
+
+1507
+01:51:12,860 --> 01:51:15,700
+So if you've chosen to compile 1.21,
+
+1508
+01:51:15,700 --> 01:51:18,500
+the backward compatibility promise
+
+1509
+01:51:18,500 --> 01:51:22,300
+keeps anything, including really old code, working.
+
+1510
+01:51:22,300 --> 01:51:24,320
+Of course, now that I think about it,
+
+1511
+01:51:24,320 --> 01:51:25,080
+it seems rather obvious.
+
+1512
+01:51:25,540 --> 01:51:32,580
+um so um so you should be able to compile and have no problem so have fun with s log and let
+
+1513
+01:51:32,580 --> 01:51:36,980
+me know if you run into any preferences here please feel free to leave comments in the in
+
+1514
+01:51:36,980 --> 01:51:40,900
+the thing down here and i'll try to get to them if you think i'm off my rocker and if you
+
+1515
+01:51:40,900 --> 01:51:46,180
+i really hope you made it to the end of the video if you heard me like yelling about functional
+
+1516
+01:51:46,180 --> 01:51:51,060
+parameters and calling people idiots because they use them well by the end of the video
+
+1517
+01:51:51,060 --> 01:51:57,140
+i've seen the light so maybe there is some future for uh whatever those things are called i've been
+
+1518
+01:51:57,140 --> 01:52:05,540
+calling functional arguments bye everybody all right so that's the end of that youtube thing
+
+1519
+01:52:05,540 --> 01:52:09,620
+wait why isn't it stopping
+

@@ -1,0 +1,1492 @@
+1
+00:00:00,000 --> 00:00:04,780
+so I just want to make a quick YouTube video about this because it seems to be coming up and
+
+2
+00:00:04,780 --> 00:00:10,480
+it's a really important topic and I don't know how to make it into a question so I mean the
+
+3
+00:00:10,480 --> 00:00:20,220
+question I originally was going to have was what what did I just do I you're like I don't know
+
+4
+00:00:20,220 --> 00:00:37,200
+uh what are uh contextual rooted command trees and this is my new term i i we thought
+
+5
+00:00:37,200 --> 00:00:41,620
+mossy's not here is one of our community members who told me the idea that people were referring
+
+6
+00:00:41,620 --> 00:00:49,200
+to this by by saying fluid and fluid apis or fluid command line apis and i have not found
+
+7
+00:00:49,200 --> 00:00:53,320
+any reference for that yet so mossy if you're out there let me know put a comment in if there's
+
+8
+00:00:53,320 --> 00:00:58,440
+anybody on youtube who knows about this who's got an actual term for this so i'm going to describe
+
+9
+00:00:58,440 --> 00:01:03,780
+what it is and i'm going to use my best way of describing it which the community and i have
+
+10
+00:01:03,780 --> 00:01:10,840
+recently just kind of come up with uh you know maluba had a you know idea but and i'm going to
+
+11
+00:01:10,840 --> 00:01:13,820
+tell you what it is and then you we're going to come up with a name for it because this is really
+
+12
+00:01:13,820 --> 00:01:21,480
+becoming spectacularly uh popular and so we're seeing so let me just summarize what's happening
+
+13
+00:01:21,480 --> 00:01:26,240
+let me tell a little story so you know if you go back to the boomer days you know a lot of good
+
+14
+00:01:26,240 --> 00:01:30,980
+things came from the boomers the internet you know c unix bunch of other stuff but one of the
+
+15
+00:01:30,980 --> 00:01:40,240
+horrible things that came from the boomer generation is stuff like this gpg this this this is
+
+16
+00:01:40,240 --> 00:01:48,820
+the epitome of boomer get opt hell and i can sit here and hold my finger down and i can you can see
+
+17
+00:01:48,820 --> 00:01:54,020
+all the potential options for like for like you know a good 60 seconds there and all of those
+
+18
+00:01:54,020 --> 00:01:58,640
+things have dash dash in them and everything else right and it's absolutely horrible in fact there's
+
+19
+00:01:58,640 --> 00:02:07,600
+other programs that still use this kubectl being one of them so i mean i mean they they do have
+
+20
+00:02:07,600 --> 00:02:15,360
+kind of a top level of of contextual thing but but beyond that right you're like you know it does
+
+21
+00:02:15,360 --> 00:02:22,960
+kind of give you contextual stuff a little bit right so but but you still have like a ton of of
+
+22
+00:02:22,960 --> 00:02:29,920
+options to deal with and it becomes so unwieldy that you know you just you can't do it you have
+
+23
+00:02:29,920 --> 00:02:34,800
+these top level commands and then but beyond that you're you're you're relegated to command hell
+
+24
+00:02:34,800 --> 00:02:43,540
+with dashes okay so so so if you go back to the 70s when people had you know constraints on memory
+
+25
+00:02:43,540 --> 00:02:50,540
+and everything this thing called getopt was invented all right and getopt is the thing that
+
+26
+00:02:50,540 --> 00:02:56,600
+from which all of the modern command lines that not modern but you know semi-modern command lines
+
+27
+00:02:56,600 --> 00:03:01,700
+have used it's the idea of having a switch with a dash or two dashes and there's varying and
+
+28
+00:03:01,700 --> 00:03:07,840
+there's competing things and this entire hellish world that we live in that's that where everything
+
+29
+00:03:07,840 --> 00:03:13,360
+has to have dashes in front of it is finally dying and i can i can i just tell you how happy
+
+30
+00:03:13,360 --> 00:03:18,460
+i am that this is dying so you know i have a mantra don't get mad get busy and i was so annoyed
+
+31
+00:03:18,460 --> 00:03:22,880
+by this entire thing and i built bonsai and this question isn't about bonsai i'll talk about that
+
+32
+00:03:22,880 --> 00:03:32,220
+another day but if you go uh to my github.com slash rbx rob so bonsai is my my way of dealing
+
+33
+00:03:32,220 --> 00:03:40,220
+with this uh and it basically it makes very elegant contextual rooted command hierarchies
+
+34
+00:03:40,220 --> 00:03:45,740
+or rooted command trees and so instead of having all of these dashes uh like my z command you just
+
+35
+00:03:45,740 --> 00:03:56,160
+do z dot tab tab and you get a number of uh composite command trees i call them bonsai trees
+
+36
+00:03:56,160 --> 00:04:01,500
+or bonsai branches and by the way you can import them very easily just by with one import command
+
+37
+00:04:01,500 --> 00:04:06,920
+from go which is one of the reasons i love go um and and you can also create alternative paths
+
+38
+00:04:06,920 --> 00:04:11,320
+through the rooted node graph which is the data structure we're using here and this bonsai bonsai
+
+39
+00:04:11,320 --> 00:04:15,080
+is something that came about for me completely independent without knowing any of these other
+
+40
+00:04:15,080 --> 00:04:18,740
+products that are doing the same thing. So let me give you an example. So if I go to tab, tab for
+
+41
+00:04:18,740 --> 00:04:25,480
+unique, I tap again, and I get all of these variations on, on uniqueness, right? And, you
+
+42
+00:04:25,480 --> 00:04:32,160
+know, I can type hex, uh, oops, uh, let's do isosec, isosec, you know, like, Oh my God, that's like too
+
+43
+00:04:32,160 --> 00:04:36,500
+much to type. Well, you can create a shortcut through that if you want to, that's just, you
+
+44
+00:04:36,500 --> 00:04:40,740
+can create shortcut commands that, that, that zoom right down to the bottom level of the contextual
+
+45
+00:04:40,740 --> 00:04:46,440
+thing. And then you deal with, uh, switches and stuff, you know, like whether you want your output
+
+46
+00:04:46,440 --> 00:04:50,320
+in YAML and things like that, all of those things that you might actually be able to justify a
+
+47
+00:04:50,320 --> 00:04:56,220
+switch for, uh, are now stateful. And, and so that means like if, if I have a command that,
+
+48
+00:04:56,220 --> 00:05:02,080
+that needs to say, okay, I prefer YAML as my output, then we have like var and we have a thing
+
+49
+00:05:02,080 --> 00:05:06,360
+called var and we have a thing called config, and you can save those things in a stateful
+
+50
+00:05:06,360 --> 00:05:10,940
+contextual way that sticks into your home directory. And that's all built in. And those
+
+51
+00:05:10,940 --> 00:05:13,960
+are, you don't have to put that into your monoliths, but you can do it. So those are,
+
+52
+00:05:13,960 --> 00:05:18,320
+and by the way, this approach that I did with Bonsai is, is elsewhere. So let me, let me give
+
+53
+00:05:18,320 --> 00:05:24,320
+you an example. So even kubectl has a hint of this, right? So kubectl tab, tab, you get all
+
+54
+00:05:24,320 --> 00:05:29,760
+these options, right? But if you go kubectl config, right? With kubectl config, like, wow,
+
+55
+00:05:29,760 --> 00:05:34,240
+look at all these other commands, right? And so then we're going to do available commands.
+
+56
+00:05:34,600 --> 00:05:40,200
+what happened all right so get get context so kubectl is kind of doing the same thing
+
+57
+00:05:40,200 --> 00:05:46,840
+right but so but it still has dash dash current and all these other things that you have to add
+
+58
+00:05:46,840 --> 00:05:50,600
+right but i did want to bring this up i'm i only have one context right now if you're if you're
+
+59
+00:05:50,600 --> 00:05:59,000
+so this is an idea this is an example of stateful contexts entering into the mainstream and and it's
+
+60
+00:05:59,000 --> 00:06:04,920
+not just here you're having more and more commands that that are expecting uh they're providing like
+
+61
+00:06:04,920 --> 00:06:10,920
+a default context or state and i mean this this is revolutionary when it comes to like you know what
+
+62
+00:06:10,920 --> 00:06:17,960
+we used to do the idea that you're that a specific command like kubectl or anything would have state
+
+63
+00:06:17,960 --> 00:06:22,920
+that's stored in your home directory that you can then change rather than dealing with this switch
+
+64
+00:06:22,920 --> 00:06:27,400
+every time i mean because the answer to this up to this moment has been write a bash script or
+
+65
+00:06:27,400 --> 00:06:28,000
+or something like that.
+
+66
+00:06:28,000 --> 00:06:30,000
+That's got all of the particular, you know,
+
+67
+00:06:30,000 --> 00:06:31,480
+options that you want in there
+
+68
+00:06:31,480 --> 00:06:33,700
+or an alias or something, right?
+
+69
+00:06:33,700 --> 00:06:35,180
+I mean, let me give you an example.
+
+70
+00:06:35,180 --> 00:06:37,380
+So ls, right?
+
+71
+00:06:37,380 --> 00:06:39,940
+So ls, my ls command is actually
+
+72
+00:06:39,940 --> 00:06:41,440
+ls-h color equals auto.
+
+73
+00:06:41,440 --> 00:06:42,920
+Color equals auto,
+
+74
+00:06:42,920 --> 00:06:46,660
+if ls had been written to be a stateful,
+
+75
+00:06:46,660 --> 00:06:48,280
+you know, command,
+
+76
+00:06:48,280 --> 00:06:50,140
+then these kinds of things
+
+77
+00:06:50,140 --> 00:06:52,560
+would automatically be stored
+
+78
+00:06:52,560 --> 00:06:55,500
+in a sort of standard way
+
+79
+00:06:55,500 --> 00:06:57,480
+within the home directory of the user
+
+80
+00:06:57,480 --> 00:06:59,820
+rather than as an alias, right?
+
+81
+00:06:59,820 --> 00:07:02,400
+With these crazy ass, you know, human readable thing.
+
+82
+00:07:02,400 --> 00:07:05,100
+Like, and if we actually did this kind of thing
+
+83
+00:07:05,100 --> 00:07:07,360
+more frequently, we would have the ability
+
+84
+00:07:07,360 --> 00:07:09,460
+to transfer our preferences in a single file
+
+85
+00:07:09,460 --> 00:07:11,800
+or a directory under .config or .local or cache
+
+86
+00:07:11,800 --> 00:07:12,200
+and like that.
+
+87
+00:07:12,200 --> 00:07:15,080
+So this is, I'm thankful to say
+
+88
+00:07:15,080 --> 00:07:17,800
+that this is where the universe is going, thank God,
+
+89
+00:07:17,800 --> 00:07:20,760
+is that we are allowing state to be added
+
+90
+00:07:20,760 --> 00:07:22,560
+to even things as granular as ls
+
+91
+00:07:22,560 --> 00:07:24,680
+rather than create these aliases and stuff.
+
+92
+00:07:25,480 --> 00:07:29,860
+And we see that in kubectl when we do kubectl config, you know, we could change the context
+
+93
+00:07:29,860 --> 00:07:33,980
+and all our commands are based on that namespace or based on that preference or, but unfortunately
+
+94
+00:07:33,980 --> 00:07:35,680
+we can't set our default output format.
+
+95
+00:07:35,680 --> 00:07:37,000
+That would be fantastic, wouldn't it?
+
+96
+00:07:37,000 --> 00:07:41,200
+How many of you would like to change your output format for kubectl to default to wide?
+
+97
+00:07:41,200 --> 00:07:45,180
+Probably a lot of you or to YAML or to JSON.
+
+98
+00:07:45,180 --> 00:07:49,420
+You probably want for the, for the, for the duration of a session to change that instead
+
+99
+00:07:49,420 --> 00:07:54,300
+of having to use that fucking switch on every single time you go back into your history
+
+100
+00:07:54,300 --> 00:07:54,900
+and go edit it.
+
+101
+00:07:55,480 --> 00:08:00,200
+no amount of z shell or fish you know assistance on the command line is going to overcome
+
+102
+00:08:00,200 --> 00:08:06,040
+the bad design that forces you to put that switch on every command line every time
+
+103
+00:08:06,040 --> 00:08:09,720
+if that had been turned into a stateful configuration parameter i'm sorry i'm
+
+104
+00:08:09,720 --> 00:08:14,920
+swearing i normally don't do that on youtube but this stuff gets me very angry uh yeah ping would
+
+105
+00:08:14,920 --> 00:08:24,600
+have a config if if if we if we you know dare to give ourselves permission to give all commands
+
+106
+00:08:24,600 --> 00:08:33,560
+state and context and rooted you know command trees the world would become a better place
+
+107
+00:08:33,560 --> 00:08:39,320
+and i'm again i'm very grateful to report that this is already sneaking into our world let me
+
+108
+00:08:39,320 --> 00:08:45,880
+show you a few examples so the first one i know of is git the first substantial program to violate
+
+109
+00:08:45,880 --> 00:08:55,880
+the one one thing uh you know do one thing well uh idea was git and and ironically git still
+
+110
+00:08:55,880 --> 00:09:00,320
+fulfills that git is just a a front end there's actually a ton of commands in here
+
+111
+00:09:00,320 --> 00:09:06,540
+so you can git add um i mean it used to be multiple commands right so the old days of doing
+
+112
+00:09:06,540 --> 00:09:13,300
+one thing well and and uh i mean that still applies that that that refactoring into one
+
+113
+00:09:13,300 --> 00:09:20,500
+thing well but but in you know 2022 we've allowed ourselves to say look we have memory we have this
+
+114
+00:09:20,500 --> 00:09:27,020
+space it's okay to put these one thing well things inside of monoliths that travel around and that's
+
+115
+00:09:27,020 --> 00:09:31,060
+what bonsai is by the way and and then that way you know we have the portability of it all but we
+
+116
+00:09:31,060 --> 00:09:37,680
+bring all of that functionality with us so and i mean busybox did this very thing you guys ever
+
+117
+00:09:37,680 --> 00:09:43,040
+seen busybox every single command from the from unix all the all the base units commands we've
+
+118
+00:09:43,040 --> 00:09:47,840
+been this is not new right it's been used it's been it's been multi-call binaries before but
+
+119
+00:09:47,840 --> 00:09:52,960
+busybox busy you know let me do a docker thing so docker you some people might not know this
+
+120
+00:09:52,960 --> 00:09:58,560
+actually i have podman on here let me see if this doesn't work a podman uh dash it dash dash run i
+
+121
+00:09:58,560 --> 00:10:05,600
+mean how how annoying is it that i have to type all that right isn't it i i i mean i am running
+
+122
+00:10:05,600 --> 00:10:09,600
+podman so frequently with these parameters that i would want that to be my default context but i
+
+123
+00:10:09,600 --> 00:10:16,560
+can't do that right it drives me crazy why can't i tell podman or docker that by default i want to
+
+124
+00:10:16,560 --> 00:10:23,600
+remove the the things after i run them i have to type dash dash rm every time because it has
+
+125
+00:10:23,600 --> 00:10:28,960
+no sense of state it should it should and i might actually redo a podman that has it that way but
+
+126
+00:10:28,960 --> 00:10:35,440
+unfortunately no so it still has a command so i'm going to do a run and i just want to show you um
+
+127
+00:10:35,440 --> 00:10:43,040
+alpine which is the most common was the most popular unix distro uh okay fine a docker uh
+
+128
+00:10:43,040 --> 00:10:46,400
+just to get it out of here uh whoops run
+
+129
+00:10:46,400 --> 00:10:52,080
+what am i doing wrong exec alpine right
+
+130
+00:10:52,080 --> 00:11:00,800
+i i cannot remember my doctor commands right now what am i doing wrong people i'm doing something
+
+131
+00:11:00,800 --> 00:11:11,000
+the wrong is it is does it have to be before the flags okay thank you for helping me make my case
+
+132
+00:11:11,000 --> 00:11:20,380
+further i mean how annoying is that oh i'm glad that happened on the stream alive because that's
+
+133
+00:11:20,380 --> 00:11:25,140
+exactly what i'm talking about the flags are part of the command sometimes they're not though there
+
+134
+00:11:25,140 --> 00:11:28,260
+has been several commands where that does not matter where they appear in the command line
+
+135
+00:11:28,260 --> 00:11:34,720
+right but some do yeah whatever i mean it's super annoying it's super annoying because i mean how
+
+136
+00:11:34,720 --> 00:11:39,180
+many times have i written this command i still can't remember it i should have been able to just
+
+137
+00:11:39,180 --> 00:11:45,340
+tab my way through the thing and figure out the syntax if it had had a you know a human friendly
+
+138
+00:11:45,340 --> 00:11:51,500
+you know rooted command tree that i would i would already know what to do right and if one of those
+
+139
+00:11:51,500 --> 00:11:55,540
+commands has helped then i could i could say okay well this particular command has state and i can
+
+140
+00:11:55,540 --> 00:12:01,240
+set the state variables for that thing, such as remove yourself every time, you know, whatever.
+
+141
+00:12:01,240 --> 00:12:04,860
+So, so, so here we are on Alpine. Let me just show you what I'm talking about. So if you go to
+
+142
+00:12:04,860 --> 00:12:11,500
+slash bin and you do ls-l, you'll notice right away that there's a bunch of stuff that's symlinked,
+
+143
+00:12:11,500 --> 00:12:18,140
+right? If you go look at the same stuff on BusyBox, it's hard links. It's actually kind
+
+144
+00:12:18,140 --> 00:12:21,280
+of interesting. You want to see the difference? They're all the same file. They're all the same.
+
+145
+00:12:21,280 --> 00:12:27,760
+this is called a multicol binary and this is a very early version probably the earliest version
+
+146
+00:12:27,760 --> 00:12:36,960
+of a contextual command interface so they maintained you know the one thing
+
+147
+00:12:36,960 --> 00:12:44,320
+good kind of mantra from unix and from the unix philosophy but then they hit it from everybody
+
+148
+00:12:44,320 --> 00:12:49,440
+by making all of them individual commands and those commands are all in a single binary that
+
+149
+00:12:49,440 --> 00:12:54,000
+that binary fits on a floppy disk on a 1.5 megabyte floppy disk that's why busybox was created
+
+150
+00:12:54,000 --> 00:12:59,100
+and and you can go back on a lot of people know this but you can go let's do the same thing let's
+
+151
+00:12:59,100 --> 00:13:06,100
+run busybox this time assuming i can get the command right and you just go into bin here and
+
+152
+00:13:06,100 --> 00:13:11,820
+you'll see uh hard links this time so the way you know it's a hard link because you got 401 hard
+
+153
+00:13:11,820 --> 00:13:15,760
+links here they're all exactly the same size binary and they all look like they're actually
+
+154
+00:13:15,760 --> 00:13:25,840
+separate no they're all hard links and yeah and so yeah this is this is the modern era though so
+
+155
+00:13:25,840 --> 00:13:31,040
+the modern era started with busybox really uh but these days you know the closest thing i mean git
+
+156
+00:13:31,040 --> 00:13:36,000
+was the first one git said you know torvald said you know we got memory i'm gonna put all of the
+
+157
+00:13:36,000 --> 00:13:45,520
+commands in again now git is almost its own you know thing and strictly speaking these command
+
+158
+00:13:45,520 --> 00:13:51,680
+lines that we're using for git or whatever are domain specific languages and you know what if we
+
+159
+00:13:51,680 --> 00:13:57,840
+had treated them like that from the beginning we would have a much better command line world today
+
+160
+00:13:57,840 --> 00:14:04,000
+and i am happy to report that the world has woken up and decided that creating things that are
+
+161
+00:14:04,000 --> 00:14:08,720
+naturally intuitive like git has been i mean i mean obviously there's a lot of selections here
+
+162
+00:14:08,720 --> 00:14:12,800
+but but let me give you another step so you can go to any one of these things right but let me
+
+163
+00:14:12,800 --> 00:14:19,040
+give you another really good example ip the ip command right same thing it's a it's a it's a it's
+
+164
+00:14:19,040 --> 00:14:23,280
+a you want to call it a monolith you want to call it a a command with subcommands whatever you want
+
+165
+00:14:23,280 --> 00:14:30,400
+to call it it has that and you can like kind of keep going right you can do address okay i got that
+
+166
+00:14:30,400 --> 00:14:36,560
+and i go address tab tab oh look i got i can do address change delete flush and help i really
+
+167
+00:14:36,560 --> 00:14:42,160
+really really love this command because i had nothing to do with this command nothing to do
+
+168
+00:14:42,160 --> 00:14:48,840
+do with it i did not even know about it and it has the the creators the brilliant people behind
+
+169
+00:14:48,840 --> 00:14:56,500
+the ip command have created exactly what i created in bonsai to the letter to the letter now they they
+
+170
+00:14:56,500 --> 00:15:03,220
+do allow dashes and stuff like that and but the fact that they put the help command after the
+
+171
+00:15:03,220 --> 00:15:10,500
+command that help is a sub command of the main command is exactly what i did with z so i do z
+
+172
+00:15:10,500 --> 00:15:17,800
+bonsai right so i do z z um my help is way better than that but if i do z unique right everything
+
+173
+00:15:17,800 --> 00:15:23,620
+in bonsai comes with an optional embedded help command so i can type help and i get a man page
+
+174
+00:15:23,620 --> 00:15:28,840
+and this has been structured exactly like the man pages and it you get this help documentation for
+
+175
+00:15:28,840 --> 00:15:36,000
+free with bonsai it automatically detects the sub commands as they have been uh composed into
+
+176
+00:15:36,000 --> 00:15:41,200
+your monolith and at every level in the command tree at every level of the you know the command
+
+177
+00:15:41,200 --> 00:15:49,140
+level uh of your of your command tree you you get a different help command that is specific to the
+
+178
+00:15:49,140 --> 00:15:54,480
+available commands under that section automatically and i built that into bonsai so the fact that the
+
+179
+00:15:54,480 --> 00:15:58,740
+ip people have actually done the same thing and chose to put help there instead of dash h which
+
+180
+00:15:58,740 --> 00:16:05,380
+is probably also going to work nope good for you i love the ip whoever designed the ip command you
+
+181
+00:16:05,380 --> 00:16:11,180
+are brilliant you're a brilliant wonderful people thank you so much for seat for days and and you
+
+182
+00:16:11,180 --> 00:16:14,440
+know there's a lot of other commands so net plan is one i know people don't like net plan but
+
+183
+00:16:14,440 --> 00:16:20,840
+people are starting to wake up and we have git you know cubectl is getting better i think it'll
+
+184
+00:16:20,840 --> 00:16:26,620
+eventually come around and create you know this this kind of interface um but i just i'm just
+
+185
+00:16:26,620 --> 00:16:33,580
+super happy with that now unfortunately uh you know in order to get color here i still couldn't
+
+186
+00:16:33,580 --> 00:16:41,120
+set state so guess what i had to do you're gonna see it aren't you i can't set state so the thing
+
+187
+00:16:41,120 --> 00:16:45,480
+the thing that the people doing these command line interfaces have not yet fully accepted
+
+188
+00:16:45,480 --> 00:16:54,020
+is a way to standardize context and so my term for this and this is going to be the term i'm
+
+189
+00:16:54,020 --> 00:17:01,440
+going to propagate going forward is contextual rooted command trees contextual rooted command
+
+190
+00:17:01,440 --> 00:17:09,340
+entries or stateful rooted command trees stateful contextual the point is that you should be able
+
+191
+00:17:09,340 --> 00:17:16,740
+to set the state of your switches and and do it one at a time so i'm going to go do this one i'm
+
+192
+00:17:16,740 --> 00:17:22,600
+going to go do another one and it's not that most of the time when you want dash c on a thing you
+
+193
+00:17:22,600 --> 00:17:28,840
+always want dash c on a thing right and like for cube ctl how many times have you just wanted the
+
+194
+00:17:28,840 --> 00:17:36,580
+namespace to be for a single command during a kubectl session pretty much never right and so
+
+195
+00:17:36,580 --> 00:17:40,940
+you are forced to go up and redo that exact same command line and rebuild it every time
+
+196
+00:17:40,940 --> 00:17:47,860
+because there's no command to set the default namespace you can in the context but then you
+
+197
+00:17:47,860 --> 00:17:52,280
+have to go through that convoluted context switching crap because because no one has
+
+198
+00:17:52,280 --> 00:17:57,240
+really standardized or thought about a simplified way to do it now i have in bonsai so in bonsai
+
+199
+00:17:57,240 --> 00:18:07,240
+you can actually do var and var is a generic way to capture variables that are stored statefully
+
+200
+00:18:07,240 --> 00:18:15,680
+in a file for everything that uses for everything in the monolith and i really wish that that we
+
+201
+00:18:15,680 --> 00:18:20,560
+could standardize on this so and it so the default way to do this is home rbx rob it goes
+
+202
+00:18:20,560 --> 00:18:25,340
+into your home directory i don't know can you see that my help description is actually specific to
+
+203
+00:18:25,340 --> 00:18:35,600
+my account you know why because i'm running the help command from the command so i have dynamic
+
+204
+00:18:35,600 --> 00:18:41,960
+help that detects your current situation that means all that stateful stuff that we're also
+
+205
+00:18:41,960 --> 00:18:47,400
+adding guess what you can leverage that in your help documentation so when you go man or instead
+
+206
+00:18:47,400 --> 00:18:53,600
+of doing man right you go z whatever help it can actually interrogate the local cache or the
+
+207
+00:18:53,600 --> 00:18:59,780
+variables they've already set and it will display them and your help i mean these are things that
+
+208
+00:18:59,780 --> 00:19:05,460
+that are like next level when it comes to thinking about these these these type of like very extremely
+
+209
+00:19:05,460 --> 00:19:09,480
+human-friendly interfaces and and and i you know just rather than getting angry about it i went
+
+210
+00:19:09,480 --> 00:19:14,320
+ahead and built it i i would like to see these things incorporated into more things but being
+
+211
+00:19:14,320 --> 00:19:19,700
+able to standardize on dot cache z vars i mean you throw away the you throw away the cache
+
+212
+00:19:19,700 --> 00:19:24,200
+oh yeah this is actually probably one of the best use cases for go but you know i mean let me just
+
+213
+00:19:24,200 --> 00:19:29,400
+i i it sounds like i'm selling bounds bonsai here that's not what i started on this but bonsai was
+
+214
+00:19:29,400 --> 00:19:33,880
+you know of course my solution to this but i have a z monolith that that is here just to show you
+
+215
+00:19:33,880 --> 00:19:42,660
+what i'm talking about so um you know and just to show you how easy it is to do this all these are
+
+216
+00:19:42,660 --> 00:19:48,040
+all of the the bonsai branches i call them which are just commands with their own trees
+
+217
+00:19:48,040 --> 00:19:57,420
+and i just import them and they're here that's the end of it i can create my own uh dynamic
+
+218
+00:19:57,420 --> 00:20:02,520
+template variables for my help i can set flags i can create you know if i want to do a multi-call
+
+219
+00:20:02,520 --> 00:20:08,000
+i can do that um here is a here is a parent command so this is this is a command is definitely
+
+220
+00:20:08,000 --> 00:20:10,520
+i mean you have to get into bonsai i'll do a whole thing about bonsai i'm gonna write a book
+
+221
+00:20:10,520 --> 00:20:13,820
+about bonsai actually the reason i'm doing all this keg stuff it's got a lot of books to write
+
+222
+00:20:13,820 --> 00:20:18,700
+and one of the books i want to write is is is bonsai the book about bonsai the bonsai guide
+
+223
+00:20:18,700 --> 00:20:22,720
+because i think and here's here's the shortcuts here's all my shortcuts through the command tree
+
+224
+00:20:22,720 --> 00:20:32,540
+that goes into the monolith so i can bypass some things right um and and stuff um and here it says
+
+225
+00:20:32,540 --> 00:20:37,220
+uh and there's i mean here's the example of the help template which just uses the most amazing
+
+226
+00:20:37,220 --> 00:20:41,620
+templating system in the world the go templating system is by far the most powerful that's ever
+
+227
+00:20:41,620 --> 00:20:46,900
+have been created. Uh, it's so easy to create extensive, extensible, um, syntax for your
+
+228
+00:20:46,900 --> 00:20:51,660
+templates and everything. Anyway, so that's it. The rest of this stuff is all pulled in from
+
+229
+00:20:51,660 --> 00:20:56,480
+these other things, including local stuff. So the env go, this is a sub command. I just wrote
+
+230
+00:20:56,480 --> 00:21:00,720
+really quickly. I was like, Hey, I just want to print my environment variables. And I, you know,
+
+231
+00:21:00,720 --> 00:21:04,120
+just some quick command stuff. I don't want to get too much into Buzai. I just wanted to show,
+
+232
+00:21:04,120 --> 00:21:08,360
+you know, I wrote some TMUX stuff. I'm in the middle of converting all of my
+
+233
+00:21:08,360 --> 00:21:13,160
+bash scripts into a single z monolith that i can copy onto any target system including things that
+
+234
+00:21:13,160 --> 00:21:18,640
+running any shell on planet earth because because this is a binary it doesn't care how it's being
+
+235
+00:21:18,640 --> 00:21:24,520
+executed at all and one of the things i haven't added yet is i want to add completion so that if
+
+236
+00:21:24,520 --> 00:21:28,460
+you i don't have this yet but if i were right now if i just do z enter it shows me the help
+
+237
+00:21:28,460 --> 00:21:35,000
+but i am going to add so if you if you wish to you can set up the default shell
+
+238
+00:21:35,000 --> 00:21:40,860
+and when you do z enter what it'll do is it'll it'll put you into a tab completion terminal mode
+
+239
+00:21:40,860 --> 00:21:50,300
+uh that's supported on any on any shell whatsoever including dos so if and when we get that because
+
+240
+00:21:50,300 --> 00:21:55,740
+that library has already been written i mean gh already uses it right so the gh tool already uses
+
+241
+00:21:55,740 --> 00:22:02,560
+something to this effect so it'll create uh repo create you're seeing this more and more it has
+
+242
+00:22:02,560 --> 00:22:07,020
+this whole terminal interactive it's like a little sort of it's not truly a command line it's an
+
+243
+00:22:07,020 --> 00:22:13,640
+interactive terminal session but but but for places that don't have completion uh i want to
+
+244
+00:22:13,640 --> 00:22:17,000
+be able to just go z enter and then enter a command and hit tab and have it find the right
+
+245
+00:22:17,000 --> 00:22:22,140
+command on anything anything anything whatsoever because because the completion will then be built
+
+246
+00:22:22,140 --> 00:22:29,360
+into uh the monolith itself in a very tiny like micro shell if you will um so that that haven't
+
+247
+00:22:29,360 --> 00:22:34,380
+built that yet, but that's coming. And to me, that's where we're going. You know, we have these
+
+248
+00:22:34,380 --> 00:22:42,820
+other things here. You know, I have my POMO command is in here. And POMO start. And there's
+
+249
+00:22:42,820 --> 00:22:50,160
+my POMO up in the corner. ZPOMO stop. Anyway, so that's what I, I don't know, what should we call
+
+250
+00:22:50,160 --> 00:22:55,740
+them? Should we call them stateful or contextual? What should we call them? I think we should call
+
+251
+00:22:55,740 --> 00:23:03,220
+them stateful rooted commanderies uh that's what i think i think they're stateful i think stateful
+
+252
+00:23:03,220 --> 00:23:08,820
+is the right word because because they do have state i mean you know the a sub command might you
+
+253
+00:23:08,820 --> 00:23:14,840
+know it switches and stuff might be changed now i also have a config command which is for you know
+
+254
+00:23:14,840 --> 00:23:19,680
+that throws you into a config yaml file and lets you change your configuration for your local system
+
+255
+00:23:19,680 --> 00:23:23,980
+for your local z bonsai command and that stuff's not meant to be temporary cache and that's the
+
+256
+00:23:23,980 --> 00:23:29,820
+of thing you would copy around with you in your dot files uh but the vars the vars uh you know
+
+257
+00:23:29,820 --> 00:23:32,860
+bonsai tree those are all optional by the way you don't have to put those into your bonsai tree if
+
+258
+00:23:32,860 --> 00:23:38,540
+you don't want but if you do put the vars uh the vars into your bonsai tree you get stuff under dot
+
+259
+00:23:38,540 --> 00:23:43,340
+cache but then if you go onto another system and you don't take your cache with you you just get
+
+260
+00:23:43,340 --> 00:23:48,700
+the defaults for all your your commands uh unless you you know and that's it's up to you to kind of
+
+261
+00:23:48,700 --> 00:23:56,780
+decide whether you want to implement uh your bonsai tree command uh using config uh so which
+
+262
+00:23:56,780 --> 00:24:02,540
+you know can use a centralized config by the way one config for an entire monolith um and because
+
+263
+00:24:02,540 --> 00:24:10,300
+you know you're able to like drill down and uh versus um you know having having cached variables
+
+264
+00:24:10,300 --> 00:24:15,340
+that are that are that are there now you know the amount of time it takes to read from those
+
+265
+00:24:15,340 --> 00:24:21,420
+those variables and all that stuff is so infinitesimally small that it's not an issue.
+
+266
+00:24:21,420 --> 00:24:22,180
+It's not an issue.
+
+267
+00:24:22,180 --> 00:24:26,140
+It might've been an issue in 1976, but it's, you know, it's not anymore.
+
+268
+00:24:26,140 --> 00:24:28,960
+So, so that's, that's what that's about.
+
+269
+00:24:28,960 --> 00:24:30,840
+That's really all I have to say about that.
+
+270
+00:24:30,840 --> 00:24:34,860
+So I, I encourage people to, to play around.
+
+271
+00:24:34,860 --> 00:24:41,500
+And if you discover a stateful rooted node tree, rooted command tree somewhere, somewhere,
+
+272
+00:24:42,200 --> 00:24:48,940
+um, let me know and we can, you know, put these together. I'd really like to kind of see
+
+273
+00:24:48,940 --> 00:24:56,220
+how the world is waking up and throwing get opt out. Thank God. Uh, you know, dashes be damned.
+
+274
+00:24:56,220 --> 00:25:03,000
+Uh, you know, I, the other great thing about this is that these interfaces that we're building
+
+275
+00:25:03,000 --> 00:25:10,000
+can easily be spoken. If you pick words that are real, if you, I've, I've tested this on my,
+
+276
+00:25:10,000 --> 00:25:16,000
+on my pixel my google pixel with natural language so people people are already using command lines
+
+277
+00:25:16,000 --> 00:25:22,320
+we have like sales people using command lines because they're using uh slack right so somebody
+
+278
+00:25:22,320 --> 00:25:26,880
+writes a slack bot or a twitch bot and you know maybe they put an exclamation point in front of
+
+279
+00:25:26,880 --> 00:25:33,120
+it but they put a bot in there and then the bot is is processing natural you know processing these
+
+280
+00:25:33,120 --> 00:25:39,840
+messages all the time and those messages are real so so the more realistic and and human that we
+
+281
+00:25:39,840 --> 00:25:43,280
+make our interfaces the simpler we make them without all the dashes you can never do this with
+
+282
+00:25:43,280 --> 00:25:48,000
+get opt right but but if we actually move to a stable rooted no tree command kind of situation
+
+283
+00:25:48,000 --> 00:25:55,760
+all of our commands on the command line can be directly implemented as bot commands with no
+
+284
+00:25:55,760 --> 00:26:01,360
+modification and now you can go into your favorite chat app in slack or in twitch or whatever
+
+285
+00:26:01,360 --> 00:26:09,040
+and you can speak your commands to the thing and that is really the future now you don't need a
+
+286
+00:26:09,840 --> 00:26:14,640
+machine learning algorithm to process every possible thing here you just need the definition
+
+287
+00:26:14,640 --> 00:26:21,220
+of a domain specific language so that you can tell your bot or your system or whatever about it
+
+288
+00:26:21,220 --> 00:26:26,540
+and then do it alexa's already doing this series already doing this they already have got in fact
+
+289
+00:26:26,540 --> 00:26:30,980
+if you go out if you've ever written on alexa uh conversational command i was really into
+
+290
+00:26:30,980 --> 00:26:36,620
+conversational ui for a long time about four years ago i created a thing called skizix and
+
+291
+00:26:36,620 --> 00:26:39,940
+and SAVA, which is conversational assistant virtual agent.
+
+292
+00:26:39,940 --> 00:26:43,040
+But I haven't gone anywhere with that since then.
+
+293
+00:26:43,040 --> 00:26:44,600
+But I do believe that the future
+
+294
+00:26:44,600 --> 00:26:46,180
+is going to be conversational interfaces.
+
+295
+00:26:46,180 --> 00:26:48,700
+So the more we can start using
+
+296
+00:26:48,700 --> 00:26:50,380
+stateful rooted node tree commands,
+
+297
+00:26:50,380 --> 00:26:51,980
+the closer we're going to get
+
+298
+00:26:51,980 --> 00:26:53,560
+to conversational interactions
+
+299
+00:26:53,560 --> 00:26:55,160
+with our computerized systems.
+
+300
+00:26:55,160 --> 00:26:59,620
+To those, you know, sci-fis in the 1970s
+
+301
+00:26:59,620 --> 00:27:01,340
+that we saw where people were talking to the computers
+
+302
+00:27:01,340 --> 00:27:02,160
+and telling them what to do.
+
+303
+00:27:02,160 --> 00:27:05,640
+Until we create conversation,
+
+304
+00:27:05,740 --> 00:27:08,440
+until we get to the point where we're getting rid of get ops,
+
+305
+00:27:08,440 --> 00:27:13,760
+I can run an IP command by speaking it into my command line
+
+306
+00:27:13,760 --> 00:27:14,780
+if I had a voice interface.
+
+307
+00:27:14,780 --> 00:27:16,620
+I can do it.
+
+308
+00:27:16,620 --> 00:27:20,860
+I can't do that with GPG.
+
+309
+00:27:20,860 --> 00:27:24,800
+Imagine that example.
+
+310
+00:27:24,800 --> 00:27:27,980
+I want to create a new GPG key, right?
+
+311
+00:27:27,980 --> 00:27:29,720
+Or I want to encrypt something with GPG.
+
+312
+00:27:29,720 --> 00:27:32,920
+Can I speak the command to my computer at this moment and have it work?
+
+313
+00:27:32,920 --> 00:27:33,180
+No.
+
+314
+00:27:34,920 --> 00:27:48,260
+But if I wanted to look up the current IP address for a specific Ethernet configuration, assuming my conversational interface let me spell out individual Ethernet IDs, which would be great if some of the conversational UIs would start to allow that.
+
+315
+00:27:48,260 --> 00:27:52,800
+If they would have a keyword that said spell blah, blah, blah or whatever, we could actually start doing that.
+
+316
+00:27:52,800 --> 00:27:59,940
+And then we can start using our fancy microphones to write code or to interact with these systems.
+
+317
+00:27:59,940 --> 00:28:03,920
+And we will not ever be able to do that until the world wakes up as it has been
+
+318
+00:28:03,920 --> 00:28:07,760
+and starts using stateful rooted node command trees.
+
+319
+00:28:07,760 --> 00:28:13,000
+Or if you wish, just natural language command line UIs, which is what it is.
+
+320
+00:28:13,000 --> 00:28:15,900
+I mean, I kind of think that's probably the better way to say it.
+
+321
+00:28:15,900 --> 00:28:19,760
+We should start to use natural language command line UIs.
+
+322
+00:28:20,620 --> 00:28:26,960
+and maybe that means that we put you know we we make certain words optional maybe maybe we do maybe
+
+323
+00:28:26,960 --> 00:28:30,460
+we say if somebody puts an article in there or something that we you know they don't have to
+
+324
+00:28:30,460 --> 00:28:35,480
+talk like a robot to interact with their command line conversational ui maybe maybe we we we use
+
+325
+00:28:35,480 --> 00:28:40,600
+regular expressions actually that's that's what skizix and kava were they actually i i wrote an
+
+326
+00:28:40,600 --> 00:28:45,960
+app it's i gotta go find it again but i started writing a conversational ui that used a regular
+
+327
+00:28:45,960 --> 00:28:53,960
+expression to match any of the root node tree commands and now that I think about it that's
+
+328
+00:28:53,960 --> 00:29:03,520
+probably something we could add to bonsai the only problem with that is that right now the the way
+
+329
+00:29:03,520 --> 00:29:09,000
+that the the node tree works you have to have a single unique you know thing through it but if we
+
+330
+00:29:09,000 --> 00:29:16,900
+could ever create a way to, to add helper words that are ignored, you know, the, or whatever
+
+331
+00:29:16,900 --> 00:29:22,020
+without going full-blown machine learning algorithm model, you know, or we could, we
+
+332
+00:29:22,020 --> 00:29:27,820
+could actually start speaking in very, very natural ways to our, to our, to our monoliths
+
+333
+00:29:27,820 --> 00:29:28,700
+and do things like that.
+
+334
+00:29:28,700 --> 00:29:32,860
+So, and, and I, I look forward to the day, I mean, just being able to tab through something
+
+335
+00:29:32,860 --> 00:29:37,840
+to me is like, it's like plenty, plenty good for now, because I don't like reading about
+
+336
+00:29:37,840 --> 00:29:38,500
+all the help and everything.
+
+337
+00:29:38,600 --> 00:29:44,560
+I think you should be able to immediately understand what your options are on any command just by hitting tab.
+
+338
+00:29:44,560 --> 00:29:49,040
+I mean, if you can't do that, if you have to go slog through a man page,
+
+339
+00:29:49,040 --> 00:29:53,900
+I mean, you should be able to see boom and see all your options and go, hmm, this one looks really good.
+
+340
+00:29:53,900 --> 00:29:57,180
+And, you know, to Cobra's credit, I will tell them this.
+
+341
+00:29:57,180 --> 00:30:04,060
+I, they, you know, if you tab tab through this, wait, that's not the one I'm thinking of.
+
+342
+00:30:04,060 --> 00:30:07,020
+Which is the one that does it?
+
+343
+00:30:07,080 --> 00:30:19,620
+There's one that will actually give you a summary, like a very long-winded description.
+
+344
+00:30:19,620 --> 00:30:20,240
+Oh, no, GH.
+
+345
+00:30:20,240 --> 00:30:25,760
+It'll give you a long-winded description, and it runs it into more and everything when you do this, right?
+
+346
+00:30:25,760 --> 00:30:32,400
+And I do find that kind of interesting that it does that.
+
+347
+00:30:33,700 --> 00:30:40,560
+The reason is the way it's doing that is it's actually running a shell script in order to get you that.
+
+348
+00:30:40,560 --> 00:30:42,260
+And that's that's a bonsai thing.
+
+349
+00:30:42,260 --> 00:30:46,420
+And that that's very shell dependent and they have different versions for each shell.
+
+350
+00:30:46,420 --> 00:30:50,740
+And I I feel like that's nice and all, but I it's not it's definitely not portable.
+
+351
+00:30:50,740 --> 00:30:58,920
+So but I want to show this because it does show how you could break down, you know, the description of what each of the things are.
+
+352
+00:30:58,920 --> 00:31:00,580
+But I don't even think you really need that.
+
+353
+00:31:00,580 --> 00:31:09,280
+I think you just need to be able to just do Z tab tab and you should be able to get to look at
+
+354
+00:31:09,280 --> 00:31:15,120
+you know all of these different things and go hmm what is that one about right and then just do path
+
+355
+00:31:15,120 --> 00:31:21,660
+help and you can see the help okay path doesn't have that path must be a shortcut to something
+
+356
+00:31:21,660 --> 00:31:26,560
+else and I actually don't know which one it is it is a shortcut I probably should have a shortcuts
+
+357
+00:31:26,560 --> 00:31:31,540
+command or something that is that is something that i want to look at so i mean help here will
+
+358
+00:31:31,540 --> 00:31:38,500
+show me i think actually my help does show my shortcuts it does there it goes uh it does yay
+
+359
+00:31:38,500 --> 00:31:46,680
+i did something good so path path thing is env get path so if i were to do z env uh help
+
+360
+00:31:46,680 --> 00:31:55,120
+and that would give me that and you can actually do help help help help i'm being repressed um so
+
+361
+00:31:55,120 --> 00:32:00,300
+So, yeah, you can actually, the help command has a bunch of subcommands and it does its
+
+362
+00:32:00,300 --> 00:32:01,160
+own parsing of the thing.
+
+363
+00:32:01,160 --> 00:32:04,500
+So, I mean, that's all I have for this YouTube video.
+
+364
+00:32:04,500 --> 00:32:10,900
+But I encourage you, as I said, to consider, you know, making human-friendly interfaces
+
+365
+00:32:10,900 --> 00:32:11,580
+at the end of the day.
+
+366
+00:32:11,580 --> 00:32:12,520
+That's what we're talking about.
+
+367
+00:32:12,520 --> 00:32:14,880
+And human-friendly these days means conversational.
+
+368
+00:32:14,880 --> 00:32:19,140
+And that, in this case, means, you know, a stateful commentary.
+
+369
+00:32:19,140 --> 00:32:24,120
+And I'm going to just shorten it.
+
+370
+00:32:24,220 --> 00:32:25,720
+I'm going to say stateful command trees.
+
+371
+00:32:25,720 --> 00:32:31,080
+And there, we made up a new term.
+
+372
+00:32:31,080 --> 00:32:33,580
+Let me know what you think in the comments below.
+
+373
+00:32:33,580 --> 00:32:36,780
+Am I YouTube-y enough yet?
+

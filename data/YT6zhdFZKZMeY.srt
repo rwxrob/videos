@@ -1,0 +1,2724 @@
+1
+00:00:00,000 --> 00:00:09,260
+let me go try my pagan tool or is it if i have an error
+
+2
+00:00:09,260 --> 00:00:13,600
+i'm trying to get an example here pagan
+
+3
+00:00:13,600 --> 00:00:23,240
+testing system test data here no metadata in here all right so that's how pagan renders
+
+4
+00:00:23,240 --> 00:00:26,780
+the AST in long form
+
+5
+00:00:26,780 --> 00:00:31,340
+I can actually do short form as well
+
+6
+00:00:31,340 --> 00:00:33,880
+and short form is
+
+7
+00:00:33,880 --> 00:00:38,140
+nice and terse so that it can be parsed really effectively
+
+8
+00:00:38,140 --> 00:00:41,600
+the most effectively possible through JSON but the problem is
+
+9
+00:00:41,600 --> 00:00:43,620
+if there's anything wrong with that
+
+10
+00:00:43,620 --> 00:00:49,280
+the error messages are a little bit off and I might have to go through and tweak
+
+11
+00:00:49,280 --> 00:00:56,520
+some of them to get them to be positioned. The reason that that's an issue, so if I go over here
+
+12
+00:00:56,520 --> 00:01:01,920
+and I break something, right? So if I say, well, it can't be with underscore, right? Well, that's
+
+13
+00:01:01,920 --> 00:01:08,400
+relatively easy. It's going to give me the error. Say, sorry, expected the definition commit comma
+
+14
+00:01:08,400 --> 00:01:15,040
+inline while parsing grammar at the underscore position 111. So that's correct. But if we move
+
+15
+00:01:15,040 --> 00:01:24,060
+it, and I put it right here, if I say simple, and I put like some illegal character in here,
+
+16
+00:01:24,060 --> 00:01:29,160
+right, it'll give me a different error. Oops, I shouldn't have parsed actually.
+
+17
+00:01:29,160 --> 00:01:34,500
+That's interesting. I shouldn't have parsed.
+
+18
+00:01:34,500 --> 00:01:44,380
+Oh, I have another bug. I think that that is allowing that because it's
+
+19
+00:01:45,040 --> 00:01:47,380
+it's thinking that it's a negative look ahead.
+
+20
+00:01:47,380 --> 00:01:51,200
+Well, so much for that.
+
+21
+00:01:51,200 --> 00:01:54,440
+Let's do, I don't know, let's do this.
+
+22
+00:01:54,440 --> 00:01:55,680
+Let's put like some random thing.
+
+23
+00:01:55,680 --> 00:01:56,720
+That's definitely an error.
+
+24
+00:01:56,720 --> 00:02:01,020
+So that should be, why are you not?
+
+25
+00:02:01,020 --> 00:02:03,160
+Oh, no, it's not an error.
+
+26
+00:02:03,160 --> 00:02:04,140
+Nevermind.
+
+27
+00:02:04,140 --> 00:02:09,320
+Well, the fact that it's not reporting it as an error
+
+28
+00:02:09,320 --> 00:02:09,920
+is an error.
+
+29
+00:02:13,160 --> 00:02:16,580
+And I just, yeah, I definitely have another error in here.
+
+30
+00:02:16,580 --> 00:02:20,380
+But the one I'm trying to get is to get it to report to the right thing.
+
+31
+00:02:20,380 --> 00:02:22,940
+This is not, this is still alpha software.
+
+32
+00:02:22,940 --> 00:02:26,820
+This is the first command tool to use the ASD.
+
+33
+00:02:26,820 --> 00:02:27,900
+It could be in the grammar.
+
+34
+00:02:27,900 --> 00:02:29,360
+In fact, I'm sure it's in the grammar.
+
+35
+00:02:29,360 --> 00:02:33,460
+So that actually worked.
+
+36
+00:02:33,460 --> 00:02:35,880
+It just, let's not do this version.
+
+37
+00:02:35,880 --> 00:02:37,360
+Let's do the easy version.
+
+38
+00:02:37,360 --> 00:02:39,960
+So yeah, this just read all the way up to the star.
+
+39
+00:02:39,960 --> 00:02:40,880
+It's like, yeah, you're fine.
+
+40
+00:02:41,660 --> 00:02:43,800
+And then anything after that is an error.
+
+41
+00:02:43,800 --> 00:02:45,060
+So I just forgot it.
+
+42
+00:02:45,060 --> 00:02:49,540
+And that doesn't, that doesn't, that's not chopping.
+
+43
+00:02:49,540 --> 00:02:50,380
+That's a different error.
+
+44
+00:02:50,380 --> 00:02:51,360
+I'm going to go add that right now.
+
+45
+00:02:51,360 --> 00:02:53,840
+So new issue.
+
+46
+00:02:53,840 --> 00:03:02,320
+So we have, so error.
+
+47
+00:03:02,320 --> 00:03:09,860
+Well, you know, I actually, I think I relatively recently added this because I, I didn't want
+
+48
+00:03:09,860 --> 00:03:18,640
+have to check for the any character after the end. Um, this is the whole not, uh, related
+
+49
+00:03:18,640 --> 00:03:34,440
+to removing, um, not, uh, not any, uh, false, uh, false. I don't know if it's a false positive.
+
+50
+00:03:34,440 --> 00:03:43,720
+sort of is a false positive um the following should not pass
+
+51
+00:03:43,720 --> 00:03:54,680
+i really really really want to start this is it's like it's all like a chicken and the egg
+
+52
+00:03:54,680 --> 00:04:00,820
+situation because i want to write my comma mark is done they have this this huge readme file that
+
+53
+00:04:00,820 --> 00:04:03,260
+It has code blocks that it uses to put examples
+
+54
+00:04:03,260 --> 00:04:05,080
+and then what the AST should be afterwards.
+
+55
+00:04:05,080 --> 00:04:10,460
+And I definitely want to add that,
+
+56
+00:04:10,460 --> 00:04:15,700
+but it's kind of as I can't do that
+
+57
+00:04:15,700 --> 00:04:16,880
+until I can start parsing the thing
+
+58
+00:04:16,880 --> 00:04:18,780
+to get those example tests out of there
+
+59
+00:04:18,780 --> 00:04:19,700
+and then generate them.
+
+60
+00:04:19,700 --> 00:04:22,060
+So I need some test generation.
+
+61
+00:04:22,060 --> 00:04:24,180
+So it's almost like I need the tool
+
+62
+00:04:24,180 --> 00:04:25,860
+in order to generate some of the other tools
+
+63
+00:04:25,860 --> 00:04:27,320
+that are going to be really awesome
+
+64
+00:04:27,320 --> 00:04:29,180
+in terms of auto-generating test code.
+
+65
+00:04:30,820 --> 00:04:47,480
+And I keep doing these tiny little things, I mean, the main grammar works fine, so these are the final bits of polish that have to happen before we go with a 1.0 release, and that's why I have it pulled back, and it's just a 1.0, it's just an alpha, I do 1.0 alpha on this.
+
+66
+00:04:48,620 --> 00:04:52,900
+So I'm going to actually include this specific example I just ran into in this issue.
+
+67
+00:04:58,520 --> 00:05:23,640
+Currently it is passing, it is parsing without an error as, but only returning up to, but
+
+68
+00:05:23,640 --> 00:05:31,880
+only returning, um, part of the AST. All right. So let's do this. This is JSON.
+
+69
+00:05:31,880 --> 00:05:38,740
+Do, do, do, do, do. I mean, this is actually marked down if you're not aware or not familiar
+
+70
+00:05:38,740 --> 00:05:42,160
+with that. It's one of the reasons I like being able to have the AST as JSON because
+
+71
+00:05:42,160 --> 00:05:53,120
+then I can have it, you know, pretty. Um, all right. So I can just cat that actually.
+
+72
+00:05:53,640 --> 00:05:59,440
+Oopsie
+
+73
+00:05:59,440 --> 00:06:03,480
+God damn it
+
+74
+00:06:03,480 --> 00:06:07,420
+Please tell me I did not just delete that whole thing
+
+75
+00:06:07,420 --> 00:06:08,660
+I think I did
+
+76
+00:06:08,660 --> 00:06:11,180
+I am so
+
+77
+00:06:11,180 --> 00:06:13,160
+Bad today
+
+78
+00:06:13,160 --> 00:06:14,500
+You know what it is
+
+79
+00:06:14,500 --> 00:06:15,280
+Is it's like
+
+80
+00:06:15,280 --> 00:06:19,300
+I sometimes forget I'm using a graphic interface
+
+81
+00:06:19,300 --> 00:06:21,460
+Not sometimes
+
+82
+00:06:21,460 --> 00:06:22,060
+Often
+
+83
+00:06:22,060 --> 00:06:29,100
+i'm just going to pretend like there's a pagan type which there isn't it would be cool if there
+
+84
+00:06:29,100 --> 00:06:40,060
+were um this is all screwed up so i have to get that again plan check check i'm in zero
+
+85
+00:06:40,060 --> 00:06:44,340
+i just i'm going to copy the whole thing over
+
+86
+00:06:44,340 --> 00:06:47,860
+Uh, here we go
+
+87
+00:06:47,860 --> 00:06:52,320
+I'll paste that in there
+
+88
+00:06:52,320 --> 00:06:56,140
+Preview
+
+89
+00:06:56,140 --> 00:06:57,580
+Hey, pretty
+
+90
+00:06:57,580 --> 00:06:58,820
+Pretty
+
+91
+00:06:58,820 --> 00:07:02,540
+Uh, to do
+
+92
+00:07:02,540 --> 00:07:04,900
+What kind of issue is this
+
+93
+00:07:04,900 --> 00:07:06,980
+Milestones
+
+94
+00:07:06,980 --> 00:07:08,160
+Labels
+
+95
+00:07:08,160 --> 00:07:10,460
+Definitely bug
+
+96
+00:07:10,460 --> 00:07:12,900
+That's a critical bug
+
+97
+00:07:12,900 --> 00:07:15,300
+Critical bug
+
+98
+00:07:15,300 --> 00:07:20,640
+It's been fun actually
+
+99
+00:07:20,640 --> 00:07:22,440
+Using Git properly
+
+100
+00:07:22,440 --> 00:07:23,700
+I know everybody out there is like
+
+101
+00:07:23,700 --> 00:07:24,660
+Oh I use Git all the time
+
+102
+00:07:24,660 --> 00:07:28,080
+I have not had a lot of
+
+103
+00:07:28,080 --> 00:07:29,880
+Collaborative experience
+
+104
+00:07:29,880 --> 00:07:31,140
+Using Git on a large team
+
+105
+00:07:31,140 --> 00:07:33,800
+I've done a lot of little contributions here and there
+
+106
+00:07:33,800 --> 00:07:35,860
+It's kind of fun to actually run a project
+
+107
+00:07:35,860 --> 00:07:37,980
+I'll tell you what, a lot of it is different
+
+108
+00:07:37,980 --> 00:07:40,020
+On GitLab from when I was doing
+
+109
+00:07:40,020 --> 00:07:41,740
+On GitHub and it's not necessarily better
+
+110
+00:07:41,740 --> 00:07:43,360
+that particular part of it
+
+111
+00:07:43,360 --> 00:07:44,720
+the software management
+
+112
+00:07:44,720 --> 00:07:45,140
+is not very
+
+113
+00:07:45,140 --> 00:07:45,940
+other than permissions
+
+114
+00:07:45,940 --> 00:07:46,920
+permissions are really great
+
+115
+00:07:46,920 --> 00:07:47,540
+because you can like
+
+116
+00:07:47,540 --> 00:07:48,760
+set them for an entire group
+
+117
+00:07:48,760 --> 00:07:49,740
+and then all the projects
+
+118
+00:07:49,740 --> 00:07:50,380
+under that group
+
+119
+00:07:50,380 --> 00:07:52,740
+kind of
+
+120
+00:07:52,740 --> 00:07:53,580
+you know
+
+121
+00:07:53,580 --> 00:07:55,620
+descend down
+
+122
+00:07:55,620 --> 00:07:57,900
+so but that's actually
+
+123
+00:07:57,900 --> 00:07:59,160
+not the bug I was working on
+
+124
+00:07:59,160 --> 00:07:59,720
+so I'm going to return
+
+125
+00:07:59,720 --> 00:08:01,060
+to the bug I was working on
+
+126
+00:08:01,060 --> 00:08:02,360
+and
+
+127
+00:08:02,360 --> 00:08:04,480
+try to recreate that
+
+128
+00:08:04,480 --> 00:08:05,440
+so
+
+129
+00:08:05,440 --> 00:08:07,980
+the bug I have
+
+130
+00:08:07,980 --> 00:08:08,640
+is that
+
+131
+00:08:08,640 --> 00:08:13,240
+if there's something out of line
+
+132
+00:08:13,240 --> 00:08:17,360
+the position is incorrect
+
+133
+00:08:17,360 --> 00:08:19,700
+so if I put it like this you can't end with an underscore
+
+134
+00:08:19,700 --> 00:08:22,680
+hopefully this will be one, let's try
+
+135
+00:08:22,680 --> 00:08:29,500
+and the reason for this is because
+
+136
+00:08:29,500 --> 00:08:34,740
+it's trying to parse this piece out
+
+137
+00:08:34,740 --> 00:08:39,820
+and what it's saying is
+
+138
+00:08:39,820 --> 00:08:42,980
+okay so the entire rule for parsing this thing
+
+139
+00:08:42,980 --> 00:08:46,260
+is a definition
+
+140
+00:08:46,260 --> 00:08:49,920
+and then so let's see expected definition
+
+141
+00:08:49,920 --> 00:08:53,980
+and come end of line so end of line plus so it was it got through
+
+142
+00:08:53,980 --> 00:08:56,960
+all of this okay and then
+
+143
+00:08:56,960 --> 00:09:01,720
+it hit this thing right here which wasn't there actually
+
+144
+00:09:01,720 --> 00:09:07,840
+let me cat that get a fresh one and it got to the underscore which it got the position right so let's
+
+145
+00:09:07,840 --> 00:09:13,000
+look at here so no it didn't no it didn't even increment the position i think what's happening is
+
+146
+00:09:13,000 --> 00:09:21,720
+it's um what's it called it's doing the reverts because it's the entire thing that was being
+
+147
+00:09:21,720 --> 00:09:27,180
+parsed and see that that gives you a hint of that that so this is so it was it was parsing grammar
+
+148
+00:09:27,180 --> 00:09:38,960
+which was you know the top level thing and that um could not work so it couldn't it couldn't even
+
+149
+00:09:38,960 --> 00:09:44,640
+parse this this is the definition so the definition failed so in this case the definition failed
+
+150
+00:09:44,640 --> 00:09:52,180
+but it's not being broken down into detail and that's something I kind of want to look at because
+
+151
+00:09:52,180 --> 00:09:59,060
+I would rather have it show the exact the exact character that's causing the problem and I we only
+
+152
+00:09:59,060 --> 00:10:03,680
+added errors recently so I added at least minimally something that was an error instead of just null
+
+153
+00:10:03,680 --> 00:10:08,660
+and I always knew that we were going to have to add that but but I have a feeling we're going to
+
+154
+00:10:08,660 --> 00:10:15,200
+have to zoom down and get really really precise and probably not roll back the position of the
+
+155
+00:10:15,200 --> 00:10:22,100
+parser when we get those errors which is what we're doing right now so this also makes me want
+
+156
+00:10:22,100 --> 00:10:25,980
+to be able to trace the parser per character when it hits an error. I want to do that graphically at
+
+157
+00:10:25,980 --> 00:10:31,440
+some point. So we need to do this. We need to look at the grammar and kind of trace what it's doing.
+
+158
+00:10:31,440 --> 00:10:45,780
+So let's also look at the spec. So the spec itself is, hang on, the spec, the grammar spec is
+
+159
+00:10:45,780 --> 00:10:50,520
+at the very top, so we get a grammar
+
+160
+00:10:50,520 --> 00:10:53,840
+and it's got metacopyright and license, it skips all that
+
+161
+00:10:53,840 --> 00:10:58,380
+and it comes to comment and it skips all that
+
+162
+00:10:58,380 --> 00:11:01,560
+and then it gets, so this is the line, so it gets the definition and comment line
+
+163
+00:11:01,560 --> 00:11:06,340
+and definition is the first thing it's trying to parse, but it's not telling us that precisely
+
+164
+00:11:06,340 --> 00:11:10,440
+it's telling us though that it was being, the error is happening while it's trying to parse
+
+165
+00:11:10,440 --> 00:11:14,520
+grammar, which means it's in the grammar parser, so we can go look
+
+166
+00:11:14,520 --> 00:11:18,140
+at the grammar parser here
+
+167
+00:11:18,140 --> 00:11:24,480
+and maybe have to do some low-level
+
+168
+00:11:24,480 --> 00:11:28,620
+stuff. It's going to take me a while, I have a feeling.
+
+169
+00:11:28,620 --> 00:11:31,940
+I'm going to be in this department at least, I would think, probably a year or more.
+
+170
+00:11:31,940 --> 00:11:36,400
+Still looking for contract work, though. That includes Canada.
+
+171
+00:11:36,400 --> 00:11:40,840
+Yeah, I did reach out to a few people
+
+172
+00:11:40,840 --> 00:11:48,300
+today contractors um let's see what see what happens there on the ongoing saga where artibix
+
+173
+00:11:48,300 --> 00:11:56,940
+rob and artibix wife are going to live over the next year or so um so here we go we have this
+
+174
+00:11:56,940 --> 00:12:07,380
+grammar thing is being parsed and it's actually trig big tricky tripping on this so but it's not
+
+175
+00:12:07,380 --> 00:12:20,520
+throwing an error. And that is a sort of lazy way to do it. I'm also kind of pausing because
+
+176
+00:12:20,520 --> 00:12:26,800
+I want to feel, I want to see if there's some way to get more precise with the errors in
+
+177
+00:12:26,800 --> 00:12:31,460
+a way that can be co-generated. And we haven't got into that yet. That's going to really
+
+178
+00:12:31,460 --> 00:12:36,080
+be a can of worms it's not I mean it's doable but it's going to be going to be
+
+179
+00:12:36,080 --> 00:12:40,640
+fun I think it's the front again huge problems with the latest about the
+
+180
+00:12:40,640 --> 00:12:50,360
+Firefox today oh wow I have no idea I just restreamed everything so so this is
+
+181
+00:12:50,360 --> 00:12:56,260
+one of those cases because the entire thing is optional I can't write a
+
+182
+00:12:56,260 --> 00:13:04,720
+to parse it off by one error. So because we have this plus error, we have to count up
+
+183
+00:13:04,720 --> 00:13:12,300
+them all. And all the errors that happen are insignificant until, you know, actually all
+
+184
+00:13:12,300 --> 00:13:20,460
+the good parsing that we do is sort of insignificant until we come out of the loop. And when we
+
+185
+00:13:20,460 --> 00:13:26,500
+come out of the loop, then we have to say, oh, right? And we have to say, okay, yeah, so if I didn't get
+
+186
+00:13:26,500 --> 00:13:32,500
+anything there, then that's a problem. And the problem with that is that I can't specify the exact
+
+187
+00:13:32,500 --> 00:13:44,820
+line where there was a problem. So, so that is, you know, that is, I mean, that's a, that's a problem.
+
+188
+00:13:44,820 --> 00:13:49,760
+So, so when it tries to give us, throw the error down here, the error, actually, the error, it might
+
+189
+00:13:49,760 --> 00:13:56,640
+actually not be enough by one we're going to go see but the error gives you is is sort of you know
+
+190
+00:13:56,640 --> 00:14:02,180
+not useful it's not sort of it's just completely useless because it gives you says hey the error
+
+191
+00:14:02,180 --> 00:14:08,500
+is in the definition command line uh the end you know and that's not that's not a a fine enough
+
+192
+00:14:08,500 --> 00:14:12,200
+grain there's no way i could i could highlight that i'd have to highlight the whole definition
+
+193
+00:14:13,160 --> 00:14:19,020
+So what this means is that my error handling down here is not good enough,
+
+194
+00:14:19,020 --> 00:14:21,640
+which means I have to come up with a different way to do that,
+
+195
+00:14:21,640 --> 00:14:24,960
+which will ultimately become a template for a code generator
+
+196
+00:14:24,960 --> 00:14:28,860
+so that we can generate more precise errors.
+
+197
+00:14:28,860 --> 00:14:35,340
+It also means that I'm probably going to be doing some error tweaking on the whole thing
+
+198
+00:14:35,340 --> 00:14:37,220
+instead of just fixing the parser.
+
+199
+00:14:37,220 --> 00:14:40,440
+At this point, I'm not even convinced that it's up by one error.
+
+200
+00:14:40,880 --> 00:14:46,260
+having seen this i thought it was this might actually just be that the partial is not giving
+
+201
+00:14:46,260 --> 00:14:51,960
+us enough information and we need to capture that information closer to when the error happens
+
+202
+00:14:51,960 --> 00:14:59,480
+as opposed to just you know punting um therefore that means i need to set some things up here so
+
+203
+00:14:59,480 --> 00:15:06,340
+one of them is going to be um so like error i need like an error pause or something i don't know
+
+204
+00:15:06,340 --> 00:15:08,340
+I'm just going to riff it for right now.
+
+205
+00:15:08,340 --> 00:15:12,240
+And let's see.
+
+206
+00:15:12,240 --> 00:15:13,340
+It says...
+
+207
+00:15:13,340 --> 00:15:21,800
+I mean, let me think about the logic.
+
+208
+00:15:21,800 --> 00:15:23,380
+The logic might not even be solid here.
+
+209
+00:15:23,380 --> 00:15:25,340
+So if we grab...
+
+210
+00:15:25,340 --> 00:15:29,040
+You know, if we get the definition...
+
+211
+00:15:29,040 --> 00:15:31,340
+If we...
+
+212
+00:15:31,340 --> 00:15:38,580
+So I think there's something wrong with the logic too.
+
+213
+00:15:38,580 --> 00:15:39,880
+So let me go see here.
+
+214
+00:15:39,880 --> 00:15:46,080
+Because I have to think about these things harder than other people
+
+215
+00:15:46,080 --> 00:15:48,020
+because I'm not smart.
+
+216
+00:15:48,020 --> 00:15:49,320
+But here we go.
+
+217
+00:15:49,320 --> 00:15:52,920
+So if I do something, what I'm trying to decide is
+
+218
+00:15:52,920 --> 00:15:54,620
+where does the air get thrown?
+
+219
+00:15:54,620 --> 00:15:57,580
+Right now the air should be thrown if I get that character
+
+220
+00:15:57,580 --> 00:15:58,520
+and it's not in the thing.
+
+221
+00:15:59,560 --> 00:16:16,480
+But we have a problem there because, you know, you might just be, you know, if you have at least one of them, then you might be trying to parse another thing that looks like one that isn't.
+
+222
+00:16:16,480 --> 00:16:17,260
+But that's not critical.
+
+223
+00:16:17,260 --> 00:16:19,420
+That's a mouthful.
+
+224
+00:16:19,420 --> 00:16:28,480
+But so let's say, you know, you go through a whole one full definition, comment, line combination.
+
+225
+00:16:28,480 --> 00:16:36,400
+You know, if you go through that, you should be able after that to be fine.
+
+226
+00:16:36,400 --> 00:16:41,400
+But we, since we need to gobble them all up with the plus, we try to gobble another one.
+
+227
+00:16:41,400 --> 00:16:45,360
+But what if we gobble the next one up and only half of it fulfills it?
+
+228
+00:16:45,960 --> 00:16:51,000
+I'm like, oh, well, if I was expecting an entire thing, then I should throw an error.
+
+229
+00:16:51,000 --> 00:16:58,560
+But it's actually not an error because what you're gobbling up might look like it's a part of another definition comment line.
+
+230
+00:16:58,560 --> 00:17:01,140
+But the fact is it's not, and it's totally valid.
+
+231
+00:17:01,140 --> 00:17:04,560
+And so we have to roll it all the way back, throw it out, and not count it.
+
+232
+00:17:04,560 --> 00:17:06,260
+That's why we have to count all of the matches.
+
+233
+00:17:07,120 --> 00:17:23,380
+So if, but when we do have an error, we need to figure out where that error is.
+
+234
+00:17:23,380 --> 00:17:32,900
+And I think I might have just answered my own question because, you know, that, yeah, I did.
+
+235
+00:17:32,900 --> 00:17:33,980
+I answered my own question.
+
+236
+00:17:33,980 --> 00:17:36,780
+So we need to keep track of stuff during this loop iteration.
+
+237
+00:17:37,120 --> 00:17:41,780
+it'll be being updated every time every time we're gonna get we're gonna get a
+
+238
+00:17:41,780 --> 00:17:49,540
+different error and a different node location and that's fine that's fine
+
+239
+00:17:49,540 --> 00:17:53,080
+that's going to give us the granularity we want and then down here if count is
+
+240
+00:17:53,080 --> 00:17:57,280
+zero we're gonna have more precise information about the error because this
+
+241
+00:17:57,280 --> 00:18:03,580
+error is only related to this rule and that's the granularity we want all right
+
+242
+00:18:03,580 --> 00:18:06,460
+so I think I answered my own question so we just have to keep track besides
+
+243
+00:18:06,460 --> 00:18:14,340
+count. How's it going? Rookzerker and lords me? How's it going? So we're going to go ahead and
+
+244
+00:18:14,340 --> 00:18:23,920
+keep track of this error. Let's see. We already have that error, which is a different error.
+
+245
+00:18:23,920 --> 00:18:35,860
+So actually, no, look at that. We have the error already because we're capturing it here. So if we
+
+246
+00:18:35,860 --> 00:18:42,520
+have another that breaks out and it has the error and the the the error I don't think the error has
+
+247
+00:18:42,520 --> 00:18:49,920
+a position though I don't remember so actually let's try this let's say expected uh actually
+
+248
+00:18:49,920 --> 00:18:58,980
+expected is not it's not what we want um I don't know if we even want an expected error we probably
+
+249
+00:18:58,980 --> 00:19:02,740
+want something that says what the error is, so
+
+250
+00:19:02,740 --> 00:19:06,500
+we're going to return. I'm just going to do this.
+
+251
+00:19:06,500 --> 00:19:11,240
+I think
+
+252
+00:19:11,240 --> 00:19:15,100
+no, this is an error that's got the node
+
+253
+00:19:15,100 --> 00:19:19,240
+and the parser location in it. No, it's going to be
+
+254
+00:19:19,240 --> 00:19:22,540
+it's going to be the right error.
+
+255
+00:19:22,540 --> 00:19:26,400
+Oh man, this is going to be fine then.
+
+256
+00:19:27,660 --> 00:19:33,940
+So yeah, let me think here.
+
+257
+00:19:33,940 --> 00:19:36,940
+So maybe this is an error.
+
+258
+00:19:36,940 --> 00:19:39,660
+Yep, all right, so let's do this.
+
+259
+00:19:39,660 --> 00:19:50,540
+So this is, we have a nil, and then we have, yeah, we have an error.
+
+260
+00:19:50,540 --> 00:19:53,040
+I don't know why I didn't notice that before.
+
+261
+00:19:53,040 --> 00:19:56,700
+That's it.
+
+262
+00:19:57,660 --> 00:20:02,600
+might be the only that might be the fix if that's the fix I'm going to be sort
+
+263
+00:20:02,600 --> 00:20:13,580
+of pissed so yeah I mean it's yeah all right here we go blah I'm gonna have to
+
+264
+00:20:13,580 --> 00:20:17,420
+recompile this because I'm the way I'm testing right now I do actually need to
+
+265
+00:20:17,420 --> 00:20:20,600
+write a test case for this but let me just since I started testing using this
+
+266
+00:20:20,600 --> 00:20:24,900
+tool I'm gonna do that anyway go install so all right so let's try our
+
+267
+00:20:24,900 --> 00:20:32,760
+other pagan tests so there look at that expected schema def cash to have class
+
+268
+00:20:32,760 --> 00:20:40,860
+to have token def while parsing definition at s 0 1 1 so guess what we
+
+269
+00:20:40,860 --> 00:20:49,120
+have the same problem there those use rust no nope I might someday today I
+
+270
+00:20:49,120 --> 00:20:50,440
+I might do Rust, but why?
+
+271
+00:20:50,440 --> 00:20:51,880
+Tell me why I should code in Rust.
+
+272
+00:20:51,880 --> 00:20:56,980
+It's fast.
+
+273
+00:20:56,980 --> 00:20:57,720
+It'll keep you safe.
+
+274
+00:20:57,720 --> 00:20:58,680
+It'll make you a good programmer.
+
+275
+00:20:58,680 --> 00:21:00,620
+It's got no garbage collection.
+
+276
+00:21:00,620 --> 00:21:01,880
+So?
+
+277
+00:21:01,880 --> 00:21:09,940
+I'm not against Rust,
+
+278
+00:21:09,940 --> 00:21:13,900
+but I don't pick Rust for 99.9%.
+
+279
+00:21:13,900 --> 00:21:15,500
+It is not fun.
+
+280
+00:21:15,500 --> 00:21:16,740
+It's not fun.
+
+281
+00:21:16,740 --> 00:21:18,240
+Rust is not fun.
+
+282
+00:21:19,120 --> 00:21:22,020
+Rust is fun for people who want to pretend they're smart
+
+283
+00:21:22,020 --> 00:21:24,760
+and feel like they're smarter than everybody else.
+
+284
+00:21:24,760 --> 00:21:27,740
+I grew up in the...
+
+285
+00:21:27,740 --> 00:21:32,020
+There was an entire sort of generation that was...
+
+286
+00:21:32,020 --> 00:21:38,860
+Basically, the Linux and Perl people in the 90s
+
+287
+00:21:38,860 --> 00:21:41,180
+were a lot like the Rust people, and I was one of them.
+
+288
+00:21:41,180 --> 00:21:43,600
+That's why I know. I recognize them.
+
+289
+00:21:43,600 --> 00:21:44,540
+I recognize them.
+
+290
+00:21:44,540 --> 00:21:47,540
+He eventually became a friend of the borrow checker.
+
+291
+00:21:49,120 --> 00:21:57,440
+okay yeah that's a cute one bye-bye run along I think learning I look I have
+
+292
+00:21:57,440 --> 00:22:00,440
+said over and over again everybody should learn rust to become a better
+
+293
+00:22:00,440 --> 00:22:07,240
+programmer should everybody code everything in rust hell no maybe if
+
+294
+00:22:07,240 --> 00:22:11,200
+you're writing an application in C++ it should be rewritten in rust there are
+
+295
+00:22:11,200 --> 00:22:14,880
+lots more important criteria for picking a language than the stuff that rust sets
+
+296
+00:22:14,880 --> 00:22:23,280
+out to address lots more important things um so seriously 90 of applications that are created
+
+297
+00:22:23,280 --> 00:22:30,320
+do not need what rust provides and it misses the boat people pay for it takes them longer to make
+
+298
+00:22:30,320 --> 00:22:37,720
+stuff talk about maintenance headaches oh my god all right as i said before i'm not against rust
+
+299
+00:22:37,720 --> 00:22:46,520
+i'm against rust for the wrong application so and yeah yep github is littered with dead projects
+
+300
+00:22:46,520 --> 00:22:50,680
+of people experimenting with rust and then dropping it because it was way too hard to maintain because
+
+301
+00:22:50,680 --> 00:23:00,920
+it doesn't match that's what i just said c++ i hate c++ more than rust c++ is a big lie
+
+302
+00:23:00,920 --> 00:23:06,420
+and column calls it self-object-oriented programming it's not it's class-based
+
+303
+00:23:06,420 --> 00:23:13,860
+programming Jim complain yeah go to conference 19 whatever no 2009 go look
+
+304
+00:23:13,860 --> 00:23:20,100
+it up I hate Java but I coded in Java was headhunted into IBM to code Java for
+
+305
+00:23:20,100 --> 00:23:29,060
+years I gave conference talks on Java to 1500 people 500 people sorry and yeah
+
+306
+00:23:29,060 --> 00:23:34,020
+yeah well it's you know it's not you guys don't know what object-oriented
+
+307
+00:23:34,020 --> 00:23:38,240
+programming is. I'm not going to talk about it. You don't know what it is. Go watch the video
+
+308
+00:23:38,240 --> 00:23:43,180
+from Jim Copland about what object-oriented programming actually is, where he says that
+
+309
+00:23:43,180 --> 00:23:48,100
+Java is the only language you cannot code object-oriented programming in. C++ is another
+
+310
+00:23:48,100 --> 00:23:54,220
+one. He doesn't mention it. Nobody knows what OOP is. Even the guys who made Smalltalk didn't know
+
+311
+00:23:54,220 --> 00:23:59,180
+what object-oriented programming is. And it's hilarious the level of misinformation that has
+
+312
+00:23:59,180 --> 00:24:02,780
+permeated mainstream computer science and programming.
+
+313
+00:24:02,780 --> 00:24:06,080
+I was just laughing and blogging about that yesterday.
+
+314
+00:24:06,080 --> 00:24:09,760
+Because everyone was like,
+
+315
+00:24:09,760 --> 00:24:11,940
+you must have deep knowledge of object-oriented programming.
+
+316
+00:24:11,940 --> 00:24:14,320
+You don't even fucking know what object-oriented programming is.
+
+317
+00:24:14,320 --> 00:24:16,300
+Who cares, exactly?
+
+318
+00:24:16,300 --> 00:24:19,880
+As long as you're having fun, that's all that matters, right?
+
+319
+00:24:19,880 --> 00:24:21,700
+Yeah.
+
+320
+00:24:21,700 --> 00:24:26,460
+There's concepts from OOP that are really great.
+
+321
+00:24:27,700 --> 00:24:33,400
+Like, you know, encapsulation, not polymorphism.
+
+322
+00:24:33,400 --> 00:24:34,400
+That's GoTo on steroids.
+
+323
+00:24:34,400 --> 00:24:39,620
+Although GoTo gets maligned inappropriately a lot of times.
+
+324
+00:24:39,620 --> 00:24:41,220
+GoTo is a really appropriate pick.
+
+325
+00:24:41,220 --> 00:24:44,640
+The fact that Go has it, it just shows how brilliant the guys are that made it.
+
+326
+00:24:44,640 --> 00:24:49,540
+Back to what I was doing.
+
+327
+00:24:49,540 --> 00:24:51,940
+As I was talking about, let's do some meals.
+
+328
+00:24:53,920 --> 00:24:59,200
+So let's do, I'm going to do the same thing with definition this time.
+
+329
+00:24:59,200 --> 00:25:03,140
+And I'm going to try to zero in on this guy.
+
+330
+00:25:03,140 --> 00:25:04,540
+I think it has the same sort of problem.
+
+331
+00:25:04,540 --> 00:25:09,140
+Ultimately, what's going on here is that I want to get more specific error messages.
+
+332
+00:25:09,140 --> 00:25:12,260
+I think that last one, we're not going to really know if I have an off by one error
+
+333
+00:25:12,260 --> 00:25:15,840
+until I can get the error message to be really zoned in on the specific character.
+
+334
+00:25:15,840 --> 00:25:18,180
+And right now, they're not.
+
+335
+00:25:18,180 --> 00:25:20,060
+Right now, they're just a general thing.
+
+336
+00:25:20,060 --> 00:25:21,560
+Like, you know, you saw that error I just got.
+
+337
+00:25:22,840 --> 00:25:28,160
+It's like, hey, you know, you expected one of these things while parsing definition, blah, and I got an S.
+
+338
+00:25:28,160 --> 00:25:33,280
+And so S is just the beginning, which means it rolled back before it gave us the error.
+
+339
+00:25:33,280 --> 00:25:35,280
+And really what we wanted to see is the underscore here.
+
+340
+00:25:35,280 --> 00:25:40,240
+So this is sort of an error checking sort of thing.
+
+341
+00:25:40,240 --> 00:25:43,560
+I think more than it is an off by one, which is good news.
+
+342
+00:25:43,560 --> 00:25:45,520
+That means my parser is fine.
+
+343
+00:25:45,520 --> 00:25:46,620
+Crock on wood.
+
+344
+00:25:46,620 --> 00:25:49,640
+And my error handling is off.
+
+345
+00:25:49,640 --> 00:25:59,080
+And that's totally fine by me because that would have been a factor of code generation and not the parser itself, which is a more significant bug.
+
+346
+00:25:59,080 --> 00:26:06,100
+All right, so let's take a peek here because, I mean, you know, it's not wrong.
+
+347
+00:26:06,100 --> 00:26:07,180
+It's not lying here.
+
+348
+00:26:07,180 --> 00:26:10,300
+It actually is one of these things that's not there.
+
+349
+00:26:10,300 --> 00:26:15,300
+So I'm going to go back here and do this.
+
+350
+00:26:15,300 --> 00:26:19,320
+We have the class tokens, schema dev, check dev, append out error.
+
+351
+00:26:19,320 --> 00:26:30,360
+So if we have the error here, yeah, you know what, I feel rather foolish, I'm just going
+
+352
+00:26:30,360 --> 00:26:36,420
+to say, I feel rather foolish, expected should only be at the low level, so here I can just
+
+353
+00:26:36,420 --> 00:26:45,840
+put error here, right, yep, that's what I should be able to do, lazily made, no idea
+
+354
+00:26:45,840 --> 00:26:46,740
+what you're talking about.
+
+355
+00:26:46,740 --> 00:26:50,900
+That's one of the most beautiful things
+
+356
+00:26:50,900 --> 00:26:51,980
+ever conceived.
+
+357
+00:26:51,980 --> 00:26:55,340
+Command let's send and put it in the file once.
+
+358
+00:26:55,340 --> 00:26:56,960
+It just feels very half-assed.
+
+359
+00:26:56,960 --> 00:27:00,560
+I were done talking.
+
+360
+00:27:00,560 --> 00:27:02,800
+You have no idea what you're talking about.
+
+361
+00:27:02,800 --> 00:27:03,860
+Do you even know who made it?
+
+362
+00:27:03,860 --> 00:27:05,760
+Can you name the person?
+
+363
+00:27:05,760 --> 00:27:07,720
+Do you know why those decisions were made?
+
+364
+00:27:07,720 --> 00:27:11,160
+Do you know anything about compiler optimization at all?
+
+365
+00:27:11,160 --> 00:27:12,340
+Obviously not.
+
+366
+00:27:14,100 --> 00:27:16,220
+Look, dude, you've just shown your colors.
+
+367
+00:27:16,220 --> 00:27:19,260
+I appreciate you coming on the stream and we can have some fun fight me stuff.
+
+368
+00:27:19,260 --> 00:27:24,920
+If you want to stay tuned and watch, maybe I'll accidentally talk about one of those things while we're here.
+
+369
+00:27:24,920 --> 00:27:32,260
+But you have like a lot to read about before you can make those kind of statements.
+
+370
+00:27:32,260 --> 00:27:37,540
+Yeah, you really don't know what the fuck you're talking about.
+
+371
+00:27:37,540 --> 00:27:40,100
+You're the epitome of clueless right now.
+
+372
+00:27:40,100 --> 00:27:41,460
+And you're a good person.
+
+373
+00:27:41,460 --> 00:27:43,460
+You're a great person.
+
+374
+00:27:43,700 --> 00:27:49,840
+You're probably a very active, enthusiastic programmer who wants to learn more and compare things.
+
+375
+00:27:49,840 --> 00:27:50,820
+Otherwise, you wouldn't be here.
+
+376
+00:27:50,820 --> 00:27:52,840
+So I'm not attacking you.
+
+377
+00:27:52,840 --> 00:27:55,980
+I'm just saying you've got a lot to learn before you can make those statements.
+
+378
+00:27:55,980 --> 00:28:01,780
+The dude who invented Go invented Unicode, wrote his own operating systems,
+
+379
+00:28:01,780 --> 00:28:05,440
+partially invented the Unix operating system, and the C language.
+
+380
+00:28:05,440 --> 00:28:11,180
+So to call his creation half-assed without actually understanding his decisions
+
+381
+00:28:11,180 --> 00:28:15,020
+is, at best, dubious.
+
+382
+00:28:15,020 --> 00:28:20,440
+So, there you go.
+
+383
+00:28:20,440 --> 00:28:21,920
+Yeah.
+
+384
+00:28:21,920 --> 00:28:27,540
+Meanwhile, Rust falls out of somebody's ass like Node
+
+385
+00:28:27,540 --> 00:28:30,520
+while they're playing around on some Saturday drinking beer.
+
+386
+00:28:30,520 --> 00:28:35,540
+That is not a...
+
+387
+00:28:35,540 --> 00:28:40,780
+Seriously, Node and Rust are accidents.
+
+388
+00:28:41,180 --> 00:28:45,240
+of course you prefer rust because you don't know what you're doing
+
+389
+00:28:45,240 --> 00:28:51,080
+i'm sorry you don't you don't know about languages you haven't studied more than
+
+390
+00:28:51,080 --> 00:28:54,720
+one language apparently if you had you would understand how the
+
+391
+00:28:54,720 --> 00:28:59,300
+how the how the you know the actual compilation works and why those
+
+392
+00:28:59,300 --> 00:29:01,600
+decisions were made and why garbage collection was let in
+
+393
+00:29:01,600 --> 00:29:05,260
+instead of parroting some rust cult shit about garbage
+
+394
+00:29:05,260 --> 00:29:12,360
+collection and borrow checker which is completely typical of the rust community by the way
+
+395
+00:29:12,360 --> 00:29:19,660
+completely typical so it's actually one of the greatest liabilities against the whole
+
+396
+00:29:19,660 --> 00:29:24,320
+whole community is that there's so many of these people in this and i've seen this before
+
+397
+00:29:24,320 --> 00:29:29,840
+notice the same way you know who else was bad about this coffee script people holy shit the
+
+398
+00:29:29,840 --> 00:29:35,500
+coffee script people were the same thing they would come in like guns blazing and had no idea
+
+399
+00:29:35,500 --> 00:29:42,520
+what they were talking about no idea you know python js java kotlin and rust well there you go
+
+400
+00:29:42,520 --> 00:29:53,260
+you know one compiled language you have no cs background so you know knowing them and actually
+
+401
+00:29:53,260 --> 00:29:58,180
+having a significant project with more than a thousand lines in it which is why i also temper
+
+402
+00:29:58,180 --> 00:30:02,660
+my own statements about Rust because I haven't done a large project with Rust, but I've done
+
+403
+00:30:02,660 --> 00:30:08,880
+enough projects of the mega size that I can say what I can say about Rust just looking at it on
+
+404
+00:30:08,880 --> 00:30:13,280
+the outset. And it's in complete agreement with the conference talk people who are giving
+
+405
+00:30:13,280 --> 00:30:20,400
+presentations on Rust and stating its liabilities and downsides. But, you know, the Rust fanboys
+
+406
+00:30:20,400 --> 00:30:23,480
+continued to do their work
+
+407
+00:30:23,480 --> 00:30:27,260
+citing things like
+
+408
+00:30:27,260 --> 00:30:29,100
+the most beloved language on planet Earth
+
+409
+00:30:29,100 --> 00:30:31,220
+by a bunch of ex-node developers
+
+410
+00:30:31,220 --> 00:30:32,720
+who answered statements on
+
+411
+00:30:32,720 --> 00:30:35,120
+Stack Exchange. And Dusty,
+
+412
+00:30:35,120 --> 00:30:37,100
+you know what I'm talking about. Now, Dusty
+
+413
+00:30:37,100 --> 00:30:39,120
+is somebody that I respect in this
+
+414
+00:30:39,120 --> 00:30:40,960
+room because despite
+
+415
+00:30:40,960 --> 00:30:43,040
+all of our arguments and everything, we
+
+416
+00:30:43,040 --> 00:30:45,120
+can still say, here's the right tool for the
+
+417
+00:30:45,120 --> 00:30:46,900
+job, here's the right tool for the job, and
+
+418
+00:30:46,900 --> 00:30:49,100
+I can be motivated to actually port
+
+419
+00:30:49,100 --> 00:30:51,300
+this thing I'm writing in Go right now
+
+420
+00:30:51,300 --> 00:30:53,300
+after it's finished in Go because it's going to take me
+
+421
+00:30:53,300 --> 00:30:55,380
+one half the time, if not
+
+422
+00:30:55,380 --> 00:30:57,180
+more, in Rust. And I plan on
+
+423
+00:30:57,180 --> 00:30:59,360
+porting it to Rust just as an academic exercise.
+
+424
+00:30:59,360 --> 00:31:01,240
+And then we'll see, right?
+
+425
+00:31:01,240 --> 00:31:02,620
+So there we go.
+
+426
+00:31:02,620 --> 00:31:05,360
+But saying that it feels
+
+427
+00:31:05,360 --> 00:31:07,660
+half-assed is
+
+428
+00:31:07,660 --> 00:31:09,240
+so
+
+429
+00:31:09,240 --> 00:31:11,640
+out of bounds. I just cannot even say.
+
+430
+00:31:11,640 --> 00:31:17,340
+How does Go solve this? Do you actually have to specify
+
+431
+00:31:17,340 --> 00:31:19,200
+put all those on the command line every time you build
+
+432
+00:31:19,200 --> 00:31:20,820
+order tools.
+
+433
+00:31:20,820 --> 00:31:23,300
+Are we talking about all the GC stuff?
+
+434
+00:31:23,300 --> 00:31:25,500
+You're probably talking about generator stuff.
+
+435
+00:31:25,500 --> 00:31:27,600
+I don't know what you're asking.
+
+436
+00:31:27,600 --> 00:31:29,000
+I'd have to go look.
+
+437
+00:31:29,000 --> 00:31:31,040
+Maybe I missed one of your messages. Sorry.
+
+438
+00:31:31,040 --> 00:31:33,160
+So
+
+439
+00:31:33,160 --> 00:31:35,700
+output in main file?
+
+440
+00:31:35,700 --> 00:31:40,000
+I don't know what you're talking about.
+
+441
+00:31:40,000 --> 00:31:41,760
+It's just got built-in compilation.
+
+442
+00:31:41,760 --> 00:31:43,440
+You just need to go install. It didn't do anything.
+
+443
+00:31:43,440 --> 00:31:45,420
+Are we talking about standard output?
+
+444
+00:31:47,340 --> 00:31:50,100
+don't even get me started on the
+
+445
+00:31:50,100 --> 00:31:52,080
+last line doesn't get a
+
+446
+00:31:52,080 --> 00:31:54,140
+semicolon shit. The syntax of Rust
+
+447
+00:31:54,140 --> 00:31:54,920
+is abysmal.
+
+448
+00:31:54,920 --> 00:31:57,920
+Abysmal. That's why their compiler will
+
+449
+00:31:57,920 --> 00:31:59,740
+never, ever be fast.
+
+450
+00:31:59,740 --> 00:32:01,460
+Vim is evil.
+
+451
+00:32:01,460 --> 00:32:02,900
+Hi, Zephida.
+
+452
+00:32:02,900 --> 00:32:05,820
+Or Zephida, how do you say her name? Zephida?
+
+453
+00:32:05,820 --> 00:32:06,420
+Zephida?
+
+454
+00:32:06,420 --> 00:32:09,900
+Alright, so I'm zoning in on this.
+
+455
+00:32:09,900 --> 00:32:12,000
+Fixing this up. I don't think it's an up by one
+
+456
+00:32:12,000 --> 00:32:14,040
+at this point, even though my status still says that.
+
+457
+00:32:14,040 --> 00:32:16,380
+Zephida?
+
+458
+00:32:17,340 --> 00:32:18,280
+That's a nice name.
+
+459
+00:32:18,280 --> 00:32:24,660
+And so what I'm going to do is provide a little bit more information here
+
+460
+00:32:24,660 --> 00:32:26,140
+and try to get this to work.
+
+461
+00:32:26,140 --> 00:32:30,940
+If I have a statement, return nil.
+
+462
+00:32:30,940 --> 00:32:35,860
+Why is not errors defined up here?
+
+463
+00:32:35,860 --> 00:32:37,760
+That should be plenty good.
+
+464
+00:32:37,760 --> 00:32:42,140
+For a kernel, but it's always taken.
+
+465
+00:32:42,140 --> 00:32:43,380
+Nice.
+
+466
+00:32:43,380 --> 00:32:47,040
+I'll put it in my file.
+
+467
+00:32:47,340 --> 00:32:54,620
+god no you don't know go at all that's like first day of go go training
+
+468
+00:32:54,620 --> 00:33:01,340
+up to the same place and give them the compiler for you no uh yeah
+
+469
+00:33:01,340 --> 00:33:09,100
+look lord you're welcome to be here okay you're welcome to be here we're happy to help you okay
+
+470
+00:33:09,100 --> 00:33:14,860
+okay i'm gonna i gotta pull myself back here you obviously are inexperienced and will help you okay
+
+471
+00:33:15,980 --> 00:33:20,540
+um you don't have to provide that every time of course not so
+
+472
+00:33:20,540 --> 00:33:28,300
+boop boop boop boo doo doo doo doo diff
+
+473
+00:33:28,300 --> 00:33:35,420
+oh let's see here so we return oh this is a parenthesis for god's sakes why didn't i
+
+474
+00:33:35,420 --> 00:33:41,740
+catch that all right so what do we got so that actually will compile
+
+475
+00:33:44,060 --> 00:33:46,320
+And then I'm going to do this one.
+
+476
+00:33:46,320 --> 00:33:49,600
+Oh, hey, we're getting closer.
+
+477
+00:33:49,600 --> 00:33:50,600
+We're getting closer.
+
+478
+00:33:50,600 --> 00:33:53,280
+This has been a good exercise.
+
+479
+00:33:53,280 --> 00:33:54,300
+I'm glad I'm doing this.
+
+480
+00:33:54,300 --> 00:33:59,580
+Yeah, it's just part of the error checking.
+
+481
+00:33:59,580 --> 00:34:03,980
+I have a really strong feeling that this is going to be working just fine.
+
+482
+00:34:03,980 --> 00:34:06,340
+We have to just zone in on the error.
+
+483
+00:34:06,340 --> 00:34:07,560
+Zoom in on the error.
+
+484
+00:34:07,560 --> 00:34:09,900
+Token death.
+
+485
+00:34:14,060 --> 00:34:16,380
+alright so
+
+486
+00:34:16,380 --> 00:34:20,340
+he's
+
+487
+00:34:20,340 --> 00:34:22,380
+I'm going to Dusty we're going to do it we're definitely
+
+488
+00:34:22,380 --> 00:34:23,780
+going to add it so
+
+489
+00:34:23,780 --> 00:34:26,460
+I need to fix these errors and then
+
+490
+00:34:26,460 --> 00:34:28,720
+then the one I'm going to zero this out
+
+491
+00:34:28,720 --> 00:34:30,240
+so it'll be
+
+492
+00:34:30,240 --> 00:34:32,320
+it'll be a 1.0 and then he gets a nice clean
+
+493
+00:34:32,320 --> 00:34:33,680
+commit history on that
+
+494
+00:34:33,680 --> 00:34:38,560
+there's no
+
+495
+00:34:38,560 --> 00:34:40,160
+I don't what options
+
+496
+00:34:40,160 --> 00:34:42,320
+you're talking about compiler options
+
+497
+00:34:42,320 --> 00:34:51,740
+you put them in the generator lines in the file the end it's like yeah well
+
+498
+00:34:51,740 --> 00:35:04,700
+it's okay so that's what I know we're done here you need to read more about go
+
+499
+00:35:04,700 --> 00:35:12,260
+the end go practice being an autodidact and research this stuff do a search on
+
+500
+00:35:12,260 --> 00:35:20,720
+the internet yep you know google google that shit you'll get it the stuff that you're asking
+
+501
+00:35:20,720 --> 00:35:27,920
+questions about is not something i can answer in one or two sentences so you know you're asking
+
+502
+00:35:27,920 --> 00:35:37,240
+question monolithic questions about how go works yeah so i and i understand why you're asking those
+
+503
+00:35:37,240 --> 00:35:41,520
+questions because i made it i made a mistake publicly on that video that go did not that
+
+504
+00:35:41,520 --> 00:35:46,800
+rust did not have embedded documentation or did it have embedded test cases and i found after the
+
+505
+00:35:46,800 --> 00:35:52,240
+fact that it had both of those things because i hadn't done the research and and you know people
+
+506
+00:35:52,240 --> 00:35:57,920
+beat me up over it but i'm like you know that that's accurate but my experience with it was
+
+507
+00:35:57,920 --> 00:36:02,000
+enough to tell me right away that it wasn't going to be a language that anybody was going to be fast
+
+508
+00:36:02,000 --> 00:36:06,720
+at writing they'll be careful and they'd be good and they'd be better programmers but they're not
+
+509
+00:36:06,720 --> 00:36:10,960
+going to be able to write it quickly i don't care i mean even gamazo doesn't write quickly and
+
+510
+00:36:10,960 --> 00:36:12,700
+complaints about how fast and how long the complayer
+
+511
+00:36:12,700 --> 00:36:14,600
+I have a clip of that. I have a clip of
+
+512
+00:36:14,600 --> 00:36:16,720
+Gamoso complaining about how slow
+
+513
+00:36:16,720 --> 00:36:17,660
+Rust is for compilation.
+
+514
+00:36:17,660 --> 00:36:20,260
+So, you know,
+
+515
+00:36:20,260 --> 00:36:21,780
+it's just knowing your tools.
+
+516
+00:36:21,780 --> 00:36:24,420
+Let me
+
+517
+00:36:24,420 --> 00:36:25,360
+to make
+
+518
+00:36:25,360 --> 00:36:28,680
+or similar tools.
+
+519
+00:36:28,680 --> 00:36:29,800
+What do you have?
+
+520
+00:36:29,800 --> 00:36:32,660
+No. You can use make, but you don't
+
+521
+00:36:32,660 --> 00:36:34,720
+need to know. I still
+
+522
+00:36:34,720 --> 00:36:36,680
+don't understand why you can't just do go install.
+
+523
+00:36:36,680 --> 00:36:38,480
+Are you saying you're trying to
+
+524
+00:36:38,480 --> 00:36:40,760
+tweak your viral checker or do something special?
+
+525
+00:36:40,960 --> 00:36:44,040
+I mean you're trying to tweak your garbage collection
+
+526
+00:36:44,040 --> 00:36:45,800
+or something like that
+
+527
+00:36:45,800 --> 00:36:47,200
+or trying to compile for a different language
+
+528
+00:36:47,200 --> 00:36:49,900
+a different target platform or any of those things
+
+529
+00:36:49,900 --> 00:36:53,040
+an official compiler
+
+530
+00:36:53,040 --> 00:37:02,320
+oh Rust
+
+531
+00:37:02,320 --> 00:37:05,100
+yeah it uses CLang
+
+532
+00:37:05,100 --> 00:37:06,120
+because it's not a real language
+
+533
+00:37:06,120 --> 00:37:06,800
+let's be real
+
+534
+00:37:06,800 --> 00:37:16,180
+i i know i'm i have my my basis for making that statement is that any any lvm i'm sorry it uses
+
+535
+00:37:16,180 --> 00:37:23,960
+lvm any lvm language fundamentally it might be a grammar and it might be a language but it it
+
+536
+00:37:23,960 --> 00:37:29,480
+can't hold a candle to a language that's written its own compiler and its own linker and it's and
+
+537
+00:37:29,480 --> 00:37:35,780
+all of that like go has done and so when people say that it's like this half-assed thing and i'm
+
+538
+00:37:35,780 --> 00:37:41,400
+oh really because it has the most optimized compiler on planet earth and it was written
+
+539
+00:37:41,400 --> 00:37:47,820
+completely from scratch and it doesn't punt and use the LVM like it's crystal and Julia and all
+
+540
+00:37:47,820 --> 00:37:56,460
+the other popular cross-platform languages to do today well if it's a language that's a probably a
+
+541
+00:37:56,460 --> 00:38:01,700
+good question to ask right why does everything have to be done from scratch specifying compiler
+
+542
+00:38:01,700 --> 00:38:05,420
+options can we move on from this guy's just really just ring for everyone else
+
+543
+00:38:05,420 --> 00:38:10,820
+sorry Greg I'm trying to you know I thank you for the reminder I need a good
+
+544
+00:38:10,820 --> 00:38:19,520
+conscience all right so let's do this let's go do we have the error I have the
+
+545
+00:38:19,520 --> 00:38:22,540
+error messages which are which are we drill down for those error messages and
+
+546
+00:38:22,540 --> 00:38:30,080
+now we're drilling down into the token defs all right so we have the token
+
+547
+00:38:30,080 --> 00:38:32,200
+devs here, and I need to do the same
+
+548
+00:38:32,200 --> 00:38:34,320
+thing again. We have all these errors
+
+549
+00:38:34,320 --> 00:38:36,180
+and then we don't use them, and I'm going ahead
+
+550
+00:38:36,180 --> 00:38:38,160
+and doing this expected thing, which I have a feeling I'm going to
+
+551
+00:38:38,160 --> 00:38:40,100
+have to toss. I don't think
+
+552
+00:38:40,100 --> 00:38:42,240
+we're going to be able to use the expected, which is probably good
+
+553
+00:38:42,240 --> 00:38:44,220
+actually. This is going to be
+
+554
+00:38:44,220 --> 00:38:45,780
+much easier to
+
+555
+00:38:45,780 --> 00:38:47,480
+generate
+
+556
+00:38:47,480 --> 00:38:49,820
+when we get into auto generation.
+
+557
+00:38:49,820 --> 00:38:53,820
+So yeah.
+
+558
+00:38:53,820 --> 00:38:56,140
+And again, it's kind of a recursive
+
+559
+00:38:56,140 --> 00:38:57,140
+thing that's happening here.
+
+560
+00:39:00,080 --> 00:39:04,340
+let's see, this one a little bit is a little bit different
+
+561
+00:39:04,340 --> 00:39:07,540
+because it's just doing an expect, so we have to generate it.
+
+562
+00:39:07,540 --> 00:39:10,380
+So now this is the kind of place where we start wanting to see an expected error.
+
+563
+00:39:10,380 --> 00:39:17,660
+And so this is where that helper function comes in handy
+
+564
+00:39:17,660 --> 00:39:19,700
+because this gives the exact position for all this stuff.
+
+565
+00:39:19,700 --> 00:39:26,920
+If I wanted to, I could actually put inside of the expected thing an error.
+
+566
+00:39:28,540 --> 00:39:32,520
+I know, I'm like tempted to return an error from expect as well.
+
+567
+00:39:32,520 --> 00:39:35,660
+And I probably need to do that.
+
+568
+00:39:35,660 --> 00:39:43,040
+So, God, I am really tempted.
+
+569
+00:39:43,040 --> 00:39:45,800
+We're not going to be able to get the low level.
+
+570
+00:39:45,800 --> 00:39:50,460
+We're not going to be able to get the low level.
+
+571
+00:39:51,260 --> 00:39:55,420
+This symbol has a problem unless I start returning an error from the expected.
+
+572
+00:39:55,420 --> 00:40:00,640
+And you know what?
+
+573
+00:40:00,640 --> 00:40:04,580
+We dabbled with this last time, and I'm kind of glad we're hitting it.
+
+574
+00:40:04,580 --> 00:40:06,560
+I know Quint's not here.
+
+575
+00:40:06,560 --> 00:40:08,620
+If he were, he would be shooting me now.
+
+576
+00:40:08,620 --> 00:40:15,780
+But I think we added two value returns to all the parse functions
+
+577
+00:40:15,780 --> 00:40:19,100
+without doing so for the expect function.
+
+578
+00:40:19,900 --> 00:40:26,460
+And I feel like now we have very solid justification for doing that.
+
+579
+00:40:26,460 --> 00:40:47,380
+Because what this really should be is this, it should be, this really should be, you know, underscore error equals.
+
+580
+00:40:49,380 --> 00:41:02,180
+And then it should be, okay, so, yeah, I'm trying to think this should be here, and then
+
+581
+00:41:02,180 --> 00:41:07,780
+what we should do here is we'd say, if error, this is going to be, actually, this might
+
+582
+00:41:07,780 --> 00:41:17,180
+be good news for Quint, if error is not equal nil, then return nil on the error, we could
+
+583
+00:41:17,180 --> 00:41:18,960
+get off of this whole expected shit
+
+584
+00:41:18,960 --> 00:41:20,580
+you know
+
+585
+00:41:20,580 --> 00:41:23,240
+and that's probably
+
+586
+00:41:23,240 --> 00:41:23,780
+going to be better
+
+587
+00:41:23,780 --> 00:41:27,400
+I'm going to play around with making this happen
+
+588
+00:41:27,400 --> 00:41:28,580
+this actually is a change
+
+589
+00:41:28,580 --> 00:41:31,300
+but it's really needed because
+
+590
+00:41:31,300 --> 00:41:33,300
+when these things fire off
+
+591
+00:41:33,300 --> 00:41:35,300
+and they fail they're never going
+
+592
+00:41:35,300 --> 00:41:37,180
+to get to the level of the single token that
+
+593
+00:41:37,180 --> 00:41:39,120
+triggered it the single you know letter
+
+594
+00:41:39,120 --> 00:41:39,780
+or word that
+
+595
+00:41:39,780 --> 00:41:43,120
+no error
+
+596
+00:41:43,120 --> 00:41:43,700
+what are you talking about
+
+597
+00:41:43,700 --> 00:41:57,580
+if error does not equal nil return nil oh thanks sir thank you um
+
+598
+00:41:57,580 --> 00:42:02,760
+all right so this is a different thing thank you greg i'm going to go ahead and um
+
+599
+00:42:02,760 --> 00:42:07,380
+i'm going to go ahead and make this happen this is something i probably should branch
+
+600
+00:42:07,380 --> 00:42:13,680
+i didn't say lvm is bad i said it's not the same as a language like go that doesn't depend
+
+601
+00:42:13,680 --> 00:42:20,260
+on it you know like well if why is it a lesser language if you use lvm well number one you have
+
+602
+00:42:20,260 --> 00:42:25,480
+a secondary dependency on something that unnecessarily that's what happens if lvm
+
+603
+00:42:25,480 --> 00:42:30,600
+changes their direction your whole your whole language is tinked so they're not going to do
+
+604
+00:42:30,600 --> 00:42:36,280
+that obviously but i think lvm is great but i stopped categorizing languages against lvm that
+
+605
+00:42:36,280 --> 00:42:47,100
+our actual languages um so i'm gonna go ahead and mess with the expect statement it's gonna
+
+606
+00:42:47,100 --> 00:42:55,840
+if i decide to go with what i'm about to change here it will break uh it will it will it will
+
+607
+00:42:55,840 --> 00:42:59,320
+break everything and i'll have to i'll have to change that's gonna take me a while to change
+
+608
+00:42:59,320 --> 00:43:07,540
+that but that's fine because it's a I think this is a healthy break how's it going um so let's do
+
+609
+00:43:07,540 --> 00:43:15,160
+uh let's do that I'm gonna I'm gonna I'm gonna pull this this testing up a little up a bit um
+
+610
+00:43:15,160 --> 00:43:17,740
+so yeah
+
+611
+00:43:17,740 --> 00:43:27,180
+yeah looks like it yeah it returns one value to mismatch we just broke that on purpose um
+
+612
+00:43:27,180 --> 00:43:36,720
+all right so i'm kind of shifting gears here so i i want to um i'm going to take a break and this
+
+613
+00:43:36,720 --> 00:43:40,180
+is a good place for me to take a break and come back so i'm going to be dropping the stream i
+
+614
+00:43:40,180 --> 00:43:44,240
+apologize for those of you who were going to get served an ad or something while i do this
+
+615
+00:43:44,240 --> 00:43:49,740
+um this is my way of changing this subject so that the youtube videos uh end up being
+
+616
+00:43:49,740 --> 00:43:54,620
+um matching the topic and since i i've now identified that it's not a one-off error
+
+617
+00:43:54,620 --> 00:43:59,900
+it is it is something I can do better in the parser so the conclusion of this
+
+618
+00:43:59,900 --> 00:44:04,640
+stream I'll be right back guys I'm just gonna go grab some coffee I'll be back
+
+619
+00:44:04,640 --> 00:44:07,700
+in like 10 or 15 minutes so don't worry you'll get a notification but it'll have
+
+620
+00:44:07,700 --> 00:44:14,900
+a different title in it so what I am about to do is is what I've concluded is
+
+621
+00:44:14,900 --> 00:44:19,100
+that the expect is not giving us a level of granularity that we need even though
+
+622
+00:44:19,100 --> 00:44:22,940
+it's this really wicked awesome pseudo syntax for you know rendering peg
+
+623
+00:44:22,940 --> 00:44:30,200
+grammars that it unless I have expect returning an hour error I will never
+
+624
+00:44:30,200 --> 00:44:36,560
+have the ability to identify the exact character that a that a parsing error is
+
+625
+00:44:36,560 --> 00:44:41,600
+happening I can give the general area and stuff but that's not enough to me I
+
+626
+00:44:41,600 --> 00:44:46,280
+want to be able to have the exact character so I can highlight it in you
+
+627
+00:44:46,280 --> 00:44:54,100
+know, whatever I'm writing. Go have a peek at pagan.dev. So those of you who are just
+
+628
+00:44:54,100 --> 00:45:04,580
+coming here, go ahead and so yeah, pagan.dev will give you all that information. So that's
+
+629
+00:45:04,580 --> 00:45:12,580
+what's going on. Greg, I'll be right back and we'll jump into the expect stuff. And
+
+630
+00:45:12,580 --> 00:45:19,680
+And all we're really going to do is cause it to return a useful error so that we don't
+
+631
+00:45:19,680 --> 00:45:26,180
+have useful errors for parsing functions but yet not have useful errors for expect and
+
+632
+00:45:26,180 --> 00:45:27,560
+check calls.
+
+633
+00:45:27,560 --> 00:45:35,260
+I think actually that I'm going to try to make the, well, I'm going to put expect and
+
+634
+00:45:35,260 --> 00:45:38,500
+check are both going to change their function signatures, which is, that's like a breaking
+
+635
+00:45:38,500 --> 00:45:39,500
+change.
+
+636
+00:45:39,500 --> 00:45:42,200
+And so we're still working on the alpha 1.0 in case you're wondering.
+
+637
+00:45:42,200 --> 00:45:46,360
+So, yeah, what am I doing?
+
+638
+00:45:46,360 --> 00:45:47,320
+What is this for?
+
+639
+00:45:47,320 --> 00:45:54,100
+I'd rather not go into depth on that right now, but I tell you what, I will promise you
+
+640
+00:45:54,100 --> 00:45:57,660
+a video on that at some point where I can go through the overall approach of Peggin
+
+641
+00:45:57,660 --> 00:46:01,700
+and why we're doing it so that there's just one video that I can tag out there and you
+
+642
+00:46:01,700 --> 00:46:02,980
+guys can go look at it, okay?
+
+643
+00:46:02,980 --> 00:46:05,200
+But the bottom line is this.
+
+644
+00:46:05,520 --> 00:46:11,360
+we are creating a system where all things can be broken down into their abstract syntax trees
+
+645
+00:46:11,360 --> 00:46:19,520
+and then once you have anything as an abstract syntax tree you can combine and alter and program
+
+646
+00:46:19,520 --> 00:46:25,040
+you can program those things you can think of sort of regular expression substitution on steroids
+
+647
+00:46:25,040 --> 00:46:29,280
+and and when you combine those things you can do whatever you want it makes everything very
+
+648
+00:46:29,280 --> 00:46:34,400
+powerful so every pretty much every form of communication on planet earth is some form of
+
+649
+00:46:34,400 --> 00:46:38,180
+of grammar and we found out yesterday that one of those grammars is actually
+
+650
+00:46:38,180 --> 00:46:42,920
+musical notation so the idea of embedding musical notation within a
+
+651
+00:46:42,920 --> 00:46:48,140
+markdown file that could be played you know that I mean they're really crazy
+
+652
+00:46:48,140 --> 00:46:52,460
+amazing thing about this is if when you break everything down into a CST you
+
+653
+00:46:52,460 --> 00:46:56,780
+could create an application that has some sort of vocal processor that can
+
+654
+00:46:56,780 --> 00:47:03,440
+read you the entire markdown file and then sing you the song and nothing can
+
+655
+00:47:03,440 --> 00:47:10,060
+be processed until you break it down into a grammar, and this is why people like Chomsky
+
+656
+00:47:10,060 --> 00:47:15,180
+have equally given attention to natural language grammars and computer language grammars, because
+
+657
+00:47:15,180 --> 00:47:15,660
+they're all the same.
+
+658
+00:47:15,660 --> 00:47:22,320
+So if you really want to get into computing and making things work and happen and integrate
+
+659
+00:47:22,320 --> 00:47:29,680
+them, you have to break things down fundamentally into their smallest parts, and that is what
+
+660
+00:47:29,680 --> 00:47:30,420
+this is all about.
+
+661
+00:47:30,940 --> 00:47:38,120
+We're creating, hopefully, a universal, just for me anyway, syntax to represent grammars
+
+662
+00:47:38,120 --> 00:47:40,480
+in general, and then those grammars can be combined.
+
+663
+00:47:40,480 --> 00:47:45,160
+So one practical example of that is, say, you have a JSON file and a YAML file, and
+
+664
+00:47:45,160 --> 00:47:48,580
+you want to combine them in a way that maintains the comments and whitespacing and everything,
+
+665
+00:47:48,580 --> 00:47:51,900
+and then you want to generate a new file of either type.
+
+666
+00:47:51,900 --> 00:47:59,480
+That operation cannot be, that procedure cannot be fulfilled without turning both into an
+
+667
+00:47:59,480 --> 00:48:02,840
+abstract syntax tree and then combining those things and then rendering the
+
+668
+00:48:02,840 --> 00:48:06,600
+resulting abstract syntax tree through programming that that you know walks
+
+669
+00:48:06,600 --> 00:48:10,760
+through the tree of nodes in a you know in a rooted node list which is the
+
+670
+00:48:10,760 --> 00:48:15,020
+classic you know data structure from data structures and algorithms then then
+
+671
+00:48:15,020 --> 00:48:17,780
+you can go ahead and render that this is how the web worldwide web works it's how
+
+672
+00:48:17,780 --> 00:48:21,180
+word processors works it's how conversational assistants work is how it
+
+673
+00:48:21,180 --> 00:48:25,500
+all works all right inferior hell of
+
+674
+00:48:25,500 --> 00:48:29,580
+him talent I know you're dusty I'm just
+
+675
+00:48:29,580 --> 00:48:32,100
+having fun you know you know that to me
+
+676
+00:48:32,100 --> 00:48:35,240
+languages are about being practical but
+
+677
+00:48:35,240 --> 00:48:37,260
+I do think that that's a fun a funny a
+
+678
+00:48:37,260 --> 00:48:39,060
+funny little side note and it only comes
+
+679
+00:48:39,060 --> 00:48:42,540
+up when people attack go as a as a you
+
+680
+00:48:42,540 --> 00:48:45,300
+know a quote-unquote half-assed language
+
+681
+00:48:45,300 --> 00:48:49,980
+okay I'm going to take
+

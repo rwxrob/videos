@@ -1,0 +1,1280 @@
+1
+00:00:00,000 --> 00:00:18,280
+Hey yeah this crazy music I think came out in 81 or 82 or something like that came from a movie
+
+2
+00:00:18,280 --> 00:00:27,860
+called war games remember that movie so old goodie and yeah it's been fun it's been fun
+
+3
+00:00:27,860 --> 00:00:31,880
+playing around with all these retro terminals streaming truly got me thinking about all the
+
+4
+00:00:31,880 --> 00:00:37,680
+possibilities and of course everybody brings all their ideas to the table and the idea this this
+
+5
+00:00:37,680 --> 00:00:48,020
+time was for uh let me turn this music down was for um a terminal in a retro style with the old
+
+6
+00:00:48,020 --> 00:00:52,280
+green screen so before i show you how to make this let's just let me show you what you can do
+
+7
+00:00:52,280 --> 00:00:58,760
+with it it's called cool retro terminal a lot of other people have written about it and then
+
+8
+00:00:58,760 --> 00:01:03,480
+youtubed about it streamed about it but i thought it would be a fun way to go i mean it's just it's
+
+9
+00:01:03,480 --> 00:01:09,560
+the obvious following to the matrix that we did uh and it's a lot of it's a lot of fun but just let
+
+10
+00:01:09,560 --> 00:01:16,440
+me show you some of the things so we have we have a a green terminal going on right now uh but this
+
+11
+00:01:16,440 --> 00:01:21,360
+can be changed you right click on it and go to the settings and you can take
+
+12
+00:01:21,360 --> 00:01:27,300
+change it to amber double click yeah there's the amber one I played with the
+
+13
+00:01:27,300 --> 00:01:30,680
+amber one for about 20 minutes in my I gotta tell you it was really hard on my
+
+14
+00:01:30,680 --> 00:01:35,580
+eyes in fact got the sunglasses out again today because of the lights I know
+
+15
+00:01:35,580 --> 00:01:41,240
+I look really retro but whatever and so you have the monochrome green which is
+
+16
+00:01:41,240 --> 00:01:47,420
+the one I was running, and green scan lines, which is slightly different, it's got a little
+
+17
+00:01:47,420 --> 00:01:57,340
+color in it. You have default pixelated, which is kind of flat. You can change all these
+
+18
+00:01:57,340 --> 00:02:03,100
+things. Apple II, this one's crazy. I mean, look at the bevel on this. Is it bevel or
+
+19
+00:02:03,100 --> 00:02:09,160
+is it bezel? I think it might be a bezel. And then you got vintage, which is just completely
+
+20
+00:02:09,160 --> 00:02:14,600
+impossible to watch you know it's funny because i do remember working on screens this bad that's
+
+21
+00:02:14,600 --> 00:02:20,040
+how but it was always like in the library or something when i was a little kid and um you
+
+22
+00:02:20,040 --> 00:02:28,600
+know so god it's come to where it's come today uh ibm dos uh which is sort of the thing uh you'll
+
+23
+00:02:28,600 --> 00:02:34,600
+notice that this uh this there's a little little gap on the right that's because every time i change
+
+24
+00:02:34,600 --> 00:02:42,080
+terminals Tmux tries to make up for the missed space and I'm going to show you about that later
+
+25
+00:02:42,080 --> 00:02:48,280
+I'm actually sharing another terminal and this is the secret it's not going crazy it's still having
+
+26
+00:02:48,280 --> 00:02:56,300
+a kind of a fun streaming version I guess is to have another version of Tmux that's attached and
+
+27
+00:02:56,300 --> 00:03:04,480
+I'll give you a sneak preview of what that looks like so in another very you know I contrast modern
+
+28
+00:03:04,480 --> 00:03:11,180
+terminal my obs literally says modern terminal uh i have this nice pretty thing and so i can read it
+
+29
+00:03:11,180 --> 00:03:17,420
+and this is of course what i've been working on uh for the last two weeks since i started streaming
+
+30
+00:03:17,420 --> 00:03:25,600
+on twitch and uh i switched actually from solarize to the high contrast and to the 22 point font uh
+
+31
+00:03:25,600 --> 00:03:31,420
+at the uh suggestion of some people who were watching it uh my stream on their phone uh from
+
+32
+00:03:31,420 --> 00:03:35,940
+the car on the way to work and so i was like wow yeah we've got to got to be good to these people
+
+33
+00:03:35,940 --> 00:03:42,700
+so so yeah so this is this is the obviously this is the one that i am almost always going to stream
+
+34
+00:03:42,700 --> 00:03:47,120
+with these other ones are kind of fun and when my stream's not really having anything on it i might
+
+35
+00:03:47,120 --> 00:03:53,540
+switch over to uh cool retro term that's the actual official name and we'll talk about the
+
+36
+00:03:53,540 --> 00:04:00,640
+creator um i think that's how you say his name felipe later felipe uh anyway so a little bit of
+
+37
+00:04:00,640 --> 00:04:11,440
+of um jump ahead there but let me show you the other versions so let's see go back to profiles
+
+38
+00:04:11,440 --> 00:04:17,840
+we've done vintage we've done ibm dos here's ibm 3278 which is really funny this is this is the
+
+39
+00:04:17,840 --> 00:04:24,000
+terminal i used to have to for the mainframe i used to have to log into uh to do anything for
+
+40
+00:04:24,000 --> 00:04:31,920
+job searching within IBM it was one of their last systems to transfer over it
+
+41
+00:04:31,920 --> 00:04:36,780
+was yeah it was this it was this junk up until that point and I mean it was fine
+
+42
+00:04:36,780 --> 00:04:40,260
+it was a green screen is that something I coded for the whole day and the green
+
+43
+00:04:40,260 --> 00:04:44,440
+screen and I got to tell you there's something about having a monocle color
+
+44
+00:04:44,440 --> 00:04:50,220
+that it does something different to your focus I'm not sure what I felt like
+
+45
+00:04:50,220 --> 00:04:54,900
+though it felt like I was slightly better the amber one gave me a headache but and I love amber
+
+46
+00:04:54,900 --> 00:05:02,300
+but but but so yeah anyway the last profile to check is one called futuristic which I find
+
+47
+00:05:02,300 --> 00:05:08,940
+interesting because this is this futuristic one is is closer than any of the others to the one I
+
+48
+00:05:08,940 --> 00:05:15,600
+just showed you where we actually have an x term and it's funny because when you set your preferences
+
+49
+00:05:15,600 --> 00:05:16,800
+for Gnome Terminal
+
+50
+00:05:16,800 --> 00:05:19,320
+one of the options is Xterm
+
+51
+00:05:19,320 --> 00:05:21,600
+and Xterm was one of the first
+
+52
+00:05:21,600 --> 00:05:23,480
+ones to do color like really
+
+53
+00:05:23,480 --> 00:05:25,440
+well and so it still
+
+54
+00:05:25,440 --> 00:05:27,600
+remains and it's funny because when I
+
+55
+00:05:27,600 --> 00:05:29,660
+changed back from Solarize to Xterm I considered
+
+56
+00:05:29,660 --> 00:05:31,540
+that retro but
+
+57
+00:05:31,540 --> 00:05:33,540
+there's obviously several
+
+58
+00:05:33,540 --> 00:05:35,560
+levels further back we can
+
+59
+00:05:35,560 --> 00:05:37,600
+go for retro. He's like what are you
+
+60
+00:05:37,600 --> 00:05:40,020
+going to do next? Punch cards? I think that's what
+
+61
+00:05:40,020 --> 00:05:41,640
+Raritan was telling me in the
+
+62
+00:05:41,640 --> 00:05:42,240
+chat in the stream.
+
+63
+00:05:42,240 --> 00:05:44,920
+So yeah it's a lot of fun.
+
+64
+00:05:45,440 --> 00:05:48,960
+Let me show you how to set it up. It's actually not that hard.
+
+65
+00:05:48,960 --> 00:05:52,180
+The trick is really getting it.
+
+66
+00:05:52,180 --> 00:05:57,900
+If you don't know how to install Linux, I'm running on Linux Mint.
+
+67
+00:05:57,900 --> 00:06:01,880
+It's also on Arch and on Manjaro, of course.
+
+68
+00:06:01,880 --> 00:06:07,560
+But I'm a big Mint fan, mostly because it just works.
+
+69
+00:06:07,560 --> 00:06:13,180
+It's very stable, and I deal with a lot of young people and old people
+
+70
+00:06:13,180 --> 00:06:16,040
+who are trying Linux for the first time,
+
+71
+00:06:16,040 --> 00:06:20,140
+and I hate having to explain
+
+72
+00:06:20,140 --> 00:06:22,020
+why their Linux blew up on them
+
+73
+00:06:22,020 --> 00:06:24,100
+because they clicked on the upgrade button.
+
+74
+00:06:24,100 --> 00:06:25,760
+So for that reason,
+
+75
+00:06:25,760 --> 00:06:27,560
+I recommend the most stable Linux,
+
+76
+00:06:27,560 --> 00:06:29,640
+and currently, in my experience,
+
+77
+00:06:29,640 --> 00:06:31,980
+Linux Mint Cinnamon specifically
+
+78
+00:06:31,980 --> 00:06:34,520
+is the most stable.
+
+79
+00:06:34,520 --> 00:06:37,320
+Someday I'll do a whole video about that.
+
+80
+00:06:37,320 --> 00:06:39,320
+Oh, here's a question.
+
+81
+00:06:39,320 --> 00:06:40,460
+Somebody popped on the stream.
+
+82
+00:06:40,460 --> 00:06:42,460
+How do you change the modes?
+
+83
+00:06:42,500 --> 00:06:47,700
+I can't seem to get mine to change from the default amber you actually have to
+
+84
+00:06:47,700 --> 00:06:57,420
+right-click zeros if you are in if you happen to be in the middle of full
+
+85
+00:06:57,420 --> 00:07:00,340
+screen or something like that the right-click might not work for you I
+
+86
+00:07:00,340 --> 00:07:04,300
+noticed when I was full screen a lot of times it would not work it wouldn't it
+
+87
+00:07:04,300 --> 00:07:10,400
+wouldn't pull up so since we are on the war games thing I'll go ahead and put
+
+88
+00:07:10,400 --> 00:07:15,340
+up back on i really i like this little war game so it's i'm sure at this point it's copyright free
+
+89
+00:07:15,340 --> 00:07:20,860
+because it's it's been around for so long um if you haven't seen war games you really need to uh
+
+90
+00:07:20,860 --> 00:07:25,560
+i might as well plug them since i'm playing their music uh it's it's i think it's considered the
+
+91
+00:07:25,560 --> 00:07:32,160
+first hacker movie ever uh and we've we've we've had fun on the stream with it before anyway so
+
+92
+00:07:32,160 --> 00:07:43,280
+where do I get cool retro term? So cool retro term is from swordfish 90 on GitHub. So the URL is
+
+93
+00:07:43,280 --> 00:07:53,240
+github.com slash swordfish 90 slash cool dash reach retro term. And this is where you go for
+
+94
+00:07:53,240 --> 00:08:01,120
+the source code. It's also got some more examples here. And I made a mistake when Zero showed this
+
+95
+00:08:01,120 --> 00:08:06,880
+to me the first time i'll give him the uh copyright it's not it's disney you're absolutely right
+
+96
+00:08:06,880 --> 00:08:13,320
+acerbic you are absolutely right what am i thinking i'm so silly uh hopefully they will
+
+97
+00:08:13,320 --> 00:08:17,780
+not come after me since i have it so low i'll put it even lower so that i don't get
+
+98
+00:08:17,780 --> 00:08:22,140
+demonetized before i'm even monetized if i ever decide to do that on youtube
+
+99
+00:08:22,140 --> 00:08:29,560
+uh welcome by the way so here we go uh screenshots so there's the screenshots some of the things i
+
+100
+00:08:29,560 --> 00:08:33,180
+showed already here's the green one that's actually the really messed up one
+
+101
+00:08:33,180 --> 00:08:39,820
+and gosh I mean these are like burn your eyes out and so when I was first
+
+102
+00:08:39,820 --> 00:08:42,760
+installing it and I'll just mention this for zero sake because we struggle with
+
+103
+00:08:42,760 --> 00:08:48,280
+it because I was late it's late again but back then it was really late and what
+
+104
+00:08:48,280 --> 00:08:59,500
+I did was I skipped past the section on just grabbing the app image and or the
+
+105
+00:08:59,500 --> 00:09:05,580
+snap is actually in snap now and i looked at the you know they got your pacman and then they have
+
+106
+00:09:05,580 --> 00:09:10,700
+you know brew even if you're gonna do it on mac i would look at cathode a lot there's been people
+
+107
+00:09:10,700 --> 00:09:17,020
+review cathode um and then uh ubuntu they have this thing here we do all these dependencies and
+
+108
+00:09:17,020 --> 00:09:24,940
+then go ahead and do the install um it's actually much easier to do this snap version so i will
+
+109
+00:09:24,940 --> 00:09:32,380
+attempt to explain how to do that uh the snap one is tied to i mean it depends on whether you like
+
+110
+00:09:32,380 --> 00:09:36,080
+snapper we actually went straight to the compile and couldn't get qmake on here we thought we had
+
+111
+00:09:36,080 --> 00:09:41,800
+to i was just really tired if i hadn't if i had read any of the stuff above there i would never
+
+112
+00:09:41,800 --> 00:09:46,620
+have done this so it actually was like two steps to get it installed once i read it again
+
+113
+00:09:46,620 --> 00:09:51,660
+in the morning fresh uh so yeah note to self don't ever do anything important at night
+
+114
+00:09:51,660 --> 00:09:59,560
+um there's lots of stand-up about you know night rob versus morning rob snap is an all-included
+
+115
+00:09:59,560 --> 00:10:04,180
+type of magnet package yeah and it's it's kind of controversial some people like it some people
+
+116
+00:10:04,180 --> 00:10:15,180
+hate it uh i am kind of you know apathetic uh my kid calls me uh anyway so this is probably the
+
+117
+00:10:15,180 --> 00:10:21,180
+easiest is to just go get the app image and run it but app images are generally
+
+118
+00:10:21,180 --> 00:10:28,380
+put into snap and if you don't have snap installed there they're actually let me
+
+119
+00:10:28,380 --> 00:10:32,760
+see if I can find the same search that I did but I searched for I think this is
+
+120
+00:10:32,760 --> 00:10:40,440
+how I actually found it as I searched for cool retro term I'm gonna go ahead
+
+121
+00:10:40,440 --> 00:10:47,800
+sheet and search for snap at the same time on good duck duck go and there we go snapcraft.io
+
+122
+00:10:47,800 --> 00:10:56,740
+this is the one that popped up for me uh and what it uh it i mean it looked really cool and it's
+
+123
+00:10:56,740 --> 00:11:02,380
+like oh hey it's here filippo filippo let's click on filippo he deserves a lot of credit
+
+124
+00:11:02,380 --> 00:11:08,940
+this was all created by the way in qt with qml uh which i thought was rather interesting
+
+125
+00:11:08,940 --> 00:11:17,800
+uh if you don't know about qt some other uh video i will talk about it qt versus gtk versus whatever
+
+126
+00:11:17,800 --> 00:11:24,720
+other you know straight sdl whatever whatever whatever other um graphics widgets library you
+
+127
+00:11:24,720 --> 00:11:31,400
+might like so here we are on the cool the the cool retro term it's funny i think snap's kind
+
+128
+00:11:31,400 --> 00:11:40,840
+of picking up steam, no pun intended, so you click on install up here and it gives you the
+
+129
+00:11:40,840 --> 00:11:46,220
+stuff to do to install it. It gives you the sudo command line, sudo snap install, okay,
+
+130
+00:11:46,220 --> 00:11:51,880
+a little retro term. I actually did that and it said, I'm sorry, you can't do that. You
+
+131
+00:11:51,880 --> 00:11:57,760
+need to install snapd. So I did exactly the same thing. I did sudo, in fact, I'll show
+
+132
+00:11:57,760 --> 00:12:06,720
+you what i did so there's no mistaking it um so from a from a terminal
+
+133
+00:12:06,720 --> 00:12:15,600
+uh i did this i did sudo first of all i did the one that they said and it didn't work gave me an
+
+134
+00:12:15,600 --> 00:12:22,720
+error which i can't reproduce now because i'm on a new system uh but if you do see if you type snap
+
+135
+00:12:22,720 --> 00:12:32,120
+it said it didn't have snap and then I decided sudo install snapd nope wrong thing sorry missed
+
+136
+00:12:32,120 --> 00:12:39,560
+apt are you seeing that or no let me see if you're seeing it you know yours I'm still stuck on the
+
+137
+00:12:39,560 --> 00:12:47,460
+other style let me change the style back to my to my favorite green so you can see it I promise
+
+138
+00:12:47,460 --> 00:12:56,260
+not to punish y'all y'all with uh you know stuff you cannot see until uh i'm just looking at my
+
+139
+00:12:56,260 --> 00:13:02,900
+monitor here to check and make sure yep so i'll i mean we'll use the good stuff later but so sudo
+
+140
+00:13:02,900 --> 00:13:08,800
+apt install snapd that was the the prerequisite and then after that i could do this thing that
+
+141
+00:13:08,800 --> 00:13:16,080
+they they listed I could do the this this sudo apt install cool oh no it was
+
+142
+00:13:16,080 --> 00:13:28,360
+sudo snap wait we do it again sudo apt install snap d was the first one it's
+
+143
+00:13:28,360 --> 00:13:34,600
+gonna stay it already has it so I'm gonna skip this and then it then after
+
+144
+00:13:34,600 --> 00:13:47,100
+that you do sudo snap install cool retro term and when i did that it went ahead and installed it
+
+145
+00:13:47,100 --> 00:13:51,260
+and all its dependencies which is what was tripping us up when we were trying to compile
+
+146
+00:13:51,260 --> 00:13:59,500
+i'm reading chat here okay so uh zero says i installed the snap on my buntu and it gave me
+
+147
+00:13:59,500 --> 00:14:05,660
+a warning this app could operate outside the normal sandbox environments of snap thought that
+
+148
+00:14:05,660 --> 00:14:14,600
+was good oh that it warned you interesting i didn't know it did that um and i i have no idea
+
+149
+00:14:14,600 --> 00:14:19,480
+whether this was a risk of being trojant or anything i think it's got a pretty good chance
+
+150
+00:14:19,480 --> 00:14:26,780
+of not being bad mostly because there's github and filippo looks like such a nice guy i mean come
+
+151
+00:14:26,780 --> 00:14:34,180
+does he look like he's a kind of own your system probably not you know so anyway uh he has a bunch
+
+152
+00:14:34,180 --> 00:14:41,420
+of other really cool things by the way since we're on him uh let me show some of the other cool stuff
+
+153
+00:14:41,420 --> 00:14:52,960
+that he's done uh actually if you just go browse through his um his fire his github uh and i'll go
+
+154
+00:14:52,960 --> 00:14:58,380
+back there right now if you click on it he's got some really cool stuff and he looks like such a
+
+155
+00:14:58,380 --> 00:15:04,340
+nice guy i want to meet filippo sometime even though he has a like a 1990s hack bad hacker
+
+156
+00:15:04,340 --> 00:15:12,120
+movie name i bet you pulled swordfish from what was that oh he's italian okay i don't think i
+
+157
+00:15:12,120 --> 00:15:16,760
+noticed that before so yeah you know kudos to filippo for putting this thing together it's been
+
+158
+00:15:16,760 --> 00:15:23,460
+a lot of fun he actually forked a term widget just to make this thing work um this uh where
+
+159
+00:15:23,460 --> 00:15:29,620
+is this one there's some other god what was i looking at of his wasn't limroid he has this
+
+160
+00:15:29,620 --> 00:15:38,620
+other thing that he made where limrito dream let me see if i remember what it was it wasn't
+
+161
+00:15:38,620 --> 00:15:45,940
+retrograde android oh crt live coding this thing has to be tried so maybe we could get a
+
+162
+00:15:45,940 --> 00:15:51,820
+get him to show up and come to our our stream to help us set this up but i'm gonna give it a shot
+
+163
+00:15:51,820 --> 00:15:58,100
+but check this out this thing this thing you can code and it will like visualize the music you've
+
+164
+00:15:58,100 --> 00:16:04,820
+got going on yeah it's pretty cool okay i'm reading the chat uh no it's just a terminal
+
+165
+00:16:04,820 --> 00:16:11,020
+does the crt actually give you good usability experience can it be a setting for work to be done
+
+166
+00:16:11,020 --> 00:16:14,220
+and that was kind of the thing
+
+167
+00:16:14,220 --> 00:16:16,380
+I blogged a lot about that today
+
+168
+00:16:16,380 --> 00:16:18,720
+I went back and forth
+
+169
+00:16:18,720 --> 00:16:21,080
+and I forced myself to use the amber one
+
+170
+00:16:21,080 --> 00:16:22,140
+for like two hours
+
+171
+00:16:22,140 --> 00:16:24,040
+while I was coding some shellcode
+
+172
+00:16:24,040 --> 00:16:26,760
+and the amber one burned my eyes out
+
+173
+00:16:26,760 --> 00:16:28,200
+I mean I was like I had a headache
+
+174
+00:16:28,200 --> 00:16:29,680
+I don't know if it was because it was coffee
+
+175
+00:16:29,680 --> 00:16:30,700
+no coffee or something
+
+176
+00:16:30,700 --> 00:16:32,720
+but I could not do it
+
+177
+00:16:32,720 --> 00:16:35,520
+I mean it was like no thank God
+
+178
+00:16:35,520 --> 00:16:37,960
+I really know because as soon as I saw
+
+179
+00:16:37,960 --> 00:16:40,960
+like a 4K font
+
+180
+00:16:40,960 --> 00:16:48,760
+i was like please god give me back the 4k fonts and it was so it was just very refreshing i was
+
+181
+00:16:48,760 --> 00:16:54,720
+very grateful um however later in the afternoon i was like messing with the green one i think
+
+182
+00:16:54,720 --> 00:17:01,740
+zero said green was more was cooler or something so i put i'm talking about zero theory and truly
+
+183
+00:17:01,740 --> 00:17:09,100
+a cervix there are some regulars on my stream uh great people by the way and so zero was saying
+
+184
+00:17:09,100 --> 00:17:12,760
+Yeah, I do the green one. So I did the green one. I'm going to jump back real quick.
+
+185
+00:17:12,760 --> 00:17:22,780
+And it was a thing, you know. And I actually, I think the difference is that I got really into
+
+186
+00:17:22,780 --> 00:17:30,340
+coding and I was actually pretty successful. I even wrote that I felt for some reason I was
+
+187
+00:17:30,340 --> 00:17:36,060
+more focused with just the monochrome. And when I was doing the amber one, the amber one actually
+
+188
+00:17:36,060 --> 00:17:43,000
+let through the colors right so you did have color distinctions in the green one no there's no color
+
+189
+00:17:43,000 --> 00:17:49,000
+it's just green you know you got green and you have your you know you have your your variations
+
+190
+00:17:49,000 --> 00:17:52,400
+on green and you have light green and then dark green and then really really light green
+
+191
+00:17:52,400 --> 00:17:59,080
+and and i just feel like for some reason possibly i have no idea why i was just i was able to focus
+
+192
+00:17:59,080 --> 00:18:04,240
+better i don't know why it actually has me wondering if colors might you know people say
+
+193
+00:18:04,240 --> 00:18:09,040
+they help you focus on the syntax and all that but you know for a long time like on my website
+
+194
+00:18:09,040 --> 00:18:16,720
+I don't have any syntax highlighting in any of my um code fences in markdown I just have black and
+
+195
+00:18:16,720 --> 00:18:20,780
+white because that's what you would see on the whiteboard if I if I were going to do a whiteboard
+
+196
+00:18:20,780 --> 00:18:25,780
+in class or if I was going to print this out I do black and white and and it just really really
+
+197
+00:18:25,780 --> 00:18:30,840
+hyper focuses you on what's there it also forces you to be creative in how you do comments and such
+
+198
+00:18:30,840 --> 00:18:36,000
+so and i gotta tell you when i went back to the other terminal and all my comments were red and
+
+199
+00:18:36,000 --> 00:18:41,880
+you know my keywords were white and everything that it kind of i don't know why i just kind of
+
+200
+00:18:41,880 --> 00:18:48,560
+it wasn't the same and i'm not i don't know if it's worse or if it's better but i i'm still
+
+201
+00:18:48,560 --> 00:18:55,080
+trying to put my head around that in fact i might force myself to code in a monochrome color for a
+
+202
+00:18:55,080 --> 00:19:02,140
+day on a higher 4k screen just to test it i don't it won't be white um also i think there's something
+
+203
+00:19:02,140 --> 00:19:07,840
+about the green that that is that i don't know what it just it just was nicer on my eyes or
+
+204
+00:19:07,840 --> 00:19:12,840
+something the amber amber no black and white no way i mean that's just gonna burn your eyes out
+
+205
+00:19:12,840 --> 00:19:18,660
+so anyway i mean those are i really i really enjoy like deep diving into those kind of questions but
+
+206
+00:19:18,660 --> 00:19:24,980
+so back to how to install it um you know you just go get the snappy thing like i showed you
+
+207
+00:19:24,980 --> 00:19:30,340
+can rewind the video and watch that. And you just, you go there and then, but how do you configure
+
+208
+00:19:30,340 --> 00:19:37,740
+and run it? Well, when you run it, it's not going to be available as an app. So you're going to have
+
+209
+00:19:37,740 --> 00:19:44,840
+to run it from the command line. And just, but just to show you, I'm going to, I'm going to jump
+
+210
+00:19:44,840 --> 00:19:52,980
+back to my actual terminal. So here's, here's my actual terminal. And just if you haven't noticed,
+
+211
+00:19:52,980 --> 00:19:59,740
+this exactly the same thing that is running in the other terminal. And that was a kind of a cool
+
+212
+00:19:59,740 --> 00:20:08,240
+thing I encountered completely by accident. So when you use tmux, you can attach to the same
+
+213
+00:20:08,240 --> 00:20:14,620
+session. In fact, you can have another person log in as that account and they can tmuxa and attach
+
+214
+00:20:14,620 --> 00:20:22,060
+and they can share. You can actually literally sort of pseudo share a keyboard. And so when I came
+
+215
+00:20:22,060 --> 00:20:29,200
+into uh this other terminal session which was still open and still on tmux uh i noticed that
+
+216
+00:20:29,200 --> 00:20:35,940
+it was the same thing that was on my retro terminal and i was like oh yeah i was like wow that's cool
+
+217
+00:20:35,940 --> 00:20:45,120
+so um i don't know why i would ever torture people with watching you know i don't i don't
+
+218
+00:20:45,120 --> 00:20:49,200
+know if i would torture them by watching they get to watch the really horrible you know green screen
+
+219
+00:20:49,200 --> 00:20:54,880
+and I get the nice pretty one right but you can do that right so I can I can type whatever over
+
+220
+00:20:54,880 --> 00:21:01,140
+here I'm going to do that right now and uh and it will actually synchronize on the retro terminal
+
+221
+00:21:01,140 --> 00:21:08,180
+because it's using the same tmux session all right so what did I do to configure everything
+
+222
+00:21:08,180 --> 00:21:16,400
+uh all I really did was I installed let me turn the music to something more fun uh all I did was
+
+223
+00:21:16,400 --> 00:21:26,800
+i installed tmux um i'm not not tmux i installed the cool terminal and then i i put it in my my
+
+224
+00:21:26,800 --> 00:21:35,560
+settings just like every other thing in obs and that was enough to tell you the truth that was
+
+225
+00:21:35,560 --> 00:21:41,360
+really it so there's not much more to do that so it's the snap thing is anybody on the chat uh who
+
+226
+00:21:41,360 --> 00:21:46,320
+has questions about who had problems installing it with snap maybe i missed something but once
+
+227
+00:21:46,320 --> 00:21:51,840
+once i once i found the snap site uh which is in the video i i had no problem installing it
+
+228
+00:21:51,840 --> 00:21:57,920
+was really easy and if i mean if you know linux and um after that it was just a matter of right
+
+229
+00:21:57,920 --> 00:22:04,720
+clicking ultimate eye crasher run a job to switch themes randomly every two seconds well i tell you
+
+230
+00:22:04,720 --> 00:22:13,840
+what i of course i had to try team matrix right uh which uh viable another regular was like you
+
+231
+00:22:13,840 --> 00:22:21,360
+can't mix old school green screens from like 81 and matrix they didn't they were not in the same
+
+232
+00:22:21,360 --> 00:22:26,420
+time period and i was like because i had it i had that whole filter effect i have another video on
+
+233
+00:22:26,420 --> 00:22:32,880
+how to do that again thanks to zeros to helping me get the the um uh the japanese characters i
+
+234
+00:22:32,880 --> 00:22:36,740
+forget the name of them they have a special name to run in the background for the other terminal
+
+235
+00:22:36,740 --> 00:22:43,400
+it's just high-catching fun stuff i mean this is nothing serious and but yeah he was he was right
+
+236
+00:22:43,400 --> 00:22:45,440
+was like, well, you know, they did
+
+237
+00:22:45,440 --> 00:22:47,420
+have green screens. Katakana?
+
+238
+00:22:47,420 --> 00:22:48,920
+Is that what it's called? Katakana?
+
+239
+00:22:48,920 --> 00:22:51,080
+Yeah. And
+
+240
+00:22:51,080 --> 00:22:52,140
+did I say that right?
+
+241
+00:22:52,140 --> 00:22:55,560
+Katakana?
+
+242
+00:22:55,560 --> 00:22:56,940
+Katakana?
+
+243
+00:22:56,940 --> 00:22:58,020
+Katakana?
+
+244
+00:22:58,020 --> 00:23:01,240
+I think I'd know, but
+
+245
+00:23:01,240 --> 00:23:02,760
+I'd love to learn Japanese one day.
+
+246
+00:23:02,760 --> 00:23:04,360
+Anyway, so
+
+247
+00:23:04,360 --> 00:23:07,280
+there's something to notice, though, is that
+
+248
+00:23:07,280 --> 00:23:09,280
+this thing does not do well
+
+249
+00:23:09,280 --> 00:23:11,240
+with emojis and things, you know, Unicode.
+
+250
+00:23:11,820 --> 00:23:14,540
+If you look really close at this stream that it's doing,
+
+251
+00:23:14,540 --> 00:23:17,700
+it's actually pushing over other characters
+
+252
+00:23:17,700 --> 00:23:19,080
+because it doesn't have enough room.
+
+253
+00:23:19,080 --> 00:23:21,840
+So the fades and stuff are kind of messed up.
+
+254
+00:23:21,840 --> 00:23:23,220
+And you can tell because you can see
+
+255
+00:23:23,220 --> 00:23:25,080
+like the line on the side.
+
+256
+00:23:25,080 --> 00:23:27,080
+Oops, I'm showing you the wrong thing here.
+
+257
+00:23:27,080 --> 00:23:28,800
+Let me show you the...
+
+258
+00:23:28,800 --> 00:23:31,560
+I'm going to have to redo my keys here.
+
+259
+00:23:31,560 --> 00:23:34,360
+So yeah, so you can see over here on the edge
+
+260
+00:23:34,360 --> 00:23:35,240
+it's kind of messing it up
+
+261
+00:23:35,240 --> 00:23:38,460
+because it's got variable...
+
+262
+00:23:38,460 --> 00:23:46,160
+Actually, when I first run T-Matrix by itself without being in T-MUX,
+
+263
+00:23:46,160 --> 00:23:50,920
+T-Matrix in T-MUX, it gave me a big old warning.
+
+264
+00:23:50,920 --> 00:23:53,460
+The cool retro terminal popped a warning and said,
+
+265
+00:23:53,460 --> 00:23:56,040
+hey, you're about to use a non-monospace font or something.
+
+266
+00:23:56,040 --> 00:24:00,080
+So clearly it doesn't have support for Unicode, which it shouldn't.
+
+267
+00:24:00,080 --> 00:24:04,140
+But whether the Matrix should be used with a green screen,
+
+268
+00:24:05,220 --> 00:24:11,780
+If I was like, no, no, no, because the Matrix was on computers that were in the future slash present.
+
+269
+00:24:11,780 --> 00:24:18,700
+And when there was a lot of, you know, tech and Neo could never have had run the Matrix on his tiny little green screen.
+
+270
+00:24:18,700 --> 00:24:19,300
+He's right.
+
+271
+00:24:19,300 --> 00:24:23,880
+So he likes being right, don't we all?
+
+272
+00:24:23,880 --> 00:24:26,860
+And so I, I removed it.
+
+273
+00:24:26,860 --> 00:24:31,980
+And so we get this, this plain thing, which is fine.
+
+274
+00:24:31,980 --> 00:24:34,120
+So I coded, I coded an entire thing.
+
+275
+00:24:34,360 --> 00:24:35,340
+Actually, I'm really proud of it.
+
+276
+00:24:35,340 --> 00:24:38,800
+I finished a big part of my repo project.
+
+277
+00:24:38,800 --> 00:24:46,360
+It will now infer where you are if you don't want to have to type in the repo all the way.
+
+278
+00:24:46,360 --> 00:24:47,400
+But that's in another video.
+
+279
+00:24:47,400 --> 00:24:53,080
+If you are serious about learning how to code shell or use Linux or code go,
+
+280
+00:24:53,080 --> 00:24:57,260
+so in about two weeks, I'm going to be coding in nothing but go for a long time
+
+281
+00:24:57,260 --> 00:25:02,320
+because this has mostly been to get my configuration files back in order.
+
+282
+00:25:02,940 --> 00:25:04,400
+That's what this channel is mostly about.
+
+283
+00:25:04,400 --> 00:25:07,260
+It's going to be mostly coding Go and Linux and learning about cybersecurity.
+
+284
+00:25:07,260 --> 00:25:12,720
+So if you haven't checked us out, come on in and visit the gang.
+
+285
+00:25:12,720 --> 00:25:13,940
+We have people from all over.
+
+286
+00:25:13,940 --> 00:25:17,700
+We have, you know, PhD grads.
+
+287
+00:25:17,700 --> 00:25:19,040
+We have neurosurgeons.
+
+288
+00:25:19,040 --> 00:25:21,100
+We have, you know, CEOs.
+
+289
+00:25:21,100 --> 00:25:23,740
+We have all kinds of people from all over the world.
+
+290
+00:25:23,740 --> 00:25:26,300
+And it's been a fun little group.
+
+291
+00:25:26,300 --> 00:25:28,300
+So come join our group if you haven't already.
+
+292
+00:25:28,300 --> 00:25:32,720
+And I'm going to call that the end for this video.
+
+293
+00:25:32,940 --> 00:25:34,600
+Any other questions before I wrap it up?
+
+294
+00:25:34,600 --> 00:25:36,980
+I'll be
+
+295
+00:25:36,980 --> 00:25:38,700
+highlighting this video and publishing it tomorrow.
+
+296
+00:25:38,700 --> 00:25:40,060
+So.
+
+297
+00:25:40,060 --> 00:25:42,780
+Can't we write our own
+
+298
+00:25:42,780 --> 00:25:44,420
+canon round here?
+
+299
+00:25:44,420 --> 00:25:46,360
+We write our own canon.
+
+300
+00:25:46,360 --> 00:25:48,480
+As in like, what is canon?
+
+301
+00:25:48,480 --> 00:25:50,720
+Is that what you're talking about?
+
+302
+00:25:50,720 --> 00:25:52,340
+Like Star Wars canon?
+
+303
+00:25:52,340 --> 00:25:54,640
+Or are we talking about
+
+304
+00:25:54,640 --> 00:25:56,000
+like potato gun canon?
+
+305
+00:25:56,000 --> 00:25:57,780
+What are we talking about here?
+
+306
+00:25:57,780 --> 00:26:00,340
+Both?
+
+307
+00:26:02,940 --> 00:26:06,700
+you can't just say yes i don't know what you said yes to i can't hear myself
+
+308
+00:26:06,700 --> 00:26:16,300
+oh okay mixing matrix and old terminals right right yeah exactly right no that's circa 1981
+
+309
+00:26:16,300 --> 00:26:22,220
+you can't do that um and of course raritan was giving me crap about well what are you gonna do
+
+310
+00:26:22,220 --> 00:26:26,940
+you're gonna like take pictures of punch cards next he didn't say those exact words but that was
+
+311
+00:26:26,940 --> 00:26:33,560
+is the insinuation uh mixed matrix and old terminals writing our own canon yeah uh-huh
+
+312
+00:26:33,560 --> 00:26:40,500
+canonical yeah i actually think it's one in zeros no no judgment there uh i'm the worst uh that's
+
+313
+00:26:40,500 --> 00:26:48,640
+what i was wondering it's like what do you got in mind you know ion canon you know anyway hey guys
+
+314
+00:26:48,640 --> 00:26:55,160
+it's been a lot team team team matrix and punch card tomorrow you know what don't tempt me do not
+
+315
+00:26:55,160 --> 00:27:00,880
+tempt me i'm sure there's some way to code in punch card and you if you haven't coded in brain f
+
+316
+00:27:00,880 --> 00:27:09,520
+the f stands for fuck uh you should look it up because it's crazy it's like coding in punch cards
+
+317
+00:27:09,520 --> 00:27:15,100
+yeah punch cards and qr codes in the same year who knows not we might not what if we made a
+
+318
+00:27:15,100 --> 00:27:21,960
+whole language with just qr codes make them like kanji i mean it's possible we could definitely do
+
+319
+00:27:21,960 --> 00:27:29,680
+it all right guys thanks a lot for stopping by i'm gonna post this tomorrow so come by and look
+
+320
+00:27:29,680 --> 00:27:36,980
+at it and if i did anything wrong leave a comment take care and cut
+

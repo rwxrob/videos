@@ -1,0 +1,4244 @@
+1
+00:00:00,240 --> 00:00:07,060
+So here we are again. It's Christmas time. We're having a lot of fun coding, doing some recreational code, but also doing a little bit of work code.
+
+2
+00:00:07,060 --> 00:00:16,040
+And one of the requirements I have at work, generally speaking, is to make a remote connection between one server to another.
+
+3
+00:00:16,040 --> 00:00:19,420
+And in this case, the server is a pod and start running inside a Kubernetes cluster.
+
+4
+00:00:19,420 --> 00:00:28,780
+And it needs to be able to make an outbound connection, remote connection, to another computer that's actually running batch processing and stuff,
+
+5
+00:00:28,780 --> 00:00:33,560
+running machine learning jobs and things and it needs to be able to go out to that system and talk
+
+6
+00:00:33,560 --> 00:00:38,740
+to it and and do something on it to write you know call a command or run a command and the tool if
+
+7
+00:00:38,740 --> 00:00:42,540
+you don't know the tool for doing this since the dawn of time has been pretty much the dawn of
+
+8
+00:00:42,540 --> 00:00:47,180
+secure time and before it was telling it right but but for now it's secure shell so what is secure
+
+9
+00:00:47,180 --> 00:00:52,820
+shell secure shell is what allows you to do remote connections you know you can most of you probably
+
+10
+00:00:52,820 --> 00:01:02,660
+familiar with it so you know like ssh into um let me just let me do that over again this ssh into uh
+
+11
+00:01:02,660 --> 00:01:07,940
+as blah i set up an account called blah over here at localhost so this is a remote connection we'll
+
+12
+00:01:07,940 --> 00:01:13,860
+pretend like my localhost is is a thing now i didn't i didn't tell it what uh secure key to use
+
+13
+00:01:13,860 --> 00:01:19,540
+here and i'm actually going to cheat and i'm going to try something i i this is kind of a fun little
+
+14
+00:01:19,540 --> 00:01:25,620
+thing. I think you can actually set the identity. And I put a fake identity in my test directory
+
+15
+00:01:25,620 --> 00:01:31,480
+temporarily. So, yes, and I committed it to GitHub. It doesn't matter because it's just
+
+16
+00:01:31,480 --> 00:01:38,060
+local. It's account will be dead after this. Oh, no, it's a private key file. It has bad
+
+17
+00:01:38,060 --> 00:01:42,300
+permissions. So I didn't like that. All right. Well, let me try that. I don't do this at
+
+18
+00:01:42,300 --> 00:01:47,840
+home. Don't put private keys in your GitHub unless you absolutely know what you're doing.
+
+19
+00:01:47,900 --> 00:01:48,880
+You'll get flagged and stuff.
+
+20
+00:01:48,880 --> 00:01:52,220
+The reason I did this is because I was testing the use of a private key,
+
+21
+00:01:52,220 --> 00:01:54,860
+and I wanted people to see what a PEM file looks like as a private key.
+
+22
+00:01:54,860 --> 00:01:56,680
+So it's very deliberate.
+
+23
+00:01:56,680 --> 00:01:58,480
+I don't want anybody to get the wrong idea.
+
+24
+00:01:58,480 --> 00:02:01,280
+But just for the sake of this test, I wasn't planning this.
+
+25
+00:02:01,280 --> 00:02:03,580
+I'm going to go ahead and shut the permissions down on this temporarily
+
+26
+00:02:03,580 --> 00:02:08,740
+to see if I can demonstrate what it means to use a key file to make a connection.
+
+27
+00:02:08,740 --> 00:02:12,980
+And as you can see, I am now connected.
+
+28
+00:02:12,980 --> 00:02:16,520
+I mean, you can imagine that locals in that case was another machine.
+
+29
+00:02:16,920 --> 00:02:24,860
+So what I did is I made a remote connection to the same machine, and I told them I wanted to use that identity file, that specific identity file.
+
+30
+00:02:24,860 --> 00:02:27,200
+Now, the identity file, I'm going to show you the identity file.
+
+31
+00:02:27,200 --> 00:02:28,940
+Let me say this again.
+
+32
+00:02:28,940 --> 00:02:32,200
+Do not show people your private key files, right?
+
+33
+00:02:32,200 --> 00:02:36,300
+I'm doing this for the sake of demonstration with an account that's been locked down, and you're fine.
+
+34
+00:02:36,300 --> 00:02:39,600
+So this is what these files look like, right?
+
+35
+00:02:39,600 --> 00:02:41,600
+So you have this private key.
+
+36
+00:02:41,600 --> 00:02:43,300
+Oh, no, you know, rewrite that down, right?
+
+37
+00:02:43,300 --> 00:02:45,300
+So this is my private key.
+
+38
+00:02:45,420 --> 00:02:48,080
+This is in a format called PEM, P-E-M.
+
+39
+00:02:48,080 --> 00:02:50,080
+I don't even know what PEM stands for.
+
+40
+00:02:50,080 --> 00:02:52,260
+What does PEM stand for?
+
+41
+00:02:52,260 --> 00:02:54,460
+I don't know.
+
+42
+00:02:54,460 --> 00:02:56,260
+PEM stands for...
+
+43
+00:02:56,260 --> 00:03:02,880
+That's not it.
+
+44
+00:03:02,880 --> 00:03:04,880
+Let's see.
+
+45
+00:03:04,880 --> 00:03:06,020
+PEM stands for crypto.
+
+46
+00:03:06,020 --> 00:03:08,260
+And we're not talking Bitcoin.
+
+47
+00:03:08,260 --> 00:03:10,320
+We're talking like actual crypto.
+
+48
+00:03:10,320 --> 00:03:12,720
+PEM file.
+
+49
+00:03:12,720 --> 00:03:14,300
+What does it stand for?
+
+50
+00:03:14,440 --> 00:03:15,500
+Someone fill me in.
+
+51
+00:03:15,500 --> 00:03:16,920
+I cannot remember.
+
+52
+00:03:16,920 --> 00:03:20,200
+Package partial invitation message, blah, blah, blah, blah.
+
+53
+00:03:20,200 --> 00:03:22,880
+All I've ever heard of him called is PEM files.
+
+54
+00:03:22,880 --> 00:03:26,280
+The PEM file standard, by the way, came from, you know what?
+
+55
+00:03:26,280 --> 00:03:27,720
+I know what we can do.
+
+56
+00:03:27,720 --> 00:03:30,480
+M go doc encoding slash PEM.
+
+57
+00:03:30,480 --> 00:03:33,240
+Yeah, there's like an entire library just for PEM.
+
+58
+00:03:33,240 --> 00:03:38,440
+Package PEM implements the PEM data encoder, which originated in the privacy enhanced email.
+
+59
+00:03:38,440 --> 00:03:39,140
+Really?
+
+60
+00:03:39,140 --> 00:03:42,220
+PEM stands for privacy enhanced mail.
+
+61
+00:03:42,220 --> 00:03:43,300
+I did not know that.
+
+62
+00:03:43,300 --> 00:03:44,040
+I learned something today.
+
+63
+00:03:44,440 --> 00:03:50,780
+So PEM stands for privacy and has smell, which is, you know, open PGP and, and GPG and all that stuff.
+
+64
+00:03:50,780 --> 00:03:52,200
+So, so that's where PEM came from.
+
+65
+00:03:52,200 --> 00:03:52,780
+That's kind of cool.
+
+66
+00:03:52,780 --> 00:03:53,720
+I did not know that.
+
+67
+00:03:53,720 --> 00:04:00,100
+Anyway, so, so, so, so that's going to become, become an important thing later.
+
+68
+00:04:00,100 --> 00:04:02,280
+Oh no, there's my private key again.
+
+69
+00:04:02,280 --> 00:04:06,040
+So as I said, so this is a traditional way of connecting.
+
+70
+00:04:06,040 --> 00:04:12,320
+So you can, normally it will try to find your default identity when you're using SSH.
+
+71
+00:04:12,320 --> 00:04:15,360
+when you said SSH. I assume you know a little bit about SSH, but this is what we're doing.
+
+72
+00:04:15,360 --> 00:04:21,200
+And so then you connect as that user at this target host, right? And if I want to, oh, that
+
+73
+00:04:21,200 --> 00:04:28,880
+was nice. And so if I, oh, look, old sad man gave me $5. Isn't that awesome? So then we could go
+
+74
+00:04:28,880 --> 00:04:36,600
+here and we could do, we could schmod this. Well, we already schmoded the file. So if we did SSH
+
+75
+00:04:36,600 --> 00:04:42,200
+into here and we did colon 22, that's the default port, right? But normally you wouldn't have to
+
+76
+00:04:42,200 --> 00:04:46,100
+save the port so like if i try to do port 23 or something it won't do it if i do port 22 it'll get
+
+77
+00:04:46,100 --> 00:04:53,760
+there and it'll get in just fine uh that's interesting it doesn't have a port oh no it's
+
+78
+00:04:53,760 --> 00:05:02,760
+not 20 is it 22 it is 22 why doesn't it like 22 it should like it oh it's that is it dsp 22 i don't
+
+79
+00:05:02,760 --> 00:05:09,400
+remember let's try it is okay so i i always forget it's not okay that's that's important so
+
+80
+00:05:09,400 --> 00:05:12,440
+So if you're using the command, you have to do dash p.
+
+81
+00:05:12,440 --> 00:05:15,720
+You can't specify the port in the target, apparently.
+
+82
+00:05:15,720 --> 00:05:16,980
+I mean, I thought you could.
+
+83
+00:05:16,980 --> 00:05:17,520
+I guess not.
+
+84
+00:05:17,520 --> 00:05:22,200
+So ssh username and port or uii.
+
+85
+00:05:22,200 --> 00:05:24,260
+Oh, do you have to put ssh in the front?
+
+86
+00:05:24,260 --> 00:05:26,480
+Oh, I didn't know that.
+
+87
+00:05:26,480 --> 00:05:27,640
+OK, learning a lot of things here.
+
+88
+00:05:27,640 --> 00:05:28,920
+So let's do that.
+
+89
+00:05:28,920 --> 00:05:30,220
+Let's put ssh in the front.
+
+90
+00:05:30,220 --> 00:05:35,920
+We'll put ssh in the front of here.
+
+91
+00:05:38,920 --> 00:05:40,920
+Yeah, this is mostly for my own interests.
+
+92
+00:05:40,920 --> 00:05:43,600
+I have never done it this way, so I want to do it this way.
+
+93
+00:05:43,600 --> 00:05:47,600
+So, let's say user at localhost, colon 22.
+
+94
+00:05:47,600 --> 00:05:48,120
+How's that?
+
+95
+00:05:48,120 --> 00:05:48,620
+Is that going to work?
+
+96
+00:05:48,620 --> 00:05:50,180
+What?
+
+97
+00:05:50,180 --> 00:05:50,960
+All right.
+
+98
+00:05:50,960 --> 00:05:52,860
+Well, I don't ever do that, but now you know.
+
+99
+00:05:52,860 --> 00:05:54,840
+So, you can actually do that.
+
+100
+00:05:54,840 --> 00:05:59,140
+You can actually go connect to it using the SSH URL, or you can write it all out.
+
+101
+00:05:59,140 --> 00:06:00,420
+You actually can do it this way, too.
+
+102
+00:06:00,420 --> 00:06:04,560
+You can do dash u, blah, this I know, and then dash p.
+
+103
+00:06:04,560 --> 00:06:06,060
+They do that on Mr. Robot, actually.
+
+104
+00:06:07,480 --> 00:06:12,000
+And I don't know why that's not working.
+
+105
+00:06:12,000 --> 00:06:12,580
+That should work.
+
+106
+00:06:12,580 --> 00:06:14,340
+They have to be in the right order.
+
+107
+00:06:14,340 --> 00:06:15,800
+This is why I don't like GetUp, by the way.
+
+108
+00:06:15,800 --> 00:06:19,360
+I do not like GetUp.
+
+109
+00:06:19,360 --> 00:06:20,960
+I don't know.
+
+110
+00:06:20,960 --> 00:06:21,640
+We're just having fun here.
+
+111
+00:06:21,640 --> 00:06:22,560
+What is the U?
+
+112
+00:06:22,560 --> 00:06:25,780
+I mean, I don't do any of these things usually.
+
+113
+00:06:25,780 --> 00:06:27,240
+So this is why I'm doing it this way.
+
+114
+00:06:27,240 --> 00:06:30,240
+Oh, so we're not doing the tunnel, the login name.
+
+115
+00:06:30,240 --> 00:06:31,760
+Oh, L, L, L, L, L.
+
+116
+00:06:31,760 --> 00:06:32,660
+It's L, it's L.
+
+117
+00:06:32,660 --> 00:06:33,300
+Okay, there we go.
+
+118
+00:06:33,300 --> 00:06:34,100
+So that should work.
+
+119
+00:06:34,100 --> 00:06:36,240
+All right, so those are all the different ways to use SSH.
+
+120
+00:06:36,320 --> 00:06:39,680
+a client you know client server kind of thing server you know client is the thing that connects
+
+121
+00:06:39,680 --> 00:06:48,240
+into something and so so that's that's what we're doing um that's really good we're gonna go ahead
+
+122
+00:06:48,240 --> 00:06:58,960
+we'll go ahead and do that uh but okay so how do i translate uh this kind of thing into um
+
+123
+00:07:02,480 --> 00:07:09,640
+Band. So how do I translate this sort of thing into Go? So I don't have to install SSH. I can
+
+124
+00:07:09,640 --> 00:07:13,380
+just use it from a container and do all of that stuff, right? How do you do that? How do you do
+
+125
+00:07:13,380 --> 00:07:18,860
+that? Well, this is going to be how I'm going to show you. Now, there's one other thing that we're
+
+126
+00:07:18,860 --> 00:07:27,280
+missing, and I'm going to simulate it, actually. So give me a second to simulate this. I want you
+
+127
+00:07:27,280 --> 00:07:29,800
+to see. We're doing all the things you would normally do from the command line, and then
+
+128
+00:07:29,800 --> 00:07:32,440
+I'm going to show you how to do it from go code without the command line, okay?
+
+129
+00:07:32,440 --> 00:07:44,320
+And what we need to do is get rid of a known host entry for blah, for local host.
+
+130
+00:07:44,320 --> 00:07:46,240
+Do we have a local host entry in here?
+
+131
+00:07:46,240 --> 00:07:52,540
+This is where all of this stuff gets added, and I'm trying to see.
+
+132
+00:07:52,540 --> 00:07:54,380
+I think we already have a local host entry in there.
+
+133
+00:07:54,380 --> 00:07:56,640
+I don't know.
+
+134
+00:07:56,640 --> 00:07:58,980
+I'm trying to figure out where that one is,
+
+135
+00:07:58,980 --> 00:08:03,740
+and I don't know the ssh command for this, but if we were to go in here, one of these things has
+
+136
+00:08:03,740 --> 00:08:08,460
+our host ID in here. You know what let's do? Let's just temporarily move it. So if we move
+
+137
+00:08:08,460 --> 00:08:11,920
+that ssh known host, I mean, this isn't going to hurt anything. I should move it into temp,
+
+138
+00:08:11,920 --> 00:08:16,660
+get it out of the way. Now, if I try to make that connection again, this should bark at me and say,
+
+139
+00:08:16,660 --> 00:08:21,680
+I don't know who that host is. I've never connected. And what happens when you do this is
+
+140
+00:08:21,680 --> 00:08:27,060
+it adds a fingerprint, which is really not very secure, but it's usually everybody always says
+
+141
+00:08:27,060 --> 00:08:30,800
+just yes. It's supposed to protect you against man in the middle attacks. It means that you've
+
+142
+00:08:30,800 --> 00:08:37,580
+gone in and you've said, okay, I trust that this connection to this IP address over here is the
+
+143
+00:08:37,580 --> 00:08:46,520
+right thing. And therefore, I'm going to add it into my known host. And then, yes, it's not my
+
+144
+00:08:46,520 --> 00:08:51,240
+name. So, we go ahead and add it. And then it makes a connection, right? And then we go over
+
+145
+00:08:51,240 --> 00:08:57,600
+here. And if we go look at this known host file, you'll see it's got, oh, look at that. It added
+
+146
+00:08:57,600 --> 00:09:01,200
+an entry for every one of the keys that I have. That's interesting. I didn't realize it was going
+
+147
+00:09:01,200 --> 00:09:11,800
+to. And I believe the way to look at that is SSH, which one is it? Keyscan. Keyscan. And don't
+
+148
+00:09:11,800 --> 00:09:17,680
+worry, this isn't private. This is Keyscan. We'll show you all the IDs by which this computer is
+
+149
+00:09:17,680 --> 00:09:23,180
+known, right? And I mean, localhost is known. So if we put localhost in here, those are all of
+
+150
+00:09:23,180 --> 00:09:26,580
+them, right? So these are all the localhost entries. This is very important. So these are
+
+151
+00:09:26,580 --> 00:09:31,580
+public keys. I want to say it again. This is not violating my security in any way. These are
+
+152
+00:09:31,580 --> 00:09:39,040
+public keys that are listed in this way using a specific format. And you can put these lines in
+
+153
+00:09:39,040 --> 00:09:45,400
+your authorized underscore keys file, or you can put them into your known host file, which I learned
+
+154
+00:09:45,400 --> 00:09:52,820
+the other day that is actually the same. And so now you've got all this stuff in here, right,
+
+155
+00:09:52,820 --> 00:09:56,900
+that you can use to connect. And that way when you make a connection, and this has happened to me
+
+156
+00:09:56,900 --> 00:10:05,240
+before, I've changed the IP address of a machine without changing its known host entry. And SSH
+
+157
+00:10:05,240 --> 00:10:09,720
+does not let you connect to it. It's like, oh, I'm sorry, you can't do that. It's invalid because
+
+158
+00:10:09,720 --> 00:10:13,140
+it's been changed. Somebody's messing with you with the IP. And you have to go in and explicitly
+
+159
+00:10:13,140 --> 00:10:18,340
+take those known hosts. It'll tell you the line you have to remove, and you can do it through a
+
+160
+00:10:18,340 --> 00:10:24,100
+command as well, and you have to remove those lines, right? So that is kind of like a super
+
+161
+00:10:24,100 --> 00:10:29,980
+crash course in SSH. Now, this video wasn't intended to be about SSH, but it's really
+
+162
+00:10:29,980 --> 00:10:35,080
+important to understand what SSH is before we get into it, so you have some sense of it.
+
+163
+00:10:35,080 --> 00:10:41,000
+And so when we make the code that we're going to write is exactly the same as this. The only
+
+164
+00:10:41,000 --> 00:10:45,400
+a thing different now. So in addition to me, if I do it by default, it will, it will dump me into
+
+165
+00:10:45,400 --> 00:10:49,760
+a shell, right? And that's fine. And we're not going to do that today. Well, what we usually
+
+166
+00:10:49,760 --> 00:10:53,060
+want to do when we're writing middleware or something is we want to actually run a command
+
+167
+00:10:53,060 --> 00:10:58,220
+over there and we want to capture the output of the command. And SSH, the command actually allows
+
+168
+00:10:58,220 --> 00:11:03,060
+you to put the command on the command line over here and it will just take whatever the remaining
+
+169
+00:11:03,060 --> 00:11:08,200
+arguments are. But in this case, let's put them all on that thing. So we can do LS dash L tilde,
+
+170
+00:11:08,780 --> 00:11:15,700
+right? Now, this is something I found is interesting, is that, thank you. So, oh,
+
+171
+00:11:15,700 --> 00:11:21,220
+there's nothing there, right? So, let's do ls-l, but I want you to see that it actually resolved,
+
+172
+00:11:21,220 --> 00:11:28,260
+it actually resolved the tilde, okay? And so, this is going to be important when we come and
+
+173
+00:11:28,260 --> 00:11:34,660
+write our go code. So, what it does is it takes this argument, and if you put a bunch of arguments
+
+174
+00:11:34,660 --> 00:11:39,020
+independently. I think it also does the same thing, but mostly though, it's probably better
+
+175
+00:11:39,020 --> 00:11:42,100
+for you to combine them because otherwise you're going to run into these arguments, right? They're
+
+176
+00:11:42,100 --> 00:11:48,900
+going to conflict. So this last argument here is the command to run on the server, the target
+
+177
+00:11:48,900 --> 00:11:53,360
+server. So it ran that command. It made a connection as blot, ran the connection as blot.
+
+178
+00:11:53,360 --> 00:11:58,640
+In fact, you can do anything here. You could do, you could say like, I don't know, echo dollar
+
+179
+00:11:58,640 --> 00:12:03,400
+user, and you see how it's quoted. So it'll actually resolve user on the target system.
+
+180
+00:12:04,120 --> 00:12:10,480
+And, you know, so this shows, this proves that it's running it as user blah on after it's made a remote connection.
+
+181
+00:12:10,480 --> 00:12:17,260
+And it's dumping the standard error and standard output to my terminal, having done all the work remotely and then come back.
+
+182
+00:12:17,260 --> 00:12:21,480
+And you can actually check the return codes.
+
+183
+00:12:21,480 --> 00:12:24,540
+You see it's a return code of zero because it was true.
+
+184
+00:12:24,540 --> 00:12:28,400
+If we do stuff like this, let's just try to do something we can't do.
+
+185
+00:12:29,100 --> 00:12:35,600
+So let's cat Etsy secret, which it does not have permissions to do.
+
+186
+00:12:35,600 --> 00:12:37,320
+So this will not let it happen.
+
+187
+00:12:37,320 --> 00:12:42,040
+And you see that we get a one return code.
+
+188
+00:12:42,040 --> 00:12:43,160
+Because what this is, right?
+
+189
+00:12:43,160 --> 00:12:44,520
+We get a cat.
+
+190
+00:12:44,520 --> 00:12:47,720
+Now, this looks like it ran on the local machine, but it didn't.
+
+191
+00:12:47,720 --> 00:12:49,200
+It ran on a remote machine.
+
+192
+00:12:49,200 --> 00:12:52,000
+We just happen to be emulating a remote machine by connecting local hosts.
+
+193
+00:12:52,000 --> 00:12:54,900
+So it's making the connection, right?
+
+194
+00:12:54,900 --> 00:12:56,300
+And it's dumping this.
+
+195
+00:12:56,300 --> 00:12:57,660
+This is not going to standard error.
+
+196
+00:12:57,660 --> 00:12:58,280
+They want to improve it.
+
+197
+00:12:58,800 --> 00:13:09,440
+So, if I redirect the standard error, which is two, to dev null, that should get us...
+
+198
+00:13:09,440 --> 00:13:13,480
+Oops, let me try this.
+
+199
+00:13:13,480 --> 00:13:14,420
+I don't know if I have to...
+
+200
+00:13:14,420 --> 00:13:15,140
+Oh, wait, wait, wait, wait.
+
+201
+00:13:15,140 --> 00:13:15,880
+I have to do that right here.
+
+202
+00:13:15,880 --> 00:13:19,700
+Yeah, two redirect to dev null.
+
+203
+00:13:19,700 --> 00:13:27,300
+Remember, two, the two file descriptor is standard error.
+
+204
+00:13:28,180 --> 00:13:31,560
+And so that, as you can see, goes away, right?
+
+205
+00:13:31,560 --> 00:13:33,240
+Now, if I do something successful,
+
+206
+00:13:33,240 --> 00:13:38,460
+it will print to standard output instead of standard error.
+
+207
+00:13:38,460 --> 00:13:40,980
+So there's two output streams, and they get mixed.
+
+208
+00:13:40,980 --> 00:13:41,900
+They're hard to try to tell apart,
+
+209
+00:13:41,900 --> 00:13:43,660
+but those are the two things that go together.
+
+210
+00:13:43,660 --> 00:13:46,140
+And so then we're going to have ls-l on this,
+
+211
+00:13:46,140 --> 00:13:49,940
+and we see that, oh, hey, you know, it didn't do...
+
+212
+00:13:49,940 --> 00:13:51,260
+Actually, that sent everything to...
+
+213
+00:13:51,260 --> 00:13:51,820
+That's interesting.
+
+214
+00:13:51,820 --> 00:13:54,060
+Huh.
+
+215
+00:13:54,060 --> 00:13:56,940
+Why didn't it...
+
+216
+00:13:56,940 --> 00:13:57,980
+What did it set to?
+
+217
+00:13:58,180 --> 00:14:05,300
+it should it should be oh no there's no sc secret no such file directory it's secrets
+
+218
+00:14:05,300 --> 00:14:12,260
+yeah of course all right so all right now let's that's what
+
+219
+00:14:12,260 --> 00:14:19,780
+no it says a secret
+
+220
+00:14:19,780 --> 00:14:23,700
+why does it say it doesn't exist
+
+221
+00:14:27,940 --> 00:14:28,740
+That is weird.
+
+222
+00:14:28,740 --> 00:14:30,340
+It definitely exists.
+
+223
+00:14:30,340 --> 00:14:34,640
+Wait, did they move it?
+
+224
+00:14:34,640 --> 00:14:38,960
+You guys know that it's your password,
+
+225
+00:14:38,960 --> 00:14:39,640
+it's your secret, right?
+
+226
+00:14:39,640 --> 00:14:44,960
+That's weird.
+
+227
+00:14:44,960 --> 00:14:45,640
+Did I kill it?
+
+228
+00:14:45,640 --> 00:14:47,180
+I didn't do anything as root yet.
+
+229
+00:14:47,180 --> 00:14:54,520
+That's very weird to me.
+
+230
+00:14:55,840 --> 00:14:58,280
+Yeah, I'm having a brain fart or something.
+
+231
+00:14:58,280 --> 00:15:01,740
+Secrets where the actual passwords get stored and stuff.
+
+232
+00:15:01,740 --> 00:15:05,460
+It sounds like they might have got rid of it.
+
+233
+00:15:05,460 --> 00:15:08,220
+Yeah.
+
+234
+00:15:08,220 --> 00:15:10,620
+That's very fascinating.
+
+235
+00:15:10,620 --> 00:15:12,240
+That's new to me.
+
+236
+00:15:12,240 --> 00:15:12,580
+Anyway.
+
+237
+00:15:12,580 --> 00:15:15,520
+Did they change it on a budget server?
+
+238
+00:15:15,520 --> 00:15:16,460
+When did they get rid of it?
+
+239
+00:15:16,460 --> 00:15:19,520
+I mean, that's been a standard thing forever.
+
+240
+00:15:19,520 --> 00:15:23,560
+Either that or I deleted it on accident, which is also possible.
+
+241
+00:15:24,760 --> 00:15:25,680
+And I just snapped back.
+
+242
+00:15:25,680 --> 00:15:29,140
+I don't think that's the reason.
+
+243
+00:15:29,140 --> 00:15:31,380
+I think it might be something related to Pam, actually.
+
+244
+00:15:31,380 --> 00:15:35,720
+Yeah, that's got me a little confused.
+
+245
+00:15:35,720 --> 00:15:37,840
+Yeah, I'll have to go back and look at that.
+
+246
+00:15:37,840 --> 00:15:38,840
+But, I mean, now you know.
+
+247
+00:15:38,840 --> 00:15:40,400
+So, Etsy Password is just, you know,
+
+248
+00:15:40,400 --> 00:15:42,940
+there's nothing wrong with me showing you what's an Etsy Password, right?
+
+249
+00:15:42,940 --> 00:15:46,220
+So, Etsy Password is where all of your accounts are.
+
+250
+00:15:46,220 --> 00:15:50,880
+And it used to have the secrets in there where the X is, right?
+
+251
+00:15:50,880 --> 00:15:54,160
+And then they stopped doing that.
+
+252
+00:15:54,240 --> 00:15:56,120
+And then they put that all into, oh, shadow.
+
+253
+00:15:56,120 --> 00:15:57,860
+Did I put, you know what it is?
+
+254
+00:15:57,860 --> 00:15:58,680
+You know what?
+
+255
+00:15:58,680 --> 00:15:59,380
+Thank you so much.
+
+256
+00:15:59,380 --> 00:16:01,120
+I feel like it's being stupid.
+
+257
+00:16:01,120 --> 00:16:02,660
+It's Etsy shadow, of course.
+
+258
+00:16:02,660 --> 00:16:06,960
+It's the Kubernetes has ruined me
+
+259
+00:16:06,960 --> 00:16:08,000
+because everything in Kubernetes
+
+260
+00:16:08,000 --> 00:16:09,800
+is secret, secret, secret, secret, secret, right?
+
+261
+00:16:09,800 --> 00:16:12,320
+And it's, of course, it's been Etsy shadow
+
+262
+00:16:12,320 --> 00:16:13,340
+the whole entire time.
+
+263
+00:16:13,340 --> 00:16:16,380
+Oh my God, I am so lame.
+
+264
+00:16:16,380 --> 00:16:17,300
+I'm lame.
+
+265
+00:16:17,300 --> 00:16:19,620
+I'm a lame old dude, just like that troll said.
+
+266
+00:16:19,620 --> 00:16:22,740
+So it is because of Kubernetes.
+
+267
+00:16:24,240 --> 00:16:28,580
+Uh, it's actually shadow. Okay. So there we go. So it, it shows that it's there and everything,
+
+268
+00:16:28,580 --> 00:16:34,660
+but what I was trying to show you is that that output is not standard error, right? Cause if I
+
+269
+00:16:34,660 --> 00:16:40,280
+redirect, uh, to dev null, you'll still see it because it's standard output and not standard
+
+270
+00:16:40,280 --> 00:16:43,720
+error. So if you don't know the difference, you know, look into it, but that's going to become
+
+271
+00:16:43,720 --> 00:16:47,400
+important because we're going to write our code. It needs to capture. So, so here's the requirements
+
+272
+00:16:47,400 --> 00:16:53,880
+for the code we're going to write, right? We need to create a function that basically does this.
+
+273
+00:16:54,240 --> 00:16:58,300
+So it does that, but without installing Secure Shell.
+
+274
+00:16:58,300 --> 00:16:59,280
+That is the goal.
+
+275
+00:16:59,280 --> 00:17:03,220
+We want to be able to tell it where the identity file is,
+
+276
+00:17:03,220 --> 00:17:05,220
+which is just a PEM file that's got a secret in it
+
+277
+00:17:05,220 --> 00:17:06,740
+because the pub key can be implied from the secret.
+
+278
+00:17:06,740 --> 00:17:08,780
+The reason we have to have the secret in there,
+
+279
+00:17:08,780 --> 00:17:10,800
+the private one is because it has to be a signer
+
+280
+00:17:10,800 --> 00:17:14,080
+and it has to be able to sign the content
+
+281
+00:17:14,080 --> 00:17:15,660
+and the connections and everything.
+
+282
+00:17:15,660 --> 00:17:16,420
+And so if you have a,
+
+283
+00:17:16,420 --> 00:17:18,200
+you can't sign anything without a private key.
+
+284
+00:17:18,200 --> 00:17:19,820
+I mean, you can sign it with a public key,
+
+285
+00:17:19,820 --> 00:17:21,460
+but then only the person with the private key can read it.
+
+286
+00:17:21,460 --> 00:17:22,140
+It's a different thing.
+
+287
+00:17:22,140 --> 00:17:23,960
+But in this case, we need the private key.
+
+288
+00:17:24,060 --> 00:17:25,820
+So we have to tell it what identity file.
+
+289
+00:17:25,820 --> 00:17:26,780
+So that's the first requirement.
+
+290
+00:17:26,780 --> 00:17:29,320
+We need to tell what we want to connect to like this.
+
+291
+00:17:29,320 --> 00:17:34,700
+Now, we are actually going to end up creating something.
+
+292
+00:17:34,700 --> 00:17:37,460
+This is kind of convoluted, weird way to write it, right?
+
+293
+00:17:37,460 --> 00:17:41,960
+Why don't we write it in the nice, happy ways, you know, using the URL, and we just write
+
+294
+00:17:41,960 --> 00:17:45,000
+blah, and you can actually put a password if you're doing password logins.
+
+295
+00:17:45,000 --> 00:17:46,720
+Okay, that's important I say that too.
+
+296
+00:17:46,720 --> 00:17:50,040
+So SSH does allow you to do password logins, but if you do it, you're an idiot.
+
+297
+00:17:50,720 --> 00:17:54,160
+Nobody should ever allow password logins for SSH, ever.
+
+298
+00:17:54,160 --> 00:17:55,740
+There's never an excuse to do it, ever.
+
+299
+00:17:55,740 --> 00:17:57,220
+I don't want to hear it.
+
+300
+00:17:57,220 --> 00:17:58,080
+I don't want to hear it.
+
+301
+00:17:58,080 --> 00:17:59,080
+There is no excuse.
+
+302
+00:17:59,080 --> 00:18:01,140
+So don't do it.
+
+303
+00:18:01,140 --> 00:18:02,560
+So localhost 22.
+
+304
+00:18:02,560 --> 00:18:05,440
+So this is what we're connecting to, right?
+
+305
+00:18:05,440 --> 00:18:08,260
+And this is what we need to recreate.
+
+306
+00:18:08,260 --> 00:18:12,740
+And we want to take the standard output and the standard error and the return code.
+
+307
+00:18:12,740 --> 00:18:17,580
+And we want to have all of that stuff available to our Go code directly without sub-shelling
+
+308
+00:18:17,580 --> 00:18:19,620
+out to call SSH or anything like that.
+
+309
+00:18:19,680 --> 00:18:24,360
+So that that's the requirement here. Right. Very, very, very common use case.
+
+310
+00:18:24,360 --> 00:18:31,500
+And I mean, you know, so so so if you want, you know, the first thing you might do is you're like trying to do this with Go is you might wander in.
+
+311
+00:18:31,500 --> 00:18:37,380
+You might wander into the Go crypto package. Right. Crypto SSH.
+
+312
+00:18:37,380 --> 00:18:40,500
+You'd be like, OK, let's read this. And this can be overwhelming.
+
+313
+00:18:40,500 --> 00:18:46,320
+First of all, a lot of people don't understand how SSH works in the first place and setting it up just with SSH clients, but let alone them.
+
+314
+00:18:47,220 --> 00:18:52,340
+you know, then they throw you all this stuff because SSH is much, much, much more than just
+
+315
+00:18:52,340 --> 00:18:57,580
+a way to run a remote command. It's, you can do tunneling. It can do interactive sessions. It can,
+
+316
+00:18:57,580 --> 00:19:04,140
+it's just really amazing. And, and it's the, it's pretty much the basis of, of, of all operations
+
+317
+00:19:04,140 --> 00:19:10,900
+communications these days, uh, that in TLS, which is the HTTPS stuff. So, so then, um, I mean, if
+
+318
+00:19:10,900 --> 00:19:15,500
+it's, if, if you're remotely connecting to a computer these days, you're using, you're either,
+
+319
+00:19:15,500 --> 00:19:20,960
+you're using one of three things. You're using TLS, which is HTTPS, which is socket-based
+
+320
+00:19:20,960 --> 00:19:25,440
+encryption. You're using SSH, which is interactive socket-based encryption like we're going to do
+
+321
+00:19:25,440 --> 00:19:30,420
+today. Or you're using content encryption, which is OpenPGP or GPG, and then you're encrypting the
+
+322
+00:19:30,420 --> 00:19:34,180
+content, and you don't care how it gets sent around. And that's how I do for KEG because
+
+323
+00:19:34,180 --> 00:19:40,260
+I don't necessarily want to depend on secure protocol tunneling. So those are the three ways
+
+324
+00:19:40,260 --> 00:19:48,540
+to to communicate securely uh in you know 20 22 23. so but if you look at this package you might
+
+325
+00:19:48,540 --> 00:19:52,960
+be overwhelmed because you're like my god look at all this stuff here we got user cert key cert
+
+326
+00:19:52,960 --> 00:19:59,260
+algorithms what's the rsa should i use rsa should i use ed2d509 what should i do oh i'm marshalling
+
+327
+00:19:59,260 --> 00:20:03,840
+and unmarshalling public keys uh you know there's just so many things it can be really overwhelming
+
+328
+00:20:03,840 --> 00:20:16,380
+So, the goal of today's video is to take away the complexity of this and to create some sensible default assumptions and do, you know, essentially what we just did with our use case.
+
+329
+00:20:16,380 --> 00:20:26,820
+And we're going to be making some, so we're not going to be using password callbacks, we're going to be using public keys, we're going to make a signer, and we're going to create a client, and then we're going to make our connection.
+
+330
+00:20:26,820 --> 00:20:34,580
+So before we get into the code, I want to write about this a little bit.
+
+331
+00:20:34,580 --> 00:20:37,400
+So I think I actually have this in here.
+
+332
+00:20:37,400 --> 00:20:43,180
+So the first thing, let's write down the algorithm here, okay?
+
+333
+00:20:43,180 --> 00:20:50,760
+So the first thing we're going to have to do is we need to get the credentials and stuff, right?
+
+334
+00:20:50,760 --> 00:21:00,820
+So the first step we need to do is get the user and target host IP and port.
+
+335
+00:21:00,820 --> 00:21:03,320
+Okay, so that's the first thing.
+
+336
+00:21:03,320 --> 00:21:08,140
+And then, I mean, I can do this with just one, and then a markdown will fix it for me.
+
+337
+00:21:08,140 --> 00:21:09,820
+So then what?
+
+338
+00:21:09,820 --> 00:21:14,860
+After we get that, then we need to make, we need to dial a connection.
+
+339
+00:21:14,860 --> 00:21:22,560
+so uh dial a connection so we actually wait so we need to dial let's see create a client
+
+340
+00:21:22,560 --> 00:21:31,780
+create an ssh client and dial dial a connection so the word dial is common in the tcp world
+
+341
+00:21:31,780 --> 00:21:36,100
+still it just means that you've made a tcp ip connection to a thing or udp or whatever
+
+342
+00:21:36,100 --> 00:21:40,940
+right so we're going to create an ssh client dial to dial a we're going to use tcp for this
+
+343
+00:21:40,940 --> 00:21:45,160
+You can actually say whether you want TCP or UDP, but we're going to use TCP.
+
+344
+00:21:45,160 --> 00:21:47,080
+How's it going?
+
+345
+00:21:47,080 --> 00:21:51,740
+And then, so we create an SSH connection, we dial in that, and now we have a connection.
+
+346
+00:21:51,740 --> 00:21:55,220
+Now, this is something that, as I was doing the research, I was really pleased to discover.
+
+347
+00:21:55,220 --> 00:22:01,360
+So, the SSH library, the SSH client library, once it gets a connection to the target host,
+
+348
+00:22:01,360 --> 00:22:04,860
+it keeps the connection open until you close it, which is kind of cool.
+
+349
+00:22:04,860 --> 00:22:08,420
+So, if you wanted to send multiple commands subsequently, you can do that.
+
+350
+00:22:08,420 --> 00:22:10,400
+and you're not going to have the overhead
+
+351
+00:22:10,400 --> 00:22:11,460
+of dialing up a new connection.
+
+352
+00:22:11,460 --> 00:22:13,660
+They even have a way to redirect channels and stuff.
+
+353
+00:22:13,660 --> 00:22:15,000
+All of that stuff is really cool,
+
+354
+00:22:15,000 --> 00:22:17,220
+but overly complex and confusing to somebody
+
+355
+00:22:17,220 --> 00:22:19,220
+who just wants to run a command on a remote host.
+
+356
+00:22:19,220 --> 00:22:21,520
+And so we're going to bypass a lot of that
+
+357
+00:22:21,520 --> 00:22:23,220
+by using something.
+
+358
+00:22:23,220 --> 00:22:24,340
+So once you get a connection,
+
+359
+00:22:24,340 --> 00:22:25,980
+in order to run a command,
+
+360
+00:22:25,980 --> 00:22:28,580
+they have a thing called a session.
+
+361
+00:22:28,580 --> 00:22:30,540
+See, create a session.
+
+362
+00:22:30,540 --> 00:22:34,320
+So a session is not like an HTTP session.
+
+363
+00:22:34,320 --> 00:22:36,940
+A session is one execution of a command.
+
+364
+00:22:36,940 --> 00:22:37,820
+That's what it is.
+
+365
+00:22:38,360 --> 00:22:43,980
+And so you create a session and set parameters on it.
+
+366
+00:22:43,980 --> 00:22:46,820
+So there are some things we're going to have to tell it about.
+
+367
+00:22:46,820 --> 00:22:52,180
+We're going to have to tell it about what kind of authentication we want.
+
+368
+00:22:52,180 --> 00:22:53,860
+What do we want to do with standard input and output?
+
+369
+00:22:53,860 --> 00:22:55,400
+Does it have any standard input?
+
+370
+00:22:55,400 --> 00:22:56,140
+That's right.
+
+371
+00:22:56,140 --> 00:22:58,880
+You can actually pipe standard input to an SSH command.
+
+372
+00:22:58,880 --> 00:23:02,020
+In fact, let me prove that to you really quick.
+
+373
+00:23:02,020 --> 00:23:06,880
+So if I can find it.
+
+374
+00:23:06,880 --> 00:23:07,820
+Where was I?
+
+375
+00:23:08,360 --> 00:23:14,580
+where's our thing? Okay, so here we have, here our command is this. Let's change our command.
+
+376
+00:23:14,580 --> 00:23:20,640
+Let's change our command to be cat, all right? So you know cat, the cat command doesn't do anything
+
+377
+00:23:20,640 --> 00:23:25,880
+unless it has standard input, right? So if I just run cat, it will actually hang because it won't
+
+378
+00:23:25,880 --> 00:23:30,560
+have anything to run, right? Unless I give it standard input. So let's just, I actually want
+
+379
+00:23:30,560 --> 00:23:34,720
+to see it hang. Let's run it without giving it anything to cat. So we're going to run it like
+
+380
+00:23:34,720 --> 00:23:40,180
+that. It's like hanging around. I don't know what to do. We say hello, enter, and it echoes it back.
+
+381
+00:23:40,180 --> 00:23:44,700
+So the SSH command does some cool things. It actually maintains an open connection to the
+
+382
+00:23:44,700 --> 00:23:49,660
+remote server. So that's cool and all, but for our case of our command, we just want to capture
+
+383
+00:23:49,660 --> 00:23:54,280
+the output, right? And it does do some things to save you from blocking like that. But if you
+
+384
+00:23:54,280 --> 00:24:01,420
+wanted to do this, I could just pass it in a variable with, I mean, any number of ways. Let's
+
+385
+00:24:01,420 --> 00:24:08,300
+do this so let's say hello there so this will pass in the hello there line and that will run
+
+386
+00:24:08,300 --> 00:24:13,220
+and it will go into the standard input of cat and cat will cat it and then we'll see it on our
+
+387
+00:24:13,220 --> 00:24:17,940
+on our output so it's as if we just ran the thing locally right so that is to show you that there
+
+388
+00:24:17,940 --> 00:24:24,680
+are standard input standard error standard out all three streams are involved uh and can be it can
+
+389
+00:24:24,680 --> 00:24:32,400
+be managed and handled okay so create a session and set parameters and stud in if we have it
+
+390
+00:24:32,400 --> 00:24:39,820
+uh we might not have stud in but if we don't that's fine and then what and then we need to uh
+
+391
+00:24:39,820 --> 00:24:47,680
+run we need to run run this session okay we're gonna run we're gonna after we get the session
+
+392
+00:24:47,680 --> 00:24:52,620
+all set up then we run it we get it to execute and there's four different ways to run a session
+
+393
+00:24:52,620 --> 00:24:56,000
+and we're going to use one of the simpler ways.
+
+394
+00:24:56,000 --> 00:25:02,780
+So we're going to run this session to execute the command remotely.
+
+395
+00:25:02,780 --> 00:25:21,020
+And then we're going to capture buffer the std out, std error, into strings.
+
+396
+00:25:22,620 --> 00:25:34,920
+And then we're going to return the stud out, stud error, and exit, and errors, if any.
+
+397
+00:25:34,920 --> 00:25:38,640
+Okay, so this, I mean, it seems pretty basic, right?
+
+398
+00:25:38,640 --> 00:25:41,780
+But when I show you the code, even though it's only 80 lines, it's not, there's a couple
+
+399
+00:25:41,780 --> 00:25:44,760
+gotchas in there that I had to Google and search for or whatever.
+
+400
+00:25:44,760 --> 00:25:45,900
+I ducked, I go, I don't Google it.
+
+401
+00:25:45,900 --> 00:25:49,400
+And so we'll go ahead and look for those.
+
+402
+00:25:49,400 --> 00:25:50,380
+Why isn't that in my dictionary?
+
+403
+00:25:50,380 --> 00:25:51,960
+That should be in my dictionary for sure.
+
+404
+00:25:52,620 --> 00:25:57,040
+So so we're going to add that. This is what we're going to do. We're going to get the user target
+
+405
+00:25:57,040 --> 00:26:00,720
+host and IP import. So we have something to connect to. We're going to we're going to create
+
+406
+00:26:00,720 --> 00:26:05,200
+an SSH client and we're going to dial up a TCP IP connection to a remote host. In this case,
+
+407
+00:26:05,200 --> 00:26:08,740
+we'll simulate the remote host as being local host running a server as a different user, blah,
+
+408
+00:26:08,740 --> 00:26:12,400
+like we were doing. And then we're going to create a session that's going to represent
+
+409
+00:26:12,400 --> 00:26:18,280
+you know what it is that we're going to run. And that includes the command, by the way.
+
+410
+00:26:19,980 --> 00:26:23,220
+And we're going to, like, set up all the buffering and everything.
+
+411
+00:26:23,220 --> 00:26:24,860
+And then we're going to execute the session.
+
+412
+00:26:24,860 --> 00:26:27,100
+We're going to capture the standard output and error.
+
+413
+00:26:27,100 --> 00:26:29,200
+We're going to load that load up into memory.
+
+414
+00:26:29,200 --> 00:26:32,260
+And there'll be at least one person out there that's going to be like, that's a bad idea
+
+415
+00:26:32,260 --> 00:26:34,620
+because you're not limiting the amount of memory you're going to be loading up.
+
+416
+00:26:34,620 --> 00:26:39,620
+And I did put a warning on this because this is designed to be the kind of thing you would
+
+417
+00:26:39,620 --> 00:26:40,280
+do for a shell script.
+
+418
+00:26:40,280 --> 00:26:45,240
+No one's going to worry about how much, you know, variable space you're capturing when
+
+419
+00:26:45,240 --> 00:26:47,400
+you load it into a variable when you're writing a bash code, right?
+
+420
+00:26:47,700 --> 00:26:51,040
+But when they see Go code or something like that, they're like, oh, my God, you got to be really careful.
+
+421
+00:26:51,040 --> 00:26:54,040
+So we are assuming a trusted source for this.
+
+422
+00:26:54,040 --> 00:27:06,320
+So if we run a command, we're assuming that the amount of output from that command is a reasonable size that will fit within the memory constraints of the local machine that's calling the remote command.
+
+423
+00:27:06,320 --> 00:27:12,180
+Because it's going to transfer all that data and it's going to buffer it up before it returns it back as a variable.
+
+424
+00:27:12,360 --> 00:27:25,140
+There are lots of ways to get around that if we were dealing with high-end data and we had a lot of data to deal with and we wanted to open up a concurrent pipe and act on it as each line comes in.
+
+425
+00:27:25,140 --> 00:27:27,160
+There's tons of ways to deal with that.
+
+426
+00:27:27,160 --> 00:27:28,520
+SSH deals with that wonderfully.
+
+427
+00:27:28,520 --> 00:27:34,280
+But we don't care about that because, as I said, the sensible default here is I just want to run the command and get the output.
+
+428
+00:27:34,280 --> 00:27:39,420
+And that's like 99% of the people out there, they just want to run a SSH command and get whatever its output is.
+
+429
+00:27:39,420 --> 00:27:41,380
+and timeout within a reasonable amount of time,
+
+430
+00:27:41,380 --> 00:27:43,160
+which is kind of a bonus.
+
+431
+00:27:43,160 --> 00:27:45,740
+I didn't add that, but that might be a bonus that we add.
+
+432
+00:27:45,740 --> 00:27:51,220
+Timeout after a reasonable amount of time.
+
+433
+00:27:51,220 --> 00:27:56,340
+And for that, we probably will add context context at some point.
+
+434
+00:27:56,340 --> 00:27:57,640
+I don't have that in my code at all yet,
+
+435
+00:27:57,640 --> 00:28:02,060
+but I don't know if that necessarily should be a part of the ssh run command.
+
+436
+00:28:02,060 --> 00:28:05,900
+It should probably be outside of the function that we're doing
+
+437
+00:28:05,900 --> 00:28:12,280
+uh if you want to set up your own timeouts and things like that and so you know i'll put it there
+
+438
+00:28:12,280 --> 00:28:16,440
+just for reference in case somebody wants to try that all right so let's let's jump into the code
+
+439
+00:28:16,440 --> 00:28:24,060
+and and start to look at what's required to make this happen uh and directory with 50 000 lights
+
+440
+00:28:24,060 --> 00:28:31,740
+yeah right exactly i mean and there's definitely ways you could put stuff in there if you wanted
+
+441
+00:28:31,740 --> 00:28:35,780
+to limit the amount of input you could definitely do that and and maybe i need to do that let's
+
+442
+00:28:35,780 --> 00:28:49,740
+actually add an issue um uh let's see add package global for maximum uh size of stud out and stud
+
+443
+00:28:49,740 --> 00:28:58,940
+error uh buffering uh is it we're not because because this is again this is one step above
+
+444
+00:28:58,940 --> 00:29:08,680
+shell scripting. So yeah, yes, we are, we want performance above, above a lot of that other
+
+445
+00:29:08,680 --> 00:29:12,300
+stuff, but, but these are all things that are like the next level, you know, we don't want to do the
+
+446
+00:29:12,300 --> 00:29:15,380
+whole premature optimization thing. So we're just going to write the minimum stuff necessary.
+
+447
+00:29:15,380 --> 00:29:23,680
+Uh, well, okay. So the, I don't want anybody to worry. So Ryan's concerned here. I don't want
+
+448
+00:29:23,680 --> 00:29:30,860
+anybody to worry because in this situation, we have exact control over what is being called. I
+
+449
+00:29:30,860 --> 00:29:36,220
+know exactly what's being called. So for me, this level of security that y'all are talking about
+
+450
+00:29:36,220 --> 00:29:42,080
+with the buffering and everything is accomplished by simply saying, if you don't trust the thing
+
+451
+00:29:42,080 --> 00:29:47,540
+you're running, then don't use this. And that's a perfectly acceptable way to proceed with security.
+
+452
+00:29:48,140 --> 00:29:56,380
+It's like the balance between checking for nil values on every single input variable for every call to the command.
+
+453
+00:29:56,380 --> 00:29:59,440
+You know, you kind of have to have, yeah.
+
+454
+00:29:59,440 --> 00:30:08,320
+So, right, we don't want to get into that whole stuff.
+
+455
+00:30:08,320 --> 00:30:17,580
+I mean, there's people that would be so paranoid about stuff like that that they would check every one of these input variables to see if they were nil before they did anything, right?
+
+456
+00:30:18,140 --> 00:30:23,120
+Um, this, that's not a use case though. In this case, this is the way it's not a use case is we
+
+457
+00:30:23,120 --> 00:30:27,400
+eliminate it as a use case. Note that there are no limitations on the size of input and output,
+
+458
+00:30:27,400 --> 00:30:31,120
+meaning run should only be used when calling remote commands that can be trusted not to
+
+459
+00:30:31,120 --> 00:30:36,100
+produce too much output. That, that is my optimization by saying, if you are doing that,
+
+460
+00:30:36,100 --> 00:30:41,520
+you're doing it wrong. And rather than do all the counting and manipulation to try to check
+
+461
+00:30:41,520 --> 00:30:44,820
+the buffer length as we go, because I would be putting overhead on it. I mean, there's other
+
+462
+00:30:44,820 --> 00:30:49,420
+I think it's like people will put locks on maps that don't need it and Go and that kind of thing.
+
+463
+00:30:49,420 --> 00:30:50,820
+So I'm not attacking anybody.
+
+464
+00:30:50,820 --> 00:30:53,300
+I just, if you want that, you can come back and add it.
+
+465
+00:30:53,300 --> 00:30:55,380
+But we need to know what the basic thing is.
+
+466
+00:30:55,380 --> 00:31:01,320
+What is the equivalent to writing a shell script SSH remote command and buffering the variables?
+
+467
+00:31:01,320 --> 00:31:02,800
+That's what we're doing here.
+
+468
+00:31:02,800 --> 00:31:05,860
+We're not writing anything beyond that, right?
+
+469
+00:31:05,860 --> 00:31:13,360
+So this, and in fact, this, there was some discussion about whether to implement what I've done in Go just as a shell script.
+
+470
+00:31:13,760 --> 00:31:21,920
+Because you can do all of this with a shell script and just redirect it to a file and call it a day and then go open up those files and deal with them and delete the files and everything.
+
+471
+00:31:21,920 --> 00:31:29,400
+Which, I mean, you still have the same consideration because you can fill file system really easily, especially depending on the container and everything.
+
+472
+00:31:29,400 --> 00:31:35,500
+So, I mean, this is just the beginning, but this is enough to get you the concepts, okay?
+
+473
+00:31:35,500 --> 00:31:40,720
+So, we have a document here that kind of describes the discovery of all of this stuff.
+
+474
+00:31:40,720 --> 00:31:52,800
+we take a target um so the target line here is is this right it's just like ssh line and i thought
+
+475
+00:31:52,800 --> 00:31:56,620
+i thought about maybe forcing the ssh in front of it but i thought what the hell let's just do this
+
+476
+00:31:56,620 --> 00:32:00,740
+and so we have the target which is going to get split up here and it's going to become the user
+
+477
+00:32:00,740 --> 00:32:12,820
+and the address down here. And then we have a user key, the private key, and then we have the host
+
+478
+00:32:12,820 --> 00:32:18,640
+public key. And strangely, these things are in a different format. The reason I wanted to show you
+
+479
+00:32:18,640 --> 00:32:27,880
+that private key was that U key is in PEM format and H key is in authorized keys format. So that
+
+480
+00:32:27,880 --> 00:32:33,240
+means it has the local I mean you cut and paste it out of your like when I did the ssh dash key
+
+481
+00:32:33,240 --> 00:32:37,780
+scan that that's the kind of line that we're looking for here right so that's what this is
+
+482
+00:32:37,780 --> 00:32:42,520
+going to be and this is going to be the pen file that has a private key in it and these can come
+
+483
+00:32:42,520 --> 00:32:45,620
+from anywhere right they can come from a file they can come from an environment variable if
+
+484
+00:32:45,620 --> 00:32:51,820
+that's your thing I don't like doing that but but container people love that and you know secrets
+
+485
+00:32:51,820 --> 00:32:59,440
+and pods whatever um and then we have the actual command uh which is one string not you know args
+
+486
+00:32:59,440 --> 00:33:04,480
+all broken down this is actually a command line that gets passed to the shell of the user which
+
+487
+00:33:04,480 --> 00:33:10,400
+i found very interesting when i was playing with that uh it does resolve glob globs and all kinds
+
+488
+00:33:10,400 --> 00:33:15,780
+of stuff which uh yeah i don't know how i feel about that um but it does it does do that and then
+
+489
+00:33:15,780 --> 00:33:22,660
+we have the optional input string as standard input. Now, you would see this in Go. A lot of
+
+490
+00:33:22,660 --> 00:33:28,700
+times you see this as a bytes buffer. Again, I'm making an assumption here. So we are making a
+
+491
+00:33:28,700 --> 00:33:34,560
+bunch of, I think, reasonable assumptions, sensible assumptions here to speed things along.
+
+492
+00:33:34,560 --> 00:33:41,460
+For example, these are almost always going to be loaded from a file. So they're already going to
+
+493
+00:33:41,460 --> 00:33:46,840
+be byte slices, right? This kind of stuff, if we made it into a byte slice, we'd be casting it as
+
+494
+00:33:46,840 --> 00:33:50,860
+a string and all kinds of things. And I'm like, well, what if you want to pass standard input
+
+495
+00:33:50,860 --> 00:33:55,680
+that's not a string? And I say, well, then use a different function. This is a function that's
+
+496
+00:33:55,680 --> 00:34:00,480
+designed for the most common use cases. Like I wanted to type some things into the command line
+
+497
+00:34:00,480 --> 00:34:05,200
+and have them run, and I wanted to send it a text file or something like that, right? But I couldn't
+
+498
+00:34:05,200 --> 00:34:11,520
+pass in like an image of standard input on if I wanted to here because it's a string instead of a
+
+499
+00:34:11,520 --> 00:34:14,700
+byte slice. I could cast it and everything. Some people, you can make the argument that this should
+
+500
+00:34:14,700 --> 00:34:18,500
+have been a byte slice, but same with here. So the standard out and the standard error, there's no,
+
+501
+00:34:18,500 --> 00:34:23,260
+there's nothing that says that it has to be a string, right? But except for the fact that this
+
+502
+00:34:23,260 --> 00:34:28,040
+particular function is making a sensible assumption that this is the equivalent of running SSH from
+
+503
+00:34:28,040 --> 00:34:31,340
+the command line, which means I'm going to be getting a string instead out and a string instead
+
+504
+00:34:31,340 --> 00:34:35,340
+error. It could be YAML, could be text, could be HTML, whatever. And then I'm just going to parse
+
+505
+00:34:35,340 --> 00:34:42,860
+the thing. And then we have the error, which you'll see later. This is how the underlying SSH
+
+506
+00:34:42,860 --> 00:34:49,340
+client behaves to return exit codes other than zero. So any exit code other than zero is returned
+
+507
+00:34:49,340 --> 00:34:55,980
+here. Unfortunately, and this is the only huge flaw I've found with this whole approach, is that
+
+508
+00:34:55,980 --> 00:35:03,040
+you cannot get the exit value without parsing the error string. And if somebody knows how to do that
+
+509
+00:35:03,040 --> 00:35:09,200
+and I haven't found it yet, let me know. But the exit error type, ssh.exit error type, does not
+
+510
+00:35:09,200 --> 00:35:16,200
+embed an integer exit value, which I found extremely weird. It prints it out. It prints
+
+511
+00:35:16,200 --> 00:35:19,740
+it out and you can go parse it out there. But most of the time we really don't care about the
+
+512
+00:35:19,740 --> 00:35:25,480
+exit value. We just want to know that something went wrong and it wasn't zero. So I'm okay with
+
+513
+00:35:25,480 --> 00:35:31,280
+that again another sensible assumption so here we go we're like parsing we do strings split the
+
+514
+00:35:31,280 --> 00:35:37,620
+target this splits it on the at sign and then t becomes a a a length of two we check the length
+
+515
+00:35:37,620 --> 00:35:43,340
+is exactly two and not more and that is um uh that's going to keep us from crashing or getting
+
+516
+00:35:43,340 --> 00:35:49,380
+no pointer errors if there's not if they've done this part wrong and um and then we uh you know
+
+517
+00:35:49,380 --> 00:35:54,400
+there's something new i don't do this normally but when you're returning a bunch of stuff uh like
+
+518
+00:35:54,400 --> 00:35:58,320
+if I return two strings and I need to disambiguate on the command line here. Otherwise, I don't want
+
+519
+00:35:58,320 --> 00:36:03,920
+to have like string, comma, string, comma, string, right? So this is a convention that's popular in
+
+520
+00:36:03,920 --> 00:36:10,600
+Go. And when you do this, though, every single return value has to have an identifier, right?
+
+521
+00:36:10,600 --> 00:36:14,040
+And I've combined these two because they're both string types. Same over here with byte slice. Some
+
+522
+00:36:14,040 --> 00:36:19,240
+people don't like to do that. I love doing that. And by doing that, when I return here, you'll see
+
+523
+00:36:19,240 --> 00:36:23,740
+here that this is normally a return error, right? But in this case, I just return. I set the error
+
+524
+00:36:23,740 --> 00:36:29,220
+without a walrus operator, I set the error, and I got a return value, and that means that whatever
+
+525
+00:36:29,220 --> 00:36:32,680
+the present value of these, which is, these are all, you know, zero value at that point, which is
+
+526
+00:36:32,680 --> 00:36:37,200
+empty string, then, and then error will be returned. So, error gets set, and that gets returned.
+
+527
+00:36:37,200 --> 00:36:42,100
+So, it does make, you know, when you have a reasonably large number of return values,
+
+528
+00:36:42,100 --> 00:36:46,000
+and there's, you know, there are a lot of them out there. There are a lot of functions that have
+
+529
+00:36:46,000 --> 00:36:51,760
+more than three return values. This does make your code a little more sensible when you're
+
+530
+00:36:51,760 --> 00:36:55,860
+handling returns. And you have to have it in return no matter what, even if it's at the very
+
+531
+00:36:55,860 --> 00:37:02,000
+end. Okay. So then we've got our user and our address. And then this is the interesting thing.
+
+532
+00:37:02,000 --> 00:37:08,800
+So we need to create a signer. As I said, a signer is, let me show you. So a signer is
+
+533
+00:37:08,800 --> 00:37:18,200
+basically a private key that has the ability to sign content in some cases. And you can go look
+
+534
+00:37:18,200 --> 00:37:24,020
+at it here. Here it says, so this says a parse private key. It wants pen bytes, as we said. It
+
+535
+00:37:24,020 --> 00:37:29,080
+gives you a sign or an error, returns a single from the PM encoded private key. It supports the
+
+536
+00:37:29,080 --> 00:37:34,660
+same keys as parse raw private key. If the private key is encrypted, it will return a passphrase
+
+537
+00:37:34,660 --> 00:37:41,580
+missing error. So you can actually, I don't know why you would, but you can actually use keys with
+
+538
+00:37:41,580 --> 00:37:45,720
+passphrases. If you did that though, you'd have to hard code your passphrase or load your passphrase
+
+539
+00:37:45,720 --> 00:37:46,740
+from some other place.
+
+540
+00:37:46,740 --> 00:37:50,360
+And I guess there's some cases where you might need that.
+
+541
+00:37:50,360 --> 00:37:53,880
+But in this case, you're generally going to be creating
+
+542
+00:37:53,880 --> 00:37:58,080
+a passphrase-less key to do the connection.
+
+543
+00:37:58,080 --> 00:38:01,480
+And then you're going to be protecting that key itself
+
+544
+00:38:01,480 --> 00:38:04,360
+pretty strongly, like as a pod,
+
+545
+00:38:04,360 --> 00:38:06,600
+as a Kubernetes secret or something.
+
+546
+00:38:06,600 --> 00:38:09,080
+And so you've taken...
+
+547
+00:38:09,080 --> 00:38:13,880
+To add a passphrase would be, in that case,
+
+548
+00:38:14,260 --> 00:38:16,040
+an unnecessary addition for that.
+
+549
+00:38:16,040 --> 00:38:19,380
+Now, I use passphrases for my own private keys and SSH and stuff
+
+550
+00:38:19,380 --> 00:38:20,720
+because if somebody gets a hold of your private key,
+
+551
+00:38:20,720 --> 00:38:25,020
+it's your last defense against them being able to use it for anything.
+
+552
+00:38:25,020 --> 00:38:28,800
+But for this kind of thing where we're just establishing a connection,
+
+553
+00:38:28,800 --> 00:38:30,320
+we don't really need one.
+
+554
+00:38:30,320 --> 00:38:31,480
+So we're just going to do parse private key.
+
+555
+00:38:31,480 --> 00:38:36,940
+There is another option for this that is,
+
+556
+00:38:36,940 --> 00:38:39,700
+I think it's parse private passphrase key.
+
+557
+00:38:39,700 --> 00:38:42,440
+I'm trying to find it here.
+
+558
+00:38:42,440 --> 00:38:42,860
+Let me see.
+
+559
+00:38:44,260 --> 00:39:03,880
+So, where is it, parse, parse raw, parse raw, parse raw, let me see if I can find it, parse,
+
+560
+00:39:03,880 --> 00:39:14,260
+oh there's parse parse art node keys there it is there it is god look at that being a long c++
+
+561
+00:39:14,260 --> 00:39:19,880
+like name parse private key with passphrase so you can do that if you want but i would suggest
+
+562
+00:39:19,880 --> 00:39:24,300
+that's more for like creating interactive tools and such which you can do i have thought about
+
+563
+00:39:24,300 --> 00:39:29,860
+making my own lightweight ssh bonsai branch just to do connections that comes with me in my monolith
+
+564
+00:39:29,860 --> 00:39:31,900
+so I don't have to install SSH on anything.
+
+565
+00:39:31,900 --> 00:39:33,460
+That would be kind of nice, huh?
+
+566
+00:39:33,460 --> 00:39:35,760
+Whether it's a backdoor that I've established
+
+567
+00:39:35,760 --> 00:39:37,880
+or it's an operation system
+
+568
+00:39:37,880 --> 00:39:39,320
+that I don't want to install SSH on.
+
+569
+00:39:39,320 --> 00:39:41,560
+Hmm.
+
+570
+00:39:41,560 --> 00:39:45,560
+Okay, so here we have,
+
+571
+00:39:45,560 --> 00:39:47,360
+we parsed the signer out.
+
+572
+00:39:47,360 --> 00:39:50,760
+Now, we're going to use the signer later.
+
+573
+00:39:50,760 --> 00:39:53,360
+The signer gets used down here
+
+574
+00:39:53,360 --> 00:39:55,840
+in our authentication method.
+
+575
+00:39:55,840 --> 00:39:57,900
+So this, I'm kind of jumping ahead to the dial thing,
+
+576
+00:39:57,900 --> 00:39:59,760
+but we're doing two things at once.
+
+577
+00:39:59,820 --> 00:40:05,360
+We're instantiating a client configuration, and we're passing the client configuration,
+
+578
+00:40:05,360 --> 00:40:10,240
+SSH client configuration, to our dial-up connection, which is going to return a connection.
+
+579
+00:40:10,240 --> 00:40:15,180
+So we're kind of skipping the step of creating the client explicitly.
+
+580
+00:40:15,180 --> 00:40:17,000
+Dial does that.
+
+581
+00:40:17,000 --> 00:40:23,460
+It creates a client for us and hands us off a client connection if we pass in this stuff
+
+582
+00:40:23,460 --> 00:40:23,680
+over here.
+
+583
+00:40:23,680 --> 00:40:27,060
+But the reason we have a signer is because one of the authentication methods, you can
+
+584
+00:40:27,060 --> 00:40:28,440
+authenticate with no passphrase.
+
+585
+00:40:28,440 --> 00:40:29,740
+You can pair it interactively.
+
+586
+00:40:29,820 --> 00:40:33,700
+you can do host-based authentication. There's lots of ways to do SSH authentication, but the
+
+587
+00:40:33,700 --> 00:40:40,600
+overwhelming industry standard for authentication is to use public key. And if you're using
+
+588
+00:40:40,600 --> 00:40:48,360
+an interactive user system, a public key with passphrases on the key. So that means if I were
+
+589
+00:40:48,360 --> 00:40:52,880
+to SSH into something, it would actually ask me for my passphrase. This is how GitHub identifies
+
+590
+00:40:52,880 --> 00:40:59,400
+itself. It's how everything works to do this identification. So even though this is a slice
+
+591
+00:40:59,400 --> 00:41:01,480
+and I can put a whole bunch of other authentication methods here.
+
+592
+00:41:01,480 --> 00:41:02,940
+I really don't need them, right?
+
+593
+00:41:02,940 --> 00:41:06,340
+I just want the public keys one, and I have to give it a signer.
+
+594
+00:41:06,340 --> 00:41:11,280
+Now, I could do comma, ssh public keys, comma,
+
+595
+00:41:11,280 --> 00:41:14,000
+and I can have multiple public keys listed here if I wanted to.
+
+596
+00:41:14,000 --> 00:41:16,360
+So if I wanted to have that, I could.
+
+597
+00:41:16,360 --> 00:41:19,480
+But again, this signer came from the argument.
+
+598
+00:41:19,480 --> 00:41:21,640
+So the goal is to have a single command, right?
+
+599
+00:41:21,640 --> 00:41:27,040
+So we're passing in the U key, and that's just a PEM private key, right, file.
+
+600
+00:41:27,240 --> 00:41:30,580
+And that gets converted into a signer, which we're going to use to do our thing.
+
+601
+00:41:30,580 --> 00:41:32,340
+So we didn't have to put it anywhere.
+
+602
+00:41:32,340 --> 00:41:34,580
+We didn't have to SSH keygen or any of that.
+
+603
+00:41:34,580 --> 00:41:40,480
+I mean, we did at some point much earlier in order to get the PEM file before it got passed to the run thing, but not there.
+
+604
+00:41:40,480 --> 00:41:41,540
+All right.
+
+605
+00:41:41,540 --> 00:41:43,000
+So then we have this guy.
+
+606
+00:41:43,000 --> 00:41:46,160
+And I got to tell you, this one fried my brain.
+
+607
+00:41:46,160 --> 00:41:49,100
+I was like looking at this and I could not get my head around it.
+
+608
+00:41:49,100 --> 00:41:55,680
+Not to mention the fact that both Parth Authorized Keys and Parse Known Host, both of them work.
+
+609
+00:41:56,700 --> 00:42:05,100
+I went with Parse Authorized Keys because the output of SSH keygen, I mean SSH scan keys,
+
+610
+00:42:05,100 --> 00:42:06,180
+what is it, key scan?
+
+611
+00:42:06,180 --> 00:42:16,240
+The output of SSH key scan for a given target is in authorized host format by default.
+
+612
+00:42:16,240 --> 00:42:18,080
+It's not in known host format.
+
+613
+00:42:18,080 --> 00:42:23,480
+And I did some research, some preliminary research, and it seems like both of them are
+
+614
+00:42:23,480 --> 00:42:25,700
+compatible even though they're different fields and stuff.
+
+615
+00:42:25,860 --> 00:42:30,580
+if you've ever looked at known host we were looking at it's not nearly as as as informational which is
+
+616
+00:42:30,580 --> 00:42:37,380
+another reason that i like um this way but the the the the authorized host format for these things
+
+617
+00:42:37,380 --> 00:42:43,620
+for these public keys uh includes the ability to write a comment it includes uh an optional an
+
+618
+00:42:43,620 --> 00:42:49,380
+optional host up front so so you know when at rest as as text it's it's it tells you what the
+
+619
+00:42:49,380 --> 00:42:57,400
+the algorithm is. It's just easier to digest and manage than the no host format. So I went with
+
+620
+00:42:57,400 --> 00:43:03,180
+that. Now, how did I get the key for my target host? Well, I did what I just did. I ran SSH scan
+
+621
+00:43:03,180 --> 00:43:14,020
+keys, got the key for the one, and it took me some time to figure out that the ECDSA-SHA2
+
+622
+00:43:14,020 --> 00:43:24,580
+nisp p256 was the uh primary key the the that my ssh server is using to identify itself to
+
+623
+00:43:24,580 --> 00:43:29,200
+the client coming in so when the client comes in and says hey i don't know you and he's like oh
+
+624
+00:43:29,200 --> 00:43:35,240
+here i am do you trust me yeah and it's like fine okay here's my key and the key and i i might need
+
+625
+00:43:35,240 --> 00:43:38,980
+to look into this a little bit more if you know please put in the comments but the key that it
+
+626
+00:43:38,980 --> 00:43:45,340
+that it said it was okay with it turned out it was this one and so i tried all of the keys that
+
+627
+00:43:45,340 --> 00:43:51,240
+are listed in scan keys and it was this one that was the money one and i had to actually try them
+
+628
+00:43:51,240 --> 00:43:58,140
+all to see which ones would work um so i i have a feeling this has to do with how your ssh server
+
+629
+00:43:58,140 --> 00:44:04,180
+is configured and and right i mean i could have gone through and got the proper command you know
+
+630
+00:44:04,180 --> 00:44:10,500
+the proper line in my configuration to figure out which key was identifying the host uh from the
+
+631
+00:44:10,500 --> 00:44:15,140
+list and it's in your sshd it's the sshd if you want to go find them in there i like the scan keys
+
+632
+00:44:15,140 --> 00:44:19,380
+command much better it's much easier to do it that way and then i kind of went through during testing
+
+633
+00:44:19,380 --> 00:44:24,660
+and i tried each one until i got a successful connection and this is the one that worked um
+
+634
+00:44:24,660 --> 00:44:31,380
+kind of a hacker approach to figuring it out but um so so so that's what that is that's that's what
+
+635
+00:44:31,380 --> 00:44:36,740
+that's what goes in each key. What I wasn't expecting, and I'm going to put this in there,
+
+636
+00:44:36,740 --> 00:44:41,200
+what I was not expecting, so if you look at parse authorized keys, all those fields I told you,
+
+637
+00:44:41,200 --> 00:44:45,800
+all those wonderful fields, right? Well, they get returned. So you get the comments, you get
+
+638
+00:44:45,800 --> 00:44:50,960
+any of the potential options, you get the rest. And when I first saw this, I was like, what the
+
+639
+00:44:50,960 --> 00:44:56,840
+hell? And then the error. So one of the things that bit me when I first did this is I just copied
+
+640
+00:44:56,840 --> 00:45:02,240
+all the, I wrote everything from the scan keys out into a file, right? I wrote everything out
+
+641
+00:45:02,240 --> 00:45:09,740
+into a file and then I pointed my test case at the file. Well, and I'll show you that test right
+
+642
+00:45:09,740 --> 00:45:14,860
+now. In fact, I'll turn it back on right now. It's off, but I'll turn it on. It's one of these
+
+643
+00:45:14,860 --> 00:45:24,700
+example tests. So I pointed my file at the host pub key and I had all of them in there, right? I
+
+644
+00:45:24,700 --> 00:45:28,680
+had all the scan key stuff out there and it didn't work. And then I found out it was like only grabbing
+
+645
+00:45:28,680 --> 00:45:35,000
+the first one. And it took me a while to figure out that the command itself, you have to read
+
+646
+00:45:35,000 --> 00:45:43,940
+about it closely, but the parse authorized keys file only grabs the first one. It grabs the first
+
+647
+00:45:43,940 --> 00:45:48,300
+one out of the file. It'll continue to read through the different lines of the file. And then what it
+
+648
+00:45:48,300 --> 00:45:55,980
+returns is it returns the rest variable. So the rest variable is all of the bytes that come after
+
+649
+00:45:55,980 --> 00:46:00,640
+that. So like you'd have to recursively call this in a loop or something if you wanted to parse
+
+650
+00:46:00,640 --> 00:46:06,940
+every authorized key from the file. You'd have to run it through a loop and get every one. But in
+
+651
+00:46:06,940 --> 00:46:12,360
+this case, again, sensible defaults, we only have the one, which means that file, that string that
+
+652
+00:46:12,360 --> 00:46:18,720
+gets passed in is always only going to have the one file in it. And the reason that it's only
+
+653
+00:46:18,720 --> 00:46:25,140
+going to have the one file in it is because we want to use the explicit host key callback.
+
+654
+00:46:25,140 --> 00:46:33,720
+The host key callback is the thing that does the validation of the host, right? And there's two of
+
+655
+00:46:33,720 --> 00:46:38,580
+them that they recommend. You can make your own. You can write your own extremely elaborate function
+
+656
+00:46:38,580 --> 00:46:49,680
+If you wanted to go out and call out to a service or anything, you could dynamically maintain all of your authorized hosts and some remote service and call into that through security, secure methods somehow.
+
+657
+00:46:49,680 --> 00:46:54,460
+I mean, there's so many amazing things to do here, or you could just completely ignore it.
+
+658
+00:46:54,460 --> 00:47:01,180
+In fact, if you look at this, let me show you, if you look at, let me see if I can find it.
+
+659
+00:47:01,180 --> 00:47:09,440
+So the mdoc, godoc, ssh, I'm trying to find it.
+
+660
+00:47:09,440 --> 00:47:14,540
+So there's, okay, so here's the other one, right?
+
+661
+00:47:14,540 --> 00:47:18,280
+So, you know, most people just say, okay, I trust you as a host.
+
+662
+00:47:18,280 --> 00:47:23,420
+Well, the equivalent of doing that is setting your host key callback to, a callback, by
+
+663
+00:47:23,420 --> 00:47:28,720
+the way, is a function that's called in order to get the value at the time at runtime. That's why
+
+664
+00:47:28,720 --> 00:47:34,300
+it's called a callback because it takes what would otherwise be set as a variable and turns it into
+
+665
+00:47:34,300 --> 00:47:38,640
+something that's evaluated dynamically at runtime. That's what a callback is. People use that for
+
+666
+00:47:38,640 --> 00:47:42,280
+events, event callbacks that are, you know, handlers that are associated with certain things that
+
+667
+00:47:42,280 --> 00:47:50,680
+happen. And so here we have insecure host key callback. So if you set it to this, it won't do
+
+668
+00:47:50,680 --> 00:47:55,260
+any host key checking at all. So if you are like, say you're in internally inside of a Kubernetes
+
+669
+00:47:55,260 --> 00:48:00,580
+cluster and you're in an absolutely, now there's going to be, you know, zero trust people. They're
+
+670
+00:48:00,580 --> 00:48:07,120
+going to tell me don't do that. But if you are in an environment where you are guaranteed to trust
+
+671
+00:48:07,120 --> 00:48:13,400
+every host in the entire system and have no man in the middle of tax, you could set this and buy and
+
+672
+00:48:13,400 --> 00:48:21,560
+delete uh that variable so the h key that i pass in wouldn't even need it at all right uh the next
+
+673
+00:48:21,560 --> 00:48:29,280
+best step up from that i think is fixed host key which says this specific connection is only to
+
+674
+00:48:29,280 --> 00:48:35,160
+this host that means if you do not know the if you don't have a copy of the public key for that
+
+675
+00:48:35,160 --> 00:48:39,860
+the target host that you're attacking you're trying to connect to it won't work it just won't
+
+676
+00:48:39,860 --> 00:48:44,100
+work. It will say, I'm sorry, you've got to provide what host it is that you're trying to connect to,
+
+677
+00:48:44,100 --> 00:48:50,120
+and you need to provide proof that I can run that this is actually the host. If you want to get rid
+
+678
+00:48:50,120 --> 00:48:54,880
+of the proof, though, you can do the ignore thing and get rid of that, okay? But the thing that
+
+679
+00:48:54,880 --> 00:49:01,480
+tripped me up the most when I was writing this, and I took a search or two for this, was
+
+680
+00:49:01,480 --> 00:49:08,340
+this. Okay, so parse the authorized keys. This parses the authorized keys file.
+
+681
+00:49:08,340 --> 00:49:12,540
+That's where we get that format, right? And you saw what the file looks like, right? I showed you
+
+682
+00:49:12,540 --> 00:49:18,640
+that already. You want to look at it again? I can show you again. So if we look at the test data,
+
+683
+00:49:18,640 --> 00:49:25,800
+that's why I included these. Otherwise, this is what this line looks like, right? So this is
+
+684
+00:49:25,800 --> 00:49:29,200
+straight out of my scan keys, and I just copy and paste it and put it in there. So that's what's
+
+685
+00:49:29,200 --> 00:49:34,460
+going into the function so that gets parsed and then that turns that turns into a host key which
+
+686
+00:49:34,460 --> 00:49:43,100
+is a binary this thing that they don't tell you is that it is a binary so it gives you a public key
+
+687
+00:49:43,100 --> 00:49:48,720
+uh and at first you hear public key and you think oh it's going to be another pen file public key
+
+688
+00:49:48,720 --> 00:49:56,900
+right no no no no no no no it's not it's not and so you actually have to marshal it um and that's
+
+689
+00:49:56,900 --> 00:50:01,360
+what this is about right so and and there's no way i would have done that without searching for it so
+
+690
+00:50:01,360 --> 00:50:07,100
+parse public key parses and ssh public key formatted for use in the ssh wire protocol according
+
+691
+00:50:07,100 --> 00:50:16,260
+to rfc 4253 section 6.6 this is a binary thing and and if you tried which i did i tried to pass
+
+692
+00:50:16,260 --> 00:50:23,420
+the host key straight into here and failed miserably because i mean you can guess it right
+
+693
+00:50:23,420 --> 00:50:30,300
+it's it's not the same right so it's not a string at all and and so i could not i i tried to put
+
+694
+00:50:30,300 --> 00:50:36,300
+uh the fix host key right here i tried to put the string the pem string for the host key there
+
+695
+00:50:36,300 --> 00:50:45,180
+uh no this did not work so so so then what did i do i said okay fine um we i did this and then i
+
+696
+00:50:45,180 --> 00:50:53,340
+did parse uh public key and that gives me uh that gives me binary data i don't know if it says send
+
+697
+00:50:53,340 --> 00:50:56,820
+that one. I don't know. I don't know if that's the RFC. Did you see the link there?
+
+698
+00:50:56,820 --> 00:51:05,240
+But this step, just don't forget this step if you're doing this. You've got to parse the
+
+699
+00:51:05,240 --> 00:51:10,080
+authorized key file, which is text. This is text. The H key here is text. And then you get some
+
+700
+00:51:10,080 --> 00:51:15,740
+binary data, this host key that's good to go over the network, right? And then you have to parse
+
+701
+00:51:15,740 --> 00:51:23,880
+that binary data into more binary data. All right. So now, now it's, it's, it's still binary.
+
+702
+00:51:23,880 --> 00:51:29,220
+HostPub is still binary. Right. And this is actually where I got in reading about encoding
+
+703
+00:51:29,220 --> 00:51:33,200
+slash PEM, because if I was like, well, what if I want to take that public key that I just
+
+704
+00:51:33,200 --> 00:51:38,100
+extracted out of the localhost file and I wanted to save it to a file? Well, you can totally do
+
+705
+00:51:38,100 --> 00:51:43,020
+that by just looking at the file right itself. You know, you know, you know, if I wanted to do
+
+706
+00:51:43,020 --> 00:51:47,740
+that I could just take this thing and delete it off and put and put public key and put the PEM
+
+707
+00:51:47,740 --> 00:51:52,860
+stanza the header and the tail I've done that before actually and this this this hexadecimal
+
+708
+00:51:52,860 --> 00:51:58,580
+representation would become I could to turn this into a PEM if I wanted to all I'd have to do is
+
+709
+00:51:58,580 --> 00:52:02,140
+take that and put it and I don't need a PEM file for that but if you wanted to go through the
+
+710
+00:52:02,140 --> 00:52:05,540
+conversion through the binary and then into PEM you can also do that because you're doing coding
+
+711
+00:52:05,540 --> 00:52:11,820
+PEM.encode and then print it as a string and it'll be a nice pretty PEM string and and I did it it's
+
+712
+00:52:11,820 --> 00:52:16,720
+kind of a waste of time. I didn't need to do that. Um, but I, I was just curious. I was curious to
+
+713
+00:52:16,720 --> 00:52:22,200
+see, well, what is the format of all this data at every one of these stages? And this here, uh,
+
+714
+00:52:22,200 --> 00:52:29,120
+this host public comes out of this, this, it says Marshall, right? So it is still binary data. Uh,
+
+715
+00:52:29,120 --> 00:52:35,720
+and then a base 64 hash of the messages. Um, so, so then we had, so parse public key, as it says
+
+716
+00:52:35,720 --> 00:52:43,100
+here is rfc4253 i don't know if that's asn asn.1 or not ryan you might want to look for me but i
+
+717
+00:52:43,100 --> 00:52:50,120
+don't know all along the way we're returning errors if we get them and then here's where the
+
+718
+00:52:50,120 --> 00:52:55,480
+actual uh connection the remote part of everything happens so far it's all been setting stuff up
+
+719
+00:52:55,480 --> 00:53:01,700
+and then we actually make a connection we use dial which is um uh you know it takes a network
+
+720
+00:53:01,700 --> 00:53:10,240
+string and it takes the network string is tcpip always i always put tcpip uh there the rfc number
+
+721
+00:53:10,240 --> 00:53:24,180
+uh let me see if i can get it for you again yes uh rfc 4253 looks like so um so then we have
+
+722
+00:53:24,180 --> 00:53:27,600
+so it's always tcpip you know that's again sensible default
+
+723
+00:53:27,600 --> 00:53:34,660
+and then what you have your address string which is regular that that comes from net from the tcp
+
+724
+00:53:34,660 --> 00:53:40,500
+the net net tcp ip library i think and so i mean it comes straight from it and it requires a port
+
+725
+00:53:40,500 --> 00:53:45,240
+by the way you a port is not optional you have to put a colon and then a port i think you can
+
+726
+00:53:45,240 --> 00:53:49,240
+probably just put colon and not put the port but i don't know i i went ahead and put it on no matter
+
+727
+00:53:49,240 --> 00:53:54,640
+what anyway and then uh and then you have your configure this is a a pointer to an ssh client
+
+728
+00:53:54,640 --> 00:53:58,800
+config because there's so many things you can put in here and then it returns the client and then
+
+729
+00:53:58,800 --> 00:54:05,680
+the client is ready to run sessions on and blah blah blah right so uh in fact to be fair i should
+
+730
+00:54:05,680 --> 00:54:11,820
+probably change the name of this it's really not a connection um it's a client let's do that i'm
+
+731
+00:54:11,820 --> 00:54:16,720
+going to change it that's a misnomer that is that is not it is a client that is a client that got
+
+732
+00:54:16,720 --> 00:54:24,080
+return. So that was good to see. So, so there's our SSH client and, uh, slightly different than
+
+733
+00:54:24,080 --> 00:54:29,000
+a connection, but whatever. And then we pass in the username, the string that we parsed earlier.
+
+734
+00:54:29,000 --> 00:54:34,300
+That's the thing. Uh, we have the auth method that we put our signer on and then we have our
+
+735
+00:54:34,300 --> 00:54:39,720
+hostkeep callback. So that's all we need. There's so many things that you can put in here, right?
+
+736
+00:54:39,940 --> 00:54:47,300
+there's the entire config which this is as this is by the way this is embedded from uh the the
+
+737
+00:54:47,300 --> 00:54:53,620
+general ssh config struct which is for all things i mean this is like you can put anything you could
+
+738
+00:54:53,620 --> 00:54:58,260
+a lot of the stuff you could do for the servers and stuff could be put in here as well if you wanted
+
+739
+00:54:58,260 --> 00:55:03,060
+to um we don't need any of that now it might be that i come across and i have to have another
+
+740
+00:55:03,060 --> 00:55:08,020
+sensible default that i add in there but for right now no so there's our user here's our auth methods
+
+741
+00:55:09,300 --> 00:55:13,700
+And to get an auth method, you almost always want to run a function that's going to get you
+
+742
+00:55:13,700 --> 00:55:18,240
+an auth method, which is a function, right? An auth method is a function. And then we have the
+
+743
+00:55:18,240 --> 00:55:24,500
+hostkey callback that we talked about, fixed hostkeys. It's not always a custom binary. Did
+
+744
+00:55:24,500 --> 00:55:30,380
+not know. Thank you for looking that up. So we have the client version, hostkey algorithms. I
+
+745
+00:55:30,380 --> 00:55:36,100
+mean, I guess you could do one or two there, the different hostkey algorithms. That's interesting.
+
+746
+00:55:36,100 --> 00:55:40,740
+i didn't explicitly set that i think that's i think that's implied because i'm using authorized
+
+747
+00:55:40,740 --> 00:55:45,900
+keys file which has the algorithm that's used in it that's the name that nist the name of the nist
+
+748
+00:55:45,900 --> 00:55:53,680
+in it i'm pretty sure that's what that is and then the timeout oops um and then we have uh the time
+
+749
+00:55:53,680 --> 00:56:00,760
+out which is something i've never used before but i feel like i need to add now that i'm seeing it
+
+750
+00:56:00,760 --> 00:56:04,780
+um it means no timeout maximum time for dhcp connection to establish
+
+751
+00:56:04,780 --> 00:56:08,400
+i need to add a timeout what should we make the timeout
+
+752
+00:56:08,400 --> 00:56:18,640
+uh should we make it like five minutes should we make it five minutes it's gonna be like it's
+
+753
+00:56:18,640 --> 00:56:24,560
+gonna be like a duration you watch is it gonna am i gonna have to do a duration parse i don't
+
+754
+00:56:24,560 --> 00:56:31,240
+know i i yeah i it's a little bit easier than using a context though um
+
+755
+00:56:31,240 --> 00:56:37,800
+time dot duration uh
+
+756
+00:56:37,800 --> 00:56:45,160
+uh 60 or 300 with the normal defaults for most clients i like you're talking 300 seconds
+
+757
+00:56:45,160 --> 00:56:51,820
+let's do 300 actually i think the timeout is already set to a default
+
+758
+00:56:51,820 --> 00:56:56,960
+yeah but let's actually set it explicitly timeout
+
+759
+00:56:56,960 --> 00:57:10,120
+duration time dot duration is a an integer yeah so i have to just cast an integer if i remember
+
+760
+00:57:10,120 --> 00:57:16,300
+right it's been a while but yeah duration it's an n64 elapsed time between two instances
+
+761
+00:57:16,300 --> 00:57:21,380
+and largest representation of 200 the duration represents elapsed time between two instances
+
+762
+00:57:21,380 --> 00:57:23,520
+nanosecond count
+
+763
+00:57:23,520 --> 00:57:25,300
+nanosecond
+
+764
+00:57:25,300 --> 00:57:28,040
+so
+
+765
+00:57:28,040 --> 00:57:31,440
+I think I can do this
+
+766
+00:57:31,440 --> 00:57:32,420
+I think I can say
+
+767
+00:57:32,420 --> 00:57:36,900
+timeout
+
+768
+00:57:36,900 --> 00:57:38,560
+timeout
+
+769
+00:57:38,560 --> 00:57:41,140
+times
+
+770
+00:57:41,140 --> 00:57:42,780
+time
+
+771
+00:57:42,780 --> 00:57:45,880
+this makes it when you do this it turns it into
+
+772
+00:57:45,880 --> 00:57:47,920
+it turns it into a duration
+
+773
+00:57:47,920 --> 00:57:48,440
+I'm pretty sure
+
+774
+00:57:48,440 --> 00:57:56,600
+uh timeout times time dot second and we'll add a timeout up here as a variable this would be a
+
+775
+00:57:56,600 --> 00:58:03,620
+package of global um i mean i could make that an argument to the run thing
+
+776
+00:58:03,620 --> 00:58:11,780
+but i mean because this is going to affect everything in the package right this is where
+
+777
+00:58:11,780 --> 00:58:16,400
+having a functional approach versus making a client to encapsulate the other client is you
+
+778
+00:58:16,400 --> 00:58:21,940
+know, kind of an architectural decision. But let's go ahead and say timeout is 300.
+
+779
+00:58:21,940 --> 00:58:31,400
+Yeah, we'll just make it 300. Timeout, say timeout, default, how about that?
+
+780
+00:58:33,520 --> 00:58:47,380
+So timeout is the default a number of seconds to wait to complete a TCP connection.
+
+781
+00:58:47,380 --> 00:58:49,220
+I think it's for the inbound connection.
+
+782
+00:58:49,220 --> 00:58:51,440
+I don't think it's for the entire process of the connection.
+
+783
+00:58:51,440 --> 00:58:53,320
+I don't think it cuts it off.
+
+784
+00:58:53,320 --> 00:58:55,220
+For that, I might have to use a context.
+
+785
+00:58:55,220 --> 00:58:56,000
+Yeah.
+
+786
+00:58:56,000 --> 00:58:57,040
+Yeah.
+
+787
+00:58:57,040 --> 00:59:00,500
+I'm glad we looked that up because that's a thing.
+
+788
+00:59:00,500 --> 00:59:02,560
+I mean, this will be fun to check.
+
+789
+00:59:02,740 --> 00:59:06,780
+Okay, so anyway, so that's handling all of our connection.
+
+790
+00:59:06,780 --> 00:59:11,060
+I do want to look at that one more time.
+
+791
+00:59:11,060 --> 00:59:17,180
+So it said a timeout of zero means no timeout.
+
+792
+00:59:17,180 --> 00:59:22,140
+Timeout is the maximum amount of time for a TCP connection to establish.
+
+793
+00:59:22,140 --> 00:59:27,660
+That means it's the amount of time to wait around before it gets the connection.
+
+794
+00:59:27,660 --> 00:59:42,820
+This is not, yeah, I'm actually going to change this to be TCP timeout because this is not, you know, the content has been taking us a long time, right?
+
+795
+00:59:42,820 --> 00:59:47,140
+That's a different thing, which I still need to add a context for later.
+
+796
+00:59:47,140 --> 00:59:50,020
+We don't need that right now, but eventually we'll need that.
+
+797
+00:59:50,020 --> 00:59:58,560
+Because if it takes forever for the content to return, I need to definitely cancel that and let it time out on its own.
+
+798
+00:59:58,560 --> 01:00:02,280
+I think SSH will probably have some timeout.
+
+799
+01:00:02,280 --> 01:00:05,940
+I think there's probably some built-in timeouts with the session handler, but I don't know.
+
+800
+01:00:05,940 --> 01:00:09,860
+And that's something we won't know until we've been running it for a while in production and stuff.
+
+801
+01:00:09,860 --> 01:00:11,120
+All right.
+
+802
+01:00:11,120 --> 01:00:13,840
+And then here's where the actual work happens.
+
+803
+01:00:13,840 --> 01:00:14,800
+So this is a connection.
+
+804
+01:00:14,800 --> 01:00:17,120
+So this is, you know, we have a TCPI connection.
+
+805
+01:00:17,120 --> 01:00:19,740
+After this is done, we have a TCPIP connection running through the client.
+
+806
+01:00:20,020 --> 01:00:27,140
+And then after this is when we can make a new instance of a command.
+
+807
+01:00:27,140 --> 01:00:28,240
+And those are called sessions.
+
+808
+01:00:28,240 --> 01:00:29,840
+So a session equals error.
+
+809
+01:00:29,840 --> 01:00:30,700
+We get a new one.
+
+810
+01:00:30,700 --> 01:00:34,540
+If we have any input, we go ahead and attach it.
+
+811
+01:00:34,540 --> 01:00:37,100
+Session.studIn.
+
+812
+01:00:37,100 --> 01:00:37,880
+Oh, let me show you.
+
+813
+01:00:37,880 --> 01:00:40,340
+So session.studIn is...
+
+814
+01:00:40,340 --> 01:00:43,800
+So let's go look at a session here.
+
+815
+01:00:46,540 --> 01:00:52,820
+So a session has all the information about the interaction with the command in it.
+
+816
+01:00:52,820 --> 01:00:54,840
+So it has stud in as an IO reader.
+
+817
+01:00:54,840 --> 01:01:00,060
+It has the stud out as an IO writer and the stud out error as an IO writer.
+
+818
+01:01:00,060 --> 01:01:06,620
+And that's good that it's a writer and reader because then we wouldn't necessarily have to buffer everything up.
+
+819
+01:01:06,620 --> 01:01:10,700
+We could use non-buffered IO with reader and writer.
+
+820
+01:01:10,700 --> 01:01:13,320
+I mean, less buffered, we'll say.
+
+821
+01:01:13,320 --> 01:01:14,260
+It's still buffered.
+
+822
+01:01:14,260 --> 01:01:24,600
+And then we could put less memory constraint on the running application if it has a lot of data to process that it's going to be sending over the wire.
+
+823
+01:01:24,600 --> 01:01:26,540
+And why would I want to do that?
+
+824
+01:01:26,540 --> 01:01:29,400
+Well, right now I don't want to do it because it's just a simple command.
+
+825
+01:01:29,400 --> 01:01:32,760
+The run command that I'm making is not for that kind of thing.
+
+826
+01:01:32,760 --> 01:01:40,680
+But if I wanted to make my own SCP clone that just cated a file as exudesimal or something, I mean, why would you?
+
+827
+01:01:40,680 --> 01:01:41,580
+It would take forever to do that.
+
+828
+01:01:41,580 --> 01:01:42,840
+But you could, right?
+
+829
+01:01:42,840 --> 01:01:43,540
+You could do that.
+
+830
+01:01:43,540 --> 01:01:46,100
+You could say, hey, give me this file, and then put it over here.
+
+831
+01:01:46,100 --> 01:01:47,620
+But you would never want to buffer that.
+
+832
+01:01:47,620 --> 01:01:48,440
+That would be too much data.
+
+833
+01:01:48,440 --> 01:01:52,020
+So that might be an opportunity for you to want to go do those other things.
+
+834
+01:01:52,020 --> 01:01:54,480
+You can combine the output, which I think is stupid.
+
+835
+01:01:54,480 --> 01:01:57,860
+I think it's important to keep the output separate.
+
+836
+01:01:57,860 --> 01:02:01,320
+And you can request a subsystem.
+
+837
+01:02:01,320 --> 01:02:04,180
+You can do all kinds of cool things.
+
+838
+01:02:04,180 --> 01:02:07,640
+There are three commands, however, that actually execute.
+
+839
+01:02:07,640 --> 01:02:12,600
+So start shell, which kicks off an interactive shell, run, the one we're going to use, and
+
+840
+01:02:12,600 --> 01:02:13,000
+output.
+
+841
+01:02:13,360 --> 01:02:14,600
+Output is the same as run.
+
+842
+01:02:14,600 --> 01:02:19,460
+The difference is that it returns the standard output only.
+
+843
+01:02:19,460 --> 01:02:25,140
+Combined output, same thing, just returns the standard output and error combined as a big old bite slice.
+
+844
+01:02:25,140 --> 01:02:28,820
+But we are going to do run because we want to be more granular about the stuff that we get back.
+
+845
+01:02:28,820 --> 01:02:30,400
+We want to get standard error and out.
+
+846
+01:02:30,400 --> 01:02:35,500
+And we want to convert it into a string, too, because we're going to be doing lots of stuff with strings.
+
+847
+01:02:35,500 --> 01:02:39,120
+And, again, sensible defaults for our version of this.
+
+848
+01:02:39,120 --> 01:02:40,800
+So we're going to use the run command.
+
+849
+01:02:42,000 --> 01:02:44,860
+And you can go read about that here.
+
+850
+01:02:44,860 --> 01:02:48,180
+Let's see.
+
+851
+01:02:48,180 --> 01:02:52,540
+SSH docs, I shouldn't run.
+
+852
+01:02:52,540 --> 01:02:59,520
+Oh, oh, I know why it's doing that.
+
+853
+01:02:59,520 --> 01:03:03,800
+Because he named our package the same as well.
+
+854
+01:03:03,800 --> 01:03:04,740
+Okay, here we go.
+
+855
+01:03:04,740 --> 01:03:11,140
+So, yeah, the M thing, yeah, it's nothing.
+
+856
+01:03:12,000 --> 01:03:18,700
+it's that's all that's all it is i did a video on it it's just it just makes it so i don't have
+
+857
+01:03:18,700 --> 01:03:29,140
+to type a pipe at the end of everything all the time uh so anyway um so we've got a uh a funk
+
+858
+01:03:29,140 --> 01:03:34,500
+here we have run runs the command uh he says you can do run start shell output or command output
+
+859
+01:03:34,500 --> 01:03:40,220
+return error is nil if the command runs has no problem copying anything and exists with zero
+
+860
+01:03:40,220 --> 01:03:47,140
+exit status. If the remote server does not send an exit status or is missing, it gives a special
+
+861
+01:03:47,140 --> 01:03:51,900
+error that you can look for, which we really don't care. I mean, that's the caller of our function
+
+862
+01:03:51,900 --> 01:03:56,380
+is going to want that stuff, but I don't care. If the command completes unsuccessful or is interrupted
+
+863
+01:03:56,380 --> 01:04:00,840
+by a signal of the error type exit error, otherwise types are blah, blah, blah. Now, you'll see that
+
+864
+01:04:00,840 --> 01:04:04,340
+the exit error does have a number in it, but again, as I said, you have to parse it out. It's kind of
+
+865
+01:04:04,340 --> 01:04:11,260
+annoying. So that's next. We set up the input, the standard input, if we have any. And then I set up
+
+866
+01:04:11,260 --> 01:04:17,180
+a new strings builder. This is by far the most performant way to do buffering of output. It's
+
+867
+01:04:17,180 --> 01:04:22,400
+far better than bytes buffer, if you've ever been using that. I did some research on this, but
+
+868
+01:04:22,400 --> 01:04:31,520
+pre, I think it's 1.15, the standard way to build up a writer that was a string would be used by
+
+869
+01:04:31,520 --> 01:04:35,480
+builder and you see a lot of code out there i need to make a separate video on this that has
+
+870
+01:04:35,480 --> 01:04:41,520
+including my code that has bytes buffer um and you don't want to do that anymore it's not nearly
+
+871
+01:04:41,520 --> 01:04:46,060
+as efficient you want to use strings builder instead uh and i think there's a bytes builder
+
+872
+01:04:46,060 --> 01:04:51,780
+as well instead of i don't remember but the strings builder is the way to go and it it does
+
+873
+01:04:51,780 --> 01:04:57,780
+not do a memory transfer it's like way way way more efficient and so that's something to take
+
+874
+01:04:57,780 --> 01:05:05,300
+note of and so we make these um these little temporary variables and then we uh this we assign
+
+875
+01:05:05,300 --> 01:05:12,440
+them uh to stud out and to stud error which are type io writer so they're not type string right
+
+876
+01:05:12,440 --> 01:05:17,340
+they're type io writer and then after we get everything all assigned up and everything uh so
+
+877
+01:05:17,340 --> 01:05:22,240
+that it's behaving as it should you mean this we had to assign an ir writer to stud out or stud error
+
+878
+01:05:22,240 --> 01:05:25,540
+otherwise it wouldn't have bothered it wouldn't have it wouldn't have done anything it would have
+
+879
+01:05:25,540 --> 01:05:30,940
+just thrown it away. And we actually want to assign it something so that we capture that output.
+
+880
+01:05:30,940 --> 01:05:34,640
+And so that output is going to be captured into these buffers, these string buffers.
+
+881
+01:05:34,640 --> 01:05:42,140
+And then we run it to get our error. We set the error to get the exit error. And then we run the
+
+882
+01:05:42,140 --> 01:05:48,360
+command. And then we assign the dot string, which is a variable on the builder that will give you
+
+883
+01:05:48,360 --> 01:05:55,400
+the accumulated string. And that is the big old full string thing. And we're done. And now we have
+
+884
+01:05:55,400 --> 01:06:08,840
+our function that works um okay bye and so so so there we go um if we go to if we go to the test
+
+885
+01:06:08,840 --> 01:06:15,160
+now uh you can see what this looks like to execute it now i'm using an example test because i default
+
+886
+01:06:15,160 --> 01:06:19,240
+to example this all the time they're just so much easier to write and i'm ignoring the output for
+
+887
+01:06:19,240 --> 01:06:23,400
+now just for the sake of this i'm going to comment this out obviously because you're going to you'll
+
+888
+01:06:23,400 --> 01:06:29,540
+see that the results are, if I could ever run this, this is not the kind of test that I could
+
+889
+01:06:29,540 --> 01:06:37,760
+run from the Playground or the Go Playground or something like that. But testing is always the
+
+890
+01:06:37,760 --> 01:06:41,700
+best way to test execution. And example tests, in my opinion, are the easiest to write for this
+
+891
+01:06:41,700 --> 01:06:48,340
+kind of thing. So this is what we did. We're going to read that entire file in. We're going to read
+
+892
+01:06:48,340 --> 01:06:52,440
+this file entirely in. Could have pulled it from the environment or whatever. And then we're going
+
+893
+01:06:52,440 --> 01:06:57,940
+to return standard out standard error our actual error we're going to run it we're going to pass
+
+894
+01:06:57,940 --> 01:07:03,080
+blah local s22 which as you saw me doing on the command line is an account on the system
+
+895
+01:07:03,080 --> 01:07:10,820
+uh that is set up to be able to you know to log in and everything uh but i i i you saw that without
+
+896
+01:07:10,820 --> 01:07:14,820
+the dash identity file the dash i when i did for the command line if you remember back to earlier
+
+897
+01:07:14,820 --> 01:07:21,880
+in the video i failed to make a connection because it didn't know about me and then i gave it a dash
+
+898
+01:07:21,880 --> 01:07:29,200
+to point it at my private key and same PIM file that I'm passing to this and it worked, right? So
+
+899
+01:07:29,200 --> 01:07:36,980
+it is important that you understand how this stuff relates to what would normally be done with the
+
+900
+01:07:36,980 --> 01:07:41,340
+SSH client command on the command line, because there is a one-to-one relationship to that kind
+
+901
+01:07:41,340 --> 01:07:47,120
+of stuff. So then we have this pulling in and we have the U key getting passed, the H key getting
+
+902
+01:07:47,120 --> 01:07:54,180
+passed, we have our cat hello program, right? And that gives you, this is me testing standard
+
+903
+01:07:54,180 --> 01:07:59,200
+output and standard input. So hello is being sent as standard input. Cat is the command we're
+
+904
+01:07:59,200 --> 01:08:03,360
+sending it to. And then I went ahead and put these little delimiters here so that I could see what
+
+905
+01:08:03,360 --> 01:08:10,000
+was going on. So let's go ahead and run that, go test and see what happens. Oh, I didn't like my
+
+906
+01:08:10,000 --> 01:08:15,480
+change that I made. Time duration, TCP timeout, times time duration, types mismatch, and time
+
+907
+01:08:15,480 --> 01:08:21,700
+iteration. Well, I made, that's what I get for making changes live. Let's go fix that, shall we?
+
+908
+01:08:21,700 --> 01:08:40,920
+So, we should probably make this, I mean, let's do it. Let's say 300. Let's actually make it an
+
+909
+01:08:40,920 --> 01:08:50,640
+actual duration 300 times time dot second. How about that? TCP. Yeah, then we can just use the
+
+910
+01:08:50,640 --> 01:08:59,340
+TCP timeout. That should be fine. Let's try that. All right, so let's run that. And okay, so it took
+
+911
+01:08:59,340 --> 01:09:04,740
+a little while because it made a simulated remote connection to, you know, not really a remote
+
+912
+01:09:04,740 --> 01:09:09,600
+system, local host, but as if it had made a remote connection to it. And you can see that my standard
+
+913
+01:09:09,600 --> 01:09:14,700
+out as hello. And because why? Because it was a standard input that was sent to the cat command
+
+914
+01:09:14,700 --> 01:09:19,000
+on the remote machine, right? And there was no errors and there was no errors. Okay. So now
+
+915
+01:09:19,000 --> 01:09:22,680
+let's, let's mess with it. Let's like test it some more and see what we can do to break it.
+
+916
+01:09:22,680 --> 01:09:32,020
+So let's, let's, let's not give it any standard input and let's give it ls dash l d tilde. Let's
+
+917
+01:09:32,020 --> 01:09:37,400
+see if it resolves our tilde for us. What's that going to do, right? We're going to run that and
+
+918
+01:09:37,400 --> 01:09:42,920
+we see oh hey look it got our thing right so that was standard out now let's try to dump the shadow
+
+919
+01:09:42,920 --> 01:09:48,980
+file which i don't have permission to on the remote system right hopefully that would suck if
+
+920
+01:09:48,980 --> 01:09:55,180
+we did so let me try to do that so cat etsy shadow you know cross your fingers up to die this doesn't
+
+921
+01:09:55,180 --> 01:09:58,600
+work right because i don't want to give up my shadow file i mean you can it wouldn't it wouldn't
+
+922
+01:09:58,600 --> 01:10:05,360
+be bad anyway but uh but so now when you run it it's actually gonna see you can see where the
+
+923
+01:10:05,360 --> 01:10:11,200
+output went see the output went to standard error this time and here's the error here's the error so
+
+924
+01:10:11,200 --> 01:10:16,820
+we have process exited with status one because why and that and i says head that is the only place i
+
+925
+01:10:16,820 --> 01:10:23,980
+know to get the error message and let me show you why so if i do ssh uh exit error this is this is
+
+926
+01:10:23,980 --> 01:10:30,680
+what was was passed right the exit error has a weight message inside of it but it does not have
+
+927
+01:10:30,680 --> 01:10:37,100
+I don't understand why they didn't make an integer one of the struct fields for the exit error.
+
+928
+01:10:37,100 --> 01:10:38,660
+I think that's kind of silly.
+
+929
+01:10:38,660 --> 01:10:46,280
+I mean, one of the main things that you always want from a command that executes is the return value,
+
+930
+01:10:46,280 --> 01:10:49,420
+is the exit value, and we can't get it.
+
+931
+01:10:49,420 --> 01:10:50,980
+You can't get it without parsing, as far as I know.
+
+932
+01:10:50,980 --> 01:10:52,640
+If somebody knows the answer to that, please let me know,
+
+933
+01:10:52,640 --> 01:10:56,360
+because that's something I searched for long and hard and could not find it anywhere.
+
+934
+01:10:57,160 --> 01:11:05,440
+So as you can see, our test is working, and we can play around with different sorts of
+
+935
+01:11:05,440 --> 01:11:05,800
+things.
+
+936
+01:11:05,800 --> 01:11:10,040
+We could run it on a different port if we wanted to.
+
+937
+01:11:10,040 --> 01:11:16,200
+Watch what happens if I get rid of the key, if there's no U key, right?
+
+938
+01:11:16,200 --> 01:11:18,720
+So if the U key can't be parsed, let's break that for a second.
+
+939
+01:11:18,720 --> 01:11:19,740
+Well, it's going to happen there.
+
+940
+01:11:19,740 --> 01:11:22,240
+So it's like, oh, nothing.
+
+941
+01:11:22,240 --> 01:11:25,760
+And then we get an actual error, SSH, no key found, right?
+
+942
+01:11:25,760 --> 01:11:32,400
+so that's one of the errors of higher in the stream uh of or higher in our code right uh if i
+
+943
+01:11:32,400 --> 01:11:37,740
+take the host key what if what if we messed with the the host public key uh what would happen i
+
+944
+01:11:37,740 --> 01:11:41,660
+mean this you might want to do more thorough automated testing than i'm doing but this is a
+
+945
+01:11:41,660 --> 01:11:44,120
+good way to get a sense of what's happening especially when you're trying to figure out
+
+946
+01:11:44,120 --> 01:11:49,360
+whether your keys are bork and everything so if i go through and i like mess with my key let's do
+
+947
+01:11:49,360 --> 01:11:56,440
+that. Let's put a Q at the beginning of my private key. Now what? Now I should crash, right? Let's
+
+948
+01:11:56,440 --> 01:12:02,720
+try it again. Uh-oh, no key found. It could not find the key, so I got to get rid of the Q. Let's
+
+949
+01:12:02,720 --> 01:12:07,980
+see if it works this time. Go test. Permission died. Okay, so that way it worked. What happens
+
+950
+01:12:07,980 --> 01:12:15,320
+if we mess with the host key, right? What happens if we get rid of this first? This is kind of
+
+951
+01:12:15,320 --> 01:12:21,800
+interesting because the first field is optional i found this out the hard way yeah so i can
+
+952
+01:12:21,800 --> 01:12:26,620
+actually delete the first field localhost and it should still work if i remember right
+
+953
+01:12:26,620 --> 01:12:35,480
+uh yeah see it worked you see how it worked so it doesn't need it and i think i can remove this
+
+954
+01:12:35,480 --> 01:12:43,740
+field too here let's let's copy it so copy test data host host pub key to temp and let's let's
+
+955
+01:12:43,740 --> 01:12:45,560
+I want to try to break it. I like breaking things.
+
+956
+01:12:45,560 --> 01:12:47,800
+So let's break this. I want to get rid of the algorithm
+
+957
+01:12:47,800 --> 01:12:49,720
+now and see if it still can... I think
+
+958
+01:12:49,720 --> 01:12:51,760
+the reason it survives is because of the
+
+959
+01:12:51,760 --> 01:12:53,700
+known host file. I think it does not have to have
+
+960
+01:12:53,700 --> 01:12:55,500
+the algorithm in it. Honestly,
+
+961
+01:12:55,500 --> 01:12:57,720
+I don't know that for sure, but I'm going to test it
+
+962
+01:12:57,720 --> 01:12:58,060
+right now.
+
+963
+01:12:58,060 --> 01:13:01,660
+Let's do that. So this is just
+
+964
+01:13:01,660 --> 01:13:03,580
+the key. This is just
+
+965
+01:13:03,580 --> 01:13:05,300
+the key. Let's see if it survives.
+
+966
+01:13:05,300 --> 01:13:07,880
+No key found.
+
+967
+01:13:07,880 --> 01:13:09,280
+Okay, so nope.
+
+968
+01:13:09,280 --> 01:13:11,780
+Now, I am curious though
+
+969
+01:13:11,780 --> 01:13:19,620
+if I change the parse method, I was playing with this the other day. If I change the parse method
+
+970
+01:13:19,620 --> 01:13:26,940
+from authorized keys to known hosts, I think that one that we have right now actually qualifies as
+
+971
+01:13:26,940 --> 01:13:34,800
+a known host. So I'm going to try this just really quick. Known hosts. There we go. Oh no,
+
+972
+01:13:34,800 --> 01:13:38,560
+but then I have to change the whole function return. Look at that. Look at that mess. That's
+
+973
+01:13:38,560 --> 01:13:44,800
+like the ugliest return values ever. I'm not doing that. No, no, no, no, no. We'll keep it
+
+974
+01:13:44,800 --> 01:13:51,860
+authorized keys. So, so we learned something there, right? So copy temp, what was it? Host
+
+975
+01:13:51,860 --> 01:13:59,340
+key pub back into test data. And the, the first one is the, is the comment one. So,
+
+976
+01:13:59,340 --> 01:14:05,980
+so we can put, okay, so there it is back again. But as I said, you can put your local host in
+
+977
+01:14:05,980 --> 01:14:12,940
+here as a reminder uh but it's it's completely optional and go test to make sure i didn't break
+
+978
+01:14:12,940 --> 01:14:18,580
+anything but i think you know i think we have a a working program it's it's going out it's doing
+
+979
+01:14:18,580 --> 01:14:25,580
+what it's been asked to do um and you know i'm i'm not gonna leave it catting etsy shadow but
+
+980
+01:14:25,580 --> 01:14:33,820
+but but we can make it do pretty much anything and and and this includes sudo so um if if if
+
+981
+01:14:33,820 --> 01:14:38,700
+One of the things we are doing is we're making an agent command that has sudo access to do
+
+982
+01:14:38,700 --> 01:14:39,920
+very specific things.
+
+983
+01:14:39,920 --> 01:14:45,620
+And that is not in the scope of this, what I'm writing.
+
+984
+01:14:45,620 --> 01:14:51,220
+But if you could do that, you could do sudo whatever and then run a program.
+
+985
+01:14:51,220 --> 01:14:58,520
+As long as the user blah, in this case, has sudo access to run the command that you're
+
+986
+01:14:58,520 --> 01:15:04,860
+running you can actually run as another user under sudo and this stuff will still get all
+
+987
+01:15:04,860 --> 01:15:10,520
+get translated back to you properly um so so there's some kind of interesting possibilities
+
+988
+01:15:10,520 --> 01:15:17,800
+you can do there uh ls dash we'll just say cat and then put hello here back to where i was
+
+989
+01:15:17,800 --> 01:15:25,080
+and that's that's really it um uh would it need a no pass and suitors no
+
+990
+01:15:25,080 --> 01:15:28,700
+No. Well, yeah, but it would be for that specific command.
+
+991
+01:15:28,700 --> 01:15:31,740
+Yeah, and that's what we're going to do, actually.
+
+992
+01:15:31,740 --> 01:15:44,120
+We have one specific command that is extremely locked down and it will run with root permissions and it does have to do things as the effective user.
+
+993
+01:15:44,120 --> 01:15:49,700
+And it's not going to be running setuid, but it will definitely have that.
+
+994
+01:15:49,800 --> 01:16:01,900
+So that is a separate piece of our particular thing because we have other, you know, non-service-based API considerations to think about, which are like command line API stuff.
+
+995
+01:16:01,900 --> 01:16:07,000
+So all our stuff is like, you know, authorized through user authentication on the machine.
+
+996
+01:16:07,000 --> 01:16:17,240
+And so in order to run something on that machine as that user, they've already authenticated through OAuth even to get to the, through our Apigee gateway, even to get to our middleware.
+
+997
+01:16:17,240 --> 01:16:20,080
+So we can trust the username by the time that they're there.
+
+998
+01:16:20,080 --> 01:16:21,060
+We have a token and everything.
+
+999
+01:16:21,060 --> 01:16:26,980
+And if we wanted to bolster our security eventually, I mean, it's a lot of real rights of code.
+
+1000
+01:16:26,980 --> 01:16:36,140
+we could pass the OAuth token, uh, down and we could have, you know, our agent, uh, on the,
+
+1001
+01:16:36,140 --> 01:16:41,940
+on, on, on our, our jump host, we can have the agent actually check the token for authenticity
+
+1002
+01:16:41,940 --> 01:16:46,000
+before it ran. And then we would have more of a zero trust sort of thing going on. Um,
+
+1003
+01:16:46,000 --> 01:16:48,740
+you don't know where I work, so that's fine. Please don't say where I work if you know.
+
+1004
+01:16:48,740 --> 01:16:53,560
+Um, but that, but that, that they haven't been running that way for over two decades. So,
+
+1005
+01:16:53,560 --> 01:16:58,280
+So, you know, they're, I forgot to say they've had our login and our shell for a long time too.
+
+1006
+01:16:58,280 --> 01:17:05,860
+So this is a step in the right direction because it's going to be less error prone and it's going
+
+1007
+01:17:05,860 --> 01:17:11,680
+to allow them to have, you know, web front ends and all essentially what, I mean, let's talk about
+
+1008
+01:17:11,680 --> 01:17:16,080
+that for a second before we leave this. Why on earth would you do this, right? Well, one of the
+
+1009
+01:17:16,080 --> 01:17:20,200
+reasons for doing this is because there are a lot of legacy systems that are designed to run
+
+1010
+01:17:20,200 --> 01:17:26,080
+as cgi scripts and you know ancient and we have 18 000 lines of pearl i mean you know there's
+
+1011
+01:17:26,080 --> 01:17:32,380
+there's a lot of of crufty code out there that's been designed to run through environmental
+
+1012
+01:17:32,380 --> 01:17:38,500
+interaction setting environment variables and running and and to get to that technical debt
+
+1013
+01:17:38,500 --> 01:17:44,380
+stuff so that you can you can you know you can kind of architect your way out of your technical
+
+1014
+01:17:44,380 --> 01:17:51,780
+debt a little bit, you need to create front-end service interfaces to this stuff so that the
+
+1015
+01:17:51,780 --> 01:17:57,120
+applications become dependent on a standardized front-end, a very, very, very highly standardized
+
+1016
+01:17:57,120 --> 01:18:05,560
+front-end API. In our case, we use Apigee and REST for that. And that allows you, gives you
+
+1017
+01:18:05,560 --> 01:18:13,580
+the freedom to upgrade your points of technical debt and then put modernized things. And in this
+
+1018
+01:18:13,580 --> 01:18:19,420
+case we're going to be getting rid of a lot of links in fact um it's not i'm pausing because i
+
+1019
+01:18:19,420 --> 01:18:22,780
+want to make sure i'm not violating any kind of terms of service with my bit my company here but
+
+1020
+01:18:22,780 --> 01:18:29,440
+in this particular case what we thought was going to be we were going to call so our middleware was
+
+1021
+01:18:29,440 --> 01:18:35,620
+going to call other middleware that was running a cgi and then that middleware you know calls pbc
+
+1022
+01:18:35,620 --> 01:18:40,540
+uh with its own encapsulation layer and then that finally calls pbc so it's like four hops away from
+
+1023
+01:18:40,540 --> 01:18:47,960
+the actual execution um and we found that there was a bunch of crufty old stuff that had been
+
+1024
+01:18:47,960 --> 01:18:56,960
+added into the pearl cgi stuff that prevented the direct run of that of the of the stuff behind that
+
+1025
+01:18:56,960 --> 01:19:02,680
+that could could be run from our jump posts from the command line by our users and so what we ended
+
+1026
+01:19:02,680 --> 01:19:08,340
+up doing is bypassing all of that stuff and kind of in an emergency situation not emergency but
+
+1027
+01:19:08,340 --> 01:19:10,000
+We've been wanting to get this done.
+
+1028
+01:19:10,000 --> 01:19:15,260
+And so in order to do an end run around all of that legacy old code, when there was already
+
+1029
+01:19:15,260 --> 01:19:19,040
+another way to get to that functionality through the command line in our jump hosts
+
+1030
+01:19:19,040 --> 01:19:27,860
+or batch processors, we can now execute the same exact commands verbatim that our end
+
+1031
+01:19:27,860 --> 01:19:36,640
+users are using by adding something as simple as this 80 line SSH client into our middleware
+
+1032
+01:19:36,640 --> 01:19:39,580
+combined with a very, very controlled
+
+1033
+01:19:39,580 --> 01:19:44,620
+pseudo-enabled agent account on our jump hosts
+
+1034
+01:19:44,620 --> 01:19:47,380
+that can emulate any one of our users on the system.
+
+1035
+01:19:47,380 --> 01:19:51,960
+And by doing that, we completely went around
+
+1036
+01:19:51,960 --> 01:19:54,660
+all of the crufty old Perl middleware.
+
+1037
+01:19:54,660 --> 01:19:56,240
+We're not using any of it anymore.
+
+1038
+01:19:56,240 --> 01:19:59,760
+And there's a bunch of, I mean, that's not completely true.
+
+1039
+01:19:59,760 --> 01:20:05,000
+I mean, a lot of the Qstat stuff that is emulated,
+
+1040
+01:20:05,160 --> 01:20:09,980
+There's another layer on top of that that it's the stuff right before you get to PBC.
+
+1041
+01:20:09,980 --> 01:20:14,520
+And so at some point, we may even get rid of that and go straight to PBC.
+
+1042
+01:20:14,520 --> 01:20:17,960
+And then there will be only like three hops from the code.
+
+1043
+01:20:17,960 --> 01:20:22,680
+And, you know, I mean, short of writing another microservice on the endpoint.
+
+1044
+01:20:22,680 --> 01:20:25,600
+But so why would you care about running SSH?
+
+1045
+01:20:25,600 --> 01:20:33,960
+Because so many things, I mean, Ansible, if anything, Ansible has been a testament to the prevalence of SSH.
+
+1046
+01:20:34,160 --> 01:20:42,080
+SSH has been used for several decades as the glue between all of these disparate systems
+
+1047
+01:20:42,080 --> 01:20:47,940
+so that you can do things on different systems and kind of like, you know, weasel your way
+
+1048
+01:20:47,940 --> 01:20:51,220
+through. Whether you're a hacker or you're an operations person, you're writing middleware
+
+1049
+01:20:51,220 --> 01:20:56,340
+or platform engineer, you need to get to these things. And knowing how to do that with SSH,
+
+1050
+01:20:56,340 --> 01:20:59,460
+and it all starts with being able to set up a nice, easy, happy client connection,
+
+1051
+01:21:00,020 --> 01:21:03,500
+authenticated, secure client connection. And that's what we've done today.
+
+1052
+01:21:03,500 --> 01:21:07,740
+So that's a little bit longer video than I would have liked to have made. We're about an hour into
+
+1053
+01:21:07,740 --> 01:21:16,040
+it. But hopefully this gives you something to work with. Let me know. I mean, in order to make
+
+1054
+01:21:16,040 --> 01:21:21,800
+this enterprise robust, this is just the client connection. You probably want to encapsulate this
+
+1055
+01:21:21,800 --> 01:21:29,060
+inside of some sort of go routine with concurrency. You probably also want to have a number of target
+
+1056
+01:21:29,060 --> 01:21:33,460
+host so if the first host doesn't respond within a certain amount of time you have two or three
+
+1057
+01:21:33,460 --> 01:21:38,980
+other jump posts that you can go try as well for redundancy uh you know those are all things that
+
+1058
+01:21:38,980 --> 01:21:45,060
+you would you would architect on top of something like this but having the ability to make a single
+
+1059
+01:21:45,060 --> 01:21:50,260
+ssh connection to a specific target as a specific user is the granular piece of this that that you
+
+1060
+01:21:50,260 --> 01:21:54,260
+have to have in order to make all the plumbing work so hopefully that gives you something to
+
+1061
+01:21:54,260 --> 01:21:57,380
+think about and play around with
+

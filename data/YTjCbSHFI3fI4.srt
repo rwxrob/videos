@@ -1,0 +1,88 @@
+1
+00:00:00,960 --> 00:00:10,160
+i have to make this video stop putting suffixes on your shell scripts on linux mac and unix
+
+2
+00:00:10,160 --> 00:00:16,960
+just stop there's no reason for it you're breaking the world of shell scripting and
+
+3
+00:00:16,960 --> 00:00:22,560
+you're doing it wrong and if you don't like it bite me put it in the comments give me your
+
+4
+00:00:22,560 --> 00:00:30,400
+reasons for adding dot sh to the end of your entry point dot sh script why would you do this
+
+5
+00:00:30,400 --> 00:00:38,320
+seriously i'm asking you a very serious question put it in the comments below if you can figure out
+
+6
+00:00:38,320 --> 00:00:45,200
+a reason to justify to make it so that your shell script cannot be changed into any other language
+
+7
+00:00:45,200 --> 00:00:51,440
+ever i want to know because that's what you just did by putting dot sh at the end of that you have
+
+8
+00:00:51,440 --> 00:00:57,840
+now to ensure that that unix executable can't be changed to python or pearl or any other language
+
+9
+00:00:57,840 --> 00:01:04,960
+it can't be replaced with a binary in go it can't be you have now rendered that executable completely
+
+10
+00:01:04,960 --> 00:01:10,080
+incompatible with any possible future version or future language you might want to put it in why
+
+11
+00:01:10,080 --> 00:01:16,800
+why did you do that why did you do that if you have a good reason to do that tell me because i
+
+12
+00:01:16,800 --> 00:01:22,260
+have never seen a good reason the only reason i've ever heard people say to do this is in the
+
+13
+00:01:22,260 --> 00:01:29,780
+very extreme edge case of python with dot py which will not work it's because more about python being
+
+14
+00:01:29,780 --> 00:01:34,940
+broken or people using windows and they're saying well windows require suffixes for everything it
+
+15
+00:01:34,940 --> 00:01:42,160
+certainly doesn't require a dot sh file windows might require a dot py file for python it's one
+
+16
+00:01:42,160 --> 00:01:47,860
+the reasons python is so broken in so many ways i look i i use python people use it for lots of
+
+17
+00:01:47,860 --> 00:01:54,420
+things don't get mad at me i love ansible but this this extension crap has got to stop stop
+
+18
+00:01:54,420 --> 00:02:01,540
+putting extensions on your executables you are shoehorning you're forcing yourself to always use
+
+19
+00:02:01,540 --> 00:02:06,680
+a shell script by the way i've seen people put dot bash at the end and people put dot sh at the end
+
+20
+00:02:06,680 --> 00:02:11,740
+and people do put all kinds of crap at the end don't do it just make it without a suffix it
+
+21
+00:02:11,740 --> 00:02:14,260
+doesn't need a suffix plus now we all have to type this up it well I used to
+
+22
+00:02:14,260 --> 00:02:20,560
+have completion it doesn't matter it's just ugly don't do it bite me
+

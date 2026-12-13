@@ -1,0 +1,208 @@
+1
+00:00:00,000 --> 00:00:10,340
+Project-based learning. It's a fancy term that simply means that you take charge of the projects
+
+2
+00:00:10,340 --> 00:00:17,320
+that you're learning from and the stuff you're going to do. And this is a continuation of another
+
+3
+00:00:17,320 --> 00:00:23,080
+video, a recommendation from a rather famous developer, TJ Hollowaychuk. So make sure you
+
+4
+00:00:23,080 --> 00:00:29,820
+watch that video. But his recommendation in the only video known of him is to take an existing
+
+5
+00:00:29,820 --> 00:00:35,400
+project and see if you can recreate it yourself and maybe you end up with something better. Those
+
+6
+00:00:35,400 --> 00:00:40,540
+are the exact words. So the idea of project-based learning is like fundamental to becoming an
+
+7
+00:00:40,540 --> 00:00:45,820
+autodidact. It means that you take on projects, whether projects that you manufacture for yourself
+
+8
+00:00:45,820 --> 00:00:50,560
+or someone else has made and manufactured for you. But either way, when you're doing project-based
+
+9
+00:00:50,560 --> 00:00:56,120
+learning, it's like, I don't know, it's like story problems in school. You hated them, but why did
+
+10
+00:00:56,120 --> 00:01:00,520
+you hate them because you had to really really really understand the material and you would make
+
+11
+00:01:00,520 --> 00:01:05,800
+lots of failures in the process and you'd have to get you know you'd have to to to kind of come back
+
+12
+00:01:05,800 --> 00:01:12,480
+and do it so um the other thing about project-based learning is that it allows you to do projects
+
+13
+00:01:12,480 --> 00:01:19,860
+that are as close as possible to the real thing and i make another video about this uh i'll talk
+
+14
+00:01:19,860 --> 00:01:28,420
+about how non-project-based learning or how for education tools like FreeCodeCamp have
+
+15
+00:01:28,420 --> 00:01:36,300
+bailed so many people because they do not give the hands-on project-based learning that you need
+
+16
+00:01:36,300 --> 00:01:42,520
+in order to truly master it in a way that will come back to you and be available or recall later
+
+17
+00:01:42,520 --> 00:01:48,020
+when you actually do the thing and you want to do that thing. So as soon as possible, not only do
+
+18
+00:01:48,020 --> 00:01:59,140
+You want to start thinking about your own projects, but also imagining the kind of projects that you're going to want to do on the job.
+
+19
+00:01:59,140 --> 00:02:08,420
+And we talked about that earlier when in the startup, you know, in the ignition phase of the beginner boost about trying to find those kind of activities that you really enjoy.
+
+20
+00:02:08,420 --> 00:02:17,800
+And this is yet another reason to focus on real projects during your project-based learning plan as, you know, an autodidact, you're making your own plan.
+
+21
+00:02:18,020 --> 00:02:21,220
+making sure that those projects are as close to the real thing as possible because you're not going
+
+22
+00:02:21,220 --> 00:02:26,180
+to get a sense of whether you want to do it or not unless it's a real project right so let me
+
+23
+00:02:26,180 --> 00:02:33,540
+give you an example so somebody i really love typing contests right i love doing those right
+
+24
+00:02:33,540 --> 00:02:37,060
+does somebody do do people like type maybe somebody doesn't like type very much but they
+
+25
+00:02:37,060 --> 00:02:41,700
+love to play a typing game right so they might find themselves really enjoying doing the typing
+
+26
+00:02:41,700 --> 00:02:44,420
+game but they're not really getting a sense of whether they want to do that every day
+
+27
+00:02:44,420 --> 00:02:48,060
+because they're not going to be typing in a typing game every day.
+
+28
+00:02:48,060 --> 00:02:50,500
+They're going to be typing whatever it is they're going to be doing.
+
+29
+00:02:50,500 --> 00:02:53,160
+This goes for websites.
+
+30
+00:02:53,160 --> 00:02:57,820
+It goes for, you know, development of applications and all of that sort of thing.
+
+31
+00:02:57,820 --> 00:03:01,880
+I'm not against gamified education,
+
+32
+00:03:01,880 --> 00:03:08,440
+but it's really important that you don't make education too fun.
+
+33
+00:03:08,440 --> 00:03:11,800
+That should probably be the tagline.
+
+34
+00:03:12,220 --> 00:03:22,080
+Because gamified education, while it does make education more enjoyable, it's not helping you identify the things that you want to do every day.
+
+35
+00:03:22,080 --> 00:03:37,580
+In my opinion, the best gamification of education is finding the exact thing that you want to do on the job and setting for yourself a goal about whether you're going to accomplish it and how you're going to accomplish it.
+
+36
+00:03:37,580 --> 00:03:45,260
+and imagining a real thing that you want that is in your scope that you need and then making that
+
+37
+00:03:45,260 --> 00:03:50,140
+thing, right? And that could be a game. I mean, for the longest time, we would learn how to make
+
+38
+00:03:50,140 --> 00:03:55,640
+a game to learn web development and JavaScript and things like that. And that's 100%, you know,
+
+39
+00:03:55,640 --> 00:04:00,820
+legit, right? You end up with an actual game that people can play that can become famous. I have a
+
+40
+00:04:00,820 --> 00:04:05,140
+story about that. I'll tell them when we talk about that. So project-based learning is going
+
+41
+00:04:05,140 --> 00:04:09,500
+to be more motivational. It's going to help the learning stick better. And it's going to give
+
+42
+00:04:09,500 --> 00:04:15,200
+something for you to put in your resume right away. And so I'll conclude by saying that for
+
+43
+00:04:15,200 --> 00:04:21,260
+all of the beginner boost, every single thing we do is project-based. That means that when we talk
+
+44
+00:04:21,260 --> 00:04:28,140
+about HTML or Go or Bash or any of this, that we are doing it in the context of something that you,
+
+45
+00:04:28,140 --> 00:04:32,880
+we assume you want to make. And as we're making it, if it turns out to not be something that you
+
+46
+00:04:32,880 --> 00:04:36,120
+want to make or you don't find a value in it then you've already learned
+
+47
+00:04:36,120 --> 00:04:39,180
+something about yourself and maybe this is not for you this is not your kind of
+
+48
+00:04:39,180 --> 00:04:43,080
+thing so so that is the importance of project-based learning and as I'll say
+
+49
+00:04:43,080 --> 00:04:47,520
+it again gamified learning is good but it's even better when the game is
+
+50
+00:04:47,520 --> 00:04:51,640
+something that you've set out to do for yourself and you're not necessarily
+
+51
+00:04:51,640 --> 00:04:54,300
+competing against others you're competing against your own yourself and
+
+52
+00:04:54,300 --> 00:04:59,960
+your own and you know who you were yesterday
+

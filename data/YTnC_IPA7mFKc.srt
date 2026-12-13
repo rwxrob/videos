@@ -1,0 +1,720 @@
+1
+00:00:00,400 --> 00:00:04,480
+so i have to answer this question i i've answered this question like hundreds of times at this point
+
+2
+00:00:04,480 --> 00:00:08,560
+over the last three years streaming but i'm just going to answer it again why don't you use arch
+
+3
+00:00:08,560 --> 00:00:15,680
+because i value my time uh and you know arch has nothing i need it really doesn't and i asked i
+
+4
+00:00:15,680 --> 00:00:22,640
+always i turn this around and i ask and say like why do you use arch why does anyone use arch
+
+5
+00:00:22,640 --> 00:00:28,320
+and you could ask the same question why does anyone use linux right or why does anyone use
+
+6
+00:00:28,320 --> 00:00:31,580
+use Linux on the desktop and lots of other things like that. People do it because they're
+
+7
+00:00:31,580 --> 00:00:35,100
+hobbyists. They really like Linux. They want to push it forward. And I did in my 20s. I was
+
+8
+00:00:35,100 --> 00:00:39,880
+obsessed. The only thing I ever put, I forced my entire family to use Linux. I'm not kidding.
+
+9
+00:00:39,880 --> 00:00:44,240
+During the Strong Bad era, I don't know if you remember Strong Bad, but yeah, all my young kids
+
+10
+00:00:44,240 --> 00:00:50,080
+and young, you know, young, whatever, they all had to use Linux. I forced everybody in my house
+
+11
+00:00:50,080 --> 00:00:53,100
+to use Linux. I was like, no, we are not going to have any Windows in here. I'm just going to be
+
+12
+00:00:53,100 --> 00:00:56,860
+Linux and blah, blah, blah. And I've grown up. I've gotten wiser. It's like, use the right tool
+
+13
+00:00:56,860 --> 00:00:58,900
+for the job. Nobody's going to die if you're playing
+
+14
+00:00:58,900 --> 00:00:59,620
+a game on Windows.
+
+15
+00:00:59,620 --> 00:01:02,940
+Okay, so, yeah, I mean, I was much more
+
+16
+00:01:02,940 --> 00:01:04,840
+and it might have been a time when I might
+
+17
+00:01:04,840 --> 00:01:05,660
+have used Arch before.
+
+18
+00:01:05,660 --> 00:01:12,600
+To be fair, I have used Arch, right?
+
+19
+00:01:12,600 --> 00:01:15,480
+By the way,
+
+20
+00:01:15,480 --> 00:01:17,900
+I have used Arch
+
+21
+00:01:17,900 --> 00:01:24,540
+for building my own
+
+22
+00:01:24,540 --> 00:01:25,580
+security container
+
+23
+00:01:25,580 --> 00:01:37,900
+pen testing container. So Arch is really great. Arch is better than Gen 2 for such things because
+
+24
+00:01:37,900 --> 00:01:48,700
+it doesn't require compilation. So, you know, Arch is also, Arch is horrible for beginners
+
+25
+00:01:48,700 --> 00:01:56,980
+because they feel small, because they can't get it to work.
+
+26
+00:01:56,980 --> 00:02:06,900
+Arch is great if you want to learn Linux, if you want to truly learn Linux,
+
+27
+00:02:06,900 --> 00:02:09,640
+because you have to do it the old way.
+
+28
+00:02:09,640 --> 00:02:16,820
+In fact, Arch reminds me of all Linux in the 90s.
+
+29
+00:02:17,240 --> 00:02:19,660
+I mean, in the 90s, we had to go through and had to do all that stuff.
+
+30
+00:02:19,660 --> 00:02:21,860
+Yeah, LFS and Arch to learn Linux.
+
+31
+00:02:21,860 --> 00:02:22,360
+That's right.
+
+32
+00:02:22,360 --> 00:02:29,880
+So if you're doing like, yeah, combined with LFS, Linux from scratch.
+
+33
+00:02:29,880 --> 00:02:34,640
+Oops.
+
+34
+00:02:34,640 --> 00:02:36,360
+LFS.
+
+35
+00:02:36,360 --> 00:02:45,400
+Arch can give you a solid understanding of low-level Linux, right?
+
+36
+00:02:46,120 --> 00:02:47,760
+But that's not, you don't want to start there.
+
+37
+00:02:47,760 --> 00:02:49,340
+Or I don't know, maybe you do.
+
+38
+00:02:49,340 --> 00:02:53,940
+You know, I don't.
+
+39
+00:02:53,940 --> 00:02:56,080
+I don't.
+
+40
+00:02:56,080 --> 00:02:57,060
+And I work with beginners a lot.
+
+41
+00:02:57,060 --> 00:02:59,620
+And I'm like, okay, again, my priority for a beginner
+
+42
+00:02:59,620 --> 00:03:02,020
+is becoming productive as fast as possible
+
+43
+00:03:02,020 --> 00:03:04,900
+and learning things that can get you a job.
+
+44
+00:03:04,900 --> 00:03:09,560
+March has never gotten anybody a job ever.
+
+45
+00:03:09,560 --> 00:03:12,780
+You're going to send me hate mail now?
+
+46
+00:03:12,780 --> 00:03:14,560
+You're going to write hateful comments?
+
+47
+00:03:14,660 --> 00:03:20,100
+got a job just because i knew large okay i'm going to challenge you if if any of you out there watching
+
+48
+00:03:20,100 --> 00:03:28,100
+this right now have got a job specifically because you knew arch linux not linux arch linux if you
+
+49
+00:03:28,100 --> 00:03:34,740
+got a job because the job required you to know arch linux i want to hear from you and i mean it
+
+50
+00:03:34,740 --> 00:03:38,820
+very sincerely i'm not going to attack you i really want to hear from you because i have never
+
+51
+00:03:38,820 --> 00:03:45,940
+in my life heard of any job that requires linux however i have heard of tons of jobs that require
+
+52
+00:03:45,940 --> 00:03:56,420
+red hat susie and of course ubuntu server not ubuntu desktop ubuntu server okay so so
+
+53
+00:03:56,420 --> 00:04:04,980
+as i've said before my modus operandi the thing that drives me is helping people learn empowering
+
+54
+00:04:04,980 --> 00:04:12,180
+skills that will also translate into employment and and some of that stuff is not if you're a
+
+55
+00:04:12,180 --> 00:04:17,140
+hobbyist fantastic if you're a hobbyist go knock yourself out go make a new kernel go go invent
+
+56
+00:04:17,140 --> 00:04:21,220
+your own new version of linux go make your own distro that's how sidero and talos got started
+
+57
+00:04:21,220 --> 00:04:25,940
+right they were experimenting with lfs and they were playing around with linux at the lowest level
+
+58
+00:04:25,940 --> 00:04:30,180
+and they were making a new world and stuff and if you're gonna by the way if you're is this
+
+59
+00:04:30,180 --> 00:04:33,300
+anything with rust right if you're gonna if you're gonna miss around with the kernel and you wanna
+
+60
+00:04:33,300 --> 00:04:38,180
+You want to see how more efficient it is to develop drivers, not kernel, instead of drivers,
+
+61
+00:04:38,180 --> 00:04:43,700
+in Rust and stuff versus, see, go for it. Go for it. This is a wonderful exploratory
+
+62
+00:04:43,700 --> 00:04:50,100
+thing, and you should do it, and I encourage you to do it. But if your priority is on learning the
+
+63
+00:04:50,100 --> 00:04:55,140
+minimum skills necessary to get a job and keep a job in the enterprise or organizations or anywhere,
+
+64
+00:04:55,140 --> 00:05:01,380
+then you really need to learn Ubuntu server first, hands down. Pretty much every container,
+
+65
+00:05:01,380 --> 00:05:07,140
+every Linux container is Ubuntu server, Alpine, some of them are BusyBox. And I've never ever
+
+66
+00:05:07,140 --> 00:05:15,540
+used a, I've never even seen a Red Hat container distribution, although Podman does have a lot of
+
+67
+00:05:15,540 --> 00:05:19,540
+those. So that would probably be the one to use. But generally speaking in the cloud native world,
+
+68
+00:05:19,540 --> 00:05:24,340
+most, look, these are generalizations, I'm going to get yelled at, but generally speaking,
+
+69
+00:05:24,340 --> 00:05:30,340
+the containers are an Ubuntu server, lightweight Ubuntu server, almost always, and cloud as well.
+
+70
+00:05:30,340 --> 00:05:36,820
+and i mean i mean and and the host systems the host virtual machines are red hat the red hat susie
+
+71
+00:05:36,820 --> 00:05:43,060
+azure uh common containers now i think i think red hat is increasing in popularity containers
+
+72
+00:05:43,060 --> 00:05:46,900
+with all the work they've been doing with podman and i'm i've changed my tune on podman a lot i
+
+73
+00:05:46,900 --> 00:05:51,460
+really like it especially podman desktop which doesn't require you to pay like docker desktop
+
+74
+00:05:51,460 --> 00:05:56,500
+does uh if you're an enterprise that is and so i think there's i think red hat red hat is still
+
+75
+00:05:56,500 --> 00:06:01,860
+making as it's always done a lot of movement in the container space but but but it's just so much
+
+76
+00:06:01,860 --> 00:06:08,740
+easier my clusters over here it's so much easier to install and manage ubuntu servers and i i hate
+
+77
+00:06:08,740 --> 00:06:13,540
+snap i absolutely hate it i absolutely hate it doesn't matter ubuntu server especially netplan
+
+78
+00:06:13,540 --> 00:06:20,980
+and people hate it people linux truest they hate netplan i love netplan i absolutely love netplan
+
+79
+00:06:20,980 --> 00:06:25,540
+and i i love ubuntu in general more than red hat lately i tried rocky and all of them
+
+80
+00:06:25,540 --> 00:06:31,140
+and and i just couldn't get over the installer is just so bad i mean ubuntu's got they they
+
+81
+00:06:31,140 --> 00:06:38,420
+pretty much invented cloud in it which is you know vm initialization so i mean cloud in it is the way
+
+82
+00:06:38,420 --> 00:06:43,380
+to go i mean it's it that's what all the major providers use uh this is changing a little bit
+
+83
+00:06:43,380 --> 00:06:48,340
+with firecracker and amazon and micro vms and all that stuff which is a different topic together
+
+84
+00:06:48,340 --> 00:06:53,140
+but but i think um you know in all that conversation over the last five minutes
+
+85
+00:06:53,140 --> 00:06:57,540
+there was no mention of arch and the reason is because it's not there there
+
+86
+00:06:57,540 --> 00:07:05,300
+so that's that's what i think of arch i think arch is irrelevant i think the aur the most
+
+87
+00:07:05,300 --> 00:07:10,340
+compelling interesting thing about arch is the aur um and i actually i actually have some of the
+
+88
+00:07:10,340 --> 00:07:16,820
+other stuff here i need to pull in just give me a second here so uh zet aur i did i did some uh
+
+89
+00:07:18,340 --> 00:07:38,900
+Oh, God. What's going on here? It's not happy. It's trying to find some stuff. It's not happy. Zet AUR. Let me see if I can grip AUR. I think I have some AUR stuff. Nope. Those are all restaurant stuff. I could have swore I had some AUR stuff.
+
+90
+00:07:41,480 --> 00:07:47,240
+nope nope i don't art slender contains bugs requires privilege oh yeah that's another thing
+
+91
+00:07:47,240 --> 00:07:53,400
+i don't even want to go there so um that's it that's it that's it that's why i don't use it
+
+92
+00:07:53,400 --> 00:07:58,600
+uh glad it's deprecated in the red hat sphere of course it is it's a direct competitor
+
+93
+00:07:58,600 --> 00:08:03,000
+of course they do they use their own thing because they they do everything themselves
+
+94
+00:08:03,000 --> 00:08:09,240
+lest i bring up system d yeah red hat red hat red hat the hubris at red hat is like
+
+95
+00:08:10,360 --> 00:08:18,040
+totally unjustified and somewhat annoying because but that's a different topic that is a different
+
+96
+00:08:18,040 --> 00:08:24,680
+topic uh cloud init kicks ass and i plan on using it for a very long time uh mostly because that's
+
+97
+00:08:24,680 --> 00:08:28,840
+what the industry is using they're not using red hat sphere nope show me one big company that's
+
+98
+00:08:28,840 --> 00:08:36,040
+using it one because yeah they are not using it they're using open shift there's a lot of people
+
+99
+00:08:36,040 --> 00:08:40,840
+that are using openshift oh my god openshift is like the default in most enterprises as far as i
+
+100
+00:08:40,840 --> 00:08:46,920
+can see uh but yeah clouded it when it comes to like container initialization is like kick butt
+
+101
+00:08:46,920 --> 00:08:51,080
+it's really good and i really like it my opinion might change tomorrow but arch isn't there arch
+
+102
+00:08:51,080 --> 00:08:55,000
+is irrelevant if you want to play around with it as a hobbyist that's fine just can i ask you for
+
+103
+00:08:55,000 --> 00:09:02,280
+one one one special favor please don't tell beginners to start with arch okay that's all
+
+104
+00:09:02,280 --> 00:09:07,940
+all I'm going to ask. Or if you're going to do it, make sure you understand what the beginner wants.
+
+105
+00:09:07,940 --> 00:09:11,980
+The beginner just wants a job, but they just want to use Linux for the first time. And you send them
+
+106
+00:09:11,980 --> 00:09:16,900
+down the arch path, you might end up causing them to get a bad taste in their mouth about Linux in
+
+107
+00:09:16,900 --> 00:09:21,260
+general. And then they'll never use it again. And that does annoy me. That annoys me because I deal
+
+108
+00:09:21,260 --> 00:09:25,260
+with beginners all the time. And I have dealt with not very many, but I've dealt with beginners who
+
+109
+00:09:25,260 --> 00:09:29,000
+have got a bad taste in their mouth because coding was too hard or because of this or that, or because
+
+110
+00:09:29,000 --> 00:09:33,120
+linux was too hard and they left it and said no i don't ever want to do it again and they they had
+
+111
+00:09:33,120 --> 00:09:37,240
+this really really bad first impression because they were recommended the wrong thing and so to
+
+112
+00:09:37,240 --> 00:09:42,440
+me that matters that matters i spent a lot of time with beginners and so uh please stop telling
+
+113
+00:09:42,440 --> 00:09:51,740
+beginners uh uh to use uh arch uh without understanding their needs first and and by the
+
+114
+00:09:51,740 --> 00:09:55,360
+way if you if you're like a computer nerd here who's got lots of experience doing all kinds of
+
+115
+00:09:55,360 --> 00:09:59,260
+operating system installations and stuff, and you're like, I want to understand what's going on
+
+116
+00:09:59,260 --> 00:10:05,520
+underneath all of that, then that might be the way to go. That may be the thing to do, right?
+
+117
+00:10:05,520 --> 00:10:11,400
+All right. So that's the end of that Arch video. I'm going to get hate because Arch users tend to
+
+118
+00:10:11,400 --> 00:10:17,080
+be really annoying. And just for the record, I did try to put Manjaro in my computer lab,
+
+119
+00:10:17,080 --> 00:10:24,340
+and it completely bricked everything. Everything. And my entire lab, and I had to almost cancel
+
+120
+00:10:24,340 --> 00:10:32,420
+classes that day uh because manjaro and it was because manjaro installation was broken and the
+
+121
+00:10:32,420 --> 00:10:37,660
+entire manjaro community erupted uh all the beginner community erupted and said oh my god oh
+
+122
+00:10:37,660 --> 00:10:41,220
+my god i can't do anything and my computer's bricked and they and and the arch users you know
+
+123
+00:10:41,220 --> 00:10:45,200
+what they said the arch users came up and they said well serves you right you shouldn't have done
+
+124
+00:10:45,200 --> 00:10:48,680
+that you shouldn't done the graphic install no one does that dummy that's what he said to me and
+
+125
+00:10:48,680 --> 00:10:53,820
+everybody else and i'm like look you're the one who sold us on this easy gooey install thing from
+
+126
+00:10:53,820 --> 00:10:59,420
+Manjaro, you sold us on this idea and we all bought into it. And I literally bought into it
+
+127
+00:10:59,420 --> 00:11:03,960
+because I literally had kids crying because they were bringing their laptops in after clicking on
+
+128
+00:11:03,960 --> 00:11:07,820
+the update thing as diligent little coders. And they ended up coming in and they thought they
+
+129
+00:11:07,820 --> 00:11:12,660
+broke their computer. And the people in Manjaro, the users of Manjaro and the Manjaro company
+
+130
+00:11:12,660 --> 00:11:17,360
+itself, I will never recommend Manjaro again after this. The Manjaro company itself came out
+
+131
+00:11:17,360 --> 00:11:23,600
+on Twitter, tried to push down all the criticisms and everything like that and say how awesome they
+
+132
+00:11:23,600 --> 00:11:28,720
+were and and they basically told all these beginners that they were stupid for doing for
+
+133
+00:11:28,720 --> 00:11:34,040
+clicking on the install button the reason i picked monjaro for my beginners was because it was it had
+
+134
+00:11:34,040 --> 00:11:38,220
+a friendlier beginner interface if i knew they were going to use arch i would have treated them
+
+135
+00:11:38,220 --> 00:11:42,660
+like arch users i would have given them linux mint which has never once failed me linux mint
+
+136
+00:11:42,660 --> 00:11:51,780
+linux mint has never ever failed me oh you had monjaro's worse than arch i have never ever had
+
+137
+00:11:51,780 --> 00:11:55,520
+failure with Linux Mint. I've never had a student have a failure with Linux Mint. Hundreds and
+
+138
+00:11:55,520 --> 00:11:59,560
+hundreds of people have used it on the desktop without a problem ever. Pop! OS has failed me
+
+139
+00:11:59,560 --> 00:12:06,220
+massively many, many times. Not Mint. If you're going to do the desktop, do Linux Mint. Linux Mint,
+
+140
+00:12:06,220 --> 00:12:10,140
+hands down. Kali Linux has never really let me down, but I've never put it really as a serious
+
+141
+00:12:10,140 --> 00:12:16,100
+mainstream desktop, so it's been a VM, which is probably where you want it. And so that's my
+
+142
+00:12:16,100 --> 00:12:21,680
+take on that but but so i did have to tell you that the thing about majara because because the
+
+143
+00:12:21,680 --> 00:12:27,600
+mostly to illustrate that the arch linux community is full of idiots and assholes and i hate that
+
+144
+00:12:27,600 --> 00:12:39,380
+arch linux community uh is unfortunately uh full of a lot of those guys uh who talk down to
+
+145
+00:12:39,380 --> 00:12:51,000
+everyone, even though they really don't know shit. There's jokes in the industry about these types
+
+146
+00:12:51,000 --> 00:12:55,760
+of people, right? And I guarantee you, there's going to be at least one of these Arch user
+
+147
+00:12:55,760 --> 00:12:59,500
+people who didn't watch the end of this video. They didn't go all the way to the end. I promise
+
+148
+00:12:59,500 --> 00:13:03,660
+you, watch this. Let's see how long it takes, okay? Let's see how long it takes for an Arch
+
+149
+00:13:03,660 --> 00:13:08,380
+Linux community user to talk all kinds of shit in the comments section of this YouTube video
+
+150
+00:13:08,380 --> 00:13:14,260
+without even watching the whole video because that's how they are and and if you've been around
+
+151
+00:13:14,260 --> 00:13:19,620
+the blog long enough you know how to spot and basically smell these types of engineers and you
+
+152
+00:13:19,620 --> 00:13:26,060
+just want to walk the other way if they're on your team quit and get a new job or do whatever
+
+153
+00:13:26,060 --> 00:13:30,640
+it takes to not work with them nobody wants to work with these people nobody wants to wear i use
+
+154
+00:13:30,640 --> 00:13:35,760
+by the way oh great we're going to lunch yeah i got another install here to do i mean there's a
+
+155
+00:13:35,760 --> 00:13:41,180
+whole, there's a whole joke series about that. And so, you know, you can do that. It's, it's
+
+156
+00:13:41,180 --> 00:13:45,220
+unfortunate because Arch gets a really bad name because of these people. In fact, it's kind of a
+
+157
+00:13:45,220 --> 00:13:51,300
+meme at this point. Uh, when in fact, there are many good things in Arch, like the whole AUR,
+
+158
+00:13:51,300 --> 00:13:55,000
+the whole democratization, you know, so you don't have to go through, you know, you don't have to
+
+159
+00:13:55,000 --> 00:13:59,060
+be blessed. Although being blessed does keep you safer a lot of times, you know, but you can go
+
+160
+00:13:59,060 --> 00:14:03,500
+through the AUR, which is the wild west, you know, or you can use a Peru, which I found out about,
+
+161
+00:14:03,500 --> 00:14:05,200
+which is kind of a safer AUR.
+
+162
+00:14:05,200 --> 00:14:08,540
+I mean, that kind of thing is powerful.
+
+163
+00:14:08,540 --> 00:14:10,860
+And it's a free exchange.
+
+164
+00:14:10,860 --> 00:14:13,480
+And there's a lot of innovation happening on Arch,
+
+165
+00:14:13,480 --> 00:14:15,420
+on the Arch front, because people can go,
+
+166
+00:14:15,420 --> 00:14:17,680
+the Arch is generally more up-to-date than Ubuntu,
+
+167
+00:14:17,680 --> 00:14:19,880
+which can be less dangerous and more dangerous.
+
+168
+00:14:19,880 --> 00:14:21,040
+It just depends on your parameters.
+
+169
+00:14:21,040 --> 00:14:24,480
+And it's a great way to learn Linux, bottom line.
+
+170
+00:14:24,480 --> 00:14:27,440
+So those are all the reasons that I would use Arch,
+
+171
+00:14:27,440 --> 00:14:29,660
+but I don't, because I don't need to do any of that.
+
+172
+00:14:29,660 --> 00:14:31,540
+I don't, I don't need to do any of that.
+
+173
+00:14:31,540 --> 00:14:32,880
+I need to be productive.
+
+174
+00:14:33,500 --> 00:14:36,120
+I'm not hacking the kernel, right?
+
+175
+00:14:36,120 --> 00:14:38,080
+Like other great streamers and YouTubers.
+
+176
+00:14:38,080 --> 00:14:41,500
+I'm trying to get shit done that doesn't have anything to do with it.
+
+177
+00:14:41,500 --> 00:14:43,500
+I just want my operating system to work.
+
+178
+00:14:43,500 --> 00:14:45,660
+And that's what I do.
+
+179
+00:14:45,660 --> 00:14:47,000
+All right, enough of that.
+
+180
+00:14:47,000 --> 00:14:49,280
+Try it if you want.
+

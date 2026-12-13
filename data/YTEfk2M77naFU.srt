@@ -1,0 +1,968 @@
+1
+00:00:00,000 --> 00:00:05,400
+All right, so I've been asked again a question about how to do Pandoc for static site generation.
+
+2
+00:00:05,400 --> 00:00:12,240
+People, when they discover Markdown, they generally, the next question they ask is,
+
+3
+00:00:12,240 --> 00:00:15,880
+well, how do I, you know, how do I turn this Markdown into a web page?
+
+4
+00:00:15,880 --> 00:00:17,720
+And there's lots of options there, right?
+
+5
+00:00:17,720 --> 00:00:22,040
+So GitHub, by default, comes with Jekyll built in to GitHub Pages.
+
+6
+00:00:22,040 --> 00:00:22,860
+You can read about that.
+
+7
+00:00:22,860 --> 00:00:25,880
+Netlify, netlify.com.
+
+8
+00:00:25,880 --> 00:00:26,840
+You guys know about netlify?
+
+9
+00:00:26,840 --> 00:00:29,920
+Netlify.com.
+
+10
+00:00:30,000 --> 00:00:37,680
+will host anything that is generated from anything on GitHub or GitLab, and you can create sites here
+
+11
+00:00:37,680 --> 00:00:44,300
+as well. So there's lots of ways to host it, but how do you turn it into HTML? There's lots of ways
+
+12
+00:00:44,300 --> 00:00:52,580
+to do that. My favorite way right now is Pandoc. My KN tool, my Knowledge Exchange Grid tool also
+
+13
+00:00:52,580 --> 00:00:58,320
+does it using the same method that Hugo does, and that is my absolute favorite way. But for most
+
+14
+00:00:58,320 --> 00:01:02,240
+people, the easiest way to make it to do it is to play around with something called Pandoc.
+
+15
+00:01:02,240 --> 00:01:08,880
+So what is Pandoc? So you go to pandoc.org, I think it still is, and you can find Pandoc. A lot
+
+16
+00:01:08,880 --> 00:01:14,320
+of people haven't heard of Pandoc because it's an academic thing. A lot of textbooks are made using
+
+17
+00:01:14,320 --> 00:01:19,280
+it. There's been a lot of really great stuff written in it. Pandoc is the one-stop shopping
+
+18
+00:01:19,280 --> 00:01:27,200
+for converting from any format into any other format, and it does that by parsing up the document
+
+19
+00:01:27,200 --> 00:01:32,240
+into what's called an abstract syntax tree in AST, and then it takes that AST and then
+
+20
+00:01:32,240 --> 00:01:39,440
+it re-renders it on the way out in whatever other format you have. So that process can change the
+
+21
+00:01:39,440 --> 00:01:45,200
+resolution of the document depending on how good the AST is. In fact, the AST is good,
+
+22
+00:01:45,200 --> 00:01:53,520
+but it does have some problems, and the reason I invented pegan.dev or extended peg with pegan.dev
+
+23
+00:01:53,520 --> 00:01:58,960
+was because i wanted a better ast for that same process than what pandoc provided and that's just
+
+24
+00:01:58,960 --> 00:02:03,920
+kind of a little segue into into pagan if you want to understand what it is and what you get
+
+25
+00:02:03,920 --> 00:02:10,160
+out of it but that's not what you're here for you're here for pandoc so pandoc is here to cover
+
+26
+00:02:10,160 --> 00:02:15,760
+the base of converting for you by default into markdown annotation mails no surprise
+
+27
+00:02:15,760 --> 00:02:19,760
+that that's the default because that's what most people want out of pandoc you go here read the
+
+28
+00:02:19,760 --> 00:02:26,640
+docs here, fantastic documentation, great group, great mailing list, great everything. JGM who does
+
+29
+00:02:26,640 --> 00:02:33,680
+this is one of the people who helped define CommonMark and kind of spearheaded it, great
+
+30
+00:02:33,680 --> 00:02:37,760
+human being over there at Berkeley, a professor, he's been busy doing that. So you can go get
+
+31
+00:02:37,760 --> 00:02:42,160
+yourself a pandoc, go doc install pandoc, but let's try it. So let's make a temp directory,
+
+32
+00:02:42,160 --> 00:02:51,960
+it's called temp uh temp uh my site or my whatever um oops temp trying to do this in
+
+33
+00:02:51,960 --> 00:02:57,540
+under 21 25 minutes so just bear with me so just pretend you have a site here we're going to go
+
+34
+00:02:57,540 --> 00:03:04,380
+into temp site i said oh by the way um this is what i'm about to do is exactly how i do everything
+
+35
+00:03:04,380 --> 00:03:11,040
+on rwx.gg so there's a lot of broken links on rwx.gg right now because it kind of got left
+
+36
+00:03:11,040 --> 00:03:16,400
+hanging after the last boost but this is all this code here including this stuff over here
+
+37
+00:03:16,400 --> 00:03:24,380
+was all uh developed and written in markdown and rendered with pandoc so so that's the kind of site
+
+38
+00:03:24,380 --> 00:03:30,240
+you can have just alpha pandoc uh you don't need anything fancier than that so first things first
+
+39
+00:03:30,240 --> 00:03:38,900
+you need an html or a markdown now i recommend uh that you make your files readme.md because that is
+
+40
+00:03:38,900 --> 00:03:43,660
+kind of the universal standard. It's kind of like the index.html of markdown pages. You have a title,
+
+41
+00:03:43,660 --> 00:03:55,100
+my site title, some paragraph. If you want to learn markdown.html, go read this file.
+
+42
+00:03:55,100 --> 00:04:04,100
+I wrote a lot of stuff about this, rwx.gg slash lang slash md. If you want something simpler,
+
+43
+00:04:04,100 --> 00:04:09,240
+do the basic one first. You can learn it in 20 minutes or so, and you don't have to overly
+
+44
+00:04:09,240 --> 00:04:16,400
+stress yourself about that. So then you write this down. It's really cool. And you can, let's say,
+
+45
+00:04:16,400 --> 00:04:26,620
+here is, I don't know, italic text, right? I'm using the Pandoc. I'm using the Pandoc plugin
+
+46
+00:04:26,620 --> 00:04:33,500
+from Vim. I really highly recommend it. However, I did have to modify it because the other one
+
+47
+00:04:33,500 --> 00:04:37,900
+sucked it didn't have smart quotes and stuff so mine is the only one that has it currently
+
+48
+00:04:37,900 --> 00:04:44,780
+and i believe i have it on github now if you're if you want to know how to do that part i'm trying
+
+49
+00:04:44,780 --> 00:04:50,900
+to get this all all this information to you quickly uh handoff there it is there's a bunch
+
+50
+00:04:50,900 --> 00:04:57,900
+of extra options for that so you need these two here uh so there they are um there's there's those
+
+51
+00:04:57,900 --> 00:05:05,900
+two options sent to you in your in your chat uh if you want to um this this file is in the mrc
+
+52
+00:05:05,900 --> 00:05:11,380
+which is in my dot files so here's the repo for my dot files you can go look through there if you
+
+53
+00:05:11,380 --> 00:05:17,400
+prefer all right so now we're in the raidme.md we have italic there now this is really cool watch
+
+54
+00:05:17,400 --> 00:05:26,200
+this and what i'm about to do is described in vi magic so you can go to hdbs or xdg slash vi magic
+
+55
+00:05:26,200 --> 00:05:30,680
+and it'll describe to you what I'm about to do, but might as well do it because it's a really fun
+
+56
+00:05:30,680 --> 00:05:39,160
+thing to do. So see this here? I can convert this line into HTML with VIMagic commands. So
+
+57
+00:05:39,160 --> 00:05:46,540
+exclamation point, exclamation point, which says send the current line to here, to the shell. So
+
+58
+00:05:46,540 --> 00:05:50,200
+I'm going to send it to the shell. I'm going to send it to Pandoc and it gets rendered as italic.
+
+59
+00:05:50,200 --> 00:05:56,000
+If I send the whole file to there, I can send the whole entire file. There's lots of ways of doing
+
+60
+00:05:56,000 --> 00:06:01,180
+this, but in fact, we can just do this one, right? You guys know that one probably. I can send that
+
+61
+00:06:01,180 --> 00:06:08,940
+whole thing to Pandoc, and that will change the whole thing into HTML. Pretty cool. There we go.
+
+62
+00:06:08,940 --> 00:06:14,540
+Let me do it again. Should we do it again? Do it over and over again. Pandoc, non-Pandoc.
+
+63
+00:06:14,540 --> 00:06:20,500
+Pretty cool, huh? That's VI magic. Understand the filters. Understand shell integration,
+
+64
+00:06:20,500 --> 00:06:25,760
+or you don't understand VI. But even if you don't want to do that like that, you can do it
+
+65
+00:06:25,760 --> 00:06:34,920
+like this, pandoc readme.md, and it makes the file for you. So you can obviously imply what comes
+
+66
+00:06:34,920 --> 00:06:40,780
+next. So now it's like, hmm, well that's not a real file. Let's make it a real file, dash s for
+
+67
+00:06:40,780 --> 00:06:46,200
+standalone. Now it's a full-blown file, right? And how would I even look at that? Well, let's run
+
+68
+00:06:46,200 --> 00:06:52,780
+Browser Sync Preview. So now we have, this is using the Browser Sync Preview tool, so we see
+
+69
+00:06:52,780 --> 00:06:58,180
+exactly what we're getting here and there's nothing there at the moment so
+
+70
+00:06:58,180 --> 00:07:01,840
+I'm gonna have to open another terminal here because my browser sync is running
+
+71
+00:07:01,840 --> 00:07:10,160
+on that by the way here is preview that's the oops here's a preview command
+
+72
+00:07:10,160 --> 00:07:15,700
+that you can use it uses browser sync which is a separate video at most
+
+73
+00:07:15,700 --> 00:07:19,540
+phenomenal preview are in out there right now but the reason it gave me that
+
+74
+00:07:19,540 --> 00:07:26,120
+errors because there is no index.html page. So we don't have one yet, right? Well, let's make one.
+
+75
+00:07:26,120 --> 00:07:35,000
+So let me get rid of, let's see this. So we're going to do, let's do this. So pandoc-s readme,
+
+76
+00:07:35,000 --> 00:07:39,220
+that gives me all this HTML, but it doesn't put it into a file. So let's put it into a file,
+
+77
+00:07:39,220 --> 00:07:46,100
+show index.html, and now we have a file. Gives me this annoying warning, but if I reload over here,
+
+78
+00:07:46,580 --> 00:07:48,120
+Hey, look, my site title.
+
+79
+00:07:48,120 --> 00:07:50,140
+Not too bad for a default, right?
+
+80
+00:07:50,140 --> 00:07:54,940
+So I can come over here and I can mess with it all I want to.
+
+81
+00:07:54,940 --> 00:07:58,760
+If I want to get rid of that warning, I could put a title here.
+
+82
+00:07:58,760 --> 00:08:01,740
+Another way to get rid of the warning would be to do this instead.
+
+83
+00:08:01,740 --> 00:08:05,580
+I don't like this in particular, but this is what they're asking for.
+
+84
+00:08:05,580 --> 00:08:10,100
+And then you still could have, you know, my site, the title.
+
+85
+00:08:10,100 --> 00:08:12,940
+And you can do all that.
+
+86
+00:08:12,940 --> 00:08:14,400
+So let me just re-render it again.
+
+87
+00:08:15,180 --> 00:08:17,240
+And now you see you've got two titles.
+
+88
+00:08:17,240 --> 00:08:21,580
+See, the default template uses the title from the thing.
+
+89
+00:08:21,580 --> 00:08:23,160
+And you can mess with the templates.
+
+90
+00:08:23,160 --> 00:08:25,780
+So you can say, maybe I want my own template, right?
+
+91
+00:08:25,780 --> 00:08:27,680
+Well, you can do that.
+
+92
+00:08:27,680 --> 00:08:31,000
+You can have it use your own template instead of this template.
+
+93
+00:08:31,000 --> 00:08:36,240
+And I think I probably will leave that for another day.
+
+94
+00:08:36,240 --> 00:08:38,140
+Did I render it?
+
+95
+00:08:38,140 --> 00:08:39,540
+Yes, I did, didn't I?
+
+96
+00:08:39,540 --> 00:08:43,360
+And read me my site title.
+
+97
+00:08:44,420 --> 00:08:45,800
+I thought I, maybe I didn't.
+
+98
+00:08:45,800 --> 00:08:46,580
+Let me try again.
+
+99
+00:08:46,580 --> 00:08:48,980
+Oh, there we go.
+
+100
+00:08:48,980 --> 00:08:50,740
+So now we have a site title.
+
+101
+00:08:50,740 --> 00:08:52,100
+You can change up the template.
+
+102
+00:08:52,100 --> 00:08:55,020
+If you want to change the template, you can put it in here.
+
+103
+00:08:55,020 --> 00:08:58,620
+I'm going to copy one of the templates I have already.
+
+104
+00:08:58,620 --> 00:09:03,700
+But, I mean, it's not hard to make your own template.
+
+105
+00:09:03,700 --> 00:09:07,300
+So to do your own template, just call a template HTML.
+
+106
+00:09:07,300 --> 00:09:09,920
+God, how many minutes I have?
+
+107
+00:09:09,920 --> 00:09:10,420
+15 minutes.
+
+108
+00:09:10,420 --> 00:09:12,660
+Okay, so dog type HTML.
+
+109
+00:09:13,860 --> 00:09:28,260
+You guys remember HTML right? HTML. We need a head. How about a title? Okay let's put a title here
+
+110
+00:09:28,260 --> 00:09:39,540
+shall we? So we're going to do title. That's the template format. And title. Head. I mean you need
+
+111
+00:09:39,540 --> 00:09:47,100
+other stuff in there, obviously, I just don't have time, body, and then we do the body, body,
+
+112
+00:09:47,100 --> 00:09:58,580
+and now, this is like, I don't know, we could say, I mean, the body, actually, no, we can do the title
+
+113
+00:09:58,580 --> 00:10:04,700
+here if you want, I mean, you can do it however you want, you can do title, my title, put that into
+
+114
+00:10:04,700 --> 00:10:12,120
+a header one or something. Who knows? Okay, so now I have a template. So now I can do this,
+
+115
+00:10:12,120 --> 00:10:23,500
+dash dash, dash dash template, template HTML, and I get my rendered version now has all the stuff
+
+116
+00:10:23,500 --> 00:10:31,520
+and it's just been replaced. Pretty easy, huh? We did that in 15 minutes. So that's it. And the rest
+
+117
+00:10:31,520 --> 00:10:36,600
+of it is just a matter of shell scripting. It really is. And you can have templates for the
+
+118
+00:10:36,600 --> 00:10:40,120
+top. You can have templates for the bottom. You can even loop through elements from your template.
+
+119
+00:10:40,120 --> 00:10:47,300
+You want to get crazy with your YML or YML. But that's it. And you can pull in together whatever
+
+120
+00:10:47,300 --> 00:10:53,260
+you want. You can script it all. You can create one. You can make that into a script. You can
+
+121
+00:10:53,260 --> 00:10:57,580
+actually write a build script. We have 15 minutes. Let's try it. So let's make a script for this.
+
+122
+00:10:57,580 --> 00:11:04,080
+So let's make a build script, shmod plus x build, and then what?
+
+123
+00:11:04,080 --> 00:11:07,060
+Then in our build script, we're going to put the same command.
+
+124
+00:11:07,060 --> 00:11:12,400
+This is the great thing about shell scripting, is every single line of your shell script is a line of code.
+
+125
+00:11:12,400 --> 00:11:16,560
+So you can just copy this line of code and put it into a file, and now you have a script.
+
+126
+00:11:16,560 --> 00:11:20,560
+That's why I think shell scripting should be one of the first things you should learn to code,
+
+127
+00:11:20,560 --> 00:11:22,220
+because you're already doing it.
+
+128
+00:11:23,900 --> 00:11:32,020
+We'll call this bin.sh for good old POSIX shell to stay compliant on all operating systems that support it.
+
+129
+00:11:32,020 --> 00:11:37,100
+And we have a template here and custom styling come in.
+
+130
+00:11:37,100 --> 00:11:41,920
+Custom styling, inline styles, you'll be able to do CSS template.
+
+131
+00:11:41,920 --> 00:11:44,740
+If you want to do inline styles, you just put them in your template.
+
+132
+00:11:44,740 --> 00:11:49,840
+So if you want inline styles right here, you just do the same thing as usual, right?
+
+133
+00:11:51,140 --> 00:12:04,040
+title so was it link was it rel stylesheet was it href I think it's href
+
+134
+00:12:04,040 --> 00:12:15,800
+isn't it see /css or styles.css I think I got that right didn't I and
+
+135
+00:12:15,800 --> 00:12:27,760
+styles.css, and you can put in assets, whatever you want, body, background, cyan, Icus, why
+
+136
+00:12:27,760 --> 00:12:37,380
+not, let's see if that even loads, shall we, reload, well I haven't rendered it yet, let's
+
+137
+00:12:37,380 --> 00:12:41,840
+use our new script to build it, so this is just going to build out the current one, so
+
+138
+00:12:41,840 --> 00:12:46,800
+we just do not build but we can mess with it so now our background is style i mean it's ugly as
+
+139
+00:12:46,800 --> 00:12:55,520
+sin so let's change that the point is your styles just have to be in a consistent place um uh gray
+
+140
+00:12:55,520 --> 00:13:01,280
+i don't have time i only got 11 minutes so i gotta go fast so we have a gray one right i mean
+
+141
+00:13:01,280 --> 00:13:06,960
+obviously you can do your other styles now this is how i suggest approaching pages so if you make
+
+142
+00:13:06,960 --> 00:13:12,800
+another page say you can say another right so what i would suggest is maybe maybe taking the
+
+143
+00:13:12,800 --> 00:13:18,320
+templates and the styles and putting them into assets instead uh so move that applies to your
+
+144
+00:13:18,320 --> 00:13:24,800
+whole site uh and you can inline the styles in your readme.md it will take them if you wish
+
+145
+00:13:24,800 --> 00:13:32,640
+uh but i uh just move them i i my site is consistent as one style shoot it's a simple site
+
+146
+00:13:33,280 --> 00:13:40,480
+um but otherwise you could do that and so then what now i have to change my build script to um
+
+147
+00:13:40,480 --> 00:13:48,800
+build script needs to be run from the top level and we'll make the template uh assets slash
+
+148
+00:13:48,800 --> 00:13:57,680
+template uh output is index.html the input is readme.md dot right now but what we could do is
+
+149
+00:13:57,680 --> 00:14:05,600
+say, you know, is it going to build just this one, right? So this is always going to build
+
+150
+00:14:05,600 --> 00:14:11,340
+this particular page at this location. So I'm going to do build, and that should still build
+
+151
+00:14:11,340 --> 00:14:17,920
+it, right? Wait, I have to fix my CSS, right? Of course, because the templates are not picking
+
+152
+00:14:17,920 --> 00:14:24,940
+up in the right order, so this guy, and I'll load it from assets style, and we'll reload
+
+153
+00:14:24,940 --> 00:14:35,020
+that should work now right oh boy build dot slash build there we go all right so that's all working
+
+154
+00:14:35,020 --> 00:14:42,140
+again now what if we want to add another page right so we add another page you just make a dir
+
+155
+00:14:42,140 --> 00:14:51,260
+uh i don't know about right inside of the about page you make readme imd file and you call it
+
+156
+00:14:51,260 --> 00:15:04,040
+title about. Here is the about me page. Okay, so how do I build that guy? Well, it's actually not
+
+157
+00:15:04,040 --> 00:15:11,600
+too hard. So what we're going to do here now is add a loop. So the only thing we would have to do
+
+158
+00:15:11,600 --> 00:15:22,000
+to do that is we'd add it here and we'd say I want to add the wait what would it be it would be
+
+159
+00:15:22,000 --> 00:15:29,100
+about right so about slash remit md and then it would be the rest is the same and we want that
+
+160
+00:15:29,100 --> 00:15:36,180
+output to be in about slash index.html let's add another one so let's say we have another one called
+
+161
+00:15:36,180 --> 00:15:45,260
+uh contact and we change that one up real fast contact uh i'm just trying to illustrate
+
+162
+00:15:45,260 --> 00:15:54,980
+all right so now we have two so what do we add to that and so now we add contact you can see
+
+163
+00:15:54,980 --> 00:16:00,420
+where the pattern is coming from right there's kind of a pattern emerging that we can then you
+
+164
+00:16:00,420 --> 00:16:05,780
+know, code. So there, I mean, that kind of redundancy is kind of lame, so we need to fix
+
+165
+00:16:05,780 --> 00:16:11,140
+that. So how can we do that? Well, let's leave that one there for now. Who cares? But this other
+
+166
+00:16:11,140 --> 00:16:16,140
+one is pretty easy, right? So we really want to get a list of all of the top-level directories,
+
+167
+00:16:16,140 --> 00:16:23,220
+right? And to do that, there's a number of ways we can do that. Probably the easiest, though,
+
+168
+00:16:23,760 --> 00:16:31,100
+is to do this. I can say find, we say, well, there's a couple of ways. If you do, if you do
+
+169
+00:16:31,100 --> 00:16:35,300
+this with bash, you can do glob star expansion. And if you know how to fail script that,
+
+170
+00:16:35,300 --> 00:16:41,780
+I won't talk about it. But one way that will still work with POSIX is find. And so with find,
+
+171
+00:16:41,780 --> 00:16:50,840
+you could do find dot name equals readme dot md. And so let's do this test our little script here
+
+172
+00:16:50,840 --> 00:16:55,720
+first of all. Remember I told you everything is just a command? Well, let's try our command
+
+173
+00:16:55,720 --> 00:17:03,500
+from the command line. So find.name readme.md. So anytime we have a readme.md, I want to build it,
+
+174
+00:17:03,500 --> 00:17:08,940
+right? So if I have a readme.md, then I want to execute, well, let's see, I want to execute,
+
+175
+00:17:09,820 --> 00:17:19,500
+um, we need, what's the base name? So, execute Pandoc, let's try that. So, on the thing,
+
+176
+00:17:19,500 --> 00:17:25,720
+on the thing, and so we're executing on all the things, we have about, and we have contact,
+
+177
+00:17:25,720 --> 00:17:32,860
+but where do we want the output to go, right? So, uh, we want the output to go into the same
+
+178
+00:17:32,860 --> 00:17:41,260
+location so let's see we could do I mean this is some pretty hairy shadow
+
+179
+00:17:41,260 --> 00:17:46,720
+scripting I don't know if you want to do this or not do you want to do it we
+
+180
+00:17:46,720 --> 00:17:50,180
+only have six minutes you want to do it with bash it's actually a lot easier with
+
+181
+00:17:50,180 --> 00:17:55,960
+bash should we cheat and use bash if you use bash you can just turn on
+
+182
+00:17:55,960 --> 00:18:06,640
+Globstar and so with bash you can just do this I'm pretty sure it's Globstar so
+
+183
+00:18:06,640 --> 00:18:18,020
+let's try this so let's try this okay so for in bang bang slash readme.md
+
+184
+00:18:18,020 --> 00:18:29,660
+do echo i for now. Do md links translate? Yes, they do. Just remember
+
+185
+00:18:29,660 --> 00:18:35,780
+to use root anchors to slash, and that'll be the root of your site. So let's try
+
+186
+00:18:35,780 --> 00:18:41,180
+this first, top build. So that gets us all the stuff that we need, right? Now what
+
+187
+00:18:41,180 --> 00:18:52,940
+can do is we can say uh we can say dir equals uh base name uh i or actually uh md base name md
+
+188
+00:18:52,940 --> 00:19:01,660
+and then echo md make sure i get this uh and let's echo the dirs to be sure right it's okay
+
+189
+00:19:01,660 --> 00:19:08,380
+and and now we have actually no that's not the base name we want we want your name wrong thing
+
+190
+00:19:08,380 --> 00:19:13,900
+we don't want dur name sorry wrong thing and there we go so we have our directories now
+
+191
+00:19:13,900 --> 00:19:21,020
+so so then we can do this we can say uh echo i'm going to test my command first pandoc
+
+192
+00:19:21,020 --> 00:19:25,980
+uh let's actually go steal our command line and replace it up here i've got five minutes
+
+193
+00:19:25,980 --> 00:19:30,460
+can i do it um so we're going to do this we're going to echo this command before i do because
+
+194
+00:19:30,460 --> 00:19:39,100
+I don't want to break everything, echo pandog s, and then this could be md, we should probably
+
+195
+00:19:39,100 --> 00:19:46,700
+do it properly, so it's safe, and then we're going to put that into, you can probably guess,
+
+196
+00:19:46,700 --> 00:19:55,580
+dir, I'm going to make that into that thing, and dir slash index.html, and the templates are always
+
+197
+00:19:55,580 --> 00:19:59,820
+going to be an asset slash template, because we're only executing this directory from right here,
+
+198
+00:20:00,460 --> 00:20:05,500
+In fact, you could even do a check and make sure that it has to be in the same directory if you really wanted to.
+
+199
+00:20:05,500 --> 00:20:08,160
+Let's check that Pandoc statement and make sure it's right.
+
+200
+00:20:08,160 --> 00:20:12,360
+So there's the Pandoc statement that's going to run, and it looks correct.
+
+201
+00:20:12,360 --> 00:20:13,800
+It looks like it's what I want, right?
+
+202
+00:20:13,800 --> 00:20:21,000
+So now all I have to do is take out the echo and get rid of these lines, and now I have my shell script.
+
+203
+00:20:21,000 --> 00:20:25,000
+And now I can run build, and I will get every...
+
+204
+00:20:25,000 --> 00:20:26,660
+Well, let's turn that off.
+
+205
+00:20:26,660 --> 00:20:28,020
+That's dash queue, I think.
+
+206
+00:20:28,020 --> 00:20:30,320
+Dash queue, I think we'll shut it up.
+
+207
+00:20:30,460 --> 00:20:38,180
+uh nope man and pandoc i can't remember how to get it to silence its output
+
+208
+00:20:38,180 --> 00:20:45,540
+actually you know we can do there's i it might be dash i want to say it's is it dash
+
+209
+00:20:45,540 --> 00:20:51,960
+i don't know i don't know so i'm just going to shut it up the other way i'm going to send its
+
+210
+00:20:51,960 --> 00:21:00,360
+output to uh its its error output to dev null because that's super annoying and build it and
+
+211
+00:21:00,360 --> 00:21:08,980
+now we have our stuff. And now if I go back over here, I can go to slash about, and I have about,
+
+212
+00:21:08,980 --> 00:21:16,560
+and I also have the other one, which was what contact. So there's contact. It still has a
+
+213
+00:21:16,560 --> 00:21:21,560
+stupid my title thing in there, but now I can change things however I want. Also, I can make
+
+214
+00:21:21,560 --> 00:21:27,460
+new things. You can even make a little script that checks for any changes. So let's make another one.
+
+215
+00:21:27,460 --> 00:21:37,660
+let's make a directory glossary or move glossary to terms, that's better.
+
+216
+00:21:37,660 --> 00:21:51,280
+Terms, readme.md, terms, glossary of terms, and then we say, and you can put a menu in here,
+
+217
+00:21:51,460 --> 00:22:00,220
+All right, so back home, all right, so home is slash, and okay, so it has a list to go
+
+218
+00:22:00,220 --> 00:22:00,880
+link back home.
+
+219
+00:22:00,880 --> 00:22:05,220
+Now, all I have to do is build, and it will build it automatically, because why?
+
+220
+00:22:05,220 --> 00:22:09,760
+Actually, if you want some more verbosity in here, you can make it make you feel better.
+
+221
+00:22:09,760 --> 00:22:20,060
+You can say this, you can say building, I don't know, you can put some color in there
+
+222
+00:22:20,060 --> 00:22:31,260
+even echo building uh md all right so boom and it tells you what it's been building you can detect
+
+223
+00:22:31,260 --> 00:22:35,280
+whether it's been changed or not it can do all kinds of fancy things but one point i'm trying
+
+224
+00:22:35,280 --> 00:22:40,780
+to make is it's not complicated people it's just it's you know it's just a basic thing and when you
+
+225
+00:22:40,780 --> 00:22:45,400
+click on home it takes you back home you can put your menus in there and everything and there you
+
+226
+00:22:45,400 --> 00:22:51,520
+go. There's your full working site. If you need to re-watch the video in slow
+
+227
+00:22:51,520 --> 00:22:56,240
+mode to catch up and see what you have to do, let me know. And if you don't have
+
+228
+00:22:56,240 --> 00:22:59,520
+any other questions, that's all you have to do. Make sure you run the build
+
+229
+00:22:59,520 --> 00:23:03,140
+script from within the same directory and you'll get what you want. You
+
+230
+00:23:03,140 --> 00:23:09,040
+might also want to read about Pandoc templates a little bit more. There's
+
+231
+00:23:09,040 --> 00:23:13,920
+ways to do templates at the beginning or at the bottom and they
+
+232
+00:23:13,920 --> 00:23:16,160
+have its own templates language.
+
+233
+00:23:16,160 --> 00:23:17,380
+And that'll get you started.
+
+234
+00:23:17,380 --> 00:23:18,820
+Make sure you use the latest Pandoc.
+
+235
+00:23:18,820 --> 00:23:21,960
+And I strongly suggest using this syntax for Pandoc templates.
+
+236
+00:23:21,960 --> 00:23:24,180
+There's just another one like this.
+
+237
+00:23:24,180 --> 00:23:25,520
+It's a little bit problematic.
+
+238
+00:23:25,520 --> 00:23:28,960
+This is more akin to what you would see in other template
+
+239
+00:23:28,960 --> 00:23:31,740
+programming languages.
+
+240
+00:23:31,740 --> 00:23:35,300
+So hopefully, that gets you along the way with Pandoc,
+
+241
+00:23:35,300 --> 00:23:37,480
+and you can have some fun with that.
+
+242
+00:23:37,480 --> 00:23:40,000
+I'm going to go walk the dog, so see you later.
+

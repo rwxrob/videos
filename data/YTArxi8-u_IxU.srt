@@ -1,0 +1,720 @@
+1
+00:00:00,000 --> 00:00:03,840
+you go okay so here's one how do you what do you recommend so let me actually read you the full
+
+2
+00:00:03,840 --> 00:00:07,360
+question okay this is just a short version of the question so the title is easier but
+
+3
+00:00:07,360 --> 00:00:14,240
+the question is actually a lot longer than this um let me see here okay here we go uh hello i'm
+
+4
+00:00:14,240 --> 00:00:19,360
+good streaming i have a question i am a non-native speaker when i code i spend less of time refactoring
+
+5
+00:00:19,360 --> 00:00:26,880
+my code comments uh i was using github copilot which helps me a lot on the code side but not
+
+6
+00:00:26,880 --> 00:00:34,160
+commenting do you have any recommendations i'm going to really really avoid making a comment on
+
+7
+00:00:34,160 --> 00:00:39,840
+github copilot other than to say use of github copilot for an enterprise project is probably
+
+8
+00:00:39,840 --> 00:00:48,320
+illegal because it has we it has been proven to have cached proprietary code and any enterprise
+
+9
+00:00:48,320 --> 00:00:54,640
+that has any amount of requirement for legal pedigree on code that's been committed will if
+
+10
+00:00:54,640 --> 00:01:00,400
+they find out you're using copilot the legal team will come after you and if i know this is true at
+
+11
+00:01:00,400 --> 00:01:08,160
+ibm i don't know about other companies but i'm do not use be very careful about using copilot on any
+
+12
+00:01:08,160 --> 00:01:15,840
+proprietary enterprise project that you don't own because it's very likely that somebody's finally
+
+13
+00:01:15,840 --> 00:01:21,040
+going to sue somebody over use of it because they should because it's got tons of of code
+
+14
+00:01:21,040 --> 00:01:27,440
+illegally obtained code inside of it embedded in it including stuff like it's it's got illegal like
+
+15
+00:01:27,440 --> 00:01:35,040
+you know code tokens and that'll like allow people to break into systems
+
+16
+00:01:35,040 --> 00:01:40,080
+because they didn't care they just pointed it at a huge code base on github without doing any
+
+17
+00:01:40,080 --> 00:01:44,000
+checking whatsoever on the code i was i didn't want to make this about copilot but i'm just
+
+18
+00:01:44,000 --> 00:01:49,200
+telling you make absolutely sure that you know you know about that so comments let's get back to the
+
+19
+00:01:49,200 --> 00:01:55,040
+comments thing all right so the code comments the only rule of recommendation i can tell you is
+
+20
+00:01:55,040 --> 00:02:01,520
+don't start with the code comments so i would say start with simple start with the simplest
+
+21
+00:02:01,520 --> 00:02:11,680
+uh code comments uh possible and you know what maybe maybe uh turn your to-dos into comments
+
+22
+00:02:12,560 --> 00:02:24,480
+right i would say don't write stupid comments uh that restate the obvious i hate this
+
+23
+00:02:24,480 --> 00:02:31,920
+i hate this uh i get that i read that all the time just don't do that right don't if you think
+
+24
+00:02:31,920 --> 00:02:36,160
+you have to have code coverage or you have to have you're gonna get some rank that's wrong
+
+25
+00:02:36,160 --> 00:02:38,960
+because you don't have a comment so you write a file like i mean the people who do that should
+
+26
+00:02:38,960 --> 00:02:43,680
+really be slapped i mean you should be slapped they should be taken in a corner and slapped
+
+27
+00:02:43,680 --> 00:02:50,160
+not really not really i'm not i'm not i'm not saying there should be violence involved
+
+28
+00:02:50,160 --> 00:02:51,360
+metaphorically
+
+29
+00:02:51,360 --> 00:03:03,520
+i just it just drives me crazy okay but i have i have okay let's see have a native english speaker
+
+30
+00:03:06,480 --> 00:03:10,400
+uh review or write the comments
+
+31
+00:03:10,400 --> 00:03:19,920
+i mean this goes without saying right i don't know how many times i have read stuff from people
+
+32
+00:03:19,920 --> 00:03:23,840
+who don't speak native english and they put comments and they get it gets into production
+
+33
+00:03:23,840 --> 00:03:29,440
+code and nobody cares and it just makes it i'm like this doesn't have any semblance of reality
+
+34
+00:03:29,440 --> 00:03:50,120
+And they didn't even have, look, look, if you are, if you are already doing peer review, which you should be doing, make sure that the native speakers do as well.
+
+35
+00:03:50,120 --> 00:03:58,060
+I mean, if you should at least have one native language speaker on your team, if you don't have a native language speaker for that target language, then you're doing it wrong.
+
+36
+00:03:59,060 --> 00:04:05,140
+i'm sorry you can get mad at me and i i feel so bad for the people who have to learn english in
+
+37
+00:04:05,140 --> 00:04:10,720
+addition to everything else that work in tech i didn't make the rules and i got born in america
+
+38
+00:04:10,720 --> 00:04:17,260
+which is not really english right it's american english american i speak american but you know um
+
+39
+00:04:17,260 --> 00:04:22,700
+and and you know so another thing to avoid avoid the temptation
+
+40
+00:04:22,700 --> 00:04:26,720
+to spend too much time on comments up front.
+
+41
+00:04:26,720 --> 00:04:31,100
+And I'm going to throw some shade on myself here.
+
+42
+00:04:31,100 --> 00:04:35,220
+I cannot tell you the fact.
+
+43
+00:04:35,220 --> 00:04:37,820
+There's definitely somebody in the Twitch stream right now
+
+44
+00:04:37,820 --> 00:04:38,620
+who's going to laugh at this
+
+45
+00:04:38,620 --> 00:04:40,140
+because I know they've seen me do this.
+
+46
+00:04:40,140 --> 00:04:45,420
+I love to write and I think while I write.
+
+47
+00:04:45,420 --> 00:04:47,840
+So when I'm working through an algorithm
+
+48
+00:04:47,840 --> 00:04:49,160
+or I'm working through a code that I'm going to write,
+
+49
+00:04:49,160 --> 00:04:50,200
+I will write it out.
+
+50
+00:04:50,200 --> 00:04:51,840
+So I'll say, well, fine, I'm going to write the comment.
+
+51
+00:04:52,260 --> 00:04:56,900
+so i will write a comment for a function which ends up needing to be like three functions or you
+
+52
+00:04:56,900 --> 00:05:01,860
+know a structure with two methods in a function and maybe another package function and some default
+
+53
+00:05:01,860 --> 00:05:07,060
+instance of that function right but that's not how it starts out it starts out as a comment
+
+54
+00:05:07,060 --> 00:05:10,820
+and so i say fine i'm gonna write the comment first i'm gonna do a comment driven development
+
+55
+00:05:10,820 --> 00:05:15,780
+right and so i start thank you for the following i'm like writing the comment like i'm tapping out
+
+56
+00:05:15,780 --> 00:05:19,860
+my comment and and then i get this all comment done and it's all beautiful and everything and
+
+57
+00:05:20,420 --> 00:05:24,900
+i don't have to tell you how hard it is to write i mean you have a really great ide comments are a
+
+58
+00:05:24,900 --> 00:05:29,140
+pain in the butt no matter what language you're doing them in because you're writing markup it's
+
+59
+00:05:29,140 --> 00:05:32,740
+like a language it's syntax right you gotta you gotta have the title and the header in the right
+
+60
+00:05:32,740 --> 00:05:36,740
+place you gotta do indentation for certain things i mean you end up writing all this great code but
+
+61
+00:05:36,740 --> 00:05:43,300
+you end up throwing away the comp so i cannot tell you how many times i have over spent my time
+
+62
+00:05:43,300 --> 00:05:47,060
+writing the comments which i would like to tell myself was worthy worth it mentally because it
+
+63
+00:05:47,060 --> 00:05:51,120
+it helped me get my head around what I was doing and making better code in the long run. Maybe so,
+
+64
+00:05:51,120 --> 00:05:55,960
+but most of the time I feel like it was a waste of time. I feel like I just totally, totally
+
+65
+00:05:55,960 --> 00:06:00,460
+wasted my time. I just needed the basic to-dos. Okay, this is what it needs to do and this is
+
+66
+00:06:00,460 --> 00:06:04,720
+what it needs to do and this is what it needs to do. And then, you know, don't, I do think that
+
+67
+00:06:04,720 --> 00:06:09,320
+you should take kind of a fluid approach to your coding and you shouldn't spend too much time in
+
+68
+00:06:09,320 --> 00:06:13,720
+analysis up front. You should just start writing it. And then when you get the code done, you'll
+
+69
+00:06:13,720 --> 00:06:19,500
+be like, okay, now I see where this is going and it needs a layer of refactor early. Kind of very
+
+70
+00:06:19,500 --> 00:06:23,980
+agile to do that way, right? And it needs a layer of refactor. So then we refactor that before we
+
+71
+00:06:23,980 --> 00:06:28,460
+make a release of it or something. We keep it all in a separate PR or whatever, separate branch.
+
+72
+00:06:28,460 --> 00:06:36,480
+And then you can just kind of let it flow and just move around. I don't like analysis paralysis.
+
+73
+00:06:36,480 --> 00:06:41,260
+Oh, thank you. I mean, I've been, for the sub there, I mean, I've been paralyzed by
+
+74
+00:06:41,260 --> 00:06:48,420
+overthinking how code should be or what a name should be uh so many times and many times people
+
+75
+00:06:48,420 --> 00:06:53,680
+have actually seen that wow two subs thank you and you know people see these things and they're like
+
+76
+00:06:53,680 --> 00:07:02,240
+oh you know they they uh three subs we're gonna get a hype train um so i i just have to say that
+
+77
+00:07:02,240 --> 00:07:10,100
+this has been one of those those things that i just have to own up to so i honestly i am not a
+
+78
+00:07:10,100 --> 00:07:16,500
+comments person early on these days what i like to do is i like to come at it i like to do the
+
+79
+00:07:16,500 --> 00:07:24,340
+minimal comment up front so i know what i'm doing god so many subs and then and then after that what
+
+80
+00:07:24,340 --> 00:07:31,940
+i do is i'll come i'll come back to the code and and and and after the code has been refactored
+
+81
+00:07:31,940 --> 00:07:35,140
+ever since i started changing to do this and i have to admit it's probably been about the
+
+82
+00:07:35,140 --> 00:07:40,500
+beginning of this year um especially my go code i've noticed that what ends up happening is my
+
+83
+00:07:40,500 --> 00:07:44,820
+code gets refactored out right and by the time it comes to right making my example tests and
+
+84
+00:07:44,820 --> 00:07:49,300
+everything okay i'm like now i'm ready right so because once you have an example test you're like
+
+85
+00:07:49,300 --> 00:07:54,500
+okay this is a consumable piece of code that that that a user is going to read about or developer
+
+86
+00:07:54,500 --> 00:07:57,540
+is going to read about and they're going to they're going to understand it and so when i'm
+
+87
+00:07:57,540 --> 00:08:02,020
+writing the example then i'm like okay now now it's time to flush out that comment of what this
+
+88
+00:08:02,020 --> 00:08:08,900
+thing is doing and that would be the time to bring in a native speaker it could be an intern
+
+89
+00:08:08,900 --> 00:08:13,300
+that you're not even paying you should pay your interns by the way but you know it could be
+
+90
+00:08:13,300 --> 00:08:18,820
+anybody you just bring in somebody else and say here's an example of the code this is how it's
+
+91
+00:08:18,820 --> 00:08:24,900
+working now write our code documentation for us you know go flesh out what these algorithms are
+
+92
+00:08:24,900 --> 00:08:28,900
+doing and and by the way if you're an intern you feel like you're getting you know stepped on by
+
+93
+00:08:28,900 --> 00:08:33,780
+being asked to do this think again because you're being asked to review the code base and learn in
+
+94
+00:08:33,780 --> 00:08:37,860
+the process i mean that everybody will tell you how do i learn go or whatever right that you you
+
+95
+00:08:37,860 --> 00:08:43,700
+read go you read go you read good code you go in there you evaluate it so you know becoming a qa
+
+96
+00:08:43,700 --> 00:08:47,700
+person or an intern or an evaluator or somebody who's just just making sure their code's been
+
+97
+00:08:47,700 --> 00:08:51,700
+been written well has good documentation it's a wonderful opportunity particularly for beginners
+
+98
+00:08:51,700 --> 00:08:56,740
+to learn about code so if you're you know the junior don't use that word by the way use entry
+
+99
+00:08:56,740 --> 00:09:04,040
+level or something. Don't call yourself a junior ever. So if that's you, then just accept it and
+
+100
+00:09:04,040 --> 00:09:09,260
+go for it. And if you're a foreigner, then you don't speak the language. You can go to that
+
+101
+00:09:09,260 --> 00:09:12,440
+person and you can get them to input and then you can talk back and forth with them and make
+
+102
+00:09:12,440 --> 00:09:18,420
+a good friend and get them a beer or something and you're good. You're good to go. And lots of
+
+103
+00:09:18,420 --> 00:09:26,560
+subs. Thank you. So that's all I really have to say about that. But I can't overstress this last
+
+104
+00:09:26,560 --> 00:09:32,960
+one i'm not saying don't write comments see there's there's there's there's there's there's
+
+105
+00:09:32,960 --> 00:09:41,280
+too much of a good thing my friends there's too much of a good thing i mean you you might think
+
+106
+00:09:41,280 --> 00:09:46,240
+you know that really freaking long names is a great thing right because it makes i don't have
+
+107
+00:09:46,240 --> 00:09:51,840
+to write comments i got really big ass long names that i have to and i have a really big fat bloated
+
+108
+00:09:51,840 --> 00:10:01,140
+IDE that can automatically complete my 50 character long identifiers or I can I can go in and redo my
+
+109
+00:10:01,140 --> 00:10:07,320
+my comments all the time so you you might think that these things are a good idea but but um and
+
+110
+00:10:07,320 --> 00:10:10,860
+one of those things that I've always been you know rough on myself and others about is like
+
+111
+00:10:10,860 --> 00:10:15,600
+oh you don't have comments in your code you suck you're a bad person and like you know actually I
+
+112
+00:10:15,600 --> 00:10:21,080
+would rather have smaller identifiers that are more to the point that make the code easier to
+
+113
+00:10:21,080 --> 00:10:26,660
+read and if anybody if anybody this is sort of related right but so like uh i'm gonna put this
+
+114
+00:10:26,660 --> 00:10:36,040
+to avoid the temptation uh to put your documentation your your docs into your identifiers
+
+115
+00:10:36,040 --> 00:10:46,740
+uh people hate huge identifiers they do i they can they can say they like them all they want
+
+116
+00:10:46,740 --> 00:10:50,720
+oh the the names i don't i have the proper names i don't need to do no that's bullshit
+
+117
+00:10:50,720 --> 00:10:58,360
+because because unless you're gonna like rename the struct you know so i guess i guess it depends
+
+118
+00:10:58,360 --> 00:11:04,040
+on the local localized scope you can probably get away with that right and uh just just make sure
+
+119
+00:11:04,040 --> 00:11:08,300
+you don't you know i'll keep that one out of there that's kind of mean but but just just you
+
+120
+00:11:08,300 --> 00:11:14,960
+know avoid the temptation to put to use really really really really long names as a as a replacement
+
+121
+00:11:14,960 --> 00:11:19,300
+for your document for your for your good documentation because it's just it's just
+
+122
+00:11:19,300 --> 00:11:25,160
+nobody wants that they just don't they don't want that they they any any ide if you hover over the
+
+123
+00:11:25,160 --> 00:11:29,620
+name it will give you the entire documentation let me show you so like if so you know you're
+
+124
+00:11:29,620 --> 00:11:34,180
+talking doc stuff right so here i'm doing keg let me go in my command here and this is all
+
+125
+00:11:34,180 --> 00:11:41,240
+document related i promise so file path join hmm i wonder how to document that shift k there it is
+
+126
+00:11:41,240 --> 00:11:45,620
+right there file path join blah blah blah blah file joins blah blah blah now what would you have
+
+127
+00:11:45,620 --> 00:11:51,820
+rather had. Join the string with the thing and the thing here, like, you know, some like big ass long
+
+128
+00:11:51,820 --> 00:11:56,300
+thing. And the other thing I like really about Go is that they put, they incorporate the package
+
+129
+00:11:56,300 --> 00:12:03,320
+name is something called don't stutter into the thing. So file path join, right? If join were just
+
+130
+00:12:03,320 --> 00:12:08,920
+by itself, it would be like join file. If you had some generic package, it would be some generic
+
+131
+00:12:08,920 --> 00:12:15,420
+package name dot join file path, right? But the thing, one of the things I really love about Go
+
+132
+00:12:15,420 --> 00:12:20,760
+is that the culture, the idiomatic go way to do this is to create packages that have
+
+133
+00:12:20,760 --> 00:12:27,260
+meaningful names that can be, that then the verbs and stuff, the things and the verbs
+
+134
+00:12:27,260 --> 00:12:32,020
+can be, they become, you know, qualified because they've got the package and then the package
+
+135
+00:12:32,020 --> 00:12:34,580
+can be the other stuff.
+
+136
+00:12:34,580 --> 00:12:38,740
+But so I don't need a long identifier for this because I can look it up anytime.
+
+137
+00:12:38,740 --> 00:12:40,340
+And this is Vim for God's sake.
+
+138
+00:12:40,340 --> 00:12:43,240
+I mean, people give me a bad time because I'm using Vim all the time and I don't have
+
+139
+00:12:43,240 --> 00:12:44,060
+a big powerful ID.
+
+140
+00:12:44,180 --> 00:12:48,760
+well i don't need it because i have capital k by the way this works this has worked in vim
+
+141
+00:12:48,760 --> 00:12:54,780
+for more than two decades people don't know about this they don't know that almost every language
+
+142
+00:12:54,780 --> 00:12:59,000
+that supports it has oops renders not supported because oh that's because i haven't imported it
+
+143
+00:12:59,000 --> 00:13:03,720
+yet it will that will be there as soon as i import it i mean but it works for anything like
+
+144
+00:13:03,720 --> 00:13:08,820
+this one even you can like look at this one there it says what that is fs okay so that's that one i
+
+145
+00:13:08,820 --> 00:13:12,860
+haven't got yet i haven't imported that one yet but it's once it's imported it'll like show you
+
+146
+00:13:12,860 --> 00:13:16,620
+some of them aren't documented some of them are is equivalent to blah blah blah i'm using this
+
+147
+00:13:16,620 --> 00:13:22,860
+constantly and by the way this is why i don't like tab completion for this stuff because when i want
+
+148
+00:13:22,860 --> 00:13:27,980
+to look at the syntax of a thing i don't just want to hit tab and guess which one's the right thing
+
+149
+00:13:27,980 --> 00:13:32,540
+i usually want to see the little bit of notes that come with it so i've got the full signature right
+
+150
+00:13:32,540 --> 00:13:36,300
+there and i can read all this stuff and it's just as fast as if i had a tab and it doesn't
+
+151
+00:13:36,300 --> 00:13:41,100
+fucking annoy me by popping up all the time so this is a separate video i'm kind of like doing
+
+152
+00:13:41,100 --> 00:13:46,060
+two videos at once so i'll stop but it's again it's another reason that you don't need to have
+
+153
+00:13:46,060 --> 00:13:50,700
+excruciatingly long names and you can just put the comments but do make sure you have the comments
+
+154
+00:13:50,700 --> 00:13:55,900
+because you know for all those reasons we just covered there's the current say has to stay here
+
+155
+00:13:55,900 --> 00:14:00,860
+because so that's interesting because this is this is an internal function and that comment that's on
+
+156
+00:14:00,860 --> 00:14:06,060
+that function uh it was was was there you know automatically that that that's interesting because
+
+157
+00:14:06,060 --> 00:14:10,560
+because that's a private, that's a, that's a, I didn't realize that it was even going to highlight
+
+158
+00:14:10,560 --> 00:14:19,060
+like that. That's really cool though. Invalid type error. Anyway. So yeah. I wonder why it said
+
+159
+00:14:19,060 --> 00:14:22,360
+invalid type. Here's a long one. That's probably the longest you're ever going to see me write.
+
+160
+00:14:22,360 --> 00:14:27,980
+I choose decks with, and that, that, that is a pretty big ass name, I have to admit,
+
+161
+00:14:28,980 --> 00:14:37,560
+But that, you know, that is better than, you know, a shorter one with an options list.
+
+162
+00:14:37,560 --> 00:14:38,620
+You know, I guess I could do that.
+
+163
+00:14:38,620 --> 00:14:39,320
+That'd be another way to go.
+
+164
+00:14:39,320 --> 00:14:41,080
+That's about the longest you'll see me write.
+
+165
+00:14:41,080 --> 00:14:42,440
+And that is pretty damn long, I'll admit.
+
+166
+00:14:42,440 --> 00:14:45,540
+So anyway, let's go back.
+
+167
+00:14:45,540 --> 00:14:46,980
+What were we looking at anyway?
+
+168
+00:14:46,980 --> 00:14:47,660
+We're looking at this.
+
+169
+00:14:47,660 --> 00:14:47,840
+Okay.
+
+170
+00:14:47,840 --> 00:14:49,600
+So yeah, start with simple code comments.
+
+171
+00:14:49,600 --> 00:14:51,300
+We're kind of, don't make them too big.
+
+172
+00:14:51,300 --> 00:14:52,720
+Don't go crazy with your identifiers.
+
+173
+00:14:52,720 --> 00:14:53,680
+Do make sure you write the code.
+
+174
+00:14:53,680 --> 00:14:58,420
+Write enough of it in line so it prompts you to remind you during your development what
+
+175
+00:14:58,420 --> 00:14:58,860
+it was for.
+
+176
+00:14:58,980 --> 00:15:01,240
+especially if you have an ID like mine, like Vim,
+
+177
+00:15:01,240 --> 00:15:03,020
+that'll show you what you're doing, why you're doing it,
+
+178
+00:15:03,020 --> 00:15:04,820
+so you can remember what it was, why you named it that.
+
+179
+00:15:04,820 --> 00:15:07,840
+And then have somebody review it before you publish it.
+
+180
+00:15:07,840 --> 00:15:08,400
+That's really it.
+

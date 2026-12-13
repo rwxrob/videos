@@ -1,0 +1,616 @@
+1
+00:00:00,000 --> 00:00:08,080
+question what job most closely resembles the job of Elliot from Mr. Robot if you can't tell
+
+2
+00:00:08,080 --> 00:00:15,700
+I'm a pretty big Mr. Robot fan there may be references to Mr. Robot in this video right now
+
+3
+00:00:15,700 --> 00:00:23,740
+if you look around massive massive fan of Mr. Robot I I feel like uh it's one of the best
+
+4
+00:00:23,740 --> 00:00:29,520
+things ever created for many reasons it's also extremely extremely rough to watch very very
+
+5
+00:00:29,520 --> 00:00:35,440
+adult-themed and not for the average child. Please do not let your children watch Mr. Robot.
+
+6
+00:00:35,440 --> 00:00:41,660
+But if you're just wondering about getting a job like Elliot or being cool like Elliot,
+
+7
+00:00:41,660 --> 00:00:48,980
+fun fact, that poster is actually from Dr. Strangelove, which I learned on the stream.
+
+8
+00:00:48,980 --> 00:00:52,620
+Somebody said, hey, you have a Dr. Strangelove poster. I'm like, no, I have a Mr. Robot poster.
+
+9
+00:00:52,620 --> 00:00:56,320
+I'm like, no, you don't. You have a Dr. Strangelove poster. Turns out we were both right.
+
+10
+00:00:57,120 --> 00:00:58,940
+Anyway, huge Elliott fan.
+
+11
+00:00:58,940 --> 00:01:01,480
+I'm not going to give any spoilers away.
+
+12
+00:01:01,480 --> 00:01:02,580
+Please don't give any spoilers.
+
+13
+00:01:02,580 --> 00:01:08,560
+But to tell you the truth, the closest job to what Elliott is doing, first of all, what
+
+14
+00:01:08,560 --> 00:01:09,560
+Elliott was doing is illegal.
+
+15
+00:01:09,560 --> 00:01:11,140
+And he did it on the side.
+
+16
+00:01:11,140 --> 00:01:16,240
+And also, it depends on what point in his career you're asking the question, right?
+
+17
+00:01:16,240 --> 00:01:19,060
+Was it, you know, before he destroyed the world or after?
+
+18
+00:01:19,060 --> 00:01:22,080
+And that's a little bit of a spoiler, but pretty obvious.
+
+19
+00:01:23,320 --> 00:01:30,600
+So the question is, he worked for a company called, God, I forget the name now.
+
+20
+00:01:30,600 --> 00:01:38,720
+He worked for that security company with that one guy, right?
+
+21
+00:01:38,720 --> 00:01:42,140
+And he worked for Evil Corp.
+
+22
+00:01:42,140 --> 00:01:48,360
+So he worked for Evil Corp and he also worked at Allsafe.
+
+23
+00:01:48,360 --> 00:01:49,800
+There, I remembered.
+
+24
+00:01:49,800 --> 00:01:51,280
+He worked at Allsafe.
+
+25
+00:01:51,280 --> 00:01:53,060
+Okay, you're all in a video, everybody.
+
+26
+00:01:53,140 --> 00:01:54,960
+I'm just warning you because you're going to go into a YouTube video.
+
+27
+00:01:54,960 --> 00:01:56,200
+Thank you for your comments.
+
+28
+00:01:56,200 --> 00:01:56,700
+We'll get to him.
+
+29
+00:01:56,700 --> 00:02:00,640
+So when Elliot was working at Allsave, he was a security consultant.
+
+30
+00:02:00,640 --> 00:02:02,660
+He was literally a security analyst.
+
+31
+00:02:02,660 --> 00:02:08,080
+And if you want to know about that job, you can go to the Bureau of Labor and Statistics.gov
+
+32
+00:02:08,080 --> 00:02:12,000
+and you can go over here and search for security.
+
+33
+00:02:12,000 --> 00:02:19,100
+This is America, but, you know, and here is the occupational handbook about the job.
+
+34
+00:02:19,100 --> 00:02:21,320
+This is Elliot's job right here.
+
+35
+00:02:22,140 --> 00:02:25,620
+Elliot was doing the security analyst job.
+
+36
+00:02:25,620 --> 00:02:31,740
+And he was, by the way, this is the fastest growing tech career in the entire list of
+
+37
+00:02:31,740 --> 00:02:32,100
+careers.
+
+38
+00:02:32,100 --> 00:02:36,220
+So it is the closest thing to his job.
+
+39
+00:02:36,220 --> 00:02:41,040
+But I think it's important that I remind you that Elliot didn't like his job.
+
+40
+00:02:41,040 --> 00:02:42,940
+Right?
+
+41
+00:02:42,940 --> 00:02:45,180
+I don't want to give too much away, but he didn't.
+
+42
+00:02:45,180 --> 00:02:48,600
+Elliot did not like his job at Allsafe.
+
+43
+00:02:50,040 --> 00:02:54,120
+And that's all I really can't say more.
+
+44
+00:02:54,120 --> 00:02:56,180
+Otherwise, we're going to don't nobody spoil it.
+
+45
+00:02:56,180 --> 00:03:00,000
+Elliot was not a JavaScript developer.
+
+46
+00:03:00,000 --> 00:03:03,700
+He does talk about developing in JavaScript and HTML at one point, but that was not it.
+
+47
+00:03:03,700 --> 00:03:07,140
+So but there is it's important that you talk.
+
+48
+00:03:07,140 --> 00:03:11,500
+There's another there's another career path that Elliot was following on the side.
+
+49
+00:03:11,500 --> 00:03:19,460
+And that job is called a pen tester or a red team security person.
+
+50
+00:03:20,040 --> 00:03:25,220
+Um, if you search for hacker jobs, um, you won't find them, but if you were going to search for
+
+51
+00:03:25,220 --> 00:03:30,580
+jobs, if you need to search terms to find jobs that are like Elliot is Elliot, he actually
+
+52
+00:03:30,580 --> 00:03:39,500
+probably would have been. Um, so if you look for jobs that match what Elliot did, at least at either
+
+53
+00:03:39,500 --> 00:03:45,540
+on this side as a hacker or while he worked for F society, which technically he worked for them,
+
+54
+00:03:45,540 --> 00:03:53,100
+right? And where you're looking for his all safe, you know, happy job, then you're looking for
+
+55
+00:03:53,100 --> 00:03:58,400
+security analysts. You're looking for pen tester. You're looking for red team. You're looking for
+
+56
+00:03:58,400 --> 00:04:03,820
+blue team. You're looking for a computer security forensics. Um, if you're looking for computer
+
+57
+00:04:03,820 --> 00:04:10,100
+engineer, uh, it just depends on the thing about Elliot is he's fictional, right? But he was good
+
+58
+00:04:10,100 --> 00:04:14,840
+at everything. So, I mean, you know, he hacked that one system with a raspberry pie, which we
+
+59
+00:04:14,840 --> 00:04:20,240
+won't talk about, right? He took a Raspberry Pi and he hacked a physical system using the Raspberry
+
+60
+00:04:20,240 --> 00:04:26,820
+Pi. Um, he was also, you know, a network analyst. In fact, uh, Elliot thwarts one of the attacks
+
+61
+00:04:26,820 --> 00:04:35,520
+from a hacker, um, that is, you know, using the network congestion and stuff like that to do sort
+
+62
+00:04:35,520 --> 00:04:41,260
+of denial of service. So network engineer, uh, and you know, this gets into another thing that
+
+63
+00:04:41,260 --> 00:04:47,160
+of kind of concluded in another video related to the beginner boost you know it's not always
+
+64
+00:04:47,160 --> 00:04:53,600
+about security is kind of everywhere right so if you want to do the kind of things that elliot does
+
+65
+00:04:53,600 --> 00:04:59,260
+when the music gets really intense and he the he gets zoned in and and there's like this is what i
+
+66
+00:04:59,260 --> 00:05:04,440
+live for to directly quote elliot sorry for this word i live for this shit you know and he's like
+
+67
+00:05:04,440 --> 00:05:10,440
+tapping away at his keyboard fast as he can he's actually not he's like finger typing and nano
+
+68
+00:05:10,440 --> 00:05:19,440
+sometimes there is a million there are a million little tiny nods in mr robot to the actual
+
+69
+00:05:19,440 --> 00:05:26,940
+programmers out there including uh one very glaring one which i may have posted to a reddit about this
+
+70
+00:05:26,940 --> 00:05:34,180
+one where he's coding in python and he deliberately codes in by something that's only in python 2
+
+71
+00:05:34,180 --> 00:05:39,820
+and something that's only in python 3 and the lines are one right after the other one and the
+
+72
+00:05:39,820 --> 00:05:46,520
+only people who would notice that are people who freeze framed on the code and who actually know
+
+73
+00:05:46,520 --> 00:05:51,900
+how to code in Python. And they would look at that and they would go, oh, okay. So the writers who
+
+74
+00:05:51,900 --> 00:05:57,180
+actually know what they're doing most of the time, they actually put that in there as kind of a wink
+
+75
+00:05:57,180 --> 00:06:04,660
+wink to the other coders out there like yourself. So yeah. And Elliot codes in Perl. He codes in
+
+76
+00:06:04,660 --> 00:06:10,200
+python he tends to prefer ruby for his code which is fine metasploit and stuff most of that's ruby
+
+77
+00:06:10,200 --> 00:06:16,940
+he codes he codes in c obviously um you do see assembly on occasion on the screen but
+
+78
+00:06:16,940 --> 00:06:21,560
+uh if we were gonna what i really wanted to see is i wanted to see what darlene coded in
+
+79
+00:06:21,560 --> 00:06:26,740
+darlene is the malware chick and she would have been really fun to to see what she coded
+
+80
+00:06:26,740 --> 00:06:33,180
+uh almost all of the code though is either python or ruby um and so if you want to learn a language
+
+81
+00:06:33,180 --> 00:06:37,780
+If you want to be like Elliot, those would be the things to go there.
+
+82
+00:06:37,780 --> 00:06:41,260
+What are the differences between red and blue team?
+
+83
+00:06:41,260 --> 00:06:43,400
+Red or defense.
+
+84
+00:06:43,400 --> 00:06:44,420
+I'm sorry.
+
+85
+00:06:44,420 --> 00:06:45,240
+Blue is defense.
+
+86
+00:06:45,240 --> 00:06:46,080
+Red is attack.
+
+87
+00:06:46,080 --> 00:06:49,480
+And knowing how to defend your system and how to attack a system.
+
+88
+00:06:49,480 --> 00:06:52,460
+You have to stay tuned for other videos.
+
+89
+00:06:52,460 --> 00:06:55,380
+I have defended myself against hackers.
+
+90
+00:06:55,380 --> 00:06:56,300
+I have been hacked.
+
+91
+00:06:56,300 --> 00:06:59,260
+I have caught hackers and submitted them to the authorities before.
+
+92
+00:06:59,560 --> 00:07:04,220
+I have hacked multiple systems, which I can't talk about most of the time.
+
+93
+00:07:04,220 --> 00:07:09,420
+By the way, if you want to hack systems and get paid for it, that's pen testing.
+
+94
+00:07:09,420 --> 00:07:14,460
+You either work for the government or you work for an organization that finds bugs in bug bounty.
+
+95
+00:07:14,460 --> 00:07:17,880
+There's another keyword, bug bounties, and then you submit that in.
+
+96
+00:07:17,880 --> 00:07:28,960
+In fact, bug bounty, searching for bugs in a bug bounty kind of way is the closest thing to the official professional term for that would be red teaming.
+
+97
+00:07:29,140 --> 00:07:34,460
+that, you know, pen testing, penetration testing. Um, and sometimes it's physical security. It's
+
+98
+00:07:34,460 --> 00:07:38,960
+not just, it's not just software, but if you wanted to do something like Elliot, when he was
+
+99
+00:07:38,960 --> 00:07:45,020
+attacking people, the closest thing to that is probably bug bounty and probably zero day discovery,
+
+100
+00:07:45,020 --> 00:07:50,200
+which is, you know, forensics and things like that. A zero day is a vulnerability in a piece
+
+101
+00:07:50,200 --> 00:07:56,960
+of software or anything really that has not yet been detected by anybody else. And there's actually
+
+102
+00:07:56,960 --> 00:08:02,080
+really great videos on that you can watch the vice cyber war documentary which is absolutely
+
+103
+00:08:02,080 --> 00:08:06,500
+outstanding and it goes into this kind of thing there's actually one team that talks about what
+
+104
+00:08:06,500 --> 00:08:10,700
+they do with their zero days there's another guy who lives in a gated community in las vegas
+
+105
+00:08:10,700 --> 00:08:19,100
+who talks about his zero days he's discovered if you find a zero day i mean if i were to do to go
+
+106
+00:08:19,100 --> 00:08:23,800
+into computer security that's what i would do if i would i would work on zero day discovery
+
+107
+00:08:23,800 --> 00:08:30,440
+and i would work on um which is basically quality assurance you know the kind of thing that you would
+
+108
+00:08:30,440 --> 00:08:34,760
+have to do on your software to make sure it was safe right well if you're doing that level and
+
+109
+00:08:34,760 --> 00:08:39,940
+you're trying to find holes in existing software if you actually manage to find a really significant
+
+110
+00:08:39,940 --> 00:08:45,000
+hole you can be paid multiple millions of dollars depending on how bad the zero day is
+
+111
+00:08:45,000 --> 00:08:51,860
+so stuxnet one of the most famous uh piece uh hacks of all time which the israeli government
+
+112
+00:08:51,860 --> 00:08:57,180
+and the americans finally came out and said they made they created it um and it's documented out
+
+113
+00:08:57,180 --> 00:09:00,660
+there you can go watch it they denied it for years for years and years and years they denied it and
+
+114
+00:09:00,660 --> 00:09:07,300
+now the people who made it openly say yeah we made that back and when and uh it actually contained
+
+115
+00:09:07,300 --> 00:09:14,960
+like three or four zero days um just to get it to work so a zero day is a vulnerability that that
+
+116
+00:09:14,960 --> 00:09:19,160
+nobody knows about and if you're the only one who knows about it obviously you have an immense amount
+
+117
+00:09:19,160 --> 00:09:25,640
+of power and pen testing is not finding zero days you might find a zero day but more likely you're
+
+118
+00:09:25,640 --> 00:09:30,200
+going to find that somebody hasn't updated their software and you need to tell them about it and
+
+119
+00:09:30,200 --> 00:09:36,160
+shame them into doing it by making them give you money not through extortion but that guy got hot
+
+120
+00:09:36,160 --> 00:09:42,820
+got caught by the way did you go see the news on that yeah uh it said he was hired as a pen tester
+
+121
+00:09:42,820 --> 00:09:51,380
+a nuclear power plant nice yeah it's actually not hard to be hired as a pen tester pen testing is
+
+122
+00:09:51,380 --> 00:09:56,840
+ridiculously easy most pen testing is like run all of these scripts against this system and write a
+
+123
+00:09:56,840 --> 00:10:03,980
+report it's very boring and it's not the kind of that's pen testing like that is kind of elliot's
+
+124
+00:10:03,980 --> 00:10:09,980
+all safe day job that he hated he ate it because all he's doing is just you know running scripts
+
+125
+00:10:09,980 --> 00:10:15,040
+against things all the time and they're checking for vulnerabilities and I mean I can almost quote
+
+126
+00:10:15,040 --> 00:10:19,840
+the the boss what he tells him when he's I thought we had scripts to prevent these things from
+
+127
+00:10:19,840 --> 00:10:24,420
+happening you know because because it's such a boring job you're all you're doing is you're just
+
+128
+00:10:24,420 --> 00:10:30,160
+tracking the known vulnerabilities database and and checking out all of your clients to make sure
+
+129
+00:10:30,160 --> 00:10:34,180
+that they're not susceptible to it the only difference between that and bug bounty is that
+
+130
+00:10:34,180 --> 00:10:37,740
+when you're doing bug bounty you're doing that against companies that have agreed to pay money
+
+131
+00:10:37,740 --> 00:10:42,820
+if you actually find something versus working for a company like Allsafe that has clients
+
+132
+00:10:42,820 --> 00:10:48,120
+that they are protecting and they're pretty much just dedicated to pen testing their systems for
+
+133
+00:10:48,120 --> 00:10:53,580
+them and keeping them safe. So that, and that's, and that's where red and blue and all that come
+
+134
+00:10:53,580 --> 00:11:01,860
+in. Um, so, uh, they're called script kitties. Yeah. Script kitties, pen test, most, this is
+
+135
+00:11:01,860 --> 00:11:07,380
+kind of where I was going with this most pen testing is just script kitty work seriously
+
+136
+00:11:07,380 --> 00:11:13,600
+there's already a rootkit that's going to do everything you want to do um you know these
+
+137
+00:11:13,600 --> 00:11:17,780
+people call themselves hackers who are launching denial of service attacks which just flood systems
+
+138
+00:11:17,780 --> 00:11:24,040
+with tons of traffic that takes no brain cells whatsoever it's like it's not it's they then they
+
+139
+00:11:24,040 --> 00:11:29,140
+get all tattooed and you know listen to like skrillex or some shit and and they think they're
+
+140
+00:11:29,140 --> 00:11:35,820
+this big time hacker the big time hackers if you want to be an actual big time hacker find a zero
+
+141
+00:11:35,820 --> 00:11:41,580
+day find a zero day learn how to find a zero day learn how to analyze software for vulnerabilities
+
+142
+00:11:41,580 --> 00:11:48,720
+and find those zero days the real kick-ass hackers the ones who are over 9000 are the ones
+
+143
+00:11:48,720 --> 00:11:54,960
+who actually find the zero days and prevent others from finding zero days um and those are the people
+
+144
+00:11:54,960 --> 00:12:01,580
+who are going to do that kind of thing um we don't know whether whether elliot actually elliot
+
+145
+00:12:01,580 --> 00:12:06,040
+does find several zero days because he has to find vulnerabilities in the organizations that
+
+146
+00:12:06,040 --> 00:12:11,520
+he's attacking and he has to work around stuff so in a sense he's kind of a zero day you know
+
+147
+00:12:11,520 --> 00:12:19,860
+badass if you will um but but you know most of this in fact he he yells at darlene for making
+
+148
+00:12:19,860 --> 00:12:25,960
+software that almost gets him detected because malware, because, because she, um, just grabs it
+
+149
+00:12:25,960 --> 00:12:31,020
+from, from, uh, built Bolton board and puts it in because it's just, you know, something she's
+
+150
+00:12:31,020 --> 00:12:36,280
+what we script kitty in the, that's where the term script kitty comes from. Um, so yeah, if you want
+
+151
+00:12:36,280 --> 00:12:41,520
+that job, if you want, if you want Elliot's job, uh, you got to learn Linux, you got to learn how
+
+152
+00:12:41,520 --> 00:12:46,420
+to code. You got to learn a lot of this stuff that I go over in the beginner boost, but, but more
+
+153
+00:12:46,420 --> 00:12:49,840
+importantly, you need to learn to think outside the box. You need to learn to think like a hacker
+
+154
+00:12:49,840 --> 00:12:55,380
+and that's where this video is it's under the learn to think like a hacker section that's all
+

@@ -1,0 +1,1040 @@
+1
+00:00:00,000 --> 00:00:07,880
+what mail client am i using uh proton mail all right so making a new video about shells the shell
+
+2
+00:00:07,880 --> 00:00:12,740
+game and god knows we talk about this all the time there's there's there's like four topics that
+
+3
+00:00:12,740 --> 00:00:20,480
+keep rolling around every time uh what is your editor what's your linux distro uh what's your
+
+4
+00:00:20,480 --> 00:00:26,400
+window manager what's your shell and so we're going to talk about the shell game right now and
+
+5
+00:00:26,400 --> 00:00:32,260
+how the shells literally have been swapped out from under you over time over a little bit about
+
+6
+00:00:32,260 --> 00:00:38,160
+the history of shells and what they are what is the shell i put the fish on because shells by the
+
+7
+00:00:38,160 --> 00:00:43,880
+way there is a shell called fish this always freaks people out because when they i i've this
+
+8
+00:00:43,880 --> 00:00:48,960
+is actually ascii aquarium you give all the credit due but fish which is also a shell very popular
+
+9
+00:00:48,960 --> 00:00:58,640
+shell uh in my system doesn't doesn't make a fish shell at all it makes this so um let's talk about
+
+10
+00:00:58,640 --> 00:01:03,300
+what that means and why and uh if you can focus while the fishies are on i'll go ahead and just
+
+11
+00:01:03,300 --> 00:01:07,260
+talk about okay so first of all a little bit of history and we have 23 minutes here i'm not going
+
+12
+00:01:07,260 --> 00:01:12,260
+to use all that i hope but to to tell you about this and why i think you should change to what
+
+13
+00:01:12,260 --> 00:01:17,000
+whatever whatever you want uh at this point and that is something of a change from my position
+
+14
+00:01:17,000 --> 00:01:20,660
+in the past. If you pull this video up, you search for shells in my video history. I have lots of
+
+15
+00:01:20,660 --> 00:01:26,760
+videos about different shells. This is the most recent position I have on it. So it doesn't
+
+16
+00:01:26,760 --> 00:01:34,660
+matter. Your interactive shell doesn't matter. Okay. That's whatever makes you happy. Those that
+
+17
+00:01:34,660 --> 00:01:40,520
+know me will like fall over or draw drop because I used to say thou shall use bash or not, you know,
+
+18
+00:01:40,520 --> 00:01:45,020
+it doesn't matter. And this is the reason it doesn't matter. The interactive shell is for your
+
+19
+00:01:45,020 --> 00:01:53,740
+happiness. It's to help you be productive. That's the main purpose of it. To some degree,
+
+20
+00:01:53,740 --> 00:01:59,960
+it is a thing that you want to pick a shell that you're going to be able to use reliably on any
+
+21
+00:01:59,960 --> 00:02:03,700
+system that you're on. But if you're only on one or two systems, it doesn't really matter even
+
+22
+00:02:03,700 --> 00:02:07,440
+less. But if you're doing containers and you're doing stuff like that, then you need to get used
+
+23
+00:02:07,440 --> 00:02:11,400
+to whatever the basic regular shells are on the operating system. So let's talk about that.
+
+24
+00:02:12,100 --> 00:02:15,960
+The default shell I'm going to show you using containers.
+
+25
+00:02:15,960 --> 00:02:17,880
+There is default shell on Alpine, which
+
+26
+00:02:17,880 --> 00:02:23,500
+is the smallest Linux distro, is here.
+
+27
+00:02:23,500 --> 00:02:25,660
+And we get a shell dash--
+
+28
+00:02:25,660 --> 00:02:27,540
+was it dash B, I think?
+
+29
+00:02:27,540 --> 00:02:28,240
+I don't remember.
+
+30
+00:02:28,240 --> 00:02:31,280
+Anybody remember?
+
+31
+00:02:31,280 --> 00:02:33,160
+I don't remember.
+
+32
+00:02:33,160 --> 00:02:37,860
+Well, let me just show you which one it is first.
+
+33
+00:02:37,860 --> 00:02:39,560
+This is BusyBox.
+
+34
+00:02:39,560 --> 00:02:47,160
+So this is the shell that's built into BusyBox, which is the Debian Almquist shell, which is a
+
+35
+00:02:47,160 --> 00:02:52,160
+POSIX-compliant shell, very strictly compliant POSIX-compliant shell. I don't think it is.
+
+36
+00:02:52,160 --> 00:02:57,460
+Is it? Watch it be the... I mean, who knows? Oh, no, no. It's because it's BusyBox.
+
+37
+00:02:57,460 --> 00:03:06,120
+So I don't know which version it is, but it's definitely not Bash. That's for damn sure.
+
+38
+00:03:06,540 --> 00:03:07,460
+It's not bash.
+
+39
+00:03:07,460 --> 00:03:09,020
+And so that's Alpine.
+
+40
+00:03:09,020 --> 00:03:09,820
+That's the smallest thing.
+
+41
+00:03:09,820 --> 00:03:12,720
+If you want to actually just use, this is kind of interesting, watch this.
+
+42
+00:03:12,720 --> 00:03:18,840
+If you want to run BusyBox itself, so this is BusyBox.
+
+43
+00:03:18,840 --> 00:03:25,660
+BusyBox is the smallest distribution container on the planet, the smallest container image possible, short of doing your own command.
+
+44
+00:03:25,660 --> 00:03:27,320
+The smallest one with a shell, let's say.
+
+45
+00:03:27,320 --> 00:03:31,720
+And over here, you can see it's the same thing.
+
+46
+00:03:31,720 --> 00:03:34,060
+Ben is sage.
+
+47
+00:03:34,140 --> 00:03:37,780
+this time it's a hard link instead of a soft link instead of a sim link but it's a cool thing about
+
+48
+00:03:37,780 --> 00:03:43,160
+busybox we can talk about another day but uh so this is this is a shell it's one of 399 other
+
+49
+00:03:43,160 --> 00:03:50,760
+commands and i don't believe this one has it either uh there's certainly no man pages over
+
+50
+00:03:50,760 --> 00:03:58,640
+here because these are tiny little containers uh dash l every time i do that it opens up a new
+
+51
+00:03:58,640 --> 00:04:05,080
+shell i don't even know what version it is i know that it's debium aqua shell and so we can
+
+52
+00:04:05,080 --> 00:04:09,960
+actually go do some research there busy box shell and it'll i'm pretty sure it's gonna say ash
+
+53
+00:04:09,960 --> 00:04:21,420
+uh busy box and let's go see here uh uh shell let's go see if i can find it uh shell fix so
+
+54
+00:04:21,420 --> 00:04:28,560
+this is all this is a bunch of stuff ash there you go so it is ash so the shell is ash what what
+
+55
+00:04:28,560 --> 00:04:36,240
+is ASH? What is ASH shell? So it stands for the Almquist shell, I think. Almquist shell is a
+
+56
+00:04:36,240 --> 00:04:41,240
+lightweight Unix shell originally written by Kenneth Almquist in the late 1980s, initially a clone of
+
+57
+00:04:41,240 --> 00:04:46,580
+System V4 variant of Born shell. So Born shell, people often think is the original shell. The
+
+58
+00:04:46,580 --> 00:04:55,300
+original shell on any system was a Born shell, I believe, and then that became that, plus the
+
+59
+00:04:55,300 --> 00:04:57,920
+original BornShell and BSC versions of Unix.
+
+60
+00:04:57,920 --> 00:05:04,280
+So that's commonly thought to be the common ancestor for everything.
+
+61
+00:05:04,280 --> 00:05:06,780
+Anyway, and then you have Debian Onc with Shell.
+
+62
+00:05:06,780 --> 00:05:08,500
+So that's kind of a redoing of that.
+
+63
+00:05:08,500 --> 00:05:10,640
+And then you have another one called Dash.
+
+64
+00:05:10,640 --> 00:05:15,200
+And actually, if you look hard at your Debian, any Debian system,
+
+65
+00:05:15,200 --> 00:05:17,960
+bin dash, and you'll see-- there it is.
+
+66
+00:05:17,960 --> 00:05:22,000
+So this is Dash.
+
+67
+00:05:22,000 --> 00:05:31,740
+And if you look at bin sh, you'll see that sh is linked to dash and ash.
+
+68
+00:05:31,740 --> 00:05:33,540
+OK, so let's talk about that for a bit.
+
+69
+00:05:33,540 --> 00:05:38,820
+So we have at the oldest history, so I guess on the top here you have born.
+
+70
+00:05:38,820 --> 00:05:41,780
+And then ash was made to be compatible with that.
+
+71
+00:05:41,780 --> 00:05:45,340
+And then there was a bunch of other stuff that fractured off of that.
+
+72
+00:05:45,340 --> 00:05:51,360
+There was born, there was also k-shell, and a lot of these other shells have adopted things
+
+73
+00:05:51,360 --> 00:05:58,060
+from k-shell, including bash, and z-shell, and all of that.
+
+74
+00:05:58,060 --> 00:06:03,820
+But in terms of minimal shells, it then became dash, and ash, and then dash, and what's up?
+
+75
+00:06:03,820 --> 00:06:12,240
+So Debian Omquist shell was created because bash, born-again-shell, which is a user-interactive
+
+76
+00:06:12,240 --> 00:06:15,300
+shell that got really bloated with lots of stuff, and shell shock happened, and lots of
+
+77
+00:06:15,300 --> 00:06:20,880
+real bad security bugs on the Linux front, the biggest in history, some of them, happened
+
+78
+00:06:20,880 --> 00:06:27,400
+because of bash and so there were two reasons i think that they that bash got dropped by debian
+
+79
+00:06:27,400 --> 00:06:31,000
+they'll probably give you other reasons but i think there's two main reasons the first one was
+
+80
+00:06:31,000 --> 00:06:38,060
+it was and they said this it was just too damn slow debian was taking way too long to boot because
+
+81
+00:06:38,060 --> 00:06:42,700
+every one of those you got to talk we're talking about pre-system d time we're talking about when
+
+82
+00:06:42,700 --> 00:06:46,940
+everything was in init script and they were all running bash every single script that had to run
+
+83
+00:06:46,940 --> 00:06:50,740
+and all of its sub-shells and pipelines and everything was all Bash.
+
+84
+00:06:50,740 --> 00:06:53,760
+Every single one of them had to instantiate a brand-new Bash interpreter,
+
+85
+00:06:53,760 --> 00:06:56,100
+which took a long time.
+
+86
+00:06:56,100 --> 00:06:58,720
+It really, really seriously impacted startup for Debian.
+
+87
+00:06:58,720 --> 00:07:01,540
+And so they said, we can't have this anymore.
+
+88
+00:07:01,540 --> 00:07:05,220
+So they very dramatically got rid of it,
+
+89
+00:07:05,220 --> 00:07:08,400
+and they said, only Dash from now on for startup scripts,
+
+90
+00:07:08,400 --> 00:07:11,580
+which is wicked fast and small and tiny and blah, blah, blah.
+
+91
+00:07:12,000 --> 00:07:19,600
+And so for that reason, for Dash for System Scripts, System Startup Scripts, Debian is
+
+92
+00:07:19,600 --> 00:07:20,600
+Shell.
+
+93
+00:07:20,600 --> 00:07:25,600
+And frankly, so is Busybox, so is Alpine, so is anything significant that has to be fast
+
+94
+00:07:25,600 --> 00:07:29,420
+at startup and tiny in distribution.
+
+95
+00:07:29,420 --> 00:07:34,380
+The systems that have-- so let's separate these two shells into two camps.
+
+96
+00:07:34,380 --> 00:07:40,980
+So we have the shells that are designed to be efficient, compatible, and ubiquitous for
+
+97
+00:07:40,980 --> 00:07:41,980
+writing shell scripts.
+
+98
+00:07:41,980 --> 00:07:49,180
+you have the interactive shells which are designed to be powerful useful interpreters primarily
+
+99
+00:07:49,180 --> 00:07:55,420
+designed for interactivity and being able to do lots of amazing one-line magic uh and and those
+
+100
+00:07:55,420 --> 00:08:01,500
+shells are a different class of shell so on the lightweight side you know you and by the way one
+
+101
+00:08:01,500 --> 00:08:05,820
+distinguishing factor between these two uh the interactive shells have tab completion the other
+
+102
+00:08:05,820 --> 00:08:12,140
+other ones do not. That's the one. I actually tried it for a while. I was like, can I dash my
+
+103
+00:08:12,140 --> 00:08:17,900
+login shell? And I was like, oh, hell no, because I had no tab completion. I had nothing. And I was
+
+104
+00:08:17,900 --> 00:08:23,800
+like, no. For an interactive session, I want and need and love tab completion. And God knows people
+
+105
+00:08:23,800 --> 00:08:28,180
+love that in the efficiency shell world. I didn't even have it in Bash. So it's important that you
+
+106
+00:08:28,180 --> 00:08:32,200
+distinguish those two shells when you're making a distinction. And it's also really important,
+
+107
+00:08:32,200 --> 00:08:37,880
+by the way, that you don't do something tricky like change the symlink to point to Bash because
+
+108
+00:08:37,880 --> 00:08:41,560
+that would be going against the intent of the Debian authors. And we can't even be sure it
+
+109
+00:08:41,560 --> 00:08:46,760
+would actually work. You got to remember that everything that uses BINSH on this system uses
+
+110
+00:08:46,760 --> 00:08:51,000
+this. That means including all the system startup scripts. If you start messing around with those
+
+111
+00:08:51,000 --> 00:08:56,040
+symlinks, you might break your system because your system will boot up with a shell that maybe
+
+112
+00:08:56,040 --> 00:09:00,760
+or may or may not be compatible, but it definitely will slow your whole system down at boot up
+
+113
+00:09:00,760 --> 00:09:05,320
+because it's going to be using an interactive shell. If somebody tries it with Zshell or God
+
+114
+00:09:05,320 --> 00:09:08,600
+help you, if you tried it with fish, you'd probably totally destroy your system. You're
+
+115
+00:09:08,600 --> 00:09:15,160
+completely depending on. So don't mess with what the distro authors have decided in this particular
+
+116
+00:09:15,160 --> 00:09:20,200
+case, unless you're messing with the distro on purpose. Use one of the interactive shells and
+
+117
+00:09:20,200 --> 00:09:25,400
+change it in Etsy password as everybody should. So if you grab my art of X name,
+
+118
+00:09:28,120 --> 00:09:31,160
+we're not going to go into how to set your shell up or anything like that. I just want to show you.
+
+119
+00:09:31,160 --> 00:09:38,600
+So here we have, here's my user account. It's always 1000, the first user ID on the system.
+
+120
+00:09:38,600 --> 00:09:42,040
+And it has your shell. It's your login shell. You can change an Etsy password. You can change it with
+
+121
+00:09:42,040 --> 00:09:48,280
+a user mod, whatever you want. Just look it up. It's not that hard. But that is your interactive
+
+122
+00:09:48,280 --> 00:09:54,680
+shell. And that's this category, right? The heavy, useful category. But I wanted to describe
+
+123
+00:09:54,680 --> 00:09:59,300
+the difference between the two camps of shells, because that's why it doesn't matter what your
+
+124
+00:09:59,300 --> 00:10:03,840
+interactive shell is, because it's just about your interactivity. And if you get on a system
+
+125
+00:10:03,840 --> 00:10:07,320
+that doesn't have tab completion, you know you're not going to have tab completion, and so you're
+
+126
+00:10:07,320 --> 00:10:12,480
+going to have to be useful there, which is why the scripting language I believe everybody should
+
+127
+00:10:12,480 --> 00:10:21,580
+learn first is shell, plain old shell. Does it work with Dash? Does it work with Ash? Is it
+
+128
+00:10:21,580 --> 00:10:26,860
+posix compliant that's the name for that kind of stuff it's it's it's roughly a synonym for
+
+129
+00:10:26,860 --> 00:10:31,880
+works with dash or ash or born but there are some caveats there where that's not completely true but
+
+130
+00:10:31,880 --> 00:10:38,860
+you be careful when you do that but bottom line is make your scripts have been sh at the top
+
+131
+00:10:38,860 --> 00:10:44,780
+by default by default make all of your shell scripts have been sh at the top and make sure
+
+132
+00:10:44,780 --> 00:10:47,920
+they work that way there's lots of ways to check your shell scripts and everything else and we'll
+
+133
+00:10:47,920 --> 00:10:54,540
+talk about shell scripts another day. But that is the primary way to be sure that you're picking up
+
+134
+00:10:54,540 --> 00:11:01,120
+good habits. Unfortunately, old school POSIX shell has many, many, many gotchas that you'll
+
+135
+00:11:01,120 --> 00:11:05,940
+need to learn about in order to do them right. For example, you need to quote every single variable
+
+136
+00:11:05,940 --> 00:11:14,260
+in order to avoid globstar expansions like that. The reason that you want to learn the old school
+
+137
+00:11:14,260 --> 00:11:18,660
+shell that's on everything by default is because you want to be aware of all those gotchas from
+
+138
+00:11:18,660 --> 00:11:23,040
+the beginning and you want to be able to write docker files and other containerization things
+
+139
+00:11:23,040 --> 00:11:29,520
+and shell scripts everything that will work anywhere at ibm i was i was forbidden to write
+
+140
+00:11:29,520 --> 00:11:36,080
+anything that was not politics compliant so learn to script that way first and that way you'll learn
+
+141
+00:11:36,080 --> 00:11:42,260
+all of the caveats and and problems and everything you learn to do it right then when you come to a
+
+142
+00:11:42,260 --> 00:11:47,060
+bash or a fish or a z shell or a tc shell or a k shell or something like that you'll be able to
+
+143
+00:11:47,060 --> 00:11:53,460
+keep the comparison in mind between the two and say okay this is a not a posix thing and you need
+
+144
+00:11:53,460 --> 00:11:57,140
+to be able to distinguish that and i actually did bash for a full year i allowed myself to do it
+
+145
+00:11:57,140 --> 00:12:02,260
+and i'm still recovering from that because i still am writing uh shell scripts right now that have
+
+146
+00:12:02,260 --> 00:12:06,900
+bash isms in them particularly with a parameter expansion that i didn't know about that i didn't
+
+147
+00:12:06,900 --> 00:12:13,220
+didn't know about it. They snuck up on me and got me. So learn the minimum common denominator first,
+
+148
+00:12:13,220 --> 00:12:22,400
+in this case is shell for scripting. And then the next thing you should learn should be
+
+149
+00:12:22,400 --> 00:12:29,520
+some other more advanced kind of scripting, but we won't talk about that. So learn to script in
+
+150
+00:12:29,520 --> 00:12:36,340
+dash, dash, ash, bin bash, busybox, sh, whatever you want, positive shill. Learn to code and shill.
+
+151
+00:12:36,340 --> 00:12:41,540
+Right? And then anything you learn by that way, that can happen on the command line. All of the
+
+152
+00:12:41,540 --> 00:12:46,160
+command, the interactive command lines support those methods from the command line. So if you're
+
+153
+00:12:46,160 --> 00:12:49,580
+on busybox or something and you're trying to make a container, you know, your little for loop or
+
+154
+00:12:49,580 --> 00:12:51,160
+something, will work.
+
+155
+00:12:51,160 --> 00:12:59,860
+If you do a for loop like this, for i in 0, 1, dot, dot, 0, 20.
+
+156
+00:12:59,860 --> 00:13:01,920
+I'll just do 10 of that.
+
+157
+00:13:01,920 --> 00:13:05,620
+Let's do that, 10, echo, dollar, i, done.
+
+158
+00:13:05,620 --> 00:13:10,700
+Oops, I forgot my for do done.
+
+159
+00:13:10,700 --> 00:13:13,960
+All right, so that's a cool little script, right?
+
+160
+00:13:13,960 --> 00:13:15,920
+Now, watch what happens when I do this on BusyBox.
+
+161
+00:13:19,580 --> 00:13:30,940
+Let's try it. Not the same thing. Also not an error. Pretty damn scary. This is why you need
+
+162
+00:13:30,940 --> 00:13:36,700
+to learn the minimum common denominator positive shell first. You see how that's a problem? It
+
+163
+00:13:36,700 --> 00:13:43,180
+didn't produce any error, but it also didn't do what you wanted it to do. And that can be dangerous.
+
+164
+00:13:43,180 --> 00:13:48,800
+So don't learn any of the extras from Bash or ZShell or Fish
+
+165
+00:13:48,800 --> 00:13:50,780
+until after you've learned a script.
+
+166
+00:13:50,780 --> 00:13:52,680
+I'm going to harp on that point one more time.
+
+167
+00:13:52,680 --> 00:13:55,760
+Learn to script in POSIX shell.
+
+168
+00:13:55,760 --> 00:13:57,620
+So we're going to be learning in the beginner boost.
+
+169
+00:13:57,620 --> 00:13:59,680
+And you'll be good to go no matter where you go.
+
+170
+00:13:59,680 --> 00:14:01,840
+There is another way to do that, by the way, that's compatible.
+
+171
+00:14:01,840 --> 00:14:03,640
+It's kind of lame.
+
+172
+00:14:03,640 --> 00:14:05,300
+I don't particularly like this way.
+
+173
+00:14:05,300 --> 00:14:07,780
+I'm really curious to see if this is going to work on BusyBox.
+
+174
+00:14:07,780 --> 00:14:10,420
+This uses something called a sequence.
+
+175
+00:14:10,420 --> 00:14:12,060
+And you could do a sequence.
+
+176
+00:14:12,060 --> 00:14:14,340
+If you don't want to put those things, you can actually use backticks.
+
+177
+00:14:14,340 --> 00:14:15,460
+They're really old school.
+
+178
+00:14:15,460 --> 00:14:17,400
+But you could do sequence.
+
+179
+00:14:17,400 --> 00:14:20,300
+It's not the same, of course.
+
+180
+00:14:20,300 --> 00:14:24,480
+But 1 to 10, it's going to be roughly the same.
+
+181
+00:14:24,480 --> 00:14:27,040
+And that'll give you something similar.
+
+182
+00:14:27,040 --> 00:14:31,700
+I mean, you'd have to print out that with a, I mean, I don't want to take a lot of time
+
+183
+00:14:31,700 --> 00:14:31,980
+doing this.
+
+184
+00:14:31,980 --> 00:14:34,220
+But let's see if this one works on BusyBox.
+
+185
+00:14:34,220 --> 00:14:37,340
+Run BusyBox.
+
+186
+00:14:37,340 --> 00:14:40,400
+Let's see what it does.
+
+187
+00:14:40,400 --> 00:14:41,320
+So it does it fine.
+
+188
+00:14:41,400 --> 00:14:45,640
+you get the same thing. Now, if I print it, I can make that work. So the point is it's consistent,
+
+189
+00:14:45,640 --> 00:14:49,960
+even if it's an extra sub-shell and it's kind of annoying, but that's fine. That's the original.
+
+190
+00:14:49,960 --> 00:14:54,760
+That's the original idea. All right. So let's talk about interactive shells for the remaining
+
+191
+00:14:54,760 --> 00:14:59,560
+nine minutes or so. So when it comes to an interactive shell, it doesn't matter.
+
+192
+00:14:59,560 --> 00:15:05,720
+It just doesn't matter. You can make it as fancy as you want. We talked about
+
+193
+00:15:05,720 --> 00:15:10,440
+prompts in another video that I did tonight, the difference between a long prompt and
+
+194
+00:15:10,440 --> 00:15:21,580
+a non-long prompt. And again, the reason we're bringing this up is because your prompts are
+
+195
+00:15:21,580 --> 00:15:33,840
+going to be where you're going to find the most happiness. Because it's going to tell you what
+
+196
+00:15:33,840 --> 00:15:38,480
+you're doing, where you're, you know, make you happy. So you see how this becomes a double prompt
+
+197
+00:15:38,480 --> 00:15:48,420
+now, particularly if I go into this big old long monster. So this kind of amazing coolness and
+
+198
+00:15:48,420 --> 00:15:59,580
+stuff, I call that an adaptive prompt, that kind of stuff is only available to the interactive
+
+199
+00:15:59,580 --> 00:16:06,360
+shells, to the fish and z-shell and to Bash. Now, personally, I prefer Bash because Bash is the
+
+200
+00:16:06,360 --> 00:16:11,280
+default on all Linux systems from the dawn of time, and has been for a very, very long time.
+
+201
+00:16:11,280 --> 00:16:16,420
+So it's most likely you're going to find Bash on a system. ZShell is now the default on Mac,
+
+202
+00:16:16,420 --> 00:16:20,300
+even though it was up until last year, Bash was the default. Very old version of Bash,
+
+203
+00:16:20,300 --> 00:16:27,160
+but it still was. And then there's Phish, which is a really, really cushy, interactive shell,
+
+204
+00:16:27,160 --> 00:16:32,800
+if you want to do that. So that shell doesn't matter so much, right? And I think now you know
+
+205
+00:16:32,800 --> 00:16:38,220
+why that's matter and why I've softened my opinion on the shell picks. And I did try Zshell for two
+
+206
+00:16:38,220 --> 00:16:43,420
+days and it's got some curiosities. The reason I, again, I say with Bash is because there's yet a
+
+207
+00:16:43,420 --> 00:16:58,300
+different way to do, let me see here, there's yet another way to do prompting. So the prompt
+
+208
+00:16:58,300 --> 00:17:03,480
+setup is different in Z shell. Enough to make it annoying to have to deal with, but not too
+
+209
+00:17:03,480 --> 00:17:08,700
+annoying. In fact, live on stream here, I think I'm going to go make my prompt script Z shell
+
+210
+00:17:08,700 --> 00:17:18,180
+compatible. Nope. Here, let's go up here. So this is to give you an example of one of the reasons
+
+211
+00:17:18,180 --> 00:17:28,500
+that they're not the same. Where is it? There it is. We're looking for Z shell version.
+
+212
+00:17:28,500 --> 00:17:36,980
+There we go. So watch me cheat right here. Is Bash the nearest to POSIX? No, it is not.
+
+213
+00:17:36,980 --> 00:17:44,340
+Dash or Ash is the closest to POSIX. Bin sh. Be careful though, because on some systems,
+
+214
+00:17:44,340 --> 00:17:51,620
+bin sh is linked to z shell on bsd or something uh actually i think it's i think it's seashell
+
+215
+00:17:51,620 --> 00:17:58,100
+on bsd i can't remember but um but see this guys see this is different right so the way they do
+
+216
+00:17:58,100 --> 00:18:03,540
+colors in z shell is different than how they do colors in bash that's that's a significant
+
+217
+00:18:03,540 --> 00:18:09,540
+difference that is annoying enough uh to pick one and stay with it right so uh i'm actually
+
+218
+00:18:09,540 --> 00:18:15,380
+going to fix this for now. It was just a small footprint compile grouping of base commands.
+
+219
+00:18:15,380 --> 00:18:23,860
+That's what it is, yes. That's exactly what I have. I have a command box as well that I've
+
+220
+00:18:23,860 --> 00:18:31,540
+been developing. CMDBox, if you want to go look at that. So let's go ahead and paste this here.
+
+221
+00:18:32,180 --> 00:18:33,880
+Oops, that was dumb, Rob.
+
+222
+00:18:33,880 --> 00:18:44,380
+All right, so if we have a ZShell, and I have to make this positive compliant,
+
+223
+00:18:44,380 --> 00:18:54,040
+if the test is for ZShell version, then we're going to do this.
+
+224
+00:18:54,040 --> 00:18:57,480
+I think this is compliant.
+
+225
+00:18:57,480 --> 00:18:58,140
+We're going to go see.
+
+226
+00:19:00,260 --> 00:19:10,920
+Yet, otherwise, we're going to be a little shell scripting.
+
+227
+00:19:10,920 --> 00:19:13,720
+So this video is pretty much over.
+
+228
+00:19:13,720 --> 00:19:16,020
+I'll keep this on for just so you can watch.
+
+229
+00:19:16,020 --> 00:19:21,760
+But the decision is, use what you want for interactive shell.
+
+230
+00:19:21,760 --> 00:19:25,040
+But always code in POSIX shell first, at least learn it first,
+
+231
+00:19:25,040 --> 00:19:26,380
+so that when you learn the other forms,
+
+232
+00:19:26,380 --> 00:19:28,360
+you know what they've done to extend it,
+
+233
+00:19:28,360 --> 00:19:30,660
+So you don't get burned by trying to use one of those things
+
+234
+00:19:30,660 --> 00:19:33,220
+later when it's not available.
+
+235
+00:19:33,220 --> 00:19:36,880
+And that'll make you useful on any Unix system, not just Linux.
+
+236
+00:19:36,880 --> 00:19:41,180
+That will help you work on Solaris, or AIX, or BSD,
+
+237
+00:19:41,180 --> 00:19:43,500
+or any number of other stuff.
+
+238
+00:19:43,500 --> 00:19:50,920
+So here we have--
+
+239
+00:19:50,920 --> 00:19:53,160
+I'm going to have to do the red and all that stuff.
+
+240
+00:19:53,160 --> 00:19:56,420
+I'll have to do some different colors here.
+
+241
+00:19:56,420 --> 00:19:59,540
+I'm going to put it to do to fix this up.
+
+242
+00:19:59,540 --> 00:20:02,700
+Build scripts-- I believe build scripts should always
+
+243
+00:20:02,700 --> 00:20:07,940
+be in shell, in POSIX shell, particularly in Dockerfiles.
+
+244
+00:20:07,940 --> 00:20:10,860
+Dockerfile build scripts are almost always in shell.
+
+245
+00:20:10,860 --> 00:20:12,800
+If you have bash, great.
+
+246
+00:20:12,800 --> 00:20:15,080
+But most of the Dockerfiles are written in POSIX shell
+
+247
+00:20:15,080 --> 00:20:18,360
+because you don't know what you have.
+
+248
+00:20:18,360 --> 00:20:23,300
+And so yeah, to match.
+
+249
+00:20:23,300 --> 00:20:25,500
+So I'm going to go ahead and close this video up.
+
+250
+00:20:25,500 --> 00:20:28,460
+But as you can see, there are differences between the shells.
+
+251
+00:20:28,460 --> 00:20:29,140
+Just learn it.
+
+252
+00:20:29,140 --> 00:20:30,400
+Learn it first.
+
+253
+00:20:30,400 --> 00:20:33,340
+And don't ever say, I can't change my mind, because I did.
+
+254
+00:20:33,340 --> 00:20:35,200
+And I believe you can use whatever interactive shell
+
+255
+00:20:35,200 --> 00:20:35,880
+you want.
+
+256
+00:20:35,880 --> 00:20:39,180
+But I have had an overwhelming confirmation
+
+257
+00:20:39,180 --> 00:20:40,980
+that POSIX shell is definitely the first shell
+
+258
+00:20:40,980 --> 00:20:43,040
+to learn, because you can use it anywhere,
+
+259
+00:20:43,040 --> 00:20:46,440
+and because you can immediately get
+
+260
+00:20:46,440 --> 00:20:48,000
+into the container world without a lot of--
+
