@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:02,480
+Do you see this command up here?
+
+2
+00:00:02,480 --> 00:00:06,180
+There has never been a more important time
+
+3
+00:00:06,180 --> 00:00:11,020
+for you to learn Unix and command line programming
+
+4
+00:00:11,020 --> 00:00:14,320
+through pipelines in the old traditional Unix way.
+
+5
+00:00:14,320 --> 00:00:17,500
+All of AI, open code, and everything else
+
+6
+00:00:17,500 --> 00:00:20,860
+uses the command line to create complex pipelines
+
+7
+00:00:20,860 --> 00:00:23,440
+that depend on your understanding
+
+8
+00:00:23,440 --> 00:00:26,360
+of how the Unix terminal and the command line work.
+
