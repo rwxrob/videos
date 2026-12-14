@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+# yt-state: save and restore the pipeline's decision state, so a disk failure
+# or a new machine never means redoing the review.
+#
+# Usage: yt-state save [-p]    copy the state to $YT_STATE_DIR; if that is a git
+#                              repo, commit it (-p also pushes)
+#        yt-state restore      copy it back into the cache (existing files are
+#                              overwritten only if the backup is newer)
+#        yt-state list         show what would be saved
+#
+# What the state is: the decisions (approved, rejected, skipped, confirmed,
+# published, ...), the AI triage, the review and title notes, the enrich
+# markers and the original descriptions (enrich-orig), the transcripts of
+# dropped videos, and the YouTube snapshots taken before bulk changes. All of
+# it lives in ~/.cache/videos (YT_CACHE_DIR), outside Git.
+#
+# What it leaves out because it can be rebuilt: manifest*.json (yt-sync list),
+# drafts/ (yt-draft output), logs and temporary files. It never touches
+# ~/.config/videos (client_secret.json and token.json): keep those in a
+# password manager. token.json can be recreated with `yt-update auth`.
+#
+# PRIVACY: the state includes transcripts and notes for videos that are
+# private or were dropped. Never point YT_STATE_DIR at a public repository.
+# Use a private repo (for example rwxrob/videos-state) or a plain folder.
+#
+# Environment: YT_CACHE_DIR (default ~/.cache/videos), YT_STATE_DIR (default
+# ~/repos/github.com/rwxrob/videos-state).
+#
+# Needs: bash, rsync (and git for the commit step).
+
+set -euo pipefail
+
+cache=${YT_CACHE_DIR:-$HOME/.cache/videos}
+state=${YT_STATE_DIR:-$HOME/repos/github.com/rwxrob/videos-state}
+
+command -v rsync >/dev/null || { echo "rsync is required" >&2; exit 1; }
+
+excludes=(
+  --exclude=/drafts/ --exclude='/manifest*.json'
+  --exclude='*.log' --exclude='*.tmp' --exclude='*.lock' --exclude='/lock*'
+  --exclude=/pending/ --exclude=/failed/ --exclude=/pfail/ --exclude=/enrich-failed/
+)
+
+# refuse to treat a public GitHub repo as a safe place for private state
+check_private() {
+  [[ -d $state/.git ]] || return 0
+  local url slug vis
+  url=$(git -C "$state" remote get-url origin 2>/dev/null) || return 0
+  slug=$(sed -E 's#^(git@github.com:|https://github.com/)##; s#\.git$##' <<<"$url")
+  command -v gh >/dev/null || { echo "cannot confirm $slug is private (gh missing)" >&2; exit 1; }
+  vis=$(gh repo view "$slug" --json visibility -q .visibility 2>/dev/null || echo UNKNOWN)
+  [[ $vis == PRIVATE ]] || { echo "refusing: $slug is $vis, not PRIVATE" >&2; exit 1; }
+}
+
+cmd=${1:-}
+shift || true
+
+case $cmd in
+  list)
+    rsync -r --list-only "${excludes[@]}" "$cache/" | awk '$1 !~ /^d/ {n++; gsub(",","",$2); s+=$2} END {printf "%d files, %.1f MB\n", n, s/1048576}'
+    ;;
+  save)
+    push=no; [[ ${1:-} == -p ]] && push=yes
+    [[ -d $cache ]] || { echo "no cache at $cache" >&2; exit 1; }
+    mkdir -p "$state"
+    check_private
+    rsync -a --delete --exclude=/.git/ --exclude=/README.md "${excludes[@]}" "$cache/" "$state/"
+    if [[ -d $state/.git ]]; then
+      git -C "$state" add -A
+      if git -C "$state" diff --cached --quiet; then
+        echo "no changes since the last save"
+      else
+        git -C "$state" commit -q -m "save state $(date '+%F %T')"
+        echo "committed in $state"
+      fi
+      if [[ $push == yes ]]; then git -C "$state" push; else echo "not pushed (use: yt-state save -p)"; fi
+    else
+      echo "saved to $state (not a git repo, so nothing was committed)"
+    fi
+    ;;
+  restore)
+    [[ -d $state ]] || { echo "no state at $state" >&2; exit 1; }
+    mkdir -p "$cache"
+    rsync -au --exclude=/.git/ --exclude=/README.md "$state/" "$cache/"
+    echo "restored into $cache; run: bin/yt-sync list   (rebuilds the manifest)"
+    ;;
+  *) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+esac

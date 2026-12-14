@@ -160,6 +160,18 @@ Things worth knowing:
 
 Extra dependencies for this script: [`yt-dlp`](https://github.com/yt-dlp/yt-dlp) (`brew install yt-dlp`) in addition to the tools under Dependencies below.
 
+### Backing up the pipeline state (`bin/yt-state`)
+
+Every decision (approved, rejected, skipped, published), the AI triage, review notes, enrich markers, the original descriptions from before enrichment, and the transcripts of dropped videos live in `~/.cache/videos`, outside Git. `bin/yt-state` keeps that from being lost to a disk failure or a new machine:
+
+```sh
+bin/yt-state list         # what would be saved (about 1,900 files, a few MB)
+bin/yt-state save -p      # copy to $YT_STATE_DIR, commit, and push
+bin/yt-state restore      # copy it back into the cache on a new machine
+```
+
+`YT_STATE_DIR` defaults to `~/repos/github.com/rwxrob/videos-state`, which should be a **private** repository: the state includes transcripts and notes for videos that are private. `save` refuses to run if that repository is not private. It leaves out what can be rebuilt (the manifest, `drafts/`, logs) and never copies `~/.config/videos` (`client_secret.json`, `token.json`); keep those in a password manager. After restoring, run `bin/yt-sync list` to rebuild the manifest, and `bin/yt-update auth` if the token is gone.
+
 ### Enriching with AI (`bin/yt-enrich`)
 
 `bin/yt-enrich` uses Claude (`claude -p`, no tools, no saved session) to turn each transcript into a better description: a short summary merged with the original description, chapters, hashtags (best three first), and a `## Category`. It never touches YouTube.
