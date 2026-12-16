@@ -1,4 +1,4 @@
-# 🚀 OverTheWire Bandit Levels 5-14: find, grep, base64, xxd, tar and the Unix Pipeline
+# 🚀 Learning to Hack from Zero: find, grep, base64, xxd, tar and the Unix Pipeline
 
 A hacking-fundamentals stream that opens with the Shenzhen IO assembly puzzle game, Mahjong-style solitaire and a schedule change for future streams. The main part works through OverTheWire Bandit levels 5 to 14 the long way, covering find with -exec and -size, grep, file descriptors and /proc, Unix pipelines, Vim filters, Perl one-liners and bash parameter expansion. Side topics include ASCII, number bases, base64, sshpass, sort and uniq, tr for ROT13, xxd and nested gzip/bzip2/tar decompression.
 
