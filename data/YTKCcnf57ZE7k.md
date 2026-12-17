@@ -1,6 +1,6 @@
 # 📰 Reaction: OpenCode Drops Electron for Rust (Rune) - Do I Need to Learn Rust?
 
-Reacts to the announcement that OpenCode is replacing Electron in its desktop app with a Rust GUI framework called Rune, reading through the release notes and project details. Discusses what Electron is, the Rust GUI landscape, OpenCode's TypeScript and Rust codebase split, and the move of plugins to a lightweight JavaScript VM. Concludes with whether learning Rust is necessary for extending OpenCode or whether TypeScript and JavaScript matter more.
+Rob reacts to the announcement that OpenCode is replacing Electron in its desktop app with a Rust GUI framework called Rune, reading through the release notes and project details. Discusses what Electron is, the Rust GUI landscape, OpenCode's TypeScript and Rust codebase split, and the move of plugins to a lightweight JavaScript VM. Concludes with whether learning Rust is necessary for extending OpenCode or whether TypeScript and JavaScript matter more.
 
 Watch live: https://www.twitch.tv/rwxrob
 

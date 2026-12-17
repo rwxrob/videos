@@ -1,0 +1,4760 @@
+1
+00:00:00,000 --> 00:00:07,940
+Hey, I thought I would do a reaction video to this news that just came out about Electron
+
+2
+00:00:07,940 --> 00:00:13,520
+getting taken out of a bunch of things and being replaced by rust, apparently.
+
+3
+00:00:13,520 --> 00:00:15,960
+I don't know anything about this at all.
+
+4
+00:00:15,960 --> 00:00:23,640
+I have been out of it for a while, but the reason I'm interested in it is because I will
+
+5
+00:00:23,640 --> 00:00:25,620
+use anything to get rid of Electron.
+
+6
+00:00:25,620 --> 00:00:29,420
+So I don't care what it is.
+
+7
+00:00:29,480 --> 00:00:32,560
+And those of you who know me know my version for Rust syntax and stuff in the past.
+
+8
+00:00:32,560 --> 00:00:34,380
+But I want to go dive into this.
+
+9
+00:00:34,380 --> 00:00:36,120
+So this is 100% a reaction video.
+
+10
+00:00:36,120 --> 00:00:38,180
+I haven't read anything about it.
+
+11
+00:00:38,180 --> 00:00:42,440
+My chat is here to keep me informed and to fill me in and stuff.
+
+12
+00:00:42,440 --> 00:00:47,140
+And I'll turn the Christmas elevator music down so that we can do this.
+
+13
+00:00:47,140 --> 00:00:48,500
+This was during a co-working session.
+
+14
+00:00:48,500 --> 00:00:49,540
+Somebody brought this up.
+
+15
+00:00:49,540 --> 00:00:51,260
+And it's something I want to look at right away.
+
+16
+00:00:53,240 --> 00:00:59,920
+So the first thing I need to apologize for is the OpenAI web page, which is absolute crap.
+
+17
+00:00:59,920 --> 00:01:03,460
+And they don't know how to do web development, apparently.
+
+18
+00:01:03,460 --> 00:01:05,520
+They don't know how to resize, apparently.
+
+19
+00:01:05,520 --> 00:01:13,200
+So, you know, that means I'm going to have to figure out how to how to hack this.
+
+20
+00:01:13,200 --> 00:01:16,700
+But so I'll show you the title really quick and then we'll hack it.
+
+21
+00:01:16,700 --> 00:01:19,440
+So goodbye, Electron Native Desktop on Web on Rune.
+
+22
+00:01:19,440 --> 00:01:22,120
+So probably written by AI.
+
+23
+00:01:22,360 --> 00:01:29,400
+if you get to a smaller if you get to this size it kind of goes away but it doesn't so if at the
+
+24
+00:01:29,400 --> 00:01:36,200
+ultimate small size like this it's fine but then nobody can read it so i'm gonna hack it really
+
+25
+00:01:36,200 --> 00:01:43,880
+quick uh off screen so i'm gonna pause the video we did it we did hide element and it's now gone oh
+
+26
+00:01:43,880 --> 00:01:47,720
+crap i have to do this one let's do this one let's hide this one too i'll do it really fast
+
+27
+00:01:48,520 --> 00:01:56,520
+so whatever this thing is which is totally broken uh in fact this entire header hex box is i'm going
+
+28
+00:01:56,520 --> 00:02:05,080
+to say ide element that might get us back thank god so we have to make up for their absolutely
+
+29
+00:02:05,080 --> 00:02:12,200
+crappy probably ai slop that doesn't even make a page that can be resized welcome to the age of ai
+
+30
+00:02:13,000 --> 00:02:20,680
+um so again i'm reading the announcement from the open code team that is um you know behind
+
+31
+00:02:20,680 --> 00:02:26,040
+the whole open code thing i i think this is open code desktop it doesn't make any sense
+
+32
+00:02:26,040 --> 00:02:32,120
+for them to replace electron in the the runtime because i know the runtime is you know the command
+
+33
+00:02:32,120 --> 00:02:38,360
+line is not so i assume that's not what it's up what's about uh up to 100 times faster as low as
+
+34
+00:02:38,360 --> 00:02:41,640
+40 megabytes CPUs, 90 megabytes GPU on Windows.
+
+35
+00:02:41,640 --> 00:02:44,440
+Task Manager, 40% smaller installs.
+
+36
+00:02:44,440 --> 00:02:47,840
+We ditched Electron for Rust on Rune.
+
+37
+00:02:47,840 --> 00:02:50,280
+First time I've ever heard of that.
+
+38
+00:02:50,280 --> 00:02:54,520
+With Fluid Motion, zero chromium at launch,
+
+39
+00:02:54,520 --> 00:02:57,340
+automatic 2.51 migration, the same app.
+
+40
+00:02:57,340 --> 00:02:59,180
+So just a really brief tutorial
+
+41
+00:02:59,180 --> 00:03:00,080
+for those of you who don't know
+
+42
+00:03:00,080 --> 00:03:01,420
+what Electron is, really quickly.
+
+43
+00:03:01,420 --> 00:03:02,860
+Okay, you can skip over this.
+
+44
+00:03:02,860 --> 00:03:06,440
+Electron is a technology
+
+45
+00:03:06,440 --> 00:03:15,780
+that is basically a bundled chromium which is a fork kind of of the chrome project uh chromium
+
+46
+00:03:15,780 --> 00:03:20,560
+is at the heart of a lot of web browsers including chrome and chromium itself and
+
+47
+00:03:20,560 --> 00:03:25,700
+there's what is it open chrome what's the other one and there's another one it's called um
+
+48
+00:03:25,700 --> 00:03:30,660
+uh microsoft internet explorer sound familiar it's actually running chromium under the hood
+
+49
+00:03:30,660 --> 00:03:39,100
+so the the approach has been for decades at least a decade maybe a little longer to put to bundle a
+
+50
+00:03:39,100 --> 00:03:43,760
+web browser inside of your application and there's a lot of applications that have been doing this
+
+51
+00:03:43,760 --> 00:03:53,260
+this is why this is massive massive news on the tech front okay um so vs code uh discord um the
+
+52
+00:03:53,260 --> 00:03:58,860
+open code i think desktop i think we're going to read about that but anything that's got a graphical
+
+53
+00:03:58,860 --> 00:04:05,960
+user interface, a GUI, is pretty much Electron these days. And that came about because
+
+54
+00:04:05,960 --> 00:04:13,180
+there was a need for a lightweight graphic user interface that was not as heavy as other
+
+55
+00:04:13,180 --> 00:04:16,620
+graphic user interfaces that had come in the past. That was also cross-platform.
+
+56
+00:04:16,620 --> 00:04:22,100
+Eclipse is the closest thing that was cross-platform. And if those of you who know Eclipse
+
+57
+00:04:22,100 --> 00:04:28,400
+are already like, oh my God, why did we talk about that PTSD? So the GUI world has largely
+
+58
+00:04:28,400 --> 00:04:39,160
+been you know uh owned by electron in fact i have run messaging apps uh and vpns that had like one
+
+59
+00:04:39,160 --> 00:04:47,620
+box that had to open i won't call them out and it was an entire electron instance so if you count it
+
+60
+00:04:47,620 --> 00:04:52,860
+up if you look at the processes running on your machine depending on what you're running you might
+
+61
+00:04:52,860 --> 00:04:59,920
+end up with five or six copies of Chrome running on your computer effectively because you have all
+
+62
+00:04:59,920 --> 00:05:03,720
+these things running Chromium. And there was an easy way to get around that for a long time. I
+
+63
+00:05:03,720 --> 00:05:08,140
+wonder why people didn't do it. You could use a web browser and you could actually broadcast a
+
+64
+00:05:08,140 --> 00:05:13,720
+tiny little HTTP web app locally and then just use the existing web browser for that kind of
+
+65
+00:05:13,720 --> 00:05:18,220
+thing. I still think that's a much better approach, but there's lots of reasons not to do that,
+
+66
+00:05:18,220 --> 00:05:21,580
+including sandboxing and security and some of the things
+
+67
+00:05:21,580 --> 00:05:25,120
+you can't do in a web browser with a progressive web app. And
+
+68
+00:05:25,120 --> 00:05:31,300
+I've hit some of those hurdles, when using Nomad IRL, my my app
+
+69
+00:05:31,300 --> 00:05:35,140
+for managing IRL streams. One of those, by the way, is that you
+
+70
+00:05:35,140 --> 00:05:38,740
+can't keep it running in the background. So because that's at
+
+71
+00:05:38,740 --> 00:05:43,180
+least I haven't found a way to do that. So creating, creating
+
+72
+00:05:43,180 --> 00:05:52,900
+compact, tight, single binaries that have a full GUI engine in them has been ripe for a potential
+
+73
+00:05:52,900 --> 00:06:02,200
+redo for a long time. And the terminal space has been one of the places where highly efficient
+
+74
+00:06:02,200 --> 00:06:09,620
+graphic user interfaces and widget libraries and stuff like that has really been evolving.
+
+75
+00:06:09,620 --> 00:06:11,780
+and Rust has been front and center in all of that,
+
+76
+00:06:11,780 --> 00:06:17,740
+starting with Alacrity, Ghosty, and my favorite, Westerm.
+
+77
+00:06:17,740 --> 00:06:23,380
+And so it's not news that Rust has been thinking about
+
+78
+00:06:23,380 --> 00:06:26,060
+making terminal engines and graphic components and stuff like that.
+
+79
+00:06:26,060 --> 00:06:27,080
+That's not news.
+
+80
+00:06:27,080 --> 00:06:35,660
+What is news is that the Rust GUI landscape has grown to the point
+
+81
+00:06:35,660 --> 00:06:38,600
+where it can replace all of the widgets in Electron.
+
+82
+00:06:39,100 --> 00:06:45,020
+everything graphically that you would display an electron and do it in a way that is not detectable
+
+83
+00:06:45,020 --> 00:06:53,100
+that means it's probably going to need to support um google material design which is kind of taken
+
+84
+00:06:53,100 --> 00:06:58,300
+over as the standard design approach you know and i don't know anything about uh rust on room but
+
+85
+00:06:58,300 --> 00:07:02,940
+i'm going to tell you something right now i've said it already i want to repeat it again if rust
+
+86
+00:07:02,940 --> 00:07:08,780
+if the rust team has successfully managed an electron replacement sufficient for the largest
+
+87
+00:07:08,780 --> 00:07:14,180
+projects that use it, and that would include VS Code. So I think what we're going to be waiting
+
+88
+00:07:14,180 --> 00:07:18,480
+for here, I was going to put this at the end of the video, I think with Discord announcing that
+
+89
+00:07:18,480 --> 00:07:22,460
+they're getting rid of it, with their, I think it's their Phoenix project, somebody correct me
+
+90
+00:07:22,460 --> 00:07:29,580
+if I'm wrong, and with OpenCode, you know, which is a very progressive group. The OpenCode project
+
+91
+00:07:29,580 --> 00:07:33,740
+so far, I have not had a lot of time to follow them. I've only been using OpenCode command line
+
+92
+00:07:33,740 --> 00:07:41,180
+tool for a month or so um but i gotta tell you that project has seriously impressed me and yeah
+
+93
+00:07:41,180 --> 00:07:46,040
+i mean i just so many levels for so many reasons that's a separate video but if that team has
+
+94
+00:07:46,040 --> 00:07:53,340
+decided that that they're that that that this rust app belongs in their ecosystem then i am
+
+95
+00:07:53,340 --> 00:07:59,900
+i am definitely uh gonna look at it i already love love love western which is one of my you know
+
+96
+00:07:59,900 --> 00:08:09,460
+no shame acknowledgements that I absolutely love rust for that kind of thing and so so that's kind
+
+97
+00:08:09,460 --> 00:08:16,240
+of where we're going the biggest downsides of chromium somebody's asking are just bloat chromium
+
+98
+00:08:16,240 --> 00:08:22,060
+is bloated it's ugly it's got lots of unnecessary stuff in it sometimes you just want widgets you
+
+99
+00:08:22,060 --> 00:08:28,340
+want graphic widgets kind of like a kt qt kind of thing like the qts since become fully proprietary
+
+100
+00:08:28,340 --> 00:08:35,040
+in there if you have a car with a dashboard you're seeing stuff that's qt this stuff qt uh that that
+
+101
+00:08:35,040 --> 00:08:41,340
+entire graphic widget library set that came out of the unix world that entire path towards guidom
+
+102
+00:08:41,340 --> 00:08:48,280
+has been taken over by a proprietary manufacturer and they they have granted a perpetual license to
+
+103
+00:08:48,280 --> 00:08:57,420
+uh the kde project if you know what that is the k desktop environment and so that has been
+
+104
+00:08:57,420 --> 00:09:02,760
+kind of, kind of a place to watch. It's, you know, Python has a version of it. There's,
+
+105
+00:09:02,760 --> 00:09:08,920
+there's, there's other GUI widget libraries, TK. This is, you know, the TK widget, TCL and TK
+
+106
+00:09:08,920 --> 00:09:14,840
+widget binary library is provided as a part of Python that's still embedded with Python. We
+
+107
+00:09:14,840 --> 00:09:19,940
+actually opened up some code projects that I wrote to redo code.org as a command line Python
+
+108
+00:09:19,940 --> 00:09:25,800
+using TK. And we, we opened that and we saw that that was still there. So if you're shopping around
+
+109
+00:09:25,800 --> 00:09:28,900
+for a graphic user interface library and a widget set,
+
+110
+00:09:28,900 --> 00:09:30,900
+you know, there's a lot of them out there.
+
+111
+00:09:30,900 --> 00:09:32,500
+There's just tons of them out there.
+
+112
+00:09:32,500 --> 00:09:33,000
+Hi, everybody.
+
+113
+00:09:33,000 --> 00:09:40,260
+So, you know, but by far the greatest adoption
+
+114
+00:09:40,260 --> 00:09:44,220
+of the biggest single library for GUI environments
+
+115
+00:09:44,220 --> 00:09:45,440
+is the web itself.
+
+116
+00:09:45,440 --> 00:09:46,840
+There's just no debating that.
+
+117
+00:09:46,840 --> 00:09:49,920
+The second biggest, largest has been Electron,
+
+118
+00:09:49,920 --> 00:09:51,960
+and that was for applications that needed to ship.
+
+119
+00:09:51,960 --> 00:09:54,020
+And the cool thing about Electron
+
+120
+00:09:54,020 --> 00:09:55,480
+is because it had Chromium in it,
+
+121
+00:09:55,800 --> 00:10:00,020
+That meant that people that were coding for the graphic user interface
+
+122
+00:10:00,020 --> 00:10:03,460
+in anything that uses Electron could be web developers.
+
+123
+00:10:03,460 --> 00:10:07,980
+And they could write CSS style guidelines and all that stuff.
+
+124
+00:10:07,980 --> 00:10:11,760
+And it was basically just, it's a big web browser running
+
+125
+00:10:11,760 --> 00:10:13,360
+in a way that can be just installed.
+
+126
+00:10:13,360 --> 00:10:19,020
+So, I mean, I'm super curious to see what Rust has done with this.
+
+127
+00:10:19,080 --> 00:10:37,260
+If they've abandoned the entire HTML, CSS, you know, JavaScript development libraries for something that's a different widget library like QT that you would see or the TK stuff.
+
+128
+00:10:37,260 --> 00:10:39,580
+So I'm super duper curious about this.
+
+129
+00:10:39,580 --> 00:10:41,200
+And let's go forward and continue to read it.
+
+130
+00:10:41,200 --> 00:10:43,500
+But this is where my motivation is coming from.
+
+131
+00:10:43,500 --> 00:10:46,200
+And hopefully that gives you a sense of why this is so significant.
+
+132
+00:10:48,180 --> 00:10:53,060
+with fluid motion. Okay, zero chromium at launch, at launch. What does that mean? Does that mean it
+
+133
+00:10:53,060 --> 00:11:00,700
+pulls it down if it needs it? Hmm. I mean, the first thing that this implies is, one, they either
+
+134
+00:11:00,700 --> 00:11:07,480
+have to have a full-blown HTML, CSS, JavaScript engine built into it, if it's going to be compatible
+
+135
+00:11:07,480 --> 00:11:14,700
+with the Electron source code, or two, they're going to have to throw out all of that and build
+
+136
+00:11:14,700 --> 00:11:19,860
+it on something better and there's another implication here that i want to touch on just
+
+137
+00:11:19,860 --> 00:11:27,220
+for a second so uh i forget the desktop environment now pop os i think it is they kind of lost me
+
+138
+00:11:27,220 --> 00:11:33,080
+when they decided that they were going to rewrite the entire uh desktop environment in rust uh if
+
+139
+00:11:33,080 --> 00:11:39,900
+you've been following the desktop environment gui wars um i haven't but there was a switch between
+
+140
+00:11:39,900 --> 00:11:45,640
+like everything was CSS for a while, and they lost everybody on certain OSs, and there's the
+
+141
+00:11:45,640 --> 00:11:52,280
+whole wavelength. I mean, the entire GUI widget drama has played out to maximum effect in the
+
+142
+00:11:52,280 --> 00:11:57,320
+desktop Linux world. It's one of the reasons I'm not really into desktop Linux at all.
+
+143
+00:11:57,320 --> 00:12:05,060
+I don't need it. I just need the server. I'm good. But I would be interested to see if the
+
+144
+00:12:05,060 --> 00:12:12,560
+widget libraries and stuff that are akin to KT or QT from Rust are also being used for desktop
+
+145
+00:12:12,560 --> 00:12:19,360
+environments such as Populous. I have no idea. I have no idea. If I'm getting it wrong and I don't
+
+146
+00:12:19,360 --> 00:12:23,200
+even know what I'm talking about, please leave a message in the comments. I will be reading all
+
+147
+00:12:23,200 --> 00:12:27,860
+the comments in this particular video because I'm personally interested in it. If the comment is you
+
+148
+00:12:27,860 --> 00:12:32,000
+have no idea what you're talking about, then please put that and show me where I need to go
+
+149
+00:12:32,000 --> 00:12:36,980
+you know what i'm talking about because that's why i'm doing this live um this is a really big
+
+150
+00:12:36,980 --> 00:12:42,080
+deal to me because i actually want to do some projects i have graphic elements in them and i
+
+151
+00:12:42,080 --> 00:12:47,760
+kind of want to know because this might be convincing me to learn rust and everybody knows
+
+152
+00:12:47,760 --> 00:12:54,240
+how much i hate rust i just just abhor the syntax and the the i abhor the syntax of rust
+
+153
+00:12:54,240 --> 00:12:59,060
+the compilation time and the governance board those are the three main things i hate about rust
+
+154
+00:12:59,060 --> 00:13:05,980
+and their entire parallel computing paradigm.
+
+155
+00:13:05,980 --> 00:13:06,880
+It's total crap.
+
+156
+00:13:06,880 --> 00:13:08,100
+I hate all of that.
+
+157
+00:13:08,100 --> 00:13:08,560
+It doesn't matter.
+
+158
+00:13:08,560 --> 00:13:10,500
+I'll still do it if it means I get rid of Electron.
+
+159
+00:13:10,500 --> 00:13:13,920
+Desktop environment is fragmented.
+
+160
+00:13:13,920 --> 00:13:15,580
+My personal favorite is OBC.
+
+161
+00:13:15,580 --> 00:13:19,120
+Experimental psychology GUI plugins.
+
+162
+00:13:19,120 --> 00:13:22,700
+Extend open code desktop with zero build plain JavaScript.
+
+163
+00:13:22,700 --> 00:13:26,400
+All right.
+
+164
+00:13:26,440 --> 00:13:33,020
+Well, this already tells you right now that the Electron replacement has support for a web environment.
+
+165
+00:13:33,020 --> 00:13:38,100
+Otherwise, you can't imagine putting, why would you put JavaScript in there if you can't control components with JavaScript?
+
+166
+00:13:38,100 --> 00:13:44,280
+So they must have added their own HTML engine.
+
+167
+00:13:44,280 --> 00:13:49,040
+So also another thing here, OpenCode Desktop.
+
+168
+00:13:49,040 --> 00:13:54,620
+We're talking about, as soon as somebody told me this, I'm like, OpenCode, Electron, that doesn't compute.
+
+169
+00:13:54,900 --> 00:13:56,680
+OpenCode is a command line interface.
+
+170
+00:13:56,680 --> 00:13:59,260
+And I'm like, oh, there's people that use OpenCode Desktop?
+
+171
+00:13:59,260 --> 00:13:59,900
+That's a thing?
+
+172
+00:13:59,900 --> 00:14:00,840
+I didn't even know it existed.
+
+173
+00:14:00,840 --> 00:14:04,640
+Apparently, it's a thing.
+
+174
+00:14:04,640 --> 00:14:11,440
+So extend OpenCode Desktop with zero build plan, plain JavaScript, plugins, and plugin.toml.
+
+175
+00:14:11,440 --> 00:14:16,740
+I made the Tommel logo, my claim to fame, go look it up.
+
+176
+00:14:16,740 --> 00:14:18,500
+I made the Tommel logo.
+
+177
+00:14:18,500 --> 00:14:23,720
+So use the same contract, our built-in browser terminal and review plugins run on.
+
+178
+00:14:24,900 --> 00:14:33,140
+Install with OpenCode plug-in, add, approve permissions, and live reload with blah.
+
+179
+00:14:33,140 --> 00:14:40,300
+Okay, I just don't understand how that's relevant.
+
+180
+00:14:40,300 --> 00:14:44,960
+Obviously, I need to do a whole video where I play around with OpenCode Desktop, except
+
+181
+00:14:44,960 --> 00:14:47,000
+for I really don't care.
+
+182
+00:14:47,000 --> 00:14:48,000
+I don't care.
+
+183
+00:14:48,000 --> 00:14:49,620
+I don't use graphics.
+
+184
+00:14:49,620 --> 00:14:51,020
+Why would I want to use graphics?
+
+185
+00:14:51,020 --> 00:14:53,420
+Someone in the chat put a reason that I would want to use graphics.
+
+186
+00:14:53,420 --> 00:14:54,460
+I'm a terminal guy on OpenCut.
+
+187
+00:14:54,460 --> 00:14:55,380
+I don't need it.
+
+188
+00:14:55,380 --> 00:14:59,420
+Is there some better way of managing sub-agents
+
+189
+00:14:59,420 --> 00:15:00,860
+by using the graphic user interface?
+
+190
+00:15:00,860 --> 00:15:03,060
+Maybe.
+
+191
+00:15:03,060 --> 00:15:04,220
+Maybe there's something I'm missing.
+
+192
+00:15:04,220 --> 00:15:05,500
+So let me know.
+
+193
+00:15:05,500 --> 00:15:08,840
+I know I keep saying that.
+
+194
+00:15:08,840 --> 00:15:12,280
+I have to mention the Toma logo like every time I see it.
+
+195
+00:15:12,280 --> 00:15:15,360
+Which, by the way, was a joke, and he went with it.
+
+196
+00:15:15,360 --> 00:15:16,000
+Tom went with it.
+
+197
+00:15:16,000 --> 00:15:16,920
+I'm like, okay.
+
+198
+00:15:16,920 --> 00:15:20,620
+And he accepted it like three months after I submitted the PR.
+
+199
+00:15:20,620 --> 00:15:21,720
+It was crazy.
+
+200
+00:15:23,160 --> 00:15:26,580
+Yeah, I think it's more what taste you want to accomplish.
+
+201
+00:15:26,580 --> 00:15:26,840
+Yeah.
+
+202
+00:15:26,840 --> 00:15:31,840
+Automations, workbenches, live edits, managing automations in a full-width workbench,
+
+203
+00:15:31,840 --> 00:15:35,340
+showing full scripts and arguments, line, and inspect the sessions automations
+
+204
+00:15:35,340 --> 00:15:36,580
+inside the detailed site plan.
+
+205
+00:15:36,580 --> 00:15:41,600
+Edit automations in place without losing history or state.
+
+206
+00:15:41,600 --> 00:15:44,380
+Set optional timeout now in 30 seconds.
+
+207
+00:15:44,380 --> 00:15:49,560
+All right, someone tell me, I really need to know this.
+
+208
+00:15:49,560 --> 00:15:52,880
+Does open code command line, what's the language behind it?
+
+209
+00:15:53,000 --> 00:15:54,160
+I'm kind of afraid to ask.
+
+210
+00:15:54,160 --> 00:15:56,560
+One of the reasons I hate Cloud Code so much
+
+211
+00:15:56,560 --> 00:15:58,380
+is that it uses TypeScript as a back end,
+
+212
+00:15:58,380 --> 00:16:00,020
+and it's abysmally bad.
+
+213
+00:16:00,020 --> 00:16:03,400
+The code is obviously AI slot that they threw together.
+
+214
+00:16:03,400 --> 00:16:10,380
+So, yeah, I'm not going to go there.
+
+215
+00:16:10,380 --> 00:16:11,960
+I don't know where to go for this question.
+
+216
+00:16:11,960 --> 00:16:12,580
+I'm just going to say,
+
+217
+00:16:12,580 --> 00:16:20,660
+what is open code CLI written in?
+
+218
+00:16:23,000 --> 00:16:25,060
+you're just reading on the change log
+
+219
+00:16:25,060 --> 00:16:26,220
+that opened your stream and there it was
+
+220
+00:16:26,220 --> 00:16:28,960
+what's that
+
+221
+00:16:28,960 --> 00:16:31,080
+first mate he has a new tool now
+
+222
+00:16:31,080 --> 00:16:31,740
+but it's kind of
+
+223
+00:16:31,740 --> 00:16:33,900
+it's kind of stopping my opinion
+
+224
+00:16:33,900 --> 00:16:38,860
+if you're doing games you might want
+
+225
+00:16:38,860 --> 00:16:39,660
+something like Blender
+
+226
+00:16:39,660 --> 00:16:41,560
+yeah Blender is different dude
+
+227
+00:16:41,560 --> 00:16:45,260
+there might be an association
+
+228
+00:16:45,260 --> 00:16:46,800
+open code is mostly
+
+229
+00:16:46,800 --> 00:16:47,860
+fart
+
+230
+00:16:47,860 --> 00:16:50,580
+fart
+
+231
+00:16:50,580 --> 00:16:57,300
+are you telling me
+
+232
+00:16:57,300 --> 00:17:05,240
+it runs on
+
+233
+00:17:05,240 --> 00:17:06,680
+at the core including the server
+
+234
+00:17:06,680 --> 00:17:08,980
+the agent logic and tools are error in TypeScript
+
+235
+00:17:08,980 --> 00:17:13,180
+the terminal UI has changed
+
+236
+00:17:13,180 --> 00:17:14,700
+over time it was first written in Go
+
+237
+00:17:14,700 --> 00:17:16,500
+with Bubble T
+
+238
+00:17:16,500 --> 00:17:19,040
+and I believe it was later rewritten
+
+239
+00:17:19,040 --> 00:17:21,700
+in OpenTui, a TypeScript library with a ZIG core.
+
+240
+00:17:21,700 --> 00:17:24,040
+All right, that's not horrible.
+
+241
+00:17:24,040 --> 00:17:27,040
+That's the first time I've heard of OpenTui and ZIG as a core.
+
+242
+00:17:27,040 --> 00:17:31,000
+I have obviously been out of the loop for a while.
+
+243
+00:17:31,000 --> 00:17:36,180
+I mean, you look away for two weeks
+
+244
+00:17:36,180 --> 00:17:38,440
+and there's a new graphic user library
+
+245
+00:17:38,440 --> 00:17:41,700
+and somebody ports from one language to another in this world.
+
+246
+00:17:41,700 --> 00:17:44,300
+Why is TypeScript bad?
+
+247
+00:17:44,300 --> 00:17:47,200
+I don't know.
+
+248
+00:17:47,200 --> 00:17:48,320
+I just don't like it.
+
+249
+00:17:49,040 --> 00:17:51,580
+But I could be convinced to like TypeScript.
+
+250
+00:17:51,580 --> 00:17:54,360
+Mostly because it's not compiled.
+
+251
+00:17:54,360 --> 00:17:58,080
+That's the main reason.
+
+252
+00:17:58,080 --> 00:18:01,040
+So I'm going from memory and I haven't checked.
+
+253
+00:18:01,040 --> 00:18:01,240
+Okay.
+
+254
+00:18:01,240 --> 00:18:03,240
+The project is open source here.
+
+255
+00:18:03,240 --> 00:18:04,920
+The language breakdown is at the page shown.
+
+256
+00:18:04,920 --> 00:18:07,840
+I already know what I'm going to see here.
+
+257
+00:18:07,840 --> 00:18:09,180
+Wait, why is this a 404?
+
+258
+00:18:09,180 --> 00:18:11,980
+Because there's a paren at the end.
+
+259
+00:18:11,980 --> 00:18:15,980
+OpenCord is...
+
+260
+00:18:18,980 --> 00:18:20,800
+Rust is 42%.
+
+261
+00:18:20,800 --> 00:18:22,200
+TypeScript, 33%.
+
+262
+00:18:22,200 --> 00:18:24,480
+MDX, they're actually using MDX.
+
+263
+00:18:24,480 --> 00:18:26,640
+Oh, my God.
+
+264
+00:18:26,640 --> 00:18:27,780
+And TypeScript.
+
+265
+00:18:27,780 --> 00:18:31,120
+Okay, so these are very popular picks in the modern world.
+
+266
+00:18:31,120 --> 00:18:33,940
+And I despise MDX.
+
+267
+00:18:33,940 --> 00:18:35,820
+I despise it.
+
+268
+00:18:35,820 --> 00:18:42,080
+There is not a greater example of mixing stuff that should not be mixed.
+
+269
+00:18:42,080 --> 00:18:48,920
+But, I mean, this is what people are picking in the modern times.
+
+270
+00:18:48,980 --> 00:18:50,180
+Modern times are picking this stuff
+
+271
+00:18:50,180 --> 00:18:51,860
+and they don't even understand why it's a bad idea.
+
+272
+00:18:51,860 --> 00:18:53,160
+Until they do.
+
+273
+00:18:53,160 --> 00:18:57,840
+It's a good idea.
+
+274
+00:18:57,840 --> 00:18:59,660
+We'll be rolled out into native JavaScript eventually.
+
+275
+00:18:59,660 --> 00:19:03,240
+I think TypeScript is better than JavaScript for sure.
+
+276
+00:19:03,240 --> 00:19:04,300
+And I do think it'll take over.
+
+277
+00:19:04,300 --> 00:19:05,340
+I completely agree with that.
+
+278
+00:19:05,340 --> 00:19:08,240
+I have told people overwhelmingly
+
+279
+00:19:08,240 --> 00:19:12,400
+that I am a huge fan of the syntax of JavaScript.
+
+280
+00:19:12,400 --> 00:19:14,060
+I am.
+
+281
+00:19:14,060 --> 00:19:14,960
+I really like it.
+
+282
+00:19:14,960 --> 00:19:17,460
+Especially when you get into fat over functions
+
+283
+00:19:17,460 --> 00:19:21,460
+and some of the more functional programming aspects of TypeScript and JavaScript.
+
+284
+00:19:21,460 --> 00:19:25,300
+And I could be convinced to write TypeScript.
+
+285
+00:19:25,300 --> 00:19:31,000
+I just, the problem is that this entire idea of strong typing,
+
+286
+00:19:31,000 --> 00:19:33,880
+I don't want to get into a language war on this particular video,
+
+287
+00:19:33,880 --> 00:19:39,860
+but the entire idea of strongly typing had to be tacked on to a language
+
+288
+00:19:39,860 --> 00:19:43,620
+that was duct-typed from begin with to horrendous effect.
+
+289
+00:19:44,000 --> 00:19:51,440
+the javascript era was one of the most notoriously buggy times of our world and
+
+290
+00:19:51,440 --> 00:20:00,720
+and i have watched the the fallout from that over decades so that's been my original exposure to
+
+291
+00:20:00,720 --> 00:20:08,320
+javascript and essentially any loosely type language has fallen out of favor with the world
+
+292
+00:20:09,040 --> 00:20:16,560
+because of all of the crap we saw in the from the era of of loosely typed languages
+
+293
+00:20:16,560 --> 00:20:22,880
+uh duct type languages like pearl and python and javascript um those like ruby included those
+
+294
+00:20:22,880 --> 00:20:28,800
+those languages were popular for you know rapid applications development rad for a while but
+
+295
+00:20:28,800 --> 00:20:34,080
+everybody realized really quickly that the rapid applications development being done in these
+
+296
+00:20:34,080 --> 00:20:41,360
+loosely typed languages was creating tremendous fallout on in the sake of supportability and
+
+297
+00:20:41,360 --> 00:20:47,700
+security and esoteric weird bugs because of contact contextual type switching that was just
+
+298
+00:20:47,700 --> 00:20:53,500
+horrible for the world you know as bad if not worse than object-oriented programming in general
+
+299
+00:20:53,500 --> 00:21:01,380
+this is why typescript was added to javascript um you know the creator of node himself uh made a
+
+300
+00:21:01,380 --> 00:21:06,920
+video called 10 things I regret and hate about node trying to convince people to use Dino,
+
+301
+00:21:06,920 --> 00:21:12,340
+which I was an early contributor and helper on for the testing. And I, you know, which is a
+
+302
+00:21:12,340 --> 00:21:16,720
+compiled language and everybody knows I'm really into compiled go. And I could be into compiled
+
+303
+00:21:16,720 --> 00:21:21,740
+rust if it had those same sorts of, uh, type restrictions and things that keep the world
+
+304
+00:21:21,740 --> 00:21:26,640
+safe. I mean, the entire premise, I think the biggest premise from rust that people are pushing
+
+305
+00:21:26,640 --> 00:21:32,560
+has always been type safety and hey make you know less foot guns for people to shoot themselves with
+
+306
+00:21:32,560 --> 00:21:39,340
+um and i i disagree with that premise somewhat but but if you're going to go with that logic
+
+307
+00:21:39,340 --> 00:21:45,440
+then typescript should be your only pick if you have to use javascript but you should be
+
+308
+00:21:45,440 --> 00:21:49,800
+asking yourself from the get-go why am i writing this in javascript or typescript at all
+
+309
+00:21:49,800 --> 00:21:56,420
+uh i can plan about types in 2026 we don't even read the code ai writes and just ship it
+
+310
+00:21:56,420 --> 00:22:01,940
+to prod and ai dev process now people keep copying pasting each other's ai responses
+
+311
+00:22:01,940 --> 00:22:07,460
+i mean no they don't do that not in any place that's actually professionally employed to write
+
+312
+00:22:07,460 --> 00:22:12,400
+code that's not happening that's a myth people have been spreading that myth a lot and i'm
+
+313
+00:22:12,400 --> 00:22:16,860
+you can you can say that if you want but that's not what this this is about let's go back to
+
+314
+00:22:16,860 --> 00:22:22,000
+um ai is just a tool and it needs to be used just like any other tool
+
+315
+00:22:22,000 --> 00:22:26,880
+and the end i don't i don't want to get into the fight about whether ai is bad or good
+
+316
+00:22:26,880 --> 00:22:32,500
+not not today so open code is written in typescript typescript is fine strict types are
+
+317
+00:22:32,500 --> 00:22:41,700
+awesome um strictly type code is is less readable but it's more important and ais will do a better
+
+318
+00:22:41,700 --> 00:22:45,940
+job writing strict types it's because they can lent that they can lent the code much better if
+
+319
+00:22:45,940 --> 00:22:50,200
+they're using strip type so at least the whole thing has been done in typescript which is fine
+
+320
+00:22:50,200 --> 00:23:01,180
+The only solid, really good reason to pick TypeScript over another compiled language would be if you were having libraries that needed to be shared.
+
+321
+00:23:01,180 --> 00:23:15,500
+And this has been the argument for Node from the very beginning, from the same code libraries, same code skills on the back end as in the web browser, front end and back end skills.
+
+322
+00:23:15,500 --> 00:23:16,780
+That's where Node comes from.
+
+323
+00:23:16,780 --> 00:23:21,760
+Hey, what if we put, you know, the optimize the JavaScript engine on the backend, then
+
+324
+00:23:21,760 --> 00:23:24,980
+people can write server side code and front side, and then they can call themselves full
+
+325
+00:23:24,980 --> 00:23:28,840
+stack engineers, which I've always hated that term for obvious reasons.
+
+326
+00:23:28,840 --> 00:23:31,080
+Anyway, that's where we are.
+
+327
+00:23:31,080 --> 00:23:32,960
+So that is a very solid reason.
+
+328
+00:23:32,960 --> 00:23:36,460
+And I actually get a sense that that's why OpenCode is doing it.
+
+329
+00:23:36,460 --> 00:23:43,840
+I can't prove that, obviously, but I feel like the reason OpenCode is so quick to adopt
+
+330
+00:23:43,840 --> 00:23:48,920
+a replacement for Electron is because their open code desktop, I don't know right now,
+
+331
+00:23:48,920 --> 00:23:54,120
+but I assume if this is their repo, that the open code desktop is probably largely run off
+
+332
+00:23:54,120 --> 00:23:59,680
+of JavaScript and CSS and HTML elements being modified and moved around and stuff. And the
+
+333
+00:23:59,680 --> 00:24:03,600
+only way you do that is with JavaScript. So if they're already doing that, and they've already
+
+334
+00:24:03,600 --> 00:24:09,280
+written some core logic to handle processing of queries, maybe submitting them off to the API and
+
+335
+00:24:09,280 --> 00:24:14,100
+all that and they have those even one library uh that's doing that kind of thing and i don't know
+
+336
+00:24:14,100 --> 00:24:21,060
+if they do have this but if they do then and that same library is driving some of the back end of
+
+337
+00:24:21,060 --> 00:24:26,220
+the command line interface and also the desktop interface then that makes a pretty solid argument
+
+338
+00:24:26,220 --> 00:24:30,680
+to stick with typescript and i would i would actually be there right along with them recommending
+
+339
+00:24:30,680 --> 00:24:36,180
+to use typescript for that thing and and i would get over my aversion for uh that i've already
+
+340
+00:24:36,180 --> 00:24:43,060
+talked about about why by why you know um languages like or javascript have been bad
+
+341
+00:24:43,060 --> 00:24:48,520
+not to mention that that you know they're much harder to deploy and bundle and and all of that
+
+342
+00:24:48,520 --> 00:24:55,700
+jazz um so and i i by the way i just to be fully disclosure here i i don't even know if you can
+
+343
+00:24:55,700 --> 00:25:00,760
+compile a type of program today i imagine it's probably possible and i just don't know i don't
+
+344
+00:25:00,760 --> 00:25:04,540
+know that it can be done that's why i don't i don't i'm not pretending to be an authority on
+
+345
+00:25:04,540 --> 00:25:10,520
+this i'm just seeking to understand the decisions so if you if you have any input again in the
+
+346
+00:25:10,520 --> 00:25:16,060
+comments to help me understand the decisions behind this and maybe it'll open my my mind to
+
+347
+00:25:16,060 --> 00:25:21,360
+writing some typescript um i've written javascript i've said i loved it in the past i it's been
+
+348
+00:25:21,360 --> 00:25:27,020
+traditionally a web technology for me but if javascript is the you know and css and html are
+
+349
+00:25:27,020 --> 00:25:32,580
+the new languages for gui widget interfaces that are accelerated with rust using whatever on the
+
+350
+00:25:32,580 --> 00:25:40,720
+backend and potentially also being used in some of the desktop interfaces for Linux, then I'm in.
+
+351
+00:25:40,720 --> 00:25:46,760
+I'm in. It's the right tool for the job if that's the case. So yeah, I don't know how to go there.
+
+352
+00:25:46,760 --> 00:25:53,280
+Let's go back and take a look. By the way, I have nothing to do with the comments on the screen.
+
+353
+00:25:53,280 --> 00:25:57,660
+I left the chat on the screen. I normally turn it off today, but I wanted to get some feedback
+
+354
+00:25:57,660 --> 00:26:01,680
+from people. So hopefully no one will say anything that destroys my video and makes me have to take
+
+355
+00:26:01,680 --> 00:26:06,180
+it down. Uh, but so far that doesn't, doesn't appear to have happened, but I do want to get
+
+356
+00:26:06,180 --> 00:26:12,860
+feedback while we're doing this. Okay. We're almost done. Uh, here I want to go back to wait,
+
+357
+00:26:12,860 --> 00:26:18,920
+what I pick draft battles. That was really funny. Where was I guys? Uh, here we go. Goodbye,
+
+358
+00:26:18,920 --> 00:26:28,960
+electron, uh, partners, a Python harness. Nice. Uh, manage automations. Uh, these list defects,
+
+359
+00:26:29,140 --> 00:26:32,600
+Like we know, the more we deploy, the less defects are produced.
+
+360
+00:26:32,600 --> 00:26:32,880
+Yes.
+
+361
+00:26:32,880 --> 00:26:40,000
+Manage automations in a full-width workbench showing full scripts and arguments in line
+
+362
+00:26:40,000 --> 00:26:42,700
+and inspect the sessions automations inside the details panel.
+
+363
+00:26:42,700 --> 00:26:45,900
+Edit automations in place without losing history.
+
+364
+00:26:45,900 --> 00:26:50,100
+Don't know what that is.
+
+365
+00:26:50,100 --> 00:26:50,900
+This is a changelog.
+
+366
+00:26:50,900 --> 00:26:54,240
+Auto compaction matches official providers.
+
+367
+00:26:54,240 --> 00:26:58,740
+Long sessions now compact before they grow slow and expensive.
+
+368
+00:26:59,140 --> 00:27:05,720
+and this is stuff related to the right to the general open code release um two levels of sub
+
+369
+00:27:05,720 --> 00:27:09,660
+agents by default this is interesting sub agents can now delegate to their own sub agents out of
+
+370
+00:27:09,660 --> 00:27:14,620
+the box this is really cool i wonder what that's going to do when when somebody like xqc says swarm
+
+371
+00:27:14,620 --> 00:27:23,620
+swarm swarm oh my god uh so rework sidebar navigation top tabs remain the default in
+
+372
+00:27:23,620 --> 00:27:24,840
+Streamline navigation now.
+
+373
+00:27:24,840 --> 00:27:28,500
+Tab tear outs, reopen closed windows.
+
+374
+00:27:28,500 --> 00:27:29,680
+This is all desktop crap.
+
+375
+00:27:29,680 --> 00:27:31,140
+I don't care.
+
+376
+00:27:31,140 --> 00:27:35,720
+I want to know more about the underlying engine that's being used.
+
+377
+00:27:35,720 --> 00:27:39,800
+I'm going to skip past this and see if I can find more about the underlying engine.
+
+378
+00:27:39,800 --> 00:27:42,060
+Richer image generation and live video progress.
+
+379
+00:27:42,060 --> 00:27:51,360
+So, okay, this actually is interesting because I have been wondering how to do image creation
+
+380
+00:27:51,360 --> 00:27:58,440
+and interaction and and how to dump images on on the open code engine i have not done any of this
+
+381
+00:27:58,440 --> 00:28:03,680
+yet i've been using ffmpeg to do transcription and cutting and all the manipulation of my videos
+
+382
+00:28:03,680 --> 00:28:11,680
+which by the way i took you know 2600 videos down to 337 with the assistance of ai um and open code
+
+383
+00:28:11,680 --> 00:28:17,500
+using the cloud pro model cloud code pro uh and sonnet frankly and i've had a lot of success with
+
+384
+00:28:17,500 --> 00:28:28,540
+so i strongly recommend that um i am curious to know if the gui desktop for open code offers
+
+385
+00:28:28,540 --> 00:28:32,540
+additional functionality that i'm missing out on because i'm such a command line guy
+
+386
+00:28:32,540 --> 00:28:36,860
+if anybody has any information about that i'd be really interested to know
+
+387
+00:28:36,860 --> 00:28:41,660
+but so far i feel like i can accomplish most everything that i would need to do
+
+388
+00:28:41,660 --> 00:28:46,780
+without without that because as long as i have the images i can just tell them
+
+389
+00:28:46,780 --> 00:28:50,760
+I can point OpenCode or I can point Claude at the images on my system and have them
+
+390
+00:28:50,760 --> 00:28:56,160
+analyze them while I'm doing other stuff.
+
+391
+00:28:56,160 --> 00:28:58,320
+GBD 6.3 Astro Prompt.
+
+392
+00:28:58,320 --> 00:28:59,780
+Okay, we knew that one was coming.
+
+393
+00:28:59,780 --> 00:29:03,120
+We're not going to talk about Astro now.
+
+394
+00:29:03,120 --> 00:29:07,340
+I need to do a full video on Astro Analysis and see if I like it.
+
+395
+00:29:07,340 --> 00:29:11,540
+Persistent variant with deadline reminders on OpenAPI keys.
+
+396
+00:29:11,540 --> 00:29:14,500
+Browser tab, mute controls.
+
+397
+00:29:14,500 --> 00:29:15,940
+Oh, that makes sense.
+
+398
+00:29:16,780 --> 00:29:22,540
+built-in browser wait what the desktop has a built-in browser it now runs on an isolated
+
+399
+00:29:22,540 --> 00:29:37,460
+sandbox with h.264 and hevc playback a mac that's cool yeah a great area of compilation because it
+
+400
+00:29:37,460 --> 00:29:40,900
+does compile and will also run native but you need essentially another little computer ahead
+
+401
+00:29:40,900 --> 00:29:49,480
+of time transpiling for ts yeah yeah yes arthur vader i love that little comment of yours
+
+402
+00:29:49,480 --> 00:29:55,380
+absolutely agree with that uh audible tab show a speaker badge with one one click mute
+
+403
+00:29:55,380 --> 00:30:03,680
+so so this this looks like open code is really kind of leaning into the let's just put the
+
+404
+00:30:03,680 --> 00:30:11,960
+browser i feel like that there's kind of two things happening at once there's the traditional
+
+405
+00:30:11,960 --> 00:30:23,960
+um desktop i see i feel like everybody is racing for the next gen ai driven web browser
+
+406
+00:30:23,960 --> 00:30:33,720
+i feel like they're kind of fighting for that space right now because i mean the number one
+
+407
+00:30:33,720 --> 00:30:40,940
+thing of your your omnibox in chrome is now basically just a prompt for an ai nobody reads
+
+408
+00:30:40,940 --> 00:30:49,980
+past the ai that comes at the top i mean raise your hand if you actually read the urls that come
+
+409
+00:30:49,980 --> 00:30:55,140
+after that i mean how much what percentage of time do you actually pass the ai stuff that's at
+
+410
+00:30:55,140 --> 00:31:03,920
+the very top you know i i think i think that most human beings are they're either not even going to
+
+411
+00:31:03,920 --> 00:31:09,860
+a web browser and you see chat gpt getting more and better and better i mean have you guys seen
+
+412
+00:31:09,860 --> 00:31:15,760
+chat gpt work mode it's insane there's an entire video about a guy of a guy it will interact
+
+413
+00:31:15,760 --> 00:31:20,440
+directly with your clicking on your web browser and do everything for you so you have you have
+
+414
+00:31:20,440 --> 00:31:27,720
+the you have that whole space of let's make chat gpt you know into the web browser the browser of
+
+415
+00:31:27,720 --> 00:31:38,320
+choice by people and yeah and then you also go back to uh everything else right you you have you
+
+416
+00:31:38,320 --> 00:31:43,780
+have you have chrome trying to do the whole thing by ai mode at the top and then and now you've got
+
+417
+00:31:43,780 --> 00:31:49,820
+open code adding a full-blown web browser with tabs and everything into the open code desktop
+
+418
+00:31:49,820 --> 00:31:54,520
+it's like just open open code desktop you don't need a web browser we got your browser right here
+
+419
+00:31:54,520 --> 00:31:57,660
+it's like a whole new take on the browser wars
+
+420
+00:31:57,660 --> 00:32:03,660
+tell me if i'm wrong in the comments tell me what's going what you think about that
+
+421
+00:32:03,660 --> 00:32:11,160
+do you what's going on with with this this new battle it's it's a battle for ai adoption is what
+
+422
+00:32:11,160 --> 00:32:20,260
+it is but more importantly it's a battle for the tool adoption that integrates with ai
+
+423
+00:32:20,260 --> 00:32:27,700
+and those tools they they're all taking this fight from a different angle some of them are saying
+
+424
+00:32:27,700 --> 00:32:33,680
+look you can use our tool but you got to use all our models other open code is like we're open we
+
+425
+00:32:33,680 --> 00:32:40,600
+don't care i actually think open code is going to be the next mozilla or the next mosaic i'm going
+
+426
+00:32:40,600 --> 00:32:46,240
+to say that again I really want this emphasized in the chapter and in this video the way things
+
+427
+00:32:46,240 --> 00:32:57,880
+are going I feel like open code is the mosaic of or the or the NCSA browser from for the new age
+
+428
+00:32:57,880 --> 00:33:02,680
+of AI I feel like that's where it's going for those of you don't understand what I'm talking
+
+429
+00:33:02,680 --> 00:33:18,320
+about when the internet first came out there was a web browser called mosaic um uh and it was a a
+
+430
+00:33:18,320 --> 00:33:26,040
+one of the very first web browsers and um there was another one it was called ncsa before that
+
+431
+00:33:26,040 --> 00:33:31,580
+so that was the very very first web browser of all time ncsa and mark andreas and i think his
+
+432
+00:33:31,580 --> 00:33:33,580
+name is. He made it up. He went on to become
+
+433
+00:33:33,580 --> 00:33:35,580
+super rich. I could be getting this
+
+434
+00:33:35,580 --> 00:33:37,360
+wrong. No, it was actually
+
+435
+00:33:37,360 --> 00:33:39,720
+NCSA Mosaic. It was actually
+
+436
+00:33:39,720 --> 00:33:41,600
+NCSA. And then people
+
+437
+00:33:41,600 --> 00:33:43,020
+just called it Mosaic after that.
+
+438
+00:33:43,020 --> 00:33:45,340
+Back when the internet was fun.
+
+439
+00:33:45,340 --> 00:33:49,580
+Yeah, so the point of Mosaic is
+
+440
+00:33:49,580 --> 00:33:49,920
+that
+
+441
+00:33:49,920 --> 00:33:53,520
+I mean, it was kind of, and then
+
+442
+00:33:53,520 --> 00:33:55,440
+for those who don't know, then Netscape came out.
+
+443
+00:33:55,440 --> 00:33:57,480
+It was the first proprietary. They decided
+
+444
+00:33:57,480 --> 00:33:59,500
+to depart from the standard, do whatever they wanted
+
+445
+00:33:59,500 --> 00:34:01,520
+to, starting with the blink command.
+
+446
+00:34:01,580 --> 00:34:05,940
+and backgrounds in fact i got a job because i showed a web page with a background i'm not even
+
+447
+00:34:05,940 --> 00:34:10,740
+kidding uh and everyone how did you do that because we they would just basically thumb their
+
+448
+00:34:10,740 --> 00:34:17,400
+nose at the standard and say we're going to do what we want and and now we're kind of seeing
+
+449
+00:34:17,400 --> 00:34:25,040
+this is kind of a user interface battle for between all the ais and i i would argue that
+
+450
+00:34:25,040 --> 00:34:39,060
+And the battle for consumer, like average consumer AIs is merging with the battle for development-based AIs.
+
+451
+00:34:39,060 --> 00:34:47,180
+And the reason I'm going to predict personally that OpenCode is going to emerge as the all-time dominant hero
+
+452
+00:34:47,180 --> 00:34:53,300
+is because it has placed itself independent from any AI engine, to a fault, to a point.
+
+453
+00:34:53,300 --> 00:35:11,820
+In fact, I understand from talking with friends that open code ChatGPT mode, which basically makes it so you don't have to use the application, is kind of in a gray area.
+
+454
+00:35:11,820 --> 00:35:18,360
+And there's rumors that you can actually have your account suspended if you use that instead of using the application.
+
+455
+00:35:18,520 --> 00:35:24,960
+Because ChatGPT has taken the position that we want this and we want you to use our tools.
+
+456
+00:35:24,960 --> 00:35:26,400
+We want control over the tool.
+
+457
+00:35:26,400 --> 00:35:35,220
+And I think if history has proven anything, it's that at first there's an open standard for the whole tool.
+
+458
+00:35:35,220 --> 00:35:36,160
+Everybody uses it.
+
+459
+00:35:36,160 --> 00:35:40,720
+And then some company comes along and takes that open standard and really capitalizes it
+
+460
+00:35:40,720 --> 00:35:45,200
+and makes a better proprietary version of the open standard that everybody uses from then on.
+
+461
+00:35:45,200 --> 00:35:46,380
+Sound familiar?
+
+462
+00:35:47,560 --> 00:35:53,320
+how many of you are using Chrome? If you go by the statistics, I think it's something like 92%
+
+463
+00:35:53,320 --> 00:35:59,740
+of the internet uses Chrome. And look, I'm not speaking on what I think of that. I'm just telling
+
+464
+00:35:59,740 --> 00:36:07,120
+you that's where we landed. And so anyway, OpenCode, I think it's got a shot at doing that.
+
+465
+00:36:07,120 --> 00:36:12,300
+So, and basically reading this information about OpenCode's changes to the web browser
+
+466
+00:36:12,300 --> 00:36:17,540
+embedded in the desktop, which I have never even used, suggests to me that they're shooting for
+
+467
+00:36:17,560 --> 00:36:28,300
+for interactive desktop-ish GUI users, at least in the development space, but possibly greater than that.
+
+468
+00:36:28,300 --> 00:36:34,140
+I think most people's first use of AI is Gemini because they're using it in the web browser.
+
+469
+00:36:34,140 --> 00:36:36,860
+The second is probably ChatGPT because they want to put it on their phone.
+
+470
+00:36:36,860 --> 00:36:42,880
+After that, they're wanting to do serious stuff, and they're trying to look at different models.
+
+471
+00:36:42,880 --> 00:36:47,380
+In order to use different models, the best way to use multiple models from different providers
+
+472
+00:36:47,380 --> 00:36:48,300
+is open code.
+
+473
+00:36:48,300 --> 00:36:50,860
+That's my take.
+
+474
+00:36:50,860 --> 00:36:54,300
+RandomDev says,
+
+475
+00:36:54,300 --> 00:36:56,060
+on Microsoft Conference 2,
+
+476
+00:36:56,060 --> 00:36:57,020
+live install Chrome
+
+477
+00:36:57,020 --> 00:36:58,140
+because Edge didn't work.
+
+478
+00:36:58,140 --> 00:37:02,220
+You still have an escape box somewhere?
+
+479
+00:37:02,220 --> 00:37:04,140
+You have an actual...
+
+480
+00:37:04,140 --> 00:37:05,200
+Yeah, anyway.
+
+481
+00:37:05,200 --> 00:37:06,960
+Smaller delta updates
+
+482
+00:37:06,960 --> 00:37:08,000
+and app image auto-updates.
+
+483
+00:37:08,000 --> 00:37:08,800
+Desktop updates now.
+
+484
+00:37:08,800 --> 00:37:10,240
+Apply verified binary deltas
+
+485
+00:37:10,240 --> 00:37:10,980
+instead of reloading
+
+486
+00:37:10,980 --> 00:37:11,780
+a full app each time.
+
+487
+00:37:11,780 --> 00:37:12,780
+Okay.
+
+488
+00:37:12,780 --> 00:37:16,300
+They're using Linux app images.
+
+489
+00:37:16,300 --> 00:37:16,720
+Oh.
+
+490
+00:37:17,380 --> 00:37:21,180
+I hate app images, but don't get me started.
+
+491
+00:37:21,180 --> 00:37:22,800
+Nix gains native desktop package.
+
+492
+00:37:22,800 --> 00:37:23,960
+That's cool.
+
+493
+00:37:23,960 --> 00:37:26,900
+They're definitely into Nix, most people are.
+
+494
+00:37:26,900 --> 00:37:28,600
+It just chromium underneath, which is weird.
+
+495
+00:37:28,600 --> 00:37:31,600
+Why would you have to if it didn't work, right?
+
+496
+00:37:31,600 --> 00:37:35,640
+I know, MCP server skills gateway and company sign in.
+
+497
+00:37:35,640 --> 00:37:37,960
+Connected MCP servers now expose their own skills.
+
+498
+00:37:37,960 --> 00:37:40,880
+Oh, wow, that is really cool.
+
+499
+00:37:40,880 --> 00:37:42,800
+For those of you don't know what MCP,
+
+500
+00:37:42,800 --> 00:37:45,140
+it doesn't stand for Massacre Control Program
+
+501
+00:37:45,140 --> 00:37:51,080
+If you saw Tron, when they named it MCP, they had to, did they, at least one person involved
+
+502
+00:37:51,080 --> 00:37:55,540
+in that decision had to see Tron, original 80s Tron.
+
+503
+00:37:55,540 --> 00:38:00,720
+Every time I see MCP, I can't think of anything else.
+
+504
+00:38:00,720 --> 00:38:03,260
+I have to show you what I mean by that.
+
+505
+00:38:03,260 --> 00:38:13,960
+There's the MCP.
+
+506
+00:38:15,140 --> 00:38:24,520
+Okay, I can't, I'm going to get demonetized.
+
+507
+00:38:24,520 --> 00:38:31,760
+Anyway, I just could not, how's it going?
+
+508
+00:38:31,760 --> 00:38:33,960
+All right, we're making a video here.
+
+509
+00:38:33,960 --> 00:38:34,600
+We're almost done.
+
+510
+00:38:34,600 --> 00:38:36,900
+So, breaking changes, desktop GUI plugins removed,
+
+511
+00:38:36,900 --> 00:38:39,040
+PsychoScript ahead of Stable.
+
+512
+00:38:39,040 --> 00:38:41,360
+I will go to desktop and the embedded web UI,
+
+513
+00:38:41,360 --> 00:38:43,400
+now run on Rune instead of Electron.
+
+514
+00:38:43,400 --> 00:38:44,300
+Let's read about this.
+
+515
+00:38:45,120 --> 00:38:48,260
+and SolidJS.
+
+516
+00:38:48,260 --> 00:38:52,020
+Is that yet another JavaScript framework?
+
+517
+00:38:52,020 --> 00:38:54,020
+God, I cannot keep up.
+
+518
+00:38:54,020 --> 00:38:57,060
+The beta desktop channel is retired.
+
+519
+00:38:57,060 --> 00:39:01,160
+Only OpenCodeLatest and OpenCodeDev publish.
+
+520
+00:39:01,160 --> 00:39:03,860
+GUI Plug is moving to PsychoScript.
+
+521
+00:39:03,860 --> 00:39:08,260
+As GUI Plug has approached their stable release,
+
+522
+00:39:08,260 --> 00:39:10,620
+old Electron and Legacy GUI Plugins now run on PsychoScript
+
+523
+00:39:10,620 --> 00:39:11,420
+instead of Electron.
+
+524
+00:39:11,420 --> 00:39:14,600
+Electron SolidJS runtime.
+
+525
+00:39:14,820 --> 00:39:19,100
+So existing GUI plugins will need to be updated.
+
+526
+00:39:19,100 --> 00:39:20,740
+Server and 2A entry points keep working.
+
+527
+00:39:20,740 --> 00:39:23,320
+We have no further plans to change the plugin runtime
+
+528
+00:39:23,320 --> 00:39:25,240
+and plan to move GUI plugins to stable soon.
+
+529
+00:39:25,240 --> 00:39:27,440
+Yeah, right.
+
+530
+00:39:27,440 --> 00:39:33,920
+Everybody just groaned.
+
+531
+00:39:33,920 --> 00:39:36,980
+All the early adopters just seriously groaned.
+
+532
+00:39:36,980 --> 00:39:41,080
+They just had the rug pulled out of them
+
+533
+00:39:41,080 --> 00:39:42,380
+and they got to port everything
+
+534
+00:39:42,380 --> 00:39:43,640
+because they have a breaking change.
+
+535
+00:39:43,760 --> 00:39:45,200
+It sounds like NeoVim development.
+
+536
+00:39:45,200 --> 00:39:48,920
+Oh, we promise it's the last one.
+
+537
+00:39:48,920 --> 00:39:52,200
+This is the web world, web fatigue.
+
+538
+00:39:52,200 --> 00:39:57,180
+I don't even know what SolidJS is.
+
+539
+00:39:57,180 --> 00:40:00,500
+I probably should care, but I don't.
+
+540
+00:40:00,500 --> 00:40:01,720
+I don't care about these GUIs.
+
+541
+00:40:01,720 --> 00:40:06,940
+If I ever start writing a GUI and I need to be able to understand the code that my AI makes for me,
+
+542
+00:40:06,940 --> 00:40:09,420
+I will learn it, but right now I don't care.
+
+543
+00:40:10,280 --> 00:40:12,620
+Seriously, like how your GUI widgets work
+
+544
+00:40:12,620 --> 00:40:15,480
+is one of the most vibe-codable things in the world.
+
+545
+00:40:15,480 --> 00:40:18,520
+I really don't care.
+
+546
+00:40:18,520 --> 00:40:19,780
+I just want my button to work.
+
+547
+00:40:19,780 --> 00:40:24,120
+So Solid is similar to Preact.
+
+548
+00:40:24,120 --> 00:40:24,820
+Oh, is it?
+
+549
+00:40:24,820 --> 00:40:27,640
+And you remember why Preact was created, right?
+
+550
+00:40:27,640 --> 00:40:30,540
+One of my biggest medium posts of all time
+
+551
+00:40:30,540 --> 00:40:32,640
+was why you should use Preact instead of React
+
+552
+00:40:32,640 --> 00:40:34,280
+because React was not open source software
+
+553
+00:40:34,280 --> 00:40:35,780
+according to several resources.
+
+554
+00:40:35,780 --> 00:40:39,640
+This is going way back to 2020, 2019.
+
+555
+00:40:40,280 --> 00:40:50,520
+and now that that's all changed spell js is awesome yeah yeah spell js is the one i would
+
+556
+00:40:50,520 --> 00:40:56,300
+have gotten into if i was going to do a framework but i i i really liked uh the one from mr angular
+
+557
+00:40:56,300 --> 00:41:01,360
+who left the angular world what's it called god i can't remember it now i feel really bad it was
+
+558
+00:41:01,360 --> 00:41:06,100
+the most progressive you could you could add on to it where you didn't have to bite off on the
+
+559
+00:41:06,100 --> 00:41:13,660
+entire react ecosystem uh before it's stabilized yeah that's the web fatigue that's web framework
+
+560
+00:41:13,660 --> 00:41:19,920
+fatigue a navigation layout through legacy views okay web links open in default browser
+
+561
+00:41:19,920 --> 00:41:25,360
+open on your os default browser instead of built-in browser oh that's interesting
+
+562
+00:41:25,360 --> 00:41:32,300
+remember that thing i said about open code trying to become the web browser looks like they gave up
+
+563
+00:41:32,300 --> 00:41:39,680
+on that um that makes sense though because people have strong opinions about the web browser they
+
+564
+00:41:39,680 --> 00:41:49,640
+want to have used uh so uh hold shift when right clicking blah blah blah wait what if you want to
+
+565
+00:41:49,640 --> 00:41:53,620
+open it in the open codes browser this means that they had enough people complain about their
+
+566
+00:41:53,620 --> 00:41:57,940
+attempt to take over the browser market that they added a setting and changed the default to open
+
+567
+00:41:57,940 --> 00:42:06,680
+the person's web browser but it means they at least attempted it so you guys
+
+568
+00:42:06,680 --> 00:42:11,380
+are trying different browsers you can keep doing that that's fine the arc
+
+569
+00:42:11,380 --> 00:42:16,700
+browser is gone it was flex oh boy platforms and browser download desktop
+
+570
+00:42:16,700 --> 00:42:22,640
+requires a mac os windows and Linux DLC 2.3.1 when browser is enabled desktop
+
+571
+00:42:22,640 --> 00:42:29,960
+downloads about a 200 megabyte browser engine
+
+572
+00:42:29,960 --> 00:42:31,320
+in the background shortly after launch.
+
+573
+00:42:31,320 --> 00:42:41,720
+Okay, so they factored out the browser completely now
+
+574
+00:42:41,720 --> 00:42:45,500
+so you don't even have to have it downloaded.
+
+575
+00:42:45,500 --> 00:42:46,160
+That's interesting.
+
+576
+00:42:46,160 --> 00:42:50,260
+I bet that's probably because of the lighter weightness
+
+577
+00:42:50,260 --> 00:42:52,100
+of the new whatever desktop they're doing.
+
+578
+00:42:52,220 --> 00:42:53,100
+I mean, their integration.
+
+579
+00:42:53,100 --> 00:42:56,220
+Desktop environment variables, open code disabled, blah, blah, blah.
+
+580
+00:42:56,220 --> 00:43:00,340
+Web UI, new browsers and cookie-free pairings are required.
+
+581
+00:43:00,340 --> 00:43:03,200
+Newer browsers are required.
+
+582
+00:43:03,200 --> 00:43:09,840
+The embedded open code serve Web UI.
+
+583
+00:43:09,840 --> 00:43:15,040
+Requires WebAssembly, JSPI, Chrome, and Edge.
+
+584
+00:43:15,040 --> 00:43:16,400
+You've got to be kidding me.
+
+585
+00:43:22,220 --> 00:43:26,820
+Are they writing web components in Rust
+
+586
+00:43:26,820 --> 00:43:28,060
+and using them in WebAssembly?
+
+587
+00:43:28,060 --> 00:43:29,820
+Disney did.
+
+588
+00:43:29,820 --> 00:43:38,060
+Chrome or Edge, Firefox 153, Safari.
+
+589
+00:43:38,060 --> 00:43:42,140
+All iPhone and iPad browsers.
+
+590
+00:43:42,140 --> 00:43:43,340
+Web GPU is optional.
+
+591
+00:43:43,340 --> 00:43:48,060
+You can have...
+
+592
+00:43:48,060 --> 00:43:56,740
+running some version of gpu code in your web browser makes me really grown
+
+593
+00:43:56,740 --> 00:44:06,040
+repairing browser sessions open code session cookies no longer are i don't care kind of some
+
+594
+00:44:06,040 --> 00:44:13,740
+reverse proxy cache okay desktop only file previews okay next cli flake package temporarily omits
+
+595
+00:44:13,740 --> 00:44:15,200
+the embedded web UI.
+
+596
+00:44:15,200 --> 00:44:17,140
+What?
+
+597
+00:44:17,140 --> 00:44:20,360
+Apparently they've removed
+
+598
+00:44:20,360 --> 00:44:21,920
+the web UI or they've made it modular.
+
+599
+00:44:21,920 --> 00:44:24,140
+That's interesting.
+
+600
+00:44:24,140 --> 00:44:26,340
+I wonder if that had something
+
+601
+00:44:26,340 --> 00:44:27,440
+to do with the move to Rune.
+
+602
+00:44:27,440 --> 00:44:30,080
+Maybe it doesn't have as broad
+
+603
+00:44:30,080 --> 00:44:32,520
+spectrum support
+
+604
+00:44:32,520 --> 00:44:34,240
+for the web framework
+
+605
+00:44:34,240 --> 00:44:35,160
+like Electron does.
+
+606
+00:44:35,160 --> 00:44:38,520
+That'd be interesting to know.
+
+607
+00:44:38,520 --> 00:44:43,340
+You can say that the
+
+608
+00:44:43,340 --> 00:44:47,560
+The OpenCode desktop just provides better overlay if you're running more agents and built-in
+
+609
+00:44:47,560 --> 00:44:47,840
+browser.
+
+610
+00:44:47,840 --> 00:44:49,140
+Other functionality is the same.
+
+611
+00:44:49,140 --> 00:44:51,800
+I do like that.
+
+612
+00:44:51,800 --> 00:44:54,200
+And I think that's probably why they wrote it all in TypeScript.
+
+613
+00:44:54,200 --> 00:44:56,600
+And for that, I can't fault them.
+
+614
+00:44:56,600 --> 00:45:04,440
+I think it probably makes it easier for them to call into the OpenCode, open to the Claude,
+
+615
+00:45:04,440 --> 00:45:06,200
+because Claude's all TypeScript, too.
+
+616
+00:45:08,120 --> 00:45:16,940
+And, yeah, so, and I used GitHub Copilot plugin for, like, four or five months on a really major project, and I will never touch it again.
+
+617
+00:45:16,940 --> 00:45:18,920
+Not after OpenCode.
+
+618
+00:45:18,920 --> 00:45:21,580
+After the latest OpenCode, I just won't touch it.
+
+619
+00:45:21,580 --> 00:45:29,600
+It's, like, they are so far behind how amazing OpenCode is just from a user experience on the command line.
+
+620
+00:45:29,600 --> 00:45:33,020
+I don't even want anything to do with GitHub Copilot ever again.
+
+621
+00:45:33,020 --> 00:45:37,460
+And I was a massive, massive fan of it last year about the same time.
+
+622
+00:45:38,120 --> 00:45:46,220
+um standard cli builds npm homebrew aur i mean when i found out that open code can
+
+623
+00:45:46,220 --> 00:45:55,020
+encapsulate the cloud code pro installation and use my subscription without having to add an api
+
+624
+00:45:55,020 --> 00:46:00,100
+to do you know to get which is a completely different billing thing i was a hundred percent
+
+625
+00:46:00,100 --> 00:46:05,600
+sold and then somebody told me you can do the same thing with your chat gpt account and and use your
+
+626
+00:46:05,600 --> 00:46:10,420
+subscribe account or $20 a month subscription account versus paying for the much more expensive
+
+627
+00:46:10,420 --> 00:46:15,940
+API token approach, which you can only do. Copilot doesn't do any of this encapsulation stuff like
+
+628
+00:46:15,940 --> 00:46:22,780
+OpenCode does. I was like, I am never, ever looking at anything else again. Yeah. Copilot
+
+629
+00:46:22,780 --> 00:46:27,980
+was good at the time, but it quickly, at the time, people were saying, no, OpenCode just doesn't do
+
+630
+00:46:27,980 --> 00:46:32,800
+it. OpenCode just doesn't cut it. I remember people in my chat saying, OpenCode's too buggy.
+
+631
+00:46:32,860 --> 00:46:40,900
+don't even try. And the acceleration from that time to now is overwhelming. I mean, it's just,
+
+632
+00:46:40,900 --> 00:46:51,120
+you know, it's just gone so far. Configure what you need based on the docs. Yeah.
+
+633
+00:46:51,120 --> 00:46:57,980
+Yeah. And the fact that the desktop is built on top of the command line and they're using the same
+
+634
+00:46:57,980 --> 00:47:05,220
+code base one it justifies typescript completely and two it makes a lot of practical sense from a
+
+635
+00:47:05,220 --> 00:47:09,220
+design perspective it means they're going to be able to iterate a lot faster which means they're
+
+636
+00:47:09,220 --> 00:47:16,400
+going to be able to stay ahead of of of copilot they are and you know what i one of the things i
+
+637
+00:47:16,400 --> 00:47:19,760
+liked about github copilot and the github command line tools is written in go and i really do like
+
+638
+00:47:19,760 --> 00:47:25,000
+the interface the fact they pick go for a single binary but that that might end up hobbling them
+
+639
+00:47:25,000 --> 00:47:26,780
+when it comes to integration with other tools,
+
+640
+00:47:26,780 --> 00:47:28,260
+particularly cloud code.
+
+641
+00:47:28,260 --> 00:47:31,300
+I don't know if there's any interactions
+
+642
+00:47:31,300 --> 00:47:33,140
+between the underlying thing other than,
+
+643
+00:47:33,140 --> 00:47:34,780
+I mean, I don't know if it's inspecting the code
+
+644
+00:47:34,780 --> 00:47:36,360
+that it's using or, you know,
+
+645
+00:47:36,360 --> 00:47:38,080
+because it's all open and it's not compiled.
+
+646
+00:47:38,080 --> 00:47:40,280
+So, or if there's like a layer of abstraction
+
+647
+00:47:40,280 --> 00:47:41,920
+or if they're just using the arguments
+
+648
+00:47:41,920 --> 00:47:43,880
+to cloud code from the command line.
+
+649
+00:47:43,880 --> 00:47:45,800
+I have no idea how that interaction happens.
+
+650
+00:47:45,800 --> 00:47:46,280
+I don't care.
+
+651
+00:47:46,280 --> 00:47:47,140
+It just works.
+
+652
+00:47:47,140 --> 00:47:49,480
+Really, really solidly works for me.
+
+653
+00:47:53,000 --> 00:48:01,160
+people just the technologies i agree um people pretending copilot was a fad no people okay
+
+654
+00:48:01,160 --> 00:48:07,080
+copilot in the web browser in vs code was a joke i mean it was an absolute joke i don't need
+
+655
+00:48:07,080 --> 00:48:13,480
+auto completion of every single bit of open source code that microsoft has stolen over
+
+656
+00:48:13,480 --> 00:48:21,160
+10 years to make vs code work with ai i didn't need that i never needed that the agentic stuff
+
+657
+00:48:21,160 --> 00:48:31,000
+yes please i yes please yes hell yes so default behavior and config changes
+
+658
+00:48:31,000 --> 00:48:36,360
+cloud and gpt context limits cloud models above 432k now cap at 4300 token access crosstalk
+
+659
+00:48:36,360 --> 00:48:43,240
+providers including cloud agent subscriptions auto compacting near to match the tropics default of
+
+660
+00:48:43,240 --> 00:48:53,140
+1M for models. On direct open AI API case GPT sole and Terra cap at 500,000. I've been using GPT
+
+661
+00:48:53,140 --> 00:49:03,580
+Luna a lot at work and it's been working fine for operations tests, not heavy duty stuff.
+
+662
+00:49:07,180 --> 00:49:15,400
+Yeah, console working space, timeouts, desktop settings, upgrades to CPU floor, open Echo
+
+663
+00:49:15,400 --> 00:49:16,400
+plugin.
+
+664
+00:49:16,400 --> 00:49:22,340
+I wanted to get through this because I actually want to read more about the Rust stuff.
+
+665
+00:49:22,340 --> 00:49:26,300
+I didn't mean for this to be a change log review.
+
+666
+00:49:26,300 --> 00:49:28,340
+Yeah, what, what?
+
+667
+00:49:28,340 --> 00:49:30,500
+Open experimental API generate speech?
+
+668
+00:49:30,500 --> 00:49:33,220
+Oh, my God.
+
+669
+00:49:33,220 --> 00:49:36,260
+Word to word, time segments plus custom consoles and real-time providers.
+
+670
+00:49:36,260 --> 00:49:41,020
+I'm already using, you guys know I'm using Super Whisperer for all of my text conversion,
+
+671
+00:49:41,020 --> 00:49:43,280
+which applies across the board to anything on my system.
+
+672
+00:49:43,280 --> 00:49:45,020
+I think that's the preferred workflow.
+
+673
+00:49:45,020 --> 00:49:47,000
+I don't think I will ever change that.
+
+674
+00:49:47,000 --> 00:49:48,440
+I've got a lifetime sub to that.
+
+675
+00:49:48,440 --> 00:49:55,380
+This per tool voice translation stuff doesn't appeal to me as much.
+
+676
+00:49:55,380 --> 00:49:59,840
+They're doing a development on the CLI rewrite in Rust.
+
+677
+00:49:59,840 --> 00:50:02,280
+Oh, really?
+
+678
+00:50:02,280 --> 00:50:05,240
+OpenCode native?
+
+679
+00:50:06,260 --> 00:50:07,200
+Does that include the desktop?
+
+680
+00:50:07,200 --> 00:50:09,000
+I'm going to click on that.
+
+681
+00:50:09,000 --> 00:50:16,160
+This sounds important.
+
+682
+00:50:16,160 --> 00:50:16,940
+We've got to read this.
+
+683
+00:50:16,940 --> 00:50:19,440
+Why am I reading this, and why am I so important?
+
+684
+00:50:19,440 --> 00:50:21,740
+Because I have read.
+
+685
+00:50:21,740 --> 00:50:22,760
+There's two things.
+
+686
+00:50:22,760 --> 00:50:23,600
+This is the reason.
+
+687
+00:50:23,600 --> 00:50:25,240
+I've already talked about this, so I'm going to say it again, though.
+
+688
+00:50:25,240 --> 00:50:29,300
+The reason that I am interested in this release more than anything,
+
+689
+00:50:29,300 --> 00:50:33,100
+and I'm making a video about it, is because I'm trying to answer one question.
+
+690
+00:50:33,600 --> 00:50:37,680
+do I, rwxrob, need to learn Rust?
+
+691
+00:50:37,680 --> 00:50:41,720
+That's the question I'm asking.
+
+692
+00:50:41,720 --> 00:50:48,580
+And so far, this review has suggested
+
+693
+00:50:48,580 --> 00:50:50,240
+it would be nice to learn Rust,
+
+694
+00:50:50,240 --> 00:50:51,920
+but it hasn't made it mandatory.
+
+695
+00:50:51,920 --> 00:50:56,580
+And we might uncover some things here.
+
+696
+00:50:56,580 --> 00:50:57,580
+We might uncover some things,
+
+697
+00:50:57,580 --> 00:50:59,660
+like if I want to make a command line plugin module,
+
+698
+00:50:59,660 --> 00:51:01,260
+then I'm going to need to write it in Rust.
+
+699
+00:51:01,460 --> 00:51:07,940
+If I want to extend a future version of code by write my own skill or write some sort of
+
+700
+00:51:07,940 --> 00:51:10,980
+plugin or something, and it's going to use some sort of Rust integration with Tommel
+
+701
+00:51:10,980 --> 00:51:16,180
+configuration, I made the logo, by the way, then I am going to want to learn Rust for
+
+702
+00:51:16,180 --> 00:51:17,280
+that, but it wouldn't be mandatory.
+
+703
+00:51:17,280 --> 00:51:22,860
+There's another reason to learn Rust that has been looming that's a separate topic that
+
+704
+00:51:22,860 --> 00:51:27,940
+I'll talk about a lot more tomorrow in my upskilling, and that is embedded computing
+
+705
+00:51:27,940 --> 00:51:39,800
+for the AI, the coming AI robotics age, which is the next big thing. I would bet any bit of my
+
+706
+00:51:39,800 --> 00:51:47,120
+last salary for the rest of my life on this prophecy, the next big wave, just like the
+
+707
+00:51:47,120 --> 00:51:54,000
+internet and PCs and the wheel, for God's sake, is going to be AI driven robotics. It already is.
+
+708
+00:51:54,560 --> 00:51:58,440
+And people are doing it just like ARPANET was around in 1987.
+
+709
+00:51:58,440 --> 00:52:00,680
+But it hasn't hit mainstream.
+
+710
+00:52:00,680 --> 00:52:07,800
+And I think that the biggest place to get a really kick-ass, amazing job
+
+711
+00:52:07,800 --> 00:52:11,660
+is going to be embedded device programming.
+
+712
+00:52:11,660 --> 00:52:15,820
+I think it's going to be embedded device programming.
+
+713
+00:52:15,820 --> 00:52:20,960
+And so I have been focusing all of my skill set on developing those skills.
+
+714
+00:52:20,960 --> 00:52:23,960
+Because whether I'm alive or not, I really wanted to do that.
+
+715
+00:52:23,980 --> 00:52:25,440
+Plus, I really love embedded development.
+
+716
+00:52:25,440 --> 00:52:30,040
+I've been playing Shensen.io and playing, you know, learning assembly or a form of assembly.
+
+717
+00:52:30,040 --> 00:52:34,300
+I've been, you know, always intrigued by SIA on the low level.
+
+718
+00:52:34,300 --> 00:52:38,180
+And so that has caused me to really, really seriously look at Rust.
+
+719
+00:52:38,180 --> 00:52:43,660
+Amazing streamers and other people have been using Rust to do low-level security things,
+
+720
+00:52:43,660 --> 00:52:49,040
+writing their own hypervisors that then they can understand how Windows internals are working
+
+721
+00:52:49,040 --> 00:52:53,740
+and all kinds of amazing things that they've been doing in Rust at their very lowest level.
+
+722
+00:52:53,880 --> 00:52:58,840
+then, of course, we have the whole Rust support in the Linux kernel, which is a thing. For a while,
+
+723
+00:52:58,840 --> 00:53:03,580
+it was kind of mythical, and people were talking about it. It hadn't really been adopted. But in
+
+724
+00:53:03,580 --> 00:53:09,820
+2027, we're not quite there yet, but in 2027, you know, Rust is a pretty solid part of the Linux
+
+725
+00:53:09,820 --> 00:53:16,200
+kernel. I mean, it's not part of the Linux kernel. It's still allowed for mod probe plug-in
+
+726
+00:53:16,200 --> 00:53:22,540
+development. It's not, no part of the kernel is written in Rust. But Firecracker, for the best
+
+727
+00:53:22,540 --> 00:53:28,520
+micro vm platform on the planet was written in rust all of the hyper fast super good i mean rip
+
+728
+00:53:28,520 --> 00:53:33,400
+grip doesn't convince me right things like that they don't even the terminals don't convince me
+
+729
+00:53:33,400 --> 00:53:37,080
+to learn rust that's like really great i'm happy for them you can write that i'll use your tool
+
+730
+00:53:37,080 --> 00:53:43,760
+i'll i'll praise your tool i don't need to learn it if if i need to write code you know fast quickly
+
+731
+00:53:43,760 --> 00:53:49,480
+and well that can be reused by the skill set across the board and i need to be compliant with
+
+732
+00:53:49,480 --> 00:53:57,000
+government of the United States has a requirement that no new systems shall be built in any language
+
+733
+00:53:57,000 --> 00:54:01,280
+that doesn't deal with memory safety properly. It doesn't matter what I think about the unsafe
+
+734
+00:54:01,280 --> 00:54:05,340
+and all of that and rust. The government of the United States, which is where a lot of
+
+735
+00:54:05,340 --> 00:54:10,860
+security software gets written as well, requires a language that doesn't do that. And there's only
+
+736
+00:54:10,860 --> 00:54:18,820
+two that do. Go and rust. They're basically saying you can't write anything for us in C.
+
+737
+00:54:19,200 --> 00:54:27,060
+So if based on all of that, and everybody knows how much I love Go, and Go is hands down the best command utility tool.
+
+738
+00:54:27,060 --> 00:54:30,540
+As far as I'm concerned, it's the best tool for that sort of thing.
+
+739
+00:54:30,540 --> 00:54:34,560
+But Rust is definitely the best thing for the lower level stuff.
+
+740
+00:54:34,560 --> 00:54:40,160
+And I don't think Rob Pike himself would claim that was ever his intention when he created Go.
+
+741
+00:54:40,160 --> 00:54:45,260
+It was to create low level, writing your own hypervisors and OSs and stuff.
+
+742
+00:54:45,260 --> 00:54:48,000
+And you can do that in Rust very effectively, apparently.
+
+743
+00:54:48,080 --> 00:54:52,200
+You can do it in Zig as well, which I have also considered, but that's not as mainstream
+
+744
+00:54:52,200 --> 00:54:53,900
+as Rust, and I don't think that will get the adoption.
+
+745
+00:54:53,900 --> 00:54:59,860
+So let's read about the OpenCodeNative preview in Rust so that I can decide if I need to
+
+746
+00:54:59,860 --> 00:55:01,000
+start learning it.
+
+747
+00:55:01,000 --> 00:55:08,420
+OpenCodeNative is a new terminal client for OpenCode written in Rust from AnomalyCode,
+
+748
+00:55:08,420 --> 00:55:09,720
+the same people that did OpenCode.
+
+749
+00:55:09,720 --> 00:55:17,780
+It looks at works like OpenCode2E, the terminal UI, and uses the same server, which is included
+
+750
+00:55:17,780 --> 00:55:18,300
+in the download.
+
+751
+00:55:18,300 --> 00:55:19,480
+Do they have a server behind it?
+
+752
+00:55:19,480 --> 00:55:20,340
+That makes sense.
+
+753
+00:55:20,340 --> 00:55:22,820
+God, I just love their whole architecture.
+
+754
+00:55:22,820 --> 00:55:25,500
+This is a preview.
+
+755
+00:55:25,500 --> 00:55:26,820
+We have not run it on Linux 64.
+
+756
+00:55:26,820 --> 00:55:28,520
+Mac OS Windows or Linux AMB.
+
+757
+00:55:28,520 --> 00:55:30,440
+ARM 64 files are built the same way,
+
+758
+00:55:30,440 --> 00:55:31,300
+but we have not tried them yet.
+
+759
+00:55:31,300 --> 00:55:34,440
+That's why I have a Linux 64 machine,
+
+760
+00:55:34,440 --> 00:55:37,380
+which WSL2 qualifies for that.
+
+761
+00:55:37,380 --> 00:55:40,080
+It also means I can play Dota 2 on my computer,
+
+762
+00:55:40,080 --> 00:55:42,820
+which I know you can do on Linux, too.
+
+763
+00:55:42,820 --> 00:55:44,120
+I don't want to hear about it.
+
+764
+00:55:44,120 --> 00:55:46,000
+And Swift, how about that?
+
+765
+00:55:46,000 --> 00:55:47,440
+You can't do that on Linux, period.
+
+766
+00:55:47,780 --> 00:55:48,380
+I tried it.
+
+767
+00:55:48,380 --> 00:55:52,940
+What's new since 0.1.0, preview 5.
+
+768
+00:55:52,940 --> 00:55:56,940
+Unified Subagent pop-up and Child Session Chrome?
+
+769
+00:55:56,940 --> 00:56:02,940
+Well, this feels like that this project hasn't caught up
+
+770
+00:56:02,940 --> 00:56:04,920
+with the desktop stuff happening with Roon yet.
+
+771
+00:56:04,920 --> 00:56:07,980
+If I'm guessing, when was this posted?
+
+772
+00:56:07,980 --> 00:56:11,900
+Last week.
+
+773
+00:56:11,900 --> 00:56:16,800
+Why would they have Unified Subagent pop-up
+
+774
+00:56:16,800 --> 00:56:17,900
+and child session Chrome.
+
+775
+00:56:17,900 --> 00:56:21,200
+Replaces the inline bottom row
+
+776
+00:56:21,200 --> 00:56:22,280
+of floating floor pop-ups
+
+777
+00:56:22,280 --> 00:56:23,500
+that is your shell script's terminals.
+
+778
+00:56:23,500 --> 00:56:26,460
+Type to filter.
+
+779
+00:56:26,460 --> 00:56:28,520
+Child sessions hide the prompt.
+
+780
+00:56:28,520 --> 00:56:32,400
+I don't understand the Chrome referencer.
+
+781
+00:56:32,400 --> 00:56:38,680
+You said that because of AI,
+
+782
+00:56:38,680 --> 00:56:40,060
+Rust is going to become the common language.
+
+783
+00:56:40,060 --> 00:56:43,660
+I don't think Rust is easier to write
+
+784
+00:56:43,660 --> 00:56:44,680
+with AI than Go is.
+
+785
+00:56:46,040 --> 00:56:49,120
+I think the argument that...
+
+786
+00:56:49,120 --> 00:56:53,260
+Look, I don't think there's enough data
+
+787
+00:56:53,260 --> 00:56:58,420
+to decide whether AI can write Rust better than C.
+
+788
+00:56:58,420 --> 00:57:05,280
+Rust is definitely better...
+
+789
+00:57:05,280 --> 00:57:07,400
+This is a really big question mark.
+
+790
+00:57:07,400 --> 00:57:10,880
+Honestly, I do not have an opinion on that yet.
+
+791
+00:57:10,880 --> 00:57:15,620
+In the past, I've thought that the age of AI
+
+792
+00:57:15,620 --> 00:57:19,020
+was going to eliminate the benefit of writing Rust
+
+793
+00:57:19,020 --> 00:57:23,800
+because an AI can write absolutely safe C.
+
+794
+00:57:23,800 --> 00:57:26,580
+The real question is,
+
+795
+00:57:26,580 --> 00:57:30,100
+do the AI models that have been built upon C
+
+796
+00:57:30,100 --> 00:57:34,460
+automatically account for the limitations of C
+
+797
+00:57:34,460 --> 00:57:37,540
+or do they not?
+
+798
+00:57:37,540 --> 00:57:42,320
+And the other question remaining is,
+
+799
+00:57:42,320 --> 00:57:44,580
+the most important thing about a language
+
+800
+00:57:44,580 --> 00:57:51,620
+that an ai can write is that it can be reviewed quickly and the question is can c code be reviewed
+
+801
+00:57:51,620 --> 00:57:58,500
+quickly by a human faster than rust code and i don't have an opinion on that yet because i don't
+
+802
+00:57:58,500 --> 00:58:07,600
+know either language well enough to scan it um but you know what i'm saying so this is why i think
+
+803
+00:58:07,600 --> 00:58:13,400
+python remains the king i mean anytime my agents have to do anything out of the box and i haven't
+
+804
+00:58:13,400 --> 00:58:18,160
+done any customization. They always write Python code, show me the Python code and say, hey, can I
+
+805
+00:58:18,160 --> 00:58:22,640
+run this? Because they can write pretty complex things with Python and Python is super easy to
+
+806
+00:58:22,640 --> 00:58:28,500
+read. The same sort of thing could have been in Perl or even Node, but the AIs tend to prefer
+
+807
+00:58:28,500 --> 00:58:33,760
+Python and Python is easier to scan as a user. So, you know, as much as I might not like Python for
+
+808
+00:58:33,760 --> 00:58:37,660
+other reasons, it is definitely hands down the easiest language for a human to scan.
+
+809
+00:58:39,120 --> 00:58:44,080
+And if you take that same argument to one of the,
+
+810
+00:58:44,080 --> 00:58:45,320
+you know, bottom line,
+
+811
+00:58:45,320 --> 00:58:48,860
+I think that your selection of a language on a project,
+
+812
+00:58:48,860 --> 00:58:54,040
+one of the criterion for that has changed substantially,
+
+813
+00:58:54,040 --> 00:58:57,520
+and that is how easy is the language to grok?
+
+814
+00:58:57,520 --> 00:59:01,340
+Elixir would be a good one.
+
+815
+00:59:01,340 --> 00:59:05,360
+So if you can scan the language and understand it,
+
+816
+00:59:05,360 --> 00:59:07,680
+and if the percentage of your developers
+
+817
+00:59:07,680 --> 00:59:09,420
+can scan the language and understand it.
+
+818
+00:59:09,420 --> 00:59:10,840
+I mean, Python is a no-brainer here.
+
+819
+00:59:10,840 --> 00:59:12,260
+Everybody knows Python.
+
+820
+00:59:12,260 --> 00:59:14,440
+They may not like it, but they all know it.
+
+821
+00:59:14,440 --> 00:59:18,620
+Not everybody knows Rust, and not everybody knows C.
+
+822
+00:59:18,620 --> 00:59:23,160
+But the up-and-coming generations, I would argue,
+
+823
+00:59:23,160 --> 00:59:27,080
+are going to know Rust more than they're going to know C.
+
+824
+00:59:27,080 --> 00:59:29,920
+That's just a hypothesis.
+
+825
+00:59:29,920 --> 00:59:31,100
+I have no data on that.
+
+826
+00:59:33,240 --> 00:59:51,420
+Based on based on my completely anecdotal contact with people and what they're talking about and how frequently I hear I code rust, by the way, I know that the fascination from extremely intelligent people with rust overseas is extremely high.
+
+827
+00:59:51,420 --> 01:00:01,260
+And, you know, so I I feel like I I feel like that is worth considering.
+
+828
+01:00:01,380 --> 01:00:05,580
+And in fact, I feel like I'm channeling a little bit of Linus Torvalds when he says,
+
+829
+01:00:05,580 --> 01:00:07,900
+hey, we have to make room for new things.
+
+830
+01:00:07,900 --> 01:00:17,680
+For that guy who had to put himself into rehab for his anger issues to say we need to open
+
+831
+01:00:17,680 --> 01:00:25,260
+our minds here, and when he says that, he's specifically referring to Rust, I need to do
+
+832
+01:00:25,260 --> 01:00:25,860
+the same thing.
+
+833
+01:00:25,860 --> 01:00:29,940
+And that means if a new generation of coders, really intelligent people, are really, really,
+
+834
+01:00:30,020 --> 01:00:34,680
+really into the Rust language for whatever reason, it really doesn't matter. The fact that they are
+
+835
+01:00:34,680 --> 01:00:40,160
+into that language and there's that many of them that are interested in it all by itself needs to
+
+836
+01:00:40,160 --> 01:00:46,480
+be considered. Because if you're going to make a project, you want to pick a coding language that
+
+837
+01:00:46,480 --> 01:00:49,640
+people are going to use and adopt and that smart people are going to want to work with.
+
+838
+01:00:49,640 --> 01:00:55,360
+And a lot of really intelligent smart people love Rust. It doesn't matter what I think of
+
+839
+01:00:55,360 --> 01:01:00,700
+the syntax. It doesn't matter. What matters is, can the language, what can the language do? And
+
+840
+01:01:00,700 --> 01:01:05,000
+is the language going to be able to be supported? And the argument against Rust pretty dramatically
+
+841
+01:01:05,000 --> 01:01:10,200
+up until very recently has been, this language killed my project. There's a really great blog
+
+842
+01:01:10,200 --> 01:01:16,340
+about this. This guy who tried to adopt Rust for an entire project and ported the whole thing. And
+
+843
+01:01:16,340 --> 01:01:22,280
+his team actually had all kinds of psychological breakdowns and stuff because they tried to code
+
+844
+01:01:22,280 --> 01:01:27,520
+rust it's absolutely crazy you should go find them i'll find the blog and post it he had he said he
+
+845
+01:01:27,520 --> 01:01:32,160
+said i said i watched he was a project manager he said i watched my whole team question their
+
+846
+01:01:32,160 --> 01:01:37,280
+abilities and question everything just by switching the project to rust because the language is so bad
+
+847
+01:01:37,280 --> 01:01:44,200
+it's just so bad i i wish rob pike had been involved in making rust uh because rob pike
+
+848
+01:01:44,200 --> 01:01:50,980
+understands simplicity and compilation time and he's been around since bell labs time i wish that
+
+849
+01:01:50,980 --> 01:01:56,580
+he had been around to innovate a language that started in somebody's garage while they were
+
+850
+01:01:56,580 --> 01:02:02,820
+working at Firefox. So, you know, anyway, it doesn't mean I won't learn it. Anyway,
+
+851
+01:02:02,820 --> 01:02:08,560
+so let's keep reading. Plugins in runtime, move script plugins onto upstream PsychoScript.
+
+852
+01:02:08,560 --> 01:02:17,740
+No fork shuts down. Okay, so guys, I have to learn PsychoScript. I don't have to learn Rust.
+
+853
+01:02:19,360 --> 01:02:20,620
+What the hell is PsychoScript?
+
+854
+01:02:20,620 --> 01:02:25,080
+So let's read PsychoScript.
+
+855
+01:02:25,080 --> 01:02:35,740
+That's just an AI to use to communicate and compose software.
+
+856
+01:02:35,740 --> 01:02:39,540
+PsychoScript, a small, fast, virtual machine.
+
+857
+01:02:39,540 --> 01:02:46,400
+I like the web page, I'm not going to lie.
+
+858
+01:02:47,760 --> 01:02:50,340
+They know that a good web page goes a long way
+
+859
+01:02:50,340 --> 01:02:52,020
+towards convincing you to use something.
+
+860
+01:02:52,020 --> 01:02:56,080
+Okay, so we're doing a quick review of PsychoScript
+
+861
+01:02:56,080 --> 01:02:58,760
+since apparently everything on the open code
+
+862
+01:02:58,760 --> 01:03:00,880
+is written in it now if you want to plug in.
+
+863
+01:03:00,880 --> 01:03:03,760
+A JavaScript virtual machine, not a whole runtime.
+
+864
+01:03:03,760 --> 01:03:05,820
+Interesting.
+
+865
+01:03:05,820 --> 01:03:08,640
+So it's not like Node.
+
+866
+01:03:08,640 --> 01:03:11,480
+This is interesting.
+
+867
+01:03:11,480 --> 01:03:12,600
+The first time I've heard about it.
+
+868
+01:03:12,600 --> 01:03:15,280
+A small Bico virtual machine for running little scripts
+
+869
+01:03:15,280 --> 01:03:17,360
+and agent code mode inside your node or
+
+870
+01:03:17,360 --> 01:03:19,460
+bun app. Why does this remind
+
+871
+01:03:19,460 --> 01:03:21,020
+me of Lua
+
+872
+01:03:21,020 --> 01:03:21,900
+for C?
+
+873
+01:03:21,900 --> 01:03:25,500
+Embeds straight into node or
+
+874
+01:03:25,500 --> 01:03:27,480
+bun with no WASM, native
+
+875
+01:03:27,480 --> 01:03:29,080
+add-ons or workers. Whoa!
+
+876
+01:03:29,080 --> 01:03:31,540
+Runs
+
+877
+01:03:31,540 --> 01:03:33,260
+little scripts and agent code mode against
+
+878
+01:03:33,260 --> 01:03:34,640
+plain host functions. Pauses
+
+879
+01:03:34,640 --> 01:03:37,500
+run mid-flight,
+
+880
+01:03:37,500 --> 01:03:39,480
+saves the state to bytes and resumes
+
+881
+01:03:39,480 --> 01:03:39,880
+anywhere?
+
+882
+01:03:39,880 --> 01:03:43,320
+This is
+
+883
+01:03:43,320 --> 01:03:43,840
+cool!
+
+884
+01:03:45,280 --> 01:03:47,660
+Oh my God, PsychoScript is so cool.
+
+885
+01:03:47,660 --> 01:03:50,920
+I want to learn this.
+
+886
+01:03:50,920 --> 01:03:51,920
+I already love JavaScript.
+
+887
+01:03:51,920 --> 01:03:52,560
+I told you that.
+
+888
+01:03:52,560 --> 01:03:53,940
+I love JavaScript syntax.
+
+889
+01:03:53,940 --> 01:03:58,860
+I love, unashamedly, JavaScript syntax
+
+890
+01:03:58,860 --> 01:04:00,420
+when it's done right.
+
+891
+01:04:00,420 --> 01:04:04,440
+People have been saying it's disguised Lisp.
+
+892
+01:04:04,440 --> 01:04:05,840
+It's Lisp in disguise.
+
+893
+01:04:05,840 --> 01:04:07,000
+They've been saying that since the beginning,
+
+894
+01:04:07,000 --> 01:04:08,020
+even including the creator.
+
+895
+01:04:09,580 --> 01:04:14,640
+So a promise-first API plus an optional
+
+896
+01:04:14,640 --> 01:04:16,400
+PsychoScript effect adapter.
+
+897
+01:04:16,400 --> 01:04:21,760
+Oh, so it's taken a hard opinion stance on parallelism.
+
+898
+01:04:21,760 --> 01:04:23,700
+I'm sorry, concurrency.
+
+899
+01:04:23,700 --> 01:04:26,860
+Parallelism is not present in JavaScript at all.
+
+900
+01:04:26,860 --> 01:04:31,160
+And so concurrency, okay, so that's cool.
+
+901
+01:04:31,160 --> 01:04:33,520
+Modern strict mode JavaScript async await.
+
+902
+01:04:33,520 --> 01:04:39,420
+Classes and generators with timeout TMs and abort signal.
+
+903
+01:04:39,580 --> 01:04:47,240
+Okay. Yeah. If you got to learn async await, I detest async await. I really do. It makes the
+
+904
+01:04:47,240 --> 01:04:54,980
+so hard to read, but one of the reasons it's so popular, I would argue without any evidence other
+
+905
+01:04:54,980 --> 01:05:02,820
+than my own feelings that the reason Rust is so popular is because an entire generation of
+
+906
+01:05:02,820 --> 01:05:10,020
+developers were raised on async await writing javascript code and so the use of promises in
+
+907
+01:05:10,020 --> 01:05:18,020
+async await in rust as its concurrency pattern pattern you know as has made it preferred over
+
+908
+01:05:18,020 --> 01:05:27,620
+the threading architecture of green threads that includes in that you see in go go was written by
+
+909
+01:05:27,620 --> 01:05:31,620
+somebody who was right there with ken thompson and they were there they created the whole process
+
+910
+01:05:31,620 --> 01:05:36,980
+idea of unix processes and sub processes and sub products and threads of threads and all of that
+
+911
+01:05:36,980 --> 01:05:41,960
+and so the use of green threads which are not strictly speaking heavy duty threads and see
+
+912
+01:05:41,960 --> 01:05:46,760
+which are very very hard to manage and a heavy weight and lots of ram they split them up but
+
+913
+01:05:46,760 --> 01:05:51,760
+they use the idea of concurrency with threads that means you know just like a process tree if
+
+914
+01:05:51,760 --> 01:05:58,420
+you know how to use unix you know how threads work or go routines and for somebody who's been
+
+915
+01:05:58,420 --> 01:06:04,900
+raised on that, which I was, the concept of async await and promises is like completely foreign.
+
+916
+01:06:04,900 --> 01:06:10,080
+And for those who don't know, the reason the async await and the promise thing had to happen
+
+917
+01:06:10,080 --> 01:06:17,760
+is because early JavaScript has never, ever been parallel. Single thread of execution.
+
+918
+01:06:17,760 --> 01:06:22,420
+How do you deal with a single thread of execution when you want to do more than one thing?
+
+919
+01:06:25,040 --> 01:06:29,040
+javascript was never intended to have any kind of multiple thread execution because it was
+
+920
+01:06:29,040 --> 01:06:34,320
+intended to run in the web browser and that limited it to other in incredibly inventive
+
+921
+01:06:34,320 --> 01:06:40,960
+but hard to follow ways to create this async await you know these ways of basically pausing
+
+922
+01:06:40,960 --> 01:06:45,520
+the main thread and saying come back to me later because there's because nothing can run
+
+923
+01:06:45,520 --> 01:06:51,120
+simultaneously and it also meant getting extremely creative with how to communicate between those two
+
+924
+01:06:51,120 --> 01:06:59,760
+things as opposed to routines, go routines and go or, you know, or any language, grain threads
+
+925
+01:06:59,760 --> 01:07:04,560
+they're called in other languages and having them communicate over channels, over pipes within the
+
+926
+01:07:04,560 --> 01:07:09,080
+program, which is the same way Unix does it. You have Unix pipes, you have network sockets, they're
+
+927
+01:07:09,080 --> 01:07:14,560
+all based on this original Unix idea of communicating over a pipe or channel between
+
+928
+01:07:14,560 --> 01:07:19,700
+two running processes. And so they have a, they have kind of a way to talk to each other. That
+
+929
+01:07:19,700 --> 01:07:27,100
+does not exist in the async world at all they they have they have emulations of it and stuff
+
+930
+01:07:27,100 --> 01:07:31,540
+like that but you've got to figure out you got to use you know temporary variables and put stuff
+
+931
+01:07:31,540 --> 01:07:35,580
+over there and have the other one look at the variable and you don't have the same problems
+
+932
+01:07:35,580 --> 01:07:40,160
+you have with locking and stuff that you might have with with the whole go routine things and
+
+933
+01:07:40,160 --> 01:07:45,260
+you can that's actually a downside of go you can definitely leave that channel around you can
+
+934
+01:07:45,260 --> 01:07:49,660
+definitely create deadlocks where then something's trying for waiting for a message and doesn't get
+
+935
+01:07:49,660 --> 01:07:56,180
+it those kind of deadlocks i understand i can't say from experience are supposedly less likely
+
+936
+01:07:56,180 --> 01:08:01,600
+in the async await world because you only have that one thread of execution but you can have
+
+937
+01:08:01,600 --> 01:08:06,600
+one thing waiting around and have it like so it's still possible to get a deadlock it's just a
+
+938
+01:08:06,600 --> 01:08:12,060
+different way to to do it the the point of it is is that the approach of javascript to concurrency
+
+939
+01:08:12,060 --> 01:08:17,200
+is radically different than other things like Go.
+
+940
+01:08:17,200 --> 01:08:19,440
+And one of the fundamental differences,
+
+941
+01:08:19,440 --> 01:08:21,660
+if you don't know, if you haven't been following Go and Rust
+
+942
+01:08:21,660 --> 01:08:22,700
+and you're trying to make a decision
+
+943
+01:08:22,700 --> 01:08:23,740
+between which one to learn,
+
+944
+01:08:23,740 --> 01:08:26,120
+I mean, it's a real fundamental difference
+
+945
+01:08:26,120 --> 01:08:28,980
+between Go and Rust, the way they deal with concurrency.
+
+946
+01:08:28,980 --> 01:08:31,640
+And quite honestly, a lot of people
+
+947
+01:08:31,640 --> 01:08:35,660
+who have come from the sea world or something like that
+
+948
+01:08:35,660 --> 01:08:36,780
+and they try to do Rust,
+
+949
+01:08:36,780 --> 01:08:39,200
+they complain about the concurrency model.
+
+950
+01:08:39,580 --> 01:08:44,500
+the two things that like native c developers really complain about the most that i hear
+
+951
+01:08:44,500 --> 01:08:52,100
+about rust is it takes too damn long to compile and they hate concurrency they absolutely hate it
+
+952
+01:08:52,100 --> 01:09:00,100
+those are the two things that they complain the most about um so not so and i've seen them i've
+
+953
+01:09:00,100 --> 01:09:04,060
+seen chris nova complain about that i've seen gamozo complain about that i've seen people who
+
+954
+01:09:04,060 --> 01:09:08,460
+are brilliant brilliant technologists and coders complain about those very things while still being
+
+955
+01:09:08,460 --> 01:09:17,440
+super big rusa files i'm sorry rusta files is that a thing no timers or event loops okay so
+
+956
+01:09:17,440 --> 01:09:24,460
+cycle script is a thing uh that we have to use and that means you got to know javascript um
+
+957
+01:09:24,460 --> 01:09:26,200
+so yeah
+
+958
+01:09:26,200 --> 01:09:31,580
+sign in and open code go shows connect
+
+959
+01:09:31,580 --> 01:09:35,660
+what is open code go about
+
+960
+01:09:35,660 --> 01:09:43,420
+And it avoids local model unavailable blocks.
+
+961
+01:09:43,420 --> 01:09:44,720
+There must be some interesting way
+
+962
+01:09:44,720 --> 01:09:46,080
+that all of this stuff is communicating.
+
+963
+01:09:46,080 --> 01:09:50,580
+I wonder if they actually support a different plugin
+
+964
+01:09:50,580 --> 01:09:53,600
+architecture, or they have some sort of internal API,
+
+965
+01:09:53,600 --> 01:09:56,180
+kind of like HashiCorp did for some of their components.
+
+966
+01:09:56,180 --> 01:09:58,220
+They made it so that there's a bunch of little binary
+
+967
+01:09:58,220 --> 01:10:00,060
+components, and they'll communicate it over stand
+
+968
+01:10:00,060 --> 01:10:02,700
+in, stand out, so that anything could be written
+
+969
+01:10:02,700 --> 01:10:05,400
+in any language, and it just communicated over the wire.
+
+970
+01:10:05,400 --> 01:10:08,740
+but the wire is just internally connecting the two
+
+971
+01:10:08,740 --> 01:10:11,200
+applications together with set in and set out,
+
+972
+01:10:11,200 --> 01:10:13,720
+which is more like the Unix way to do it.
+
+973
+01:10:13,720 --> 01:10:18,020
+Yeah, so this is extremely interesting.
+
+974
+01:10:18,020 --> 01:10:20,580
+I feel like this is the last thing I want to review here
+
+975
+01:10:20,580 --> 01:10:24,100
+is I want to see what Rune is all about,
+
+976
+01:10:24,100 --> 01:10:25,240
+and I'm going to read about that,
+
+977
+01:10:25,240 --> 01:10:27,660
+and then I'm going to call this video done.
+
+978
+01:10:27,660 --> 01:10:29,080
+This will be enough information,
+
+979
+01:10:29,080 --> 01:10:31,060
+and I will conclude at the end of the video
+
+980
+01:10:31,060 --> 01:10:34,640
+with whether this has told me that I need to learn Rust
+
+981
+01:10:34,640 --> 01:10:42,980
+Or pushed me closer toward wanting to learn it more than I already am because I want to do embedded programming in Rust.
+
+982
+01:10:42,980 --> 01:10:46,040
+Okay, so let's go.
+
+983
+01:10:46,040 --> 01:10:49,160
+If that's the thing, I don't even know if that's the thing.
+
+984
+01:10:49,160 --> 01:10:52,220
+So let's look for, what is it, Rust Rune?
+
+985
+01:10:52,220 --> 01:10:52,880
+There we go.
+
+986
+01:10:52,880 --> 01:10:56,180
+Rust on Rune with fluid motion.
+
+987
+01:10:56,180 --> 01:10:56,840
+What is that?
+
+988
+01:10:56,840 --> 01:11:04,280
+I don't really want to do that.
+
+989
+01:11:04,640 --> 01:11:08,040
+I want to search for it, I guess.
+
+990
+01:11:08,040 --> 01:11:10,700
+Goodbye, Electron.
+
+991
+01:11:10,700 --> 01:11:11,980
+Okay, native desktop.
+
+992
+01:11:11,980 --> 01:11:13,980
+Okay, so obviously we're going to go hit Reddit,
+
+993
+01:11:13,980 --> 01:11:18,260
+which any self-respecting engineer who is my age never even reads.
+
+994
+01:11:18,260 --> 01:11:22,960
+This post has been removed by the moderators of Rust.
+
+995
+01:11:22,960 --> 01:11:27,980
+And I just saw the Dash native releases,
+
+996
+01:11:27,980 --> 01:11:29,920
+but I thought they were a few days away.
+
+997
+01:11:29,920 --> 01:11:32,460
+Wait, what?
+
+998
+01:11:33,860 --> 01:11:35,520
+Now I want to know why it was removed.
+
+999
+01:11:35,520 --> 01:11:40,900
+Goodbye, Electron.
+
+1000
+01:11:40,900 --> 01:11:43,140
+Native desktop on WebRuin.
+
+1001
+01:11:43,140 --> 01:11:45,320
+We ditched Electron for Rust on...
+
+1002
+01:11:45,320 --> 01:11:45,800
+Wait, what?
+
+1003
+01:11:45,800 --> 01:11:47,880
+This is...
+
+1004
+01:11:47,880 --> 01:11:50,920
+Wait, what?
+
+1005
+01:11:50,920 --> 01:11:55,160
+Why would that Redditor remove it?
+
+1006
+01:11:55,160 --> 01:11:58,700
+We ditched Electron for Rust on Ruin with Fluid Motion.
+
+1007
+01:11:58,700 --> 01:11:59,600
+Zero Chromium launch.
+
+1008
+01:11:59,600 --> 01:12:00,620
+Automatic Fluid Migration.
+
+1009
+01:12:00,620 --> 01:12:01,580
+That's what we just read.
+
+1010
+01:12:03,860 --> 01:12:06,300
+Goodbye, election. We just read this.
+
+1011
+01:12:06,300 --> 01:12:08,920
+Eight hours ago that was made.
+
+1012
+01:12:08,920 --> 01:12:12,800
+A Rust UI framework, your agent can screenshot.
+
+1013
+01:12:12,800 --> 01:12:17,840
+There's a presentation on it.
+
+1014
+01:12:17,840 --> 01:12:19,900
+Well, we need to watch that later. I'm not going to watch it now.
+
+1015
+01:12:19,900 --> 01:12:23,880
+It is RuneRide for you. Native Rust UI framework.
+
+1016
+01:12:23,880 --> 01:12:30,080
+Rune is the new Rust UI framework from Anomaly designed for...
+
+1017
+01:12:30,080 --> 01:12:31,800
+Wait, what? Anomaly made it?
+
+1018
+01:12:33,860 --> 01:12:35,840
+The same people behind OpenCode?
+
+1019
+01:12:35,840 --> 01:12:38,000
+Wait.
+
+1020
+01:12:38,000 --> 01:12:39,680
+Wait.
+
+1021
+01:12:39,680 --> 01:12:42,240
+Who made Rust Rune?
+
+1022
+01:12:42,240 --> 01:12:44,620
+I not only made it,
+
+1023
+01:12:44,620 --> 01:12:47,280
+the team behind OpenCode.
+
+1024
+01:12:47,280 --> 01:12:52,320
+I'm even more impressed with the OpenCode team.
+
+1025
+01:12:52,320 --> 01:12:58,160
+Wait a second.
+
+1026
+01:12:58,160 --> 01:12:59,440
+The same team
+
+1027
+01:12:59,440 --> 01:13:02,140
+made Rune?
+
+1028
+01:13:03,860 --> 01:13:08,860
+Did they vibe code it as bad as their web page
+
+1029
+01:13:08,860 --> 01:13:10,140
+that had the header that wouldn't work?
+
+1030
+01:13:10,140 --> 01:13:12,680
+I hope not.
+
+1031
+01:13:12,680 --> 01:13:16,120
+What's it for?
+
+1032
+01:13:16,120 --> 01:13:17,660
+Cross-platform UI rendering in Rust
+
+1033
+01:13:17,660 --> 01:13:18,980
+and its own GPU renderer.
+
+1034
+01:13:18,980 --> 01:13:21,000
+Own GPU renderer?
+
+1035
+01:13:21,000 --> 01:13:23,080
+Without text and spring animations?
+
+1036
+01:13:23,080 --> 01:13:26,160
+Use an open code Rust desktop rewrite.
+
+1037
+01:13:26,160 --> 01:13:29,160
+Wait, wait, wait, wait, wait, wait.
+
+1038
+01:13:29,160 --> 01:13:31,820
+Open code is also rewriting the desktop?
+
+1039
+01:13:31,820 --> 01:13:32,820
+Oh, no, open code.
+
+1040
+01:13:33,200 --> 01:13:39,520
+Open code desktop not pop OS desktop other projects named rune there
+
+1041
+01:13:39,520 --> 01:13:45,160
+There are unrelated project rust projects the same name for instance the rust native UAI runtime framework with hazma
+
+1042
+01:13:45,160 --> 01:13:50,440
+What was the rust framework?
+
+1043
+01:13:50,440 --> 01:13:53,560
+We for pop OS
+
+1044
+01:13:58,160 --> 01:14:00,500
+Papa West's Rust-based desktop framework Cosmic
+
+1045
+01:14:00,500 --> 01:14:02,780
+uses LibCosmic, a GUI toolkit
+
+1046
+01:14:02,780 --> 01:14:04,880
+built by System76 on top of Ice.
+
+1047
+01:14:04,880 --> 01:14:10,800
+Okay, so they're not...
+
+1048
+01:14:10,800 --> 01:14:11,420
+Okay, so they're...
+
+1049
+01:14:11,420 --> 01:14:13,520
+All right, this is very interesting.
+
+1050
+01:14:13,520 --> 01:14:16,760
+So now we have three different
+
+1051
+01:14:16,760 --> 01:14:19,500
+Rust desktop environment GUI toolkits competing.
+
+1052
+01:14:19,500 --> 01:14:24,020
+So we've just found out that
+
+1053
+01:14:24,020 --> 01:14:26,780
+Anomaly made their own, called Rune.
+
+1054
+01:14:28,160 --> 01:14:31,520
+that Discord has one they use
+
+1055
+01:14:31,520 --> 01:14:34,860
+and that Pop! OS has their own.
+
+1056
+01:14:34,860 --> 01:14:40,100
+So we're going to go to gpu.i.rs.
+
+1057
+01:14:40,100 --> 01:14:45,100
+So here we go again.
+
+1058
+01:14:45,100 --> 01:14:46,560
+We're having a framework war.
+
+1059
+01:14:46,560 --> 01:14:49,700
+It's not as simple as replacing Electron.
+
+1060
+01:14:49,700 --> 01:14:51,480
+The reason Electron won
+
+1061
+01:14:51,480 --> 01:14:54,360
+is because everybody could use it
+
+1062
+01:14:54,360 --> 01:14:56,040
+and they knew what they were dealing with.
+
+1063
+01:14:56,040 --> 01:14:57,780
+They didn't have to learn
+
+1064
+01:14:57,780 --> 01:15:10,020
+an entirely new framework the fast lightweight apps by said dev editor team
+
+1065
+01:15:10,020 --> 01:15:15,180
+yeah and rendered on the GPU software it should be faster to ever get and get in
+
+1066
+01:15:15,180 --> 01:15:24,360
+the way we build GPU with a goal to be why if you use react until when GPI will
+
+1067
+01:15:24,360 --> 01:15:31,880
+feel familiar. How can you not in the world? Declarative views, the virtual DOM.
+
+1068
+01:15:31,880 --> 01:15:41,080
+Okay, so one of the things I like about this right away is that this is not an electron
+
+1069
+01:15:41,080 --> 01:15:50,680
+replacement. This is a full-blown widget library like Qt. So I'm a super big fan of this already.
+
+1070
+01:15:51,720 --> 01:15:54,340
+Now, I don't know what rune is, though.
+
+1071
+01:15:54,340 --> 01:15:55,660
+So let's see what rune is.
+
+1072
+01:15:55,660 --> 01:15:57,280
+Cosmic is another one.
+
+1073
+01:15:57,280 --> 01:15:58,160
+Uses the Cosmic.
+
+1074
+01:15:58,160 --> 01:16:00,720
+Do we cook it?
+
+1075
+01:16:00,720 --> 01:16:04,360
+So I get the sense that Pompol West is kind of dying on the vine.
+
+1076
+01:16:04,360 --> 01:16:11,120
+I don't like saying that, but pivoting into tech from nursing.
+
+1077
+01:16:11,120 --> 01:16:15,740
+That's a question for a different day, probably tomorrow.
+
+1078
+01:16:15,740 --> 01:16:18,880
+I'm doing a video right now about this rust stuff, but please come back.
+
+1079
+01:16:18,880 --> 01:16:19,860
+Don't forget about that.
+
+1080
+01:16:20,480 --> 01:16:22,360
+I'm happy to talk to you about that.
+
+1081
+01:16:22,360 --> 01:16:25,440
+So,
+
+1082
+01:16:25,440 --> 01:16:28,180
+quickly code your project
+
+1083
+01:16:28,180 --> 01:16:28,940
+with module elements
+
+1084
+01:16:28,940 --> 01:16:30,260
+for a new customization of mine.
+
+1085
+01:16:30,260 --> 01:16:32,600
+Cosmic Comparison.
+
+1086
+01:16:32,600 --> 01:16:34,120
+They're using Rust Docs here.
+
+1087
+01:16:34,120 --> 01:16:35,700
+The one really good thing about Rust
+
+1088
+01:16:35,700 --> 01:16:36,400
+I'll talk about too
+
+1089
+01:16:36,400 --> 01:16:37,300
+is the person who's behind
+
+1090
+01:16:37,300 --> 01:16:38,420
+the documentation team.
+
+1091
+01:16:38,420 --> 01:16:40,640
+She's absolutely phenomenally amazing.
+
+1092
+01:16:40,640 --> 01:16:41,620
+I don't remember her name,
+
+1093
+01:16:41,620 --> 01:16:44,220
+but I believe that her documentation
+
+1094
+01:16:44,220 --> 01:16:45,100
+for the Rust project
+
+1095
+01:16:45,100 --> 01:16:46,220
+is one of the biggest reasons
+
+1096
+01:16:46,220 --> 01:16:47,360
+Rust got so much adoption.
+
+1097
+01:16:47,360 --> 01:16:50,380
+There was absolutely abysmally
+
+1098
+01:16:50,380 --> 01:16:57,740
+bad go documentation from the go team from the beginning and the onboarding for new programmers
+
+1099
+01:16:57,740 --> 01:17:03,640
+in the rust community was top notch and and i want to give like one or two people credit for that i
+
+1100
+01:17:03,640 --> 01:17:08,240
+should know their names but they are behind uh the rust book and the rust documentation and all that
+
+1101
+01:17:08,240 --> 01:17:16,040
+stuff and i i really believe that that that you know removing that friction was one of the single
+
+1102
+01:17:16,040 --> 01:17:24,120
+biggest factors in the adoption of Rust early on, back in 2020. Um, so architecture based on Iced,
+
+1103
+01:17:24,120 --> 01:17:34,120
+um, I don't want to learn this at all. There's no reason. I don't want to make pop OS.
+
+1104
+01:17:34,120 --> 01:17:40,960
+I want something that's more generic. Um, if I'm going to learn it at all. So,
+
+1105
+01:17:40,960 --> 01:17:48,000
+So it sounds like if I'm going to learn Rust and I'm going to, well, first of all, all of these
+
+1106
+01:17:48,000 --> 01:17:54,100
+applications that we're talking about are graphic user interfaces. And you know me, I don't like
+
+1107
+01:17:54,100 --> 01:17:59,840
+graphic user interfaces, period. So learning Rust to write a kick-ass, really fast graphic
+
+1108
+01:17:59,840 --> 01:18:07,000
+user interface is not a motivating factor for me. Had I had to learn Rust to make a kick-ass,
+
+1109
+01:18:07,000 --> 01:18:12,600
+really amazing plugin for open code, I would have considered it. But we just read that using
+
+1110
+01:18:12,600 --> 01:18:20,780
+Cycoscript is the preferred method of extending open code. And that's TypeScript slash JavaScript.
+
+1111
+01:18:20,780 --> 01:18:26,760
+So that makes a lot of sense. I think it's really cool. I think it's really important that we learn
+
+1112
+01:18:26,760 --> 01:18:33,340
+TypeScript and JavaScript today even more than I used to think about that before. In fact, it might
+
+1113
+01:18:33,340 --> 01:18:37,800
+be worth putting that on the list of languages for me to regularly learn because things are
+
+1114
+01:18:37,800 --> 01:18:45,840
+written in it that are not necessarily graphical, um, which is, you know, I won't get started there,
+
+1115
+01:18:45,840 --> 01:18:54,240
+but, um, but I don't need to learn Rust to extend open code unless I want to contribute on whatever
+
+1116
+01:18:54,240 --> 01:19:01,300
+the project is for the desktop client, which I don't. Um, if however, I wanted to rewrite an
+
+1117
+01:19:01,300 --> 01:19:08,900
+application uh such as my nomad irl to run natively and to have a web and to have a graphic user
+
+1118
+01:19:08,900 --> 01:19:14,980
+interface uh i would possibly consider writing something that would here but my primary criterion
+
+1119
+01:19:14,980 --> 01:19:22,260
+for that would be how do i make a mobile app that will run and so the real question is can
+
+1120
+01:19:22,260 --> 01:19:27,860
+rune work for me anyway um let's go look up brush rune which just got announced
+
+1121
+01:19:30,900 --> 01:19:38,980
+um it's a native ui framework so let's read the ai that says anomalies rust ui framework
+
+1122
+01:19:38,980 --> 01:19:45,300
+or supports both android and ios from a single rus code base okay so this would be definitely
+
+1123
+01:19:45,300 --> 01:19:50,500
+a reason for me to learn it and open code has a mobile app as well okay well that that suggests
+
+1124
+01:19:50,500 --> 01:19:56,260
+that they have a method of converting their type script into an android app which i would be
+
+1125
+01:19:56,260 --> 01:20:05,940
+interested in. It renders its own GPO-accelerated UI at up to 120 Hz rather than wrapping native OS
+
+1126
+01:20:05,940 --> 01:20:12,500
+widgets. Holy cow! Okay, that would be a reason to learn it. So my Nomad IRL app currently is a
+
+1127
+01:20:12,500 --> 01:20:15,460
+progressive web app, which is really slow and doesn't have backgrounding and all these things
+
+1128
+01:20:15,460 --> 01:20:22,340
+that I've mentioned. So rewriting it in a framework that I can run at the highest performance would be
+
+1129
+01:20:22,340 --> 01:20:31,540
+better uh i do have to ask the question though uh is there anything in go that is similar
+
+1130
+01:20:31,540 --> 01:20:41,140
+and to rune and i yes go ui is the closest code code to rust rune for cross-platform gpu
+
+1131
+01:20:41,140 --> 01:20:46,100
+accelerate my nomad project is already written entirely in go and it's much easier to write code
+
+1132
+01:20:46,100 --> 01:20:51,540
+for uh like rune it draws its own custom hardware accelerated ui directly from the gpu excellent
+
+1133
+01:20:51,540 --> 01:20:57,860
+and wrapping the native android widgets are bundled with ci go ggio pakistan so uh it uses
+
+1134
+01:20:57,860 --> 01:21:03,620
+fine which i already knew about fine fine's been around forever pre-days ruined by what seven years
+
+1135
+01:21:03,620 --> 01:21:12,500
+so it's got a lot of maturity um yeah i have no yeah android vulcan support is currently an active
+
+1136
+01:21:12,500 --> 01:21:19,940
+review rather than mature product okay so let's see go gui immediate mode gpu accelerated fine
+
+1137
+01:21:19,940 --> 01:21:21,660
+Mine is different than Geo UI.
+
+1138
+01:21:21,660 --> 01:21:22,580
+I didn't know about this one.
+
+1139
+01:21:22,580 --> 01:21:24,260
+This is the one I was last looking at.
+
+1140
+01:21:24,260 --> 01:21:27,000
+So anyway, so for me personally,
+
+1141
+01:21:27,000 --> 01:21:29,400
+this new announcement about Rust
+
+1142
+01:21:29,400 --> 01:21:32,080
+has really no relevance.
+
+1143
+01:21:32,080 --> 01:21:34,660
+It doesn't mean I don't think it's cool.
+
+1144
+01:21:34,660 --> 01:21:36,220
+It doesn't mean I don't think people should learn Rust
+
+1145
+01:21:36,220 --> 01:21:36,920
+for other reasons.
+
+1146
+01:21:36,920 --> 01:21:39,460
+It just means I don't need to learn Rust
+
+1147
+01:21:39,460 --> 01:21:41,480
+because of this announcement.
+
+1148
+01:21:41,480 --> 01:21:44,420
+There's really no reason.
+
+1149
+01:21:44,420 --> 01:21:46,300
+It does mean, however,
+
+1150
+01:21:46,300 --> 01:21:49,240
+that I do need to learn PsychoScript.
+
+1151
+01:21:49,700 --> 01:22:03,020
+So I'm actually going to end the video with Cycoscript on the screen because this is the thing that has really come out of this.
+
+1152
+01:22:03,020 --> 01:22:07,000
+And I could be getting this wrong, but this is where I want to end the video.
+
+1153
+01:22:07,000 --> 01:22:26,660
+So after my review of the new Rust announcements about OpenCode changing and the follow-on comments from people about Discord rewriting their UI to use whatever the other one is, Rust UI or something,
+
+1154
+01:22:28,900 --> 01:22:34,200
+it would seem that people are accelerating their UIs by writing Rust
+
+1155
+01:22:34,200 --> 01:22:39,400
+and GPU accelerating them in Rust, which they can do in Rust and Go.
+
+1156
+01:22:39,400 --> 01:22:46,160
+So it seems like the takeaway from that is that the, you know,
+
+1157
+01:22:46,160 --> 01:22:51,480
+popular compiled languages these days have taken on the GUI space as well.
+
+1158
+01:22:51,480 --> 01:22:55,100
+They were kind of dabbling in it back last time I checked about a decade ago.
+
+1159
+01:22:55,100 --> 01:22:58,200
+And, you know, there was really no winner there.
+
+1160
+01:22:58,700 --> 01:22:59,740
+Electron was still king.
+
+1161
+01:22:59,740 --> 01:23:09,520
+But now it seems that both Rust and Go have pretty competitive UI, GUI frameworks that
+
+1162
+01:23:09,520 --> 01:23:13,460
+fight against using Electron directly, and that the age of Electron has ended.
+
+1163
+01:23:13,460 --> 01:23:18,180
+I actually think that's fantastic, and I'm really happy to hear that.
+
+1164
+01:23:18,180 --> 01:23:27,240
+But I am not going to jump the gun to learn Rust to make the next fastest UI.
+
+1165
+01:23:27,640 --> 01:23:30,700
+I use applications that use Rust as a UI, including Westerm,
+
+1166
+01:23:30,700 --> 01:23:32,480
+which I don't even know what framework he uses.
+
+1167
+01:23:32,480 --> 01:23:34,060
+I just really appreciate their speed.
+
+1168
+01:23:34,060 --> 01:23:37,380
+The ability to refresh the screen really quickly and stuff like that,
+
+1169
+01:23:37,380 --> 01:23:41,000
+I think does bode well for a language like Rust
+
+1170
+01:23:41,000 --> 01:23:44,360
+that doesn't have garbage collection by default.
+
+1171
+01:23:44,360 --> 01:23:45,140
+You'd have to add it.
+
+1172
+01:23:45,140 --> 01:23:48,920
+So I imagine that Go would be harder to write
+
+1173
+01:23:48,920 --> 01:23:51,220
+those kind of really high-performing applications in
+
+1174
+01:23:51,220 --> 01:23:55,960
+because you'd have to eliminate the garbage collection,
+
+1175
+01:23:55,960 --> 01:23:56,660
+which you can do.
+
+1176
+01:23:56,760 --> 01:24:01,200
+a lot of people don't know that you can do that with Go. But there's really no takeaway here
+
+1177
+01:24:01,200 --> 01:24:07,760
+for me to accelerate learning Rust. But it does mean that I should learn Cycoscript.
+
+1178
+01:24:07,760 --> 01:24:16,260
+Because I have just started using OpenCode a month ago and all the extensions to OpenCode seem to be
+
+1179
+01:24:16,260 --> 01:24:22,480
+wanting to be written in Cycoscript. I would probably estimate that other applications like
+
+1180
+01:24:22,480 --> 01:24:27,740
+Discord and others are going to adopt PsychoScript based on this, what's going on with this.
+
+1181
+01:24:27,740 --> 01:24:32,880
+The idea of having a super fast Java virtual machine that's already preloaded and doesn't
+
+1182
+01:24:32,880 --> 01:24:37,620
+require everything that JavaScript requires is super appealing to me.
+
+1183
+01:24:37,620 --> 01:24:39,960
+So I really love the JavaScript language.
+
+1184
+01:24:39,960 --> 01:24:41,720
+So that's my takeaway from all of this.
+
+1185
+01:24:41,720 --> 01:24:43,200
+Learn PsychoScript.
+
+1186
+01:24:43,200 --> 01:24:50,300
+And that's going to wrap up my video for this open code announcement specifically related
+
+1187
+01:24:50,300 --> 01:24:51,120
+to the Rust stuff.
+
+1188
+01:24:51,760 --> 01:24:56,600
+I will possibly learn Rust, but it won't be for those reasons.
+
+1189
+01:24:56,600 --> 01:24:59,220
+It'll be because I want to write Embedded, which I already talked about.
+
+1190
+01:24:59,220 --> 01:25:01,240
+Talk to you later.
+
