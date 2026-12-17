@@ -35,6 +35,10 @@ Videos in a numbered series use `<emoji> <Topic> (<Series Name> - #N)`, for exam
 
 When we archive or skip a video (reject it in `yt-review`, or drop it in `yt-publish`), keep it on YouTube but make it private. Never delete a video. `yt-review reject|skip` and `yt-publish drop` do this with `yt-update privacy`.
 
+## Describing videos
+
+Start the summary of every new description with "Rob" and a verb, for example "Rob reacts to the announcement that...", "Rob explains why...", "Rob walks through...". Say "Rob", never "the speaker", "he" or "I". Older descriptions that open with a bare verb ("Explains why...") are left as they are unless the user asks for them to change.
+
 ## Deliberate spellings
 
 Never "correct" these in transcripts, titles or descriptions; Whisper often mishears them, so fix the mishearing toward the spelling here:

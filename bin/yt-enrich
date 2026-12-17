@@ -100,9 +100,10 @@ $3
 
 Return ONLY a JSON object, no prose and no code fences, with exactly these keys:
 - "summary": 1-3 plain sentences describing what the video covers. No hype,
-  no emojis, no marketing language. Write it impersonally and never name or
-  refer to the speaker (no "Rob", "the speaker", "he", "I"): start with a verb
-  or the topic, for example "Explains why...", "Walks through...", "Compares...".
+  no emojis, no marketing language. Write it in the third person and start
+  with "Rob" and a verb, for example "Rob reacts to...", "Rob explains why...",
+  "Rob walks through...", "Rob compares...". Name the speaker "Rob"; never use
+  "the speaker", "he" or "I".
 - "chapters": an array of {"s": <start second, integer>, "title": <string>}.
   Only meaningful if the video is at least 3 minutes long, otherwise return [].
   The first chapter must start at 0. Use at least 3 chapters, each at least
