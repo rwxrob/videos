@@ -1,9 +1,11 @@
-Terminal-first tech, recorded live and unedited: bash, vim, dotfiles, Linux, and now working alongside AI, with the mistakes left in. Mostly for beginners, but our community brings pros and beginners together, and sometimes that helps people get jobs. I got my current job from a viewer on Twitch.
+Terminal-first tech, recorded live and unedited, with the mistakes left in: Linux, bash, vim, dotfiles, and learning to hack from zero on safe wargames. Go and shell for tools, Rust, C and assembly for low-level work, and AI coding agents used properly: you stay in charge and understand the code.
 
-I also code in Go. I created Bonzai, a framework for building your own personal multicall CLI toolbox (https://github.com/rwxrob/bonzai), and I'm building nomadirl, closed-source automation for my nomadic IRL livestreams, built on Bonzai.
+Mostly for beginners, but our community brings pros and beginners together, and sometimes that helps people get jobs. I got my current job from a viewer on Twitch.
 
-I make long working sessions instead of polished tutorials, and every video has a searchable transcript and chapters at https://github.com/rwxrob/videos
+I created Bonzai, a framework for building your own personal multicall CLI toolbox (https://github.com/rwxrob/bonzai), and I'm building nomadirl, closed-source IRL livestream automation built on Bonzai.
 
-The rest of my life (cycling, bikepacking, wandering) lives on Instagram. Once in a while some personality gets through here.
+Every video has a searchable transcript and chapters at https://github.com/rwxrob/videos
 
-Want to support this? I'd rather you sponsor the videos repo on GitHub, because GitHub doesn't take a cut: https://github.com/sponsors/rwxrob
+Cycling, bikepacking and wandering live on Instagram.
+
+Sponsor the videos repo on GitHub, since GitHub doesn't take a cut: https://github.com/sponsors/rwxrob
