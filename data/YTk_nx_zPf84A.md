@@ -1,6 +1,6 @@
 # Learn to Use replace in go.mod
 
-Shows how to use the replace directive in go.mod to build a Go program against a local copy of a dependency while developing both at once, including with relative paths. Covers the risk of committing it, builds a Git pre-commit hook to block it, and tests how go install handles a module that contains replace directives.
+Rob shows how to use the replace directive in go.mod to build a Go program against a local copy of a dependency while developing both at once, including with relative paths. Covers the risk of committing it, builds a Git pre-commit hook to block it, and tests how go install handles a module that contains replace directives.
 
 The replace keyword in go.mod allows you to work on several packages, with different repos, at the same time, or, to test changes locally before pushing them.
 

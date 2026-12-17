@@ -1,6 +1,6 @@
 # 💢 The Single Most Important Tech Skill
 
-Argues that creativity is the most important skill for anyone in tech, more than terminal or coding proficiency. Covers how to build it through art, design, game development, brainstorming with others and keeping an ideas journal, and ties it to a future where AI builds whatever you can imagine and describe.
+Rob argues that creativity is the most important skill for anyone in tech, more than terminal or coding proficiency. Covers how to build it through art, design, game development, brainstorming with others and keeping an ideas journal, and ties it to a future where AI builds whatever you can imagine and describe.
 
 It's not what you think. Learn it or die.
 

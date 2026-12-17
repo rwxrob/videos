@@ -1,6 +1,6 @@
 # 🚀 Learn Unix Pipelines: Why the Command Line Matters More Than Ever for AI
 
-AI tools like OpenCode run complex pipelines on the command line, so learning Unix and command-line programming the traditional way has never been more important.
+Rob argues that AI tools like OpenCode run complex pipelines on the command line, so learning Unix and command-line programming the traditional way has never been more important.
 
 #shorts
 

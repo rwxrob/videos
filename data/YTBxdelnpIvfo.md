@@ -1,6 +1,6 @@
 # 🌟 Yank/Delete Whole Functions with Vim af
 
-Demonstrates the Vim text object af for deleting, yanking, filtering and commenting out whole functions, including swapping functions pasted back and forth with an AI chat window. Shows the relevant vimrc and Neovim treesitter text objects setup, including a plugin fork that adds Perl function support, and compares behavior in Go code with the inner function object if.
+Rob demonstrates the Vim text object af for deleting, yanking, filtering and commenting out whole functions, including swapping functions pasted back and forth with an AI chat window. Shows the relevant vimrc and Neovim treesitter text objects setup, including a plugin fork that adds Perl function support, and compares behavior in Go code with the inner function object if.
 
 Yank and delete whole functions with vim af and here's how to add to Perl as well (yes Perl).
 

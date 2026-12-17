@@ -1,6 +1,6 @@
 # ☕️ Is it worth going into tech with AI everywhere?
 
-Argues that AI is reshaping tech careers, starting with a demo of an AI agent installing Slurm and writing Ansible playbooks, along with the security risks of giving it full laptop access. Examines which roles are most at risk, including tech writing, entry-level coding and cybersecurity analysis, and which are safer, such as project management, software architecture, operations and high-performance computing infrastructure.
+Rob argues that AI is reshaping tech careers, starting with a demo of an AI agent installing Slurm and writing Ansible playbooks, along with the security risks of giving it full laptop access. Examines which roles are most at risk, including tech writing, entry-level coding and cybersecurity analysis, and which are safer, such as project management, software architecture, operations and high-performance computing infrastructure.
 
 Yes. But DO NOT go into tech writing, cyber security, and these other jobs without knowing how AI will shape them.
 

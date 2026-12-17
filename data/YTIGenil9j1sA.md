@@ -1,6 +1,6 @@
 # Dangers of CDPATH
 
-Explains why setting CDPATH in a shell rc file can break scripts and AI agents, since cd prints the resolved directory to standard output and may resolve to an unexpected location. Demonstrates the problem in a terminal and shows the fix of setting CDPATH= before cd in scripts, along with a recommendation to avoid CDPATH in rc files and to run shellcheck.
+Rob explains why setting CDPATH in a shell rc file can break scripts and AI agents, since cd prints the resolved directory to standard output and may resolve to an unexpected location. Demonstrates the problem in a terminal and shows the fix of setting CDPATH= before cd in scripts, along with a recommendation to avoid CDPATH in rc files and to run shellcheck.
 
 Here's why you should always add CDPATH= when using cd in scripts and probably just not add CDPATH to your rc files despite the convenience.
 

@@ -1,6 +1,6 @@
 # ⚡ Secure shell (ssh) client in 80 lines of Go code
 
-Walks through building a simple SSH client in Go with the crypto/ssh package that runs a remote command, optionally sends it standard input, and captures its output and errors without needing SSH installed on the host. Covers private key signing, host key verification, connection timeouts, sessions, and testing against localhost, including permission and host key behavior.
+Rob walks through building a simple SSH client in Go with the crypto/ssh package that runs a remote command, optionally sends it standard input, and captures its output and errors without needing SSH installed on the host. Covers private key signing, host key verification, connection timeouts, sessions, and testing against localhost, including permission and host key behavior.
 
 Sometimes you need a tool or service to run a command on a remote system and capture its output safely. Secure shell has long been the tool for making such remote connections. Thankfully, Go comes with the standard  crypto/ssh  package which has full support for creating both ssh clients and servers. But with all that power it can be hard to just do the regular easy stuff, like just run a command and get its output. This process can be simplified by making some sensible assumptions about default settings. Here's how to do that in Go.
 

@@ -1,6 +1,6 @@
 # 🤑 We found GitHub's AI financial backdoor (save $100s while you still can)
 
-Explains how GitHub Copilot's premium request billing counts a long, detailed issue prompt as a single request, while every interactive prompt in the harness costs one request times the model multiplier. Covers using free models for routine issue management, pulling down and testing pull requests locally with make deploy, and why precise systems-design thinking saves money.
+Rob explains how GitHub Copilot's premium request billing counts a long, detailed issue prompt as a single request, while every interactive prompt in the harness costs one request times the model multiplier. Covers using free models for routine issue management, pulling down and testing pull requests locally with make deploy, and why precise systems-design thinking saves money.
 
 Here's why M$ is rushing as fast as possible to get on a "tokens" based financial model. Here's how to game the system while you still can.
 

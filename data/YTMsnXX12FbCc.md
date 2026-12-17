@@ -1,6 +1,6 @@
 # Start Go Coding Project with GitHub CLI
 
-Walks through starting a Go package project: creating a repository with the GitHub CLI, working on an initial branch, writing a README, running go mod init and setting up Go environment variables. Also covers a Git pre-commit hook that blocks commits to main, writing a first test, and implementing the Stringer interface with indented JSON output, including why struct fields must be exported to appear.
+Rob walks through starting a Go package project: creating a repository with the GitHub CLI, working on an initial branch, writing a README, running go mod init and setting up Go environment variables. Also covers a Git pre-commit hook that blocks commits to main, writing a first test, and implementing the Stringer interface with indented JSON output, including why struct fields must be exported to appear.
 
 Get started with Go in a GitOps way with the new GitHub CLI (command line interface). Also, implement Stringer as JSON to see stuff easier during your testing.
 

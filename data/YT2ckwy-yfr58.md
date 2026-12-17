@@ -1,6 +1,6 @@
 # 💢 GitHub BLACKLISTED ME!
 
-Describes being unable to use any paid coding models in GitHub Copilot despite raising the budget to $300 and paying for overage. Tests which models still work, finds only free or older models are allowed, and speculates about undocumented spending caps, quota tracking bugs, and capacity problems at GitHub or Anthropic.
+Rob describes being unable to use any paid coding models in GitHub Copilot despite raising the budget to $300 and paying for overage. Tests which models still work, finds only free or older models are allowed, and speculates about undocumented spending caps, quota tracking bugs, and capacity problems at GitHub or Anthropic.
 
 ***I finally had my budget take effect after about two hours. This is stuff is like crack once you use it to make something you really want. Guess just needed to be more patient, or perhaps GitHub fixed something in the background without telling anyone. I'll never know. Leaving this here mostly so everyone can enjoy the wonderful comments and others can actually realize they might just need to wait a little longer.***
 

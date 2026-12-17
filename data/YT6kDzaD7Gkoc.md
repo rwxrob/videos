@@ -1,6 +1,6 @@
 # 💢 Claude too stupid to not rm -rf without checking for files
 
-Warns about trusting AI coding agents with destructive commands, using an example where an agent proposed running rm -rf on an entire OBS directory when asked to back out a single Lua plugin file. The directory also held an overlay index.html and a logo that would have been lost. Stresses explicitly authorizing every action and checking directory contents before deleting.
+Rob warns about trusting AI coding agents with destructive commands, using an example where an agent proposed running rm -rf on an entire OBS directory when asked to back out a single Lua plugin file. The directory also held an overlay index.html and a logo that would have been lost. Stresses explicitly authorizing every action and checking directory contents before deleting.
 
 Agentic AI is crazy powerful, but has to be babysat like a first year intern.
 

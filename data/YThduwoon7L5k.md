@@ -1,6 +1,6 @@
 # 🚀 Home Lab Evolution of a Balanced Tech Professional
 
-Lays out a gradual, budget-conscious path for building a home lab that exposes a beginner to every major operating system. Steps run from a good router with VPN and an isolated network, to cheap Linux and Windows laptops, a MacBook Pro as a daily driver, and a Proxmox server, then a larger hardware cluster with managed switches, Kubernetes and Slurm. Also covers why non-dogmatic familiarity with Linux, BSD, Windows and macOS matters for a tech career.
+Rob lays out a gradual, budget-conscious path for building a home lab that exposes a beginner to every major operating system. Steps run from a good router with VPN and an isolated network, to cheap Linux and Windows laptops, a MacBook Pro as a daily driver, and a Proxmox server, then a larger hardware cluster with managed switches, Kubernetes and Slurm. Also covers why non-dogmatic familiarity with Linux, BSD, Windows and macOS matters for a tech career.
 
 Here's how to build a home lab that covers all the bases, gradually including one of every major operating system, a good network router to learn networking, and an eventual Proxmox server to chop up into virtual machines of all shapes and sizes for kinds of work-related scenario testing.
 

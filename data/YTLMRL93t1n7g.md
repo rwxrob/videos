@@ -1,6 +1,6 @@
 # 🥰 I love log/slog (but functional options annoy me): Go Structured Logging
 
-Reads through the Go blog post and documentation for the log/slog structured logging package, covering handlers, log levels, attributes, groups, performance and deferred evaluation. Includes criticism of functional options and context arguments, both later partly reconsidered, and ends with a commitment to using slog for future logging.
+Rob reads through the Go blog post and documentation for the log/slog structured logging package, covering handlers, log levels, attributes, groups, performance and deferred evaluation. Includes criticism of functional options and context arguments, both later partly reconsidered, and ends with a commitment to using slog for future logging.
 
 Watch the ending if you watch the ranting, *please*. After reviewing log/slog I'll be using these in everything (slog.Info instead of log.Printf).
 

@@ -1,6 +1,6 @@
 # 🎤 What do you think of PARA note-taking method?
 
-Argues against using the PARA method (projects, areas, resources, archive) for note-taking in favor of plain tags. Shows an Obsidian-based Git repo knowledge base with auto-updating links, and explains why folder hierarchies break when items belong in multiple categories.
+Rob argues against using the PARA method (projects, areas, resources, archive) for note-taking in favor of plain tags. Shows an Obsidian-based Git repo knowledge base with auto-updating links, and explains why folder hierarchies break when items belong in multiple categories.
 
 Just use tags, skip PARA or anything else that attempts to categorize data and knowledge. Any such system is immediately broken by things that fit into both categories.
 

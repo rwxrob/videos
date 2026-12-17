@@ -1,6 +1,6 @@
 # ⚡ Creating bon, a Stateful Command Tree Utility for Go Bonzai
 
-Walks through building bon, a helper utility for creating and managing Go Bonzai stateful command trees, kept in its own repository separate from the Bonzai library and rebuilt there from scratch. Covers a command that prints starter Go code from an embedded file, embedded help documentation, Bash tab completion, using go work for local changes, and tagging, releasing and writing a README for the tool.
+Rob walks through building bon, a helper utility for creating and managing Go Bonzai stateful command trees, kept in its own repository separate from the Bonzai library and rebuilt there from scratch. Covers a command that prints starter Go code from an embedded file, embedded help documentation, Bash tab completion, using go work for local changes, and tagging, releasing and writing a README for the tool.
 
 Never coded Go before? Here are the steps to get started with Go Bonzai for something like a simple snippets tool with embedded templates.
 

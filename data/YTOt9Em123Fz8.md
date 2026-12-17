@@ -1,6 +1,6 @@
 # How to Start a Golang Project Right
 
-Walks through starting a Go project, from setting up a repository with a license and README to running go mod init. Covers how to run, build and install a command, create a library package with exported functions, try code with a test file, and place commands in a cmd directory alongside a package.
+Rob walks through starting a Go project, from setting up a repository with a license and README to running go mod init. Covers how to run, build and install a command, create a library package with exported functions, try code with a test file, and place commands in a cmd directory alongside a package.
 
 Broadcasted live on Twitch -- Watch live at https://www.twitch.tv/rwxrob
 

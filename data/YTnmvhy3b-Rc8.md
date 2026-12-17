@@ -1,6 +1,6 @@
 # Use os.UserHomeDir(), NOT user.Current().HomeDir in Go Code
 
-Explains why os.UserHomeDir() is a better way to find a user's home directory in Go than user.Current().HomeDir or the older go-homedir library, including cgo and cross-compilation concerns. Also covers the related os.UserConfigDir() and os.UserCacheDir() functions, the XDG directory convention, and the testing and security tradeoffs of relying on environment variables.
+Rob explains why os.UserHomeDir() is a better way to find a user's home directory in Go than user.Current().HomeDir or the older go-homedir library, including cgo and cross-compilation concerns. Also covers the related os.UserConfigDir() and os.UserCacheDir() functions, the XDG directory convention, and the testing and security tradeoffs of relying on environment variables.
 
 You would think looking up a user home directory would be pretty easy and it is, unless you want it to cross-compile (but even that is unknown at the moment). Avoid the confusion and just use os.UserHomeDir() (and family) and stop using u.HomeDir and [https://github.com/mitchellh/go-homedir](https://github.com/mitchellh/go-homedir) which is ancient and irrelevant since 1.12. You should know that the modern way depends on environment variables and not the locked-down home directory from /etc/passwd (or whatever).
 

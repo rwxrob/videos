@@ -1,6 +1,6 @@
 # 🤬 Stop Dual Booting: WSL2 Gives Ubuntu and Kali Full GPU Access on Windows
 
-Makes the case that dual booting no longer makes sense now that Linux under WSL2 can use the GPU. Covers fast local transcription, running graphical Linux apps such as Burp Suite alongside Windows apps, using Unix find on the Windows file system, and keeping Windows for games.
+Rob makes the case that dual booting no longer makes sense now that Linux under WSL2 can use the GPU. Covers fast local transcription, running graphical Linux apps such as Burp Suite alongside Windows apps, using Unix find on the Windows file system, and keeping Windows for games.
 
 Watch live: https://www.twitch.tv/rwxrob
 

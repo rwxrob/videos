@@ -1,6 +1,6 @@
 # 🎵 Upgrading from Grafana 12.3 to 13.0 using the rendered manifest pattern in Helm charts
 
-Announces the release of Grafana 13.0 and the move of its Helm charts to the grafana-community organization, warning that Bitnami charts are no longer supported. Describes using the rendered manifest pattern to flatten Helm charts so templates can be compared between versions, and deploying the result with kubectl apply against output from helm template.
+Rob announces the release of Grafana 13.0 and the move of its Helm charts to the grafana-community organization, warning that Bitnami charts are no longer supported. Describes using the rendered manifest pattern to flatten Helm charts so templates can be compared between versions, and deploying the result with kubectl apply against output from helm template.
 
 Upgrading Grafana 12.3 → 13.0.1 and ditching Bitnami charts
 

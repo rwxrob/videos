@@ -1,6 +1,6 @@
 # Use explicit ALE linters and fixers
 
-Explains what linters and fixers are in Vim and Neovim with the ALE plugin, and why relying on a lean single vimrc plus plugins makes sense when agents write most code. Shows how to use :ALEInfo to find which linters are being picked up automatically, and why to list linters and fixers explicitly in the vimrc. Covers shellcheck and shfmt for shell scripts and vim-go for Go.
+Rob explains what linters and fixers are in Vim and Neovim with the ALE plugin, and why relying on a lean single vimrc plus plugins makes sense when agents write most code. Shows how to use :ALEInfo to find which linters are being picked up automatically, and why to list linters and fixers explicitly in the vimrc. Covers shellcheck and shfmt for shell scripts and vim-go for Go.
 
 These days ALE linters and fixers are the way to keep your code clean and readable and free of bugs when and if you actually have to edit it by hand (and not by agent).
 

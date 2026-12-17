@@ -1,6 +1,6 @@
 # How to auto-close the Vim location list (loclist) errors when closing a buffer (vim-go)
 
-Shows how to stop the Vim location list of errors, such as the one vim-go displays for Go files, from lingering when you try to close a file. The fix, which zlov137 came across while looking for ALE documentation, is a short piece of Vim script that uses an event to close the location list along with its buffer.
+Rob shows how to stop the Vim location list of errors, such as the one vim-go displays for Go files, from lingering when you try to close a file. The fix, which zlov137 came across while looking for ALE documentation, is a short piece of Vim script that uses an event to close the location list along with its buffer.
 
 Finally! Thanks to zlov137 (Twitch) for finding the fix for the dreaded loclist of errors that just won't die and close when trying to exit a file with lingering errors (such as with vim-go while editing a file that has dangling problems that you know are ok).
 

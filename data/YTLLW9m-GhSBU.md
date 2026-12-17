@@ -1,6 +1,6 @@
 # 🚀 Upskilling Friday: OpenCode, GitHub PR Rules, Skill Stacks, PIC Microcontrollers and C
 
-A long upskilling session that uses OpenCode with Claude to set up global agent rules, GitHub CLI aliases, and branch protections with pull requests and squash merges. It builds a public personal learning plan with a skill stack, a 1 to 10 scoring scale, and a target role in HPC and machine learning systems development. It also covers job searching through networking and the case for learning assembly before C, including new repositories and a shopping list for getting started with PIC microcontrollers and the Gooligum tutorials.
+Rob runs a long upskilling session that uses OpenCode with Claude to set up global agent rules, GitHub CLI aliases, and branch protections with pull requests and squash merges. It builds a public personal learning plan with a skill stack, a 1 to 10 scoring scale, and a target role in HPC and machine learning systems development. It also covers job searching through networking and the case for learning assembly before C, including new repositories and a shopping list for getting started with PIC microcontrollers and the Gooligum tutorials.
 
 Watch live: https://www.twitch.tv/rwxrob
 

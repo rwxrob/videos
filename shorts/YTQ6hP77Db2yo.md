@@ -1,6 +1,6 @@
 # WSL2 Has X/GUI Graphic Support (Just Like Old School Unix)
 
-Did you know that WSL2 can run xeyes, tkinter and all the other classic Unix GUI stuff? I didn't. Give it a try.
+Rob discovers that WSL2 can run xeyes, tkinter and all the other classic Unix GUI stuff, and suggests giving it a try.
 
 `#unix #wsl #graphics`
 

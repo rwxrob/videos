@@ -1,6 +1,6 @@
 # 🛑 It's happening. GitHub "paused" ALL new Copilot Subscriptions
 
-Reacts to GitHub's April 2026 changes to Copilot individual plans, including paused new signups for Pro, Pro+ and Student, tighter usage limits, and Opus models removed from Pro. Discusses the effect on Opus 4.6 and 4.7 access and pricing, the dependency on Anthropic, and what the changes may mean for hobbyists, beginners and workplace use of AI tools.
+Rob reacts to GitHub's April 2026 changes to Copilot individual plans, including paused new signups for Pro, Pro+ and Student, tighter usage limits, and Opus models removed from Pro. Discusses the effect on Opus 4.6 and 4.7 access and pricing, the dependency on Anthropic, and what the changes may mean for hobbyists, beginners and workplace use of AI tools.
 
 GitHub quietly dropped some major changes to Copilot plans for individuals on April 20, 2026. Here's what you need to know.
 

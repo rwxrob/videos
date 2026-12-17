@@ -1,6 +1,6 @@
 # 🚀 Use Obsidian to Take GitHub-Compatible Notes
 
-Shows how to configure Obsidian so notes stay compatible with GitHub Flavored Markdown, using a repo's docs directory as the storage location. Covers the key settings (standard markdown links, relative link paths, automatic link updating, wiki links off), the benefit of automatic link fixing when moving files, naming files with web-friendly slugs, and setting up daily notes.
+Rob shows how to configure Obsidian so notes stay compatible with GitHub Flavored Markdown, using a repo's docs directory as the storage location. Covers the key settings (standard markdown links, relative link paths, automatic link updating, wiki links off), the benefit of automatic link fixing when moving files, naming files with web-friendly slugs, and setting up daily notes.
 
 Obsidian is AWESOME these days (even though it is still proprietary). Here's how you can make sure your notes, knowledge-base, and documentation is 100% compatible with GitHub Flavored Markdown so that it can be browsed, read, and shared in a standard way with others.
 

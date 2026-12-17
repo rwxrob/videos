@@ -1,6 +1,6 @@
 # 🤪 IT is Pay to Play Now
 
-Argues that IT careers are becoming pay-to-play, comparing paid AI tools to buying advantages in games like League of Legends and Magic: The Gathering. Describes how engineers with premium AI subscriptions may gain advantages in performance, bonuses and job prospects over those limited to cheaper tools.
+Rob argues that IT careers are becoming pay-to-play, comparing paid AI tools to buying advantages in games like League of Legends and Magic: The Gathering. Describes how engineers with premium AI subscriptions may gain advantages in performance, bonuses and job prospects over those limited to cheaper tools.
 
 Whoever buys the best AI wins the IT game, whether as a company, an engineer, or a developer. It sucks, but it is the new reality.
 

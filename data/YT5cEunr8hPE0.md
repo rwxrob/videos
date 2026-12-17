@@ -1,6 +1,6 @@
 # Back to Go: Rust Is Slow in Ways That Matter Most
 
-Argues that Go is faster than Rust in ways beyond runtime speed, including developer productivity, documentation, testing, concurrency with goroutines, and maintainability. Compares the two languages on string handling, safety claims, tooling and community, then answers live chat comments on testing, documentation, Node.js and JavaScript as a first language.
+Rob argues that Go is faster than Rust in ways beyond runtime speed, including developer productivity, documentation, testing, concurrency with goroutines, and maintainability. Compares the two languages on string handling, safety claims, tooling and community, then answers live chat comments on testing, documentation, Node.js and JavaScript as a first language.
 
 People are now writing formal academic papers debunking Rust's lies about safety and the rest. The more I learn about how shitty and dishonest Rust is (and its community)  the more motivated I am to look at C and C++ (again) and the more I'm not just ambivalent about Rust, I'm actively advocating against it. Rust is fucking bad for the world. There are still *zero* significant projects in Rust while there are now hundreds in Go including Kubernetes, Docker and the entire cloud native ecosystem. Rust is a fail. Die, die, die. Learn it and watch your career die with it.
 

@@ -1,6 +1,6 @@
 # 🤪 "Color Terminals are Juvenile"
 
-Discusses Rob Pike's view that color in the terminal is juvenile and argues the opposite. Tells a story of spotting a misplaced configuration parameter in an SSH config file on a production jump host because it appeared in red, which avoided a broken SSH service restart.
+Rob discusses Rob Pike's view that color in the terminal is juvenile and argues the opposite. Tells a story of spotting a misplaced configuration parameter in an SSH config file on a production jump host because it appeared in red, which avoided a broken SSH service restart.
 
 Terminal color could save your life. 🤪 I have a story about that.
 

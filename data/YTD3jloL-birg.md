@@ -1,6 +1,6 @@
 # 🚀 Learn Hacking from Zero: Linux Terminal, SSH and OverTheWire Bandit for Beginners
 
-A beginner introduction to hacking through the Unix and Linux command line, using the OverTheWire Bandit war game. It covers getting a terminal on Windows, macOS or Linux, connecting with SSH or PuTTY, reading man pages, and keeping notes in Markdown on GitHub. The early Bandit levels introduce ls, cd, cat, file, du and find, along with dashed filenames, spaces in filenames, hidden files, inodes and a one-line Bash for loop.
+Rob gives a beginner introduction to hacking through the Unix and Linux command line, using the OverTheWire Bandit war game. It covers getting a terminal on Windows, macOS or Linux, connecting with SSH or PuTTY, reading man pages, and keeping notes in Markdown on GitHub. The early Bandit levels introduce ls, cd, cat, file, du and find, along with dashed filenames, spaces in filenames, hidden files, inodes and a one-line Bash for loop.
 
 Watch live: https://www.twitch.tv/rwxrob
 

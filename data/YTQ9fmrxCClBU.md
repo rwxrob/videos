@@ -1,6 +1,6 @@
 # 🚀 Learn Hacking: Linux File Permissions, chmod, umask and Octal Explained
 
-A long hacking-focused session working through OverTheWire.org Bandit levels 13 to 19. Before each level it covers the underlying concepts: SSH and remote commands, chmod, umask and octal permissions, shebang lines, compiled versus interpreted programs, users and groups, Netcat, HTTP history, TCP versus UDP, Shodan, netstat/ss and nmap. The levels use an SSH private key, Netcat to localhost ports, openssl s_client for TLS, an nmap port scan and a diff between two password lists.
+Rob runs a long hacking-focused session working through OverTheWire.org Bandit levels 13 to 19. Before each level it covers the underlying concepts: SSH and remote commands, chmod, umask and octal permissions, shebang lines, compiled versus interpreted programs, users and groups, Netcat, HTTP history, TCP versus UDP, Shodan, netstat/ss and nmap. The levels use an SSH private key, Netcat to localhost ports, openssl s_client for TLS, an nmap port scan and a diff between two password lists.
 
 Watch live: https://www.twitch.tv/rwxrob
 
