@@ -137,7 +137,7 @@ validate() {
     def clean_tag: ascii_downcase | sub("^#"; "") | select(test("^[a-z][a-z0-9_]*$")) | "#" + .;
     def dedupe: reduce .[] as $t ([]; if index($t) then . else . + [$t] end);
     ([.hashtags[]? | strings | clean_tag] | dedupe | .[0:12]) as $tags
-    | (.summary | type == "string" and length > 0 and length <= 700 and (test("[<>]") | not)) as $s_ok
+    | (.summary | type == "string" and length > 0 and length <= 700 and (test("[<>]") | not) and (test("\\b(he|his|him|He|His|Him|we|We|my|My|our|Our)\\b|\\bI\\b(?!/)") | not)) as $s_ok
     | (.category as $c | $cats | index($c) != null) as $c_ok
     | (if $dur >= 180 then
          ((.chapters // []) as $ch

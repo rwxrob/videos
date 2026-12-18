@@ -1,0 +1,3212 @@
+1
+00:00:00,000 --> 00:00:02,760
+I can't believe I'm doing this.
+
+2
+00:00:02,760 --> 00:00:05,580
+I'm putting on my YouTube voice.
+
+3
+00:00:05,580 --> 00:00:07,100
+My ex-wife used to call it.
+
+4
+00:00:07,100 --> 00:00:12,140
+Active IRL.
+
+5
+00:00:12,140 --> 00:00:21,140
+So a lot of you may be familiar with an app that I've been alluding to for some time called Nomad IRL, which I've been using for more than a year.
+
+6
+00:00:21,560 --> 00:00:29,320
+had spent more than 5 000 tokens on uh with you know claude to vibe code uh the proof of concept
+
+7
+00:00:29,320 --> 00:00:36,680
+first version of the application and i have been having something of a change of heart on it and
+
+8
+00:00:36,680 --> 00:00:46,760
+let me hear me out on this so the first thing that i changed my mind on was cloud hosting so
+
+9
+00:00:48,280 --> 00:00:54,600
+nomad irl was an application that worked wonderfully in the cloud and depended heavily on
+
+10
+00:00:54,600 --> 00:01:01,400
+obs running headless on linux on red hat linux and uh that was fantastic it were it used it
+
+11
+00:01:01,400 --> 00:01:06,280
+worked really well for a long time uh it still works to this day i use it every day it actually
+
+12
+00:01:06,280 --> 00:01:13,640
+runs concurrently with obs running on my home server here running on windows i you know i run
+
+13
+00:01:13,640 --> 00:01:18,260
+WSL2 on Windows. I have Macs, too. I have everything. I have Linux in the cloud. I have
+
+14
+00:01:18,260 --> 00:01:24,560
+Linux at home. I have everything. So I don't care about the OS. I want to make applications that
+
+15
+00:01:24,560 --> 00:01:33,180
+work for people. And that leads me into the most important summary of why I am considering
+
+16
+00:01:33,180 --> 00:01:40,940
+building and releasing what I will officially call and announce today active IRL.
+
+17
+00:01:42,740 --> 00:01:45,560
+I've got the domain activeirl.app.
+
+18
+00:01:45,560 --> 00:01:55,160
+I'd appreciate it if people want to get other domains at some point that, you know, tie into it, that would be fine.
+
+19
+00:01:55,160 --> 00:01:58,720
+But that is the title for the URL.
+
+20
+00:01:58,720 --> 00:02:07,460
+This is going to be, as of now, a 100% open source project under Apache.
+
+21
+00:02:08,740 --> 00:02:13,080
+And we'll get into why that license will work just fine.
+
+22
+00:02:13,080 --> 00:02:15,800
+And we don't need a Faro or any of those licenses
+
+23
+00:02:15,800 --> 00:02:19,440
+because the goal of this application,
+
+24
+00:02:19,440 --> 00:02:26,080
+which is a slight subset of the application
+
+25
+00:02:26,080 --> 00:02:27,340
+that I wrote for Nomad IRL,
+
+26
+00:02:27,340 --> 00:02:30,780
+the goal of this application is to make the life
+
+27
+00:02:30,780 --> 00:02:32,920
+of an active IRL streamer easy.
+
+28
+00:02:32,920 --> 00:02:35,140
+It's kind of apparent from my room
+
+29
+00:02:35,140 --> 00:02:38,180
+that active IRL streaming is a big part of my life.
+
+30
+00:02:38,740 --> 00:02:41,940
+Uh, this bike right here, I just updated the batteries right here.
+
+31
+00:02:41,940 --> 00:02:45,200
+My front left shifter electronic battery went off, right shifter.
+
+32
+00:02:45,200 --> 00:02:49,320
+Um, and I regularly live stream bike from the bike.
+
+33
+00:02:49,320 --> 00:02:51,660
+I've been doing that for more than seven years at this point.
+
+34
+00:02:51,660 --> 00:02:59,820
+Um, and I mean, I, I have lived a nomadic life for years, uh, off and on, you know,
+
+35
+00:02:59,820 --> 00:03:01,260
+not, not extended time.
+
+36
+00:03:01,260 --> 00:03:06,280
+The longest time I've ever been nomadic was this last year for about six months, six or
+
+37
+00:03:06,280 --> 00:03:06,660
+seven months.
+
+38
+00:03:06,740 --> 00:03:10,960
+I lived in the car and, you know, lived and worked from the car with a Starlink.
+
+39
+00:03:10,960 --> 00:03:16,780
+I was the first, I swear it, I was the first, at least the first on Twitch to stream from
+
+40
+00:03:16,780 --> 00:03:21,940
+a, on my bike using a Starlink.
+
+41
+00:03:21,940 --> 00:03:24,040
+And that was, God, what was that?
+
+42
+00:03:24,040 --> 00:03:25,420
+Three years ago, four years ago?
+
+43
+00:03:25,420 --> 00:03:30,820
+And I pulled, it was one of the full-size Starlinks, by the way, and I had to pull this
+
+44
+00:03:30,820 --> 00:03:31,080
+thing.
+
+45
+00:03:31,080 --> 00:03:36,000
+I bought a $2,000 Jackery battery and a monowheel trailer for it and everything.
+
+46
+00:03:36,180 --> 00:03:40,680
+that was actually a really fun experiment. So I've been playing around in the IRL space for
+
+47
+00:03:40,680 --> 00:03:46,080
+some time. Hopefully that gives you a sense of why you might want to tune in to my videos and
+
+48
+00:03:46,080 --> 00:03:54,020
+help me with this project. That's right, help me. As opposed to Nomad IRL, which I had coded
+
+49
+00:03:54,020 --> 00:04:02,080
+to require a subscription in order to use it, I'm going to make this entirely fully open source
+
+50
+00:04:02,080 --> 00:04:10,760
+under Apache and I'm going to be aggressively asking for contributors and ideas and opinions
+
+51
+00:04:10,760 --> 00:04:17,780
+from others out there. From this last TwitchCon that I watched remotely, it became clear just
+
+52
+00:04:17,780 --> 00:04:23,760
+from listening to people talk that the entire streaming space, particularly the IRL streaming
+
+53
+00:04:23,760 --> 00:04:29,060
+space, is full of people who have vibe-coded new apps and are like, hey, check my app out,
+
+54
+00:04:29,060 --> 00:04:34,500
+check my app out in fact there's there's kind of an app fatigue going on in the irl world because
+
+55
+00:04:34,500 --> 00:04:41,280
+there's so much vibe coded new stuff out there but the reason that i still think that there's a need
+
+56
+00:04:41,280 --> 00:04:53,120
+for something new and better and improved uh is because the name active irl says it all there is
+
+57
+00:04:53,120 --> 00:05:00,980
+no app there is no single app that does everything an active IRL streamer wants
+
+58
+00:05:00,980 --> 00:05:11,820
+there's just there's nothing and my desire to create Nomad IRL last year came from being so
+
+59
+00:05:11,820 --> 00:05:19,940
+tired of using all of these separate apps on my phone that are all awesome and and you know
+
+60
+00:05:19,940 --> 00:05:26,680
+muxable and the gang i mean you know rational irl bill box i mean eric making moblin they're all
+
+61
+00:05:26,680 --> 00:05:35,460
+sort of doing things that are in that space but not a single one of them is creating an application
+
+62
+00:05:35,460 --> 00:05:44,280
+for somebody who streams like i do which is with up to four modems sometimes in rough mountain
+
+63
+00:05:44,280 --> 00:05:52,280
+Outback, you know, nearly breaking my hip on rock gardens on a mountain bike. There has never been
+
+64
+00:05:52,280 --> 00:06:01,840
+an application built for active IRL streaming. And what are the requirements of an active IRL
+
+65
+00:06:01,840 --> 00:06:04,880
+streamer? Let me put those out there right away. Maybe somebody else wants to contribute
+
+66
+00:06:04,880 --> 00:06:09,740
+and start thinking about ideas. Maybe they already want to spin off their own idea. That's fine.
+
+67
+00:06:10,180 --> 00:06:17,020
+I've already sort of tentatively agreed with myself that these ideas are okay to share.
+
+68
+00:06:17,020 --> 00:06:23,120
+They're not completely, you know, I don't know, innovative ideas.
+
+69
+00:06:23,120 --> 00:06:27,520
+They're just statements of the problem, which nobody has fixed so far.
+
+70
+00:06:27,520 --> 00:06:31,780
+And so I'm like, I'm going to, in the age of AI, I'm going to fix my own problems.
+
+71
+00:06:31,780 --> 00:06:38,860
+So the first one is you need to be able to look at your phone on your handlebars,
+
+72
+00:06:38,860 --> 00:06:45,860
+locked down with the with a i should probably get sponsored by them but locked down with this blue
+
+73
+00:06:45,860 --> 00:06:55,460
+thing right here i have lost phones i've lost 400 phones because i had a bad mount and uh so
+
+74
+00:06:55,460 --> 00:07:01,240
+it needs your phone needs to be there and it needs to stay on it needs to be readable but
+
+75
+00:07:01,240 --> 00:07:06,300
+more importantly it needs to have really solid tts that you can put into your ears
+
+76
+00:07:06,300 --> 00:07:16,960
+and you need to be able to make it, um, uh, you know, searchable easily from the phone
+
+77
+00:07:16,960 --> 00:07:23,740
+and filterable more importantly. So you need to be able to, to, to not just get flooded with stuff.
+
+78
+00:07:23,740 --> 00:07:28,720
+Now I, I'm a small streamer. I I've never streamed. It's, it's interesting because most of the people
+
+79
+00:07:28,720 --> 00:07:33,380
+who develop all the technology regarding, uh, this kind of stuff, they never top over a hundred
+
+80
+00:07:33,380 --> 00:07:43,220
+people on their stream uh gpu live sm9 uh 80th baron uh rational irl eric
+
+81
+00:07:43,220 --> 00:07:52,680
+you know a lot of us geeks we don't produce a lot of people in our streams but mushroom sauce
+
+82
+00:07:52,680 --> 00:07:58,500
+is another one so you know but we all we all love the technology so we we dedicate a lot of our life
+
+83
+00:07:58,500 --> 00:08:05,660
+making it better and making something new and you know so this is hopefully my contribution to this
+
+84
+00:08:05,660 --> 00:08:11,240
+and hopefully I can get other people to contribute to but the requirements are that you have to have
+
+85
+00:08:11,240 --> 00:08:17,840
+a phone that's running really easily on your handlebars you have to be able to filter TTS
+
+86
+00:08:17,840 --> 00:08:24,880
+because when you're on a bike ride you cannot I knocked my front teeth out while I was responding
+
+87
+00:08:24,880 --> 00:08:30,740
+to somebody in chat just a momentary hesitation it only took a few milliseconds probably half a
+
+88
+00:08:30,740 --> 00:08:36,000
+second and somebody pulled out in front of me and between that and the three beers I'd had
+
+89
+00:08:36,000 --> 00:08:41,280
+I ended up knocking my teeth out my bridge and everything and I'm still still working on getting
+
+90
+00:08:41,280 --> 00:08:46,700
+it back it's going to be over three thirty thousand dollars of work and so you know an
+
+91
+00:08:46,700 --> 00:08:53,520
+active IRL streamer needs to have tools at their disposal that are safe to use and and this was
+
+92
+00:08:53,520 --> 00:08:59,500
+with tts in my ears uh but you know the chat was there and i was just a little bit of a glance at
+
+93
+00:08:59,500 --> 00:09:04,460
+the chat while you're while you're biking is tantamount to glancing your chat while you're
+
+94
+00:09:04,460 --> 00:09:11,400
+driving in a car uh extra emily very infamously got into an accident because she was streaming
+
+95
+00:09:11,400 --> 00:09:21,980
+while she was driving and so there needs to be a better active irl application that makes us all
+
+96
+00:09:21,980 --> 00:09:27,080
+safer whether we're on a bike whether we're screaming through the you know the through the
+
+97
+00:09:27,080 --> 00:09:34,780
+streets like terry b used to do god i wish he would stream again and um or or or mikey who uh
+
+98
+00:09:34,780 --> 00:09:41,500
+you know also doesn't stream anymore um and we need something for them or even people that are
+
+99
+00:09:41,500 --> 00:09:47,300
+streaming who are in the car and they they need like really quick access to things that are
+
+100
+00:09:47,300 --> 00:09:54,680
+happening. Just to give you a sense of how bad that is now, the ecosystem is now, just to change
+
+101
+00:09:54,680 --> 00:09:59,540
+a scene. So let's say you want to change a scene. You want to change a scene. Maybe you have a camera
+
+102
+00:09:59,540 --> 00:10:04,320
+set on the desk and you have some OBS shots that allow you to zoom in whenever it's on the Bellabox
+
+103
+00:10:04,320 --> 00:10:10,080
+camera coming in and maybe it's on your dashboard. Mushroom Sus comes to mind. He regularly, he
+
+104
+00:10:10,080 --> 00:10:14,720
+drives, he doesn't change his, he splits his screen. He's got, you know, the top, I think he's
+
+105
+00:10:14,720 --> 00:10:22,680
+probably one of the um uh oh god what's the other 3d camera i forget the name of it i'm pretty sure
+
+106
+00:10:22,680 --> 00:10:27,580
+that's what he uses because it naturally does that uh through the feed and and that's fine and all
+
+107
+00:10:27,580 --> 00:10:35,640
+but there are times when you might want to change the view temporarily um perhaps you even want to
+
+108
+00:10:35,640 --> 00:10:42,200
+just change it to be you know i i'm i don't want you to hear i'm ordering i'm giving my phone number
+
+109
+00:10:42,200 --> 00:10:48,320
+to whoever at the bank you know there's just a lot of times when you need to change scenes and
+
+110
+00:10:48,320 --> 00:10:53,680
+the number one application for doing that right now as far as I'm concerned is Muxable's IRL
+
+111
+00:10:53,680 --> 00:11:02,360
+toolkit which runs as a privileged browser source in OBS which gives it permission to change
+
+112
+00:11:02,360 --> 00:11:07,680
+all your scenes and everything in OBS you can start stuff to stream and it's super duper easy
+
+113
+00:11:07,680 --> 00:11:12,700
+to use. It's big old buttons on the screen. And that was, so that was like the number one
+
+114
+00:11:12,700 --> 00:11:16,200
+application that I needed to use. The other application that I needed to use for Muxable
+
+115
+00:11:16,200 --> 00:11:24,180
+was IRL, um, uh, real-time IRL, the one that broadcast your, your, where you are at all times,
+
+116
+00:11:24,180 --> 00:11:29,380
+also another app. So that's another app that has to be on your machine, on your phone, and you have
+
+117
+00:11:29,380 --> 00:11:34,120
+to tap it. And then that's got to tie in and submit all the data and stuff. So those, those
+
+118
+00:11:34,120 --> 00:11:40,100
+are that's two apps right and that's that gives you a real-time you know g uh gps data and all of
+
+119
+00:11:40,100 --> 00:11:47,120
+that and then on top of that you need an app to monitor chat and this is this is where the world
+
+120
+00:11:47,120 --> 00:11:53,720
+of irl apps kind of like has a plethora of offerings you know there's our buddy stream
+
+121
+00:11:53,720 --> 00:11:58,640
+buddy there's there's like so many of them uh i mean i've even been forced to use you know twitch
+
+122
+00:11:58,640 --> 00:12:04,100
+itself which by the way has gotten better it's gotten much better if you turn off the video but
+
+123
+00:12:04,100 --> 00:12:10,040
+the twitch app itself is a horrible horrible thing to use for monitoring chat it just for somebody
+
+124
+00:12:10,040 --> 00:12:16,060
+it's almost like somebody has never even used it while they have been irl the number of things they
+
+125
+00:12:16,060 --> 00:12:22,420
+throw into the screen they're random like if you post a clip it takes up half the screen to show
+
+126
+00:12:22,420 --> 00:12:27,140
+that chat that chat entry and so you don't get to see any of the other chat coming through chat
+
+127
+00:12:27,140 --> 00:12:34,940
+Arena is another one. So there, there are a lot of competing chat apps, uh, in that space. Uh,
+
+128
+00:12:34,940 --> 00:12:40,360
+some of them, I think like, uh, uh, uh, IRL pro, I don't, I don't know the names. I'm so sorry.
+
+129
+00:12:40,360 --> 00:12:45,420
+There's so many of them. Uh, a few of them will allow you to incorporate sounds into them.
+
+130
+00:12:45,420 --> 00:12:50,920
+So you can put browser sources that all that'll load up sounds. I've used that as well. Um,
+
+131
+00:12:51,080 --> 00:12:54,720
+They all do different things to the sound on your phone.
+
+132
+00:12:54,720 --> 00:13:02,160
+So for example, when using one of the apps that had, I think, stream stickers there so
+
+133
+00:13:02,160 --> 00:13:09,340
+I could hear the sound come through my speaker, I lost the ability to play Spotify music in
+
+134
+00:13:09,340 --> 00:13:12,300
+my ears through the headphones or even in an external speaker.
+
+135
+00:13:12,300 --> 00:13:19,900
+So most of these apps are not designed to play well with each other or with the underlying
+
+136
+00:13:19,900 --> 00:13:26,000
+you know system itself and so for that reason i'm like i got to make my own and and i addressed
+
+137
+00:13:26,000 --> 00:13:32,920
+every single one of these issues and actually added some more uh one of the problems that i
+
+138
+00:13:32,920 --> 00:13:41,760
+have had from the very very beginning has been to make clips so and i actually demonstrated this in
+
+139
+00:13:41,760 --> 00:13:49,200
+a video short on youtube um but my app my nomad app and i have no idea why this hasn't been added
+
+140
+00:13:49,200 --> 00:13:59,100
+like years ago. Okay. So I have a preview in my app. That's a screenshot. You never, ever,
+
+141
+00:13:59,100 --> 00:14:06,000
+ever, ever, ever want. I don't care how low the resolution is. Anybody who has done any active
+
+142
+00:14:06,000 --> 00:14:12,560
+IRL live streaming for any amount of time knows that you never want an active monitor of what's
+
+143
+00:14:12,560 --> 00:14:18,280
+happening on the stream in general. Maybe you need it to debug an issue. Like you maybe have
+
+144
+00:14:18,280 --> 00:14:23,720
+robot voice and you need to check that great but in general you don't want that in general you want
+
+145
+00:14:23,720 --> 00:14:29,120
+a screenshot you want a screenshot and you want it to be like every one second every two seconds
+
+146
+00:14:29,120 --> 00:14:33,720
+so it's showing you what's there because it's way way less battery consumption on your phone
+
+147
+00:14:33,720 --> 00:14:39,200
+it's easier to pull up and it also provides a lot of other things like the ability to snapshot
+
+148
+00:14:39,200 --> 00:14:47,480
+straight from your phone if you wanted to uh so my app nomad irl has the ability to preview you
+
+149
+00:14:47,480 --> 00:14:54,520
+tap a little thing on the side and it pulls that up and it puts the screen there. And when the
+
+150
+00:14:54,520 --> 00:15:00,240
+screen comes up, I can left swipe or right swipe to make a clip, a 30-second clip. That has never
+
+151
+00:15:00,240 --> 00:15:06,420
+been added to anything. And the ability to make clips to an IRL streamer, especially an active
+
+152
+00:15:06,420 --> 00:15:13,940
+IRL streamer, is absolutely critical because you cannot trust your mods and the people who are in
+
+153
+00:15:13,940 --> 00:15:21,480
+in there, you know, taking care of you besides your mods to make clips. They just don't. I can
+
+154
+00:15:21,480 --> 00:15:26,740
+tell you over six or seven years of IRL streaming that every time I say, Hey, we really need a clip
+
+155
+00:15:26,740 --> 00:15:29,960
+of that. Hey, somebody clipped that or whatever. And they don't say it. Plus you've also said the
+
+156
+00:15:29,960 --> 00:15:34,640
+words, which ended up making in the clip, which kind of ruins the clip. So another thing you can
+
+157
+00:15:34,640 --> 00:15:39,400
+do besides that, I'm like riding along and I'll see some, a really great sunset and I'll pass it
+
+158
+00:15:39,400 --> 00:15:41,380
+and I'll left swipe
+
+159
+00:15:41,380 --> 00:15:43,760
+and it will count back
+
+160
+00:15:43,760 --> 00:15:45,620
+a certain amount of lag seconds
+
+161
+00:15:45,620 --> 00:15:47,840
+based on what my estimated lag is
+
+162
+00:15:47,840 --> 00:15:50,080
+going through VeloBox all the way through
+
+163
+00:15:50,080 --> 00:15:52,060
+because if you do a clip instantly
+
+164
+00:15:52,060 --> 00:15:54,260
+it's going to be off by 7 seconds
+
+165
+00:15:54,260 --> 00:15:55,340
+it's going to miss the best part
+
+166
+00:15:55,340 --> 00:15:57,540
+so you have a 30 second window
+
+167
+00:15:57,540 --> 00:15:58,980
+that clip gets queued up
+
+168
+00:15:58,980 --> 00:16:01,680
+you go home and you can tailor the clip
+
+169
+00:16:01,680 --> 00:16:02,840
+and rename it and everything
+
+170
+00:16:02,840 --> 00:16:04,960
+and then post it and do all your stuff
+
+171
+00:16:04,960 --> 00:16:08,080
+plus then you'll have the idea of clips management
+
+172
+00:16:08,080 --> 00:16:15,480
+uh clips are not cached on on anywhere so the clips are cached temporarily on on twitch but
+
+173
+00:16:15,480 --> 00:16:20,400
+twitch has said openly there is no guarantee that your clip will stay there and some of those clips
+
+174
+00:16:20,400 --> 00:16:26,160
+are essential to the lore and to the existence of the channel my knocking my teeth out live for
+
+175
+00:16:26,160 --> 00:16:31,600
+example if that clip ever died i mean that would be catastrophic to the lore of my stream to lose
+
+176
+00:16:31,600 --> 00:16:37,640
+that. So we need a tool that's not just a comprehensive chat app, but it has the ability
+
+177
+00:16:37,640 --> 00:16:45,080
+to manage clips, not just make them, but to also categorize them, figure out where they are,
+
+178
+00:16:45,080 --> 00:16:52,460
+potentially play them live. My Nomad IRL has the most amazing chat view, clips view. I can scroll
+
+179
+00:16:52,460 --> 00:16:57,500
+through all the clips, find the one I want, even search for it with voice, and I can tap on it and
+
+180
+00:16:57,500 --> 00:17:04,100
+play it in my stream anytime I want. So I can be out on a walk and say, hey, remember that clip
+
+181
+00:17:04,100 --> 00:17:08,940
+with whatever? And I can go in there and find it and tap it and play it. And it plays instantly
+
+182
+00:17:08,940 --> 00:17:16,020
+because the clips cache has been downloaded that the videos themselves now live on the same machine
+
+183
+00:17:16,020 --> 00:17:24,140
+as OBS. So they play instantly. There's no lag, which means as well, this is also addressing
+
+184
+00:17:24,140 --> 00:17:33,880
+another issue when you have low bit rate so i didn't want to say no albs i i'm sorry i i appreciate
+
+185
+00:17:33,880 --> 00:17:39,820
+the effort behind no albs and the people who are involved with it but the one app that i absolutely
+
+186
+00:17:39,820 --> 00:17:48,400
+despise in the list is no albs i hate that app it has it is the least user-friendly thing i have
+
+187
+00:17:48,400 --> 00:17:54,240
+ever encountered in the IRL tool set. And I want something that's better. There are many, many,
+
+188
+00:17:54,240 --> 00:17:58,940
+many things that are better than Noelbs. But Noelbs has become a standard thing that's been
+
+189
+00:17:58,940 --> 00:18:03,440
+built into everything to recover from bitrate problems and other stuff like that and to play
+
+190
+00:18:03,440 --> 00:18:07,640
+low bitrate stuff. The reason I even thought about it is we need to be able, as somebody
+
+191
+00:18:07,640 --> 00:18:12,840
+mentioned in the chat, we need to be able to detect low bitrate and then play those clips
+
+192
+00:18:12,840 --> 00:18:18,240
+instantaneously. Instantaneously. We don't want to wait around for it to download them off some
+
+193
+00:18:18,240 --> 00:18:23,420
+browser service, we wanted to instantly play the clip and then instantly fade back when the thing
+
+194
+00:18:23,420 --> 00:18:28,180
+comes back to the point where sometimes people don't know it's a clip. I have to put a big thing
+
+195
+00:18:28,180 --> 00:18:34,020
+on there templating the clips, which I also have. I have a template that applies to all the clips
+
+196
+00:18:34,020 --> 00:18:40,640
+that says, depending on the conditions, what's going to go on and how to come back up.
+
+197
+00:18:40,640 --> 00:18:45,540
+And that allows people to continue chatting and stuff, and they still have something to see. In
+
+198
+00:18:45,540 --> 00:18:54,520
+In fact, the problem I have with my clips is that I have so many of them that I don't have, they don't play often.
+
+199
+00:18:54,520 --> 00:19:01,000
+And there's another application, really popular trending application right now.
+
+200
+00:19:01,000 --> 00:19:04,260
+The service is providing 24-7 clip channels.
+
+201
+00:19:04,260 --> 00:19:06,180
+That is a thing.
+
+202
+00:19:06,180 --> 00:19:08,300
+It's always been a thing that people have wanted.
+
+203
+00:19:08,300 --> 00:19:15,520
+I was doing 24-7 streams like six years ago, and I got yelled at for it because there was music and fishies.
+
+204
+00:19:15,540 --> 00:19:21,740
+and people didn't like that, but having the ability to control your stream through mods
+
+205
+00:19:21,740 --> 00:19:29,660
+and being able to change your stream to no emojis, to just emojis only, or to chat back and forth,
+
+206
+00:19:29,660 --> 00:19:36,500
+depending on if there's a moderator in the chat. These things all depend very heavily on
+
+207
+00:19:36,500 --> 00:19:44,160
+server-side integration that is tied to things like your clips and to your being offline.
+
+208
+00:19:44,920 --> 00:19:52,140
+So being able to play clips in the same channel that your primary channel is, to me, something
+
+209
+00:19:52,140 --> 00:19:52,820
+that I want.
+
+210
+00:19:52,820 --> 00:20:01,160
+And now that partner classification and affiliate classification is not based on your overall
+
+211
+00:20:01,160 --> 00:20:08,940
+average, but the average for specific streams, it's no longer a factor that works against
+
+212
+00:20:08,940 --> 00:20:10,300
+you to stream 24-7.
+
+213
+00:20:10,300 --> 00:20:14,700
+And I think a lot of the communities out there, especially the active IRL communities,
+
+214
+00:20:14,920 --> 00:20:21,580
+would prefer that people gather and collect and spend their time on the stream making money for
+
+215
+00:20:21,580 --> 00:20:28,220
+the streamer passively while they're asleep. Then this is the motivation behind the 24-7 stuff,
+
+216
+00:20:28,220 --> 00:20:35,480
+and it's working. SteadyTime has 40 people on her stream 24-7. So, you know, there are a lot of
+
+217
+00:20:35,480 --> 00:20:39,060
+people who just want to be in the community and they want to relive those moments of the lore,
+
+218
+00:20:39,060 --> 00:20:44,440
+And then you have new people coming to the stream who also want the lore.
+
+219
+00:20:44,440 --> 00:20:45,580
+They don't know the lore.
+
+220
+00:20:45,580 --> 00:20:47,080
+They don't know what clip that was about.
+
+221
+00:20:47,080 --> 00:20:53,700
+And so they'll come into your stream family and they'll start, oh, I don't remember that.
+
+222
+00:20:53,700 --> 00:20:54,400
+What was that about?
+
+223
+00:20:54,400 --> 00:20:56,680
+And the other people that are veterans are like, oh, you should see it.
+
+224
+00:20:56,680 --> 00:20:57,220
+Here's the clip.
+
+225
+00:20:57,220 --> 00:21:01,500
+And they don't have the ability to pull all that stuff up and share the lore with others
+
+226
+00:21:01,500 --> 00:21:08,480
+and have an interaction on Twitch while making passive income for the Spartanburg Now stream
+
+227
+00:21:08,480 --> 00:21:15,060
+free run yes um or the pink panties or the knocking the teeth out i mean my lore i have my
+
+228
+00:21:15,060 --> 00:21:22,420
+own lore we all have lore uh as streamers and the the lore exists it doesn't exist on discord the
+
+229
+00:21:22,420 --> 00:21:28,520
+lore exists on twitch or potentially youtube depends on where you stream i have no intention
+
+230
+00:21:28,520 --> 00:21:36,740
+of making this tool integrate youtube um but there's nothing stopping it from working with
+
+231
+00:21:36,740 --> 00:21:44,920
+YouTube. It's just going to be a generic tool for active IRL stream management that runs on the same
+
+232
+00:21:44,920 --> 00:21:54,380
+machine as OBS. And I have come to conclude over the last year that running OBS in the cloud
+
+233
+00:21:54,380 --> 00:22:05,080
+is largely a mistake. And hear me out on this. So people who mix, the variety streamers who mix
+
+234
+00:22:05,080 --> 00:22:13,220
+they're gaming with their IRL are not using a cloud server. They're not. They're using the
+
+235
+00:22:13,220 --> 00:22:18,220
+machine that's on there running under their desk or someplace else. I have run in the cloud for
+
+236
+00:22:18,220 --> 00:22:27,000
+years. I paid $2,400 for 90 bucks a month for two years of cloud-sponsored hosting on a machine with
+
+237
+00:22:27,000 --> 00:22:35,040
+the GPU, that sucks. And so the reason the GPUs are getting more and more expensive. So having a
+
+238
+00:22:35,040 --> 00:22:42,960
+GPU that's only there to run your live stream is getting extremely expensive. This is why really
+
+239
+00:22:42,960 --> 00:22:49,360
+expensive services, which I strongly suggest against, I won't name them, are charging $150 a
+
+240
+00:22:49,360 --> 00:22:55,040
+month. And to use them, you have to spin up a virtual machine. You have to sit there and wait
+
+241
+00:22:55,040 --> 00:23:02,800
+25, 30 minutes for the thing to come up instead of just being able to change your scene when you
+
+242
+00:23:02,800 --> 00:23:10,000
+go outside. So for the last two weeks, I have been getting ready for my bike stream, everything,
+
+243
+00:23:10,000 --> 00:23:15,520
+putting all my gear on, putting my IRL stuff on so people can see it, the people who care anyway.
+
+244
+00:23:15,520 --> 00:23:22,160
+And then I've been walking out the door and I've been going up the street far enough away from my
+
+245
+00:23:22,160 --> 00:23:26,980
+address that people don't know. And then I've been changing the scene and turning on IRL toolkit
+
+246
+00:23:26,980 --> 00:23:34,980
+and the stream just switches over and it teleports me onto my bike. You cannot do that with a cloud
+
+247
+00:23:34,980 --> 00:23:40,840
+server unless you're sending all of your streaming to a cloud server, which is an extra latency step
+
+248
+00:23:40,840 --> 00:23:48,600
+that you don't need if you have OBS on a machine running a powerful GPU. In fact, the level of GPU
+
+249
+00:23:48,600 --> 00:23:54,820
+power that I have running here, which will run anything on Ultra, would be absolutely wasted if
+
+250
+00:23:54,820 --> 00:24:02,060
+I used an absolutely minimal GPU to try to compose multiple layers and send potentially a 4K stream
+
+251
+00:24:02,060 --> 00:24:10,800
+at some point. So the argument to run your own OBS on your desktop machine at home for IRL is
+
+252
+00:24:10,800 --> 00:24:16,280
+overwhelming. It's also much more cost effective because you already put that money into a great
+
+253
+00:24:16,280 --> 00:24:22,520
+machine that you can play games on and stuff instead of paying close to $1,000, half of the
+
+254
+00:24:22,520 --> 00:24:28,760
+cost of a really good gaming machine to a cloud machine that you hardly ever use. It makes no
+
+255
+00:24:28,760 --> 00:24:35,660
+financial sense as an IRL streamer to do that. In fact, the reason when I started, the reason I
+
+256
+00:24:35,660 --> 00:24:40,300
+didn't release it is because I wanted to try this entire workflow for a year and see if it worked.
+
+257
+00:24:40,300 --> 00:24:45,580
+And that's how I know that there's a big flaw in the assumption about cloud hosting.
+
+258
+00:24:45,840 --> 00:24:52,100
+Well, how do I keep my stream up so that, you know, when it doesn't go down, when blah, blah, blah, right?
+
+259
+00:24:52,100 --> 00:24:58,760
+The biggest downside of this is that I know I no longer can be 100% nomadic.
+
+260
+00:24:58,760 --> 00:25:02,940
+I now have to have this computer hosted someplace.
+
+261
+00:25:02,940 --> 00:25:08,220
+It's got to be either with a friend or with somebody who's, I can leave it in my apartment.
+
+262
+00:25:08,220 --> 00:25:10,540
+Somebody's got to be able to come in and touch it and turn it back on.
+
+263
+00:25:10,540 --> 00:25:14,240
+and there are a number of things you can do to protect yourself against that
+
+264
+00:25:14,240 --> 00:25:19,420
+and run your really crappy Microsoft Windows machine as a server at home
+
+265
+00:25:19,420 --> 00:25:23,600
+with rebooting and restarting and security updates.
+
+266
+00:25:23,600 --> 00:25:24,700
+How do you get OBS back?
+
+267
+00:25:24,700 --> 00:25:25,840
+How do you get into the thing?
+
+268
+00:25:25,840 --> 00:25:27,360
+What happens if power goes out?
+
+269
+00:25:27,360 --> 00:25:29,520
+Is it going to come back on when the power goes out and I'm in Spain?
+
+270
+00:25:29,520 --> 00:25:31,840
+Those are all problems that can be addressed
+
+271
+00:25:31,840 --> 00:25:34,480
+and I already have addressed them.
+
+272
+00:25:34,980 --> 00:25:42,560
+So you actually can run a sustainable stream using a very powerful gaming machine at home.
+
+273
+00:25:42,560 --> 00:25:49,220
+And then you can also use that gaming machine to do other cool things, including high-end
+
+274
+00:25:49,220 --> 00:25:56,160
+gaming, but also high-end machine learning modeling, video transcription, full-blown
+
+275
+00:25:56,160 --> 00:26:00,600
+video transcription, which I am not going to add in Active IRL, but I have other videos
+
+276
+00:26:00,600 --> 00:26:01,160
+about this.
+
+277
+00:26:01,540 --> 00:26:04,020
+If you go check out my rwxrob videos directory,
+
+278
+00:26:04,020 --> 00:26:06,960
+you can look in there at some of the scripts and stuff that are there
+
+279
+00:26:06,960 --> 00:26:09,980
+that provide high-end transcription,
+
+280
+00:26:09,980 --> 00:26:13,380
+GPU acceleration of my videos
+
+281
+00:26:13,380 --> 00:26:16,580
+and provide automatic chapters, automatic hashtags,
+
+282
+00:26:16,580 --> 00:26:19,380
+automatic title suggestions, and automatic...
+
+283
+00:26:19,380 --> 00:26:21,260
+You probably shouldn't put this video up.
+
+284
+00:26:21,260 --> 00:26:25,240
+Recommendations because it transcribes the whole thing.
+
+285
+00:26:25,240 --> 00:26:28,880
+So this is an entirely separate topic for IRL streamers
+
+286
+00:26:28,880 --> 00:26:29,940
+or any streamer, frankly.
+
+287
+00:26:30,400 --> 00:26:37,440
+and they need to get get get get get good with managing those videos um and i mean that when it
+
+288
+00:26:37,440 --> 00:26:45,280
+comes to vods and manipulation of that you can actually have ai help you uh assess the your vods
+
+289
+00:26:45,280 --> 00:26:52,800
+you can even have uh ai go through your twitch vods analyze the transcriptions of them isolate
+
+290
+00:26:52,800 --> 00:26:57,520
+places where it thinks you should have a clip and create a proposal for clips and then create the
+
+291
+00:26:57,520 --> 00:27:05,060
+the clips for you. That is a separate topic, but using AI to do what an entire streaming,
+
+292
+00:27:05,060 --> 00:27:10,280
+you know, editing team would do for you is should be on your to-do list to go figure that out.
+
+293
+00:27:10,280 --> 00:27:15,820
+But, but for me, I have to produce the content first. So the content has to be produced from
+
+294
+00:27:15,820 --> 00:27:19,920
+some kind of application. I'm actually looking at Nomad IRL right now on my phone, right underneath
+
+295
+00:27:19,920 --> 00:27:26,000
+the camera. I have it on my phone and it's running my chat so that I can do other things on the
+
+296
+00:27:26,000 --> 00:27:30,880
+screen with just a single monitor and i don't have to have multiple monitors and that that works very
+
+297
+00:27:30,880 --> 00:27:36,540
+well into the whole nomad irl sorts of things uh the budget for the machine i bought i bought i
+
+298
+00:27:36,540 --> 00:27:43,540
+bought this high-end machine running a uh radeon i'll actually put my specs out there but it it
+
+299
+00:27:43,540 --> 00:27:50,620
+will run any game i care about on ultra including gta but i don't like gta which are three uh i have
+
+300
+00:27:50,620 --> 00:27:58,400
+an AMD GPU on purpose because I was able to get a much, much higher grade performance instead of
+
+301
+00:27:58,400 --> 00:28:07,360
+NVIDIA. NVIDIA is way too expensive, and I paid $1,800 for this computer. So yeah, I got it from
+
+302
+00:28:07,360 --> 00:28:11,780
+Micro Center. You can hit me up elsewhere on the stream if you want to ask me those questions about
+
+303
+00:28:11,780 --> 00:28:17,020
+the computer I ended up going with for this. But I'm really happy. I'm running WSL2. I got about
+
+304
+00:28:17,020 --> 00:28:23,820
+two nvme uh gigabyte uh terabytes of ram to to dual boot into ubuntu turns out i don't need to
+
+305
+00:28:23,820 --> 00:28:30,780
+i can do full gpu pass through with wsl uh two and thank you to senor who told me about that
+
+306
+00:28:30,780 --> 00:28:35,080
+um because now i don't have to dual boot and i made a video i made a quick video about why you
+
+307
+00:28:35,080 --> 00:28:40,100
+don't need to do a bit anymore uh on my youtube uh list you can go check that out um yeah make
+
+308
+00:28:40,100 --> 00:28:44,600
+sure you do a like and subscribe and all that jazz if you want to follow along in this i will
+
+309
+00:28:44,600 --> 00:28:53,920
+be creating a specific playlist for this. I don't know if I'm going to feature that playlist on the
+
+310
+00:28:53,920 --> 00:29:03,320
+front page, possibly, but that playlist will be called Active IRL Development. And I'm probably
+
+311
+00:29:03,320 --> 00:29:06,460
+going to do something like Collaborative Development because I would like to get more people on here.
+
+312
+00:29:06,460 --> 00:29:13,200
+So we left on the list of requirements and things that the app can do with clips creation. I
+
+313
+00:29:13,200 --> 00:29:18,400
+mentioned briefly about the latency offset. So I think one of the reasons that clips creation
+
+314
+00:29:18,400 --> 00:29:24,240
+doesn't exist in the existing apps is because it's inevitably broken. Because if you anytime
+
+315
+00:29:24,240 --> 00:29:31,660
+you make any kind of clip using the API, the command to create the clip is wrong because it
+
+316
+00:29:31,660 --> 00:29:40,040
+comes in early by whatever amount of time it takes for your process BellaBox signal, I will
+
+317
+00:29:40,040 --> 00:29:46,460
+assume or Moblin to get all the way there and we'll talk about Moblin later by the way there's
+
+318
+00:29:46,460 --> 00:29:50,760
+a lot of things Moblin does great and so many it does it horribly and I think Eric would say that
+
+319
+00:29:50,760 --> 00:29:56,120
+he agrees on most of them so a great guy I love him so that I love what he's doing with Moblin
+
+320
+00:29:56,120 --> 00:30:06,500
+but if you look at the time latency that latency offset is destroys any active IRL stream it just
+
+321
+00:30:06,500 --> 00:30:12,560
+destroys it. And people see this problem all the time. And not just for clips, right? If I was to
+
+322
+00:30:12,560 --> 00:30:17,360
+make a clip, it would be always wrong. It would always be chopped. But more importantly than that,
+
+323
+00:30:17,360 --> 00:30:26,420
+if I'm using any of the really great tools and data fields from, what is it, RTIRL, including
+
+324
+00:30:26,420 --> 00:30:31,980
+speed estimates, which are on a sampling of like every 10 seconds or five seconds or something,
+
+325
+00:30:32,260 --> 00:30:37,880
+and GPS coordinates, they're all wrong. Because all of the GPS coordinates and everything are
+
+326
+00:30:37,880 --> 00:30:46,080
+coming in as fast as your phone can talk to the internet. And there's no concept of being offset
+
+327
+00:30:46,080 --> 00:30:54,540
+by the latency of your stream, which is usually 6 to 12 seconds. Not to mention, it doesn't allow
+
+328
+00:30:54,540 --> 00:31:02,400
+you to provide additional latency on purpose if you want to which you can do with obs if you add
+
+329
+00:31:02,400 --> 00:31:09,920
+in obs latency because you don't want people to know where you are at that exact minute you want
+
+330
+00:31:09,920 --> 00:31:15,140
+to maybe even provide like a two-minute latency maybe maybe you're someone who's streaming from
+
+331
+00:31:15,140 --> 00:31:21,700
+a place that's very urban and you you know you're a huge streamer and you don't want people to you
+
+332
+00:31:21,700 --> 00:31:26,820
+want it you want to have like a 10 minute latency i mean to do that kind of thing you would lose your
+
+333
+00:31:26,820 --> 00:31:30,800
+ability to interact with your people on the stream but there's there are chances there are cases where
+
+334
+00:31:30,800 --> 00:31:36,500
+you might want to do that but there there is no generic way to offset all of the commands of your
+
+335
+00:31:36,500 --> 00:31:48,200
+management app so that the commands are relevant to that timestamp and uh yeah so there there are
+
+336
+00:31:48,200 --> 00:31:55,180
+already, there are already latency settings that you can do in OBS. And those settings are available
+
+337
+00:31:55,180 --> 00:32:01,960
+to you if you have OBS in front of you, but you can't change those settings remotely, right? You
+
+338
+00:32:01,960 --> 00:32:06,700
+can't. So let's say, let's say you're, you're doing something that's particularly, you know,
+
+339
+00:32:06,700 --> 00:32:12,580
+demanding latency. You want extra latency. And by the way, if you add more latency, you also have
+
+340
+00:32:12,580 --> 00:32:17,600
+more likely, more likely solid stream because Bellabox, if you add latency to Bellabox, you
+
+341
+00:32:17,600 --> 00:32:22,240
+know the buffers get bigger there's a bunch of things that have to change right so there's you
+
+342
+00:32:22,240 --> 00:32:28,480
+know in in the perfect world not only would i be able to change the latency setting in obs remotely
+
+343
+00:32:28,480 --> 00:32:33,620
+with the command on a management app but i would also be able to change the latency in bellbox
+
+344
+00:32:33,620 --> 00:32:38,380
+buffering so that it's even more performant because it's it's it's having more time to
+
+345
+00:32:38,380 --> 00:32:44,080
+reconstruct the packets if and there's there's a limit to how far bellbox goes up with that but
+
+346
+00:32:44,080 --> 00:32:51,820
+I'm not putting out of my mind the possibility that something like this could integrate with
+
+347
+00:32:51,820 --> 00:32:57,480
+those settings for Bellabox. All the other apps have. Rational IRL has worked really well with
+
+348
+00:32:57,480 --> 00:33:03,020
+other people to help them get auto-configured and stuff like that. It's very possible that we
+
+349
+00:33:03,020 --> 00:33:11,300
+could figure out a way that a management app like this could actually send something to Bellabox.
+
+350
+00:33:11,440 --> 00:33:15,340
+And by the way, so the Bellabox does have a management app.
+
+351
+00:33:15,340 --> 00:33:21,760
+It has a remote, a Bellabox remote, for which you pay $10 for each one of these remote connectors.
+
+352
+00:33:21,760 --> 00:33:24,440
+And I'm just going to say it.
+
+353
+00:33:24,440 --> 00:33:32,020
+It is really, really annoying that the only way to control your Bellabox is through that app.
+
+354
+00:33:32,020 --> 00:33:36,180
+If I have a way to do it better or something, I can't extend the app.
+
+355
+00:33:36,180 --> 00:33:38,680
+I can beg for that I make a change.
+
+356
+00:33:38,960 --> 00:33:42,840
+I mean, even the position of the statements have pushed the stuff.
+
+357
+00:33:42,840 --> 00:33:48,800
+Sometimes I'll put the app in a window and the notifications will push down the bit rate
+
+358
+00:33:48,800 --> 00:33:51,220
+so I can't see what my bit rate is for each modem.
+
+359
+00:33:51,220 --> 00:33:53,800
+All of that stuff, all of that data is available.
+
+360
+00:33:53,800 --> 00:34:00,420
+And if we get a big enough crowd behind this, it just might work out that some of these
+
+361
+00:34:00,420 --> 00:34:03,720
+statistics can be adopted and put into something more generic.
+
+362
+00:34:04,000 --> 00:34:11,400
+And we know that because Bellabox Rational IRL has already added bit rate as a stream stats
+
+363
+00:34:11,400 --> 00:34:13,420
+statistics from Bellabox Cloud.
+
+364
+00:34:13,420 --> 00:34:19,680
+Then there's also the question of, do I even need Bellabox Cloud?
+
+365
+00:34:19,680 --> 00:34:28,020
+And I have to tell you right now that this active IRL is going to assume you are using
+
+366
+00:34:28,020 --> 00:34:29,100
+Bellabox Cloud.
+
+367
+00:34:30,380 --> 00:34:38,340
+Um, and as much as I disagree with the decision to go proprietary with the backend and, you
+
+368
+00:34:38,340 --> 00:34:41,580
+know, rationals, if you do the math, the guy's swimming in money.
+
+369
+00:34:41,580 --> 00:34:47,000
+I mean, he's just, he has to be, if you do the math and just at $10 a sponsorship and
+
+370
+00:34:47,000 --> 00:34:49,620
+there's over like four or 5,000 sponsors.
+
+371
+00:34:49,620 --> 00:34:55,800
+So, I mean, I, I think that's wonderful for him and, you know, he's brought us Bella box
+
+372
+00:34:55,800 --> 00:34:56,500
+for the most part.
+
+373
+00:34:56,500 --> 00:34:59,620
+And there's been a lot of clones and people that are trying to use different protocols
+
+374
+00:34:59,620 --> 00:35:04,480
+And for the most part, you know, the Bellbox cloud servers are still the best thing.
+
+375
+00:35:04,480 --> 00:35:05,280
+They're the most reliable.
+
+376
+00:35:05,280 --> 00:35:11,940
+As much as I hate his resistance to allowing other people in and to change, I also acknowledge
+
+377
+00:35:11,940 --> 00:35:17,960
+that systems that are resistant to change tend to be more reliable, such as BSC Unix.
+
+378
+00:35:17,960 --> 00:35:20,820
+And I accept that.
+
+379
+00:35:20,820 --> 00:35:22,400
+But it is a little bit annoying.
+
+380
+00:35:22,400 --> 00:35:27,700
+And maybe we can build a case to have some more integration for things like bitrate.
+
+381
+00:35:27,700 --> 00:35:29,700
+So we can already get bit rate.
+
+382
+00:35:29,700 --> 00:35:30,700
+We can get bit rate.
+
+383
+00:35:30,700 --> 00:35:32,740
+We can get all the, you know, a number of viewers and everything.
+
+384
+00:35:32,740 --> 00:35:35,080
+That's all easily attainable through APIs.
+
+385
+00:35:35,080 --> 00:35:39,380
+The GPS we can get from the phone, that's another thing, okay?
+
+386
+00:35:39,380 --> 00:35:48,280
+So when you're running RT-IRL with GPS, you're getting the immediate GPS value, and you're
+
+387
+00:35:48,280 --> 00:35:49,900
+getting the speed value, and it's not being offset.
+
+388
+00:35:49,900 --> 00:35:51,100
+So we already talked about latency.
+
+389
+00:35:51,100 --> 00:35:52,100
+I'm just recapping.
+
+390
+00:35:52,100 --> 00:35:57,440
+And now it's time to say, okay, well, what can we do with that latency?
+
+391
+00:35:57,440 --> 00:36:07,680
+How can we have something that allows us to change the latency, but also captures that exact latency in everything?
+
+392
+00:36:07,680 --> 00:36:20,780
+And the way to do that is to add an embedded watermark QR code with the timestamp of that frame of video.
+
+393
+00:36:20,780 --> 00:36:31,020
+that is the only way to make sure that everybody in the entire chain knows exactly at what time
+
+394
+00:36:31,020 --> 00:36:37,100
+that thing happened in order to calculate latency in order to do anything else now you can do the
+
+395
+00:36:37,100 --> 00:36:42,320
+you know people can still put the date and time stamp on their videos if they want to as you know
+
+396
+00:36:42,320 --> 00:36:48,020
+um you know more than a watermark so that it shows what time that happened like for example
+
+397
+00:36:48,020 --> 00:36:52,800
+if I didn't have the timestamp in knocking my teeth out video, I would never know the exact
+
+398
+00:36:52,800 --> 00:36:57,500
+moment that that happened. So it is nice to have that, but not everybody wants to pollute their
+
+399
+00:36:57,500 --> 00:37:05,040
+screen with the exact timestamp of that information. So Active IRL will include a single overlay,
+
+400
+00:37:05,040 --> 00:37:11,300
+the one overlay to rule them all, that has a watermark with a date timestamp in the corner
+
+401
+00:37:11,300 --> 00:37:20,320
+that's virtually invisible and any number of components that can go into that layer so that
+
+402
+00:37:20,320 --> 00:37:27,300
+it is just a single layer in OBS. And what that allows us to do is to integrate other tools
+
+403
+00:37:27,300 --> 00:37:34,640
+later. So like if we want to have any of the regular, you know, browser source kinds of things
+
+404
+00:37:34,640 --> 00:37:38,760
+can be integrated into it eventually as plugins.
+
+405
+00:37:38,760 --> 00:37:43,360
+It could be, but if for somebody who wants to maintain use of,
+
+406
+00:37:43,360 --> 00:37:49,340
+for example, a stream stickers scene, they can do that.
+
+407
+00:37:49,340 --> 00:37:51,760
+They can continue to do it independently.
+
+408
+00:37:51,760 --> 00:37:55,840
+So it's not directly attacking any of those applications.
+
+409
+00:37:55,840 --> 00:38:00,780
+At one point, because I am so annoyed by setting up OBS all the time
+
+410
+00:38:00,780 --> 00:38:03,740
+that I wanted to make it easy to set up
+
+411
+00:38:03,740 --> 00:38:05,240
+all those things in OBS automatically.
+
+412
+00:38:05,240 --> 00:38:07,040
+And I feel like that was a little bit
+
+413
+00:38:07,040 --> 00:38:08,460
+out of the scope of Nomad IRL.
+
+414
+00:38:08,460 --> 00:38:08,980
+I did a lot.
+
+415
+00:38:08,980 --> 00:38:11,720
+In fact, Nomad IRL will automatically compile
+
+416
+00:38:11,720 --> 00:38:15,940
+new features that I asked for by voice
+
+417
+00:38:15,940 --> 00:38:18,640
+and make them available to me live
+
+418
+00:38:18,640 --> 00:38:19,760
+and I could restart it
+
+419
+00:38:19,760 --> 00:38:21,480
+and it would actually give me my new thing.
+
+420
+00:38:21,480 --> 00:38:24,100
+And I was literally changing the layout of my app
+
+421
+00:38:24,100 --> 00:38:25,360
+while I was on my bike sometimes
+
+422
+00:38:25,360 --> 00:38:28,200
+using GitHub Actions and AI
+
+423
+00:38:28,200 --> 00:38:30,480
+and a bunch of amazing, cool things.
+
+424
+00:38:30,780 --> 00:38:35,020
+because it was a proof of concept it was vibe coded as a proof of concept which is the appropriate
+
+425
+00:38:35,020 --> 00:38:41,020
+way to use vibe coding and and it was always kind of a a thought experiment about well where is this
+
+426
+00:38:41,020 --> 00:38:45,980
+going to go and that include incorporating additional plugins like bellum's bellum's
+
+427
+00:38:45,980 --> 00:38:51,500
+in the chat now bellum's plane bot which would look at your gps and and with a plane command
+
+428
+00:38:51,500 --> 00:38:57,020
+would show you uh the plane that was exactly overhead within a certain distance he's the only
+
+429
+00:38:57,020 --> 00:39:01,340
+one who has ever created that i've been telling him he needs to present on it at twitchcon it's
+
+430
+00:39:01,340 --> 00:39:06,780
+absolutely really cool um i actually incorporated something similar to his plane bot while vibe
+
+431
+00:39:06,780 --> 00:39:12,220
+coding that would auto detect any planes that entered the airspace and automatically talk about
+
+432
+00:39:12,220 --> 00:39:17,980
+it turned out to be way too chatty when you live underneath an airport because it was constantly
+
+433
+00:39:17,980 --> 00:39:23,980
+telling you every destination and every every plane um i also incorporated a full weather pane
+
+434
+00:39:23,980 --> 00:39:30,860
+that had the latest weather updates it had uh you know the radar for the area and you know it would
+
+435
+00:39:30,860 --> 00:39:38,140
+go back and forth um the reason i put all of that into separate views in my app in my normad irl app
+
+436
+00:39:38,140 --> 00:39:44,380
+is because i was sick and tired of switching different views i would have to go open my
+
+437
+00:39:44,380 --> 00:39:49,020
+chrome browser and then go to this other thing and go to this other thing in fact i i opened
+
+438
+00:39:49,020 --> 00:39:55,220
+a view and I embedded the Bellabox management remote manager console inside of my app so that
+
+439
+00:39:55,220 --> 00:39:58,600
+I was just in this single app and I had all my buttons and I could just tap them really quickly
+
+440
+00:39:58,600 --> 00:40:07,520
+because the goal of IRL active IRL streaming is ease of use and to the to the effect of like
+
+441
+00:40:07,520 --> 00:40:15,320
+the IRL toolkit pro you know what is it called muxables thing it's got you know six big old
+
+442
+00:40:15,320 --> 00:40:19,460
+buttons and you just tap them and it gives you your options. It's really awesome. Uh, and you
+
+443
+00:40:19,460 --> 00:40:23,540
+know, right when you're switching to it, uh, you know, but then he's got another app that's just
+
+444
+00:40:23,540 --> 00:40:30,240
+for turning on and off RTIRL messages. It's an entire app. It's like, does that have to be a
+
+445
+00:40:30,240 --> 00:40:34,260
+separate app? Couldn't that have been? And I guess, I guess, you know, switching between those apps
+
+446
+00:40:34,260 --> 00:40:38,820
+makes sense, but you have to go find it. And then I used to have them all in a little folder inside
+
+447
+00:40:38,820 --> 00:40:43,460
+on my, on my, my mobile and I would open them up and I would switch them around and stuff.
+
+448
+00:40:44,100 --> 00:40:49,460
+Um, and I guess, I guess, you know, I'm back to sort of doing that somewhat, um, for now,
+
+449
+00:40:49,460 --> 00:40:51,580
+but I would like to, to add some of these other things.
+
+450
+00:40:51,580 --> 00:40:56,680
+Um, so that's a summary of all the main features that I want to add to Nomad IRL.
+
+451
+00:40:56,680 --> 00:41:00,720
+Um, there's some, a lot of extra things that I'm going to drop.
+
+452
+00:41:00,720 --> 00:41:04,340
+So I actually was streaming to wrist for a while.
+
+453
+00:41:04,340 --> 00:41:09,860
+Uh, I had my own SRT, uh, LA relay that I was using for a while.
+
+454
+00:41:10,720 --> 00:41:14,140
+Um, I had a bunch of overlay stuff.
+
+455
+00:41:14,140 --> 00:41:17,760
+I had which direction I was going, the little mini map.
+
+456
+00:41:17,760 --> 00:41:20,220
+I had, uh, the active title.
+
+457
+00:41:20,220 --> 00:41:27,680
+I had the active region, all this stuff that, um, uh, RT IRL provides, but it was all offset
+
+458
+00:41:27,680 --> 00:41:30,080
+by what was showing.
+
+459
+00:41:30,080 --> 00:41:34,640
+So let me, let me, one of the case for the offset for an active IRL streamer.
+
+460
+00:41:34,640 --> 00:41:37,400
+So there are a lot of bike streamers out there.
+
+461
+00:41:37,480 --> 00:41:44,000
+And one of the appeals of bike streaming is looking at the person's heart rate and looking
+
+462
+00:41:44,000 --> 00:41:50,180
+at their speed and incline at that exact moment in that frame of video.
+
+463
+00:41:50,180 --> 00:41:54,940
+And those things are always off by at least eight seconds.
+
+464
+00:41:54,940 --> 00:42:04,020
+And it got so bad, I eventually took it off my stream because my heart rate would spike
+
+465
+00:42:04,020 --> 00:42:06,160
+and I would be getting ready to do a climb.
+
+466
+00:42:06,160 --> 00:42:13,300
+I'd be getting ready to do a really hard climb and my heart rate would blow up and I'm at the
+
+467
+00:42:13,300 --> 00:42:18,440
+bottom of the hill and nobody even sees it. And then it comes all the way down. The heart rate
+
+468
+00:42:18,440 --> 00:42:23,780
+comes down before I got through the end of the hill. It's all wrong. It's all completely off.
+
+469
+00:42:23,780 --> 00:42:28,440
+It's not tight at all to the whole thing. The thing that really stinks about that is all of
+
+470
+00:42:28,440 --> 00:42:34,800
+that live real-time data is available outside of even using those apps because I'm using Garmin.
+
+471
+00:42:35,880 --> 00:42:42,400
+So, a lot of you guys know, I helped mentor a kid who's now working for Garmin, he writes
+
+472
+00:42:42,400 --> 00:42:46,500
+firmware for them, and I have been wanting for a long time to explore Garmin Connect,
+
+473
+00:42:46,500 --> 00:42:53,260
+which is an open API that your apps can speak to, to get real-time Garmin data.
+
+474
+00:42:53,260 --> 00:42:59,060
+And that includes the Garmin data that GBS has, it includes the speed, it includes any
+
+475
+00:42:59,060 --> 00:43:04,240
+of the data points from GPS, which is pretty much everything you could ever care about,
+
+476
+00:43:04,240 --> 00:43:10,000
+including heart rate so people use things like pulsoid because they you know they can do they
+
+477
+00:43:10,000 --> 00:43:14,560
+can show their heart rate and all that but if you're integrating with garmin connect which you
+
+478
+00:43:14,560 --> 00:43:22,160
+obviously are if you are doing anything active and you're putting it on your screen then you should
+
+479
+00:43:22,160 --> 00:43:26,720
+be getting the data directly from garmin from the app so the only communication that happens is
+
+480
+00:43:26,720 --> 00:43:33,280
+between the management app and that's that's running garmin connect and and you know you
+
+481
+00:43:34,240 --> 00:43:41,120
+that's it. And then, and then, you know, that's, that's it. That's all you need. And then, but then,
+
+482
+00:43:41,120 --> 00:43:48,660
+but then that data then needs to be offset and not sent. It needs to be not sent by the management
+
+483
+00:43:48,660 --> 00:43:55,360
+app until the, the video timestamps synchronize, or at some point the timestamps need to be
+
+484
+00:43:55,360 --> 00:44:02,460
+synchronized. And you can do that. You can do that on the Damon side with OBS, or you can do it not
+
+485
+00:44:02,460 --> 00:44:10,500
+on this side. So one of the ways that I envisioned to do that is to capture all of the Garmin
+
+486
+00:44:10,500 --> 00:44:17,200
+Connect data, which already has a timestamp, and to buffer that, send that in a buffered way
+
+487
+00:44:17,200 --> 00:44:25,240
+to the daemon, the server, running on the machine with OBS. And then it waits around,
+
+488
+00:44:25,240 --> 00:44:26,880
+and it waits for the time
+
+489
+00:44:26,880 --> 00:44:29,040
+the daemon running on OBS
+
+490
+00:44:29,040 --> 00:44:31,500
+can see every frame
+
+491
+00:44:31,500 --> 00:44:33,280
+that's being presented
+
+492
+00:44:33,280 --> 00:44:34,080
+in the video
+
+493
+00:44:34,080 --> 00:44:37,220
+and those incoming video frames
+
+494
+00:44:37,220 --> 00:44:39,300
+particularly if you use some of the new sources
+
+495
+00:44:39,300 --> 00:44:41,000
+they also have timestamps on them
+
+496
+00:44:41,000 --> 00:44:45,640
+and their media source has been broken for a long time
+
+497
+00:44:45,640 --> 00:44:46,840
+that's why you get robot voice
+
+498
+00:44:46,840 --> 00:44:48,900
+and all kinds of sketchy weird things
+
+499
+00:44:48,900 --> 00:44:51,140
+because there hasn't been timestamp synchronization
+
+500
+00:44:51,140 --> 00:44:53,100
+well now the timestamp
+
+501
+00:44:53,100 --> 00:44:54,840
+synchronization is happening real time
+
+502
+00:44:54,840 --> 00:44:58,180
+for those, you know, IRL sources that are media source
+
+503
+00:44:58,180 --> 00:45:00,420
+and any of the other flavors of that,
+
+504
+00:45:00,420 --> 00:45:05,760
+we now have the ability to look at the current source
+
+505
+00:45:05,760 --> 00:45:11,240
+and estimate which data needs to be overlaid at that time.
+
+506
+00:45:11,240 --> 00:45:15,200
+And all of the technology exists to do that today.
+
+507
+00:45:15,200 --> 00:45:19,040
+You know, we have, and by the way,
+
+508
+00:45:19,040 --> 00:45:36,740
+Even if we don't want to depend on the date stamps for the frames of packets that are coming in for the media source or the IRL source, we now have that timestamp in the actual video overlay itself, right?
+
+509
+00:45:36,740 --> 00:45:43,020
+So when a frame is being sent, we know exactly what the time is there.
+
+510
+00:45:44,300 --> 00:45:50,120
+You know, and we can offset that time or the current time with the time and the thing.
+
+511
+00:45:50,120 --> 00:45:56,520
+And we can make sure that that data doesn't show up on the screen until it's already, you know, it's already there.
+
+512
+00:45:56,520 --> 00:46:01,540
+And we can actively monitor what the latency is turning into over time.
+
+513
+00:46:01,540 --> 00:46:05,260
+And then we can just make estimates on that and adjust it dynamically as we go.
+
+514
+00:46:05,260 --> 00:46:10,600
+So those are the main things that I want to put into Active IRL.
+
+515
+00:46:11,860 --> 00:46:17,700
+If it works out, we will be able to do a lot of really amazing things in the overlay.
+
+516
+00:46:17,700 --> 00:46:27,540
+And that's just the initial call to arms for those people who want to help me on activeirl.app.
+
+517
+00:46:27,540 --> 00:46:36,200
+And so I'm going to talk a little bit more about the justification and the licensing now and why I'm deciding to go this way.
+
+518
+00:46:36,200 --> 00:46:38,620
+And then I'm going to take a break here for a bit.
+
+519
+00:46:39,580 --> 00:46:46,740
+The main reason that I'm going with an open source license is so that people can run this
+
+520
+00:46:46,740 --> 00:46:53,760
+software with admin privileges running as a web service that is ultimately available
+
+521
+00:46:53,760 --> 00:46:59,720
+to the internet by somebody who's running an app that's got an authentication on their
+
+522
+00:46:59,720 --> 00:47:03,540
+app that eventually makes its way to your home desktop machine.
+
+523
+00:47:04,280 --> 00:47:09,960
+And obviously, that requires a lot of security consideration, because if there's any way
+
+524
+00:47:09,960 --> 00:47:15,440
+to break out, you know, they would get access to whatever the privileged permissions are
+
+525
+00:47:15,440 --> 00:47:20,040
+running on your machine of that service, you know, and that's just scary all the way.
+
+526
+00:47:20,040 --> 00:47:25,760
+I'm, you know, I'm a pretty seasoned developer and security professional, so I know how to
+
+527
+00:47:25,760 --> 00:47:26,440
+make this safe.
+
+528
+00:47:26,440 --> 00:47:34,240
+You know, spoiler alert, it has a lot to do with a second party interface, you know, where
+
+529
+00:47:34,240 --> 00:47:38,060
+you go out to another thing and then that thing proxies for you and it's of course it's all
+
+530
+00:47:38,060 --> 00:47:45,120
+encrypted but it is it does have to be real time so that's kind of a big part of it um there are
+
+531
+00:47:45,120 --> 00:47:53,800
+things that are already doing this with obs so for example the the muxable thing you actually give
+
+532
+00:47:53,800 --> 00:48:02,200
+admin obs full access and you provide a browser uh source that has full full permissions to it
+
+533
+00:48:02,200 --> 00:48:03,980
+which is kind of the backward way to do it, but it works.
+
+534
+00:48:03,980 --> 00:48:06,720
+And then what that does is any of the commands
+
+535
+00:48:06,720 --> 00:48:09,640
+that it allows to be done in its OBS sandbox
+
+536
+00:48:09,640 --> 00:48:12,300
+can be controlled externally as long as you have the app.
+
+537
+00:48:12,300 --> 00:48:17,160
+And I have to look into how they're able to actually,
+
+538
+00:48:17,160 --> 00:48:19,400
+you know, get through the entire network communication
+
+539
+00:48:19,400 --> 00:48:22,660
+at that point, but I have a feeling it's, you know,
+
+540
+00:48:22,660 --> 00:48:24,500
+it's brokering the communication somehow
+
+541
+00:48:24,500 --> 00:48:26,840
+to a third party out to something else.
+
+542
+00:48:26,840 --> 00:48:29,860
+And then that thing is in communicating to the app.
+
+543
+00:48:30,060 --> 00:48:38,540
+So it is, you know, you're handing over control of your app to potentially an intermediary
+
+544
+00:48:38,540 --> 00:48:40,500
+third party, and you have to trust Muxable for that.
+
+545
+00:48:40,500 --> 00:48:44,920
+And the worst thing they could do is they could really mess up the control of your stream.
+
+546
+00:48:44,920 --> 00:48:49,740
+They could, you know, they could do all of that, or they could break out and, you know,
+
+547
+00:48:49,740 --> 00:48:52,140
+run as OBS on your machine.
+
+548
+00:48:52,140 --> 00:48:55,960
+Those are still, both of those things are still largely sandbox.
+
+549
+00:48:55,960 --> 00:48:57,960
+I don't know the security model for that entirely.
+
+550
+00:48:59,220 --> 00:49:03,160
+But there are points about that that do make me somewhat uncomfortable, beginning with
+
+551
+00:49:03,160 --> 00:49:07,060
+the idea that I have no idea where this stuff's running and where it's coming from.
+
+552
+00:49:07,060 --> 00:49:08,500
+Because I can't see.
+
+553
+00:49:08,500 --> 00:49:09,580
+I can't see inside of it.
+
+554
+00:49:09,580 --> 00:49:11,220
+It's not open source to that point.
+
+555
+00:49:11,220 --> 00:49:12,800
+I don't think I can actually look into it.
+
+556
+00:49:12,800 --> 00:49:18,080
+So I would rather have software out there that everybody can scrutinize and say, oh,
+
+557
+00:49:18,080 --> 00:49:19,080
+hey, here's your problems.
+
+558
+00:49:19,080 --> 00:49:21,200
+You don't want to do this.
+
+559
+00:49:21,200 --> 00:49:23,080
+This would have let these people do this and this.
+
+560
+00:49:23,080 --> 00:49:29,200
+But I also like the idea of having an application that is babysitting my entire streaming
+
+561
+00:49:29,200 --> 00:49:36,640
+situation, including restarting OBS. And if I had not had that with NoBad IRL, I would have been
+
+562
+00:49:36,640 --> 00:49:43,460
+completely stuck multiple times in the middle of nowhere. Everybody knows how buggy OBS is,
+
+563
+00:49:43,460 --> 00:49:48,280
+and OBS regularly hangs for reasons that are completely outside of our control.
+
+564
+00:49:48,280 --> 00:49:57,620
+And there's no way to restart OBS inside of OBS. You need an external service that is running that
+
+565
+00:49:57,620 --> 00:50:04,500
+can start OBS and stop it and babysit OBS and communicate with OBS. And that is what I had with
+
+566
+00:50:04,500 --> 00:50:09,820
+Nomad IRL. I know that that requires an independent service that's running, that's managing all of
+
+567
+00:50:09,820 --> 00:50:16,840
+that, and that has some form of API so they can be communicated with and control OBS. Not just OBS,
+
+568
+00:50:16,840 --> 00:50:23,740
+but potentially other applications on your system. So you're talking about putting basically a root
+
+569
+00:50:23,740 --> 00:50:32,480
+kit which i've written root kits you're basically putting a a benign protected sandbox root kit
+
+570
+00:50:32,480 --> 00:50:38,620
+onto your machine to control things about your machine that you want quick access to
+
+571
+00:50:38,620 --> 00:50:43,740
+that may or may not stream avatars there's another one stream avatars get hug gets hung
+
+572
+00:50:43,740 --> 00:50:48,200
+all the time you want to be able to start and stop that got to do it you know from something
+
+573
+00:50:48,200 --> 00:50:52,680
+that's outside the scope of any one of the applications i mean it's got to be its own
+
+574
+00:50:52,680 --> 00:50:57,700
+service. And if you're going to do it really, really, you know, with a concern for high
+
+575
+00:50:57,700 --> 00:51:03,680
+availability, then you would also put another thing out there that watchdogs that thing
+
+576
+00:51:03,680 --> 00:51:08,400
+and make sure that it doesn't go crazy and that if it dies, it also gets pulled.
+
+577
+00:51:08,400 --> 00:51:14,620
+Then you have like double layers of redundancy and it's like watching out for it. So it's going
+
+578
+00:51:14,620 --> 00:51:19,400
+to be quite a big undertaking. The only things that I'm going to build right away are going to
+
+579
+00:51:19,400 --> 00:51:25,580
+be, I'm going to replace the most common tools that I use every day, changing scenes remotely,
+
+580
+00:51:25,580 --> 00:51:31,260
+starting and stopping a stream remotely, changing the game remotely, and, you know, the category,
+
+581
+00:51:31,260 --> 00:51:39,980
+changing hashtags, titles, and making clips, and TTS, TTS, being able to play text-to-speech,
+
+582
+00:51:39,980 --> 00:51:46,020
+which has worked well in Nomad IRL as a progressive web app, which has access to the
+
+583
+00:51:46,020 --> 00:51:51,920
+voice tts that is built into every chrome instance but the problem with that is that it can't work
+
+584
+00:51:51,920 --> 00:52:01,800
+in the background so when you put your um when you put your when you put your uh your phone in
+
+585
+00:52:01,800 --> 00:52:04,820
+your pocket and you minimize it because you don't want everybody to see around your phone
+
+586
+00:52:04,820 --> 00:52:09,780
+you lose the ability to hear what the chat is saying and even if it's just in your head
+
+587
+00:52:09,780 --> 00:52:15,600
+earphones and that's actually one of the biggest annoyances i tried really hard to lock the screen
+
+588
+00:52:15,600 --> 00:52:18,320
+so that brushing up against the screen wouldn't screw me up
+
+589
+00:52:18,320 --> 00:52:19,900
+or something after I minimized it.
+
+590
+00:52:19,900 --> 00:52:22,240
+But the only real true way to do that
+
+591
+00:52:22,240 --> 00:52:25,240
+is to make it into a proper app and then background it.
+
+592
+00:52:25,240 --> 00:52:26,940
+And that's what everything else does.
+
+593
+00:52:26,940 --> 00:52:30,620
+So I don't know if that's going to impact sound in general
+
+594
+00:52:30,620 --> 00:52:35,920
+by holding on to the sound resource and blocking Spotify,
+
+595
+00:52:35,920 --> 00:52:38,680
+which other apps have done that do this.
+
+596
+00:52:38,680 --> 00:52:41,240
+So we'll have to work around that
+
+597
+00:52:41,240 --> 00:52:44,560
+if that turns out to be a problem.
+
+598
+00:52:45,120 --> 00:52:48,940
+I've noticed that there's two different apps, both of which I've turned TTS on.
+
+599
+00:52:48,940 --> 00:52:53,460
+And when I turn TTS on in those apps, I can't use Spotify.
+
+600
+00:52:53,460 --> 00:52:59,620
+And as soon as Spotify comes on, the app will stop doing TTS and they interfere with one another.
+
+601
+00:52:59,620 --> 00:53:01,060
+And I don't know what's going on there.
+
+602
+00:53:01,060 --> 00:53:08,800
+Currently, the application is designed to run as an Android app.
+
+603
+00:53:08,800 --> 00:53:13,520
+And I have no intention, as of this moment, we're going to go through this.
+
+604
+00:53:13,620 --> 00:53:16,860
+But as of this moment, I have no intention of making an iPhone version of this app.
+
+605
+00:53:16,860 --> 00:53:20,340
+I'm going to write it in Kotlin, most likely.
+
+606
+00:53:20,340 --> 00:53:26,380
+I was going to use one of these, you know, React Native or something.
+
+607
+00:53:26,380 --> 00:53:31,480
+But I don't believe that is the right way to go here.
+
+608
+00:53:31,480 --> 00:53:35,600
+Given how much interaction I want it to have with the phone,
+
+609
+00:53:35,600 --> 00:53:39,940
+the tightest integration with the phone that you can make is Kotlin or Swift.
+
+610
+00:53:40,800 --> 00:53:45,300
+And I have no intention of stepping into the space with Moblin.
+
+611
+00:53:45,300 --> 00:53:48,400
+So before I go, let's talk a little bit about Moblin.
+
+612
+00:53:48,400 --> 00:53:51,220
+And the question is, doesn't Moblin do all of this?
+
+613
+00:53:51,220 --> 00:53:53,000
+Yes and no.
+
+614
+00:53:53,000 --> 00:53:56,100
+Okay, so the biggest, I tried Moblin for more than two years.
+
+615
+00:53:56,100 --> 00:54:05,080
+And my biggest complaint with Moblin is that mostly it does not provide the redundancy you need.
+
+616
+00:54:05,080 --> 00:54:06,320
+It just doesn't.
+
+617
+00:54:06,980 --> 00:54:09,920
+It doesn't, the communications that's happening,
+
+618
+00:54:09,920 --> 00:54:15,180
+they're just, there are a lot of really valid attempts
+
+619
+00:54:15,180 --> 00:54:18,960
+to try to do things, but my experience is,
+
+620
+00:54:18,960 --> 00:54:21,060
+and I think there's many other people
+
+621
+00:54:21,060 --> 00:54:22,340
+that have had experiences with this.
+
+622
+00:54:22,340 --> 00:54:26,420
+And I remember Terry B just giving it up like overnight.
+
+623
+00:54:26,420 --> 00:54:28,820
+In fact, I think, I can't say this for sure,
+
+624
+00:54:28,820 --> 00:54:31,040
+but I'm pretty sure that his use of Moblin
+
+625
+00:54:31,040 --> 00:54:33,740
+is one of the things that led to him stopping streaming
+
+626
+00:54:33,740 --> 00:54:35,060
+because it's just so complicated,
+
+627
+00:54:35,060 --> 00:54:36,340
+even though he loves a challenge.
+
+628
+00:54:36,340 --> 00:54:41,920
+Adding multiple phones with Wi-Fi interference.
+
+629
+00:54:41,920 --> 00:54:43,660
+I need a whole video about the things
+
+630
+00:54:43,660 --> 00:54:44,600
+that are wrong with Moblin
+
+631
+00:54:44,600 --> 00:54:46,440
+and why I'm back to Bellabox.
+
+632
+00:54:46,440 --> 00:54:49,380
+The things that are right with Moblin, obviously,
+
+633
+00:54:49,380 --> 00:54:51,080
+is if you have really strong signal,
+
+634
+00:54:51,080 --> 00:54:52,840
+you just walk around with your phone and nobody knows,
+
+635
+00:54:52,840 --> 00:54:55,800
+which, you know, why are you doing that?
+
+636
+00:54:55,800 --> 00:54:59,200
+You probably shouldn't be doing that.
+
+637
+00:54:59,200 --> 00:55:00,700
+People should know they're being streamed.
+
+638
+00:55:00,700 --> 00:55:03,160
+I know that, you know,
+
+639
+00:55:03,160 --> 00:55:07,020
+when i when i have my ghostbusters back on people have a good guess that they're getting streamed
+
+640
+00:55:07,020 --> 00:55:12,740
+when i walk around and i can see on their face right away um so the very premise of stealth
+
+641
+00:55:12,740 --> 00:55:17,900
+streaming with moblin which is super easy i've streamed inside casinos i've streamed uh anywhere
+
+642
+00:55:17,900 --> 00:55:25,760
+i've streamed you know walking into to pubs and stuff and i've you know i've anyway i've streamed
+
+643
+00:55:25,760 --> 00:55:31,740
+a lot of stuff in a stealth mode that after the fact i felt so guilty about that i was like that
+
+644
+00:55:31,740 --> 00:55:36,280
+is not right. I do not want to live in a world where everybody is streaming me without telling
+
+645
+00:55:36,280 --> 00:55:44,960
+me, even if it's legal. And so I have abandoned that entire approach to IRL streaming. And quite
+
+646
+00:55:44,960 --> 00:55:49,160
+honestly, I wish a lot of other people would too. I think if you're carrying around a camera
+
+647
+00:55:49,160 --> 00:55:54,620
+on a thing, people kind of know that you're streaming and that if you're on a New York
+
+648
+00:55:54,620 --> 00:55:58,980
+street, they can avoid you. I have stream, I've had my camera on my chest on my bike on the trail
+
+649
+00:55:58,980 --> 00:56:03,600
+and i've had moms cover their kids faces or move it because they can see the camera coming
+
+650
+00:56:03,600 --> 00:56:10,820
+but if you can't see the camera coming i feel that that borders on unethical not really borders
+
+651
+00:56:10,820 --> 00:56:18,700
+that's like it is unethical it is not ethical to stick a camera and live stream someone i mean
+
+652
+00:56:18,700 --> 00:56:25,900
+it's it's one thing to go take pictures of art you know or to make a selfie video everybody knows
+
+653
+00:56:25,900 --> 00:56:30,800
+you're doing tiktok because i can see you doing it it's another thing to like casually walk around
+
+654
+00:56:30,800 --> 00:56:35,380
+with your phone this is how you do it by the way you hold your phone right here if you hold your
+
+655
+00:56:35,380 --> 00:56:38,640
+phone right here you get a perfect thing you just look like you're folding your arms you can't even
+
+656
+00:56:38,640 --> 00:56:45,020
+see your camera and i know how to still stream if i had to do it again i could do i've i've still
+
+657
+00:56:45,020 --> 00:56:51,720
+streamed by putting like a running jacket and putting a gopro inside of a mesh pocket and i
+
+658
+00:56:51,720 --> 00:56:57,780
+stream people like two feet away. They had no idea they were being streamed. I think it's a bad
+
+659
+00:56:57,780 --> 00:57:06,360
+idea. And I need to make a separate video as a call to all IRL streamers to stop streaming people
+
+660
+00:57:06,360 --> 00:57:12,440
+without them knowing it. Unless you're in a very public place. If you're on a public street riding
+
+661
+00:57:12,440 --> 00:57:19,060
+a bike, if you're on a public street walking down a main sidewalk, if you're in a restaurant that's
+
+662
+00:57:19,060 --> 00:57:27,060
+semi-public that's kind of a gray area because it's private property um you know so that you
+
+663
+00:57:27,060 --> 00:57:31,880
+know you shouldn't be streaming in some places it's illegal and i'm going to be very unpopular
+
+664
+00:57:31,880 --> 00:57:36,540
+with the iRL streamers by saying all of this but after doing it for a long time i'm just telling
+
+665
+00:57:36,540 --> 00:57:42,240
+you i have no desire to do stealth therefore the idea of carrying around a camera to me is is is
+
+666
+00:57:42,240 --> 00:57:47,880
+you know moblin the very appeal of moblin just goes out the window the simplicity of moblin is
+
+667
+00:57:47,880 --> 00:57:54,420
+really nice but a couple of the other things about moblin the assumptions about moblin uh which i
+
+668
+00:57:54,420 --> 00:57:59,720
+think are made by people who don't actually stream is one is that you want to see the picture on
+
+669
+00:57:59,720 --> 00:58:04,240
+there right you want to see the picture on there there's like all kind of cool things you can like
+
+670
+00:58:04,240 --> 00:58:11,140
+draw on the picture you can like uh zoom in you can do all these fancy things as if as if it were
+
+671
+00:58:11,140 --> 00:58:17,360
+there and i think the reason all of it exists can be summarized by one comment that eric made that
+
+672
+00:58:17,360 --> 00:58:25,480
+i heard live he said you know you don't just have to use moblin on your phone and that comment really
+
+673
+00:58:25,480 --> 00:58:35,960
+made me pause i was like oh part of his appeal in making this and i love eric i absolutely love him
+
+674
+00:58:35,960 --> 00:58:40,640
+he's a really great guy he's making a great tool he's very authentic and open about what works and
+
+675
+00:58:40,640 --> 00:58:46,980
+what doesn't i i just absolutely love watching his streams but the assumption in his head
+
+676
+00:58:46,980 --> 00:58:54,960
+you know it seems to be that you should be able to do all of this streaming without obs
+
+677
+00:58:54,960 --> 00:59:01,760
+i think you know like he he might be actually competing with obs for you know like mounting
+
+678
+00:59:01,760 --> 00:59:05,760
+your moblin phone and doing some streaming and then like writing on the screen and carrying it
+
+679
+00:59:05,760 --> 00:59:09,120
+around your room and everything and that's all well and good but you don't need that if you have
+
+680
+00:59:09,120 --> 00:59:13,700
+an iphone if you have an iphone and you're in the mac ecosystem you can turn your your iphone
+
+681
+00:59:13,700 --> 00:59:23,360
+into a camera a live camera webcam for any mac anytime and just walk around and it's it's already
+
+682
+00:59:23,360 --> 00:59:26,880
+done and it's a direct and then you can have that going to obs and do all your overlays you don't
+
+683
+00:59:26,880 --> 00:59:31,540
+need all the stuff that moblin adds if that's your target the point is i don't know what problem
+
+684
+00:59:31,540 --> 00:59:38,000
+moblin is trying to solve so that's my biggest that's my biggest problem with moblin it does
+
+685
+00:59:38,000 --> 00:59:46,840
+not solve the active IRL problem at all. I have tried at least five times with great anticipation
+
+686
+00:59:46,840 --> 00:59:53,260
+and hope to be able to live stream mountain biking with Moblin. And every time it's been a disaster,
+
+687
+00:59:53,260 --> 00:59:59,940
+it's been so bad because it just doesn't synchronize the timestamps properly with
+
+688
+00:59:59,940 --> 01:00:05,360
+between the different devices. If it doesn't, you know, it's on your phone there, you can kind of
+
+689
+01:00:05,360 --> 01:00:10,660
+see it, but the chat overlay is stopping you from being able to see the video. So you either want to
+
+690
+01:00:10,660 --> 01:00:17,500
+really look at the chat or the video. You don't want both, you know, and so it's just, it's, it's
+
+691
+01:00:17,500 --> 01:00:21,460
+just got a lot of problems and the problems are all based on the assumptions. It's trying to be
+
+692
+01:00:21,460 --> 01:00:25,440
+all things to everyone. And it's just very open about having people put in their best thing in
+
+693
+01:00:25,440 --> 01:00:31,660
+there. Uh, and it's got IT IRL pro built in, it's got TTS built in, but you know, considering that
+
+694
+01:00:31,660 --> 01:00:33,400
+I have it around my neck and it's secure.
+
+695
+01:00:33,400 --> 01:00:34,660
+I can't even see the screen.
+
+696
+01:00:34,660 --> 01:00:36,860
+So at that point, it becomes just a camera to me.
+
+697
+01:00:36,860 --> 01:00:38,960
+Well, now I still need to chat.
+
+698
+01:00:38,960 --> 01:00:40,820
+I need to see the chat and everything.
+
+699
+01:00:40,820 --> 01:00:46,360
+Moblin makes one huge bad assumption, in my opinion,
+
+700
+01:00:46,360 --> 01:00:51,020
+that you are going to be looking at the screen of the phone
+
+701
+01:00:51,020 --> 01:00:52,860
+that is also your camera.
+
+702
+01:00:52,860 --> 01:00:56,500
+I think that is a disastrously bad assumption
+
+703
+01:00:56,500 --> 01:01:00,260
+and it only covers a very tiny percent of IRL streamers.
+
+704
+01:01:00,260 --> 01:01:01,360
+And you see them, though.
+
+705
+01:01:01,520 --> 01:01:03,960
+they're walking around and they're doing dual cam mode
+
+706
+01:01:03,960 --> 01:01:06,800
+because they got their mobile and their one thing is there
+
+707
+01:01:06,800 --> 01:01:09,140
+and, you know, they've got the one camera on
+
+708
+01:01:09,140 --> 01:01:09,900
+and then they got the whole thing.
+
+709
+01:01:09,900 --> 01:01:12,560
+So there's definitely people that want that kind of IRL streaming
+
+710
+01:01:12,560 --> 01:01:13,600
+with a phone like that.
+
+711
+01:01:13,600 --> 01:01:18,700
+But in doing that, they're giving away tons of other capabilities
+
+712
+01:01:18,700 --> 01:01:23,020
+because, first of all, they have to do all of their redundant modems.
+
+713
+01:01:23,020 --> 01:01:27,340
+You know, they get one Wi-Fi signal, which is, you know, remote.
+
+714
+01:01:27,340 --> 01:01:31,100
+It's not Cat5 cabled in, so it's subjected to interference.
+
+715
+01:01:31,520 --> 01:01:37,120
+from like a concert or something and then anyway i could go on and on and on with what i think is
+
+716
+01:01:37,120 --> 01:01:44,080
+right and wrong about moblin but mostly i just want to say that it does not fit my needs and i
+
+717
+01:01:44,080 --> 01:01:50,840
+have spent thousands of dollars trying to make it work to come to that conclusion and this is where
+
+718
+01:01:50,840 --> 01:01:56,020
+i'm back to good old-fashioned bella box with wires the more cables you put in there even those
+
+719
+01:01:56,020 --> 01:02:02,220
+cables come apart and they go bad and everything they are not subjected to wi-fi interference and
+
+720
+01:02:02,220 --> 01:02:09,180
+if you are an urban streamer or you want to stream concerts or anything uh or you know you're gonna
+
+721
+01:02:09,180 --> 01:02:16,680
+hit interference that way at some point um and so anyway that that's the reasons that i um pulled
+
+722
+01:02:16,680 --> 01:02:25,800
+out the test going yeah it's like there there's just so many things that can go wrong uh the bad
+
+723
+01:02:25,800 --> 01:02:31,160
+cables is the notorious problem for bella box that we've faced uh in addition the minecraft
+
+724
+01:02:31,160 --> 01:02:36,600
+mode on the cameras and all the dji issues but that those issues also come to play with moblin
+
+725
+01:02:36,600 --> 01:02:44,120
+which tries to be able to do cable-less uh cameras with dji which i gotta tell you is absolutely a
+
+726
+01:02:44,120 --> 01:02:51,800
+stroke of genius that they were able to make dji cameras pair with the moblin device so easily um
+
+727
+01:02:52,600 --> 01:02:56,920
+i mean i i was able to climb and just have the camera wirelessly from my phone
+
+728
+01:02:56,920 --> 01:03:01,720
+from my head my head my my forehead and that was the primary thing that being able to carry the
+
+729
+01:03:01,720 --> 01:03:07,000
+phone around but being able to have a disconnected dji cam here's the thing they've already tried
+
+730
+01:03:07,000 --> 01:03:12,760
+that they've already tried to do disconnected dj cams with bellbox they tried that four years
+
+731
+01:03:12,760 --> 01:03:20,040
+before moblin was even a thing and it had all the same problems dji cameras produce different
+
+732
+01:03:20,040 --> 01:03:27,960
+video quality when they're doing uh wi-fi over wi-fi uh sorts of streaming um and you know rtmp
+
+733
+01:03:27,960 --> 01:03:32,920
+there's rtmp has had has problems forever and then you have all the interference issues and
+
+734
+01:03:32,920 --> 01:03:38,120
+you get too far away and you get the out of sync voice and it's just all of the same problems that
+
+735
+01:03:38,120 --> 01:03:45,400
+that pretty much tanked the idea of wireless rtmp streaming from any camera just got revisited by
+
+736
+01:03:45,400 --> 01:03:51,160
+moblin moblin took care of the problem of setting it up easily i mean we're talking like i used to
+
+737
+01:03:51,160 --> 01:03:56,920
+scan qr codes with my gopro that's how committed i was to getting it to work and then getting dji
+
+738
+01:03:56,920 --> 01:04:04,440
+to work in a similar way and i'm just telling you the only completely bulletproof way to stream from
+
+739
+01:04:04,440 --> 01:04:11,320
+a camera from dji is webcam mode and it has to be either an action 4 or a dji pocket 3
+
+740
+01:04:12,120 --> 01:04:19,720
+as of this filming. Those are the devices that I know absolutely work solidly with a cable. So you
+
+741
+01:04:19,720 --> 01:04:23,880
+just have to make sure the cable is really good. And it's important that you know that because all
+
+742
+01:04:23,880 --> 01:04:29,320
+the assumptions about active IRL that I'm making are based on some of those hardware assumptions.
+
+743
+01:04:29,320 --> 01:04:35,400
+And that includes, you know, video quality, timestamps, and all that other stuff. So
+
+744
+01:04:35,400 --> 01:04:40,040
+this has been a very long video. I hope that the chapters have helped you make it through it.
+
+745
+01:04:41,480 --> 01:04:44,100
+I'm going to leave this video kind of here for a bit.
+
+746
+01:04:44,100 --> 01:04:46,720
+I'm going to take a break and then I'm going to come back
+
+747
+01:04:46,720 --> 01:04:48,940
+and I'm going to actually start doing some code on this
+
+748
+01:04:48,940 --> 01:04:52,440
+and kind of working through how to make this.
+
+749
+01:04:52,440 --> 01:04:56,500
+In fact, the rest of this video series is going to be making this thing live
+
+750
+01:04:56,500 --> 01:05:00,600
+and calling on people who want to come in and take a peek at it.
+
+751
+01:05:00,600 --> 01:05:05,260
+I'm also going to be changing my category on Twitch to,
+
+752
+01:05:05,260 --> 01:05:09,200
+I'm probably going to put it under science and technology
+
+753
+01:05:09,200 --> 01:05:11,340
+because there's multiple components in this.
+
+754
+01:05:11,480 --> 01:05:19,580
+um, instead of software, but we'll see about that. And I mean, I, I don't know, maybe, maybe this is
+
+755
+01:05:19,580 --> 01:05:24,680
+more of a software and game dev. We'll, we'll see. So stay tuned. Uh, if you're watching the video on
+
+756
+01:05:24,680 --> 01:05:29,260
+YouTube, thank you for making it through any portion of this video. And if you'd like to
+
+757
+01:05:29,260 --> 01:05:38,040
+contribute or you have something, uh, bad to say, uh, about this whole active IRL, uh, streaming
+
+758
+01:05:38,040 --> 01:05:45,460
+thing um you know please let me know and i am okay you can i have a thick skin i'm gen x you
+
+759
+01:05:45,460 --> 01:05:49,880
+can hit me with how i was wrong and all the things i said wrong and all the mistakes i made in my
+
+760
+01:05:49,880 --> 01:05:55,900
+typos give it just give it to me i don't care in the comments it'll help promote the stream and and
+
+761
+01:05:55,900 --> 01:06:01,440
+maybe it'll help me to to fix some things here um you haven't seen anything technical in this video
+
+762
+01:06:01,440 --> 01:06:06,460
+because i wanted to be kind of in a headspace where i could talk through uh they call it rubber
+
+763
+01:06:06,460 --> 01:06:13,660
+ducking the issue. And I'm also kind of running out of voice. So I'm going to end this video now.
+
+764
+01:06:13,660 --> 01:06:19,440
+I will make a new video with the first active session of getting into Active IRL and doing
+
+765
+01:06:19,440 --> 01:06:26,100
+the development. So if you want to learn how to make an application, a real application for
+
+766
+01:06:26,100 --> 01:06:32,960
+beginning to end, that has multiple components, that includes an Android app, a server daemon
+
+767
+01:06:32,960 --> 01:06:34,340
+that's running on your home machine
+
+768
+01:06:34,340 --> 01:06:36,660
+and all the pieces in between,
+
+769
+01:06:36,660 --> 01:06:38,600
+including the WebSockets protocol,
+
+770
+01:06:38,600 --> 01:06:40,920
+REST APIs, all of that jazz,
+
+771
+01:06:40,920 --> 01:06:42,780
+this application development
+
+772
+01:06:42,780 --> 01:06:43,980
+is going to be very open.
+
+773
+01:06:43,980 --> 01:06:46,040
+And any of you who want to participate
+
+774
+01:06:46,040 --> 01:06:47,700
+in the development of Active IRL
+
+775
+01:06:47,700 --> 01:06:50,880
+and actually make an approved PR contribution,
+
+776
+01:06:50,880 --> 01:06:52,360
+whether you're using AI
+
+777
+01:06:52,360 --> 01:06:53,600
+to make that contribution or not,
+
+778
+01:06:53,600 --> 01:06:54,160
+I don't care,
+
+779
+01:06:54,160 --> 01:06:57,900
+can receive contributor credit on the repo
+
+780
+01:06:57,900 --> 01:07:01,480
+and therefore use that in your application.
+
+781
+01:07:02,960 --> 01:07:09,040
+for jobs and stuff like that so this has always been something that i've done at skill stack some
+
+782
+01:07:09,040 --> 01:07:15,060
+of you know this i started a um a learning community some years back and a big part of
+
+783
+01:07:15,060 --> 01:07:20,480
+that community was having side projects so that we had a we had a a segment in the class called pro
+
+784
+01:07:20,480 --> 01:07:30,280
+skill stack pro and it had kids and adults in it and the class was just building stuff and we created
+
+785
+01:07:30,280 --> 01:07:35,520
+a new API, I mean, a new protocol entirely for a reimagining of what the World Wide Web would
+
+786
+01:07:35,520 --> 01:07:41,680
+look like. I mean, we created all kinds of fun things collaboratively in a learning environment
+
+787
+01:07:41,680 --> 01:07:48,420
+that we felt could also contribute to the world if it ever got picked up. And with this idea,
+
+788
+01:07:48,420 --> 01:07:54,920
+it's very much in line with a lot of the idea behind, I think, Google's original Fridays that
+
+789
+01:07:54,920 --> 01:07:59,300
+they would give over to people to work on their passion projects. And they would make those
+
+790
+01:07:59,300 --> 01:08:06,920
+passion projects into product offerings, including Gmail, Google Maps and such. So this is my passion
+
+791
+01:08:06,920 --> 01:08:12,220
+project. And I would love to have other people involved in the passion project. As such, it
+
+792
+01:08:12,220 --> 01:08:19,840
+qualifies for my education time at work, which is what we do on Fridays. And I believe I will be
+
+793
+01:08:19,840 --> 01:08:27,440
+rebranding Friday upskilling to be working on active IRL and making this my ongoing project
+
+794
+01:08:27,440 --> 01:08:29,600
+for this sorts of stuff.
+
+795
+01:08:29,600 --> 01:08:32,180
+And then any other upskilling that I need to do
+
+796
+01:08:32,180 --> 01:08:34,200
+with regard to Kubernetes or Slurm or something
+
+797
+01:08:34,200 --> 01:08:36,500
+will have its own category
+
+798
+01:08:36,500 --> 01:08:40,100
+and its own one-off videos related to that.
+
+799
+01:08:40,100 --> 01:08:43,560
+So in terms of like how my videos are gonna show up.
+
+800
+01:08:43,560 --> 01:08:46,080
+So that's all I'm gonna say for this video
+
+801
+01:08:46,080 --> 01:08:47,720
+and I'm gonna publish this video now
+
+802
+01:08:47,720 --> 01:08:50,100
+and then I'm gonna take a break
+
+803
+01:08:50,100 --> 01:08:51,160
+and we'll talk to you in a bit.
+

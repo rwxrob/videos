@@ -1,6 +1,6 @@
 # 📰 Announcing Active IRL: An Open Source App for Active IRL Streamers (Apache License)
 
-Rob announces Active IRL, an open source Apache-licensed app for active IRL streamers, and explains why he is moving on from his earlier vibe-coded Nomad IRL prototype. He walks through the problems with current IRL streaming tools, including chat monitoring, clipping, low-bitrate handling, GPS and heart rate data sync, and remote control of Belabox, and outlines what he plans to build first.
+Rob announces Active IRL, an open source Apache-licensed app for active IRL streamers, and explains why the earlier vibe-coded Nomad IRL prototype is being replaced. The video walks through the problems with current IRL streaming tools, including chat monitoring, clipping, low-bitrate handling, GPS and heart rate data sync, and remote control of Belabox, and outlines what Rob plans to build first.
 
 Watch live: https://www.twitch.tv/rwxrob
 
