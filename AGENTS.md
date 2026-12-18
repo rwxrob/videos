@@ -39,6 +39,10 @@ When we archive or skip a video (reject it in `yt-review`, or drop it in `yt-pub
 
 Write every description (video, playlist and channel) in the third person, naming Rob. Start the summary of every new video description with "Rob" and a verb, for example "Rob reacts to the announcement that...", "Rob explains why...", "Rob walks through...". Say "Rob", never "I", "we", "my", "the speaker", "he" or "his". Do not guess pronouns; repeat "Rob" or rephrase. Addressing the viewer as "you" is fine. Older video descriptions that open with a bare verb ("Explains why...") or use "I" are left as they are unless the user asks for them to change; call them out when auditing. Always save the old text to `~/.cache/videos/youtube-backup/` before changing a playlist, section or channel on YouTube.
 
+## Active IRL
+
+Always call the project "Active IRL" (two words, capitalized) in titles, playlists and descriptions, so it matches what people search for. The command is `activeirl` and the main website is https://activeirl.app. Its first video, `hWS64a2t8p4`, announces it as an open source (Apache License) successor to Nomad IRL.
+
 ## Deliberate spellings
 
 Never "correct" these in transcripts, titles or descriptions; Whisper often mishears them, so fix the mishearing toward the spelling here:
