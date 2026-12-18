@@ -43,6 +43,10 @@ Write every description (video, playlist and channel) in the third person, namin
 
 Always call the project "Active IRL" (two words, capitalized) in titles, playlists and descriptions, so it matches what people search for. The command is `activeirl` and the main website is https://activeirl.app. Its first video, `hWS64a2t8p4`, announces it as an open source (Apache License) successor to Nomad IRL.
 
+## Twitch titles for IRL streams
+
+Put one city emoji at the start of an IRL stream title, chosen by the time of day where the stream is happening: 🏙️ in the day, 🌆 at dusk and 🌃 at night. Treat dusk as the hour before sunset through half an hour after it, and night as everything after that until about half an hour before sunrise. Work the times out for the actual city (Charlotte, NC is 35.2271, -80.8431) with a sunrise and sunset calculation; never guess. Change titles with the official Twitch CLI (`twitch api patch channels`, broadcaster id 447179030), back up the old title, category and tags to `~/.cache/videos/youtube-backup/` first, and read the result back. Twitch tags have no spaces and at most 10 per channel.
+
 ## Deliberate spellings
 
 Never "correct" these in transcripts, titles or descriptions; Whisper often mishears them, so fix the mishearing toward the spelling here:
