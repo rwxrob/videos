@@ -1,11 +1,9 @@
-Terminal-first tech, recorded live and unedited, with the mistakes left in: Linux, bash, vim, dotfiles, and learning to hack from zero on safe wargames. Go and shell for tools, Rust, C and assembly for low-level work, and AI coding agents used properly: stay in charge and understand the code.
+Terminal-first tech, recorded live and unedited, with the mistakes left in. Learn hacking from zero on safe wargames, build skills for a professional tech career, and watch live coding in Go and shell for tools, Rust, C and assembly for low-level work, and AI coding agents used properly. Plus tech news reactions and quick tips.
 
-Mostly for beginners, but the community brings pros and beginners together, and sometimes that helps people get jobs. Rob got a current job from a viewer on Twitch.
+Rob is building Active IRL, an open source app for IRL streamers (https://activeirl.app), and created Bonzai, a framework for personal multicall CLI toolboxes (https://github.com/rwxrob/bonzai).
 
-Rob created Bonzai, a framework for building a personal multicall CLI toolbox (https://github.com/rwxrob/bonzai), and is building nomadirl, closed-source IRL livestream automation built on Bonzai.
+The community brings beginners and veterans together, and sometimes that helps people get jobs. Rob got a current job from a viewer on Twitch.
 
 Every video has a searchable transcript and chapters at https://github.com/rwxrob/videos
 
-Cycling, bikepacking and wandering live on Instagram.
-
-Sponsor the videos repo on GitHub, since GitHub doesn't take a cut: https://github.com/sponsors/rwxrob
+Cycling and bikepacking live on Instagram. Sponsor the videos repo on GitHub, since GitHub doesn't take a cut: https://github.com/sponsors/rwxrob
