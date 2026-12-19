@@ -137,7 +137,8 @@ body=$(jq -nc --arg t "$title" --arg g "$cid" --arg tg "$tags" '
   {title: $t}
   + (if $g != "" then {game_id: $g} else {} end)
   + (if $tg != "" then {tags: ($tg | split(","))} else {} end)')
-out=$(twitch api patch channels -q broadcaster_id="$id" -b "$body" 2>&1)
+# The Twitch CLI exits non-zero even on a 204 success, so judge by its message.
+out=$(twitch api patch channels -q broadcaster_id="$id" -b "$body" 2>&1) || true
 grep -q 'status 204' <<<"$out" || { echo "Twitch did not accept it: $out" >&2; exit 1; }
 
 sleep 2
