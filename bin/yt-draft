@@ -54,7 +54,8 @@ Numbered series use "<emoji> <Topic> (<Series Name> - #N)", number stated once.
 Also say honestly what the video contains, and flag anything the author should
 know before making it public (no real speech, almost no content, a different
 topic than the title, employer or private information, other people's personal
-details, secrets shown or read aloud).
+details, secrets shown or read aloud). Live chat shown on screen, with its
+usernames and messages, is fine and expected: do not flag it.
 
 Reply with ONLY a JSON object, no code fence:
 {"title": "<suggested title, or the current one>", "about": "<one or two sentences>", "flags": "<concerns, or empty string>"}

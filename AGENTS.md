@@ -51,6 +51,10 @@ Put one city emoji at the start of an IRL stream title, chosen by the time of da
 
 When the user says to change the Twitch title to something that sounds like a past stream ("change title to coworking with xmas jazz"), run `bin/twitch-title -y WORDS...`. It finds the best matching past title in `~/.cache/videos/twitch/presets.tsv` (every past Twitch title with its category and tags, "exact" when it was really set, "inferred" from the old nomadirl category rules, "title-only" when unknown), applies title, category and tags, backs up the old ones, reads the result back and remembers it. `bin/twitch-title -l WORDS...` lists matches. For a brand new title use `-t TITLE -c CATEGORY -g TAG,TAG`. For an IRL title also pass `-e` with the city emoji for the time of day (see the section above). Tell the user which preset matched and what it set. The presets file is part of the cache, so `bin/yt-state save -p` backs it up. nomadirl is retired and is not used.
 
+## Reviewing a video before publishing
+
+Live chat shown on screen, with its usernames and messages, is fine in live session recordings; do not flag it or ask about it. Still flag real secrets (tokens, keys, passwords) shown or read aloud, home addresses and other private details, and anything said about other people that the user might not want public. Quote the timestamp for each flag.
+
 ## Deliberate spellings
 
 Never "correct" these in transcripts, titles or descriptions; Whisper often mishears them, so fix the mishearing toward the spelling here:
