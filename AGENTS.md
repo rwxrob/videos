@@ -47,6 +47,10 @@ Always call the project "Active IRL" (two words, capitalized) in titles, playlis
 
 Put one city emoji at the start of an IRL stream title, chosen by the time of day where the stream is happening: 🏙️ in the day, 🌆 at dusk and 🌃 at night. Treat dusk as the hour before sunset through half an hour after it, and night as everything after that until about half an hour before sunrise. Work the times out for the actual city (Charlotte, NC is 35.2271, -80.8431) with a sunrise and sunset calculation; never guess. Change titles with the official Twitch CLI (`twitch api patch channels`, broadcaster id 447179030), back up the old title, category and tags to `~/.cache/videos/youtube-backup/` first, and read the result back. Twitch tags have no spaces and at most 10 per channel.
 
+## Twitch titles from memory
+
+When the user says to change the Twitch title to something that sounds like a past stream ("change title to coworking with xmas jazz"), run `bin/twitch-title -y WORDS...`. It finds the best matching past title in `~/.cache/videos/twitch/presets.tsv` (every past Twitch title with its category and tags, "exact" when it was really set, "inferred" from the old nomadirl category rules, "title-only" when unknown), applies title, category and tags, backs up the old ones, reads the result back and remembers it. `bin/twitch-title -l WORDS...` lists matches. For a brand new title use `-t TITLE -c CATEGORY -g TAG,TAG`. For an IRL title also pass `-e` with the city emoji for the time of day (see the section above). Tell the user which preset matched and what it set. The presets file is part of the cache, so `bin/yt-state save -p` backs it up. nomadirl is retired and is not used.
+
 ## Deliberate spellings
 
 Never "correct" these in transcripts, titles or descriptions; Whisper often mishears them, so fix the mishearing toward the spelling here:
