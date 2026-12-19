@@ -103,7 +103,9 @@ Return ONLY a JSON object, no prose and no code fences, with exactly these keys:
   no emojis, no marketing language. Write it in the third person and start
   with "Rob" and a verb, for example "Rob reacts to...", "Rob explains why...",
   "Rob walks through...", "Rob compares...". Name the speaker "Rob"; never use
-  "the speaker", "he" or "I".
+  "the speaker", "he", "his", "him" or "I". Use no pronoun for Rob at all: in
+  later sentences repeat "Rob" or make the topic the subject, for example
+  "Rob sets up X. The session then moves on to Y."
 - "chapters": an array of {"s": <start second, integer>, "title": <string>}.
   Only meaningful if the video is at least 3 minutes long, otherwise return [].
   The first chapter must start at 0. Use at least 3 chapters, each at least
