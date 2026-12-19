@@ -1,4 +1,4 @@
-# 🚀 Learning to Hack from Zero: OverTheWire Bandit 19-21, setuid, screen vs tmux and job control
+# 🚀 Learning to Hack from Zero: OverTheWire Bandit 19-21, setuid, screen vs tmux and Unix job control
 
 Rob works through OverTheWire Bandit levels 19 to 21, explaining how setuid binaries run with the file owner's permissions and using a netcat listener to get the next password from a setuid connect program. Along the way Rob covers daemons, Unix history, process trees and PIDs, GNU screen versus tmux, and job control with signals, kill, strace, background and foreground jobs, and Ctrl-S terminal flow control.
 
@@ -30,7 +30,7 @@ Chapters:
 
 ## Category
 
-Education
+Science & Technology
 
 ## Transcription
 
