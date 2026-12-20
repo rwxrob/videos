@@ -53,7 +53,7 @@ When the user says to change the Twitch title to something that sounds like a pa
 
 ## Twitch tags for Active IRL coding
 
-Any Twitch stream about coding Active IRL has the `ActiveIRL`, `IRL`, `Belabox`, `Kotlin` and `Golang` tags, and never `IRLStreaming`, `LiveCoding` or `OpenSource`. `bin/twitch-title` enforces this: for a tag list containing `ActiveIRL` it drops those three, adds the missing ones, and drops `CoWorking` first if the list would pass Twitch's limit of 10.
+Any Twitch stream about coding Active IRL has the `ActiveIRL`, `IRL`, `Belabox`, `Kotlin`, `Golang` and `Android` tags, and never `IRLStreaming`, `LiveCoding` or `OpenSource`. `bin/twitch-title` enforces this: for a tag list containing `ActiveIRL` it drops those three, adds the missing ones, and, if the list would pass Twitch's limit of 10, drops `CoWorking` first and then `Coffee`.
 
 ## Recordings to skip
 
