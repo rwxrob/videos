@@ -51,6 +51,10 @@ Put one city emoji at the start of an IRL stream title, chosen by the time of da
 
 When the user says to change the Twitch title to something that sounds like a past stream ("change title to coworking with xmas jazz"), run `bin/twitch-title -y WORDS...`. It finds the best matching past title in `~/.cache/videos/twitch/presets.tsv` (every past Twitch title with its category and tags, "exact" when it was really set, "inferred" from the old nomadirl category rules, "title-only" when unknown), applies title, category and tags, backs up the old ones, reads the result back and remembers it. `bin/twitch-title -l WORDS...` lists matches. For a brand new title use `-t TITLE -c CATEGORY -g TAG,TAG`. For an IRL title also pass `-e` with the city emoji for the time of day (see the section above). Tell the user which preset matched and what it set. The presets file is part of the cache, so `bin/yt-state save -p` backs it up. nomadirl is retired and is not used.
 
+## Twitch tags for Active IRL coding
+
+Any Twitch stream about coding Active IRL has the `ActiveIRL`, `IRL` and `Belabox` tags, and never `IRLStreaming`. `bin/twitch-title` enforces this: for a tag list containing `ActiveIRL` it drops `IRLStreaming`, adds `IRL` and `Belabox`, and drops `CoWorking` first if the list would pass Twitch's limit of 10.
+
 ## Recordings to skip
 
 Recordings listed in `~/.cache/videos/ignored-recordings.txt` (backed up by `bin/yt-state`) were deliberately left unprocessed; do not transcribe them or ask about them again.

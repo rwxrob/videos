@@ -109,6 +109,34 @@ if [[ $title =~ $city_re ]]; then
   fi
 fi
 
+# Active IRL streams always carry the IRL and Belabox tags, never IRLStreaming.
+# If that pushes the list past 10, CoWorking is the first tag to give way.
+if [[ ,${tags,,}, == *,activeirl,* ]]; then
+  IFS=, read -ra tl <<<"$tags"
+  fixed=()
+  for t in "${tl[@]}"; do
+    case ${t,,} in irlstreaming) continue ;; esac
+    fixed+=("$t")
+  done
+  for need in IRL Belabox; do
+    found=no
+    for t in "${fixed[@]}"; do [[ ${t,,} == "${need,,}" ]] && found=yes; done
+    if [[ $found == no ]]; then
+      if ((${#fixed[@]} >= 10)); then
+        kept=()
+        dropped=no
+        for t in "${fixed[@]}"; do
+          if [[ $dropped == no && ${t,,} == coworking ]]; then dropped=yes; continue; fi
+          kept+=("$t")
+        done
+        fixed=("${kept[@]}")
+      fi
+      fixed+=("$need")
+    fi
+  done
+  tags=$(IFS=,; echo "${fixed[*]}")
+fi
+
 # Twitch tags: at most 10, 25 characters, letters and digits only
 if [[ -n $tags ]]; then
   IFS=, read -ra tl <<<"$tags"
