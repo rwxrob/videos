@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# city-emoji: the city emoji for an IRL stream title, chosen by the time of day.
+#
+#   city-emoji [LATITUDE LONGITUDE]
+#
+# Prints 🏙️ in the day, 🌆 at dusk and 🌃 at night. Dusk is the hour before
+# sunset through half an hour after it; night is everything after that until
+# half an hour before sunrise. The times are worked out for the place and the
+# current moment with the NOAA sunrise equation, so nothing is guessed. The
+# default place is Charlotte, NC (35.2271, -80.8431). The details go to stderr,
+# so $(city-emoji) holds only the emoji.
+#
+# Needs only date and awk. Bash cannot do decimal arithmetic or trigonometry,
+# so awk does the sums.
+
+set -euo pipefail
+
+lat=${1:-35.2271}
+lon=${2:--80.8431}
+
+# the local clock: day of the year, minutes since midnight, and the offset from UTC in hours
+day=$((10#$(date +%j)))
+now=$((10#$(date +%H) * 60 + 10#$(date +%M)))
+zone=$(date +%z) # for example -0500
+sign=${zone:0:1}
+tz=$(awk -v s="$sign" -v h="${zone:1:2}" -v m="${zone:3:2}" 'BEGIN { x = h + m / 60; print (s == "-" ? -x : x) }')
+
+awk -v lat="$lat" -v lon="$lon" -v day="$day" -v now="$now" -v tz="$tz" '
+  function acos(x) { return atan2(sqrt(1 - x * x), x) }
+  function hhmm(m) { return sprintf("%02d:%02d", m / 60, m % 60) }
+  BEGIN {
+    pi = atan2(0, -1); rad = pi / 180
+    # where the sun is today: the fractional year, the equation of time (minutes)
+    # and the declination (radians)
+    g = 2 * pi / 365 * (day - 1 + (now / 60 - 12) / 24)
+    eqt = 229.18 * (0.000075 + 0.001868 * cos(g) - 0.032077 * sin(g) - 0.014615 * cos(2 * g) - 0.040849 * sin(2 * g))
+    decl = 0.006918 - 0.399912 * cos(g) + 0.070257 * sin(g) - 0.006758 * cos(2 * g) + 0.000907 * sin(2 * g) - 0.002697 * cos(3 * g) + 0.00148 * sin(3 * g)
+    # half the length of the day, in degrees of the sun'"'"'s travel (90.833 allows for refraction)
+    x = cos(90.833 * rad) / (cos(lat * rad) * cos(decl)) - sin(lat * rad) / cos(lat * rad) * sin(decl) / cos(decl)
+    # near the poles x leaves -1..1: the sun never rises (x > 1) or never sets (x < -1)
+    if (x > 1 || x < -1) {
+      k = (x > 1 ? "🌃" : "🏙️")
+      printf "now %s, polar %s: no sunrise or sunset today\n", hhmm(now), (x > 1 ? "night" : "day") > "/dev/stderr"
+      print k; exit
+    }
+    ha = acos(x) / rad
+    rise = 720 - 4 * (lon + ha) - eqt + tz * 60
+    set  = 720 - 4 * (lon - ha) - eqt + tz * 60
+    if (now > set + 30 || now < rise - 30) { k = "🌃"; why = "night" }
+    else if (now >= set - 60)              { k = "🌆"; why = "dusk" }
+    else                                   { k = "🏙️"; why = "day" }
+    printf "now %s, sunrise %s, sunset %s: %s\n", hhmm(now), hhmm(rise), hhmm(set), why > "/dev/stderr"
+    print k
+  }'

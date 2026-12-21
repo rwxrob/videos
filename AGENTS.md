@@ -49,7 +49,7 @@ Always call the project "Active IRL" (two words, capitalized) in titles, playlis
 
 ## Twitch titles for IRL streams
 
-Put one city emoji at the start of an IRL stream title, chosen by the time of day where the stream is happening: 🏙️ in the day, 🌆 at dusk and 🌃 at night. Treat dusk as the hour before sunset through half an hour after it, and night as everything after that until about half an hour before sunrise. Work the times out for the actual city (Charlotte, NC is 35.2271, -80.8431) with a sunrise and sunset calculation; never guess. Change titles with the official Twitch CLI (`twitch api patch channels`, broadcaster id 447179030), back up the old title, category and tags to `~/.cache/videos/youtube-backup/` first, and read the result back. Twitch tags have no spaces and at most 10 per channel.
+Put one city emoji at the start of an IRL stream title, chosen by the time of day where the stream is happening: 🏙️ in the day, 🌆 at dusk and 🌃 at night. Treat dusk as the hour before sunset through half an hour after it, and night as everything after that until about half an hour before sunrise. Work the times out for the actual city with `bin/city-emoji [LATITUDE LONGITUDE]` (plain Bash and awk, default Charlotte, NC at 35.2271, -80.8431; it prints the emoji and sends the sunrise and sunset times to stderr), then pass the result to `bin/twitch-title -e`; never guess. Change titles with the official Twitch CLI (`twitch api patch channels`, broadcaster id 447179030), back up the old title, category and tags to `~/.cache/videos/youtube-backup/` first, and read the result back. Twitch tags have no spaces and at most 10 per channel.
 
 ## Twitch titles from memory
 
