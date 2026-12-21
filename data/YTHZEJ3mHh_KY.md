@@ -1,4 +1,4 @@
-# 🚀 Learning to Hack from Zero: Cron, crontab, at and OverTheWire Bandit 22-25
+# 🚀 Learning to Hack from Zero: Cron, crontab, at and OverTheWire Bandit 22-26
 
 Rob works through OverTheWire Bandit levels 22 to 26, starting with cron, crontab syntax, the .d directory convention and why the at command is missing on Ubuntu. Rob reads the cron-driven level scripts, writes a script that gets a cron job to copy a password, brute-forces a four-digit PIN with a bash loop and netcat, and escapes a restricted login shell by shrinking the terminal so more stays open and launching vi from it. Along the way Rob explains shell exit codes, test versus double brackets, set -e, ShellCheck and the environment variables involved.
 
@@ -29,7 +29,7 @@ Chapters:
 
 ## Category
 
-Education
+Science & Technology
 
 ## Transcription
 
