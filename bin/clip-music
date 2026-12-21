@@ -77,7 +77,7 @@ dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$clip")
 fadeout_at=$(awk -v d="$dur" -v f="$fout" 'BEGIN { s = d - f; if (s < 0) s = 0; printf "%.3f", s }')
 
 # music: cut or looped to the clip length, faded, levelled
-m="[1:a]atrim=duration=$dur,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=$fin,afade=t=out:st=$fadeout_at:d=$fout,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.7:level=0"
+m="[1:a]atrim=duration=$dur,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=$fin,afade=t=out:st=$fadeout_at:d=$fout,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.55:level=0"
 if [[ $keep == yes ]]; then
   fc="$m,volume=${gain}dB[m];[0:a][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.6:level=0[a]"
 else
