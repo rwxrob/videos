@@ -8,6 +8,10 @@ A very short clip that opens with "All right, here we go, ready?" and then asks,
 
 People & Blogs
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] All right, here we go, ready?

@@ -8,6 +8,10 @@ Demonstrates generating a table with a single command by piping a range of lines
 
 Science & Technology
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] let me try it again so here we go bang colon 103 send it to pandoc boom I

@@ -12,6 +12,10 @@ https://www.twitch.tv/rwxrob
 
 Science & Technology
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] Eunuch eunuch eunuch eunuch eunuch eunuch...

@@ -8,6 +8,10 @@ Introduces using default environment variables in shell scripts as an alternativ
 
 Education
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] This this is an argument destroyer and I mean like arguments like I absolutely hate

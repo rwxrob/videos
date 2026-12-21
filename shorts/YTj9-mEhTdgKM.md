@@ -8,6 +8,10 @@ A very short clip in which the words "Greatest streamers." are followed by the e
 
 People & Blogs
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] - Greatest streamers.

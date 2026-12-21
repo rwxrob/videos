@@ -8,6 +8,10 @@ Explains how set -o vi enables vi-style editing of shell history, using home row
 
 Science & Technology
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] So, set-o vi tells me to use a shell history. So, so far you've been probably

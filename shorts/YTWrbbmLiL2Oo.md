@@ -13,6 +13,10 @@ Chapters:
 
 Howto & Style
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] So this is just a quick video to let you know if you haven't heard yet that the new format

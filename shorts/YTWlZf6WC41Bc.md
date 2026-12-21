@@ -8,6 +8,10 @@ Short live reaction clip in which the streamer exclaims in shock and fear over s
 
 Science & Technology
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] Holy shit! Holy shit! Holy shit! Holy shit! Holy shit! Oh my god! Oh my god! I am so

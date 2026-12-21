@@ -8,6 +8,10 @@ Shows off Christmas ASCII art, including a fireplace and lights, and mentions us
 
 Science & Technology
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] Hey, it's Christmas, I had to make it so I burned trees and made a fireplace.

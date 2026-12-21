@@ -8,6 +8,10 @@ A very short clip showing an attempt to recreate KEWK, following a remark about 
 
 Comedy
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] I'm a very bad searcher.

@@ -8,6 +8,10 @@ A remark about how different fabrics, such as lace, tend to behave is followed b
 
 People & Blogs
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] "What's the deal with that? Is it like?" "Oh, not necessarily. Different fabrics like, you know, laces and sacking stuff tend to kind of louse off a bit more to those things."

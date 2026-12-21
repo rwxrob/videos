@@ -116,6 +116,15 @@ cmd_list() {
 need_manifest() { [[ -f $manifest ]] || { echo "no manifest; run: yt-sync list" >&2; exit 1; }; }
 
 # ---------------------------------------------------------------- meta
+# kind_insert FILE KIND: add a "## Kind" section (short, clip, or short clip) just
+# before the transcript unless the file already has one. Kind is repo-only
+# metadata: yt-update and yt-check ignore it, so it never changes YouTube.
+kind_insert() {
+  local f=$1 kind=$2
+  grep -q '^## Kind' "$f" && return 0
+  awk -v k="$kind" '/^## Transcription/ && !done {printf "## Kind\n\n%s\n\n", k; done=1} {print}' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+}
+
 # Split a description into body and trailing hashtag-only line (if any), and
 # write the data file in the repo format.
 write_md() { # id title description
@@ -134,6 +143,7 @@ write_md() { # id title description
     printf '# %s\n\n' "$title"
     [[ -z $body ]] || printf '%s\n\n' "$body"
     [[ -z $tags ]] || printf '`%s`\n\n' "$tags"
+    [[ -z ${YT_SHORTS_ONLY:-} ]] || printf '## Kind\n\nshort\n\n'
     printf '## Transcription\n\n'
   } > "$out"
 }
@@ -265,6 +275,7 @@ cmd_sortshorts() {
     [[ -f $root/data/YT$id.md ]] || continue
     git -C "$root" mv -k -- "data/YT$id.md" "shorts/YT$id.md" 2>/dev/null || mv "$root/data/YT$id.md" "$dest/"
     if [[ -f $root/data/YT$id.srt ]]; then git -C "$root" mv -k -- "data/YT$id.srt" "shorts/YT$id.srt" 2>/dev/null || mv "$root/data/YT$id.srt" "$dest/"; fi
+    kind_insert "$dest/YT$id.md" short
     n=$((n + 1))
   done < <(YT_SHORTS_ONLY=1 selected_ids)
   log "moved $n Shorts to shorts/"

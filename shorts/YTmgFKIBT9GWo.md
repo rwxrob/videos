@@ -10,6 +10,10 @@ Explains why a Linux virtual machine is given 100 GB of disk space instead of th
 
 Education
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] all right how much disk space do you need for your linux virtual machine i put 100 gigabytes

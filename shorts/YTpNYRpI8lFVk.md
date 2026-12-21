@@ -10,6 +10,10 @@ entr will run a command when a file changes. that is all.
 
 Science & Technology
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] which someone's going to see and go,

@@ -8,6 +8,10 @@ A short clip titled "Drafting off fast boys". The available transcript contains 
 
 People & Blogs
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] Thank you.

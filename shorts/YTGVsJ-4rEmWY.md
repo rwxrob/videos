@@ -8,6 +8,10 @@ https://www.twitch.tv/rwxrob
 
 Gaming
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] on the sidewalk so can I. So there. Beep. Ouch! I beeped her. It's fine.

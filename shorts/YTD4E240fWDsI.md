@@ -12,6 +12,10 @@ https://www.twitch.tv/rwxrob
 
 Science & Technology
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] Imagine it with a rhythmic flow in the land of code so vast and grand where Google's engineers take a stand.

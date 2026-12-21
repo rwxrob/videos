@@ -8,6 +8,10 @@ A short live-stream clip of admiring a bike during an encounter with its owner, 
 
 People & Blogs
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] that is the coolest bike ever look at how cool that bike is

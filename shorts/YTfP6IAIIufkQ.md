@@ -8,6 +8,10 @@ Short clip titled "Cozy suburb at dusk" with little to no spoken content.
 
 People & Blogs
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] Thank you.

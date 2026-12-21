@@ -12,6 +12,10 @@ https://www.twitch.tv/rwxrob
 
 Science & Technology
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] Exactly, Python gets all the credit for C. It's just not fair. It's not fair. You know,

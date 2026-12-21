@@ -193,6 +193,9 @@ enrich_one() { # id
   [[ -n $json ]] || return 1
 
   # Compose the new header.
+  # The repo-only "## Kind" section (short, clip) must survive the header rewrite.
+  local kind
+  kind=$(awk '/^## Kind/{f=1;next} /^## /{f=0} f&&NF{print;exit}' "$src" || true)
   {
     printf '# %s\n\n' "$title"
     if has_disclaimer "$id"; then
@@ -212,6 +215,7 @@ enrich_one() { # id
     # AI tags first (best three show above the title), then the original ones.
     printf '`%s`\n\n' "$( { jq -r '.hashtags[]' <<<"$json"; tr ' ' '\n' <<<"$tagsline" | grep -E '^#.+' | tr 'A-Z' 'a-z' || true; } | awk '!s[$0]++' | head -15 | paste -sd' ' -)"
     printf '## Category\n\n%s\n\n' "$(jq -r .category <<<"$json")"
+    [[ -z $kind ]] || printf '## Kind\n\n%s\n\n' "$kind"
     printf '## Transcription\n\n'
   } > "$work/new.md"
   # Description size limit is 5,000 bytes (header minus title and category).

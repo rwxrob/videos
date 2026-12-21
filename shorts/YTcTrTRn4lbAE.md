@@ -12,6 +12,10 @@ https://www.twitch.tv/rwxrob
 
 Entertainment
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] And you can quote me on this, Erling is the hot chick with the great ass who's in her

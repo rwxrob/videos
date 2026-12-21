@@ -8,6 +8,10 @@ Shows how to add a comment to a generated SSH key pair with the capital -C optio
 
 Education
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] This is how you do it.

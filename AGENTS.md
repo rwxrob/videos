@@ -27,6 +27,8 @@ Pick the one that fits best and use only one. Videos that fit none of these (IRL
 
 YouTube Shorts, including the ones from Twitch, go in `shorts/YT<UID>.md` (and `.srt`), never in `data/`, so they can be left out of searches and LLM builds. A Short is a video with `#shorts` in the description or a duration of 60 seconds or less. `yt-sync run` writes public Shorts to `shorts/` by itself. A Short that is still unlisted stays in `data/` until it is published; then run `bin/yt-sync sortshorts` to move it. `yt-update` and `yt-check` find Shorts in `shorts/` too.
 
+Every file in `shorts/` has a `## Kind` section (after `## Category`, before `## Transcription`) so searches can tell what a file is: `short` for a YouTube Short, `short clip` for a Twitch clip uploaded as a Short. Files in `data/` have none (they are plain videos). Kind is repo-only metadata: `yt-update` and `yt-check` ignore it and YouTube never sees it. `yt-sync` adds `short` to new Shorts, `yt-enrich` keeps the section, and `kind_insert` in `yt-sync` is the helper that adds one.
+
 ## Series titles
 
 Videos in a numbered series use `<emoji> <Topic> (<Series Name> - #N)`, for example `🎄🚀 Shell Redirection, Pipes, Here Docs, and tee (Holiday Boost 2024 - #15)`. Use only `- #N` for the number, state it once, and keep the title within 100 characters.
@@ -57,7 +59,16 @@ Any Twitch stream about coding Active IRL has the `ActiveIRL`, `IRL`, `Belabox`,
 
 ## Twitch clips for social posts
 
-Clips the user downloads from the Twitch clips page always land in the Windows Downloads folder, `/mnt/c/Users/robmu/Downloads` in WSL, named `YYYYMMDD_<ClipName>-<id>_portrait.mp4` (vertical, the one for Instagram Reels) or `..._source.mp4` (the original). When the user says "the clip" or "the video" without a name, take the newest `_portrait.mp4` there and say which file it is. Inspect a clip with `bin/clip-look` (no file given means the newest portrait clip), and look at the whole contact sheet before suggesting music. Only music with a clear licence goes on a clip (YouTube Audio Library with credit when the track needs it, or the user's own or AI-made tracks with commercial rights); never audio ripped from Spotify or other streaming services.
+Clips the user downloads from the Twitch clips page always land in the Windows Downloads folder, `/mnt/c/Users/robmu/Downloads` in WSL, named `YYYYMMDD_<ClipName>-<id>_portrait.mp4` (vertical, the one for Instagram Reels) or `..._source.mp4` (the original). When the user says "the clip" or "the video" without a name, take the newest `_portrait.mp4` there and say which file it is. Inspect a clip with `bin/clip-look` (no file given means the newest portrait clip), and look at the whole contact sheet before suggesting music.
+
+Music for a clip:
+
+- Any music is fine: use whatever audio file the user supplies and do not check licences or bring them up. Do not rip or record audio from Spotify or other streaming services yourself; the user supplies the file.
+- Clips are already trimmed: never cut or re-encode the video (copy the video stream). Cut or loop the music to the clip's length instead.
+- Add a fade in at the start and a fade out at the end, so the clip loops cleanly as an Instagram Reel.
+- Log each pairing (clip, track, the user's verdict) in `~/.cache/videos/music-log.tsv`, which `bin/yt-state` backs up, so choices get better over time.
+
+Every finished clip also goes into the videos collection: once it is on YouTube as a Short, it is a file in `shorts/` tagged `## Kind` / `short clip` (see the YouTube Shorts section).
 
 ## Recordings to skip
 

@@ -8,6 +8,10 @@ A very short clip in which a brief remark about a clip is followed by a drawn-ou
 
 People & Blogs
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] Since they take my clip out, they will go yell a watch.

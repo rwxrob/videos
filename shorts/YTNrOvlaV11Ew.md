@@ -12,6 +12,10 @@ https://www.twitch.tv/rwxrob
 
 People & Blogs
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] I was trying to be nice to somehow I landed on Flexible.

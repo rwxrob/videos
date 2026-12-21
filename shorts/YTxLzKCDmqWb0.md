@@ -10,6 +10,10 @@ Broadcasted live on Twitch -- Watch live at https://www.twitch.tv/rwxrob
 
 Science & Technology
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] - No, but what I'm trying to tell you is I actually did

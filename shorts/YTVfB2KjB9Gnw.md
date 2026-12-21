@@ -12,6 +12,10 @@ https://www.twitch.tv/rwxrob
 
 People & Blogs
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] It's mood lighting that catches me on fire, no, this is not working.

@@ -8,6 +8,10 @@ Shows how to use tmux's synchronize-panes option to send the same input to three
 
 Science & Technology
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] this is just a quick video about how to synchronize your panes so that you can have the same thing

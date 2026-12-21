@@ -4,6 +4,10 @@
 
 https://www.twitch.tv/rwxrob
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] so you even think about it don't do it don't do it hey god damn it

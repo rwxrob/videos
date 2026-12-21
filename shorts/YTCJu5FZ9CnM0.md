@@ -10,6 +10,10 @@ Better than working in the cafeteria.
 
 Education
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] oh guess what if you get it if you learn tech and how to code you might be able to pay for your way

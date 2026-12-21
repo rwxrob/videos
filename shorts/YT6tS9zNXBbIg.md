@@ -4,6 +4,10 @@
 
 https://www.twitch.tv/rwxrob
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] I'm going to get rain on it, yup.

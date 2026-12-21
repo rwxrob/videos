@@ -20,6 +20,10 @@ See https://bit.ly/rwxrobsched for stream schedule.
 
 People & Blogs
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] - Greatest streamers.

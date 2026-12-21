@@ -12,6 +12,10 @@ https://www.twitch.tv/rwxrob
 
 Comedy
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] same with build if you if you

@@ -13,6 +13,10 @@ https://www.twitch.tv/rwxrob
 
 Science & Technology
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] Well, this term was written to Russ if you care, which means it's wicked, wicked, fast.

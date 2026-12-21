@@ -8,6 +8,10 @@ Explains how the CDPATH environment variable only searches the top level of each
 
 Education
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] but it only does the top level, my friends, okay?

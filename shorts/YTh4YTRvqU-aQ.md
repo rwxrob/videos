@@ -8,6 +8,10 @@ Reacts to a commentary comparing Linus Torvalds' remarks to the vi versus Emacs 
 
 Science & Technology
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] Orvalds liken to the controversy to Vi users versus eMac culture wars over which was the superior text editor also known as the editor wars

@@ -11,6 +11,10 @@ https://www.twitch.tv/rwxrob
 
 Science & Technology
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] He's like whispering, "I wonder."

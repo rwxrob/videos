@@ -4,6 +4,10 @@
 
 https://www.twitch.tv/rwxrob
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] i'm talking about homeless guy on the other side of the flood dude i couldn't have even

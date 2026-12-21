@@ -4,6 +4,10 @@ Rob discovers that WSL2 can run xeyes, tkinter and all the other classic Unix GU
 
 `#unix #wsl #graphics`
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] did you know that WSL 2 on Windows as of December 2026 has X built in it has an X server built into

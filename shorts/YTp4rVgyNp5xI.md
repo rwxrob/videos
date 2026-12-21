@@ -12,6 +12,10 @@ https://www.twitch.tv/rwxrob
 
 Entertainment
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] (no speech detected)

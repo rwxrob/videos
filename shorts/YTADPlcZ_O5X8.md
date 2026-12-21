@@ -4,6 +4,10 @@
 
 https://www.twitch.tv/rwxrob
 
+## Kind
+
+short
+
 ## Transcription
 
 [00:00:00] child today. That's one of the reasons I'm so encouraged when I see young people
