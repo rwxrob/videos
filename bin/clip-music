@@ -3,12 +3,14 @@
 # voice quietly under the music).
 #
 #   clip-music [options] CLIP MUSIC [OUT]
+#   clip-music -d CLIP [OUT]             drop the sound completely (silent copy)
 #
 #   -s SECONDS  start the music this many seconds into the track (default 0)
 #   -k          keep the clip's own sound (voice) and put the music under it
 #   -g DB       music gain when keeping the voice (default -18)
 #   -i SECONDS  fade in length (default 0.5)
 #   -o SECONDS  fade out length (default 1)
+#   -d          drop the audio entirely: no music, silent video, video untouched
 #   -n          show the ffmpeg command, do nothing
 #
 # The clip is assumed to be trimmed already: the video stream is copied, never
@@ -22,8 +24,8 @@
 
 set -euo pipefail
 
-start=0 keep=no gain=-18 fin=0.5 fout=1 dry=no
-while getopts 's:kg:i:o:n' o; do
+start=0 keep=no gain=-18 fin=0.5 fout=1 dry=no drop=no
+while getopts 's:kg:i:o:nd' o; do
   case $o in
     s) start=$OPTARG ;;
     k) keep=yes ;;
@@ -31,18 +33,28 @@ while getopts 's:kg:i:o:n' o; do
     i) fin=$OPTARG ;;
     o) fout=$OPTARG ;;
     n) dry=yes ;;
+    d) drop=yes ;;
     *) sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
   esac
 done
 shift $((OPTIND - 1))
-(($# >= 2 && $# <= 3)) || { echo "usage: clip-music [options] CLIP MUSIC [OUT]" >&2; exit 2; }
-clip=$1 music=$2
+if [[ $drop == yes ]]; then
+  (($# >= 1 && $# <= 2)) || { echo "usage: clip-music -d CLIP [OUT]" >&2; exit 2; }
+  clip=$1 music=
+else
+  (($# >= 2 && $# <= 3)) || { echo "usage: clip-music [options] CLIP MUSIC [OUT]" >&2; exit 2; }
+  clip=$1 music=$2
+fi
 for tool in ffmpeg ffprobe; do
   command -v "$tool" >/dev/null || { echo "$tool is required" >&2; exit 1; }
 done
 [[ -f $clip ]] || { echo "no such clip: $clip" >&2; exit 1; }
-[[ -f $music ]] || { echo "no such music file: $music" >&2; exit 1; }
-out=${3:-${clip%.*}_music.${clip##*.}}
+[[ $drop == yes ]] || [[ -f $music ]] || { echo "no such music file: $music" >&2; exit 1; }
+if [[ $drop == yes ]]; then
+  out=${2:-${clip%.*}_silent.${clip##*.}}
+else
+  out=${3:-${clip%.*}_music.${clip##*.}}
+fi
 [[ $out != "$clip" ]] || { echo "refusing to overwrite the clip itself" >&2; exit 1; }
 
 # the clip must have video; its audio is only needed with -k
@@ -51,6 +63,14 @@ ffprobe -v error -select_streams v:0 -show_entries stream=codec_type -of csv=p=0
 if [[ $keep == yes ]]; then
   ffprobe -v error -select_streams a:0 -show_entries stream=codec_type -of csv=p=0 "$clip" | grep -q audio ||
     { echo "-k needs the clip to have its own sound" >&2; exit 1; }
+fi
+
+if [[ $drop == yes ]]; then
+  cmd=(ffmpeg -hide_banner -loglevel error -y -i "$clip" -map 0:v:0 -c:v copy -an "$out")
+  if [[ $dry == yes ]]; then printf '%q ' "${cmd[@]}"; echo; exit 0; fi
+  "${cmd[@]}"
+  echo "wrote $out (no audio)"
+  exit 0
 fi
 
 dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$clip")
