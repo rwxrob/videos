@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+# clip-music: put a music track on a clip, replacing its sound (or keeping the
+# voice quietly under the music).
+#
+#   clip-music [options] CLIP MUSIC [OUT]
+#
+#   -s SECONDS  start the music this many seconds into the track (default 0)
+#   -k          keep the clip's own sound (voice) and put the music under it
+#   -g DB       music gain when keeping the voice (default -18)
+#   -i SECONDS  fade in length (default 0.5)
+#   -o SECONDS  fade out length (default 1)
+#   -n          show the ffmpeg command, do nothing
+#
+# The clip is assumed to be trimmed already: the video stream is copied, never
+# cut or re-encoded. The music is cut (or looped, if the track is shorter) to
+# the clip's exact length. It fades in at the start and out at the end so the
+# clip loops cleanly as an Instagram Reel, and is levelled to about -14 LUFS.
+# OUT defaults to CLIP with _music before the extension. Each run adds a row
+# to ~/.cache/videos/music-log.tsv (MUSIC_LOG overrides) with verdict "pending".
+#
+# Needs: ffmpeg and ffprobe.
+
+set -euo pipefail
+
+start=0 keep=no gain=-18 fin=0.5 fout=1 dry=no
+while getopts 's:kg:i:o:n' o; do
+  case $o in
+    s) start=$OPTARG ;;
+    k) keep=yes ;;
+    g) gain=$OPTARG ;;
+    i) fin=$OPTARG ;;
+    o) fout=$OPTARG ;;
+    n) dry=yes ;;
+    *) sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+  esac
+done
+shift $((OPTIND - 1))
+(($# >= 2 && $# <= 3)) || { echo "usage: clip-music [options] CLIP MUSIC [OUT]" >&2; exit 2; }
+clip=$1 music=$2
+for tool in ffmpeg ffprobe; do
+  command -v "$tool" >/dev/null || { echo "$tool is required" >&2; exit 1; }
+done
+[[ -f $clip ]] || { echo "no such clip: $clip" >&2; exit 1; }
+[[ -f $music ]] || { echo "no such music file: $music" >&2; exit 1; }
+out=${3:-${clip%.*}_music.${clip##*.}}
+[[ $out != "$clip" ]] || { echo "refusing to overwrite the clip itself" >&2; exit 1; }
+
+# the clip must have video; its audio is only needed with -k
+ffprobe -v error -select_streams v:0 -show_entries stream=codec_type -of csv=p=0 "$clip" | grep -q video ||
+  { echo "no video stream in $clip" >&2; exit 1; }
+if [[ $keep == yes ]]; then
+  ffprobe -v error -select_streams a:0 -show_entries stream=codec_type -of csv=p=0 "$clip" | grep -q audio ||
+    { echo "-k needs the clip to have its own sound" >&2; exit 1; }
+fi
+
+dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$clip")
+fadeout_at=$(awk -v d="$dur" -v f="$fout" 'BEGIN { s = d - f; if (s < 0) s = 0; printf "%.3f", s }')
+
+# music: cut or looped to the clip length, faded, levelled
+m="[1:a]atrim=duration=$dur,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=$fin,afade=t=out:st=$fadeout_at:d=$fout,loudnorm=I=-14:TP=-1.5:LRA=11"
+if [[ $keep == yes ]]; then
+  fc="$m,volume=${gain}dB[m];[0:a][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.6:level=0[a]"
+else
+  fc="${m}[a]"
+fi
+
+cmd=(ffmpeg -hide_banner -loglevel error -y
+  -i "$clip" -stream_loop -1 -ss "$start" -i "$music"
+  -filter_complex "$fc" -map 0:v:0 -map "[a]"
+  -c:v copy -c:a aac -b:a 192k -t "$dur" "$out")
+if [[ $dry == yes ]]; then printf '%q ' "${cmd[@]}"; echo; exit 0; fi
+
+"${cmd[@]}"
+
+log=${MUSIC_LOG:-$HOME/.cache/videos/music-log.tsv}
+[[ -s $log ]] || printf 'date\tclip\ttrack\tverdict\tnotes\n' >"$log"
+printf '%s\t%s\t%s\tpending\t%s\n' "$(date +%F)" "$(basename "$clip")" "$(basename "$music")" \
+  "start ${start}s, $([[ $keep == yes ]] && echo "voice kept, music ${gain}dB" || echo "sound replaced"), fades ${fin}s/${fout}s" >>"$log"
+echo "wrote $out"
