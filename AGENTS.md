@@ -55,6 +55,10 @@ When the user says to change the Twitch title to something that sounds like a pa
 
 Any Twitch stream about coding Active IRL has the `ActiveIRL`, `IRL`, `Belabox`, `Kotlin`, `Golang` and `Android` tags, and never `IRLStreaming`, `LiveCoding` or `OpenSource`. `bin/twitch-title` enforces this: for a tag list containing `ActiveIRL` it drops those three, adds the missing ones, and, if the list would pass Twitch's limit of 10, drops `CoWorking` first and then `Coffee`.
 
+## Twitch clips for social posts
+
+Clips the user downloads from the Twitch clips page always land in the Windows Downloads folder, `/mnt/c/Users/robmu/Downloads` in WSL, named `YYYYMMDD_<ClipName>-<id>_portrait.mp4` (vertical, the one for Instagram Reels) or `..._source.mp4` (the original). When the user says "the clip" or "the video" without a name, take the newest `_portrait.mp4` there and say which file it is. Inspect a clip with `bin/clip-look` (no file given means the newest portrait clip), and look at the whole contact sheet before suggesting music. Only music with a clear licence goes on a clip (YouTube Audio Library with credit when the track needs it, or the user's own or AI-made tracks with commercial rights); never audio ripped from Spotify or other streaming services.
+
 ## Recordings to skip
 
 Recordings listed in `~/.cache/videos/ignored-recordings.txt` (backed up by `bin/yt-state`) were deliberately left unprocessed; do not transcribe them or ask about them again.
