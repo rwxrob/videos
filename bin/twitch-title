@@ -174,15 +174,22 @@ body=$(jq -nc --arg t "$title" --arg g "$cid" --arg tg "$tags" '
 out=$(twitch api patch channels -q broadcaster_id="$id" -b "$body" 2>&1) || true
 grep -q 'status 204' <<<"$out" || { echo "Twitch did not accept it: $out" >&2; exit 1; }
 
-sleep 2
-new=$(twitch api get channels -q broadcaster_id="$id" 2>/dev/null | jq -c '.data[0] | {title, game_name, game_id, tags}')
+# Twitch can take a few seconds to show a change, so read it back until the
+# title is the one we set (up to about 10 seconds) and say so if it never is.
+new=
+for _ in 1 2 3 4 5; do
+  sleep 2
+  new=$(twitch api get channels -q broadcaster_id="$id" 2>/dev/null | jq -c '.data[0] | {title, game_name, game_id, tags}')
+  [[ $(jq -r .title <<<"$new") == "$title" ]] && break
+done
 jq -r '"title: \(.title)\ncategory: \(.game_name)\ntags: \(.tags | join(", "))"' <<<"$new"
+[[ $(jq -r .title <<<"$new") == "$title" ]] || echo "warning: Twitch still shows a different title; it may be lagging. Check the channel." >&2
 
-# remember exactly what is on the channel now
+# remember what was set, filed under the title we set (never under a stale read-back)
 uses=$(awk -F'\t' -v t="$title" '$1 == t {print $5}' "$presets" | head -n 1)
 tmp=$(mktemp)
 awk -F'\t' -v t="$title" 'NR == 1 || $1 != t' "$presets" >"$tmp"
-jq -r --arg u "$((${uses:-0} + 1))" --arg d "$(date +%F)" \
-  '[.title, .game_id, .game_name, (.tags | join(",")), $u, $d, "exact"] | @tsv' <<<"$new" >>"$tmp"
+jq -r --arg t "$title" --arg u "$((${uses:-0} + 1))" --arg d "$(date +%F)" \
+  '[$t, .game_id, .game_name, (.tags | join(",")), $u, $d, "exact"] | @tsv' <<<"$new" >>"$tmp"
 mv "$tmp" "$presets"
 echo "remembered ($((${uses:-0} + 1))x)"
