@@ -6,7 +6,7 @@ https://www.twitch.tv/rwxrob
 
 ## Kind
 
-short
+short clip
 
 ## Transcription
 

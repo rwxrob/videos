@@ -10,7 +10,7 @@ Gaming
 
 ## Kind
 
-short
+short clip
 
 ## Transcription
 
