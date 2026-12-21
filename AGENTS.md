@@ -65,7 +65,7 @@ Clips the user downloads from the Twitch clips page always land in the Windows D
 
 Music for a clip:
 
-- Any music is fine: use whatever audio file the user supplies and do not check licences or bring them up. Do not rip or record audio from Spotify or other streaming services yourself; the user supplies the file.
+- Any music is fine: use whatever audio file the user supplies and do not check licences or bring them up. When the user gives a link to a free-to-use track (for example one on YouTube's Audio Library channel), fetch it with `yt-dlp -x --audio-format mp3` into `/mnt/c/Users/robmu/Downloads` and then pick a 30 second start by measuring the track's loudness (steady, not the silent intro or outro); make two or three versions with different starts when unsure, since the AI cannot hear. Do not capture protected commercial streams such as Spotify; for those the user supplies the file.
 - Clips are already trimmed: never cut or re-encode the video (copy the video stream). Cut or loop the music to the clip's length instead.
 - Add a fade in at the start and a fade out at the end, so the clip loops cleanly as an Instagram Reel.
 - `bin/clip-music [-s START] [-k] CLIP MUSIC [OUT]` does all of this (`-k` keeps the clip's own voice under the music). `bin/clip-music -d CLIP [OUT]` instead drops the sound completely (a `_silent` copy with the video untouched). It leaves the video bit-identical, fits the music to the exact length, adds a 0.5 s fade in and a 1 s fade out, levels the music, and caps the peak well below full scale so a loud clip does not clip. It also logs each pairing (clip, track, verdict `pending`) in `~/.cache/videos/music-log.tsv`, which `bin/yt-state` backs up; ask the user for the verdict afterwards so choices improve over time.
