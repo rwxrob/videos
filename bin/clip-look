@@ -31,8 +31,8 @@ done
 shift $((OPTIND - 1))
 if (($# == 0)); then
   # No file given: use the newest vertical Twitch clip in Downloads.
-  dl=${CLIP_DIR:-/mnt/c/Users/robmu/Downloads}
-  file=$(find "$dl" -maxdepth 1 -name '*_portrait.mp4' -printf '%T@ %p\n' 2>/dev/null | sort -rn | sed -n '1p' | cut -d' ' -f2-)
+  dl=${CLIP_LOOK_DIR:-/mnt/c/Users/robmu/Downloads}
+  file=$(find "$dl" -maxdepth 1 -name '*_portrait.mp4' -printf '%T@ %p\n' 2>/dev/null | sort -rn | sed -n '1p' | cut -d' ' -f2- || true)
   [[ -n $file ]] || { echo "no *_portrait.mp4 in $dl; give a file" >&2; exit 1; }
   echo "using newest portrait clip: $file" >&2
 elif (($# == 1)); then
