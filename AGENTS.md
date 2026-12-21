@@ -65,10 +65,14 @@ Clips the user downloads from the Twitch clips page always land in the Windows D
 
 Music for a clip:
 
-- Any music is fine: use whatever audio file the user supplies and do not check licences or bring them up. When the user gives a link to a free-to-use track (for example one on YouTube's Audio Library channel), fetch it with `yt-dlp -x --audio-format mp3` into `/mnt/c/Users/robmu/Downloads` and then pick a 30 second start by measuring the track's loudness (steady, not the silent intro or outro); make two or three versions with different starts when unsure, since the AI cannot hear. Do not capture protected commercial streams such as Spotify; for those the user supplies the file.
+- Any music is fine: use whatever audio file the user supplies and do not check licences or bring them up. When the user gives a link to a free-to-use track (for example one on YouTube's Audio Library channel), fetch it with `yt-dlp -x --audio-format mp3` into `/mnt/c/Users/robmu/Downloads` and then pick a 30 second start with `bin/music-pick TRACK` (it measures the loudness of every second and lists the steadiest stretches, skipping the intro and outro); make two or three versions with different starts when unsure, since the AI cannot hear. Do not capture protected commercial streams such as Spotify; for those the user supplies the file.
 - Clips are already trimmed: never cut or re-encode the video (copy the video stream). Cut or loop the music to the clip's length instead.
 - Add a fade in at the start and a fade out at the end, so the clip loops cleanly as an Instagram Reel.
 - `bin/clip-music [-s START] [-k] CLIP MUSIC [OUT]` does all of this (`-k` keeps the clip's own voice under the music). `bin/clip-music -d CLIP [OUT]` instead drops the sound completely (a `_silent` copy with the video untouched). It leaves the video bit-identical, fits the music to the exact length, adds a 0.5 s fade in and a 1 s fade out, levels the music, and caps the peak well below full scale so a loud clip does not clip. It also logs each pairing (clip, track, verdict `pending`) in `~/.cache/videos/music-log.tsv`, which `bin/yt-state` backs up; ask the user for the verdict afterwards so choices improve over time.
+
+Measure audio on the file as it is: its own sample rate and every channel, as `ffmpeg` filters `astats`, `volumedetect` and `ebur128` do. Never downmix to mono to check levels or clipping: summing stereo channels adds up to 3 dB and once produced a false "this clip clips" report (clip B really peaks at -2.5 dBFS). Judge a finished mix by integrated loudness and true peak from `ebur128=peak=true` (the target is about -14 LUFS with the peak below -1 dBFS).
+
+Keep these tools and the commands shown to the user in plain Bash with standard tools (`ffmpeg`, `ffprobe`, `awk`, `sed`, `jq`); no Python, because the user reads the commands and wants to understand them. Bash cannot do decimal arithmetic, so short, commented `awk` does the sums.
 
 Every finished clip also goes into the videos collection: once it is on YouTube as a Short, it is a file in `shorts/` tagged `## Kind` / `short clip` (see the YouTube Shorts section).
 

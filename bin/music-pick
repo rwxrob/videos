@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+# music-pick: find good stretches of a music track to put on a clip.
+#
+#   music-pick [-l SECONDS] [-n HOW_MANY] TRACK
+#
+#   -l  length of the stretch, normally the clip's length (default 30)
+#   -n  how many suggestions to print (default 5)
+#
+# It cannot hear, so it measures: it reads the loudness of every second of the
+# track, shows it in 10 second steps so you can see the shape (quiet intro,
+# build, drop, breakdown), and lists the steadiest stretches that are at least
+# as loud as the middle of the track. Steady means a loudness that does not
+# jump around, so the stretch does not start in an intro or end in a fade. The
+# first 10 seconds and the last 15 are skipped. Each suggestion comes with the
+# clip-music command to use it. Your ears make the final choice.
+#
+# Only ffmpeg and awk are needed. Bash cannot do decimal arithmetic, so awk
+# does the sums.
+
+set -euo pipefail
+
+len=30 count=5
+while getopts 'l:n:' o; do
+  case $o in
+    l) len=$OPTARG ;;
+    n) count=$OPTARG ;;
+    *) sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+  esac
+done
+shift $((OPTIND - 1))
+(($# == 1)) || { echo "usage: music-pick [-l SECONDS] [-n HOW_MANY] TRACK" >&2; exit 2; }
+track=$1
+[[ -f $track ]] || { echo "no such file: $track" >&2; exit 1; }
+for tool in ffmpeg ffprobe awk; do
+  command -v "$tool" >/dev/null || { echo "$tool is required" >&2; exit 1; }
+done
+
+dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$track")
+rate=$(ffprobe -v error -select_streams a:0 -show_entries stream=sample_rate -of csv=p=0 "$track")
+
+# one RMS level per second, in dB, straight from ffmpeg
+ffmpeg -v error -i "$track" -vn \
+  -af "asetnsamples=n=$rate:p=0,astats=metadata=1:reset=1,ametadata=print:file=-" -f null - |
+  awk -F= -v dur="$dur" -v len="$len" -v count="$count" -v track="$track" '
+    # a silent second prints -inf; call that -120 dB
+    function db(s) { return (s ~ /inf/ ? -120 : s + 0) }
+    /^frame:/           { n++ }
+    /Overall.RMS_level/ { r[n] = db($2) }
+    END {
+      n = int(dur + 0.5) < n ? int(dur + 0.5) : n      # ignore a short last frame
+      printf "%s: %d seconds\n\nloudness by 10 seconds (dB), to see the shape:\n", track, n
+      for (i = 1; i <= n; i += 10) {
+        s = 0; c = 0
+        for (j = i; j < i + 10 && j <= n; j++) { s += r[j]; c++ }
+        printf "  %d:%02d  %4.0f  %s\n", (i - 1) / 60, (i - 1) % 60, s / c, bar(s / c)
+      }
+
+      # every candidate start, 5 seconds apart: mean and spread of its loudness
+      k = 0
+      for (s0 = 11; s0 + len - 1 <= n - 15; s0 += 5) {
+        sum = 0; sq = 0
+        for (j = s0; j < s0 + len; j++) { sum += r[j]; sq += r[j] * r[j] }
+        m = sum / len; sd = sqrt(sq / len - m * m)
+        start[k] = s0 - 1; mean[k] = m; spread[k] = sd; k++
+      }
+      if (k == 0) { print "\ntrack is too short for a " len " second stretch"; exit }
+
+      # median of the means, by a simple sort of a copy
+      for (i = 0; i < k; i++) srt[i] = mean[i]
+      for (i = 1; i < k; i++) { v = srt[i]; j = i - 1; while (j >= 0 && srt[j] > v) { srt[j + 1] = srt[j]; j-- } srt[j + 1] = v }
+      med = srt[int(k / 2)]
+
+      # keep the ones at least as loud as the median, then take the steadiest
+      q = 0
+      for (i = 0; i < k; i++) if (mean[i] >= med) { cs[q] = start[i]; cm[q] = mean[i]; cd[q] = spread[i]; q++ }
+      printf "\nsteadiest %d second stretches at or above the middle loudness (%.0f dB):\n", len, med
+      for (t = 0; t < count && q > 0; t++) {
+        b = 0
+        for (i = 1; i < q; i++) if (cd[i] < cd[b]) b = i
+        printf "  start %d:%02d (%ds)   mean %.0f dB   variation %.1f   clip-music -s %d CLIP \"%s\"\n",
+          cs[b] / 60, cs[b] % 60, cs[b], cm[b], cd[b], cs[b], track
+        cd[b] = 1e9
+      }
+    }
+    # a row of # marks, one per 4 dB above -50 dB, so the shape is visible
+    function bar(x,   k, s) { s = ""; for (k = 0; k < (x + 50) / 4; k++) s = s "#"; return s }'
