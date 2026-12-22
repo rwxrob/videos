@@ -88,6 +88,8 @@ sed -E -i \
   -e 's/\bclaude\b/Claude/Ig' \
   -e 's/\brattle\b/Rattle/Ig' \
   -e 's/\brip ?grep\b/ripgrep/Ig' \
+  -e 's/\bdeep ?seek\b/DeepSeek/Ig' \
+  -e 's/\bpython\b/Python/Ig' \
   -e 's/\brust\b/Rust/Ig' \
   -e 's/\blinux\b/Linux/Ig' \
   -e 's/\b(bonsai|banzai|bonzai)\b/Bonzai/Ig' \
