@@ -2229,7 +2229,7 @@ Science & Technology
 [03:04:31] um yeah i could have just grabbed it for wrong i could have done that
 [03:04:38] all of those things are doable that they're all those all work
 [03:04:44] they're way better than me i'm i get stuck on this said dash n stuff because i've been watching
-[03:04:51] I've been learning set and awk really good
+[03:04:51] I've been learning sed and awk really good
 [03:04:54] and getting rid of Perl for everything.
 [03:04:57] So that's probably just going to dump the answer.
 [03:05:06] We're going to have to wait for it

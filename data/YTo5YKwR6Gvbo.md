@@ -37,7 +37,7 @@ Science & Technology
 [00:01:15] as easily.
 [00:01:15] So that's what that's about.
 [00:01:17] And I can go ahead and give you the Perl stuff.
-[00:01:20] Here's all the Perl scripts that I use for this kind of thing to replace set and awk.
+[00:01:20] Here's all the Perl scripts that I use for this kind of thing to replace sed and awk.
 [00:01:25] But in this case, I'm using one called map.
 [00:01:27] And not to be confused with the map keyword in Perl.
 [00:01:31] So what does it do?
