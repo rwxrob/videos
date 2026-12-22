@@ -1,0 +1,100 @@
+1
+00:00:00,000 --> 00:00:04,580
+You probably heard the term, use the best tool for the job.
+
+2
+00:00:04,580 --> 00:00:06,900
+Guess what?
+
+3
+00:00:06,900 --> 00:00:11,940
+It's never been the best tool for the job.
+
+4
+00:00:11,940 --> 00:00:19,540
+It's never been more true than in the age of AI where adoption is king.
+
+5
+00:00:19,540 --> 00:00:22,340
+Let me give you a few examples of that really quick.
+
+6
+00:00:22,340 --> 00:00:28,700
+But the point of this video is to banish from your mind, and this is me talking to me,
+
+7
+00:00:29,320 --> 00:00:34,760
+The idea that you should pick the best tool for the job and learn and use that.
+
+8
+00:00:34,760 --> 00:00:38,720
+Maybe if you want, maybe you can do that as a hobby.
+
+9
+00:00:38,720 --> 00:00:57,280
+But if you want to be effective, you want to be relevant, you want to get a job, you want to understand the things that other people are doing and use the tools that they're doing, primarily open code, thou shalt learn what was most popular.
+
+10
+00:00:58,320 --> 00:01:00,720
+VHS and beta, well, VHS won.
+
+11
+00:01:00,720 --> 00:01:02,280
+Beta was a better technology.
+
+12
+00:01:02,280 --> 00:01:04,500
+I despise Rust.
+
+13
+00:01:04,500 --> 00:01:05,940
+Rust is getting picked up everywhere.
+
+14
+00:01:05,940 --> 00:01:12,340
+In fact, I just learned today that RipGrep is built into the open code binary,
+
+15
+00:01:12,340 --> 00:01:16,520
+and it's extracted and used with a very specific set of configurations,
+
+16
+00:01:16,520 --> 00:01:18,080
+which you can watch in a different video.
+
+17
+00:01:18,080 --> 00:01:21,540
+It doesn't matter what I think.
+
+18
+00:01:21,540 --> 00:01:23,580
+What matters is what gets used.
+
+19
+00:01:23,940 --> 00:01:28,680
+Perl is a better tool for text parsing, sed, awk, grep, ripgrep.
+
+20
+00:01:28,680 --> 00:01:31,160
+They are used far more.
+
+21
+00:01:31,160 --> 00:01:38,860
+The reason it matters is because in the age of large language models, volume and popularity win.
+
+22
+00:01:38,860 --> 00:01:46,120
+That means a model that is going to see billions of lines of Python and maybe millions of lines of Perl
+
+23
+00:01:46,120 --> 00:01:49,680
+is going to write better, more accurate, more efficient Python.
+
+24
+00:01:49,960 --> 00:01:54,360
+so you learn python instead of pearl for for text parsing which doesn't make any sense but
+
+25
+00:01:54,360 --> 00:02:04,040
+that's the world we live in learn what the models are using which is unfortunately not always the best
+

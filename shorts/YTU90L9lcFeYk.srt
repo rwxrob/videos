@@ -1,0 +1,68 @@
+1
+00:00:00,000 --> 00:00:02,880
+I'm going to make a video right now and I'm going to make a prediction
+
+2
+00:00:02,880 --> 00:00:05,080
+and you guys can tell me that I'm full of crap
+
+3
+00:00:05,080 --> 00:00:08,900
+but I predict that there will be
+
+4
+00:00:08,900 --> 00:00:11,680
+Anthropic OS within three years
+
+5
+00:00:11,680 --> 00:00:16,460
+based on all the writing on the wall
+
+6
+00:00:16,460 --> 00:00:19,540
+the creation of Rattle as a low level development tool
+
+7
+00:00:19,540 --> 00:00:22,800
+the vulnerabilities and weaknesses of Linux
+
+8
+00:00:22,800 --> 00:00:25,760
+the inability to write code for Linux
+
+9
+00:00:25,760 --> 00:00:28,880
+the friction from the old guard in Linux
+
+10
+00:00:28,880 --> 00:00:31,280
+to even let Rust into play.
+
+11
+00:00:31,280 --> 00:00:34,280
+All of that is going to lead to the development
+
+12
+00:00:34,280 --> 00:00:35,940
+of an agentically developed,
+
+13
+00:00:35,940 --> 00:00:39,900
+100% low-level Linux-compatible operating system
+
+14
+00:00:39,900 --> 00:00:41,160
+called Anthropic OS.
+
+15
+00:00:41,160 --> 00:00:43,780
+I'm going to make that prediction right now.
+
+16
+00:00:43,780 --> 00:00:44,740
+I'm going to go out on a limb.
+
+17
+00:00:44,740 --> 00:00:45,780
+That's my prediction.
+

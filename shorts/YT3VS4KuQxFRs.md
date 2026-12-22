@@ -1,6 +1,6 @@
 # 💡 Stop Learning the "Best" Tool: In the Age of AI, Learn What Everyone Actually Uses
 
-Rob argues that "use the best tool for the job" is poor advice in the age of AI, and that learning the most popular tools matters more for relevance and employability. Examples include VHS beating Beta, Rust spreading despite Rob's dislike of it, and ripgrep being bundled into the OpenCode binary. The video concludes that language models write better code in languages they have seen the most, so Python is a safer choice than Perl for text parsing.
+Rob argues that "use the best tool for the job" is poor advice in the age of AI, and that learning the most popular tools matters more for relevance and employability. Examples include VHS beating Beta, Rust spreading despite Rob's dislike of it, and ripgrep being bundled into the OpenCode binary. The video concludes that language models write better code in the languages they have seen the most, so learning Python for text parsing is practical even though Rob considers Perl the better tool.
 
 Watch live: https://www.twitch.tv/rwxrob
 
@@ -8,7 +8,7 @@ Watch live: https://www.twitch.tv/rwxrob
 
 ## Category
 
-Education
+Science & Technology
 
 ## Kind
 

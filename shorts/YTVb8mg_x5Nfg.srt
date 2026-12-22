@@ -1,0 +1,112 @@
+1
+00:00:00,000 --> 00:00:12,740
+So I was asked after I made that last video about my prophecy that Anthropic OS is going to be a thing to kind of distill my predictions for 2027.
+
+2
+00:00:12,740 --> 00:00:15,640
+And this is a really popular thing to do around this time of year.
+
+3
+00:00:15,640 --> 00:00:16,380
+So here we go.
+
+4
+00:00:16,380 --> 00:00:29,760
+I think the biggest single thing in technology that's going to happen in 2027 is going to be the consolidation of all of the agentic development tools into one.
+
+5
+00:00:30,000 --> 00:00:32,660
+And I would predict OpenCode has already done that.
+
+6
+00:00:32,660 --> 00:00:39,200
+So it's all going to be OpenCode running agentically over mostly cloud models
+
+7
+00:00:39,200 --> 00:00:42,420
+and some deep seek for cheapness and stuff like that.
+
+8
+00:00:42,420 --> 00:00:43,440
+But the tool is going to be there.
+
+9
+00:00:43,440 --> 00:00:47,920
+But in addition to that, we're going to start to see the tools
+
+10
+00:00:47,920 --> 00:00:52,600
+upon which agentic development depends also centralizing.
+
+11
+00:00:52,600 --> 00:00:54,600
+And that's where we're seeing Rattle.
+
+12
+00:00:54,600 --> 00:00:59,860
+Rattle is a new language that is basically taking all the best parts
+
+13
+00:00:59,860 --> 00:01:06,200
+of all the other languages so that there is one best language for agentic development and i think
+
+14
+00:01:06,200 --> 00:01:14,180
+we're going to start to see that we already have one best set of tools for command line utilization
+
+15
+00:01:14,180 --> 00:01:21,340
+which i've already predicted was a thing and that includes python by the way so the default models
+
+16
+00:01:21,340 --> 00:01:27,080
+uh all love python they love you know sed and awk and bash and all that and they got ripgrep built
+
+17
+00:01:27,080 --> 00:01:33,640
+in to code it's literally built in but they also have python as the default so i think that the
+
+18
+00:01:33,640 --> 00:01:37,600
+tools are going to continue to to coalesce around that i i think that's probably going to be the
+
+19
+00:01:37,600 --> 00:01:44,020
+biggest change i think the other big corporate change is that companies are going to continue to
+
+20
+00:01:44,020 --> 00:01:51,120
+put guardrails around their development in such a way that they don't review code because i i i
+
+21
+00:01:51,120 --> 00:01:58,660
+think the trend to trust and AI vetting of the code is going to take precedence over even having
+
+22
+00:01:58,660 --> 00:02:03,280
+a human look at the code. And I have lots of feelings about that, but on the whole, I think
+
+23
+00:02:03,280 --> 00:02:09,300
+that's good because we already trust the vetters and linters and stuff like that. And they're way
+
+24
+00:02:09,300 --> 00:02:16,360
+better than this tired engineer who doesn't want to slog through this huge PR, right? So we're
+
+25
+00:02:16,360 --> 00:02:23,700
+going to see that we're going to see more and more trusting of, you know, reviews and better
+
+26
+00:02:23,700 --> 00:02:29,280
+guardrails so that we can trust those reviews. And we're going to see code deployed more and more
+
+27
+00:02:29,280 --> 00:02:35,580
+that has never had a human set eyes on it. That's already happening to for better or worse. So those
+
+28
+00:02:35,580 --> 00:02:36,120
+are my predictions.
+

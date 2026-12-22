@@ -1,6 +1,6 @@
 # 📰 Prediction: Anthropic OS Within Three Years
 
-Rob predicts that an Anthropic-built operating system will appear within three years. Rob points to the move toward Rust as a low-level development tool, Linux vulnerabilities and the difficulty of writing code for it, and resistance from longtime Linux maintainers as the reasons. The imagined result is an agentically developed, Linux-compatible OS called Anthropic OS.
+Rob predicts that an Anthropic-built operating system will appear within three years. Rob points to the creation of Rattle as a low-level development tool, the vulnerabilities and weaknesses of Linux, the difficulty of writing code for it, and the old guard's resistance to even letting Rust in as the reasons. The imagined result is an agentically developed, Linux-compatible OS called Anthropic OS.
 
 Watch live: https://www.twitch.tv/rwxrob
 
