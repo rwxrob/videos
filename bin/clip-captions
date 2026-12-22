@@ -1,0 +1,139 @@
+#!/usr/bin/env bash
+# clip-captions: burn on-screen captions into a vertical video.
+#
+#   clip-captions [options] VIDEO PHRASES.srt [OUT]
+#
+#   -s FACTOR   the video was sped up by this much (1.04 for 4% faster), so the
+#               caption times are divided by it to stay in step (default 1)
+#   -m CHARS    longest caption line before starting a new one (default 30)
+#   -y PIXELS   how far the captions sit above the bottom edge, in a 1080x1920
+#               picture (default 430, above Instagram and YouTube's buttons)
+#   -n          show the caption file and the ffmpeg command, do nothing
+#
+# PHRASES.srt should be short phrases, which you get from
+#   WHISPER_ARGS="-ml 28 -sow" WHISPER_OUT_DIR=DIR transcribe-gpu FILE
+# The script joins fragments that are too short to read ("job.") with the phrase
+# before them, drops sound labels such as [MUSIC], and writes bold white text
+# with a black outline. The sound is copied untouched; the picture is encoded
+# again at the same quality as the shorts (CRF 18). OUT defaults to VIDEO with
+# -captioned before the extension. The picture must already be 1080x1920.
+#
+# Only ffmpeg, ffprobe and awk are needed. Bash cannot do decimal arithmetic, so
+# awk does the sums on the times.
+
+set -euo pipefail
+
+speed=1 max=30 lift=430 dry=no
+while getopts 's:m:y:n' o; do
+  case $o in
+    s) speed=$OPTARG ;;
+    m) max=$OPTARG ;;
+    y) lift=$OPTARG ;;
+    n) dry=yes ;;
+    *) sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+  esac
+done
+shift $((OPTIND - 1))
+(($# >= 2 && $# <= 3)) || { echo "usage: clip-captions [options] VIDEO PHRASES.srt [OUT]" >&2; exit 2; }
+video=$1 srt=$2
+out=${3:-${video%.*}-captioned.${video##*.}}
+for tool in ffmpeg ffprobe awk; do
+  command -v "$tool" >/dev/null || { echo "$tool is required" >&2; exit 1; }
+done
+[[ -f $video ]] || { echo "no such video: $video" >&2; exit 1; }
+[[ -f $srt ]] || { echo "no such caption file: $srt" >&2; exit 1; }
+[[ $out != "$video" ]] || { echo "refusing to overwrite the video itself" >&2; exit 1; }
+size=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x "$video")
+[[ $size == 1080x1920 ]] || { echo "the video is $size; captions are laid out for 1080x1920" >&2; exit 1; }
+
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+# Read the SRT one block at a time and write a new one:
+#  - times become milliseconds, divided by the speed-up factor
+#  - sound labels like [MUSIC] or (music) are dropped
+#  - a phrase is joined to the one before it if they fit on one line together
+#    and the earlier one does not end a sentence
+tr -d '\r' <"$srt" | awk -v speed="$speed" -v max="$max" '
+  function ms(t,   p) { split(t, p, /[:,]/); return ((p[1] * 60 + p[2]) * 60 + p[3]) * 1000 + p[4] }
+  function stamp(x,   h, m, s) {
+    x = int(x / speed); h = int(x / 3600000); x -= h * 3600000
+    m = int(x / 60000); x -= m * 60000; s = int(x / 1000); x -= s * 1000
+    return sprintf("%02d:%02d:%02d,%03d", h, m, s, x)
+  }
+  function flush() { if (txt != "") { n++; out[n] = stamp(a) " --> " stamp(b) "\n" txt } }
+  /-->/ { split($0, t, " --> "); st = ms(t[1]); en = ms(t[2]); next }
+  /^[0-9]+$/ { next }
+  /^[[:space:]]*$/ {
+    if (line != "" && line !~ /^[\[(♪]/) {
+      if (txt != "" && length(txt " " line) <= max && txt !~ /[.?!]$/) { txt = txt " " line; b = en }
+      else { flush(); txt = line; a = st; b = en }
+    }
+    line = ""; next
+  }
+  { line = (line == "" ? $0 : line " " $0) }
+  END { if (line != "") { /* a last block with no blank line after it */
+          if (txt != "" && length(txt " " line) <= max && txt !~ /[.?!]$/) { txt = txt " " line; b = en }
+          else { flush(); txt = line; a = st; b = en } }
+        flush()
+        for (i = 1; i <= n; i++) printf "%d\n%s\n\n", i, out[i] }
+' >"$work/cap.srt"
+
+# Whisper splits phrases mid-sentence and lowercases names, and writes some of
+# yours as two words. Put the names the way they are really written. Only the
+# caption text matters here; the timing lines have no letters to match.
+sed -E -i \
+  -e 's/\bopen ?code\b/OpenCode/Ig' \
+  -e 's/\banthropic\b/Anthropic/Ig' \
+  -e 's/\bclaude\b/Claude/Ig' \
+  -e 's/\brattle\b/Rattle/Ig' \
+  -e 's/\brip ?grep\b/ripgrep/Ig' \
+  -e 's/\brust\b/Rust/Ig' \
+  -e 's/\blinux\b/Linux/Ig' \
+  -e 's/\b(bonsai|banzai|bonzai)\b/Bonzai/Ig' \
+  -e 's/\bgithub\b/GitHub/Ig' \
+  -e 's/\byoutube\b/YouTube/Ig' \
+  -e 's/\btwitch\b/Twitch/Ig' \
+  -e 's/\brwxrob\b/rwxrob/Ig' \
+  "$work/cap.srt"
+
+count=$(grep -c -- '-->' "$work/cap.srt" || true)
+echo "captions: $count (from $(grep -c -- '-->' "$srt") phrases)" >&2
+((count > 0)) || { echo "no captions came out of $srt" >&2; exit 1; }
+
+# Turn the SRT into an ASS file. SRT has no canvas size, so the renderer
+# assumes a tiny 384x288 one and scales every size from it; ASS lets us declare
+# the real 1080x1920 canvas, so the numbers below are plain pixels. The style
+# is bold white text with a thick black outline, centred, lifted off the bottom.
+awk -v lift="$lift" '
+  function cs(t,   p) { split(t, p, /[:,]/); return sprintf("%d:%02d:%02d.%02d", p[1], p[2], p[3], p[4] / 10) }
+  BEGIN {
+    print "[Script Info]"
+    print "ScriptType: v4.00+"
+    print "PlayResX: 1080"
+    print "PlayResY: 1920"
+    print "WrapStyle: 0"
+    print ""
+    print "[V4+ Styles]"
+    print "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding"
+    print "Style: Cap,Ubuntu,64,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,6,0,2,50,50," lift ",1"
+    print ""
+    print "[Events]"
+    print "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
+  }
+  /-->/ { split($0, t, " --> "); start = cs(t[1]); end = cs(t[2]); next }
+  /^[0-9]+$/ { next }
+  NF { printf "Dialogue: 0,%s,%s,Cap,,0,0,0,,%s\n", start, end, $0 }
+' "$work/cap.srt" >"$work/cap.ass"
+
+cmd=(ffmpeg -v error -y -i "$video" -vf "ass=cap.ass"
+  -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -c:a copy -movflags +faststart "$out")
+
+if [[ $dry == yes ]]; then
+  cat "$work/cap.ass"
+  printf '%q ' "${cmd[@]}"
+  echo
+  exit 0
+fi
+(cd "$work" && "${cmd[@]}")
+echo "wrote $out"
