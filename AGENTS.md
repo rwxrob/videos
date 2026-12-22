@@ -82,6 +82,14 @@ Keep these tools and the commands shown to the user in plain Bash with standard 
 
 Every finished clip also goes into the videos collection: once it is on YouTube as a Short, it is a file in `shorts/` tagged `## Kind` / `short clip` (see the YouTube Shorts section).
 
+## Posting to Instagram
+
+The user decided (2026-12-22) how finished videos go to Instagram:
+
+- Only a short goes to Instagram. Check first that it is one (vertical 9:16, 3 minutes or less; see the YouTube Shorts section). If it is not, say so and do not prepare it.
+- It must already have burned-in captions (the `-captioned` file from `bin/clip-captions`). If it has none, say so and offer to add them first.
+- The user uploads the video to Instagram by hand and then edits the text and title there afterwards, so do not post it and do not wait on a caption at upload time. Have the finished file and a suggested caption (the summary and hashtags from its `shorts/YT<UID>.md`) ready to paste.
+
 ## Recordings to skip
 
 Recordings listed in `~/.cache/videos/ignored-recordings.txt` (backed up by `bin/yt-state`) were deliberately left unprocessed; do not transcribe them or ask about them again.
