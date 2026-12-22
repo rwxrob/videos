@@ -53,7 +53,7 @@ Always call the project "Active IRL" (two words, capitalized) in titles, playlis
 
 ## Twitch titles for IRL streams
 
-Put one city emoji at the start of an IRL stream title, chosen by the time of day where the stream is happening: 🏙️ in the day, 🌆 at dusk and 🌃 at night. Treat dusk as the hour before sunset through half an hour after it, and night as everything after that until about half an hour before sunrise. Work the times out for the actual city (Charlotte, NC is 35.2271, -80.8431) with a sunrise and sunset calculation; never guess. Change titles with the official Twitch CLI (`twitch api patch channels`, broadcaster id 447179030), back up the old title, category and tags to `~/.cache/videos/youtube-backup/` first, and read the result back. Twitch tags have no spaces and at most 10 per channel.
+Put one city emoji at the start of an IRL stream title, chosen by the time of day where the stream is happening: 🏙️ in the day, 🌆 at dusk and 🌃 at night. Treat dusk as the hour before sunset through half an hour after it, and night as everything after that until about half an hour before sunrise. Work the times out for the actual city with `bin/city-emoji [LATITUDE LONGITUDE]` (plain Bash and awk, default Charlotte, NC at 35.2271, -80.8431; it prints the emoji and sends the sunrise and sunset times to stderr), then pass the result to `bin/twitch-title -e`; never guess. Change titles with the official Twitch CLI (`twitch api patch channels`, broadcaster id 447179030), back up the old title, category and tags to `~/.cache/videos/youtube-backup/` first, and read the result back. Twitch tags have no spaces and at most 10 per channel.
 
 ## Twitch titles from memory
 
@@ -69,10 +69,16 @@ Clips the user downloads from the Twitch clips page always land in the Windows D
 
 Music for a clip:
 
-- Any music is fine: use whatever audio file the user supplies and do not check licences or bring them up. Do not rip or record audio from Spotify or other streaming services yourself; the user supplies the file.
+- Any music is fine: use whatever audio file the user supplies and do not check licences or bring them up. When the user gives a link to a free-to-use track (for example one on YouTube's Audio Library channel), fetch it with `yt-dlp -x --audio-format mp3` into `/mnt/c/Users/robmu/Downloads` and then pick a 30 second start with `bin/music-pick TRACK` (it measures the loudness of every second and lists the steadiest stretches, skipping the intro and outro); make two or three versions with different starts when unsure, since the AI cannot hear. Do not capture protected commercial streams such as Spotify; for those the user supplies the file.
 - Clips are already trimmed: never cut or re-encode the video (copy the video stream). Cut or loop the music to the clip's length instead.
 - Add a fade in at the start and a fade out at the end, so the clip loops cleanly as an Instagram Reel.
 - `bin/clip-music [-s START] [-k] CLIP MUSIC [OUT]` does all of this (`-k` keeps the clip's own voice under the music). `bin/clip-music -d CLIP [OUT]` instead drops the sound completely (a `_silent` copy with the video untouched). It leaves the video bit-identical, fits the music to the exact length, adds a 0.5 s fade in and a 1 s fade out, levels the music, and caps the peak well below full scale so a loud clip does not clip. It also logs each pairing (clip, track, verdict `pending`) in `~/.cache/videos/music-log.tsv`, which `bin/yt-state` backs up; ask the user for the verdict afterwards so choices improve over time.
+
+Vertical copies and captions for Shorts and Reels: a 1080x1920 copy of a 16:9 recording is a crop around the speaker for a talking head, or the whole picture centred over a blurred fill for a screen recording (a crop would cut the text); leave the sound untouched (`-c:a copy`). A Short must be 3 minutes or less, so if a recording is a few seconds over, offer a slight speed-up (`setpts` with `atempo`, 4% takes 3:05 to 2:58) before cutting speech. For on-screen captions, get short phrases with `WHISPER_ARGS="-ml 28 -sow" WHISPER_OUT_DIR=~/whisper-work/captions bin/transcribe-gpu FILE`, then run `bin/clip-captions [-s SPEEDUP] VIDEO PHRASES.srt`, which joins tiny fragments, fixes the spelling of names such as OpenCode and Anthropic, and burns bold white captions with a black outline into the lower third (above the Instagram and YouTube buttons). Check a frame of the result by eye before calling it done.
+
+Measure audio on the file as it is: its own sample rate and every channel, as `ffmpeg` filters `astats`, `volumedetect` and `ebur128` do. Never downmix to mono to check levels or clipping: summing stereo channels adds up to 3 dB and once produced a false "this clip clips" report (clip B really peaks at -2.5 dBFS). Judge a finished mix by integrated loudness and true peak from `ebur128=peak=true` (the target is about -14 LUFS with the peak below -1 dBFS).
+
+Keep these tools and the commands shown to the user in plain Bash with standard tools (`ffmpeg`, `ffprobe`, `awk`, `sed`, `jq`); no Python, because the user reads the commands and wants to understand them. Bash cannot do decimal arithmetic, so short, commented `awk` does the sums.
 
 Every finished clip also goes into the videos collection: once it is on YouTube as a Short, it is a file in `shorts/` tagged `## Kind` / `short clip` (see the YouTube Shorts section).
 
@@ -93,6 +99,9 @@ Never "correct" these in transcripts, titles or descriptions; Whisper often mish
 - `boost` (the Beginner Boost repo and container)
 - `Lynx` (the text web browser, `lynx.cfg`, `lynx.lss`; Whisper writes "links")
 - `rwxrob`
+- `sed` (the stream editor; Whisper writes "set", as in "set and awk" for "sed and awk"; fix it only where it is plainly the tool, since "set" is also a real word)
+- `ripgrep` (the search tool, `rg`; Whisper writes "riprap" or "rip grep")
+- `OpenCode`, `DeepSeek`, `Anthropic`, `Claude` (Whisper writes "open code" and "deep seek" and lowercases the others when it splits phrases)
 
 ## Adding a video
 

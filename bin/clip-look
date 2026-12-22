@@ -1,22 +1,25 @@
 #!/usr/bin/env bash
 # clip-look: inspect a short video clip so a human or an AI can pick music for it.
 #
-#   clip-look [-e SECONDS] [-s] FILE
+#   clip-look [-e SECONDS] [-s] [FILE]
 #
 #   -e  seconds between sampled frames (default 3)
 #   -s  also transcribe the audio with transcribe-gpu (uses the GPU; do not use
 #       while live-streaming)
 #
+# With no FILE it uses the newest *_portrait.mp4 in the Downloads folder
+# (CLIP_LOOK_DIR overrides the folder).
+#
 # Writes to ~/.cache/videos/clips/<name>/ :
 #   sheet.png    every sampled frame in one contact sheet, first frame top left
-#   report.txt   duration, size, frame rate, audio loudness by 5 seconds, peak
-#                and clipping, how bright and warm the picture is over time, and
-#                how much it moves (steady ride, slow pan, fast cuts)
+#   report.txt   duration, size, frame rate, how bright and warm the picture
+#                is, how much it moves, the audio loudness by 5 seconds, the
+#                peak, and any clipping
 #   speech.txt   the transcript, with -s
 #
 # It cannot hear or watch: the numbers describe the file, and the sheet is for
-# looking at. Needs the Python in ~/whisper-work/venv (it has the av package and
-# numpy; see the README) and nothing else.
+# looking at. Only ffmpeg, ffprobe and awk are needed. Bash cannot do decimal
+# arithmetic, so awk does the sums.
 
 set -euo pipefail
 
@@ -29,8 +32,9 @@ while getopts 'e:s' o; do
   esac
 done
 shift $((OPTIND - 1))
+
 if (($# == 0)); then
-  # No file given: use the newest vertical Twitch clip in Downloads.
+  # No file given: the newest vertical Twitch clip in Downloads.
   dl=${CLIP_LOOK_DIR:-/mnt/c/Users/robmu/Downloads}
   file=$(find "$dl" -maxdepth 1 -name '*_portrait.mp4' -printf '%T@ %p\n' 2>/dev/null | sort -rn | sed -n '1p' | cut -d' ' -f2- || true)
   [[ -n $file ]] || { echo "no *_portrait.mp4 in $dl; give a file" >&2; exit 1; }
@@ -38,96 +42,94 @@ if (($# == 0)); then
 elif (($# == 1)); then
   file=$1
 else
-  echo "usage: clip-look [-e SECONDS] [-s] [FILE]" >&2; exit 2
+  echo "usage: clip-look [-e SECONDS] [-s] [FILE]" >&2
+  exit 2
 fi
 [[ -f $file ]] || { echo "no such file: $file" >&2; exit 1; }
-
-py=${WHISPER_PYTHON:-$HOME/whisper-work/venv/bin/python}
-[[ -x $py ]] || { echo "need $py (the Python with av and numpy)" >&2; exit 1; }
+for tool in ffmpeg ffprobe awk; do
+  command -v "$tool" >/dev/null || { echo "$tool is required" >&2; exit 1; }
+done
 
 name=$(basename "$file")
 name=${name%.*}
 out=$HOME/.cache/videos/clips/$name
 mkdir -p "$out"
 
-"$py" -I - "$file" "$out" "$every" <<'PY'
-import av, sys, zlib, struct
-import numpy as np
+# ---- the file itself: length, size, frame rate, sound or not
+dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$file")
+IFS=, read -r width height rate < <(
+  ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$file")
+has_audio=$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_type -of csv=p=0 "$file")
 
-path, out, every = sys.argv[1], sys.argv[2], float(sys.argv[3])
+{
+  echo "file: $file"
+  awk -v d="$dur" -v w="$width" -v h="$height" -v r="$rate" 'BEGIN {
+    split(r, a, "/")
+    printf "duration: %.1fs   size: %dx%d   fps: %.0f   shape: %s\n", d, w, h, a[1] / a[2], (h > w ? "portrait" : "landscape")
+  }'
 
-def write_png(p, a):
-    h, w, _ = a.shape
-    raw = b"".join(b"\x00" + a[y].tobytes() for y in range(h))
-    def chunk(t, d):
-        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF)
-    open(p, "wb").write(b"\x89PNG\r\n\x1a\n"
-        + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
-        + chunk(b"IDAT", zlib.compress(raw, 6)) + chunk(b"IEND", b""))
+  # ---- contact sheet: one frame every N seconds, tiled 5 across
+  frames=$(awk -v d="$dur" -v e="$every" 'BEGIN { n = d / e; printf "%d", (n == int(n) ? n : int(n) + 1) }')
+  cols=5
+  rows=$(((frames + cols - 1) / cols))
+  ffmpeg -v error -y -i "$file" -vf "fps=1/$every,scale=152:-2,tile=${cols}x${rows}" -frames:v 1 "$out/sheet.png"
+  echo "sheet: $frames frames, one every ${every}s, left to right then down (t=0, $every, ...)"
 
-db = lambda v: 20 * np.log10(max(float(v), 1e-5))
-lines = []
-c = av.open(path)
-v = c.streams.video[0]
-dur = float(c.duration) / 1e6
-fps = float(v.average_rate)
-lines.append(f"file: {path}")
-lines.append(f"duration: {dur:.1f}s   size: {v.codec_context.width}x{v.codec_context.height}   "
-             f"fps: {fps:.0f}   shape: {'portrait' if v.codec_context.height > v.codec_context.width else 'landscape'}")
+  # ---- the picture: four small frames a second. signalstats gives, per frame,
+  # the average brightness (YAVG, 0 to 255), the average blue and red colour
+  # (UAVG and VAVG, about 128 when neutral) and how much changed since the
+  # previous frame (YDIF).
+  ffmpeg -v error -i "$file" -vf "fps=4,scale=64:-2,signalstats,metadata=print:file=-" -an -f null - |
+    awk -F= '
+      /signalstats.YAVG/ { y = $2; n++; ysum += y; if (n == 1 || y < ymin) ymin = y; if (y > ymax) ymax = y }
+      /signalstats.UAVG/ { usum += $2 }
+      /signalstats.VAVG/ { vsum += $2 }
+      /signalstats.YDIF/ { if (n > 1) { m++; dsum += $2; if ($2 > dmax) dmax = $2; if ($2 > 25) cuts++ } }
+      END {
+        b = ysum / n; warm = (vsum - usum) / n; mov = (m ? dsum / m : 0)
+        printf "picture: brightness %.0f/255 (%s), from %.0f to %.0f; colour red-minus-blue %+.1f (%s)\n",
+          b, (b < 40 ? "very dark" : b < 80 ? "dark" : b < 130 ? "dim" : "bright"), ymin, ymax,
+          warm, (warm > 3 ? "warm" : warm < -3 ? "cool" : "neutral")
+        printf "movement: average change %.1f, busiest %.1f; hard cuts about %d; %s\n",
+          mov, dmax, cuts, (mov < 6 ? "steady, little change" : mov < 14 ? "moderate motion" : "busy, lots of motion")
+      }'
 
-# frames: every N seconds for the sheet; a small grey frame every 0.25 s for brightness and motion
-targets = [i * every for i in range(int(dur // every) + 1)]
-ti, tiles, prev, motion, bright, warm = 0, [], None, [], [], []
-next_stat = 0.0
-for fr in c.decode(video=0):
-    t = float(fr.pts * fr.time_base)
-    if ti < len(targets) and t >= targets[ti]:
-        a = fr.to_ndarray(format="rgb24")[::4, ::4]
-        tiles.append(np.ascontiguousarray(a)); ti += 1
-    if t >= next_stat:
-        small = fr.reformat(width=64, height=114, format="rgb24").to_ndarray().astype(np.float32)
-        g = small.mean(axis=2)
-        bright.append(g.mean()); warm.append(small[..., 0].mean() / max(small[..., 2].mean(), 1))
-        if prev is not None: motion.append(np.abs(g - prev).mean())
-        prev = g; next_stat += 0.25
-if tiles:
-    h, w, _ = tiles[0].shape
-    cols = min(5, len(tiles)); rows = (len(tiles) + cols - 1) // cols
-    sheet = np.zeros((rows * h, cols * w, 3), dtype=np.uint8)
-    for i, t in enumerate(tiles):
-        r, k = divmod(i, cols); sheet[r*h:(r+1)*h, k*w:(k+1)*w] = t
-    write_png(f"{out}/sheet.png", sheet)
-    lines.append(f"sheet: {len(tiles)} frames, one every {every:g}s, left to right then down (t=0, {every:g}, ...)")
-
-b = np.array(bright); wm = np.array(warm); m = np.array(motion) if motion else np.zeros(1)
-def label_light(x): return "very dark" if x < 40 else "dark" if x < 80 else "dim" if x < 130 else "bright"
-lines.append(f"picture: brightness {b.mean():.0f}/255 ({label_light(b.mean())}), "
-             f"from {b.min():.0f} to {b.max():.0f}; warmth red/blue {wm.mean():.2f} "
-             f"({'warm' if wm.mean() > 1.1 else 'cool' if wm.mean() < 0.9 else 'neutral'})")
-cuts = int((m > 25).sum())
-lines.append(f"movement: average change {m.mean():.1f}, busiest {m.max():.1f}; "
-             f"hard cuts about {cuts}; {'steady, little change' if m.mean() < 6 else 'moderate motion' if m.mean() < 14 else 'busy, lots of motion'}")
-
-# audio
-c = av.open(path)
-if c.streams.audio:
-    rs = av.AudioResampler(format="flt", layout="mono", rate=16000)
-    xs = []
-    for fr in c.decode(audio=0):
-        for o in rs.resample(fr): xs.append(o.to_ndarray().ravel())
-    x = np.concatenate(xs); sec = len(x) // 16000
-    rms = [float(np.sqrt(np.mean(x[i*16000:(i+1)*16000] ** 2))) for i in range(sec)]
-    peak = float(np.abs(x).max())
-    over = [i for i in range(sec) if np.abs(x[i*16000:(i+1)*16000]).max() >= 0.999]
-    lines.append(f"audio: average {db(np.sqrt(np.mean(x**2))):.1f} dBFS, peak {db(peak):.1f} dBFS, "
-                 f"quiet seconds {sum(1 for r in rms if db(r) < -50)} of {sec}")
-    lines.append("loudness by 5s (dB): " + ", ".join(f"{i}s:{db(np.mean(rms[i:i+5])):.0f}" for i in range(0, sec, 5)))
-    lines.append("clipping at seconds: " + (", ".join(map(str, over)) if over else "none"))
-else:
-    lines.append("audio: none")
-open(f"{out}/report.txt", "w").write("\n".join(lines) + "\n")
-print("\n".join(lines))
-PY
+  # ---- the sound: level and peak for every second, measured on the file as it
+  # is (its own sample rate, every channel, no downmix, which would add up to
+  # 3 dB). astats reports dB; silence shows as -inf, which becomes -120 here.
+  if [[ -n $has_audio ]]; then
+    rate_hz=$(ffprobe -v error -select_streams a:0 -show_entries stream=sample_rate -of csv=p=0 "$file")
+    ffmpeg -v error -i "$file" -vn \
+      -af "asetnsamples=n=$rate_hz:p=0,astats=metadata=1:reset=1,ametadata=print:file=-" -f null - |
+      awk -v dur="$dur" -F= '
+        function db(s) { return (s ~ /inf/ ? -120 : s + 0) }
+        # ametadata prints a "frame:" line, then that second'"'"'s values, in whatever
+        # order astats lists them, so count frames and index by the frame.
+        /^frame:/            { n++ }
+        /Overall.RMS_level/  { rms[n] = db($2) }
+        /Overall.Peak_level/ { pk[n] = db($2) }
+        END {
+          n = int(dur + 0.5) < n ? int(dur + 0.5) : n   # a short last frame would read as silence
+          for (i = 1; i <= n; i++) {
+            pow += 10 ^ (rms[i] / 10)
+            if (i == 1 || pk[i] > peak) peak = pk[i]
+            if (rms[i] < -50) quiet++
+            if (pk[i] >= -0.01) over = over (over == "" ? "" : ", ") i - 1
+          }
+          printf "audio: average %.1f dBFS, peak %.1f dBFS, quiet seconds %d of %d\n", 10 * log(pow / n) / log(10), peak, quiet, n
+          printf "loudness by 5s (dB):"
+          for (i = 1; i <= n; i += 5) {
+            s = 0; c = 0
+            for (j = i; j < i + 5 && j <= n; j++) { s += rms[j]; c++ }
+            printf "%s %ds:%.0f", (i > 1 ? "," : ""), i - 1, s / c
+          }
+          print ""
+          print "clipping at seconds: " (over == "" ? "none" : over)
+        }'
+  else
+    echo "audio: none"
+  fi
+} | tee "$out/report.txt"
 
 if [[ $speech == yes ]]; then
   here=$(CDPATH='' cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)

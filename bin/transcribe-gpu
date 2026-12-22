@@ -14,6 +14,8 @@
 #   WHISPER_PYTHON   Python with the av package, used to extract the audio
 #                    (default ~/whisper-work/venv/bin/python)
 #   WHISPER_OUT_DIR  where the .srt files go (default ~/whisper-work/out)
+#   WHISPER_ARGS     extra whisper-cli options, for example "-ml 28 -sow" for
+#                    short phrases split on word boundaries (on-screen captions)
 
 set -euo pipefail
 
@@ -57,8 +59,10 @@ with wave.open(sys.argv[2], "wb") as w:
 PY
   echo "$name: transcribing"
   # Relative paths, so the Windows program needs no path translation.
+  # WHISPER_ARGS is deliberately unquoted so it splits into separate options.
+  # shellcheck disable=SC2086
   if ! (cd "$gpu" && bin/whisper-cli.exe -m "models\\$model" -f "work\\$name.wav" \
-      -l en -mc 0 -osrt -of "work\\$name" </dev/null >"work/$name.log" 2>&1); then
+      -l en -mc 0 -osrt ${WHISPER_ARGS:-} -of "work\\$name" </dev/null >"work/$name.log" 2>&1); then
     echo "$name: whisper-cli failed; see $gpu/work/$name.log" >&2
     exit 1
   fi
