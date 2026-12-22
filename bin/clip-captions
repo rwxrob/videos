@@ -87,7 +87,9 @@ sed -E -i \
   -e 's/\banthropic\b/Anthropic/Ig' \
   -e 's/\bclaude\b/Claude/Ig' \
   -e 's/\brattle\b/Rattle/Ig' \
-  -e 's/\brip ?grep\b/ripgrep/Ig' \
+  -e 's/\brip ?(grep|rap)\b/ripgrep/Ig' \
+  -e 's/\bset and awk\b/sed and awk/Ig' \
+  -e 's/\bawk and set\b/awk and sed/Ig' \
   -e 's/\bdeep ?seek\b/DeepSeek/Ig' \
   -e 's/\bpython\b/Python/Ig' \
   -e 's/\brust\b/Rust/Ig' \

@@ -95,6 +95,9 @@ Never "correct" these in transcripts, titles or descriptions; Whisper often mish
 - `boost` (the Beginner Boost repo and container)
 - `Lynx` (the text web browser, `lynx.cfg`, `lynx.lss`; Whisper writes "links")
 - `rwxrob`
+- `sed` (the stream editor; Whisper writes "set", as in "set and awk" for "sed and awk"; fix it only where it is plainly the tool, since "set" is also a real word)
+- `ripgrep` (the search tool, `rg`; Whisper writes "riprap" or "rip grep")
+- `OpenCode`, `DeepSeek`, `Anthropic`, `Claude` (Whisper writes "open code" and "deep seek" and lowercases the others when it splits phrases)
 
 ## Adding a video
 
