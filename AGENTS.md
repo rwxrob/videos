@@ -39,6 +39,10 @@ Videos in a numbered series use `<emoji> <Topic> (<Series Name> - #N)`, for exam
 
 When we archive or skip a video (reject it in `yt-review`, or drop it in `yt-publish`), keep it on YouTube but make it private. Never delete a video. `yt-review reject|skip` and `yt-publish drop` do this with `yt-update privacy`.
 
+## Automations that commit to main
+
+The user decided (2026-12-22) that two automations keep committing and pushing directly, even though the global rules say to use branches and pull requests: `bin/yt-enrich` (one commit per enriched video, on whatever branch is checked out) and `bin/yt-state save -p` (the backup in the private `videos-state` repo, straight to its `main`). Everything else goes on a branch with a pull request: code, docs, and data files written by hand, including new videos and Shorts. Never merge a pull request unless asked.
+
 ## Describing videos, playlists and the channel
 
 Write every description (video, playlist and channel) in the third person, naming Rob. Start the summary of every new video description with "Rob" and a verb, for example "Rob reacts to the announcement that...", "Rob explains why...", "Rob walks through...". Say "Rob", never "I", "we", "my", "the speaker", "he" or "his". Do not guess pronouns; repeat "Rob" or rephrase. Addressing the viewer as "you" is fine. Older video descriptions that open with a bare verb ("Explains why...") or use "I" are left as they are unless the user asks for them to change; call them out when auditing. Always save the old text to `~/.cache/videos/youtube-backup/` before changing a playlist, section or channel on YouTube.
