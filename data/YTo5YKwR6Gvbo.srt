@@ -68,7 +68,7 @@ And I can go ahead and give you the Perl stuff.
 
 18
 00:01:20,060 --> 00:01:25,060
-Here's all the Perl scripts that I use for this kind of thing to replace set and awk.
+Here's all the Perl scripts that I use for this kind of thing to replace sed and awk.
 
 19
 00:01:25,060 --> 00:01:27,540

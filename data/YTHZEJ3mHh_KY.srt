@@ -8784,7 +8784,7 @@ they're way better than me i'm i get stuck on this said dash n stuff because i'v
 
 2197
 03:04:51,900 --> 03:04:54,220
-I've been learning set and awk really good
+I've been learning sed and awk really good
 
 2198
 03:04:54,220 --> 03:04:57,080
