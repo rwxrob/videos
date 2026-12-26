@@ -53,7 +53,7 @@ Always call the project "Active IRL" (two words, capitalized) in titles, playlis
 
 ## Twitch channel settings
 
-Title, category, tags, the Twitch login and the city emoji for IRL streams live in the `twitch` repo (`~/repos/github.com/rwxrob/twitch`, `rwxrob/twitch` on GitHub), with their own `AGENTS.md`. Read that repo's `AGENTS.md` and use its `bin/twitch-title`, `bin/twitch-login` and `bin/twitch-refresh` for any Twitch settings change. They keep their state (remembered titles) and backups in `~/.cache/twitch/`, which the `twitch` repo owns; `bin/yt-state` does not back that folder up. Never run a bare `twitch token`.
+Title, category, tags, the Twitch login and the city emoji for IRL streams live in the `twitch` repo (`~/repos/github.com/rwxrob/twitch`, `rwxrob/twitch` on GitHub), with their own `AGENTS.md`. Read that repo's `AGENTS.md` and use its `bin/twitch-title`, `bin/twitch-login` and `bin/twitch-refresh` for any Twitch settings change. They keep their state (remembered titles) and backups in `~/.cache/twitch/`, which the `twitch` repo owns and backs up itself (`bin/yt-state` does not cover it). Never run a bare `twitch token`.
 
 ## Twitch clips for social posts
 
