@@ -18,11 +18,16 @@
 #   channel:manage:predictions      predictions
 #   channel:manage:redemptions      channel point rewards
 #   channel:manage:raids            start and cancel raids
+#   user:edit                       the bio (the short profile text)
+#   channel:manage:videos           edit or delete past broadcasts, stream markers
+#   channel:read:redemptions        read channel point redemptions
+#   channel:read:polls              read poll results
+#   channel:read:predictions        read prediction results
 #
 # Left out on purpose: channel:read:stream_key (never), channel:edit:commercial
-# (ads), and the moderator, VIP, ban, user:edit and user:read:email scopes.
+# (ads), and the moderator, VIP, ban and user:read:email scopes.
 # The token is kept in plain text in ~/.config/twitch-cli/.twitch-cli.env, so
-# grant only what you use. Twitch has no scope for the About text, panels,
+# grant only what you use. user:edit changes the bio only; Twitch has no scope for the panels,
 # banner or profile picture; those are edited on twitch.tv.
 #
 # Do NOT run a bare `twitch token`: it makes an app token, prints it, and
@@ -34,7 +39,7 @@ set -euo pipefail
 
 command -v twitch >/dev/null || { echo "twitch CLI not found; see https://github.com/twitchdev/twitch-cli" >&2; exit 1; }
 
-scopes='channel:manage:broadcast clips:edit channel:manage:schedule moderator:manage:announcements moderator:manage:chat_settings channel:manage:polls channel:manage:predictions channel:manage:redemptions channel:manage:raids'
+scopes='channel:manage:broadcast clips:edit channel:manage:schedule moderator:manage:announcements moderator:manage:chat_settings channel:manage:polls channel:manage:predictions channel:manage:redemptions channel:manage:raids user:edit channel:manage:videos channel:read:redemptions channel:read:polls channel:read:predictions'
 
 echo "Signing in with these scopes:"
 printf '  %s\n' $scopes

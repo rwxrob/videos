@@ -57,7 +57,7 @@ Put one city emoji at the start of an IRL stream title, chosen by the time of da
 
 ## Twitch login
 
-Never run a bare `twitch token` or `twitch token -u` yourself: a bare one makes an app token, prints it and overwrites the saved user login and refresh token (this broke the login on 2026-12-25). The user signs in with `bin/twitch-login` at their own terminal (it opens a browser page and lists the scopes), and `bin/twitch-refresh` keeps the login alive. If `twitch-refresh` says there is no refresh token, ask the user to run `bin/twitch-login`. The API cannot edit the About text, panels, banner or profile picture; draft that text for the user to paste into the Creator Dashboard.
+Never run a bare `twitch token` or `twitch token -u` yourself: a bare one makes an app token, prints it and overwrites the saved user login and refresh token (this broke the login on 2026-12-25). The user signs in with `bin/twitch-login` at their own terminal (it opens a browser page and lists the scopes), and `bin/twitch-refresh` keeps the login alive. If `twitch-refresh` says there is no refresh token, ask the user to run `bin/twitch-login`. The bio (the short profile text) can be set through the API with the `user:edit` scope, after backing up the old one; back it up to `~/.cache/videos/youtube-backup/` and read the result back. The API cannot edit the panels, banner, profile picture or offline image; draft that text for the user to paste into the Creator Dashboard.
 
 ## Twitch titles from memory
 
