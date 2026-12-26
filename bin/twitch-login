@@ -1,34 +1,28 @@
 #!/usr/bin/env bash
-# twitch-login: sign in the Twitch CLI as the channel owner, with the scopes
-# these tools use. Run this once in a terminal; it opens a Twitch page that
-# lists every permission before you click Authorize.
+# twitch-login: sign in the Twitch CLI as the channel owner, with every Twitch
+# scope except the stream key. Run this once in a terminal; it opens a Twitch
+# page that lists every permission before you click Authorize.
 #
 # Usage: twitch-login
 #
 # After that, `twitch-refresh` keeps the login alive without a browser.
 #
-# The scopes (add or remove here, then run this again; changing scopes means
-# approving again):
-#   channel:manage:broadcast        title, category, tags
-#   clips:edit                      make clips
-#   channel:manage:schedule         the stream schedule
-#   moderator:manage:announcements  chat announcements
-#   moderator:manage:chat_settings  slow mode, emote-only and the like
-#   channel:manage:polls            polls
-#   channel:manage:predictions      predictions
-#   channel:manage:redemptions      channel point rewards
-#   channel:manage:raids            start and cancel raids
-#   user:edit                       the bio (the short profile text)
-#   channel:manage:videos           edit or delete past broadcasts, stream markers
-#   channel:read:redemptions        read channel point redemptions
-#   channel:read:polls              read poll results
-#   channel:read:predictions        read prediction results
+# The list below is Twitch's own (https://dev.twitch.tv/docs/authentication/scopes/)
+# minus channel:read:stream_key, which is left out on purpose and never to be
+# added: anyone with the stream key can broadcast as the channel. A name
+# Twitch does not know makes the whole login fail, so after Twitch adds or
+# renames a scope, check the page above and edit the list. Changing scopes
+# means approving again.
 #
-# Left out on purpose: channel:read:stream_key (never), channel:edit:commercial
-# (ads), and the moderator, VIP, ban and user:read:email scopes.
-# The token is kept in plain text in ~/.config/twitch-cli/.twitch-cli.env, so
-# grant only what you use. user:edit changes the bio only; Twitch has no scope for the panels,
-# banner or profile picture; those are edited on twitch.tv.
+# This is a wide grant. The token is kept in plain text in
+# ~/.config/twitch-cli/.twitch-cli.env, so treat that file like a password.
+# To go back to a narrow login, delete scopes from the list and run this again.
+# Scopes that can do real damage if misused: channel:manage:videos (delete
+# broadcasts), channel:manage:moderators and channel:manage:vips,
+# moderator:manage:banned_users, user:edit, user:read:email,
+# channel:manage:ads and channel:edit:commercial. Twitch has no scope for the
+# panels, banner, profile picture or offline image; those are edited on
+# twitch.tv.
 #
 # Do NOT run a bare `twitch token`: it makes an app token, prints it, and
 # overwrites the saved user login and refresh token.
@@ -39,10 +33,92 @@ set -euo pipefail
 
 command -v twitch >/dev/null || { echo "twitch CLI not found; see https://github.com/twitchdev/twitch-cli" >&2; exit 1; }
 
-scopes='channel:manage:broadcast clips:edit channel:manage:schedule moderator:manage:announcements moderator:manage:chat_settings channel:manage:polls channel:manage:predictions channel:manage:redemptions channel:manage:raids user:edit channel:manage:videos channel:read:redemptions channel:read:polls channel:read:predictions'
+scopes='
+  analytics:read:extensions
+  analytics:read:games
+  bits:read
+  channel:bot
+  channel:edit:commercial
+  channel:manage:ads
+  channel:manage:broadcast
+  channel:manage:clips
+  channel:manage:extensions
+  channel:manage:guest_star
+  channel:manage:moderators
+  channel:manage:polls
+  channel:manage:power_ups
+  channel:manage:predictions
+  channel:manage:raids
+  channel:manage:redemptions
+  channel:manage:schedule
+  channel:manage:videos
+  channel:manage:vips
+  channel:moderate
+  channel:read:ads
+  channel:read:charity
+  channel:read:editors
+  channel:read:goals
+  channel:read:guest_star
+  channel:read:hype_train
+  channel:read:polls
+  channel:read:predictions
+  channel:read:redemptions
+  channel:read:subscriptions
+  channel:read:vips
+  chat:edit
+  chat:read
+  clips:edit
+  moderation:read
+  moderator:manage:announcements
+  moderator:manage:automod
+  moderator:manage:automod_settings
+  moderator:manage:banned_users
+  moderator:manage:blocked_terms
+  moderator:manage:chat_messages
+  moderator:manage:chat_settings
+  moderator:manage:guest_star
+  moderator:manage:shield_mode
+  moderator:manage:shoutouts
+  moderator:manage:suspicious_users
+  moderator:manage:unban_requests
+  moderator:manage:warnings
+  moderator:read:automod_settings
+  moderator:read:banned_users
+  moderator:read:blocked_terms
+  moderator:read:chat_messages
+  moderator:read:chat_settings
+  moderator:read:chatters
+  moderator:read:followers
+  moderator:read:guest_star
+  moderator:read:moderators
+  moderator:read:shield_mode
+  moderator:read:shoutouts
+  moderator:read:suspicious_users
+  moderator:read:unban_requests
+  moderator:read:vips
+  moderator:read:warnings
+  user:bot
+  user:edit
+  user:edit:broadcast
+  user:manage:blocked_users
+  user:manage:chat_color
+  user:manage:whispers
+  user:read:blocked_users
+  user:read:broadcast
+  user:read:chat
+  user:read:email
+  user:read:emotes
+  user:read:follows
+  user:read:moderated_channels
+  user:read:subscriptions
+  user:read:whispers
+  user:write:chat
+'
 
-echo "Signing in with these scopes:"
-printf '  %s\n' $scopes
+# One scope per line above; the CLI wants them on one line, separated by spaces.
+scopes=$(printf '%s' "$scopes" | tr -s ' \n' ' ' | sed 's/^ //; s/ $//')
+
+echo "Signing in with $(wc -w <<<"$scopes") scopes (everything except the stream key)."
 echo
 
 # -u asks for a user token (opens the browser page). Show only the expiry and
