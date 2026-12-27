@@ -1,6 +1,6 @@
-# 📰 2027 Plans: Capture the Flag Streams, Agentic Terminal Velocity, a Linux Cheat Sheet, Active IRL
+# 📰 2027 Plans: Capture the Flag Streams, Agentic Terminal Velocity, a Linux Field Guide, Active IRL
 
-Rob shares four goals for 2027. First, live-streaming Capture the Flag games that Rob creates, so viewers can play along together. Second, Agentic Terminal Velocity, a series that teaches how to read the Unix pipelines an agent runs, and how to have the agent teach while it works. Third, an exhaustive Linux command cheat sheet, built as a progressive web app that an OpenCode agent can query. Fourth, Active IRL, an Android app with a backend server for OBS and IRL live streams. Rob adds that plans may change.
+Rob shares four goals for 2027. First, live-streaming Capture the Flag games that Rob creates, so viewers can play along together. Second, Agentic Terminal Velocity, a series that teaches how to read the Unix pipelines an agent runs, and how to have the agent teach while it works. Third, an exhaustive Linux command line field guide, built as a progressive web app that an OpenCode agent can query. Fourth, Active IRL, an Android app with a backend server for OBS and IRL live streams. Rob adds that plans may change.
 
 Watch live: https://www.twitch.tv/rwxrob
 
