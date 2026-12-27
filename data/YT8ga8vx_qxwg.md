@@ -1,6 +1,6 @@
 # 🚀 Make Your Own Linux Command Line Field Guide with an AI Agent
 
-Rob starts the Linux Command Line Field Guide series by building a field guide live on GitHub, in the browser first and then with an OpenCode agent that edits the notes through pull requests. Rob explains why to write your own field guide instead of buying a book, how to write it in Markdown, and how to turn the repo into a website with GitHub Pages. The commands covered are type, man, help, info, more, less, cat, tac, echo, printf, xargs, pwd, cd and ls, along with arguments, quoting, redirection, file descriptors, clobbering and here documents. Rob also asks whether man pages still matter in the age of AI agents, and why to check an agent's answers against the manual.
+Rob starts the Linux Command Line Field Guide series, also called a Linux command line cheat sheet, by building a field guide live on GitHub, in the browser first and then with an OpenCode agent that edits the notes through pull requests. Rob explains why to write your own field guide instead of buying a book, how to write it in Markdown, and how to turn the repo into a website with GitHub Pages. The commands covered are type, man, help, info, more, less, cat, tac, echo, printf, xargs, pwd, cd and ls, along with arguments, quoting, redirection, file descriptors, clobbering and here documents. Rob also asks whether man pages still matter in the age of AI agents, and why to check an agent's answers against the manual.
 
 The field guide: https://github.com/rwxrob/linux-command-line-field-guide
 Read it online: https://rwxrob.github.io/linux-command-line-field-guide/
@@ -36,11 +36,15 @@ Chapters:
 2:54:00 Review of the commands covered
 3:04:00 Renaming the repo and wrap-up
 
-`#linux #commandline #fieldguide #github #bash #terminal #opencode #markdown #beginners #agenticai`
+`#linux #commandline #fieldguide #cheatsheet #linuxcheatsheet #github #bash #terminal #opencode #beginners`
 
 ## Category
 
 Science & Technology
+
+## Tags
+
+linux command line cheat sheet, linux cheat sheet, linux commands cheat sheet, linux command line field guide, linux field guide, linux commands for beginners, learn linux command line, bash cheat sheet, terminal commands, make your own cheat sheet
 
 ## Transcription
 
