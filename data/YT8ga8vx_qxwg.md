@@ -1,25 +1,27 @@
-# 🚀 Make Your Own Cheat Sheet on GitHub with an AI Agent (Linux Command Cheat Sheet - #1)
+# 🚀 Make Your Own Field Guide on GitHub with an AI Agent (Linux Command Line Field Guide - #1)
 
-Rob starts the Linux Command Cheat Sheet series by building a cheat sheet live on GitHub, in the browser first and then with an OpenCode agent that edits the notes through pull requests. Rob explains why to write your own cheat sheet instead of buying a book, how to write it in Markdown, and how to turn the repo into a website with GitHub Pages. The commands covered are type, man, help, info, more, less, cat, tac, echo, printf, xargs, pwd, cd and ls, along with arguments, quoting, redirection, file descriptors, clobbering and here documents. Rob also asks whether man pages still matter in the age of AI agents, and why to check an agent's answers against the manual.
+Rob starts the Linux Command Line Field Guide series by building a field guide live on GitHub, in the browser first and then with an OpenCode agent that edits the notes through pull requests. Rob explains why to write your own field guide instead of buying a book, how to write it in Markdown, and how to turn the repo into a website with GitHub Pages. The commands covered are type, man, help, info, more, less, cat, tac, echo, printf, xargs, pwd, cd and ls, along with arguments, quoting, redirection, file descriptors, clobbering and here documents. Rob also asks whether man pages still matter in the age of AI agents, and why to check an agent's answers against the manual.
 
-The cheat sheet: https://github.com/rwxrob/linux-command-cheat-sheet
-Read it online: https://rwxrob.github.io/linux-command-cheat-sheet/
+The field guide: https://github.com/rwxrob/linux-command-line-field-guide
+Read it online: https://rwxrob.github.io/linux-command-line-field-guide/
+
+This series was called the Linux Command Cheat Sheet when this stream was recorded, so Rob says "cheat sheet" in the video. It is now the Linux Command Line Field Guide.
 
 Watch live: https://www.twitch.tv/rwxrob
 
 Chapters:
-0:00 Welcome to the Linux Command Cheat Sheet series
+0:00 Welcome to the Linux Command Line Field Guide series
 3:00 Create a GitHub account and a repo
 8:00 Make your own book instead of buying one
 10:00 Writing a README in Markdown
 13:00 Issues and labels
-18:00 Reading your cheat sheet on your phone with Obsidian
+18:00 Reading your field guide on your phone with Obsidian
 23:00 The man command
 29:00 Turning the repo into a website with GitHub Pages
-48:00 Telling your agent to prefer your cheat sheet
+48:00 Telling your agent to prefer your field guide
 50:00 Do man pages still matter with AI agents?
 55:00 The help and info commands
-1:06:00 Letting an OpenCode agent update the cheat sheet
+1:06:00 Letting an OpenCode agent update the field guide
 1:19:00 more and less
 1:38:00 cat, subshells and file descriptors
 1:50:00 Redirection and clobbering
@@ -34,7 +36,7 @@ Chapters:
 2:54:00 Review of the commands covered
 3:04:00 Renaming the repo and wrap-up
 
-`#linux #commandline #cheatsheet #github #bash #terminal #opencode #markdown #beginners #agenticai`
+`#linux #commandline #fieldguide #github #bash #terminal #opencode #markdown #beginners #agenticai`
 
 ## Category
 
@@ -610,7 +612,7 @@ Science & Technology
 [00:47:48] Because you need to be able to pull this stuff up quickly so that you can digest it or use it while you're stuck.
 [00:47:55] You don't want to be sitting around, clearly in the age of agents and AI, you can just go ask your AI and it'll tell you right away what's going to happen and what to do.
 [00:48:04] And that's what I would encourage you to do.
-[00:48:06] But the cool thing about having this is that you can tell your agent to prefer your cheat sheet.
+[00:48:06] But the cool thing about having this is that you can tell your agent to prefer your field guide.
 [00:48:14] And now that your cheat sheet is public, you can have the agent go read your cheat sheet and see it.
 [00:48:20] And it will go ahead and use your preferred cheat sheet when it does its results,
 [00:48:27] as opposed to, you know, everything on the Internet that has, you know, provided the model.
