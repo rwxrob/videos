@@ -124,9 +124,17 @@ desc=$(awk '
 catname=$(awk '/^## Category/ {f=1; next} /^## / {f=0} f && NF {print; exit}' "$md" \
   | sed -E 's/^[[:space:]]+|[[:space:]]+$//g')
 
+# Tags (YouTube's hidden keyword field) are the comma-separated words under
+# "## Tags"; empty means leave the video's tags alone. YouTube allows 500
+# characters in total.
+tags=$(awk '/^## Tags/ {f=1; next} /^## / {f=0} f && NF {print}' "$md" | tr '\n' ',' \
+  | sed -E 's/[[:space:]]*,[[:space:]]*/,/g; s/^,+|,+$//g; s/,,+/,/g')
+((${#tags} <= 500)) || { echo "tags are ${#tags} characters; YouTube allows 500" >&2; exit 1; }
+
 if [[ $dry == yes ]]; then
   printf 'TITLE: %s\n\nDESCRIPTION:\n%s\n' "$title" "$desc"
   [[ -z $catname ]] || printf '\nCATEGORY: %s\n' "$catname"
+  [[ -z $tags ]] || printf '\nTAGS: %s\n' "$tags"
   exit 0
 fi
 fi
@@ -178,9 +186,10 @@ if [[ -n $catname ]]; then
   fi
 fi
 
-body=$(jq --arg id "$uid" --arg t "$title" --arg d "$desc" --arg c "$catid" '
+body=$(jq --arg id "$uid" --arg t "$title" --arg d "$desc" --arg c "$catid" --arg tg "$tags" '
   .items[0] | {id: $id, snippet: (.snippet | .title = $t | .description = $d
     | (if $c != "" then .categoryId = $c else . end)
+    | (if $tg != "" then .tags = ($tg | split(",")) else . end)
     | {title, description, categoryId, tags, defaultLanguage})
     | with_entries(select(.value != null))}' <<<"$cur")
 
@@ -189,6 +198,9 @@ jq -r '.items[0].snippet.description' <<<"$cur"
 echo "--- new title:  $title"
 if [[ -n $catid ]]; then
   echo "--- category:   $(jq -r '.items[0].snippet.categoryId' <<<"$cur") -> $catid ($catname)"
+fi
+if [[ -n $tags ]]; then
+  echo "--- tags:       $(jq -r '(.items[0].snippet.tags // []) | join(",")' <<<"$cur") -> $tags"
 fi
 echo "--- new description"
 printf '%s\n' "$desc"
