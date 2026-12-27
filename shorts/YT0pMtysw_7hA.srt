@@ -1,0 +1,56 @@
+1
+00:00:00,000 --> 00:00:06,700
+somebody asked in the chat what's the point of man now that we have AI
+
+2
+00:00:06,700 --> 00:00:10,700
+um when you don't have AI you have man
+
+3
+00:00:10,700 --> 00:00:21,240
+and that's all i have to say um i don't use man uh but sometimes sometimes the man page is the
+
+4
+00:00:21,240 --> 00:00:26,800
+only place the thing is documented and AI doesn't know that let me give you an example um the Bash
+
+5
+00:00:26,800 --> 00:00:36,840
+The Bash page documents the use of, for completion, self-completion with that dash capital C.
+
+6
+00:00:36,840 --> 00:00:41,420
+That is not documented in AI as well.
+
+7
+00:00:41,420 --> 00:00:45,540
+So, you know, I don't know.
+
+8
+00:00:45,540 --> 00:00:47,180
+I mean, let's actually check that.
+
+9
+00:00:47,180 --> 00:00:48,900
+Let's test the hypothesis.
+
+10
+00:00:52,240 --> 00:00:58,320
+how can i provide completion and Bash for my commands by doing it with the command itself
+
+11
+00:00:58,320 --> 00:01:05,360
+it's probably true that you don't need man anymore there it is completely summarized
+
+12
+00:01:05,360 --> 00:01:11,600
+perfectly with an example no need for man no there's no need for man there's not there's not
+
+13
+00:01:11,600 --> 00:01:14,640
+but if you're on a system you don't have man or you don't have your agent then you got man
+
+14
+00:01:14,640 --> 00:01:16,000
+in fact most of the time you won't even
+
