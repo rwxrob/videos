@@ -10,6 +10,10 @@ Watch live: https://www.twitch.tv/rwxrob
 
 Science & Technology
 
+## Tags
+
+2027 plans, 2027 goals, capture the flag, agentic terminal velocity, linux command line field guide, linux cheat sheet, active irl, irl streaming app, opencode, live streamer goals
+
 ## Kind
 
 short
