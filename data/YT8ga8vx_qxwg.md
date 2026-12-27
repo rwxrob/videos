@@ -1,4 +1,4 @@
-# 🚀 Make Your Own Field Guide on GitHub with an AI Agent (Linux Command Line Field Guide - #1)
+# 🚀 Make Your Own Linux Command Line Field Guide with an AI Agent
 
 Rob starts the Linux Command Line Field Guide series by building a field guide live on GitHub, in the browser first and then with an OpenCode agent that edits the notes through pull requests. Rob explains why to write your own field guide instead of buying a book, how to write it in Markdown, and how to turn the repo into a website with GitHub Pages. The commands covered are type, man, help, info, more, less, cat, tac, echo, printf, xargs, pwd, cd and ls, along with arguments, quoting, redirection, file descriptors, clobbering and here documents. Rob also asks whether man pages still matter in the age of AI agents, and why to check an agent's answers against the manual.
 
