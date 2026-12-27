@@ -8,6 +8,8 @@
 #   -m CHARS    longest caption line before starting a new one (default 30)
 #   -y PIXELS   how far the captions sit above the bottom edge, in a 1080x1920
 #               picture (default 430, above Instagram and YouTube's buttons)
+#   -f POINTS   font size, in a 1080x1920 picture (default 64; 128 is very large,
+#               about 12 letters a line, so use -m 12 and WHISPER_ARGS="-ml 12 -sow")
 #   -n          show the caption file and the ffmpeg command, do nothing
 #
 # PHRASES.srt should be short phrases, which you get from
@@ -23,12 +25,13 @@
 
 set -euo pipefail
 
-speed=1 max=30 lift=430 dry=no
-while getopts 's:m:y:n' o; do
+speed=1 max=30 lift=430 fs=64 dry=no
+while getopts 's:m:y:f:n' o; do
   case $o in
     s) speed=$OPTARG ;;
     m) max=$OPTARG ;;
     y) lift=$OPTARG ;;
+    f) fs=$OPTARG ;;
     n) dry=yes ;;
     *) sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
   esac
@@ -109,7 +112,7 @@ echo "captions: $count (from $(grep -c -- '-->' "$srt") phrases)" >&2
 # assumes a tiny 384x288 one and scales every size from it; ASS lets us declare
 # the real 1080x1920 canvas, so the numbers below are plain pixels. The style
 # is bold white text with a thick black outline, centred, lifted off the bottom.
-awk -v lift="$lift" '
+awk -v lift="$lift" -v fs="$fs" '
   function cs(t,   p) { split(t, p, /[:,]/); return sprintf("%d:%02d:%02d.%02d", p[1], p[2], p[3], p[4] / 10) }
   BEGIN {
     print "[Script Info]"
@@ -120,7 +123,7 @@ awk -v lift="$lift" '
     print ""
     print "[V4+ Styles]"
     print "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding"
-    print "Style: Cap,Ubuntu,64,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,6,0,2,50,50," lift ",1"
+    print "Style: Cap,Ubuntu," fs ",&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1," int(fs * 6 / 64 + 0.5) ",0,2,50,50," lift ",1"
     print ""
     print "[Events]"
     print "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
