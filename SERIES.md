@@ -17,7 +17,7 @@ added. Last updated 2026-12-29.
 | Series | Playlist | What it is |
 |---|---|---|
 | 🚀 Agentic Terminal Velocity Boost | `PLVa2cON1RoC8` | Learn the terminal by reading the Unix pipelines an agent runs, and have the agent teach while it works. The repo is `agentic-terminal-velocity`. 2027 goal 2. |
-| Learn to Hack Live CTF VODs | `PLKe0I9nnUuJA` | Recordings of the live Capture the Flag streams. The title has no emoji yet; 🚩 is the suggestion. |
+| 🚩 Learn to Hack Live CTF VODs | `PLKe0I9nnUuJA` | Recordings of the live Capture the Flag streams. |
 
 ## Announced, no playlist yet
 
@@ -31,5 +31,4 @@ added. Last updated 2026-12-29.
 ## Things to decide
 
 - Whether Shorts belong in a series playlist. The field guide playlist has only the first video, not the man pages Short.
-- The Capture the Flag playlist emoji.
 - Whether to put the new playlists on the channel front page.
