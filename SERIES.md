@@ -24,7 +24,6 @@ added. Last updated 2026-12-29.
 | Series | What it is |
 |---|---|
 | Setup playlist for the field guide | Said in the first field guide video: a playlist to help viewers set up for the things Rob does on screen. No name or plan yet. |
-| Open Credential Merit System (OCMS) | A repo of skill specifications, worked on in the 12-24 stream. Not yet decided whether it is a series. |
 | Field guide MCP | An MCP that makes an agent prefer the field guide. Part of the field guide series, not started. |
 
 ## Things to decide
