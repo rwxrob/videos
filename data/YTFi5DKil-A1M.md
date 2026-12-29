@@ -1,4 +1,4 @@
-# 🚀 Learning to Hack from Zero: OverTheWire Bandit 27-33, Git Tricks and the Final Level
+# 🚀 Learn to Hack from Zero: OverTheWire Bandit 27-33, Git Tricks and the Final Level
 
 Rob finishes OverTheWire Bandit, working through levels 27 to 33 and the Git challenges in them: cloning a repo over SSH, finding a password in old commits with git log, git reset and git diff, finding one on the dev branch, in an annotated tag with git show, and pushing a file to a remote. The last level, an uppercase shell run through setuid, falls to the TERM environment variable that SSH passes along. Along the way Rob installs Git on Mac, Ubuntu and Red Hat, explains how to organize repos and why Git won, uses an agent and Glow to turn man pages into readable summaries, and decides to stop aliasing grep and sed so commands match what agents run. Rob closes with a candid review of Bandit and announces Agentic Terminal Velocity.
 
