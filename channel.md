@@ -1,9 +1,9 @@
-Terminal-first tech, recorded live and unedited, with the mistakes left in. Learn hacking from zero on safe wargames, build skills for a professional tech career, and watch live coding in Go and shell for tools, Rust, C and assembly for low-level work, and AI coding agents used properly. Plus tech news reactions and quick tips.
+Learn the Linux command line in the age of AI. Rob streams live on Twitch, and the best videos land here, recorded live and unedited, mistakes included.
 
-Rob is building Active IRL, an open source app for IRL streamers (https://activeirl.app), and created Bonzai, a framework for personal multicall CLI toolboxes (https://github.com/rwxrob/bonzai).
+Start with the Linux Command Line Field Guide, a free guide to the most common Linux commands, built live with viewers: https://github.com/rwxrob/linux-command-line-field-guide
 
-The community brings beginners and veterans together, and sometimes that helps people get jobs. Rob got a current job from a viewer on Twitch.
+Then Agentic Terminal Velocity Boost, where an AI agent like Claude with OpenCode explains the command pipelines it runs, the agentic AI literacy tech jobs ask for now.
 
-Every video has a searchable transcript and chapters at https://github.com/rwxrob/videos
+Also here: Learning to Hack from Zero, live Capture the Flag sessions, live coding in Go and shell, and Active IRL, an open source app for IRL streamers (https://activeirl.app). Rob is rwxrob everywhere.
 
-Cycling and bikepacking live on Instagram. Sponsor the videos repo on GitHub, since GitHub doesn't take a cut: https://github.com/sponsors/rwxrob
+Beginners and veterans meet here, and sometimes that helps people get jobs. Every video has a searchable transcript and chapters: https://github.com/rwxrob/videos
