@@ -17,13 +17,12 @@ added. Last updated 2026-12-29.
 | Series | Playlist | What it is |
 |---|---|---|
 | 🚀 Agentic Terminal Velocity Boost | `PLVa2cON1RoC8` | Learn the terminal by reading the Unix pipelines an agent runs, and have the agent teach while it works. The repo is `agentic-terminal-velocity`. 2027 goal 2. |
-| 🚩 Learn to Hack Live CTF VODs | `PLKe0I9nnUuJA` | Recordings of the live Capture the Flag streams. |
+| 🚩 Learn to Hack Live CTF VODs | `PLKe0I9nnUuJA` | Recordings of the live Capture the Flag streams, including the CTF games Rob builds (2027 goal 1). |
 
 ## Announced, no playlist yet
 
 | Series | What it is |
 |---|---|
-| Capture the Flag games Rob builds | Live streams of CTF games made by Rob, with viewers playing along. 2027 goal 1. The VODs go in the CTF playlist above. |
 | Setup playlist for the field guide | Said in the first field guide video: a playlist to help viewers set up for the things Rob does on screen. No name or plan yet. |
 | Open Credential Merit System (OCMS) | A repo of skill specifications, worked on in the 12-24 stream. Not yet decided whether it is a series. |
 | Field guide MCP | An MCP that makes an agent prefer the field guide. Part of the field guide series, not started. |
