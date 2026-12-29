@@ -35,6 +35,14 @@ Every file in `shorts/` has a `## Kind` section (after `## Category`, before `##
 
 Videos in a numbered series use `<emoji> <Topic> (<Series Name> - #N)`, for example `🎄🚀 Shell Redirection, Pipes, Here Docs, and tee (Holiday Boost 2024 - #15)`. Use only `- #N` for the number, state it once, and keep the title within 100 characters.
 
+## No live streaming to YouTube
+
+The user decided (2026-12-29) that nothing is ever live streamed to YouTube: live streams go to Twitch, and the recordings are uploaded to YouTube afterwards as ordinary videos. The channel's Live tab must always be empty to the public.
+
+- Never create, schedule or start a YouTube live broadcast, and never suggest one. Do not set up a stream key for YouTube.
+- When auditing the channel, check for anything that would show on the Live tab: a live or upcoming broadcast, or a video that was made by live streaming (`liveStreamingDetails` in the API). If one is public or unlisted, tell the user and ask before changing it; a privacy change needs the user's say-so, and the fix is to make it private, never to delete it.
+- Uploaded recordings are not live streams, so they do not appear on the Live tab and need nothing.
+
 ## Archiving and skipping
 
 When we archive or skip a video (reject it in `yt-review`, or drop it in `yt-publish`), keep it on YouTube but make it private. Never delete a video. `yt-review reject|skip` and `yt-publish drop` do this with `yt-update privacy`.
