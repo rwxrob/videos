@@ -1,4 +1,4 @@
-# Charlotte by Bike IRL: NoDa, Fourth Ward and an Open Mic Story (Dec 30, 2026)
+# 🌆 Charlotte by Bike IRL: NoDa, Fourth Ward and an Open Mic Story (Dec 30, 2026)
 
 Rob rides his regular Charlotte loop on a clear, cold afternoon, live and unedited: from Lower South End up the greenway, through Plaza Midwood and NoDa, into uptown and Fourth Ward, and back down through South End. Rob talks about why North Carolina feels like fall all winter, a $21 cheesesteak, the real cost of last year's cross-country move, Charlotte's bike lanes and nightly group rides, and an open mic performer with a suitcase for a bass drum.
 
