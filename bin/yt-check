@@ -62,7 +62,8 @@ for ((i = 0; i < ${#ids[@]}; i += 50)); do
     [[ $desc == "$ldesc" ]] || prob+=("description")
     [[ -z $cat || ${cat,,} == "${lcat,,}" ]] || prob+=("category($cat vs $lcat)")
     [[ $lpriv == public ]] || prob+=("privacy=$lpriv")
-    grep -Eq '^\[[0-9]{2}:[0-9]{2}:[0-9]{2}\] ' "$md" || prob+=("no transcript")
+    kind=$(awk '/^## Kind/{f=1;next} /^## /{f=0} f&&NF{print;exit}' "$md")   # IRL videos keep no transcript
+    [[ ${kind,,} == irl ]] || grep -Eq '^\[[0-9]{2}:[0-9]{2}:[0-9]{2}\] ' "$md" || prob+=("no transcript")
     if (( ${#prob[@]} )); then echo "DIFF $id: ${prob[*]}"; bad=$((bad + 1)); fi
   done
 done
