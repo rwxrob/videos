@@ -1,0 +1,4724 @@
+1
+00:00:00,000 --> 00:00:05,100
+All right, here we are. We're doing this day two of the Linux command line field guide. And here's
+
+2
+00:00:05,100 --> 00:00:09,740
+the commands for today. And as we get into it, I want to start with one thing. And I'm going to say
+
+3
+00:00:09,740 --> 00:00:15,180
+this all the time. You are already programming. Somebody asked me, is it required to learn
+
+4
+00:00:15,180 --> 00:00:18,800
+programming? Or can I just learn enough to get past the job and learn AI on the job?
+
+5
+00:00:18,800 --> 00:00:29,580
+The answer is no, you can't. You've got to learn the basic Linux command line interaction and the
+
+6
+00:00:29,580 --> 00:00:36,140
+Linux command line is bash. I'm going to say this again. I've said it a million times. I'm going to
+
+7
+00:00:36,140 --> 00:00:42,780
+say it again. Every single time you execute a command on the Linux command line, you're writing
+
+8
+00:00:42,780 --> 00:00:47,340
+a line of code. And I want to demonstrate this really quickly at the beginning of this video
+
+9
+00:00:47,340 --> 00:00:51,800
+before we get into it, okay, to demonstrate what I'm talking about. But what I'm trying to convey
+
+10
+00:00:51,800 --> 00:00:57,680
+is that you are programming. You started programming on the first time you typed ls and
+
+11
+00:00:57,680 --> 00:00:59,580
+You got a terminal prompt.
+
+12
+00:00:59,580 --> 00:01:02,040
+The first time you came onto the terminal,
+
+13
+00:01:02,040 --> 00:01:03,360
+you were coding on that day.
+
+14
+00:01:03,360 --> 00:01:05,340
+That is your code birthday.
+
+15
+00:01:05,340 --> 00:01:07,500
+Write it down so you can celebrate it every year.
+
+16
+00:01:07,500 --> 00:01:11,180
+You're a coder.
+
+17
+00:01:11,180 --> 00:01:12,280
+You're a coder.
+
+18
+00:01:12,280 --> 00:01:13,140
+Let me prove it to you.
+
+19
+00:01:13,140 --> 00:01:15,860
+You remember last time when we learned a bunch of commands, right?
+
+20
+00:01:15,860 --> 00:01:18,200
+We learned, I think we learned LS back then, right?
+
+21
+00:01:18,200 --> 00:01:20,400
+And we learned PWD, right?
+
+22
+00:01:20,400 --> 00:01:24,280
+What happens if you put those exact same commands?
+
+23
+00:01:24,280 --> 00:01:25,420
+I think we learned CD.
+
+24
+00:01:25,420 --> 00:01:26,220
+No, we didn't learn CD.
+
+25
+00:01:26,220 --> 00:01:26,920
+Did we learn CD?
+
+26
+00:01:27,680 --> 00:01:28,860
+I can't remember if we learned cd.
+
+27
+00:01:28,860 --> 00:01:30,400
+I think we did.
+
+28
+00:01:30,400 --> 00:01:33,860
+What happens if you put those exact same commands in a file?
+
+29
+00:01:33,860 --> 00:01:37,740
+We'll name the tile temp foo, which is ls.
+
+30
+00:01:37,740 --> 00:01:41,280
+I'm going to put the command ls in a file, all right?
+
+31
+00:01:41,280 --> 00:01:43,200
+I'm going to put the command cd in a file.
+
+32
+00:01:43,200 --> 00:01:46,000
+I'm going to cd into slash temp.
+
+33
+00:01:46,000 --> 00:01:48,180
+And then let's do this.
+
+34
+00:01:48,180 --> 00:01:49,980
+Let's put another one, pwd.
+
+35
+00:01:49,980 --> 00:01:50,620
+We know all that.
+
+36
+00:01:50,620 --> 00:01:52,240
+pwd lists the current working directory.
+
+37
+00:01:52,240 --> 00:01:52,800
+We're going to ls.
+
+38
+00:01:52,800 --> 00:01:54,080
+We're going to cd into temp.
+
+39
+00:01:54,080 --> 00:01:55,660
+And then we're going to ls.
+
+40
+00:01:55,660 --> 00:01:59,340
+And then we're gonna cd back into our home directory.
+
+41
+00:01:59,340 --> 00:02:02,340
+And then we're gonna ls and pwd again.
+
+42
+00:02:02,340 --> 00:02:05,520
+I mean, it's a really poor program, but it's a program.
+
+43
+00:02:05,520 --> 00:02:07,380
+Watch, tab foo.
+
+44
+00:02:07,380 --> 00:02:10,820
+Oh no, it didn't run.
+
+45
+00:02:10,820 --> 00:02:12,780
+There's two things you need for a program
+
+46
+00:02:12,780 --> 00:02:16,600
+from a text file that's got a bunch of commands in it
+
+47
+00:02:16,600 --> 00:02:19,480
+to become a program, two things.
+
+48
+00:02:19,480 --> 00:02:21,800
+One is it needs to have permission.
+
+49
+00:02:21,800 --> 00:02:22,780
+We haven't learned this command yet,
+
+50
+00:02:22,780 --> 00:02:24,760
+but I'm gonna cheat and show it to you early.
+
+51
+00:02:24,760 --> 00:02:31,700
+chmod plus x. That gives it executable permissions. That means that the permission on the file,
+
+52
+00:02:31,700 --> 00:02:37,400
+again, I'm kind of ahead of myself, but those little x's in the left, rwx, that's where my name
+
+53
+00:02:37,400 --> 00:02:42,880
+comes from, that means that that red file can be run. It's executable. That means the computer says,
+
+54
+00:02:42,880 --> 00:02:48,220
+oh, this has permission to be running. Let's see how to run it. So the next thing it needs
+
+55
+00:02:48,220 --> 00:02:53,560
+is, so there's the commands running, right? There's all the commands running. We did echo
+
+56
+00:02:53,560 --> 00:03:01,060
+last time. So that is the program running. And by default, when you run a file that's got a bunch
+
+57
+00:03:01,060 --> 00:03:08,180
+of stuff in it, the computer, the shell, assumes that those are the commands that you want to run
+
+58
+00:03:08,180 --> 00:03:14,820
+right now. Right now. Those are the commands you want to run. And so it runs them using the current
+
+59
+00:03:14,820 --> 00:03:21,460
+shell. Now, if I wanted to make something different and I wanted to put commands in a different file,
+
+60
+00:03:21,720 --> 00:03:26,440
+I could do one step further and I could make sure it knew exactly what I wanted to run.
+
+61
+00:03:26,440 --> 00:03:30,980
+And that's where the shebang line comes in, which is just kind of way advanced for you.
+
+62
+00:03:30,980 --> 00:03:33,000
+Bin sh, right?
+
+63
+00:03:33,000 --> 00:03:37,700
+So that's going to use the posic shell to run the same commands, right?
+
+64
+00:03:37,700 --> 00:03:42,660
+There is another one, user bin bash.
+
+65
+00:03:42,660 --> 00:03:44,200
+That's the bash command line.
+
+66
+00:03:44,200 --> 00:03:47,140
+We'll run that same exact thing.
+
+67
+00:03:47,140 --> 00:03:50,180
+I don't know if you can see here, but it's getting me all kinds of stuff like,
+
+68
+00:03:50,180 --> 00:03:51,200
+oh, you're doing this wrong.
+
+69
+00:03:51,280 --> 00:03:51,680
+You know why?
+
+70
+00:03:51,680 --> 00:03:58,560
+Because my editor, I'm using Vim, my editor, NeoVim, is telling me that these lines have
+
+71
+00:03:58,560 --> 00:04:00,340
+problems and that they need to be checked out.
+
+72
+00:04:00,340 --> 00:04:04,380
+That is a precursor to what we're going to talk about when we talk about the bash command
+
+73
+00:04:04,380 --> 00:04:07,260
+itself, which is one of the last commands we're going to talk about.
+
+74
+00:04:07,260 --> 00:04:10,900
+But when we do, we're going to talk about how to write bash scripts.
+
+75
+00:04:10,900 --> 00:04:15,620
+But as we go through the Linux command line field guide, incrementally, we're going to
+
+76
+00:04:15,620 --> 00:04:20,380
+talk about not just the commands and the aliases and the functions that are there, but the actual
+
+77
+00:04:20,380 --> 00:04:26,760
+keywords, things like if and else and stuff like that, so that you can look at all of those things.
+
+78
+00:04:26,760 --> 00:04:32,100
+I'm going to talk about variables, which I think we already talked about somewhat, okay, and standard
+
+79
+00:04:32,100 --> 00:04:38,040
+input and standard output. So that's kind of where we're going. So you are a coder. You're a coder
+
+80
+00:04:38,040 --> 00:04:44,440
+today. You're already writing code, right? And you can know that as we go into it.
+
+81
+00:04:44,960 --> 00:04:49,460
+Okay, so this is me talking to my agent about whether we should do agentic yet.
+
+82
+00:04:49,460 --> 00:04:54,000
+I decided to do the rest of the series on the field guide first.
+
+83
+00:04:54,000 --> 00:04:57,240
+Okay, so here's what we covered so far in the field guide.
+
+84
+00:04:57,240 --> 00:05:06,340
+So we covered type, man, help, info, more or less, t, cat, echo, printf, xargs, pwd, cd, ls, and bash.
+
+85
+00:05:06,340 --> 00:05:09,380
+So that's kind of a review of those things.
+
+86
+00:05:09,380 --> 00:05:14,560
+Let's go back and study the rest of the stuff that we're going to cover today.
+
+87
+00:05:14,960 --> 00:05:19,000
+And we're going to talk about them one at a time.
+
+88
+00:05:19,000 --> 00:05:20,080
+Extremes are serious.
+
+89
+00:05:20,080 --> 00:05:25,540
+We're going to do these kinds of things.
+
+90
+00:05:25,540 --> 00:05:27,840
+File forensics, we're not going to do that yet.
+
+91
+00:05:27,840 --> 00:05:29,200
+Yeah, those are all much later.
+
+92
+00:05:29,200 --> 00:05:33,760
+So I'm using an AI for all of this to help me develop the stuff,
+
+93
+00:05:33,760 --> 00:05:36,140
+but that's not going to be covered in any of this series.
+
+94
+00:05:36,140 --> 00:05:37,820
+This is just about the commands.
+
+95
+00:05:37,820 --> 00:05:42,140
+All right, so let's talk about the next one, cmd table.
+
+96
+00:05:42,140 --> 00:05:44,000
+T, we're going to talk about pagers.
+
+97
+00:05:44,000 --> 00:05:46,260
+So the reason T is on the first of the list here
+
+98
+00:05:46,260 --> 00:05:48,200
+is because we should have covered this before
+
+99
+00:05:48,200 --> 00:05:50,680
+when we covered more and less, but we missed it.
+
+100
+00:05:50,680 --> 00:05:52,680
+All right, what does T do?
+
+101
+00:05:52,680 --> 00:05:56,440
+T does one thing, man T, you can go read about it.
+
+102
+00:05:56,440 --> 00:05:58,100
+Copy standard input to each file
+
+103
+00:05:58,100 --> 00:05:59,680
+and also to the standard output.
+
+104
+00:05:59,680 --> 00:06:03,640
+So we talked at length about standard input and output.
+
+105
+00:06:03,640 --> 00:06:06,140
+Pause the video, what's the number for each?
+
+106
+00:06:06,140 --> 00:06:06,820
+Do you remember it?
+
+107
+00:06:06,820 --> 00:06:07,560
+You should.
+
+108
+00:06:07,560 --> 00:06:10,620
+And the only thing tee does
+
+109
+00:06:10,620 --> 00:06:15,320
+is it copies the standard input to a file
+
+110
+00:06:15,320 --> 00:06:18,260
+in addition to keeping it going in the pipeline.
+
+111
+00:06:18,260 --> 00:06:20,980
+So let me, why would you want something like this, right?
+
+112
+00:06:20,980 --> 00:06:24,400
+So let's say you're making a,
+
+113
+00:06:24,400 --> 00:06:26,440
+I'm going to kind of make a contrived example.
+
+114
+00:06:26,440 --> 00:06:30,320
+Let's say, well, oh no, let's see.
+
+115
+00:06:30,320 --> 00:06:33,660
+Let's see, while I'm making up an example,
+
+116
+00:06:33,660 --> 00:06:34,640
+I'm not going to cover any of this,
+
+117
+00:06:34,640 --> 00:06:37,660
+but while true, that gives us an infinite loop,
+
+118
+00:06:38,520 --> 00:06:51,700
+do echo, let's see, plus, plus, sleep, one, done.
+
+119
+00:06:51,700 --> 00:06:57,400
+All right, so that's just, we just made a stupid loop, right?
+
+120
+00:06:57,400 --> 00:07:03,760
+But let's say that I have a loop that's, I mean, whatever, it's printing out stuff,
+
+121
+00:07:03,760 --> 00:07:10,640
+right but it's running it's running okay and we don't necessarily want to wait for the whole thing
+
+122
+00:07:10,640 --> 00:07:17,100
+to to write to a file so if i were to take the whole thing and write it to a file temp uh log
+
+123
+00:07:17,100 --> 00:07:23,960
+right it's like but i can't see what it's doing what's it doing mr rob i don't know what it's
+
+124
+00:07:23,960 --> 00:07:29,840
+doing it's actually doing stuff i promise i promise it's doing stuff but you can't see it
+
+125
+00:07:29,840 --> 00:07:34,720
+until you cancel it right and we haven't talked about all the process management stuff i we
+
+126
+00:07:34,720 --> 00:07:40,000
+definitely need to i don't know when but we definitely need to talk about that that is uh
+
+127
+00:07:40,000 --> 00:07:44,160
+all early in the over the wire bandit stuff so we probably should talk about it probably next time
+
+128
+00:07:44,160 --> 00:07:50,560
+but we can't see what it's doing so i just canceled it control c and i know i have this
+
+129
+00:07:50,560 --> 00:07:54,640
+big old file well i can look at the file you know more already right you guys already know this
+
+130
+00:07:54,640 --> 00:07:59,680
+command and it got up to 35 before we killed it but what if you wanted to see that output
+
+131
+00:07:59,680 --> 00:08:02,600
+while it was also writing it to the log.
+
+132
+00:08:02,600 --> 00:08:03,640
+And there's lots of reasons for this,
+
+133
+00:08:03,640 --> 00:08:06,200
+but that's where T comes in.
+
+134
+00:08:06,200 --> 00:08:07,880
+So let's actually zero out that file.
+
+135
+00:08:07,880 --> 00:08:09,740
+Here's a secret.
+
+136
+00:08:09,740 --> 00:08:13,800
+That's how you can zero a file without having anything in it.
+
+137
+00:08:13,800 --> 00:08:15,560
+Remember that whole redirection, indirection thing?
+
+138
+00:08:15,560 --> 00:08:19,220
+By the way, I've done that on accident before.
+
+139
+00:08:19,220 --> 00:08:21,840
+And if you don't have no clobber on, it's a very sad day.
+
+140
+00:08:26,540 --> 00:08:31,580
+Has any of our veterans actually zeroed out a file before?
+
+141
+00:08:31,580 --> 00:08:35,060
+It's very, very bad.
+
+142
+00:08:35,060 --> 00:08:39,640
+So anyway, so yeah.
+
+143
+00:08:39,640 --> 00:08:42,160
+All right, so this is empty log, right?
+
+144
+00:08:42,160 --> 00:08:43,780
+So let's go do our thing again.
+
+145
+00:08:43,780 --> 00:08:45,000
+Here's our loop.
+
+146
+00:08:45,000 --> 00:08:47,200
+It's just adding one to the log and rewriting it
+
+147
+00:08:47,200 --> 00:08:48,480
+to temp log, right?
+
+148
+00:08:48,480 --> 00:08:51,520
+But instead of rewriting it to temp log, what if we did this?
+
+149
+00:08:51,520 --> 00:08:53,020
+What if we write T?
+
+150
+00:08:53,020 --> 00:08:58,660
+We pipe it to T, and then we write to temp log, right?
+
+151
+00:08:58,660 --> 00:09:02,340
+I don't even think it needs the redirect, actually.
+
+152
+00:09:02,340 --> 00:09:03,920
+I think it's going to be fine like this.
+
+153
+00:09:03,920 --> 00:09:05,560
+Yep.
+
+154
+00:09:05,560 --> 00:09:08,500
+Oh, my gosh, it remembers where we were.
+
+155
+00:09:08,500 --> 00:09:09,980
+You know why?
+
+156
+00:09:09,980 --> 00:09:14,940
+Because C, the variable C, is still in the current environment.
+
+157
+00:09:14,940 --> 00:09:17,160
+So I remembered where we were and kept logging.
+
+158
+00:09:17,160 --> 00:09:19,180
+I could have just made it a pen and said.
+
+159
+00:09:19,180 --> 00:09:20,380
+So Control-C.
+
+160
+00:09:20,960 --> 00:09:27,680
+so if i do more temp log what's in there okay so now temp log has all of those lines in it
+
+161
+00:09:27,680 --> 00:09:37,040
+and we were also able to watch it okay so so that is what's up with that that's what the command t
+
+162
+00:09:37,040 --> 00:09:50,320
+does uh it allows you to write to standard output and to um you know also see it so a lot of times
+
+163
+00:09:50,320 --> 00:09:54,360
+that's what people will do. I think you could probably, I think it would actually have been
+
+164
+00:09:54,360 --> 00:09:59,600
+a mistake to do a redirect here because I think that would have redirected T's output
+
+165
+00:09:59,600 --> 00:10:05,400
+and also tried to write a file. I think that's a mistake. Yeah, see, that's a mistake, right?
+
+166
+00:10:05,400 --> 00:10:09,980
+So you wouldn't just, you'd want to get rid of the redirection at that point because T's already
+
+167
+00:10:09,980 --> 00:10:16,920
+going to do the redirection for you, okay? So that's the tee command. I don't think there's
+
+168
+00:10:16,920 --> 00:10:21,900
+really anything more about tea that you ever need to know besides that um that's just that's the
+
+169
+00:10:21,900 --> 00:10:28,800
+purpose of tea so we'll we'll wrap up the tea conversation there uh for a second all right
+
+170
+00:10:28,800 --> 00:10:33,760
+i'm going to pause the video really quick all right we're back um all right so i had to take
+
+171
+00:10:33,760 --> 00:10:38,840
+a moment to like talk to my chat and see if we should actually jump into what a job and a process
+
+172
+00:10:38,840 --> 00:10:45,540
+and all that stuff are i think that we're going to save that until after we talk about how to edit
+
+173
+00:10:45,540 --> 00:10:54,140
+files. So today, all of these commands are largely about files, handling files, specifically text
+
+174
+00:10:54,140 --> 00:11:00,840
+files mostly. And so let's get into that. Last week was mostly about navigation and how to get
+
+175
+00:11:00,840 --> 00:11:07,400
+around. This week is mostly about files and how to do stuff with them without editing them.
+
+176
+00:11:08,500 --> 00:11:15,420
+And I assume probably next week we'll talk about how to edit files as a big topic.
+
+177
+00:11:15,420 --> 00:11:17,120
+But we'll get into it.
+
+178
+00:11:17,120 --> 00:11:18,620
+So we covered T already.
+
+179
+00:11:18,620 --> 00:11:20,700
+The next thing let's talk about is tree.
+
+180
+00:11:20,700 --> 00:11:26,380
+So we talked about LS last week.
+
+181
+00:11:26,380 --> 00:11:28,180
+This is another one that kind of got missed.
+
+182
+00:11:28,180 --> 00:11:33,380
+Tree is a command that has to be installed.
+
+183
+00:11:33,380 --> 00:11:36,100
+So if you're on your Mac, that's brew install tree, I think.
+
+184
+00:11:37,180 --> 00:11:45,100
+uh i don't know how to install tree on on on ubuntu i think it's uh it's in my dot files rwxrob
+
+185
+00:11:45,100 --> 00:11:50,860
+slash dot install and you can go look and see how to install it if you want it but i did want to
+
+186
+00:11:50,860 --> 00:11:55,260
+mention it really quickly because what it does is it shows you all that whoa like too many because
+
+187
+00:11:55,260 --> 00:11:59,900
+there's git there um it shows you all the the files in the current directory where you're at
+
+188
+00:11:59,900 --> 00:12:06,700
+so if i went into my uh temp i guess we'll go here and i did tree it'll show you all the files
+
+189
+00:12:06,700 --> 00:12:12,300
+that are here and the subdirectories that they're in and stuff like that none of that is private so
+
+190
+00:12:12,300 --> 00:12:18,380
+don't worry but it does give you a file structure on the terminal command line now of course that
+
+191
+00:12:18,380 --> 00:12:22,940
+went clear off the screen so i'm going to pipe that to more and that's going to show you all
+
+192
+00:12:22,940 --> 00:12:31,980
+the individual items that are there um and so that that's it that's it for tree um uh we're
+
+193
+00:12:31,980 --> 00:12:37,820
+we're going to go through these pretty quickly. So tree is just a better way to navigate and look
+
+194
+00:12:37,820 --> 00:12:46,060
+at the tree. There are lots of other options related to that. When we get into the find
+
+195
+00:12:46,060 --> 00:12:49,840
+command, you can see that that is another alternative. If you want to make a note about
+
+196
+00:12:49,840 --> 00:12:57,360
+that right now, find dot will show you all the files without a tree. And you can just look at it,
+
+197
+00:12:57,360 --> 00:13:06,460
+you know directly um and you know so that'll that'll give you that um back to the command table
+
+198
+00:13:06,460 --> 00:13:14,420
+okay so make dir so directories and files we're gonna have to talk about what they are really
+
+199
+00:13:14,420 --> 00:13:19,700
+quickly before we get into this you already kind of probably have the an idea about what a what a
+
+200
+00:13:19,700 --> 00:13:25,980
+folder is or a file a directory a directory is just a thing that holds files in it and those
+
+201
+00:13:25,980 --> 00:13:30,680
+files can be all different types of files which we won't necessarily get into here but in general
+
+202
+00:13:30,680 --> 00:13:39,960
+they are text files uh compiled uh you know binary files and uh other different types that
+
+203
+00:13:39,960 --> 00:13:46,040
+can be called out with this command right here file which we'll get to later so the first command
+
+204
+00:13:46,040 --> 00:13:53,200
+is make dir what that does is it makes a folder right where you are at the current location and
+
+205
+00:13:53,200 --> 00:13:56,180
+And then you can put stuff into it.
+
+206
+00:13:56,180 --> 00:14:04,440
+On Linux, makedir has an option called -p, which will create a parent directory for each
+
+207
+00:14:04,440 --> 00:14:06,760
+directory in the list.
+
+208
+00:14:06,760 --> 00:14:08,440
+And most of the time, you're going to want to use this.
+
+209
+00:14:08,440 --> 00:14:14,760
+This is not supported on Mac by default, because Mac is BSD Unix, it's not Linux.
+
+210
+00:14:14,760 --> 00:14:29,120
+what it does is -p some long path here so so now I have this you know long path
+
+211
+00:14:29,120 --> 00:14:35,100
+here I have this big long file directory and I'm gonna put a D there and you can
+
+212
+00:14:35,100 --> 00:14:38,640
+see that that is a directory I can CD into that I can make stuff in there and
+
+213
+00:14:38,640 --> 00:14:44,000
+that'll that'll make those things and let's actually make a file in there so
+
+214
+00:14:44,000 --> 00:14:46,360
+So let's use the next command, touch.
+
+215
+00:14:46,360 --> 00:14:47,320
+What does touch do?
+
+216
+00:14:47,320 --> 00:14:52,400
+Touch either makes a new file, a text file specifically,
+
+217
+00:14:52,400 --> 00:14:57,740
+or it updates the last modified time on the file.
+
+218
+00:14:57,740 --> 00:15:01,040
+So we're not going to talk about the stuff here
+
+219
+00:15:01,040 --> 00:15:02,760
+in the file listing just yet.
+
+220
+00:15:02,760 --> 00:15:04,580
+We'll come back to it in a bit.
+
+221
+00:15:04,580 --> 00:15:07,100
+But for right now, let's just make a new file there.
+
+222
+00:15:07,100 --> 00:15:11,060
+So let's touch some tab, tab, tab, tab.
+
+223
+00:15:11,060 --> 00:15:14,320
+And then we're going to say somefile.txt.
+
+224
+00:15:14,320 --> 00:15:19,260
+So now we have the file there, ls-l.
+
+225
+00:15:19,260 --> 00:15:22,160
+And we can see that the file is there.
+
+226
+00:15:22,160 --> 00:15:25,700
+It's brand spanking new, made on January 1st.
+
+227
+00:15:25,700 --> 00:15:26,940
+That's right, it's New Year's Day.
+
+228
+00:15:26,940 --> 00:15:29,000
+And it has read-write permissions.
+
+229
+00:15:29,000 --> 00:15:29,780
+We'll get into that.
+
+230
+00:15:29,780 --> 00:15:31,620
+But you can see all of this stuff, right?
+
+231
+00:15:31,620 --> 00:15:33,700
+See this little timestamp right here?
+
+232
+00:15:33,700 --> 00:15:35,560
+Watch what happens if I do the command again.
+
+233
+00:15:35,560 --> 00:15:40,360
+Now it's updated the timestamp to be something new.
+
+234
+00:15:41,060 --> 00:15:48,920
+This technique of creating a file that's got a timestamp update is very useful when comparing
+
+235
+00:15:48,920 --> 00:15:51,220
+a point in time.
+
+236
+00:15:51,220 --> 00:15:57,520
+So remember touch, it's very nice to, there's two reasons that I use touch in practical
+
+237
+00:15:57,520 --> 00:15:57,920
+sense.
+
+238
+00:15:57,920 --> 00:15:59,640
+A lot of people don't use that at all.
+
+239
+00:15:59,640 --> 00:16:03,280
+The first one is just to make a new file.
+
+240
+00:16:03,280 --> 00:16:05,460
+You just want a new file, like why would I use touch?
+
+241
+00:16:06,100 --> 00:16:09,920
+The reason you would use touch is because I have been burned more than one time
+
+242
+00:16:09,920 --> 00:16:14,520
+by making a new file in a place that I don't have permission to write.
+
+243
+00:16:14,520 --> 00:16:19,340
+And I know that's a tough thing to describe.
+
+244
+00:16:19,340 --> 00:16:22,520
+There's at least one veteran who understands exactly what I said out there.
+
+245
+00:16:22,520 --> 00:16:28,000
+If that's you, please put a commiserating message below.
+
+246
+00:16:28,000 --> 00:16:32,080
+Has anybody ever started to make a file and they opened up their editor
+
+247
+00:16:32,080 --> 00:16:35,920
+in a place that they don't have access because they forgot to change to root access or something?
+
+248
+00:16:36,100 --> 00:16:38,380
+And now they're editing this really long script
+
+249
+00:16:38,380 --> 00:16:39,660
+and they're making this great file
+
+250
+00:16:39,660 --> 00:16:41,120
+or this new configuration change
+
+251
+00:16:41,120 --> 00:16:42,780
+and then they go to save it and they can't do it.
+
+252
+00:16:42,780 --> 00:16:47,780
+And they're like, damn it, I'm in the wrong place.
+
+253
+00:16:47,780 --> 00:16:48,740
+I didn't check my permissions.
+
+254
+00:16:48,740 --> 00:16:50,660
+I can't change the file or I made this new file.
+
+255
+00:16:50,660 --> 00:16:51,560
+I can't even edit it.
+
+256
+00:16:51,560 --> 00:16:54,140
+Because all of the editors,
+
+257
+00:16:54,140 --> 00:16:56,260
+all of the text-based editors will not,
+
+258
+00:16:56,260 --> 00:16:58,340
+they'll let you open up and edit a file,
+
+259
+00:16:58,340 --> 00:17:00,740
+make a new file without having permission to save it
+
+260
+00:17:00,740 --> 00:17:02,160
+into the place that you want to save it
+
+261
+00:17:02,160 --> 00:17:04,000
+until you go to save it.
+
+262
+00:17:04,000 --> 00:17:05,820
+And then you go to save it and you can't save it.
+
+263
+00:17:06,100 --> 00:17:10,140
+because you have permission like well now what do i do if i exit out of my session i lose all of my
+
+264
+00:17:10,140 --> 00:17:16,220
+work well the answer is you need to like write it to some place that you can save it slash temp
+
+265
+00:17:16,220 --> 00:17:20,180
+probably and then you need to like use the mv command which we're going to learn and you move
+
+266
+00:17:20,180 --> 00:17:27,580
+it back over the place but who wants to do that so the way to avoid that is make the file first
+
+267
+00:17:27,580 --> 00:17:33,020
+using the touch command so you're in the directory you think you're in a place just as a matter of
+
+268
+00:17:33,020 --> 00:17:37,820
+course, just go touch new file or touch whatever. That'll make the new file. If it has a permissions
+
+269
+00:17:37,820 --> 00:17:41,400
+problem right away, it'll tell you, oh, you're in the wrong place. And I'm like, oh, yeah, yeah, yeah.
+
+270
+00:17:41,400 --> 00:17:46,880
+Okay. Souter root. Now touch. Right? Now you can make the new file or whatever, and you don't get
+
+271
+00:17:46,880 --> 00:17:52,880
+that problem. I know it's a very tiny thing, but I got to tell you, I use it all the time.
+
+272
+00:17:52,880 --> 00:17:58,380
+Some people think it's an unnecessary extra step, but I tell you what, all of that extra time spent
+
+273
+00:17:58,380 --> 00:18:00,200
+using that unnecessary extra step
+
+274
+00:18:00,200 --> 00:18:02,340
+is definitely worth the time you would have
+
+275
+00:18:02,340 --> 00:18:04,220
+lost reorganizing
+
+276
+00:18:04,220 --> 00:18:05,860
+files or punting
+
+277
+00:18:05,860 --> 00:18:08,400
+and end up losing the whole thing and rewriting it again
+
+278
+00:18:08,400 --> 00:18:09,760
+which I have also done
+
+279
+00:18:09,760 --> 00:18:11,360
+so
+
+280
+00:18:11,360 --> 00:18:13,860
+so yeah just use touch first
+
+281
+00:18:13,860 --> 00:18:15,960
+yeah and yeah touch me
+
+282
+00:18:15,960 --> 00:18:18,160
+somebody's gonna do a Samantha
+
+283
+00:18:18,160 --> 00:18:20,040
+Fox story I met
+
+284
+00:18:20,040 --> 00:18:22,300
+Samantha Fox I was invited to her inner posse
+
+285
+00:18:22,300 --> 00:18:24,140
+on a Russian cruise ship when she came to
+
+286
+00:18:24,140 --> 00:18:26,160
+on concert and she tried to set
+
+287
+00:18:26,160 --> 00:18:28,160
+me up with her manager but
+
+288
+00:18:28,160 --> 00:18:36,240
+that's a story for another day. It's a true story. So, okay. So touch. Touch is the command to
+
+289
+00:18:36,240 --> 00:18:44,160
+touch a file. The other really neat thing about touch that you can do is you can use it as a line
+
+290
+00:18:44,160 --> 00:18:50,200
+in the sand chronologically. So let's say you wanted to write a tripwire clone that will detect
+
+291
+00:18:50,200 --> 00:18:55,040
+all the files that change on your system from a given date. Then when that program runs, the last
+
+292
+00:18:55,040 --> 00:19:00,400
+thing you can have the program do is touch the file in your cache someplace and that file's
+
+293
+00:19:00,400 --> 00:19:06,560
+timestamp can then be used to compare against every other file and see which file is newer and
+
+294
+00:19:06,560 --> 00:19:12,160
+that makes the use of find to compare two files like here show me the file that's newer than this
+
+295
+00:19:12,160 --> 00:19:19,680
+other file is is very easy to do with the different tools out there including find to say I want to
+
+296
+00:19:19,680 --> 00:19:27,260
+see this other file, right? Which one is newer? And that gives you kind of a way to put a
+
+297
+00:19:27,260 --> 00:19:32,700
+chronological line in the sand. It's a very useful technique. So a lot of people would say
+
+298
+00:19:32,700 --> 00:19:39,740
+the touch has no value. I think it has a tremendous amount of value. It also allows you to set the
+
+299
+00:19:39,740 --> 00:19:47,600
+date of a file in the past. So just a little caution here, if you're a security person,
+
+300
+00:19:48,340 --> 00:19:51,520
+that you can use touch to lie about when the file was made.
+
+301
+00:19:51,520 --> 00:19:54,860
+There's ways around that to detect that that's been messed with.
+
+302
+00:19:54,860 --> 00:19:58,400
+But you can actually retroactively change a file
+
+303
+00:19:58,400 --> 00:19:59,760
+to look like it was made a year ago.
+
+304
+00:19:59,760 --> 00:20:02,500
+And you can see all the kinds of problems with that, right?
+
+305
+00:20:02,500 --> 00:20:05,900
+One, you should never trust the timestamp on a file, period.
+
+306
+00:20:05,900 --> 00:20:08,660
+Because it could have been manipulated by somebody
+
+307
+00:20:08,660 --> 00:20:09,440
+that could have changed it.
+
+308
+00:20:09,440 --> 00:20:12,800
+Two, you can do that if you want to,
+
+309
+00:20:12,800 --> 00:20:14,680
+to make it look old.
+
+310
+00:20:14,680 --> 00:20:16,500
+All right, so that's touch.
+
+311
+00:20:16,500 --> 00:20:22,900
+Let's move on to some other things that I feel like maybe got skipped.
+
+312
+00:20:22,900 --> 00:20:26,500
+But before we do that, let's do some fun stuff with touch.
+
+313
+00:20:26,500 --> 00:20:33,000
+I want to introduce you to a new many-at-once kind of thing.
+
+314
+00:20:33,000 --> 00:20:37,400
+As we've been going along, I've been introducing elements of the command line
+
+315
+00:20:37,400 --> 00:20:41,220
+regarding arguments that are not necessarily commands themselves.
+
+316
+00:20:41,220 --> 00:20:48,380
+And the one I want to show you right now is a form of argument expansion that is really cool.
+
+317
+00:20:48,380 --> 00:20:51,520
+So let's say I want to make 10 files in there.
+
+318
+00:20:51,520 --> 00:21:02,100
+Instead of doing touch some file, what if I do some file and I want 0, 1 to 10.
+
+319
+00:21:02,100 --> 00:21:05,360
+I want to make 10 different files in here all at once without writing a loop.
+
+320
+00:21:05,360 --> 00:21:06,700
+Boom.
+
+321
+00:21:06,700 --> 00:21:07,920
+Now watch.
+
+322
+00:21:08,800 --> 00:21:11,520
+We have ls-l at directory.
+
+323
+00:21:11,520 --> 00:21:12,800
+Whoops.
+
+324
+00:21:12,800 --> 00:21:15,240
+And we can look inside of the directory,
+
+325
+00:21:15,240 --> 00:21:19,080
+and we have 10 files created with the exact numbers that we wanted.
+
+326
+00:21:19,080 --> 00:21:22,840
+There are a lot of people who don't know about that.
+
+327
+00:21:22,840 --> 00:21:26,340
+I am going to tell you for sure,
+
+328
+00:21:26,340 --> 00:21:28,880
+there are a lot of professional system administrators
+
+329
+00:21:28,880 --> 00:21:30,380
+that live their entire lives on the command line
+
+330
+00:21:30,380 --> 00:21:32,440
+and have no idea about how to do that.
+
+331
+00:21:32,440 --> 00:21:36,340
+Another really cool thing to do with that would be,
+
+332
+00:21:36,340 --> 00:21:37,720
+we're going to do this with MV later,
+
+333
+00:21:37,860 --> 00:21:43,400
+But you could actually create, well, there's just all kinds of possibilities here.
+
+334
+00:21:43,400 --> 00:21:45,120
+It doesn't necessarily have to be a series.
+
+335
+00:21:45,120 --> 00:21:47,260
+It can also be a comma list.
+
+336
+00:21:47,260 --> 00:21:55,920
+So you can touch some file, foo and a bar file, and that will actually create both of
+
+337
+00:21:55,920 --> 00:22:00,980
+those files, foo and bar, at the same time because it expands it into two separate arguments.
+
+338
+00:22:00,980 --> 00:22:03,780
+And you learned something new today.
+
+339
+00:22:03,780 --> 00:22:04,340
+Nice.
+
+340
+00:22:04,680 --> 00:22:09,300
+Okay, so I do try to throw those little things in there on occasion because they're not always
+
+341
+00:22:09,300 --> 00:22:17,000
+obvious to everybody. And maybe somebody will pick up one of those ideas. You can do something
+
+342
+00:22:17,000 --> 00:22:25,040
+like that with the next command, which is called sequence. So sequence is an old school POSIX
+
+343
+00:22:25,040 --> 00:22:34,360
+command that will actually run through the sequence of numbers. So 1 and 10, and it will do
+
+344
+00:22:34,360 --> 00:22:41,200
+it will print out all of those numbers. I'm not sure if it has a tab. It does not.
+
+345
+00:22:41,200 --> 00:22:46,780
+I don't use sequence very much, but it's worth mentioning right now because if you're forced to
+
+346
+00:22:46,780 --> 00:22:51,760
+write a POSIX script that doesn't have that little argument expansion that I did, that is a bash
+
+347
+00:22:51,760 --> 00:22:57,620
+only thing. Bash and a little bit of Z shell, but it's bash. That's where it was invented.
+
+348
+00:22:58,800 --> 00:23:04,640
+The equivalent of doing the same thing in the old days was using the SCQ command, which
+
+349
+00:23:04,640 --> 00:23:10,020
+takes you from the first to the last, and increments, it does look like there are separators
+
+350
+00:23:10,020 --> 00:23:12,440
+and equal width and printf formatting.
+
+351
+00:23:12,440 --> 00:23:15,920
+I've never done any of those things, okay?
+
+352
+00:23:15,920 --> 00:23:21,380
+I just mentioned it because it's a thing.
+
+353
+00:23:21,380 --> 00:23:25,260
+So, oh, it says print every third number from 5 to 20.
+
+354
+00:23:25,720 --> 00:23:28,320
+Most of the time when people do this sort of thing,
+
+355
+00:23:28,320 --> 00:23:30,880
+they're doing something like this.
+
+356
+00:23:30,880 --> 00:23:34,660
+Let's do bar.
+
+357
+00:23:34,660 --> 00:23:36,580
+Yeah, and then let's do this.
+
+358
+00:23:36,580 --> 00:23:39,380
+Oops, this is going to be hard.
+
+359
+00:23:39,380 --> 00:23:40,120
+It's got to be escaped.
+
+360
+00:23:40,120 --> 00:23:41,000
+Okay, so there you go.
+
+361
+00:23:41,000 --> 00:23:43,280
+You see what I'm saying, right?
+
+362
+00:23:43,280 --> 00:23:45,320
+I don't know that you could do that
+
+363
+00:23:45,320 --> 00:23:47,740
+with the other method that I did with Bash.
+
+364
+00:23:47,740 --> 00:23:51,480
+So I guess that's a valuable way to use SEQ instead
+
+365
+00:23:51,480 --> 00:23:54,540
+to be able to create the joiner, the joiner character.
+
+366
+00:23:54,700 --> 00:23:56,360
+That's kind of a cool little usage of it.
+
+367
+00:23:56,360 --> 00:23:58,620
+Mostly, though, you'll see it like this.
+
+368
+00:23:58,620 --> 00:24:07,520
+You'll see for i in 1 to 10, do echo i done.
+
+369
+00:24:07,520 --> 00:24:10,900
+And, I mean, you know, that's kind of the equivalent, right?
+
+370
+00:24:10,900 --> 00:24:17,120
+Or if you wanted to do the thing that we just did,
+
+371
+00:24:17,120 --> 00:24:19,940
+you can kind of get it like this, but then you have the one on the end,
+
+372
+00:24:19,940 --> 00:24:21,440
+so it's not really joined, right?
+
+373
+00:24:21,440 --> 00:24:22,800
+That's not really the same thing.
+
+374
+00:24:23,720 --> 00:24:27,800
+But if you wanted to do that in POSIX shell,
+
+375
+00:24:27,800 --> 00:24:34,280
+the only way to do this would be with SEQ.
+
+376
+00:24:34,280 --> 00:24:37,240
+So, and the way you would do that
+
+377
+00:24:37,240 --> 00:24:38,660
+would be something like this.
+
+378
+00:24:38,660 --> 00:24:41,900
+You do, instead of this, you would make it a subshell,
+
+379
+00:24:41,900 --> 00:24:43,540
+which we haven't talked about yet, I don't think.
+
+380
+00:24:43,540 --> 00:24:49,160
+But we do sequence 110,
+
+381
+00:24:49,160 --> 00:24:51,440
+and then that would take you through all the numbers.
+
+382
+00:24:52,620 --> 00:24:59,560
+And you see this idiom, and idiom again is an exact snippet of code that's commonly repeated.
+
+383
+00:24:59,560 --> 00:25:06,760
+You'll see that idiom a lot in POSIX shell coding that is non-BASH.
+
+384
+00:25:06,760 --> 00:25:12,780
+And this is not the place to talk about it, but at some point you need to make a decision
+
+385
+00:25:12,780 --> 00:25:13,980
+when it comes to writing a script.
+
+386
+00:25:13,980 --> 00:25:20,000
+Do you want to write POSIX-compliant Unix that's compliant with everything on the planet,
+
+387
+00:25:20,200 --> 00:25:26,560
+Or do you want to use the advantages of bash, uh, and, or Z shell, which are sort of related,
+
+388
+00:25:26,560 --> 00:25:34,340
+um, to write, you know, a modern, uh, bash script. Uh, I don't need to tell you that
+
+389
+00:25:34,340 --> 00:25:39,960
+bash is far more powerful and secure, uh, than anything else. And pretty much everything has
+
+390
+00:25:39,960 --> 00:25:47,300
+bash these days, but there is an occasion where writing POSIX is, is better. Um, I have done
+
+391
+00:25:47,300 --> 00:25:55,700
+extensive number of tests and bash is not measurably less efficient than posix uh i know
+
+392
+00:25:55,700 --> 00:26:00,120
+that's crazy but in the modern era it's it's so negligible it's not even worth really thinking
+
+393
+00:26:00,120 --> 00:26:06,420
+about and the security features and advantages of bash are really you know a single convincing
+
+394
+00:26:06,420 --> 00:26:11,640
+argument uh most of the shell code that all agents have been trained on has been bash code
+
+395
+00:26:11,640 --> 00:26:17,140
+that's another reason to consider that all right let's go back to our list uh where's our command
+
+396
+00:26:17,140 --> 00:26:25,220
+table. I'm looking for my command table. Okay, so we've done makeDuro, touch, SEQ, sequence if you
+
+397
+00:26:25,220 --> 00:26:34,940
+want. Okay, now it's time to move those files around. So let's say that we have tempFu, right?
+
+398
+00:26:34,940 --> 00:26:40,420
+I have that tempFu file I made. And I don't want it to be tempFu. I want it to be called bar.
+
+399
+00:26:40,920 --> 00:26:42,840
+First of all, let's see if there's a bar file.
+
+400
+00:26:42,840 --> 00:26:45,720
+And there's no bar file.
+
+401
+00:26:45,720 --> 00:26:48,840
+The reason for that is because if you move a file,
+
+402
+00:26:48,840 --> 00:26:52,420
+if you MV a file and you rename it,
+
+403
+00:26:52,420 --> 00:26:53,680
+and the other file exists,
+
+404
+00:26:53,680 --> 00:26:56,080
+unless you have set no clobber,
+
+405
+00:26:56,080 --> 00:26:57,580
+which I think we covered last time,
+
+406
+00:26:57,580 --> 00:27:01,380
+it will very quietly blow that file away.
+
+407
+00:27:01,380 --> 00:27:03,120
+Raise your hand if you're a veteran
+
+408
+00:27:03,120 --> 00:27:04,840
+and you have blown a file away
+
+409
+00:27:04,840 --> 00:27:07,140
+by moving another file on top of it
+
+410
+00:27:07,140 --> 00:27:08,800
+without being prompted to see
+
+411
+00:27:08,800 --> 00:27:10,320
+if you wanted to destroy it or not.
+
+412
+00:27:10,920 --> 00:27:15,800
+there are many many ways to destroy things in unix and linux there's a lot of power on the
+
+413
+00:27:15,800 --> 00:27:20,960
+command line and a lot of those safeties and and safety nets are not there for you by default
+
+414
+00:27:20,960 --> 00:27:26,660
+so you need to be very careful as there's a lot with great power comes great responsibility and
+
+415
+00:27:26,660 --> 00:27:33,600
+i gotta tell you this is one of those times so i can do this i can do move temp foo to temp bar
+
+416
+00:27:33,600 --> 00:27:39,080
+but let me ask you now that you know about parameter expansion or argument expansion
+
+417
+00:27:39,080 --> 00:27:46,780
+how can i do this in a better way you already know the answer you already know the answer
+
+418
+00:27:46,780 --> 00:27:50,300
+foo comma bar
+
+419
+00:27:50,300 --> 00:27:58,520
+think about that what is that doing that's expanding the argument into temp foo and a
+
+420
+00:27:58,520 --> 00:28:02,540
+temp bar so it's moving from the one to the other if you do that make sure you get the order right
+
+421
+00:28:02,540 --> 00:28:11,400
+so slash temp and you'll see that we have a a bar that's red because it's executable
+
+422
+00:28:11,400 --> 00:28:18,320
+and we no longer have a foo okay now uh probably time to do the next one
+
+423
+00:28:18,320 --> 00:28:27,060
+so okay so mv does two things that you really need to care about one it moves files
+
+424
+00:28:27,060 --> 00:28:35,440
+into another location, and two, it renames files. In this particular case, because both files are in
+
+425
+00:28:35,440 --> 00:28:43,160
+the same location, it renames it. But what happens if I do this? Var, and I want to move it into my
+
+426
+00:28:43,160 --> 00:28:50,580
+home directory. Now what? The second argument is a directory. So if the second argument, or the last
+
+427
+00:28:50,580 --> 00:28:56,980
+argument is a directory, it'll move it into the directory. So now when I ls my home directory,
+
+428
+00:28:56,980 --> 00:29:02,500
+you'll see a bunch of stuff here, but you can see now that the bar file is in my home directory.
+
+429
+00:29:02,500 --> 00:29:09,300
+The other thing to keep in mind is that when doing it that way, when using mv to move a bunch
+
+430
+00:29:09,300 --> 00:29:14,800
+of files into a directory, the last argument has to be a directory. But if you want to move a whole
+
+431
+00:29:14,800 --> 00:29:21,980
+bunch of files in there just be careful because if that last file is not a directory it's a file
+
+432
+00:29:21,980 --> 00:29:28,860
+it does very odd things it does very odd things let me show you so if i go into temp let's do
+
+433
+00:29:28,860 --> 00:29:36,040
+this let's say let's make a directory called um uh i don't know what all that stuff is but let's
+
+434
+00:29:36,040 --> 00:29:45,700
+Let's say, makeDirectoryTargetD, and let's make a whole bunch of files.
+
+435
+00:29:45,700 --> 00:29:53,480
+Let's say, touchSum1 to 10.txt.
+
+436
+00:29:53,480 --> 00:29:55,780
+Okay, so now we got all these files, right?
+
+437
+00:29:55,780 --> 00:29:57,080
+Now what?
+
+438
+00:29:57,080 --> 00:30:01,800
+How do I move all those files into my target directory?
+
+439
+00:30:03,020 --> 00:30:09,540
+sum and I could type them all out if I wanted to or I could do this I could say
+
+440
+00:30:09,540 --> 00:30:17,600
+I want all the files that have dot txt and I put this glob that's one of the
+
+441
+00:30:17,600 --> 00:30:23,900
+first patterns you've seen that says whatever just put whatever here and and
+
+442
+00:30:23,900 --> 00:30:29,420
+then that will move all of those things into some all right so now everything is
+
+443
+00:30:29,420 --> 00:30:40,060
+now in sum lsm it's all there right and uh wait why is there why is there a long thing in there
+
+444
+00:30:40,060 --> 00:30:45,800
+what did i do i don't think that should be in there
+
+445
+00:30:45,800 --> 00:30:50,780
+why is long in there
+
+446
+00:30:50,780 --> 00:30:59,280
+i didn't put that in there oh there's another directory oh i must have had some directory in
+
+447
+00:30:59,280 --> 00:31:09,340
+there already. What am I talking about? I totally screwed up. I did. I made a sum directory from
+
+448
+00:31:09,340 --> 00:31:16,800
+before, and then I want to move all of my sum files. This is a good example. I actually made
+
+449
+00:31:16,800 --> 00:31:21,320
+a target d for that, and I put it in the totally wrong directory. Dumb me. All right, so now it's
+
+450
+00:31:21,320 --> 00:31:26,280
+where I wanted. Sorry about that. So now everything's in there. I was like, what's that
+
+451
+00:31:26,280 --> 00:31:33,740
+other thing so now we have we have this directory that's got everything in here okay um it's worth
+
+452
+00:31:33,740 --> 00:31:40,520
+mentioning now that we can actually uh be more precise with that um so like if i wanted to do
+
+453
+00:31:40,520 --> 00:31:47,640
+this if i said i want some if i wanted to uh move some nine uh nine dot let's see whoops
+
+454
+00:31:47,640 --> 00:31:51,000
+target d.
+
+455
+00:31:51,000 --> 00:31:55,320
+If I move some 9 and I want it to be,
+
+456
+00:31:55,320 --> 00:31:59,000
+let's say we want it to be backed up somehow, right?
+
+457
+00:31:59,000 --> 00:32:03,300
+We can say some 9.txt.back.
+
+458
+00:32:03,300 --> 00:32:04,960
+Okay.
+
+459
+00:32:04,960 --> 00:32:07,960
+And that's actually a type of file.
+
+460
+00:32:07,960 --> 00:32:10,920
+So, you know, is that going to be included?
+
+461
+00:32:10,920 --> 00:32:11,960
+Right?
+
+462
+00:32:11,960 --> 00:32:16,020
+If I was to move it around, make directory another d,
+
+463
+00:32:16,560 --> 00:32:21,260
+Move target d sum, all the sum files.
+
+464
+00:32:21,260 --> 00:32:24,260
+I want all the sum files except for back.
+
+465
+00:32:24,260 --> 00:32:28,860
+And, you know, I go to sum.txt.
+
+466
+00:32:28,860 --> 00:32:31,080
+Is that going to get the back or no?
+
+467
+00:32:31,080 --> 00:32:33,320
+It's not.
+
+468
+00:32:33,320 --> 00:32:33,580
+Why?
+
+469
+00:32:33,580 --> 00:32:37,120
+Because it has a thing on the end of it.
+
+470
+00:32:37,120 --> 00:32:42,760
+So if I wanted to move all the files except for the dot back,
+
+471
+00:32:42,760 --> 00:32:44,420
+I would leave it like that.
+
+472
+00:32:44,420 --> 00:32:45,960
+But if I wanted to get everything on the end of it,
+
+473
+00:32:46,000 --> 00:32:47,080
+then I also need to do that.
+
+474
+00:32:47,080 --> 00:32:50,920
+And that's going to say, the file can be named any of these things.
+
+475
+00:32:50,920 --> 00:32:51,460
+It doesn't matter.
+
+476
+00:32:51,460 --> 00:32:53,520
+And I put that into other, whoops.
+
+477
+00:32:53,520 --> 00:32:56,680
+Where am I?
+
+478
+00:32:56,680 --> 00:32:58,780
+Did I not make a directory called?
+
+479
+00:32:58,780 --> 00:33:00,020
+Oh, another.
+
+480
+00:33:00,020 --> 00:33:00,780
+Okay, here we go.
+
+481
+00:33:00,780 --> 00:33:04,060
+So, and then we can list another D and we have all the files there.
+
+482
+00:33:04,060 --> 00:33:04,520
+Okay.
+
+483
+00:33:04,520 --> 00:33:10,380
+This use of argument expansion is going to be something you're going to be doing a lot.
+
+484
+00:33:10,380 --> 00:33:13,680
+Argument parameter expansion, they kind of are similar.
+
+485
+00:33:13,680 --> 00:33:15,740
+I'm calling it argument expansion though.
+
+486
+00:33:16,000 --> 00:33:19,420
+as opposed to parameter expansion.
+
+487
+00:33:19,420 --> 00:33:25,420
+So that's been a summary of that for MV.
+
+488
+00:33:25,420 --> 00:33:27,940
+So the other commands that are really easy to get into
+
+489
+00:33:27,940 --> 00:33:29,180
+is a copy command.
+
+490
+00:33:29,180 --> 00:33:34,760
+So copy is the same as MV, except for it actually
+
+491
+00:33:34,760 --> 00:33:37,260
+makes a copy instead of moving it.
+
+492
+00:33:37,260 --> 00:33:40,800
+In every other way, it's the same thing,
+
+493
+00:33:40,800 --> 00:33:43,300
+except for you can't do it on multiple things, I guess.
+
+494
+00:33:43,300 --> 00:33:47,540
+So like if I wanted to CD into another,
+
+495
+00:33:47,540 --> 00:33:51,400
+we want to copy some, some, we want to copy.
+
+496
+00:33:51,400 --> 00:33:56,400
+So, yeah, I did the MV, right?
+
+497
+00:33:56,400 --> 00:33:59,460
+So what I, let's do this.
+
+498
+00:33:59,460 --> 00:34:01,380
+So let's do, let's move it back to the way it was.
+
+499
+00:34:01,380 --> 00:34:05,200
+So move, move, ah, move some nine.
+
+500
+00:34:05,200 --> 00:34:06,320
+Okay, here's, here's the trick.
+
+501
+00:34:06,320 --> 00:34:07,140
+Watch this.
+
+502
+00:34:08,060 --> 00:34:15,800
+Movesum9.txt back to watch this to the same exact thing with no extension.
+
+503
+00:34:15,800 --> 00:34:19,460
+Yep, and then, yep.
+
+504
+00:34:19,460 --> 00:34:21,460
+So what did that just do?
+
+505
+00:34:21,460 --> 00:34:24,000
+I promise you there's a veteran who just saw that.
+
+506
+00:34:24,000 --> 00:34:25,160
+He has no idea what I just did.
+
+507
+00:34:25,160 --> 00:34:29,580
+Think about it.
+
+508
+00:34:29,580 --> 00:34:35,640
+I saved myself a ton of typing.
+
+509
+00:34:38,060 --> 00:34:46,420
+So, I said move it, and move it so that it doesn't have a suffix anymore.
+
+510
+00:34:46,420 --> 00:34:52,600
+And, okay, so now let's do, let's actually make a backup using the copy command.
+
+511
+00:34:52,600 --> 00:35:03,180
+Copy sum9.txt to sum9, and this is where it's actually really useful.
+
+512
+00:35:03,180 --> 00:35:06,760
+Let's say we don't want to blow away our txt extension because we want to still be able
+
+513
+00:35:06,760 --> 00:35:11,360
+to read it and you know files you know systems look at the extension but we want to actually
+
+514
+00:35:11,360 --> 00:35:17,960
+change the name so it has backup this is really fun so they can say back you can say i want to
+
+515
+00:35:17,960 --> 00:35:31,540
+copy this into uh dash back dash backup or whatever and now we do an ls and we get that
+
+516
+00:35:31,540 --> 00:35:36,740
+dot backup and we actually change the name think about what you would have to type to get that to
+
+517
+00:35:36,740 --> 00:35:43,500
+work without doing that little trick. So, you know, there are still things to be learned out
+
+518
+00:35:43,500 --> 00:35:47,540
+there. I'm telling you, these are like fun little, little things that you, I learned way, way, way
+
+519
+00:35:47,540 --> 00:35:53,300
+too late in my career. So hopefully some of this is helping out the beginners out there to do some
+
+520
+00:35:53,300 --> 00:35:56,840
+really cool things. I promise you, if you type something like that on the command line in front
+
+521
+00:35:56,840 --> 00:36:01,300
+of a presentation and you, a bunch of veterans, they'll be like, oh my God, what's this magic?
+
+522
+00:36:01,300 --> 00:36:06,040
+Because they won't have seen, it's the kind of thing you would see in a Mr. Robot episode,
+
+523
+00:36:06,040 --> 00:36:12,360
+even though it's, you know, pretty common, easy. Now you understand it. Okay, so we'll do, let's do
+
+524
+00:36:12,360 --> 00:36:21,760
+cmd table. So we've done mv, we've done copy, copy, again, copy just, just copies it. You can read
+
+525
+00:36:21,760 --> 00:36:27,000
+all about the copy command. There are copying and preserving permissions. There's, if you want to
+
+526
+00:36:27,000 --> 00:36:32,200
+copy it recursively, let's talk about that. So this is probably the biggest one besides just the
+
+527
+00:36:32,200 --> 00:36:38,280
+regular copying of a single file. Um, if you want to have a directory that has a bunch of files in
+
+528
+00:36:38,280 --> 00:36:43,100
+it like this, and you want to copy all of that to something else, you have to do something kind of
+
+529
+00:36:43,100 --> 00:36:48,560
+special. So let's say I wanted to copy everything in another directory. I want to copy the whole
+
+530
+00:36:48,560 --> 00:36:57,560
+directory, right? So you can't just do other directory to yet another, uh, D and it's like,
+
+531
+00:36:57,560 --> 00:37:06,040
+it can't do it it just does not know how but it gives you a hint it gives you a hint it says dash
+
+532
+00:37:06,040 --> 00:37:13,800
+r is not specified emitting directory another um and if you do dash r it it will do it but it
+
+533
+00:37:13,800 --> 00:37:21,000
+might not do what you think so now we're going to ls yet another directory we can do tree on yet
+
+534
+00:37:21,000 --> 00:37:25,880
+another directory and look at what's in here and we see that we've got all the files in there right
+
+535
+00:37:25,880 --> 00:37:30,920
+but but do we still have them in another directory let's go see
+
+536
+00:37:30,920 --> 00:37:37,000
+yep they're still there okay so it copied the whole thing now what if we did this
+
+537
+00:37:37,000 --> 00:37:42,280
+what if we copied another directory and yet another directory
+
+538
+00:37:42,280 --> 00:37:46,120
+i was not even put the directory things in there that's just because i tabbed
+
+539
+00:37:46,120 --> 00:37:49,560
+and we put uh non-existent
+
+540
+00:37:49,560 --> 00:37:55,720
+it's like nope can't do that there's no directory called non-existent not going to make it
+
+541
+00:37:55,880 --> 00:38:02,220
+let's make it. Make dir. You already know how to do this. Non-existent. And we're going to copy
+
+542
+00:38:02,220 --> 00:38:06,940
+those into there. Now what is that possibly going to look like? Oh my god. What the hell?
+
+543
+00:38:06,940 --> 00:38:16,600
+So now we have two directories inside of the other one. So the same rules apply for directories
+
+544
+00:38:16,600 --> 00:38:24,100
+as for files recursively if you do dash r. I promise you you're going to do dash r a lot.
+
+545
+00:38:24,100 --> 00:38:28,240
+and you're going to be tripped up because in some commands it's dash capital r in fact i think it's
+
+546
+00:38:28,240 --> 00:38:36,320
+mcp uh i think scp is the one that has dash capital r yeah when copying two remote hosts
+
+547
+00:38:36,320 --> 00:38:40,520
+if the uri format is used a port cannot be specified on the target if the dash r option is
+
+548
+00:38:40,520 --> 00:38:52,520
+used um so let me look for it i can't remember which one it is there we go uh copies between
+
+549
+00:38:52,520 --> 00:38:54,420
+two remote hosts by default.
+
+550
+00:38:54,420 --> 00:38:58,480
+This option instead copies between two remote hosts
+
+551
+00:38:58,480 --> 00:38:59,080
+by connecting to it.
+
+552
+00:38:59,080 --> 00:38:59,740
+No, I guess not.
+
+553
+00:38:59,740 --> 00:39:00,920
+Oh, it is dash r.
+
+554
+00:39:00,920 --> 00:39:01,620
+It's lowercase r.
+
+555
+00:39:01,620 --> 00:39:01,840
+Okay.
+
+556
+00:39:01,840 --> 00:39:04,300
+Copies an entire directory.
+
+557
+00:39:04,300 --> 00:39:06,120
+I can't remember which one,
+
+558
+00:39:06,120 --> 00:39:07,940
+but there's a command out there
+
+559
+00:39:07,940 --> 00:39:10,220
+where you would intuit that it is dash r.
+
+560
+00:39:10,220 --> 00:39:11,000
+It's actually not.
+
+561
+00:39:11,000 --> 00:39:11,900
+It's capital R.
+
+562
+00:39:11,900 --> 00:39:12,920
+I can't remember which one it is.
+
+563
+00:39:12,920 --> 00:39:14,160
+It's not SCP, though.
+
+564
+00:39:14,160 --> 00:39:16,840
+So it's probably worth mentioning.
+
+565
+00:39:16,840 --> 00:39:17,780
+We'll mention it later
+
+566
+00:39:17,780 --> 00:39:20,120
+when we cover this command with all the SSH stuff,
+
+567
+00:39:20,200 --> 00:39:27,040
+But there's a command called SCP, which is the CP command from one machine to another.
+
+568
+00:39:27,040 --> 00:39:34,180
+And the biggest mistake people make is they leave the colon off and then using it,
+
+569
+00:39:34,180 --> 00:39:40,540
+SCP app operates just like CP if it does not know it's a remote host.
+
+570
+00:39:40,540 --> 00:39:42,360
+And it will think the remote host is a directory.
+
+571
+00:39:42,360 --> 00:39:46,160
+And you'll end up with a local directory that's a full copy of what you try to copy out of the remote host
+
+572
+00:39:46,160 --> 00:39:49,800
+instead of an actual copying to the remote host because you forgot the colon.
+
+573
+00:39:50,200 --> 00:39:59,400
+I guarantee you, you will do that at least once in your career, so anyway, this is why I think
+
+574
+00:39:59,400 --> 00:40:04,140
+you should watch people who have made the mistakes that I have made, because I actually
+
+575
+00:40:04,140 --> 00:40:15,440
+do this, I'm not just talking about it, all right, so MVCP and RM, so RM, which happens
+
+576
+00:40:15,440 --> 00:40:24,000
+to be my initials. And this is the one that everybody loves to make jokes about. Okay.
+
+577
+00:40:24,000 --> 00:40:31,560
+They absolutely love to make jokes about this command. And I am going to talk about some stuff
+
+578
+00:40:31,560 --> 00:40:36,420
+about why the joke isn't funny, not just because of what it potentially could do when people try
+
+579
+00:40:36,420 --> 00:40:42,880
+to troll you, but because it's wrong. All right. So the RM command, the RM command gets rid of
+
+580
+00:40:42,880 --> 00:40:50,160
+things right so you remember that log file stupid log file right let's get rid of it rm log i mean
+
+581
+00:40:50,160 --> 00:40:54,240
+come on you notice it doesn't tell you that it did anything you have to do an ls-l to see that
+
+582
+00:40:54,240 --> 00:41:00,400
+the log file or whatever is not there anymore right uh and you say nope nope i can do ls log
+
+583
+00:41:00,400 --> 00:41:06,000
+is it there nope it's gone you killed it so by default rm just removes the file
+
+584
+00:41:06,880 --> 00:41:13,760
+it will not remove a directory so uh the sum directory let's go ahead and try that remove some
+
+585
+00:41:13,760 --> 00:41:21,120
+like nope it's a directory can't do it and a lot of people right here would suggest
+
+586
+00:41:21,120 --> 00:41:29,280
+that you go ahead and do rm-recursive and delete the entire directory this is when you get the very
+
+587
+00:41:29,280 --> 00:41:35,120
+very very dangerous command i have destroyed an entire system with this command on accident before
+
+588
+00:41:35,760 --> 00:41:44,240
+uh hey how you doing happy new year so they'll do rm dash r right and then they'll do f because
+
+589
+00:41:44,240 --> 00:41:49,440
+they want to force it on top of that they don't want to be prompted right it's like so by default
+
+590
+00:41:49,440 --> 00:41:53,280
+force is usually not enabled but a lot of times they'll put an f there what does f do
+
+591
+00:41:53,280 --> 00:41:59,200
+the f says force it force it if it's not there go ahead don't prompt for it a lot of times
+
+592
+00:42:00,240 --> 00:42:02,480
+The prompt, it will do it.
+
+593
+00:42:02,480 --> 00:42:05,460
+So I, wait, where's my sum?
+
+594
+00:42:05,460 --> 00:42:11,960
+Okay, so watch, watch, watch, watch.
+
+595
+00:42:11,960 --> 00:42:15,100
+So if I, so let's do tree on sum.
+
+596
+00:42:15,100 --> 00:42:16,640
+I want you to see this.
+
+597
+00:42:16,640 --> 00:42:21,380
+So you see sum is a path here, and there we go.
+
+598
+00:42:21,380 --> 00:42:22,640
+It's got the whole entire path.
+
+599
+00:42:22,640 --> 00:42:28,860
+And we've got sum long path here, and we tried to remove it,
+
+600
+00:42:28,940 --> 00:42:30,700
+And it did just fine, right?
+
+601
+00:42:30,700 --> 00:42:34,360
+But a lot of times, rm will be aliased to dash i.
+
+602
+00:42:34,360 --> 00:42:36,820
+And you might want to do this to be safe,
+
+603
+00:42:36,820 --> 00:42:40,780
+because it'll say, cannot remove sum as a directory,
+
+604
+00:42:40,780 --> 00:42:41,760
+first of all.
+
+605
+00:42:41,760 --> 00:42:44,820
+But even if you were to do an r, it'd be like, no,
+
+606
+00:42:44,820 --> 00:42:47,820
+do you really want it to descend and delete it all?
+
+607
+00:42:47,820 --> 00:42:51,480
+And the f would actually force it to not do that.
+
+608
+00:42:51,480 --> 00:42:54,380
+So you can just know about these different commands.
+
+609
+00:42:54,380 --> 00:42:57,180
+But you'll see people joke all the time about this.
+
+610
+00:42:57,180 --> 00:43:06,440
+It'll say rm-rf slash, which is supposed to delete your entire root file system, but it
+
+611
+00:43:06,440 --> 00:43:06,820
+doesn't.
+
+612
+00:43:06,820 --> 00:43:09,200
+It doesn't.
+
+613
+00:43:09,200 --> 00:43:12,820
+First of all, you don't have permission, right?
+
+614
+00:43:12,820 --> 00:43:17,120
+It is dangerous to operate recursively on slash.
+
+615
+00:43:17,120 --> 00:43:20,180
+Use dash dash no preservative word to override its failsafe.
+
+616
+00:43:20,180 --> 00:43:23,620
+This is why this joke doesn't work.
+
+617
+00:43:23,620 --> 00:43:28,600
+You can even be root and try that, and it will give you the same error.
+
+618
+00:43:28,600 --> 00:43:34,360
+So before you go launching into the, oh, just do rm-rf in some chat and reveal the fact
+
+619
+00:43:34,360 --> 00:43:38,020
+that you don't know what the hell you're talking about, now you know.
+
+620
+00:43:38,020 --> 00:43:43,300
+Okay, it's not, the joke's not as funny if you type dash dash no preserve root.
+
+621
+00:43:43,300 --> 00:43:46,300
+If you want to do that kind of thing, do the fork bomb.
+
+622
+00:43:46,300 --> 00:43:48,140
+You know what I'm talking about.
+
+623
+00:43:48,140 --> 00:43:50,320
+That is accurate and is very fun.
+
+624
+00:43:50,320 --> 00:43:52,660
+Yeah.
+
+625
+00:43:53,620 --> 00:43:58,580
+back in the 90s, yeah, the Dell command was really dangerous for other things. True. Yeah.
+
+626
+00:43:58,580 --> 00:44:06,860
+So there you go. So that's, but that will remove it, uh, without asking you. So if you do
+
+627
+00:44:06,860 --> 00:44:11,980
+recursively remove something like that, you've removed everything and it is not recoverable.
+
+628
+00:44:11,980 --> 00:44:16,740
+If you have not been using Git and GitHub to preserve all your stuff, or you don't have
+
+629
+00:44:16,740 --> 00:44:21,320
+Snapchop on your file system, which is very uncommon these days, then there's no way you're
+
+630
+00:44:21,320 --> 00:44:27,400
+going to get that data back it's gone short of like doing like fbi level forensics on the disc
+
+631
+00:44:27,400 --> 00:44:34,760
+you're done so it's gone um and and that's it's just important that you know that that's the truth
+
+632
+00:44:34,760 --> 00:44:39,800
+that's like it's not like people the reason people need to understand this is because a lot of people
+
+633
+00:44:39,800 --> 00:44:45,560
+come from the world where it's not really gone it's in the trash i can go grab it out of the
+
+634
+00:44:45,560 --> 00:44:53,080
+trash. There's no trash in Unix and Linux. There's no trash. You can make it. You can make it.
+
+635
+00:44:53,080 --> 00:45:00,520
+By the way, how would you make a trash command? You know everything necessary to make a trash
+
+636
+00:45:00,520 --> 00:45:05,860
+script. You want to do it right now? Let's do it. Let's do it. I'm inspired for you to write
+
+637
+00:45:05,860 --> 00:45:11,160
+your first script. Okay? I'm inspired to have you learn how to write your very first script.
+
+638
+00:45:11,160 --> 00:45:15,420
+We already learned how to put commands. You know every command necessary to make a trash
+
+639
+00:45:15,420 --> 00:45:20,560
+command. Okay, let's start with this. Let's make a command. Let's write it in temp for the hell of
+
+640
+00:45:20,560 --> 00:45:27,400
+it. Touch trash. All right. What are the commands that we would need to do instead of deleting it?
+
+641
+00:45:27,400 --> 00:45:34,580
+Right. So let's say, let's be simple. Let's do it with the file or a directory.
+
+642
+00:45:34,580 --> 00:45:39,740
+All right. So let's do this. I'm going to edit the file. You don't know how to edit files yet,
+
+643
+00:45:39,740 --> 00:45:44,240
+which if you want to try this right away on your own, just do nano. That'll help you. You can learn
+
+644
+00:45:44,240 --> 00:45:48,520
+nano a little bit okay i'm not going to use nano because i can't use it i hate it i'm going to use
+
+645
+00:45:48,520 --> 00:45:56,720
+vim though so so what happens happened in trash so you take the first argument right so let's start
+
+646
+00:45:56,720 --> 00:46:00,600
+out by just i'm going to use commands that you already know we're going to echo the first
+
+647
+00:46:00,600 --> 00:46:07,680
+argument which is uh one zero is the path name to the thing let's just run our program
+
+648
+00:46:07,680 --> 00:46:11,440
+and you don't know tmux either but i'm going to do this to help it be easier
+
+649
+00:46:11,440 --> 00:46:18,540
+okay i'm going to run the trash command dot slash trash it's not going to work but oh no
+
+650
+00:46:18,540 --> 00:46:25,940
+it's not thing so schmox schmod plus x on trash this is a very simple script if you're a veteran
+
+651
+00:46:25,940 --> 00:46:30,720
+please don't please don't i'm doing it simply on purpose okay they don't know all the things
+
+652
+00:46:30,720 --> 00:46:36,480
+you want to tell them right now just just bear with me so so there they're running it says echo
+
+653
+00:46:36,480 --> 00:46:41,200
+dollar one there's no dollar one remember all that stuff about argument expansion well yeah
+
+654
+00:46:41,200 --> 00:46:47,680
+they all have a number. So this is where we introduce the idea of argument numbers. So you
+
+655
+00:46:47,680 --> 00:46:55,740
+can say trash echo trash trash some. And it echoes that, right? If I say some thing here,
+
+656
+00:46:55,740 --> 00:47:00,580
+it's like going to do something that doesn't echo thing, right? Here's something fun. What happens
+
+657
+00:47:00,580 --> 00:47:03,700
+if I put quotes around it? You already know about quotes. We talked about them. What happens if I
+
+658
+00:47:03,700 --> 00:47:08,500
+put quotes around it? Now it works. Why? Because it's all a single argument that you can get split
+
+659
+00:47:08,500 --> 00:47:14,660
+by white space so you can do it with single quotes you can do a single quotes whoops
+
+660
+00:47:14,660 --> 00:47:20,100
+all right you can actually make it a variable which i think we did already
+
+661
+00:47:20,100 --> 00:47:29,780
+thing uh thing equals uh some thing trash thing
+
+662
+00:47:29,780 --> 00:47:37,540
+oh i didn't export it oh i'm sorry that doesn't work unless it's a binary program
+
+663
+00:47:38,500 --> 00:47:39,660
+I forgot about that.
+
+664
+00:47:39,660 --> 00:47:41,580
+So for that, we have to export it.
+
+665
+00:47:41,580 --> 00:47:44,720
+Yeah, that's more than you know.
+
+666
+00:47:44,720 --> 00:47:45,960
+Oh, man.
+
+667
+00:47:45,960 --> 00:47:48,020
+We got burned on that.
+
+668
+00:47:48,020 --> 00:47:49,100
+Why did we get burned on that?
+
+669
+00:47:49,100 --> 00:47:52,520
+Oh, boy, that's good.
+
+670
+00:47:52,520 --> 00:47:53,540
+I'm glad we got burned on that.
+
+671
+00:47:53,540 --> 00:47:56,500
+What happened?
+
+672
+00:47:56,500 --> 00:47:59,640
+This expanded without double quotes.
+
+673
+00:47:59,640 --> 00:48:01,480
+This would not work in a shell script.
+
+674
+00:48:01,480 --> 00:48:04,180
+A shell check would yell at me.
+
+675
+00:48:06,580 --> 00:48:08,600
+No, I'm, I'm, I'm, am I learning?
+
+676
+00:48:08,600 --> 00:48:09,420
+Yes, I am learning.
+
+677
+00:48:09,420 --> 00:48:10,760
+I also just froze my terminal.
+
+678
+00:48:10,760 --> 00:48:12,940
+God damn it.
+
+679
+00:48:12,940 --> 00:48:19,000
+I'm, I'm being lazy.
+
+680
+00:48:19,000 --> 00:48:22,140
+So you see how I was putting just some, why is it doing that?
+
+681
+00:48:22,140 --> 00:48:25,320
+I want you to know, understand why that's happening.
+
+682
+00:48:25,320 --> 00:48:26,720
+It's super important to understand that.
+
+683
+00:48:26,720 --> 00:48:31,500
+It's because it's not being quoted there in Outworks, right?
+
+684
+00:48:31,500 --> 00:48:33,800
+What if I use single quotes here?
+
+685
+00:48:36,580 --> 00:48:42,880
+okay so I don't know how much of this we've already covered but it's good that
+
+686
+00:48:42,880 --> 00:48:48,620
+we're covering it now so this is how you do variables I realize it's probably a
+
+687
+00:48:48,620 --> 00:48:56,980
+little bit I don't know out of scope to show you this right now but let's just
+
+688
+00:48:56,980 --> 00:49:01,580
+do one variable all right so we're echoing one thing right well what if we
+
+689
+00:49:01,580 --> 00:49:09,820
+wanted to move it. Let's make a new directory. Make a new directory. Make dir in our home
+
+690
+00:49:09,820 --> 00:49:15,840
+directory. And we're going to make directory that's called .trash in our home directory.
+
+691
+00:49:15,840 --> 00:49:23,880
+And then we're going to move the file, $1, and we'll put quotes around it just to be safe.
+
+692
+00:49:23,880 --> 00:49:30,580
+And we're going to move that into $.trash. There we go. There's our trash script. The end.
+
+693
+00:49:31,580 --> 00:49:40,700
+that's it that's it y'all all right so so now now what let's do let's try our new trip
+
+694
+00:49:40,700 --> 00:49:43,540
+so let's like touch some
+
+695
+00:49:43,540 --> 00:49:51,100
+and we'll do trash some well let's first prove it to this
+
+696
+00:49:51,100 --> 00:49:57,580
+so there it is right let's trash it dot slash trash or something i have to do dot slash for
+
+697
+00:49:57,580 --> 00:50:01,480
+reasons we'll get into later but that says right here in this directory right in front of me run
+
+698
+00:50:01,480 --> 00:50:07,380
+this command in the local directory, and then we do ls-l, actually the same command, so we can do
+
+699
+00:50:07,380 --> 00:50:15,680
+the arrows. It doesn't exist. Where did it go? ls-l tilde dot trash. There it is. So it moved it to
+
+700
+00:50:15,680 --> 00:50:20,220
+our trash directory for us. That's cool, right? The only other thing you have to do to make this
+
+701
+00:50:20,220 --> 00:50:29,480
+reusable, which you don't know yet, but it would be to make the file so that it knows what program
+
+702
+00:50:29,480 --> 00:50:36,360
+to use we don't even need bash here bin sh this is all shell stuff and we need to put it someplace
+
+703
+00:50:36,360 --> 00:50:42,680
+that it'll get run all the time and we don't know about this yet but that's your path um uh that's
+
+704
+00:50:42,680 --> 00:50:48,520
+that's your path so one of these directories needs to be where it goes so i have lots of
+
+705
+00:50:48,520 --> 00:50:57,240
+places to put this uh where it looks for different bin directories in my in my system um this is all
+
+706
+00:50:57,240 --> 00:51:02,440
+the places that get looked at and we'll cover this later but again but uh so one of the places
+
+707
+00:51:02,440 --> 00:51:12,740
+in dot bin so if i were to put that in a bin directory uh that i have uh i think i actually
+
+708
+00:51:12,740 --> 00:51:23,860
+have dot local one yep uh move trash into um tilde dot local slash i think i have a local bin
+
+709
+00:51:23,860 --> 00:51:30,260
+don't I have a local bin oh this this this might be a good example of an error if this changed the
+
+710
+00:51:30,260 --> 00:51:35,380
+name of the file nope there it is so I have a bunch of stuff in there so I say which trash
+
+711
+00:51:35,380 --> 00:51:42,700
+okay it's in there and I can say trash right and it doesn't it needs an argument it's just
+
+712
+00:51:42,700 --> 00:51:47,360
+going to do nothing it's like oh trash exists I can't make a new one all right well let's let's
+
+713
+00:51:47,360 --> 00:51:53,740
+fix that so let's change my program you don't have that command I'm just going to do that so
+
+714
+00:51:53,740 --> 00:51:56,660
+So we're changing the program.
+
+715
+00:51:56,660 --> 00:51:58,640
+We want to say if it doesn't exist.
+
+716
+00:51:58,640 --> 00:51:59,760
+So you don't know test yet.
+
+717
+00:51:59,760 --> 00:52:01,840
+I'm doing more than I should do right here.
+
+718
+00:52:01,840 --> 00:52:08,860
+So I think I can actually do dash f.
+
+719
+00:52:08,860 --> 00:52:11,300
+Yeah, I think I can.
+
+720
+00:52:11,300 --> 00:52:13,660
+I think I can do--
+
+721
+00:52:13,660 --> 00:52:23,720
+So we'll do testif-d tilde dot trash or.
+
+722
+00:52:23,720 --> 00:52:28,100
+It means test to see if trash exists, and if it doesn't,
+
+723
+00:52:28,100 --> 00:52:29,220
+or make it.
+
+724
+00:52:29,220 --> 00:52:33,560
+So if this is true, then nothing else happens.
+
+725
+00:52:33,560 --> 00:52:37,260
+If it's false, then it does this.
+
+726
+00:52:37,260 --> 00:52:39,900
+It's an if-then statement, but it's in line.
+
+727
+00:52:39,900 --> 00:52:40,660
+Let's try it now.
+
+728
+00:52:40,660 --> 00:52:42,700
+Trash.
+
+729
+00:52:42,700 --> 00:52:44,300
+Uh-oh, what did I do wrong?
+
+730
+00:52:44,300 --> 00:52:47,980
+Trash, trustee, doesn't make this first.
+
+731
+00:52:47,980 --> 00:52:49,720
+Oh, because there's no argument.
+
+732
+00:52:49,720 --> 00:52:53,200
+Uh-huh, yeah.
+
+733
+00:52:53,200 --> 00:52:59,680
+Yeah, trash, oh, let's see, touch, sum.
+
+734
+00:52:59,680 --> 00:53:00,980
+This is very dangerous.
+
+735
+00:53:00,980 --> 00:53:02,840
+You probably want a lot of more secret stuff.
+
+736
+00:53:02,840 --> 00:53:04,280
+I don't know if I should even do this.
+
+737
+00:53:04,280 --> 00:53:06,780
+All right, that worked.
+
+738
+00:53:06,780 --> 00:53:12,320
+So the reason it got mad at me is because there's no $1, right?
+
+739
+00:53:12,700 --> 00:53:26,340
+so we could do that we do the same thing we could say test if was it - II I can't
+
+740
+00:53:26,340 --> 00:53:32,320
+remember I always have to look it up the length of the string is nonzero and that
+
+741
+00:53:32,320 --> 00:53:41,320
+means that that means you have it so test - n dollar one and if that's true
+
+742
+00:53:41,320 --> 00:53:47,420
+then do this if this is true continue that means do this all right so now we
+
+743
+00:53:47,420 --> 00:53:52,720
+won't get an error when we just do it by itself so if we do sum it'll like nope
+
+744
+00:53:52,720 --> 00:53:57,280
+there's no such problem so I mean maybe you can say that you scripted something
+
+745
+00:53:57,280 --> 00:54:00,940
+and you did short-circuit logic this could all be written differently with if
+
+746
+00:54:00,940 --> 00:54:05,840
+statements that we'll get into later when we do the test command. But I wanted to give you a little
+
+747
+00:54:05,840 --> 00:54:12,100
+sense of how scripting kind of starting to take form. So I know that's premature, but let's go
+
+748
+00:54:12,100 --> 00:54:20,600
+with that. So let's go back to command table and see what's next. So we did move, copy, remove, and
+
+749
+00:54:20,600 --> 00:54:28,200
+now we're coming to file. So file is really good for hackers, but really for anybody in discovery.
+
+750
+00:54:28,200 --> 00:54:31,640
+What it means is I want to know what kind of file that is.
+
+751
+00:54:31,640 --> 00:54:36,280
+So file target, target D.
+
+752
+00:54:36,280 --> 00:54:36,960
+What is that?
+
+753
+00:54:36,960 --> 00:54:38,600
+Target D is a directory.
+
+754
+00:54:38,600 --> 00:54:46,380
+What is file target D's, wait, file, yet another, do we have something here?
+
+755
+00:54:46,380 --> 00:54:48,980
+What is someone.txt?
+
+756
+00:54:48,980 --> 00:54:57,180
+You see that it's an empty text file, which means we don't know what kind of file it is.
+
+757
+00:54:57,180 --> 00:54:58,060
+It doesn't have anything in it.
+
+758
+00:54:58,200 --> 00:55:08,740
+Let's put something in it, shall we? Let's do echo something into, whoops, echo
+
+759
+00:55:08,740 --> 00:55:13,720
+something, and we're going to write that in the file. Now what kind of file is it?
+
+760
+00:55:13,720 --> 00:55:19,820
+Okay, it's an ASCII text file, right? What if, what if we lied? What if we lied
+
+761
+00:55:19,820 --> 00:55:25,760
+and we copied a binary file? Yeah, so we already know how to find binary files,
+
+762
+00:55:25,760 --> 00:55:30,000
+right or different files like let's take the LS command itself what type of file
+
+763
+00:55:30,000 --> 00:55:35,060
+is that so we could do file and I don't want to type all that crap so I'm going
+
+764
+00:55:35,060 --> 00:55:41,540
+to do which LS okay so what happened here by the way take a moment to make
+
+765
+00:55:41,540 --> 00:55:44,940
+sure you know what happened the output of this became the argument that's
+
+766
+00:55:44,940 --> 00:55:53,960
+called I saw what is that command substitution and so it said bin LS is a
+
+767
+00:55:53,960 --> 00:56:04,320
+a symbolic link to this. Okay. Let's say, okay, well, let's say, um, um, I don't know. Lib cargo
+
+768
+00:56:04,320 --> 00:56:13,060
+bin and core utils. How about, how about go? Okay. So the go binary that is in home rwxrob for local
+
+769
+00:56:13,060 --> 00:56:20,200
+go bin is an elf binary, right? And if we wanted to edit that thing, you can actually edit with
+
+770
+00:56:20,200 --> 00:56:25,300
+vim and we'll get into this you can edit binaries like that yes you go this is what a binary file
+
+771
+00:56:25,300 --> 00:56:29,420
+looks like inside it's got the elf stuff at the top make sure you don't save this you kill your
+
+772
+00:56:29,420 --> 00:56:34,900
+binary but that's a binary file so there's lots of different types of files and that's what the
+
+773
+00:56:34,900 --> 00:56:42,000
+file command does so it'll tell you what type of file it is uh there's lots of slides and slash
+
+774
+00:56:42,000 --> 00:56:48,860
+proc these are all running process files in a virtual file system and we can do things like
+
+775
+00:56:48,860 --> 00:56:57,320
+this. We can say file slash proc slash dty is a directory. And inside of there, what do we have?
+
+776
+00:56:57,320 --> 00:57:02,500
+LDisk is a directory. I'm trying to find one that is useful.
+
+777
+00:57:02,500 --> 00:57:10,340
+IRQ, how about that? That's a directory too. These are all directories, but they're special
+
+778
+00:57:10,340 --> 00:57:15,160
+directories. So they're going to report wrongly by the file command. But sometimes if it's a
+
+779
+00:57:15,160 --> 00:57:21,240
+binary, if it's, oh I know, let's do this. It's like a compressed file, a targz or something like
+
+780
+00:57:21,240 --> 00:57:25,900
+that. It'll tell you exactly what kind of file it is. So that's the file command. I really don't
+
+781
+00:57:25,900 --> 00:57:31,820
+think we need to talk more about that. That's it. I don't want to belabor some of these points,
+
+782
+00:57:31,820 --> 00:57:38,920
+but I do want to show you some of the outside ways to do that. It's generally better to look
+
+783
+00:57:38,920 --> 00:57:42,200
+at what kind of file it is before you open it. Sometimes if you open a binary file, at least in
+
+784
+00:57:42,200 --> 00:57:47,100
+the old days it will mess your terminal up because it's displaying stuff in your terminal that it
+
+785
+00:57:47,100 --> 00:57:53,040
+can't do because it's binary data instead of text data so those days are kind of over most terminals
+
+786
+00:57:53,040 --> 00:57:59,100
+are strong enough to not get screwed up by that but but um you know so you might want to do file
+
+787
+00:57:59,100 --> 00:58:06,280
+first on something if you don't know what it is uh and even rather than you know trusting in suffix
+
+788
+00:58:06,280 --> 00:58:12,740
+all right so head and tail these show us portions of a file they kind of should have been covered
+
+789
+00:58:12,740 --> 00:58:16,720
+with pagers remember the more and less stuff that will show us the whole file and if there's
+
+790
+00:58:16,720 --> 00:58:24,000
+fewer lines than necessary it'll show you some of it so like for example um let's do let's make
+
+791
+00:58:24,000 --> 00:58:33,620
+another file so uh printf i'm gonna try to do stuff you already know uh printf uh something
+
+792
+00:58:33,620 --> 00:58:40,020
+I'm going to put 10 lines, and we're going to print 10 lines here.
+
+793
+00:58:40,020 --> 00:58:47,920
+I'm going to print 10 lines into, oops.
+
+794
+00:58:47,920 --> 00:58:53,560
+We're going to print 10 lines into some file.
+
+795
+00:58:53,560 --> 00:58:55,240
+How about foo?
+
+796
+00:58:55,240 --> 00:58:57,440
+TXT.
+
+797
+00:58:57,440 --> 00:58:59,760
+Okay, so that wrote 10 lines to foo.
+
+798
+00:58:59,760 --> 00:59:01,640
+We can see that with WC, which you don't know yet.
+
+799
+00:59:01,640 --> 00:59:02,300
+You're going to learn it later.
+
+800
+00:59:03,160 --> 00:59:04,960
+So it's got ten lines in it.
+
+801
+00:59:04,960 --> 00:59:06,040
+Oh, wait.
+
+802
+00:59:06,040 --> 00:59:07,040
+I only wrote one of them.
+
+803
+00:59:07,040 --> 00:59:09,320
+What did I do wrong, Robert?
+
+804
+00:59:09,320 --> 00:59:11,840
+What did I do wrong?
+
+805
+00:59:11,840 --> 00:59:14,740
+Oh, I forgot the S.
+
+806
+00:59:14,740 --> 00:59:26,280
+There we go.
+
+807
+00:59:26,280 --> 00:59:29,160
+Okay, so if you don't know what that did,
+
+808
+00:59:29,160 --> 00:59:31,540
+make sure you go back and watch the video about printf.
+
+809
+00:59:31,800 --> 00:59:37,240
+so that expanded the argument and it did that printf once for each one of the arguments and
+
+810
+00:59:37,240 --> 00:59:47,080
+that gave us 10 lines um and so now we have a file and but let's say we if we want to do more
+
+811
+00:59:47,080 --> 00:59:51,880
+of the file we have lots of stream room on our screen so but if we cut our screen in half
+
+812
+00:59:52,840 --> 01:00:02,620
+and we do the same thing, more, what is it, foo, you see how it stops us, and it keeps
+
+813
+01:00:02,620 --> 01:00:06,740
+running, right, that's because we're using a pager, in this case, the more pager is alias
+
+814
+01:00:06,740 --> 01:00:11,520
+to less, same exact thing, and that helps you solve one, we covered that already, but
+
+815
+01:00:11,520 --> 01:00:17,060
+that's what a pager is, but let's say you wanted to just look at exactly the first line
+
+816
+01:00:17,060 --> 01:00:24,820
+the file which is the most common thing head dash one something uh foo that gives you the first line
+
+817
+01:00:24,820 --> 01:00:32,980
+let's say we want to look at exactly the last line tail that gives you line number 10.
+
+818
+01:00:32,980 --> 01:00:38,020
+let's say we wanted the first two lines you see this all the time in your agentic output all the
+
+819
+01:00:38,020 --> 01:00:43,300
+time so we wanted those two lines right and then let's say we want oh that's the last two lines
+
+820
+01:00:43,300 --> 01:00:52,600
+sorry. You can also, this is some weird stuff here, but you can actually do head plus one.
+
+821
+01:00:52,600 --> 01:00:59,320
+Oh, is that not it? What is it? There's a way to use head so that it will skip past.
+
+822
+01:00:59,320 --> 01:01:07,820
+Is it tail? One of them will actually skip past the first two lines and then print the rest.
+
+823
+01:01:08,540 --> 01:01:09,840
+And I can't remember which one it is.
+
+824
+01:01:09,840 --> 01:01:10,220
+That's it.
+
+825
+01:01:10,220 --> 01:01:10,640
+It's tail.
+
+826
+01:01:10,640 --> 01:01:15,860
+Okay, so tail plus two will say start on the second line and go down.
+
+827
+01:01:15,860 --> 01:01:21,280
+So you have head and tail and the last thing you need to do.
+
+828
+01:01:21,280 --> 01:01:21,680
+That's it.
+
+829
+01:01:21,680 --> 01:01:23,200
+That's all there is to know about these commands.
+
+830
+01:01:23,200 --> 01:01:26,120
+You can do other fancy things with it, but that's nine times out of ten.
+
+831
+01:01:26,120 --> 01:01:26,860
+That's all you're going to do.
+
+832
+01:01:26,860 --> 01:01:31,180
+There is one other major thing that you're going to do with tail.
+
+833
+01:01:31,180 --> 01:01:34,420
+And that is tail-f.
+
+834
+01:01:34,420 --> 01:01:38,140
+That means follow the file.
+
+835
+01:01:38,380 --> 01:01:44,380
+that keeps the file open and keeps writing to it so why do you care so like if i'm up here and
+
+836
+01:01:44,380 --> 01:01:53,180
+i have another file let's do my for loop where's my for loop let's do um that's my while true loop
+
+837
+01:01:53,180 --> 01:02:00,220
+where's my wallet okay so while true i'm making do echo something
+
+838
+01:02:02,620 --> 01:02:11,260
+some let's see echo some i'm going to add on some lines i'm going to make this uh
+
+839
+01:02:11,260 --> 01:02:16,220
+sleep for a second don't if you don't forget to sleep you'll you'll you'll know it
+
+840
+01:02:16,220 --> 01:02:24,860
+oh it's picking up from 39 where it left off okay so we're going to write that to uh the foo file
+
+841
+01:02:26,700 --> 01:02:32,460
+wait is that right food.txt all right so it's right into the file and it's not it's not teeing
+
+842
+01:02:32,460 --> 01:02:36,460
+it so we can't see it we already covered that but i guarantee you this file is being written to but
+
+843
+01:02:36,460 --> 01:02:42,700
+we can't see it if i do tell that if i do tell foo i just see the last default which is like i think
+
+844
+01:02:42,700 --> 01:02:48,300
+well we know what is it however many that is but let's say i just want the last line right now i
+
+845
+01:02:48,300 --> 01:02:54,780
+want it again and again and again but this is getting really tiresome this is getting really
+
+846
+01:02:54,780 --> 01:03:00,380
+tiresome so you do this dash f and it just sits there and it shows you what's being written to the
+
+847
+01:03:00,380 --> 01:03:07,500
+file you'll use this command all the time almost daily uh when you're checking logs or you're
+
+848
+01:03:07,500 --> 01:03:11,500
+watching what's going on and you want to like keep track of a thing you're going to be using
+
+849
+01:03:11,500 --> 01:03:19,180
+that command all the time so make sure you memorize tell dash f um all right so now let's
+
+850
+01:03:19,180 --> 01:03:27,960
+let's actually dabble in a one little bit of uh i don't know if i want to show you this yet i'm
+
+851
+01:03:27,960 --> 01:03:33,800
+going to wait and show you later just spoiler alert there is a way to say i want to look
+
+852
+01:03:33,800 --> 01:03:39,260
+at lines 15 to 20 and then lines 25 to 30
+
+853
+01:03:39,260 --> 01:03:47,840
+but it's not ted head and it's not tail and if you're a veteran put down in the comments what
+
+854
+01:03:47,840 --> 01:03:52,740
+command would you use? And I got to tell you, if you want to understand what your agent is doing
+
+855
+01:03:52,740 --> 01:03:59,860
+and you want to get good, look at how your agent goes to specific lines inside of files and
+
+856
+01:03:59,860 --> 01:04:05,520
+extracts them. It's absolutely amazing. And it's based on, you know, centuries at this point,
+
+857
+01:04:05,520 --> 01:04:09,600
+it seems like, of Unix code that's been written out there that they were trained on.
+
+858
+01:04:09,600 --> 01:04:15,680
+And I'm not going to even mention the commands that are used for that, but for text and editing,
+
+859
+01:04:15,940 --> 01:04:21,600
+processing and reading. Those are some really fun topics. We definitely need to talk about how to
+
+860
+01:04:21,600 --> 01:04:27,160
+edit text first. We've just opened up the file thing, but I guarantee you we're going to cover
+
+861
+01:04:27,160 --> 01:04:34,040
+a lot of that because it's really fun. And it's a really, really, really core part of understanding
+
+862
+01:04:34,040 --> 01:04:45,520
+how your agent works um you're okay so okay guys we are going to um we're in the middle of the
+
+863
+01:04:45,520 --> 01:04:51,660
+video thank you for the comments everybody um and uh but we're closing closing the end of the video
+
+864
+01:04:51,660 --> 01:04:57,100
+i'll be able to talk to you guys about other stuff so um so we've got head and tail you already saw
+
+865
+01:04:57,100 --> 01:05:04,920
+let me use WC. WC just counts this in the file. That's it. Um, so, and you'll notice WC change
+
+866
+01:05:04,920 --> 01:05:12,540
+here. Um, you see how it's 157, now it's 158. Okay. So that's because we still have that program
+
+867
+01:05:12,540 --> 01:05:17,140
+running up here. This one-liner program is running up here, outputting that data to the file.
+
+868
+01:05:17,140 --> 01:05:24,480
+But if we, now it's stopped and we see that it's stopped at 166. Okay. So the WC command just
+
+869
+01:05:24,480 --> 01:05:29,400
+counts it's just it stands for word count it just puts the counts the lines that's it that's all it
+
+870
+01:05:29,400 --> 01:05:40,060
+does now what if we were to mess up the lines right like what if we were to say um you know
+
+871
+01:05:40,060 --> 01:05:48,180
+we were to have a whole bunch of stuff in the file that was like like different order of stuff
+
+872
+01:05:48,180 --> 01:05:56,860
+so let's actually have let's do that food txt some say I'm gonna put random
+
+873
+01:05:56,860 --> 01:06:07,200
+stuff here so all right so we have numbers we have add signs we have all
+
+874
+01:06:07,200 --> 01:06:10,500
+this stuff right let's say we wanted to organize that so that we could see the
+
+875
+01:06:10,500 --> 01:06:16,420
+whole thing in order so everything that begins with some is down here below
+
+876
+01:06:16,420 --> 01:06:21,960
+because why? We have lots of files in here. Okay. So you see how I put the numbers first and then
+
+877
+01:06:21,960 --> 01:06:26,820
+I put the symbols and then I put the other numbers. That's because it's doing a lexicographical
+
+878
+01:06:26,820 --> 01:06:34,700
+order, which is the order of ASCII. And so number, no, it's not true. It's not the order of ASCII.
+
+879
+01:06:34,700 --> 01:06:40,820
+I'm sorry. I misspoke on that. It's lexicographical order, which means that
+
+880
+01:06:40,820 --> 01:06:45,780
+sometimes I think underscore appears first. Let's try one.
+
+881
+01:06:46,420 --> 01:06:58,140
+let's try one, let's do an underscore, let's do underscore, let's do dot, alright, let's
+
+882
+01:06:58,140 --> 01:07:05,620
+sort that whole thing, and just look at the top of it, with head, alright, so here's how
+
+883
+01:07:05,620 --> 01:07:12,720
+they all get ordered, and am I using all of them for projects, yes, tons, a lot, for everything
+
+884
+01:07:12,720 --> 01:07:21,000
+all the time. And dot sum 243 underscore underscore sum. So you can see all sort does is it puts
+
+885
+01:07:21,000 --> 01:07:27,420
+things in order. Okay. Now we do have a bunch of lines in this file that have the same
+
+886
+01:07:27,420 --> 01:07:37,720
+number. Okay. Let's do that. So now when they sort, get rid of that for a second. So now when
+
+887
+01:07:37,720 --> 01:07:43,700
+they sort what's going to happen all right so we have some of these things there's a lot of lines
+
+888
+01:07:43,700 --> 01:07:47,920
+in here but some of these lines are the same 69 we have lots of them right wouldn't it be great if
+
+889
+01:07:47,920 --> 01:07:53,440
+we could make crunch it down so it's just the unique lines well that's where unique comes in
+
+890
+01:07:53,440 --> 01:08:01,460
+in fact these commands are almost always taught in the same in the same combination so we sort them
+
+891
+01:08:01,460 --> 01:08:06,940
+so that they're together and then we call them unique and here we can actually count them you
+
+892
+01:08:06,940 --> 01:08:11,940
+can see the difference, right? If we sort them like that, there's 172. But if we sort them in and make
+
+893
+01:08:11,940 --> 01:08:17,140
+them unique and then make a WC, you can see there's several less lines, right? Well, what if we want
+
+894
+01:08:17,140 --> 01:08:23,960
+to actually see the count of how many there are? Very common thing. So then we go to dash C, and we
+
+895
+01:08:23,960 --> 01:08:30,280
+see the count of all the lines, right? And now we can pipe that to more, and we can see exactly how
+
+896
+01:08:30,280 --> 01:08:36,200
+many there are of everything in the line. Now, the problem here, though, is, oops, I forgot my count.
+
+897
+01:08:36,940 --> 01:08:43,120
+All right, so the problem here is, you notice it's not showing us which one has the most
+
+898
+01:08:43,120 --> 01:08:43,560
+in them.
+
+899
+01:08:43,560 --> 01:08:47,920
+So then we have to sort it again, right?
+
+900
+01:08:47,920 --> 01:08:49,220
+So you can sort it again.
+
+901
+01:08:49,220 --> 01:08:53,760
+Out here, you can do another sort, and then you can do more, and you can see that the
+
+902
+01:08:53,760 --> 01:08:55,320
+numbers come up, right?
+
+903
+01:08:55,320 --> 01:08:59,840
+So you see where all the numbers come up, right?
+
+904
+01:08:59,840 --> 01:09:03,060
+And you can look at all the details about this.
+
+905
+01:09:04,020 --> 01:09:06,240
+You can actually do most of it together.
+
+906
+01:09:06,240 --> 01:09:13,900
+Sort does actually have, I think, a unique sub command, but I never use it.
+
+907
+01:09:13,900 --> 01:09:17,700
+Numeric sort is important.
+
+908
+01:09:17,700 --> 01:09:18,720
+You have month sort.
+
+909
+01:09:18,720 --> 01:09:21,320
+There's lots of different variations on the sort command.
+
+910
+01:09:21,320 --> 01:09:25,220
+So you'll need to deep dive into that when you need one of those variations
+
+911
+01:09:25,220 --> 01:09:27,780
+instead of just trusting me on that.
+
+912
+01:09:27,780 --> 01:09:29,920
+But sort and unique go good together.
+
+913
+01:09:29,920 --> 01:09:32,140
+And then WC gives us the counting.
+
+914
+01:09:32,700 --> 01:09:41,960
+One of the most common uses of Sorted and Unique and all that kind of thing is one like establishing a really common way to do this was use the DU command to find out how much disk usage you have.
+
+915
+01:09:41,960 --> 01:09:47,280
+And then you need to sort out which of those numbers is higher than the other ones.
+
+916
+01:09:47,280 --> 01:09:50,980
+And so you can identify who's wasting the most memory on the system.
+
+917
+01:09:50,980 --> 01:09:53,120
+I'm sorry, storage on the system.
+
+918
+01:09:53,460 --> 01:09:58,940
+And so that's actually a really common, popular use of all that stuff combined, as opposed
+
+919
+01:09:58,940 --> 01:10:03,580
+to some of the contrived examples in Bandit and Wargames and all that, where they have
+
+920
+01:10:03,580 --> 01:10:04,720
+you do the same sort of thing.
+
+921
+01:10:04,720 --> 01:10:07,440
+You will use that stuff a lot.
+
+922
+01:10:07,440 --> 01:10:12,500
+But when it comes to soaring and unikening, and I mean, there's other things that you
+
+923
+01:10:12,500 --> 01:10:13,380
+kind of want to do with that.
+
+924
+01:10:13,380 --> 01:10:20,920
+What if we want to add everything in all of these individual lines and have it be separate
+
+925
+01:10:20,920 --> 01:10:26,140
+totals and stuff in sort of a functional filtered way, we're going to get there, but not with those
+
+926
+01:10:26,140 --> 01:10:31,000
+commands. These commands are very basic. The most advanced command in this list that we're going to
+
+927
+01:10:31,000 --> 01:10:38,320
+talk about at the end of the day is search with grep. And what grep is, anybody know the origin
+
+928
+01:10:38,320 --> 01:10:45,540
+of the word grep? If anybody wants to go, Ken Thompson talks about it. If you could search for
+
+929
+01:10:45,540 --> 01:10:57,580
+the origin of the word grep it actually comes from unix and it's it's g-r-e-p and these are
+
+930
+01:10:57,580 --> 01:11:02,660
+commands that are executed from the ed editor which was the first editor ever made the first
+
+931
+01:11:02,660 --> 01:11:10,600
+first terminal editor on the planet and we're not going to learn ed but we will learn sed
+
+932
+01:11:10,600 --> 01:11:14,520
+so said stands for stream ed
+
+933
+01:11:14,520 --> 01:11:19,540
+so when you learn said you are learning ed
+
+934
+01:11:19,540 --> 01:11:24,860
+you're just learning it you're learning it in a way that will operate on a stream of text
+
+935
+01:11:24,860 --> 01:11:27,080
+that's what the s in said stands for
+
+936
+01:11:27,080 --> 01:11:31,520
+and you can go ahead with that
+
+937
+01:11:31,520 --> 01:11:35,540
+yeah grep global regular expression print
+
+938
+01:11:35,540 --> 01:11:45,500
+yeah so so it's actually not using a we have to get into the conversation about patterns
+
+939
+01:11:45,500 --> 01:11:50,500
+um we've already talked a little bit about all the different types of patterns that there are
+
+940
+01:11:50,500 --> 01:11:58,580
+so argument globbing patterns are not regular expressions um and grep will also search for a
+
+941
+01:11:58,580 --> 01:12:10,080
+keyword. And so yeah, vim is x and x is ed, is a superseded ed. Okay, so grep is technically the
+
+942
+01:12:10,080 --> 01:12:15,220
+most common thing a lot of people would do with ed when they wanted to just grab stuff out of the
+
+943
+01:12:15,220 --> 01:12:24,520
+output. So we've made this big old file foo.txt, right? So let's just grep all of the words sum
+
+944
+01:12:24,520 --> 01:12:30,940
+out of the file very common thing okay so every single time how many of them are there let's count
+
+945
+01:12:30,940 --> 01:12:37,560
+them 172 instances of the word of some let's actually grip out all of the lines that don't
+
+946
+01:12:37,560 --> 01:12:43,540
+have the word some in them oh they all have the word some in them let's mess out with our stuff
+
+947
+01:12:43,540 --> 01:12:48,780
+so that some of them don't have the word some we'll say let's make some of them misspelled how
+
+948
+01:12:48,780 --> 01:12:54,600
+let that all right let's do that now we have four lines let's look at what they
+
+949
+01:12:54,600 --> 01:13:00,900
+are okay so those are our lines so by default the best way to think of grep as
+
+950
+01:13:00,900 --> 01:13:05,900
+a beginner is just it looks for the keyword in the file anywhere now the
+
+951
+01:13:05,900 --> 01:13:10,500
+really important thing is you got to remember here is that you've got to
+
+952
+01:13:10,500 --> 01:13:19,420
+almost always add dash i so what that does is that makes it so because like if you don't have that
+
+953
+01:13:19,420 --> 01:13:26,260
+let me let me you i forget dash i all of the time all the time by the way how many of you know
+
+954
+01:13:26,260 --> 01:13:32,300
+to how to fold case in vim i have to keep throwing my veterans some bones here
+
+955
+01:13:32,300 --> 01:13:35,160
+how do you fold case in vim what's the command stroke
+
+956
+01:13:35,160 --> 01:13:49,860
+all right so that was an advanced thing so okay so sum all right now uh let's see let's grab i
+
+957
+01:13:49,860 --> 01:14:04,040
+for sum and let's count those 168 let's count that without dash i 163 uh-oh what happened
+
+958
+01:14:04,040 --> 01:14:07,260
+we didn't get it
+
+959
+01:14:07,260 --> 01:14:10,700
+yeah
+
+960
+01:14:10,700 --> 01:14:13,020
+grep is probably one of the most dedicated commands
+
+961
+01:14:13,020 --> 01:14:15,320
+I agree, it's like you use it all the time
+
+962
+01:14:15,320 --> 01:14:16,580
+you're always trying to find things like
+
+963
+01:14:16,580 --> 01:14:19,300
+grep rob out of etc passwd
+
+964
+01:14:19,300 --> 01:14:20,920
+oh no
+
+965
+01:14:20,920 --> 01:14:22,040
+I'm going to show you my password
+
+966
+01:14:22,040 --> 01:14:24,640
+I'm not really
+
+967
+01:14:24,640 --> 01:14:26,300
+so I wanted to find
+
+968
+01:14:26,300 --> 01:14:28,560
+that, I want to find a number in there
+
+969
+01:14:28,560 --> 01:14:31,040
+I want to find everybody that uses
+
+970
+01:14:31,040 --> 01:14:32,220
+bash in there
+
+971
+01:14:32,220 --> 01:14:33,760
+okay
+
+972
+01:14:33,760 --> 01:14:46,780
+so that's the basic use of grep and um the next thing would be you know and grep-v is the opposite
+
+973
+01:14:46,780 --> 01:14:51,220
+so everybody that's not using bash these are all the lines that don't use bash now i can tell you
+
+974
+01:14:51,220 --> 01:14:57,420
+this this actually goes really well when you add it with a pipeline so you have a pipeline you want
+
+975
+01:14:57,420 --> 01:15:02,420
+to just pick out some of the lines you want to filter out the lines that match that's what grep
+
+976
+01:15:02,420 --> 01:15:10,520
+is for, and it's used everywhere for that. Now, I have to introduce you to the concept
+
+977
+01:15:10,520 --> 01:15:20,140
+of expressions now, and we will end with that. Suffice it to say, I am not going to go into
+
+978
+01:15:20,140 --> 01:15:27,460
+everything about regular expressions today. I'm going to help you with the basics.
+
+979
+01:15:28,700 --> 01:15:38,680
+Okay, so what if we wanted to search for two different things in this file, right?
+
+980
+01:15:38,680 --> 01:15:45,480
+So then it becomes a question, well, I want to find Susie and Sally in whatever, right?
+
+981
+01:15:45,480 --> 01:15:49,520
+So let's use Etsy Pastor for this.
+
+982
+01:15:49,520 --> 01:15:53,460
+So this is the file that has all the users on the system.
+
+983
+01:15:53,880 --> 01:15:58,740
+Let's look for every single thing in this file that ends with a D as the username.
+
+984
+01:15:58,740 --> 01:15:59,640
+All right.
+
+985
+01:15:59,640 --> 01:16:00,820
+So let's see.
+
+986
+01:16:00,820 --> 01:16:06,880
+I want to, if it has D colon, how many of them are there?
+
+987
+01:16:06,880 --> 01:16:07,800
+There's another one, right?
+
+988
+01:16:07,800 --> 01:16:09,820
+That means it's a daemon or something special.
+
+989
+01:16:09,820 --> 01:16:10,720
+I want to find them all.
+
+990
+01:16:10,720 --> 01:16:12,800
+So I'm going to grep.
+
+991
+01:16:12,800 --> 01:16:14,980
+I can't just grep for D out of its password.
+
+992
+01:16:14,980 --> 01:16:15,880
+We get everything, right?
+
+993
+01:16:15,880 --> 01:16:16,960
+I can grep for D colon.
+
+994
+01:16:16,960 --> 01:16:20,340
+That's a pretty damn good one, right?
+
+995
+01:16:20,340 --> 01:16:23,720
+But we still have other things that are not right.
+
+996
+01:16:23,880 --> 01:16:29,060
+like this here is wrong right it's not a it's not strict enough it's matching over here
+
+997
+01:16:29,060 --> 01:16:38,980
+so we need to get we need to say well it needs to be the first word okay so let's say i uh i want
+
+998
+01:16:38,980 --> 01:16:44,180
+it to be the first word so then we need to have something like this that means lock it down to
+
+999
+01:16:44,180 --> 01:16:51,680
+the beginning and have it be any number of characters um and this is not going to work
+
+1000
+01:16:51,680 --> 01:16:53,820
+because I'm making a point here.
+
+1001
+01:16:53,820 --> 01:16:55,100
+This is Perl.
+
+1002
+01:16:55,100 --> 01:17:00,240
+So that still is not completely correct
+
+1003
+01:17:00,240 --> 01:17:03,440
+because it's not this.
+
+1004
+01:17:03,440 --> 01:17:06,340
+I might actually be missing this up
+
+1005
+01:17:06,340 --> 01:17:09,340
+because I...
+
+1006
+01:17:09,340 --> 01:17:11,320
+Let me look at something.
+
+1007
+01:17:11,320 --> 01:17:12,980
+Nope, that's it.
+
+1008
+01:17:12,980 --> 01:17:15,300
+I think I have to use eGrip.
+
+1009
+01:17:15,300 --> 01:17:20,640
+I hope that this makes the point
+
+1010
+01:17:20,640 --> 01:17:21,440
+I'm trying to make here.
+
+1011
+01:17:22,420 --> 01:17:23,280
+It's being greedy.
+
+1012
+01:17:23,280 --> 01:17:24,900
+It's going all the way for all the whole thing.
+
+1013
+01:17:24,900 --> 01:17:26,000
+Yeah.
+
+1014
+01:17:26,000 --> 01:17:27,940
+I was afraid of this.
+
+1015
+01:17:27,940 --> 01:17:30,000
+This is one of the reasons I like Pearl better.
+
+1016
+01:17:30,000 --> 01:17:33,320
+Yeah, because it's actually not being greedy.
+
+1017
+01:17:33,320 --> 01:17:35,260
+I can't make it un-greedy.
+
+1018
+01:17:35,260 --> 01:17:36,980
+It's going for the second one every time.
+
+1019
+01:17:36,980 --> 01:17:41,260
+Well, I mean, there's a lot of other things you could do here.
+
+1020
+01:17:41,260 --> 01:17:42,340
+We could actually split the lineup.
+
+1021
+01:17:42,340 --> 01:17:44,280
+But I'm actually kind of hell-bent on this one.
+
+1022
+01:17:50,300 --> 01:17:52,300
+We only want to find the first colon.
+
+1023
+01:17:52,300 --> 01:17:54,840
+Actually, no, it's always an X after that.
+
+1024
+01:17:54,840 --> 01:17:56,240
+Okay, so let's cheat.
+
+1025
+01:17:56,240 --> 01:17:59,240
+It's always going to be the one that has an X after it.
+
+1026
+01:17:59,240 --> 01:18:01,620
+All right, so this is actually going to get it.
+
+1027
+01:18:01,620 --> 01:18:02,980
+That's going to get it.
+
+1028
+01:18:02,980 --> 01:18:06,900
+There's actually a website called Regex Golf,
+
+1029
+01:18:06,900 --> 01:18:11,260
+and you can actually get good with writing different forms of regular expressions.
+
+1030
+01:18:11,260 --> 01:18:13,540
+It doesn't need to be quotes.
+
+1031
+01:18:13,540 --> 01:18:14,400
+No, it's a Regex.
+
+1032
+01:18:14,400 --> 01:18:15,920
+I don't think it does.
+
+1033
+01:18:15,920 --> 01:18:18,680
+So that gets us what we want,
+
+1034
+01:18:18,680 --> 01:18:20,580
+But I want to go for it without the x.
+
+1035
+01:18:20,580 --> 01:18:23,620
+I wanted to find the first one.
+
+1036
+01:18:23,620 --> 01:18:28,360
+And that's supposed to anchor it to the beginning of the file.
+
+1037
+01:18:28,360 --> 01:18:31,100
+And this here is supposed to be anything.
+
+1038
+01:18:31,100 --> 01:18:33,900
+The problem is that it does match anything.
+
+1039
+01:18:33,900 --> 01:18:35,180
+And that includes another d.
+
+1040
+01:18:35,180 --> 01:18:39,060
+And extended regular expressions and basic regular expressions
+
+1041
+01:18:39,060 --> 01:18:42,600
+are greedy-- or you can't make them non-greedy by default.
+
+1042
+01:18:42,600 --> 01:18:44,520
+So they're automatically greedy, which
+
+1043
+01:18:44,520 --> 01:18:46,380
+means they'll match the farthest one.
+
+1044
+01:18:46,380 --> 01:18:47,680
+This is actually one of the reasons I
+
+1045
+01:18:47,680 --> 01:18:53,240
+like Perl so much, because to get around that, you would just put a question mark after that,
+
+1046
+01:18:53,240 --> 01:18:58,980
+and it would make it non-greedy. But instead, it's trying to match a thing there. Okay,
+
+1047
+01:18:58,980 --> 01:19:06,580
+are we getting there? I don't know. We're going to find it. So, the biggest problem between basic
+
+1048
+01:19:06,580 --> 01:19:11,220
+expressions and extended is one of them has backslashes, and the other one doesn't.
+
+1049
+01:19:11,640 --> 01:19:18,200
+And it is very annoying because, you know, Grep by default uses it, I'm pretty sure.
+
+1050
+01:19:18,200 --> 01:19:27,160
+So I'm struggling here on this, but I'm doing it on purpose because I have been using Perl my
+
+1051
+01:19:27,160 --> 01:19:31,820
+whole life and I know Perl regular expressions are a lot easier than this. But I want to learn
+
+1052
+01:19:31,820 --> 01:19:38,520
+Grep set and awk because they are the way my agent talks to me and they are more common.
+
+1053
+01:19:38,920 --> 01:19:44,520
+So that means that I have to bite off and accept the inferiority of basic and extended
+
+1054
+01:19:44,520 --> 01:19:48,920
+regular expressions and the confusion that entails, and that's what I'm having a problem
+
+1055
+01:19:48,920 --> 01:19:49,460
+with right now.
+
+1056
+01:19:49,460 --> 01:19:51,800
+So I'm deliberately going to try to go through this.
+
+1057
+01:19:51,800 --> 01:19:56,720
+There's a whole bunch of ways that this is not working, but what we wanted to do is we
+
+1058
+01:19:56,720 --> 01:19:58,540
+don't want to just match a D with a colon.
+
+1059
+01:19:58,540 --> 01:20:02,860
+We wanted to match some number of letters up to that.
+
+1060
+01:20:02,860 --> 01:20:08,460
+Now, I could do something like, I think this, two, three.
+
+1061
+01:20:08,460 --> 01:20:12,200
+If I wanted to match four, five, let's do that.
+
+1062
+01:20:12,200 --> 01:20:23,360
+I don't think it's, I think it has to be e-group.
+
+1063
+01:20:23,360 --> 01:20:25,580
+Why isn't that working?
+
+1064
+01:20:25,580 --> 01:20:29,720
+One, two, three, four, five, six.
+
+1065
+01:20:29,720 --> 01:20:31,520
+I'm trying to incrementally build it up.
+
+1066
+01:20:31,520 --> 01:20:33,740
+Four, five, six.
+
+1067
+01:20:33,740 --> 01:20:35,760
+Those are supposed to be any character.
+
+1068
+01:20:38,100 --> 01:20:43,380
+in pearl they are and i i i don't know and i don't know if they're not extended or something
+
+1069
+01:20:43,380 --> 01:20:57,740
+okay okay this is still matching though because that has six characters in it
+
+1070
+01:20:57,740 --> 01:21:01,340
+and this has six characters in it so both of them technically are matching
+
+1071
+01:21:01,340 --> 01:21:05,720
+now if i put it at the beginning of the this is supposed to mean the beginning of the
+
+1072
+01:21:05,720 --> 01:21:14,040
+the beginning of the value okay that got it that got it okay so that said okay so lock it down to
+
+1073
+01:21:14,040 --> 01:21:20,440
+the beginning only return if i take one out it should get the next one there we go um so let's
+
+1074
+01:21:20,440 --> 01:21:29,000
+do this so i want to say any character but this means that means an unlimited number of characters
+
+1075
+01:21:29,880 --> 01:21:36,920
+if i want to say uh i think i have to i think i have to i don't i don't actually i don't think
+
+1076
+01:21:36,920 --> 01:21:41,160
+this is going to work four or five
+
+1077
+01:21:41,160 --> 01:21:47,640
+i think this is where extended regular expressions come in okay that worked
+
+1078
+01:21:47,640 --> 01:21:53,960
+seven okay that got both of them
+
+1079
+01:21:57,160 --> 01:22:07,320
+Yeah, so, yeah, that found him.
+
+1080
+01:22:07,320 --> 01:22:12,780
+So this is a basic regular expression.
+
+1081
+01:22:12,780 --> 01:22:13,980
+Let me see if I can do it this way.
+
+1082
+01:22:13,980 --> 01:22:17,320
+Nope, it has to have E on there.
+
+1083
+01:22:17,320 --> 01:22:24,000
+So grep and egrep, these all go together.
+
+1084
+01:22:25,660 --> 01:22:29,740
+And they have different patterns in them.
+
+1085
+01:22:29,740 --> 01:22:35,000
+Debian also includes variants, variant programs,
+
+1086
+01:22:35,000 --> 01:22:37,440
+egrep, fgrep, and rgrep,
+
+1087
+01:22:37,440 --> 01:22:41,280
+which are the same as grep-e, grep-f.
+
+1088
+01:22:41,280 --> 01:22:45,500
+F is, I think, a keyword, and grep-r.
+
+1089
+01:22:45,500 --> 01:22:49,300
+These variants are deprecated upstream,
+
+1090
+01:22:49,300 --> 01:22:51,420
+but Debian includes macro compatibility.
+
+1091
+01:22:51,420 --> 01:22:55,600
+Okay, so it's grep and egrep.
+
+1092
+01:22:55,600 --> 01:22:58,540
+If you want an expression, then you have to do that.
+
+1093
+01:22:58,540 --> 01:23:05,080
+Now, this is using, I wonder if RGREP is, nope.
+
+1094
+01:23:05,080 --> 01:23:11,440
+This is file directory.
+
+1095
+01:23:11,440 --> 01:23:18,460
+I have no idea what, EGREP is the one you would use.
+
+1096
+01:23:18,460 --> 01:23:29,020
+egrep and um wait what oh
+
+1097
+01:23:29,020 --> 01:23:37,040
+one of them doesn't require the escapes of the special characters
+
+1098
+01:23:37,040 --> 01:23:47,440
+all right so um another thing we could do is this we could say
+
+1099
+01:23:47,440 --> 01:23:52,360
+Again, this is just giving you a sample of how regular expressions are.
+
+1100
+01:23:52,360 --> 01:23:53,500
+There's no way we can cover them.
+
+1101
+01:23:53,500 --> 01:23:58,200
+But let's say I wanted it to be any letter between A and Z.
+
+1102
+01:23:58,200 --> 01:24:02,400
+But it needs to be more than one.
+
+1103
+01:24:02,400 --> 01:24:05,220
+So we do that.
+
+1104
+01:24:05,220 --> 01:24:08,520
+So there you go.
+
+1105
+01:24:08,520 --> 01:24:13,040
+That says any letter between A and Z followed by a D.
+
+1106
+01:24:13,040 --> 01:24:16,440
+If you wanted to find numbers, you can do numbers.
+
+1107
+01:24:17,440 --> 01:24:26,640
+there are actually uh extended sets so like this you can say uh alpha and that'll say any
+
+1108
+01:24:26,640 --> 01:24:32,880
+alpha numeric character that includes underscore uh a lot of people don't know that that's any any
+
+1109
+01:24:32,880 --> 01:24:43,200
+letter uh upper or lower uh any number and any underscore and um so yeah uh you see you see these
+
+1110
+01:24:43,200 --> 01:24:47,920
+kind of expressions all the time generally speaking though it's usually safer to do this if you want
+
+1111
+01:24:47,920 --> 01:25:00,080
+that a to z zero through nine and that would give you the same exact set thanks to mac um i understand
+
+1112
+01:25:00,080 --> 01:25:04,160
+that when we talk about regular expressions that you feel it feels really overwhelming
+
+1113
+01:25:04,160 --> 01:25:09,440
+i already mentioned regex golf you can go look at that and practice that we're going to be using
+
+1114
+01:25:09,440 --> 01:25:16,320
+regular expressions constantly throughout this field guide and you need to really really understand
+
+1115
+01:25:16,320 --> 01:25:24,320
+them because they are really commonly used in agentic output so if you want to see the output
+
+1116
+01:25:24,320 --> 01:25:30,480
+and how it's manipulating all the stuff uh it's super important that you understand how to parse
+
+1117
+01:25:30,480 --> 01:25:36,800
+things um if you do it wrongly you can end up making insecure code so spend some time learning
+
+1118
+01:25:36,800 --> 01:25:42,220
+them this is not the time to teach you regular expressions uh you're going to need to go about
+
+1119
+01:25:42,220 --> 01:25:46,540
+learning that as you saw i already had to go through and remind myself how to do it i am
+
+1120
+01:25:46,540 --> 01:25:52,120
+actually if i sound annoyed it's because i'm really really annoyed by the fact that because
+
+1121
+01:25:52,120 --> 01:25:59,920
+of ai i have to go back and learn uh grep set and auk expressions when i was using pearl for all
+
+1122
+01:25:59,920 --> 01:26:05,520
+these years uh people a lot of times i will throw shade at pearl but pearl was primarily developed
+
+1123
+01:26:05,520 --> 01:26:08,320
+to replace all of the different expressions
+
+1124
+01:26:08,320 --> 01:26:09,860
+and everything and create one standard,
+
+1125
+01:26:09,860 --> 01:26:11,860
+which has become the standard for regular expressions
+
+1126
+01:26:11,860 --> 01:26:12,580
+without a doubt.
+
+1127
+01:26:12,580 --> 01:26:14,880
+Perl-compatible regular expressions,
+
+1128
+01:26:14,880 --> 01:26:18,780
+lib-PCRE is embedded in every modern programming language,
+
+1129
+01:26:18,780 --> 01:26:24,300
+Python, Ruby, Rust, Go, everyone, JavaScript,
+
+1130
+01:26:24,300 --> 01:26:28,880
+they all use Perl-compatible regular expressions.
+
+1131
+01:26:28,880 --> 01:26:30,660
+Your agent doesn't.
+
+1132
+01:26:30,660 --> 01:26:35,240
+Your agent uses regular expressions
+
+1133
+01:26:35,240 --> 01:26:43,020
+that work on the shell command line which means it uses basic regular expressions and extended
+
+1134
+01:26:43,020 --> 01:26:47,820
+regular expressions and the fundamental difference between those two you can ask an agent to describe
+
+1135
+01:26:47,820 --> 01:26:52,520
+it to you but the fundamental difference is needing to escape the special characters like
+
+1136
+01:26:52,520 --> 01:26:59,060
+i just did and that always always always trips me up and you're going to see me tripping a lot on
+
+1137
+01:26:59,060 --> 01:27:05,620
+this as I go through the series because I am trying to retrain myself to use the inferior
+
+1138
+01:27:05,620 --> 01:27:13,160
+expression syntax because that's what agents have decided to use. So it doesn't really matter that
+
+1139
+01:27:13,160 --> 01:27:18,380
+Perl is better. I could try to tell every single one of my agents to use Perl, but I've since
+
+1140
+01:27:18,380 --> 01:27:24,020
+decided to move away from Perl and learn sed, og, grep, and all of the variations on the different
+
+1141
+01:27:24,020 --> 01:27:28,820
+regular expressions that are there. This is probably a good point to end the field guide
+
+1142
+01:27:28,820 --> 01:27:36,180
+for today. So I will add eGREP to GREP, but it kind of is implied as was said in the man page
+
+1143
+01:27:36,180 --> 01:27:45,920
+there. GREP dash capital E is the same as eGREP. Just learn that GREP is a filter for regular
+
+1144
+01:27:45,920 --> 01:27:51,380
+expressions. That means take all those regular expressions out of the global input of the filter
+
+1145
+01:27:51,380 --> 01:27:57,880
+g for global re for regular expression expression and p and print it out so those are the exact
+
+1146
+01:27:57,880 --> 01:28:05,440
+commands you would execute in ed if you were using it to filter um this has been a long video i
+
+1147
+01:28:05,440 --> 01:28:09,640
+understand that hopefully it's been valuable to you and again all that like and subscribe stuff
+
+1148
+01:28:09,640 --> 01:28:15,280
+make sure you do that um please make sure you give me uh stars uh on github and if you want
+
+1149
+01:28:15,280 --> 01:28:21,040
+to sponsor me in any way sponsor me on github is the best way to do it um i will be completing the
+
+1150
+01:28:21,040 --> 01:28:27,540
+Linux command field guide interactively, uh, over probably several hours of total content.
+
+1151
+01:28:27,540 --> 01:28:32,420
+Um, and unfortunately that's just the way it is, but by the end of it, you'll have something that
+
+1152
+01:28:32,420 --> 01:28:36,900
+you can query and potentially build into a progressive web app that you can run on your
+
+1153
+01:28:36,900 --> 01:28:40,480
+phone. If you want to look up those little individual files and you don't remember where
+
+1154
+01:28:40,480 --> 01:28:46,760
+they were. Um, I am toying with the idea about making a flip chart. Uh, I'm sorry. Uh, uh,
+
+1155
+01:28:46,760 --> 01:28:54,340
+what i want to say a sort of interactive trainer and helping you make your own so that you make it
+
+1156
+01:28:54,340 --> 01:28:58,200
+you can say that you made it as opposed to depending on mine but that's actually a kind
+
+1157
+01:28:58,200 --> 01:29:02,660
+of a fun little project take your little you know the stuff that you're putting together in your
+
+1158
+01:29:02,660 --> 01:29:08,400
+linux command field guide for yourself and turn that into an app that runs on your phone with
+
+1159
+01:29:08,400 --> 01:29:14,480
+nothing more than a web browser that can you can load up and it will train you and memorize help
+
+1160
+01:29:14,480 --> 01:29:18,940
+you memorize the different commands and ask you the questions about them and and potentially use
+
+1161
+01:29:18,940 --> 01:29:24,260
+you know use agentic development to help you train yourself and and how to learn these specific
+
+1162
+01:29:24,260 --> 01:29:30,400
+commands um these commands are not intuitive when you first start out and i have to keep reminding
+
+1163
+01:29:30,400 --> 01:29:35,140
+myself that i've been doing it every day for 30 years so you know when you're first starting out
+
+1164
+01:29:35,140 --> 01:29:39,820
+there's like an overwhelming number of commands like what's that command to rename so don't don't
+
+1165
+01:29:39,820 --> 01:29:44,060
+be overwhelmed there's just no way to not be overwhelmed by unix and linux but think of it
+
+1166
+01:29:44,060 --> 01:29:50,420
+in a positive way. There's always something more to learn. There's always something more to learn
+
+1167
+01:29:50,420 --> 01:29:56,380
+in this world. And, and particularly if you're going to get into Linux and, and Unix. So on that
+
+1168
+01:29:56,380 --> 01:30:01,980
+note, I'm going to go ahead and end this, this video and publish it. So stay tuned for the next
+
+1169
+01:30:01,980 --> 01:30:09,740
+one. I am also working on several other videos, including how to use OpenCode, you know, and
+
+1170
+01:30:09,740 --> 01:30:14,600
+agentic terminal velocity. I've been promising that for a while. In fact, I started doing the
+
+1171
+01:30:14,600 --> 01:30:20,340
+first video of that and realized I needed to finish a few of these videos for the field guide first
+
+1172
+01:30:20,340 --> 01:30:27,020
+so that we can refer to them. That includes two more weeks of these videos, one about how to edit
+
+1173
+01:30:27,020 --> 01:30:35,480
+files, which is coming next, and then how to save all that stuff on GitHub. So those are the next
+
+1174
+01:30:35,480 --> 01:30:41,480
+two videos that will be coming in the Linux Command Field Guide series and that will unlock
+
+1175
+01:30:41,480 --> 01:30:49,700
+the terminal agentic velocity because I'll be able to refer to those videos about how to set
+
+1176
+01:30:49,700 --> 01:30:55,560
+up GitHub instead of like doing it again in there. It's very hard to know what order to learn things
+
+1177
+01:30:55,560 --> 01:31:00,700
+and I hope you'll stay with me to help me if you have any suggestions as to the order. I am
+
+1178
+01:31:00,700 --> 01:31:06,120
+preparing a diagram, uh, similar to the one I already showed you specifically for people who
+
+1179
+01:31:06,120 --> 01:31:11,720
+have done nothing before and just want to know the first thing to do and then what video to watch
+
+1180
+01:31:11,720 --> 01:31:16,120
+next. Stay tuned for that. I will be working on that. That's what I'm working on on my New Year's
+
+1181
+01:31:16,120 --> 01:31:18,520
+Day. Talk to you later.
+
