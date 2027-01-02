@@ -99,6 +99,17 @@ The user decided (2026-12-22) how finished videos go to Instagram:
 - It must already have burned-in captions (the `-captioned` file from `bin/clip-captions`). If it has none, say so and offer to add them first.
 - The user uploads the video to Instagram by hand and then edits the text and title there afterwards, so do not post it and do not wait on a caption at upload time. Have the finished file and a suggested caption (the summary and hashtags from its `shorts/YT<UID>.md`) ready to paste.
 
+## IRL videos: no transcripts, a good description instead
+
+The user decided (2027-01-01) that IRL videos (rides, walks and other streams away from the desk, usually with a city emoji at the start of the title: 🏙️, 🌆 or 🌃) keep no transcript in this repository.
+
+- The file `data/YT<UID>.md` of an IRL video has the title, the description, `## Category` and a `## Kind` section that says `irl`: no `## Transcription` section and no `.srt`. The `irl` kind tells `yt-check` not to count the missing transcript; `yt-update` works without one.
+- Put the effort into the description. It has to be meaningful and easy to search: where and when (the date), the weather, the route and the places, and anything special that happened, such as people met, stories told, food, mishaps and things seen. Add chapters for the moments.
+- To find those moments, transcribe the video on the side (`bin/transcribe-gpu`, into `~/whisper-work/out/`), read it, and leave the transcript out of the repository. Check for made-up lines over wind and road noise before relying on a passage, and confirm odd repeats against the audio.
+- Every IRL stream and IRL clip goes in the public `🌆 IRL Streams` playlist (`PLMFi5SSflbc8`), which is on the channel front page. The user decided (2027-01-01) that it is always newest first: put each new video at position 0 (`playlistItems.insert` with `position` 0), never at the end. Check the order after adding, because the API can lag for a few seconds.
+- Coding streams about Active IRL are not IRL videos and keep their transcripts.
+- `bin/yt-sync` and `bin/yt-enrich` transcribe new public videos by themselves. For an IRL video, delete the transcript and `.srt` they write before the commit. (A way for the tools to skip IRL videos is not built yet.)
+
 ## Recordings to skip
 
 Recordings listed in `~/.cache/videos/ignored-recordings.txt` (backed up by `bin/yt-state`) were deliberately left unprocessed; do not transcribe them or ask about them again.
